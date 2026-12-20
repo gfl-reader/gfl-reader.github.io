@@ -1,0 +1,551 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+import { PlayCircleFilled } from '@vicons/material';
+
+import type { Chapter, ChapterType } from '../../types/assets';
+import { navigation } from '../../story/navigation';
+import {
+  READING_ORDER_SAGAS, READING_ORDER_TITLE, type ResolvedReadingEntry,
+} from '../../story/readingOrder';
+import {
+  isStoryRead, progress, setStoriesRead, statsFor,
+} from '../../story/progress';
+import {
+  chapterCardKicker, chapterCardTitle, readingEntryKicker, readingEntryTitle,
+} from '../../story/display';
+import {
+  coverForChapter, coverForChapters, cropForChapter,
+} from '../../story/covers';
+import StoryCard from './StoryCard.vue';
+
+// eslint-disable-next-line no-spaced-func
+const emit = defineEmits<{
+  (event: 'select', key: string): void,
+  (event: 'open-menu'): void,
+  (event: 'open-map', ep: string): void,
+}>();
+
+type Tab = 'reading' | ChapterType;
+
+const TABS: { key: Tab; label: string }[] = [
+  { key: 'reading', label: 'Reading order' },
+  { key: 'main', label: 'Main story' },
+  { key: 'event', label: 'Minor events' },
+  { key: 'colab', label: 'Collabs' },
+  { key: 'upgrading', label: 'Neural upgrade' },
+  { key: 'bonding', label: 'Griffin memories' },
+  { key: 'anniversary', label: '6th anniversary' },
+  { key: 'anniversary5', label: '5th anniversary' },
+  { key: 'anniversary4', label: '4th anniversary' },
+  { key: 'anniversary3', label: '3rd anniversary' },
+  { key: 'help', label: 'Letters' },
+  { key: 'skin', label: 'Skins' },
+];
+
+const activeTab = ref<Tab>('reading');
+
+const sagas = computed(() => READING_ORDER_SAGAS.map((name) => ({
+  name,
+  entries: navigation.readingOrder.filter((entry) => entry.saga === name),
+})).filter((saga) => saga.entries.length > 0));
+
+const libraryChapters = computed(() => {
+  if (activeTab.value === 'reading') {
+    return [];
+  }
+  return navigation.chapters[activeTab.value] ?? [];
+});
+
+const activeTabLabel = computed(() => (
+  TABS.find((tab) => tab.key === activeTab.value)?.label ?? ''
+));
+
+const overall = computed(() => statsFor(
+  [...new Set(navigation.readingOrder.flatMap((entry) => entry.keys))],
+));
+
+const resumeKey = computed(() => progress.lastStory);
+const resumeRecord = computed(() => (
+  resumeKey.value ? progress.stories[resumeKey.value] : undefined
+));
+const resumeEntry = computed(() => (
+  resumeKey.value ? navigation.getEntry(resumeKey.value) : undefined
+));
+const canResume = computed(() => (
+  resumeRecord.value?.status === 'reading' && !!resumeRecord.value.save && !!resumeEntry.value
+));
+
+function stripHtml(html: string) {
+  const div = document.createElement('div');
+  div.innerHTML = html;
+  return div.textContent ?? '';
+}
+
+const resumePreview = computed(() => {
+  const text = resumeRecord.value?.snapshot?.text;
+  return text ? stripHtml(text) : '';
+});
+
+function pad(n: number) {
+  return String(n).padStart(2, '0');
+}
+
+function percent(keys: string[]) {
+  const stats = statsFor(keys);
+  return stats.total === 0 ? 0 : Math.round((stats.read / stats.total) * 100);
+}
+
+function allRead(keys: string[]) {
+  const stats = statsFor(keys);
+  return stats.total > 0 && stats.read === stats.total;
+}
+
+function toggleRead(keys: string[]) {
+  if (keys.length > 0) {
+    setStoriesRead(keys, !allRead(keys));
+  }
+}
+
+function openKeys(keys: string[]) {
+  const key = keys.find((k) => !isStoryRead(k)) ?? keys[0];
+  if (key) {
+    emit('select', key);
+  }
+}
+
+function openEntry(entry: ResolvedReadingEntry) {
+  const chapter = entry.chapters[0];
+  const ep = chapter ? navigation.epForChapter(chapter) : undefined;
+  if (ep) {
+    emit('open-map', ep);
+    return;
+  }
+  openKeys(entry.keys);
+}
+
+function openChapter(chapter: Chapter) {
+  const ep = navigation.epForChapter(chapter);
+  if (ep) {
+    emit('open-map', ep);
+    return;
+  }
+  const entries = navigation.entriesForChapter(chapter);
+  const entry = entries.find((e) => !isStoryRead(e.key)) ?? entries[0];
+  if (entry) {
+    emit('select', entry.key);
+  }
+}
+
+function coverOfChapters(chapters: Chapter[]) {
+  return coverForChapters(chapters);
+}
+
+function coverOfChapter(chapter: Chapter) {
+  return coverForChapter(chapter);
+}
+
+function scrollTo(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function resume() {
+  if (resumeKey.value) {
+    emit('select', resumeKey.value);
+  }
+}
+</script>
+
+<template>
+  <div class="reading-home">
+    <header class="reading-topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-mark">GF</span>
+          <div>
+            <h1>{{ READING_ORDER_TITLE }}</h1>
+            <p>
+              Story archive
+              <span v-if="overall.total > 0">
+                &middot; {{ overall.read }} / {{ overall.total }} scenes read
+              </span>
+            </p>
+          </div>
+        </div>
+        <button class="reading-library" @click="emit('open-menu')">Story library</button>
+      </div>
+      <nav class="topbar-tabs">
+        <button v-for="tab in TABS" :key="tab.key" class="tab"
+          :class="{ active: activeTab === tab.key }" @click="activeTab = tab.key">
+          {{ tab.label }}
+        </button>
+      </nav>
+    </header>
+
+    <div v-if="activeTab === 'reading'" class="reading-body">
+      <nav class="reading-nav">
+        <button v-if="canResume" class="nav-item" @click="scrollTo('reading-continue')">
+          00 Continue
+        </button>
+        <button v-for="(saga, i) in sagas" :key="saga.name" class="nav-item"
+          @click="scrollTo(`reading-saga-${i}`)">
+          {{ pad(i + 1) }} {{ saga.name }}
+        </button>
+      </nav>
+
+      <main class="reading-main">
+        <section v-if="canResume" id="reading-continue" class="reading-resume">
+          <div class="resume-info">
+            <span class="resume-label">Continue reading</span>
+            <h3>{{ resumeEntry?.title }}</h3>
+            <p v-if="resumePreview" class="resume-text">{{ resumePreview }}</p>
+          </div>
+          <button class="primary" @click="resume">
+            <play-circle-filled class="resume-icon" />
+            Resume
+          </button>
+        </section>
+
+        <section v-for="(saga, sagaIndex) in sagas" :key="saga.name"
+          :id="`reading-saga-${sagaIndex}`" class="reading-saga">
+          <header class="saga-heading">
+            <span class="saga-index">{{ pad(sagaIndex + 1) }}</span>
+            <div class="saga-titles">
+              <span class="saga-kicker">Arc {{ sagaIndex + 1 }}</span>
+              <h2>{{ saga.name }}</h2>
+            </div>
+            <span class="saga-count">{{ saga.entries.length }} entries</span>
+          </header>
+          <div class="timeline">
+            <story-card v-for="entry in saga.entries" :key="entry.index"
+              :kicker="entry.chapters.length > 0 ? readingEntryKicker(entry) : 'Not available yet'"
+              :title="readingEntryTitle(entry)"
+              :cover="coverOfChapters(entry.chapters)"
+              :cover-crop="entry.chapters[0] ? cropForChapter(entry.chapters[0]) : undefined"
+              :percent="percent(entry.keys)"
+              :read-count="statsFor(entry.keys).read"
+              :total="statsFor(entry.keys).total"
+              :read="allRead(entry.keys)"
+              :disabled="entry.chapters.length === 0"
+              @open="openEntry(entry)"
+              @toggle-read="toggleRead(entry.keys)">
+            </story-card>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div v-else class="library-body">
+      <header class="library-heading">
+        <span class="library-kicker">Library</span>
+        <h2>{{ activeTabLabel }}</h2>
+        <p>{{ libraryChapters.length }} chapters</p>
+      </header>
+      <div class="timeline side-timeline library-timeline">
+        <story-card v-for="chapter in libraryChapters" :key="chapter.name"
+          variant="side"
+          :kicker="chapterCardKicker(chapter, activeTab as ChapterType)"
+          :title="chapterCardTitle(chapter, activeTab as ChapterType)"
+          :subtitle="`${navigation.chapterKeys(chapter).length} scenes`"
+          :cover="coverOfChapter(chapter)"
+          :cover-crop="cropForChapter(chapter)"
+          :percent="percent(navigation.chapterKeys(chapter))"
+          :read-count="statsFor(navigation.chapterKeys(chapter)).read"
+          :total="statsFor(navigation.chapterKeys(chapter)).total"
+          :read="allRead(navigation.chapterKeys(chapter))"
+          @open="openChapter(chapter)"
+          @toggle-read="toggleRead(navigation.chapterKeys(chapter))">
+        </story-card>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.reading-home {
+  height: 100vh;
+  overflow-y: auto;
+  background: #0b0b0d;
+  color: #e8e8ea;
+  font-family: 'Noto Sans SC', sans-serif;
+}
+.reading-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding: 0.8em clamp(1em, 4vw, 3em) 0;
+  background: #0b0b0dee;
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #ffffff12;
+}
+.topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+.brand-mark {
+  width: 2.2em;
+  height: 2.2em;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fdb300;
+  color: #fdb300;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+.reading-topbar h1 {
+  margin: 0;
+  font-size: 1.2em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.reading-topbar p {
+  margin: 0;
+  font-size: 0.72em;
+  color: #ffffff77;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.reading-library {
+  background: none;
+  color: #e8e8ea;
+  border: 1px solid #fdb300c0;
+  padding: 0.45em 0.8em;
+  font-size: 0.85em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.reading-library:hover {
+  background: #fdb30022;
+}
+.topbar-tabs {
+  display: flex;
+  gap: 1.3em;
+  margin-top: 0.8em;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.topbar-tabs::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  flex: none;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: #ffffff88;
+  padding: 0.35em 0;
+  font-size: 0.8em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tab:hover {
+  color: #fff;
+}
+.tab.active {
+  color: #fdb300;
+  border-bottom-color: #fdb300;
+}
+.reading-body {
+  display: flex;
+  gap: 2em;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5em clamp(1em, 3vw, 2em) 5em;
+}
+.reading-nav {
+  position: sticky;
+  top: 130px;
+  align-self: flex-start;
+  width: 220px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+}
+.nav-item {
+  text-align: left;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  color: #ffffff99;
+  padding: 0.45em 0.7em;
+  font-size: 0.78em;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.nav-item:hover {
+  color: #fff;
+  background: #ffffff08;
+  border-left-color: #fdb300;
+}
+.reading-main {
+  flex: 1;
+  min-width: 0;
+}
+.reading-resume {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 1em 1.2em;
+  margin-bottom: 2em;
+  border: 1px solid #fdb30080;
+  background: linear-gradient(90deg, #fdb30012, transparent 60%);
+}
+.reading-resume h3 {
+  margin: 0.1em 0 0.2em;
+  font-weight: 500;
+}
+.resume-label {
+  font-size: 0.75em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fdb300;
+}
+.resume-text {
+  margin: 0;
+  opacity: 0.7;
+  font-size: 0.88em;
+  max-height: 3em;
+  overflow: hidden;
+}
+.reading-resume .primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  background: #fdb300;
+  color: #111;
+  border: none;
+  padding: 0.55em 1em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.resume-icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+.saga-heading {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.9em;
+  margin: 3em 0 1.2em;
+  padding-top: 1em;
+  border-top: 1px solid #ffffff22;
+  scroll-margin-top: 130px;
+}
+.reading-saga:first-of-type .saga-heading {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+.saga-index {
+  font-size: 2.6em;
+  line-height: 0.85;
+  color: #ffffff2e;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.saga-titles {
+  flex: 1;
+}
+.saga-kicker {
+  display: block;
+  color: #fdb300;
+  font-size: 0.7em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.2em;
+}
+.saga-heading h2 {
+  margin: 0;
+  font-size: 1.4em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.saga-count {
+  color: #ffffff55;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-bottom: 0.2em;
+}
+.timeline {
+  position: relative;
+  padding: 0.4em 0 0.4em 2.4em;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.55em;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #fdb300;
+  opacity: 0.75;
+}
+.side-timeline::before {
+  background: repeating-linear-gradient(to bottom, #6fb3e0 0 6px, transparent 6px 12px);
+  opacity: 0.6;
+}
+.library-body {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2em clamp(1em, 4vw, 3em) 5em;
+}
+.library-heading {
+  margin-bottom: 1.2em;
+}
+.library-kicker {
+  color: #6fb3e0;
+  font-size: 0.7em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.library-heading h2 {
+  margin: 0.1em 0;
+  font-size: 1.6em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.library-heading p {
+  margin: 0;
+  color: #ffffff66;
+  font-size: 0.8em;
+}
+@media (max-width: 900px) {
+  .reading-body {
+    display: block;
+  }
+  .reading-nav {
+    position: static;
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 1em;
+  }
+  .nav-item {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    font-size: 0.72em;
+  }
+  .reading-topbar p {
+    display: none;
+  }
+  .saga-count {
+    display: none;
+  }
+}
+</style>

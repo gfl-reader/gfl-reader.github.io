@@ -1,0 +1,56 @@
+import type { Chapter } from '../types/assets';
+
+import jsonIopCovers from '../data/iop-covers.json';
+import jsonCoverCrops from '../data/cover-crops.json';
+import jsonCoverChoices from '../data/cover-choices.json';
+
+export interface CoverCrop {
+  /** Horizontal object position, 0-100. */
+  x: number;
+  /** Vertical object position, 0-100. */
+  y: number;
+  /** Scale above 1 zooms into the cover. */
+  zoom: number;
+}
+
+const iopCovers = jsonIopCovers as Record<string, string>;
+export const savedCoverCrops = jsonCoverCrops as Record<string, CoverCrop>;
+export const savedCoverChoices = jsonCoverChoices as Record<string, string>;
+
+const coverModules = import.meta.glob('../assets/chapter-images.json', { eager: true });
+function readGeneratedCovers(): Record<string, string> {
+  const first = Object.values(coverModules)[0] as
+    | Record<string, string>
+    | undefined;
+  if (!first) {
+    return {};
+  }
+  const wrapped = (first as { default?: unknown }).default;
+  if (wrapped && typeof wrapped === 'object') {
+    return wrapped as Record<string, string>;
+  }
+  return first;
+}
+const generatedCovers = readGeneratedCovers();
+
+/**
+ * The best cover for a chapter: an official promotional image when available,
+ * otherwise the first background used by the chapter's stories.
+ */
+export function coverForChapter(chapter: Chapter): string | undefined {
+  return savedCoverChoices[chapter.name]
+    ?? iopCovers[chapter.name]
+    ?? generatedCovers[chapter.name];
+}
+
+export function coverForChapters(chapters: Chapter[]): string | undefined {
+  return chapters.map(coverForChapter).find(Boolean);
+}
+
+export function cropForChapter(chapter: Chapter): CoverCrop | undefined {
+  return savedCoverCrops[chapter.name];
+}
+
+export function hasPromotionalCover(chapter: Chapter): boolean {
+  return iopCovers[chapter.name] !== undefined;
+}

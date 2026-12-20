@@ -1,0 +1,475 @@
+<script setup lang="ts">
+import {
+  computed, reactive, ref, watch,
+} from 'vue';
+import { ContentCopyFilled, DeleteFilled, DownloadFilled } from '@vicons/material';
+
+import type { Chapter, ChapterType } from '../../types/assets';
+import { CHAPTER_TYPE_ORDER, navigation } from '../../story/navigation';
+import {
+  coverForChapter, hasPromotionalCover, savedCoverChoices, savedCoverCrops,
+  type CoverCrop,
+} from '../../story/covers';
+import { chapterCardKicker, chapterCardTitle } from '../../story/display';
+
+interface Candidate {
+  url: string;
+  count: number;
+  cg: boolean;
+}
+
+const candidateModules = import.meta.glob(
+  '../../data/chapter-cover-candidates.json',
+  { eager: true },
+);
+function readCandidates(): Record<string, Candidate[]> {
+  const first = Object.values(candidateModules)[0] as
+    | Record<string, Candidate[]>
+    | undefined;
+  if (!first) {
+    return {};
+  }
+  const wrapped = (first as { default?: unknown }).default;
+  if (wrapped && typeof wrapped === 'object') {
+    return wrapped as Record<string, Candidate[]>;
+  }
+  return first;
+}
+const candidates = readCandidates();
+
+interface Draft {
+  choices: Record<string, string>;
+  crops: Record<string, CoverCrop>;
+}
+const DRAFT_KEY = 'cover-audit-draft';
+function readDraft(): Partial<Draft> {
+  try {
+    return JSON.parse(localStorage.getItem(DRAFT_KEY) ?? '{}') as Partial<Draft>;
+  } catch {
+    return {};
+  }
+}
+const draft = readDraft();
+const choices = reactive<Record<string, string>>({
+  ...savedCoverChoices,
+  ...draft.choices,
+});
+const crops = reactive<Record<string, CoverCrop>>({
+  ...savedCoverCrops,
+  ...draft.crops,
+});
+
+watch([choices, crops], () => {
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ choices, crops }));
+  } catch {
+    // Draft is a convenience; ignore quota errors.
+  }
+}, { deep: true });
+
+const filter = ref('');
+const onlyMissing = ref(true);
+const copied = ref(false);
+
+const allChapters = computed(() => CHAPTER_TYPE_ORDER.flatMap(
+  (type) => (navigation.chapters[type] ?? []).map((chapter) => ({ type, chapter })),
+));
+
+const rows = computed(() => allChapters.value.filter(({ chapter }) => {
+  if (onlyMissing.value && hasPromotionalCover(chapter)) {
+    return false;
+  }
+  if ((candidates[chapter.name]?.length ?? 0) === 0
+    && coverForChapter(chapter) === undefined) {
+    return false;
+  }
+  const search = filter.value.trim().toLowerCase();
+  return search === '' || chapter.name.toLowerCase().includes(search);
+}));
+
+function effectiveCover(chapter: Chapter): string | undefined {
+  return choices[chapter.name] ?? coverForChapter(chapter);
+}
+
+function candidateList(chapter: Chapter): Candidate[] {
+  const list = candidates[chapter.name] ?? [];
+  const current = effectiveCover(chapter);
+  if (current && !list.some((candidate) => candidate.url === current)) {
+    return [{ url: current, count: 0, cg: false }, ...list];
+  }
+  return list;
+}
+
+function getCrop(name: string): CoverCrop {
+  return crops[name] ?? { x: 50, y: 50, zoom: 1 };
+}
+
+function setCrop(name: string, field: keyof CoverCrop, value: number) {
+  crops[name] = { ...getCrop(name), [field]: value };
+}
+
+function onRange(name: string, field: keyof CoverCrop, event: Event) {
+  setCrop(name, field, Number((event.target as HTMLInputElement).value));
+}
+
+function previewStyle(chapter: Chapter) {
+  const crop = getCrop(chapter.name);
+  return {
+    objectPosition: `${crop.x}% ${crop.y}%`,
+    transform: `scale(${crop.zoom})`,
+    transformOrigin: `${crop.x}% ${crop.y}%`,
+  };
+}
+
+function selectCandidate(chapter: Chapter, url: string) {
+  choices[chapter.name] = url;
+}
+
+function resetChapter(name: string) {
+  delete choices[name];
+  delete crops[name];
+}
+
+function resetAll() {
+  Object.keys(choices).forEach((key) => delete choices[key]);
+  Object.keys(crops).forEach((key) => delete crops[key]);
+}
+
+function chapterTypeLabel(type: ChapterType) {
+  return type;
+}
+
+const exportJson = computed(() => JSON.stringify({
+  choices,
+  crops,
+}, null, 2));
+
+async function copy() {
+  try {
+    await navigator.clipboard.writeText(exportJson.value);
+    copied.value = true;
+    setTimeout(() => { copied.value = false; }, 1500);
+  } catch {
+    // Clipboard may be unavailable without HTTPS.
+  }
+}
+
+function download() {
+  const blob = new Blob([exportJson.value], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'cover-audit.json';
+  link.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+
+<template>
+  <div class="audit">
+    <header class="audit-toolbar">
+      <div class="audit-title">
+        <h1>Cover audit</h1>
+        <p>{{ rows.length }} chapters</p>
+      </div>
+      <input v-model="filter" class="audit-search" placeholder="Filter chapters" />
+      <label class="audit-check">
+        <input v-model="onlyMissing" type="checkbox" />
+        Without promotional cover
+      </label>
+      <button class="audit-button" @click="copy">
+        <content-copy-filled />
+        {{ copied ? 'Copied' : 'Copy JSON' }}
+      </button>
+      <button class="audit-button" @click="download">
+        <download-filled />
+        Download JSON
+      </button>
+      <button class="audit-button danger" @click="resetAll">
+        <delete-filled />
+        Reset all
+      </button>
+    </header>
+
+    <main class="audit-list">
+      <section v-for="row in rows" :key="row.chapter.name" class="audit-chapter">
+        <header class="audit-chapter-head">
+          <div>
+            <span class="audit-kicker">
+              {{ chapterCardKicker(row.chapter, row.type) || chapterTypeLabel(row.type) }}
+            </span>
+            <h2>{{ chapterCardTitle(row.chapter, row.type) }}</h2>
+            <p>
+              {{ row.chapter.name }}
+              &middot; {{ candidates[row.chapter.name]?.length ?? 0 }} candidates
+            </p>
+          </div>
+          <button class="audit-button small" @click="resetChapter(row.chapter.name)">
+            Reset
+          </button>
+        </header>
+
+        <div class="audit-preview-wrap">
+          <div class="audit-preview">
+            <img v-if="effectiveCover(row.chapter)"
+              :src="effectiveCover(row.chapter)" :style="previewStyle(row.chapter)" />
+            <div class="audit-preview-shade"></div>
+            <div class="audit-preview-text">
+              <span>{{ chapterCardKicker(row.chapter, row.type) }}</span>
+              <strong>{{ chapterCardTitle(row.chapter, row.type) }}</strong>
+            </div>
+          </div>
+          <div class="audit-controls">
+            <label>
+              X
+              <input type="range" min="0" max="100"
+                :value="getCrop(row.chapter.name).x"
+                @input="onRange(row.chapter.name, 'x', $event)" />
+              <span>{{ Math.round(getCrop(row.chapter.name).x) }}</span>
+            </label>
+            <label>
+              Y
+              <input type="range" min="0" max="100"
+                :value="getCrop(row.chapter.name).y"
+                @input="onRange(row.chapter.name, 'y', $event)" />
+              <span>{{ Math.round(getCrop(row.chapter.name).y) }}</span>
+            </label>
+            <label>
+              Zoom
+              <input type="range" min="1" max="3" step="0.05"
+                :value="getCrop(row.chapter.name).zoom"
+                @input="onRange(row.chapter.name, 'zoom', $event)" />
+              <span>{{ getCrop(row.chapter.name).zoom.toFixed(2) }}</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="audit-candidates">
+          <button v-for="candidate in candidateList(row.chapter)"
+            :key="candidate.url" class="audit-candidate"
+            :class="{ selected: effectiveCover(row.chapter) === candidate.url }"
+            :title="candidate.url" @click="selectCandidate(row.chapter, candidate.url)">
+            <img :src="candidate.url" loading="lazy" alt="" />
+            <span class="candidate-tag">
+              {{ candidate.cg ? 'CG' : 'BG' }}
+              <template v-if="candidate.count > 0">x{{ candidate.count }}</template>
+            </span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+</template>
+
+<style scoped>
+.audit {
+  min-height: 100vh;
+  background: #0b0b0d;
+  color: #e8e8ea;
+  font-family: 'Noto Sans SC', sans-serif;
+  padding-bottom: 4em;
+}
+.audit-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7em;
+  padding: 0.8em clamp(1em, 3vw, 2em);
+  background: #0b0b0df2;
+  border-bottom: 1px solid #ffffff14;
+}
+.audit-title h1 {
+  margin: 0;
+  font-size: 1.15em;
+  font-weight: 500;
+}
+.audit-title p {
+  margin: 0;
+  font-size: 0.72em;
+  color: #ffffff66;
+}
+.audit-search {
+  background: #16161a;
+  border: 1px solid #ffffff22;
+  color: inherit;
+  padding: 0.4em 0.6em;
+  min-width: 14em;
+}
+.audit-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 0.8em;
+  color: #ffffffaa;
+}
+.audit-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  background: none;
+  border: 1px solid #fdb300aa;
+  color: #fdb300;
+  padding: 0.35em 0.6em;
+  font-size: 0.8em;
+  cursor: pointer;
+}
+.audit-button:hover {
+  background: #fdb3001a;
+}
+.audit-button.small {
+  padding: 0.2em 0.5em;
+  font-size: 0.72em;
+}
+.audit-button.danger {
+  border-color: #ffffff33;
+  color: #ffffff88;
+}
+.audit-button svg {
+  width: 1em;
+  height: 1em;
+}
+.audit-list {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.2em clamp(1em, 3vw, 2em);
+}
+.audit-chapter {
+  margin-bottom: 2em;
+  padding-bottom: 1.2em;
+  border-bottom: 1px solid #ffffff12;
+}
+.audit-chapter-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1em;
+  margin-bottom: 0.6em;
+}
+.audit-kicker {
+  color: #fdb300;
+  font-size: 0.68em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.audit-chapter-head h2 {
+  margin: 0.1em 0;
+  font-size: 1.2em;
+  font-weight: 600;
+}
+.audit-chapter-head p {
+  margin: 0;
+  font-size: 0.75em;
+  color: #ffffff66;
+}
+.audit-preview-wrap {
+  display: flex;
+  gap: 1em;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.audit-preview {
+  position: relative;
+  flex: 1 1 480px;
+  min-width: 300px;
+  height: 118px;
+  overflow: hidden;
+  border: 1px solid #ffffff1a;
+  background: #121216;
+}
+.audit-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.audit-preview-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b0b0df2 0%, #0b0b0dcc 40%, #0b0b0d33 100%);
+}
+.audit-preview-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 1.2em;
+  pointer-events: none;
+}
+.audit-preview-text span {
+  color: #fdb300;
+  font-size: 0.68em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.audit-preview-text strong {
+  font-size: 1.6em;
+  line-height: 1.1;
+}
+.audit-controls {
+  flex: 0 1 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35em;
+}
+.audit-controls label {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.75em;
+  color: #ffffffaa;
+}
+.audit-controls input[type="range"] {
+  flex: 1;
+  accent-color: #fdb300;
+}
+.audit-controls label > span {
+  width: 3em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.audit-candidates {
+  display: flex;
+  gap: 0.4em;
+  margin-top: 0.7em;
+  overflow-x: auto;
+  padding-bottom: 0.3em;
+}
+.audit-candidate {
+  position: relative;
+  flex: none;
+  width: 128px;
+  height: 64px;
+  padding: 0;
+  border: 1px solid #ffffff1a;
+  background: #121216;
+  cursor: pointer;
+  overflow: hidden;
+}
+.audit-candidate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+.audit-candidate:hover {
+  border-color: #fdb30088;
+}
+.audit-candidate.selected {
+  border-color: #fdb300;
+  box-shadow: 0 0 0 1px #fdb300;
+}
+.candidate-tag {
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  background: #000a;
+  color: #fdb300;
+  font-size: 0.62em;
+  padding: 0.1em 0.35em;
+  letter-spacing: 0.05em;
+}
+</style>

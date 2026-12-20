@@ -9,19 +9,23 @@ import {
   type MenuInst,
 } from 'naive-ui';
 import {
-  onMounted, ref, watch,
+  computed, onMounted, ref, watch,
 } from 'vue';
 
 import StoryList from './StoryList.vue';
+import ReadingOrderView from './ReadingOrderView.vue';
 import StoryTeller from '../viewer/StoryTeller.vue';
 import { compileMarkdown } from '../../story/compiler';
 import {
   STORY_PATH_PREFIX,
 } from '../../types/assets';
+import { navigation } from '../../story/navigation';
+import { isStoryRead } from '../../story/progress';
 
 const chunk = ref('');
 const html = ref('');
 const loading = ref(false);
+const showHome = ref(true);
 async function switchStory(path: string) {
   loading.value = true;
   try {
@@ -52,6 +56,7 @@ const showMenu = ref(false);
 
 const value = ref('');
 const menu = ref<MenuInst>();
+const storyList = ref<InstanceType<typeof StoryList>>();
 watch(() => value.value, (file) => {
   menu.value?.showOption(file);
   const url = new URL(window.location.toString());
@@ -60,14 +65,74 @@ watch(() => value.value, (file) => {
     window.history.pushState({}, '', url);
   }
   showMenu.value = false;
+  showHome.value = false;
   switchStory(`${STORY_PATH_PREFIX}${file}`);
 });
+
+function openStory(key: string) {
+  if (key === '') {
+    return;
+  }
+  showHome.value = false;
+  if (value.value === key) {
+    switchStory(`${STORY_PATH_PREFIX}${key}`);
+    return;
+  }
+  value.value = key;
+}
+
+function openMapForEp(ep: string) {
+  if (ep === '') {
+    return;
+  }
+  storyList.value?.openMap(ep);
+}
+
+function openMap() {
+  const entry = value.value !== '' ? navigation.getEntry(value.value) : undefined;
+  const ep = entry ? navigation.epForChapter(entry.chapter) ?? '' : '';
+  openMapForEp(ep);
+}
+
+const currentEntry = computed(() => (
+  value.value !== '' ? navigation.getEntry(value.value) : undefined
+));
+const chapterComplete = computed(() => {
+  const entry = currentEntry.value;
+  return entry
+    ? navigation.unreadInChapter(entry.chapter, isStoryRead).length === 0
+    : false;
+});
+const nextSuggestion = computed(() => {
+  if (value.value === '') {
+    return undefined;
+  }
+  const next = navigation.findNextUnread(value.value, isStoryRead);
+  if (!next) {
+    return undefined;
+  }
+  return {
+    key: next.key,
+    title: next.title,
+    kind: chapterComplete.value ? 'chapter' as const : 'continue' as const,
+  };
+});
+const branchChoices = computed(() => {
+  if (value.value === '') {
+    return [];
+  }
+  return navigation.graphSuccessors(value.value)
+    .filter((entry) => !isStoryRead(entry.key))
+    .map((entry) => ({ key: entry.key, title: entry.title }));
+});
+const storyTitle = computed(() => currentEntry.value?.title ?? value.value);
 
 function updateFromLocation() {
   const search = new URLSearchParams(window.location.search);
   const story = search.get('story');
   if (story && story !== '') {
     value.value = story;
+    showHome.value = false;
   }
 }
 
@@ -94,7 +159,8 @@ const showText = ref(false);
         placement="left" display-directive="show"
       >
         <n-drawer-content title="Story Selection" :native-scrollbar="false">
-          <story-list v-model:value="value" set-title-when-selected />
+          <story-list ref="storyList" v-model:value="value" set-title-when-selected />
+          <button class="script-button" @click="showText = true">View script</button>
           <slot name="footer" id="footer">
             <p>
               Welcome to the story reader for a video game <a href="https://gf.sunborngame.com/" target="_blank">Girls' Frontline</a> (referred as Dolls' Frontline in some regions) developed by MICA Team. This is fanmade project, and is in no way affiliated with MICA Team.
@@ -126,9 +192,18 @@ const showText = ref(false);
           </slot>
         </n-drawer-content>
       </n-drawer>
-      <story-teller
-        menu-button text-button
-        @menu="showMenu = true" @text="showText = true"
+      <reading-order-view v-if="showHome"
+        @select="openStory" @open-menu="showMenu = true" @open-map="openMapForEp">
+      </reading-order-view>
+      <story-teller v-else
+        menu-button home-button navigation-enabled
+        :story-key="value"
+        :story-title="storyTitle"
+        :next-suggestion="nextSuggestion"
+        :branch-choices="branchChoices"
+        :chapter-complete="chapterComplete"
+        @menu="showMenu = true" @home="showHome = true"
+        @navigate="openStory" @open-map="openMap"
         :chunk="chunk"
         :loading="loading"
       >
@@ -149,6 +224,21 @@ const showText = ref(false);
   height: 100vh;
 }
 
+.n-drawer {
+  background-color: #0b0b0d !important;
+}
+
+.n-drawer .n-drawer-header {
+  border-bottom: 1px solid #ffffff12;
+}
+
+.n-drawer .n-drawer-header__main {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.9em;
+  color: #fdb300;
+}
+
 .story-heading {
   font-weight: bold;
   margin-right: 1em;
@@ -160,6 +250,21 @@ const showText = ref(false);
 
 .plain-text {
   max-width: 90vw;
+}
+
+.script-button {
+  margin-top: 0.5em;
+  background: none;
+  border: 1px solid #ffffff33;
+  color: #ddd;
+  padding: 0.3em 0.6em;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+
+.script-button:hover {
+  border-color: #63e2b7;
+  color: #63e2b7;
 }
 
 .plain-text .directive.audio::before {
