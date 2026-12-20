@@ -1,14 +1,20 @@
-name: Build Documentation
+name: Build and deploy
 
 on:
   workflow_dispatch:
   push:
+    branches: [main]
+  pull_request:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  documentation:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -120,18 +126,45 @@ jobs:
       - name: Setup PNPM
         uses: pnpm/action-setup@v4
         with:
-          version: 9.4.0
+          version: 10
           run_install: false
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
       - name: Setup PNPM Workspace
-        run: |
-          pnpm install
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint:check
+      - name: Type check
+        run: pnpm type-check
+      - name: Unit tests
+        run: pnpm exec vitest run
       - name: Build Site
         run: |
+          pnpm build-covers
+          pnpm build-cover-candidates
           pnpm build-index
           pnpm build
-      - name: Publish to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=gfstory
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
