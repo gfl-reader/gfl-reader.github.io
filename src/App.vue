@@ -7,7 +7,7 @@ import {
   NLayout, NLayoutContent, NLayoutSider,
   NNotificationProvider,
 } from 'naive-ui';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 
 import LineList from './components/lines/LineList.vue';
 import StoryTeller from './components/viewer/StoryTeller.vue';
@@ -16,6 +16,7 @@ import {
 } from './types/lines';
 import { compileMarkdown, linesToMarkdown } from './story/compiler';
 import { db } from './db/media';
+import { storage } from './db/storage';
 
 const chunk = ref('');
 
@@ -27,6 +28,12 @@ function loadStorageOrDefault(): GfStory {
       return parsed as GfStory;
     }
   }
+  // The durable store keeps a synchronous localStorage mirror, so a draft
+  // survives even when the original key was cleared.
+  const durable = storage.getCached<GfStory>('editor-story');
+  if (durable) {
+    return durable;
+  }
   return {
     characters: [],
     lines: [defaultLine()],
@@ -34,6 +41,17 @@ function loadStorageOrDefault(): GfStory {
 }
 const story = loadStorageOrDefault();
 initUniqueId(story);
+
+let durableSaveTimer: ReturnType<typeof setTimeout> | undefined;
+function saveDurably() {
+  if (durableSaveTimer) {
+    clearTimeout(durableSaveTimer);
+  }
+  durableSaveTimer = setTimeout(() => {
+    durableSaveTimer = undefined;
+    storage.set('editor-story', story).catch(() => { /* storage unavailable */ });
+  }, 1000);
+}
 
 async function updateStory(s: GfStory) {
   /*
@@ -44,7 +62,24 @@ async function updateStory(s: GfStory) {
   story.lines = s.lines;
   chunk.value = await compileMarkdown(await linesToMarkdown(story));
   localStorage.setItem('story', JSON.stringify(story));
+  saveDurably();
 }
+
+// Restore the draft from IndexedDB when localStorage was cleared or evicted.
+const draftKey = ref(0);
+onMounted(async () => {
+  if (localStorage.getItem('story')) {
+    return;
+  }
+  const saved = await storage.get<GfStory>('editor-story');
+  if (saved && !localStorage.getItem('story')) {
+    story.characters = saved.characters;
+    story.lines = saved.lines;
+    initUniqueId(story);
+    localStorage.setItem('story', JSON.stringify(story));
+    draftKey.value += 1;
+  }
+});
 
 async function exportMarkdown() {
   saveAs(new Blob([await linesToMarkdown(story, async (s) => {
@@ -125,7 +160,7 @@ async function exportStory(format: string) {
       <n-notification-provider>
         <n-layout has-sider sider-placement="right" style="height: 100vh">
           <n-layout-content>
-            <line-list :modelValue="story"
+            <line-list :key="draftKey" :modelValue="story"
               @update:modelValue="updateStory"
               @export="exportStory"
             >

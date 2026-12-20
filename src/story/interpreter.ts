@@ -1,6 +1,7 @@
 import { StoryRunner } from '@brocatel/mdc';
 
 import type { Character, CharacterSprite } from '../types/character';
+import { isAudioResource, preloadAudioResources } from './audio';
 
 export type Tags = {
   classes?: string,
@@ -92,11 +93,16 @@ export class StoryInterpreter {
 
   async preloadResources() {
     this.preloadedImages = {};
+    // Audio used to be loaded as an Image, which wasted a request per file and
+    // competed with the real playback. Warm the audio cache separately.
+    const audio = this.resources.filter(isAudioResource);
+    const pictures = this.resources.filter((s) => !isAudioResource(s));
+    preloadAudioResources(audio);
     const images = this.characters.flatMap((c) => c.sprites.map(
       (s) => fetchSpriteImage(c.name, s),
     ));
     this.preloadedImages = Object.fromEntries(await Promise.all(images.concat(
-      this.resources.map((s) => fetchSpriteImage(s, {
+      pictures.map((s) => fetchSpriteImage(s, {
         name: '',
         url: s,
         center: [0, 0],
@@ -112,5 +118,15 @@ export class StoryInterpreter {
     }
     const line = this.story.next(option);
     return line;
+  }
+
+  /** Serializes the interpreter position so it can be restored later. */
+  saveState(): string {
+    return this.story.save();
+  }
+
+  /** Restores a state produced by saveState(). Throws if it is incompatible. */
+  loadState(state: string) {
+    this.story.load(state);
   }
 }

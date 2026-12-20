@@ -34,17 +34,28 @@ const props = defineProps<{
   popCharAnimationInterval?: number,
 
   loading?: boolean,
+  hideText?: boolean,
+  resizable?: boolean,
 
   history?: HistoryLine[];
 }>();
 const textBox = ref<HTMLDivElement>();
 const textAnimating = ref(false);
+const animatedText = ref<InstanceType<typeof AnimatedText>>();
+
+/** Renders text immediately, without the pop-char animation (used on resume). */
+function showTextInstant(html: string) {
+  animatedText.value?.showInstant(html);
+}
+defineExpose({ showTextInstant });
 
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{
   (event: 'click'): void,
   (event: 'choose', option: number): void,
   (event: 'animation-finished'): void,
+  (event: 'update:textHeight', value: number): void,
+  (event: 'reset:textHeight'): void,
 }>();
 watch(() => textAnimating.value, (animating) => {
   if (!animating) {
@@ -56,6 +67,24 @@ let clickY = 0;
 function setDownPosition(event: MouseEvent) {
   clickX = event.clientX;
   clickY = event.clientY;
+  const target = event.target as HTMLElement;
+  if (target.closest?.('.text')) {
+    return;
+  }
+  const { nodeName: tag } = target;
+  if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'TEXTAREA'
+    || tag === 'A' || tag === 'SELECT') {
+    return;
+  }
+  // Pressing anywhere outside the text itself must not start a selection.
+  event.preventDefault();
+}
+function preventSelectionOutsideText(event: Event) {
+  const { target } = event;
+  if (target instanceof Element && target.closest('.text')) {
+    return;
+  }
+  event.preventDefault();
 }
 function next() {
   if (textAnimating.value) {
@@ -81,6 +110,33 @@ function computeCenter(i: number) {
   const div = backgroundSpace.value!;
   const unit = div.clientWidth / (props.sprites.length + 1);
   return (i + 1) * unit;
+}
+
+const resizing = ref(false);
+let resizeStartY = 0;
+let resizeStartHeight = 0;
+function startResize(event: PointerEvent) {
+  if (!props.resizable || !textBox.value) {
+    return;
+  }
+  resizing.value = true;
+  resizeStartY = event.clientY;
+  resizeStartHeight = textBox.value.clientHeight;
+  (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+  event.preventDefault();
+}
+function moveResize(event: PointerEvent) {
+  if (!resizing.value) {
+    return;
+  }
+  emit('update:textHeight', resizeStartHeight + (resizeStartY - event.clientY));
+}
+function endResize(event: PointerEvent) {
+  if (!resizing.value) {
+    return;
+  }
+  resizing.value = false;
+  (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
 }
 
 onMounted(() => {
@@ -123,6 +179,7 @@ watch(() => props.history, (history) => {
     <div ref="backgroundSpace" class="story"
       @click="emitClick"
       @mousedown="setDownPosition"
+      @selectstart="preventSelectionOutsideText"
     >
       <transition-group name="sprite" tag="div" class="sprites" v-if="backgroundSpace">
         <sprite-image-view
@@ -141,13 +198,19 @@ watch(() => props.history, (history) => {
         >
         </button>
       </div>
-      <div class="dialog">
+      <div class="dialog" v-show="!hideText || history">
+        <div v-if="resizable && !history" class="resize-handle"
+          @pointerdown="startResize" @pointermove="moveResize"
+          @pointerup="endResize" @pointercancel="endResize"
+          @dblclick="emit('reset:textHeight')">
+        </div>
         <div class="narrator-box">
           <div class="narrator" v-html="history ? '' : narratorHtml"></div>
           <div class="narrator-corner"></div>
         </div>
-        <div ref="textBox" class="text" :style="{ height: textHeight }">
-          <animated-text v-show="!history" :html="textHtml" :duration-ms="popCharAnimationInterval"
+        <div ref="textBox" class="text" :class="{ resizing }" :style="{ height: textHeight }">
+          <animated-text ref="animatedText" v-show="!history"
+            :html="textHtml" :duration-ms="popCharAnimationInterval"
             v-model:animating="textAnimating">
           </animated-text>
           <div v-if="history">
@@ -166,6 +229,7 @@ watch(() => props.history, (history) => {
       </div>
     </div>
     <div v-if="loading" class="loading-spinner" v-html="circleSvg" />
+    <slot name="overlay"></slot>
   </div>
 </template>
 
@@ -176,10 +240,12 @@ watch(() => props.history, (history) => {
   position: absolute;
   display: flex;
   flex-direction: row;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   align-content: center;
   z-index: 3;
   margin: 0.5em 1.2em 0.5em 1.2em;
+  max-width: calc(100% - 2.4em);
+  row-gap: 0.5em;
 }
 .story-background .button-slot button {
   color: white;
@@ -239,6 +305,17 @@ watch(() => props.history, (history) => {
   z-index: 2;
 }
 
+.story, .story * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.story .dialog .text, .story .dialog .text * {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
 .sprites {
   --box-border-image-source: v-bind(boxLayerSvgUrl);
 }
@@ -291,7 +368,7 @@ watch(() => props.history, (history) => {
   margin: auto;
   margin-bottom: 2em;
   width: calc(100% - 2em);
-  max-width: 42em;
+  max-width: 64em;
   left: 0;
   right: 0;
 
@@ -326,6 +403,35 @@ watch(() => props.history, (history) => {
   overflow-y: auto;
   height: 5em;
   transition: height 0.2s;
+}
+.dialog .text.resizing {
+  transition: none;
+}
+
+.dialog .resize-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  z-index: 2;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.dialog .resize-handle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 46px;
+  height: 3px;
+  margin-left: -23px;
+  border-radius: 2px;
+  background: #fff4;
+}
+.dialog .resize-handle:hover::after,
+.dialog .resize-handle:active::after {
+  background: #fff9;
 }
 .dialog .text p {
   margin: 0;
@@ -415,3 +521,26 @@ watch(() => props.history, (history) => {
   animation: fade-in 1s linear 0s 1;
 }
 </style>
+
+/* Forced landscape for browsers without the Screen Orientation API (iOS Safari):
+ * the page is rendered at landscape dimensions and rotated when the device is
+ * held in portrait. Rotating the device to landscape removes the rotation. */
+@media (orientation: portrait) {
+  html.force-landscape,
+  html.force-landscape body {
+    overflow: hidden;
+    background: black;
+  }
+  html.force-landscape #app {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vh;
+    height: 100vw;
+    width: 100dvh;
+    height: 100dvw;
+    transform: rotate(90deg) translateY(-100%);
+    transform-origin: top left;
+    overflow: hidden;
+  }
+}

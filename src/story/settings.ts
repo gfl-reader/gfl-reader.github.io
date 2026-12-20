@@ -1,0 +1,53 @@
+import { reactive, watch } from 'vue';
+
+import { storage } from '../db/storage';
+
+const STORAGE_KEY = 'viewer-settings';
+
+export interface ViewerSettings {
+  /** Explicit text box height in pixels; null means the responsive default. */
+  textHeight: number | null;
+  textboxHidden: boolean;
+  /** Force a landscape layout on phones, for browsers without orientation lock. */
+  landscapeLock: boolean;
+  autoSpeed: number;
+}
+
+export const settings = reactive<ViewerSettings>({
+  textHeight: null,
+  textboxHidden: false,
+  landscapeLock: false,
+  autoSpeed: 1,
+});
+
+let loaded = false;
+let saveTimer: ReturnType<typeof setTimeout> | undefined;
+
+function save() {
+  if (saveTimer) {
+    clearTimeout(saveTimer);
+  }
+  saveTimer = setTimeout(() => {
+    saveTimer = undefined;
+    storage.set(STORAGE_KEY, { ...settings })
+      .catch(() => { /* storage may be unavailable */ });
+  }, 250);
+}
+
+watch(settings, () => {
+  if (loaded) {
+    save();
+  }
+}, { deep: true });
+
+export async function loadSettings() {
+  const cached = storage.getCached<Partial<ViewerSettings>>(STORAGE_KEY);
+  if (cached) {
+    Object.assign(settings, cached);
+  }
+  const stored = await storage.get<Partial<ViewerSettings>>(STORAGE_KEY);
+  if (stored) {
+    Object.assign(settings, stored);
+  }
+  loaded = true;
+}

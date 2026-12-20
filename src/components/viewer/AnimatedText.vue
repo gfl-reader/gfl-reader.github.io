@@ -30,11 +30,18 @@ function extractAllTexts(div: HTMLElement) {
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 let currentTexts: ReturnType<typeof extractAllTexts> = [];
+let instantHtml: string | undefined;
 function startAnimation() {
   if (timer) {
     clearTimeout(timer);
     timer = undefined;
   }
+  if (instantHtml !== undefined && instantHtml === props.html) {
+    // showInstant already rendered this exact HTML.
+    instantHtml = undefined;
+    return;
+  }
+  instantHtml = undefined;
   const div = textBox.value;
   if (!div) {
     emit('update:animating', false);
@@ -66,6 +73,26 @@ function startAnimation() {
 
   nextTick(() => requestAnimationFrame(() => popChar(0, 0)));
 }
+
+/**
+ * Shows the given HTML immediately, without the pop-char animation. Used when
+ * restoring a saved position, where the text was already read.
+ */
+function showInstant(html: string) {
+  if (timer) {
+    clearTimeout(timer);
+    timer = undefined;
+  }
+  instantHtml = html;
+  const div = textBox.value;
+  if (div) {
+    div.style.display = '';
+    div.innerHTML = html;
+  }
+  emit('update:animating', false);
+}
+defineExpose({ showInstant });
+
 startAnimation();
 watch(() => props.html, startAnimation);
 watch(() => props.animating, (animating) => {
