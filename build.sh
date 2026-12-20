@@ -52,6 +52,8 @@ mv stories ../public/stories
 echo -e "${h_open}Building site...${h_close}"
 cd ..
 pnpm install
+pnpm build-covers
+pnpm build-cover-candidates
 pnpm build-index
 pnpm build
 

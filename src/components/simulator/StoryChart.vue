@@ -19,6 +19,7 @@ import {
 } from '../../types/assets';
 import { CHAPTER_EDGES, CHAPTER_GROUPS } from './edges';
 import StoryNode from './StoryNode.vue';
+import { getStoryProgress } from '../../story/progress';
 
 import jsonChapterPresets from '../../assets/chapters.json';
 
@@ -35,7 +36,17 @@ interface NodeData {
   label: string;
   type: 'circ' | 'square' | 'star';
   group?: number;
+  status?: 'unread' | 'reading' | 'read';
 }
+
+function readStatus(key: string): NodeData['status'] {
+  const saved = getStoryProgress(key);
+  if (!saved) {
+    return 'unread';
+  }
+  return saved.status === 'read' ? 'read' : 'reading';
+}
+
 const nodes = ref<Node<NodeData>[]>([]);
 const edges = ref<Edge[]>([]);
 const {
@@ -125,7 +136,11 @@ function layout(chapter: string) {
         targetPosition: Position.Left,
         sourcePosition: Position.Right,
         position: { x, y },
-        data: { label, type: successors >= 2 ? 'star' : 'square' },
+        data: {
+          label,
+          type: successors >= 2 ? 'star' : 'square',
+          status: readStatus(id),
+        },
       };
     }).concat(groupMinY.map(([x, y, w, h], i) => ({
       id: `group-${i}`,

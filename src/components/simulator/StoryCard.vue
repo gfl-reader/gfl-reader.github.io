@@ -1,0 +1,217 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import { CheckCircleFilled, CircleOutlined } from '@vicons/material';
+
+import type { CoverCrop } from '../../story/covers';
+
+const props = defineProps<{
+  kicker: string,
+  title: string,
+  subtitle?: string,
+  cover?: string,
+  coverCrop?: CoverCrop,
+  percent: number,
+  readCount: number,
+  total: number,
+  read: boolean,
+  disabled?: boolean,
+  variant?: 'main' | 'side',
+}>();
+
+// eslint-disable-next-line no-spaced-func
+const emit = defineEmits<{
+  (event: 'open'): void,
+  (event: 'toggle-read'): void,
+}>();
+
+const variant = props.variant ?? 'main';
+
+const coverStyle = computed(() => {
+  const crop = props.coverCrop;
+  if (!crop) {
+    return undefined;
+  }
+  return {
+    objectPosition: `${crop.x}% ${crop.y}%`,
+    transform: `scale(${crop.zoom})`,
+    transformOrigin: `${crop.x}% ${crop.y}%`,
+  };
+});
+</script>
+
+<template>
+  <article class="story-card" :class="[`variant-${variant}`, { read }]">
+    <div class="card-inner">
+      <img v-if="cover" class="card-image" :src="cover" :style="coverStyle"
+        loading="lazy" alt="" />
+      <div class="card-shade"></div>
+      <div class="card-content">
+        <span v-if="kicker" class="card-kicker">{{ kicker }}</span>
+        <h3 class="card-title">{{ title }}</h3>
+        <p v-if="subtitle" class="card-meta">{{ subtitle }}</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-bar">
+          <span :style="{ width: `${percent}%` }"></span>
+        </span>
+        <span class="card-count">{{ readCount }}/{{ total }}</span>
+        <button v-if="total > 0" class="mark-button"
+          :title="read ? 'Mark as unread' : 'Mark as read'"
+          @click.stop="emit('toggle-read')">
+          <check-circle-filled v-if="read" />
+          <circle-outlined v-else />
+        </button>
+      </div>
+      <button class="card-hit" :disabled="disabled"
+        :aria-label="`Read ${title}`" @click="emit('open')">
+      </button>
+    </div>
+  </article>
+</template>
+
+<style scoped>
+.story-card {
+  position: relative;
+  margin-bottom: 0.8em;
+}
+.story-card::before {
+  content: "";
+  position: absolute;
+  left: -2.12em;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  background: #fdb300;
+  transform: translateY(-50%) rotate(45deg);
+  z-index: 1;
+}
+.variant-side::before {
+  background: #6fb3e0;
+}
+.card-inner {
+  position: relative;
+  min-height: 118px;
+  border: 1px solid #ffffff14;
+  background: #121216;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.card-inner:hover {
+  border-color: #fdb30066;
+}
+.variant-side .card-inner:hover {
+  border-color: #6fb3e066;
+}
+.read .card-inner {
+  opacity: 0.74;
+}
+.card-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+}
+.card-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b0b0df2 0%, #0b0b0dcc 40%, #0b0b0d33 100%);
+}
+.card-content {
+  position: relative;
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1em 1.2em 2.6em;
+  pointer-events: none;
+}
+.card-kicker {
+  color: #fdb300;
+  font-size: 0.68em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.variant-side .card-kicker {
+  color: #6fb3e0;
+}
+.card-title {
+  margin: 0.1em 0 0;
+  font-size: clamp(1.35em, 2.2vw, 1.9em);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.card-meta {
+  margin: 0;
+  color: #ffffff77;
+  font-size: 0.78em;
+}
+.card-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.5em 0.8em;
+  background: linear-gradient(0deg, #0b0b0de6, transparent);
+}
+.card-bar {
+  flex: 1;
+  height: 3px;
+  background: #ffffff1c;
+  overflow: hidden;
+}
+.card-bar > span {
+  display: block;
+  height: 100%;
+  background: #fdb300;
+}
+.variant-side .card-bar > span {
+  background: #6fb3e0;
+}
+.card-count {
+  font-size: 0.72em;
+  color: #ffffff88;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.mark-button {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  width: 1.7em;
+  height: 1.7em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #0b0b0daa;
+  border: 1px solid #ffffff33;
+  border-radius: 50%;
+  color: #aaa;
+  cursor: pointer;
+}
+.mark-button:hover {
+  border-color: #fdb300;
+  color: #fdb300;
+}
+.mark-button svg {
+  width: 1em;
+  height: 1em;
+}
+.card-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.card-hit:disabled {
+  cursor: default;
+}
+</style>

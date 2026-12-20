@@ -18,10 +18,20 @@ import {
 } from '../../types/assets';
 import { MAPPED_CHAPTERS } from './edges';
 import StoryChart from './StoryChart.vue';
+import CHAPTER_TYPE_LABELS from './chapterLabels';
+import { navigation } from '../../story/navigation';
+import { READING_ORDER_SAGAS } from '../../story/readingOrder';
+import { isStoryRead, statsFor } from '../../story/progress';
+import { chapterLabel, readingEntryLabel } from '../../story/display';
 
 import jsonChapterPresets from '../../assets/chapters.json';
 
 const chapterPresets: GfChaptersInfo = jsonChapterPresets;
+
+type StoryMenuOption = MenuOption & TreeSelectOption & {
+  /** Story file keys whose progress is shown next to this entry. */
+  progressKeys?: string[];
+};
 
 const props = defineProps<{
   value: string,
@@ -41,27 +51,37 @@ const showMap = ref(false);
 function generateLeafOption(
   pair: string | string[],
   i: number,
-): MenuOption & TreeSelectOption {
+): StoryMenuOption {
   const description = '';
   if (typeof pair === 'string') {
-    return { key: pair, label: `Part ${i + 1}`, description };
+    return {
+      key: pair, label: `Part ${i + 1}`, description, progressKeys: [pair],
+    };
   }
-  return { key: pair[0], label: pair[1], description };
+  return {
+    key: pair[0], label: pair[1], description, progressKeys: [pair[0]],
+  };
 }
 
 function generateStoryOptions(chapter: Chapter) {
-  const stories: (MenuOption & TreeSelectOption)[] = chapter.stories.map((story) => {
+  const stories: StoryMenuOption[] = chapter.stories.map((story) => {
     const key = typeof story.files[0] === 'string' ? story.files[0] : story.files[0][0];
+    const keys = story.files.map((file) => (typeof file === 'string' ? file : file[0]));
     if (story.files.length === 0) {
-      return { key, label: story.name, disabled: true };
+      return {
+        key, label: story.name, disabled: true, progressKeys: [],
+      };
     }
     if (story.files.length === 1) {
-      return { key, label: story.name, description: story.description };
+      return {
+        key, label: story.name, description: story.description, progressKeys: keys,
+      };
     }
     return {
       key: `:${key}`,
       label: story.name,
       description: story.description,
+      progressKeys: keys,
       children: story.files.map((file, k) => generateLeafOption(file, k)),
     };
   });
@@ -71,36 +91,60 @@ function generateStoryOptions(chapter: Chapter) {
   }
   return stories;
 }
-function generateChapterOption(label: ChapterType, name: string): MenuOption & TreeSelectOption {
+function generateChapterOption(label: ChapterType, name: string): StoryMenuOption {
   const chapters = chapterPresets[label];
   return {
     key: label,
     label: name,
     children: chapters.map((chapter, i) => ({
       key: `${label}-${i}`,
-      label: chapter.name,
+      label: chapterLabel(chapter.name),
       description: chapter.description,
+      progressKeys: navigation.chapterKeys(chapter),
       children: generateStoryOptions(chapter),
     })),
   };
 }
 
-const rawData: (MenuOption & TreeSelectOption)[] = [
-  generateChapterOption('main', 'Main Story'),
-  generateChapterOption('event', 'Minor Events'),
-  generateChapterOption('colab', 'Collab Events'),
-  generateChapterOption('upgrading', 'Neural Upgrade'),
-  generateChapterOption('bonding', 'Griffin Memories'),
-  generateChapterOption('anniversary', '6th Anniversary'),
-  generateChapterOption('anniversary5', '5th Anniversary'),
-  generateChapterOption('anniversary4', '4th Anniversary'),
-  generateChapterOption('anniversary3', '3rd Anniversary'),
-  generateChapterOption('help', 'Letters \(CN)'),
-  generateChapterOption('skin', 'Skin Stories'),
+function generateReadingOrderOption(): StoryMenuOption {
+  return {
+    type: 'group',
+    key: 'reading-order-group',
+    label: 'Reading Order',
+    children: READING_ORDER_SAGAS.map((saga, sagaIndex) => {
+      const entries = navigation.readingOrder.filter((entry) => entry.saga === saga);
+      return {
+        key: `reading-saga|${sagaIndex}`,
+        label: saga,
+        progressKeys: [...new Set(entries.flatMap((entry) => entry.keys))],
+        children: entries.map((entry) => ({
+          key: `reading|${entry.index}`,
+          label: readingEntryLabel(entry),
+          progressKeys: entry.keys,
+          disabled: entry.chapters.length === 0,
+        })),
+      };
+    }),
+  };
+}
+
+const rawData: StoryMenuOption[] = [
+  generateReadingOrderOption(),
+  {
+    type: 'group',
+    key: 'all-stories-group',
+    label: 'All Stories',
+    children: (
+      [
+        'main', 'event', 'colab', 'upgrading', 'bonding',
+        'anniversary', 'anniversary5', 'anniversary4', 'anniversary3', 'help', 'skin',
+      ] as ChapterType[]
+    ).map((type) => generateChapterOption(type, CHAPTER_TYPE_LABELS[type])),
+  },
 ];
 function filterOptions(
-  options: (MenuOption & TreeSelectOption)[],
-): (MenuOption & TreeSelectOption)[] {
+  options: StoryMenuOption[],
+): StoryMenuOption[] {
   return options.map((option) => {
     if (option.label?.includes(filter.value)) {
       return option;
@@ -112,7 +156,7 @@ function filterOptions(
       }
     }
     return null;
-  }).filter((x): x is (MenuOption & TreeSelectOption) => x !== null);
+  }).filter((x): x is StoryMenuOption => x !== null);
 }
 const data = computed(() => {
   if (filter.value === '') {
@@ -120,7 +164,7 @@ const data = computed(() => {
   }
   return filterOptions(rawData);
 });
-function getKeys(options: (MenuOption & TreeSelectOption)[]): string[] {
+function getKeys(options: StoryMenuOption[]): string[] {
   return options.flatMap((option) => {
     if (option.children) {
       return [option.key as string, ...getKeys(option.children)];
@@ -139,13 +183,28 @@ const expandedKeys = computed(() => {
   return keys;
 });
 
-function renderLabel(option: MenuOption & TreeSelectOption) {
+function progressMarker(keys?: string[]) {
+  if (!keys || keys.length === 0) {
+    return null;
+  }
+  const stats = statsFor(keys);
+  if (stats.total === 0 || (stats.read === 0 && stats.reading === 0)) {
+    return null;
+  }
+  return h('span', {
+    class: ['progress-dot', stats.read === stats.total ? 'done' : 'partial'],
+    title: `${stats.read}/${stats.total} read`,
+  });
+}
+
+function renderLabel(option: StoryMenuOption) {
   const label = h('span', { className: 'story-heading' }, { default: () => option.label });
+  const content = [progressMarker(option.progressKeys), label];
   if (!option.description || (option.description as string).trim() === '') {
-    return label;
+    return h('span', { className: 'story-label' }, content);
   }
   return h(NEllipsis, { trigger: 'hover' }, {
-    default: () => [label, option.description as string],
+    default: () => [...content, option.description as string],
   });
 }
 
@@ -154,8 +213,8 @@ function setTitle(key: string) {
     return;
   }
   function find(
-    children: (MenuOption & TreeSelectOption)[],
-  ): (MenuOption & TreeSelectOption)[] | null {
+    children: StoryMenuOption[],
+  ): StoryMenuOption[] | null {
     return children.map((child) => {
       if (child.key === key) {
         return [child];
@@ -168,7 +227,7 @@ function setTitle(key: string) {
         }
       }
       return null;
-    }).filter((x): x is (MenuOption & TreeSelectOption)[] => x !== null)[0];
+    }).filter((x): x is StoryMenuOption[] => x !== null)[0];
   }
   const found = find(data.value);
   if (found) {
@@ -181,7 +240,53 @@ function setTitle(key: string) {
 const chapterEp = ref('');
 const chartSelected = ref('');
 const showSearch = ref(false);
+
+function openMap(ep: string) {
+  chapterEp.value = ep;
+  showMap.value = true;
+}
+defineExpose({ openMap });
+
 function selectItem(v: string) {
+  if (v.startsWith('reading|')) {
+    const index = Number(v.split('|')[1]);
+    const entry = navigation.readingOrder[index];
+    if (entry) {
+      const chapter = entry.chapters[0];
+      const ep = chapter ? navigation.epForChapter(chapter) : undefined;
+      if (ep) {
+        openMap(ep);
+        return;
+      }
+      const key = navigation.firstKeyOfReadingEntry(entry, isStoryRead);
+      if (key) {
+        selectItem(key);
+      }
+    }
+    return;
+  }
+  if (v.startsWith('reading-saga|')) {
+    const saga = READING_ORDER_SAGAS[Number(v.split('|')[1])];
+    const entries = navigation.readingOrder.filter((entry) => entry.saga === saga);
+    for (let i = 0; i < entries.length; i += 1) {
+      const chapter = entries[i].chapters[0];
+      const ep = chapter ? navigation.epForChapter(chapter) : undefined;
+      if (ep) {
+        openMap(ep);
+        return;
+      }
+      const key = navigation.firstKeyOfReadingEntry(entries[i], isStoryRead);
+      if (key && !isStoryRead(key)) {
+        selectItem(key);
+        return;
+      }
+    }
+    const first = entries.flatMap((entry) => entry.keys)[0];
+    if (first) {
+      selectItem(first);
+    }
+    return;
+  }
   if (v.startsWith('map|')) {
     const chapter = v.split('|')[1];
     showMap.value = true;
@@ -263,8 +368,8 @@ async function search() {
 
 <template>
   <n-flex>
-    <n-input v-model:value="filter" placeholder="Search" clearable autosize :disabled="preventAutofocus"
-      style="flex: 1">
+    <n-input v-model:value="filter" placeholder="Search" clearable autosize
+      :disabled="preventAutofocus" style="flex: 1">
       <template #prefix>
         <n-icon :component="SearchFilled" />
       </template>
@@ -283,8 +388,9 @@ async function search() {
     <story-chart :ep-name="chapterEp" v-model:value="chartSelected" />
   </n-modal>
   <n-menu ref="menu" :options="data" :value="value" @update-value="selectItem"
-    :accordion="filter === '' || expandedKeys === undefined" :expanded-keys="expandedKeys" :root-indent="24"
-    :indent="12" :render-label="(v) => renderLabel(v as MenuOption & TreeSelectOption)">
+    :accordion="filter === '' || expandedKeys === undefined"
+    :expanded-keys="expandedKeys" :root-indent="24"
+    :indent="12" :render-label="(v) => renderLabel(v as StoryMenuOption)">
   </n-menu>
   <n-modal v-model:show="showSearch" preset="card" size="huge"
     style="max-width: 90vw; max-height: 90vh; overflow-y: auto;">
@@ -298,6 +404,45 @@ async function search() {
   </n-modal>
 </template>
 <style scoped>
+.story-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  vertical-align: middle;
+}
+
+.progress-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.progress-dot.done {
+  background: #63e2b7;
+}
+
+.progress-dot.partial {
+  background: #fdb300;
+}
+
+:deep(.n-menu-item-group-title) {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72em;
+  color: #fdb300 !important;
+  padding-top: 1em;
+}
+
+:deep(.n-menu-item-content) {
+  border-left: 2px solid transparent;
+}
+
+:deep(.n-menu-item-content:hover) {
+  border-left-color: #fdb300;
+}
+
 .search-results li {
   cursor: pointer;
 }
