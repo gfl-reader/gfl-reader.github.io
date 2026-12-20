@@ -126,3 +126,18 @@ Alternatively, you can use Python's built-in web server.
 ```bash
 python -m http.server -d dist
 ```
+
+## Deployment
+
+The site is deployed to GitHub Pages by `.github/workflows/build.yml`:
+
+- pushes to `main` build the site and publish `dist/` with the official
+  GitHub Pages actions;
+- pull requests only run the checks (lint, type check, unit tests) and the
+  build;
+- the production URL is <https://gfl-reader.github.io/>, from the
+  `gfl-reader/gfl-reader.github.io` repository.
+
+The repository's Pages settings must use **GitHub Actions** as their source.
+The workflow needs no secrets; game assets are downloaded from the public
+resource repositories during the build and cached between runs.
