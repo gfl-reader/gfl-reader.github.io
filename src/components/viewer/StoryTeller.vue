@@ -16,6 +16,7 @@ import {
 } from '../../story/interpreter';
 import { loadSettings, settings } from '../../story/settings';
 import { getPreloadedAudio } from '../../story/audio';
+import { resolveMediaUrl } from '../../story/remote';
 import {
   flushProgress, getStoryProgress, loadProgress, progress,
   recordStoryState, setLastStory, setStoriesRead,
@@ -194,12 +195,14 @@ function updateAudio(audio: string) {
   }
   if (audio !== '') {
     if (audio === '/audio/bgm/BGM_UnPause.m4a') {
-      backgroundMusic = getPreloadedAudio(lastBGM) ?? new Audio(lastBGM);
+      backgroundMusic = getPreloadedAudio(resolveMediaUrl(lastBGM))
+        ?? new Audio(resolveMediaUrl(lastBGM));
       backgroundMusic.currentTime = startTime;
     } else {
       // Reuse the preloaded element: the file is already buffered, so music
       // starts without the mobile stutter caused by loading it on demand.
-      backgroundMusic = getPreloadedAudio(audio) ?? new Audio(audio);
+      backgroundMusic = getPreloadedAudio(resolveMediaUrl(audio))
+        ?? new Audio(resolveMediaUrl(audio));
       try {
         backgroundMusic.currentTime = 0;
       } catch (_) { /* not loaded yet */ }
@@ -213,10 +216,11 @@ function updateAudio(audio: string) {
 }
 
 function playAudio(audio: string) {
-  const cached = getPreloadedAudio(audio);
+  const url = resolveMediaUrl(audio);
+  const cached = getPreloadedAudio(url);
   // Clone so overlapping sound effects do not cut each other off; the source
   // file is already in the browser cache.
-  const sePlayer = cached ? cached.cloneNode(true) as HTMLAudioElement : new Audio(audio);
+  const sePlayer = cached ? cached.cloneNode(true) as HTMLAudioElement : new Audio(url);
   sePlayer.loop = false;
   sePlayer.volume = settings.volume;
   try {
@@ -572,7 +576,7 @@ function applySnapshot(snapshot: StorySnapshot) {
 
   if (snapshot.bgm?.src) {
     backgroundMusic?.pause();
-    const audio = new Audio(snapshot.bgm.src);
+    const audio = new Audio(resolveMediaUrl(snapshot.bgm.src));
     audio.loop = true;
     audio.volume = settings.volume;
     lastBGM = snapshot.bgm.src;
@@ -875,7 +879,7 @@ onUnmounted(() => {
 <template>
   <story-scene
     ref="scene"
-    :background-url="background"
+    :background-url="resolveMediaUrl(background)"
     :background-style="style"
     :classes="classes"
     :narrator-html="narratorHtml"

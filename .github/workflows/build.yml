@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  VITE_REMOTE_MEDIA: '1'
+
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -32,12 +35,6 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Generate cover data
-        run: |
-          pnpm build-covers
-          pnpm build-cover-candidates
-          pnpm build-mod-dolls
-          pnpm build-skin-covers
       - name: Lint
         run: pnpm exec eslint . --ext .ts,.vue --ignore-path .gitignore
       - name: Type check
