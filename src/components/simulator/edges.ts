@@ -108,13 +108,14 @@ const EP_10_75: Edge[] = [
   { source: '-26-12-1.txt', target: '-26-18-2first.txt' },
   { source: '-26-12-1.txt', target: '-26-13-1.txt' },
   { source: '-26-13-1.txt', target: '-26-14-1.txt' },
-  { source: '-26-14-1.txt', target: '-28-1-1.txt' },
+  { source: '-26-14-1.txt', target: '-27-1-1.txt' },
+  { source: '-27-1-1.txt', target: '-28-1-1.txt' },
 ].map(genId);
 
 const EP_10_75_GROUPS: string[][] = [
   ['-24-1-1.txt'],
   ['-25-1-1.txt'],
-  ['-26-1-1.txt', '-27-1-1.txt'],
+  ['-26-1-1.txt'],
 ];
 
 const EP_11_5: Edge[] = [

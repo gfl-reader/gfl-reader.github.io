@@ -49,7 +49,8 @@ describe('branch timeline routes', () => {
     if (!redZone) throw new Error('missing Red Zone route');
     assert.deepEqual(redZone.steps.map((step) => step.title), [
       'ELID-Infected', 'Signal Flare', 'Red Zone', 'Yellow Zone', 'Mark',
-      'A New Hope', 'Vile Rats', 'Bad News', 'IED', 'Stumbling Block', 'White Doll', 'Exile',
+      'A New Hope', 'Vile Rats', 'Bad News', 'IED', 'Stumbling Block', 'White Doll',
+      'Hurricane Rescue', 'Exile',
     ]);
     assert.equal(redZone.deadEnd, false);
     assert.equal(redZone.sectionEnd, true);
@@ -89,22 +90,30 @@ describe('branch timeline routes', () => {
     ]);
   });
 
-  test('removed duplicate sections are gone and cloned sections stay playable', () => {
-    assert.equal(navigation.getEntry('-24-10-2.txt'), undefined);
-    assert.equal(navigation.getEntry('-24-12-2first.txt'), undefined);
-    assert.equal(navigation.getEntry('-24-12-2.txt'), undefined);
-    assert.equal(navigation.getEntry('-24-15-2.txt'), undefined);
-    [
-      '-24-4-2first.txt', '-24-5-2first.txt', '-24-7-2first.txt',
-      '-24-8-2first.txt', '-25-10-2first.txt',
-    ].forEach((key) => {
-      assert.ok(navigation.getEntry(key), `${key} should still be listed`);
-      assert.ok(fs.readFileSync(`public/stories/${key}`, 'utf8').includes('extern.defineCharacters'));
+  test('stubs and duplicate scenes are removed; contextual parts stay once', () => {
+    const removed = [
+      '-24-4-2first.txt', '-24-5-2first.txt', '-24-7-2first.txt', '-24-8-2first.txt',
+      '-25-10-2first.txt', '-24-10-2.txt', '-24-12-2first.txt', '-24-12-2.txt',
+      '-24-15-2.txt', '-24-2-2.txt', '-24-8-2.txt', '-24-10-2first.txt',
+      '-24-13-2.txt', '-24-14-2.txt',
+    ];
+    removed.forEach((key) => {
+      assert.equal(navigation.getEntry(key), undefined, `${key} should not be listed`);
+      assert.equal(fs.existsSync(`public/stories/${key}`), false, `${key} should be deleted`);
     });
-    const peaceful = navigation.getEntry('-24-10-1.txt')?.story.files.map((file) => (
+    const filesOf = (key: string) => navigation.getEntry(key)?.story.files.map((file) => (
       typeof file === 'string' ? file : file[0]
     ));
-    assert.deepEqual(peaceful, ['-24-10-1.txt', '-24-10-2first.txt']);
+    assert.deepEqual(filesOf('-24-4-1.txt'), ['-24-4-1.txt', '-24-3-2.txt']);
+    assert.deepEqual(filesOf('-24-5-1.txt'), ['-24-5-1.txt', '-24-4-2.txt']);
+    assert.deepEqual(filesOf('-24-7-1.txt'), ['-24-7-1.txt', '-24-6-2.txt', '-24-7-2.txt']);
+    assert.deepEqual(filesOf('-24-10-1.txt'), ['-24-10-1.txt', '-24-9-2.txt']);
+    const chapter = navigation.chapters.main.find((item) => item.name.startsWith('EP. 10.75'));
+    if (!chapter) throw new Error('missing CT chapter');
+    const files = chapter.stories.flatMap((story) => story.files as string[]);
+    assert.equal(new Set(files).size, files.length, 'each CT file listed once');
+    assert.equal(files.length, 72);
+    assert.ok(!files.some((file) => /told in full/i.test(fs.readFileSync(`public/stories/${file}`, 'utf8'))));
   });
 });
 
@@ -114,15 +123,35 @@ describe('in-script route choice mapping', () => {
     assert.equal(resolveRouteChoice('-24-2-1.txt', 'Fight your way to the Sangvis command post')?.targetKey, '-24-3-2first.txt');
     assert.equal(resolveRouteChoice('-24-6-1.txt', 'Rescue the Griffin T-Dolls (eliminate all enemies to buy time)')?.targetKey, '-24-8-1.txt');
     assert.equal(resolveRouteChoice('-24-6-1.txt', 'Capture the enemy command post (abandon the rescue)')?.targetKey, '-24-7-1.txt');
-    assert.equal(resolveRouteChoice('-25-4-1.txt', 'Occupy the enemy command post (forgo the rescue)')?.inlineDeadEnd, true);
+    assert.equal(resolveRouteChoice('-25-4-1.txt', 'Occupy the enemy command post (forgo the rescue)')?.targetKey, '-25-13-2first.txt');
     assert.equal(resolveRouteChoice('-25-4-1.txt', 'Mount a rescue (escort the hostages to the helipad)')?.targetKey, '-25-5-1.txt');
-    assert.equal(resolveRouteChoice('-25-5-1.txt', 'Back to the choice: Mount a rescue (escort the hostages to the helipad)')?.targetKey, '-25-6-1.txt');
-    assert.equal(resolveRouteChoice('-25-7-1.txt', 'Forgo the rescue')?.inlineDeadEnd, true);
+    assert.equal(resolveRouteChoice('-25-5-1.txt', 'Mount a rescue (escort the hostages to the helipad)')?.targetKey, '-25-7-1.txt');
+    assert.equal(resolveRouteChoice('-25-5-1.txt', 'Occupy the enemy command post (forgo the rescue)')?.targetKey, '-25-6-1.txt');
+    assert.equal(resolveRouteChoice('-25-7-1.txt', 'Take the risk: mount the rescue')?.targetKey, '-25-8-1.txt');
+    assert.equal(resolveRouteChoice('-25-7-1.txt', 'Forgo the rescue')?.targetKey, '-25-6-1.txt');
     assert.equal(resolveRouteChoice('-25-11-1.txt', 'Radar: leave Squad 404 and join Griffin')?.targetKey, '-25-14-2first.txt');
     assert.equal(resolveRouteChoice('-25-11-1.txt', 'Command post: stay behind for Griffin\'s special operation')?.targetKey, '-25-16-2first.txt');
     assert.equal(resolveRouteChoice('-26-2-1.txt', 'Launch the signal flare over the Red Zone (shorter route, higher radiation)')?.targetKey, '-26-3-1.txt');
     assert.equal(resolveRouteChoice('-26-9-1.txt', 'Everyone enters the building (AK-12 and AN-94 retreat from a friendly helipad)')?.targetKey, '-26-10-2first.txt');
     assert.equal(hasMappedRouteChoice('-25-2-1.txt'), false);
+  });
+
+  test('reconverging choices keep the split they were picked at', () => {
+    const viaDo3 = navigation.routeForTransition('-25-5-1.txt', '-25-6-1.txt');
+    if (!viaDo3) throw new Error('missing Do3 -> Just Kidding route');
+    assert.deepEqual(viaDo3.steps.map((step) => step.title), [
+      'Unknown Enemy', '"Support"', 'Griffin Expendables', 'Defense Outpost 2',
+      'Defense Outpost 3', 'Just Kidding', 'General Offensive', 'Black Doll', 'Final Flight',
+    ]);
+    assert.equal(viaDo3.deadEnd, false);
+    assert.equal(viaDo3.sectionEnd, true);
+    const viaDo4 = navigation.routeForTransition('-25-7-1.txt', '-25-6-1.txt');
+    if (!viaDo4) throw new Error('missing Do4 -> Just Kidding route');
+    assert.deepEqual(viaDo4.steps.map((step) => step.title), [
+      'Unknown Enemy', '"Support"', 'Griffin Expendables', 'Defense Outpost 2',
+      'Defense Outpost 3', 'Defense Outpost 4', 'Just Kidding', 'General Offensive',
+      'Black Doll', 'Final Flight',
+    ]);
   });
 
   test('interpreter state saved at a choice can restore and pick a branch', async () => {
@@ -148,9 +177,9 @@ describe('in-script route choice mapping', () => {
     const helipadKey = optionKeys.find((key) => key === 2);
     assert.ok(helipadKey);
     const first = interpreter.next(2);
-    assert.ok(first && 'text' in first && first.text.includes('Safe House'));
+    assert.ok(first && 'text' in first && first.text.includes('helipad for repairs'));
     interpreter.loadState(save);
     const second = interpreter.next(3);
-    assert.ok(second && 'text' in second && second.text.includes('Nightfall'));
+    assert.ok(second && 'text' in second && second.text.includes('Sangvis command post'));
   });
 });

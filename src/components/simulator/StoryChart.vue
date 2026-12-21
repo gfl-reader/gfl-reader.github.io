@@ -78,8 +78,11 @@ function layout(chapter: string) {
   stories?.forEach((story) => {
     const id = typeof story.files[0] === 'string' ? story.files[0] : story.files[0][0];
     const label = story.name;
+    // Leave enough horizontal room for the rendered label, icon and status
+    // mark so neighbouring stage boxes never touch.
+    const width = Math.max(160, 88 + label.length * 8);
     connectivity.setNode(id, {
-      id, label, width: 120, height: 8,
+      id, label, width, height: 36,
     });
   });
   const chapterEdges = CHAPTER_EDGES[chapter] ?? [];
@@ -119,8 +122,8 @@ function layout(chapter: string) {
       const id = typeof story.files[0] === 'string' ? story.files[0] : story.files[0][0];
       connectivity.setNode(id, {
         ...connectivity.node(id),
-        x: (i % 5) * 180,
-        y: Math.floor(i / 5) * 60,
+        x: (i % 5) * 280,
+        y: Math.floor(i / 5) * 72,
       });
     });
   }

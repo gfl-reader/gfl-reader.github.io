@@ -33,7 +33,6 @@ type StoryMenuOption = MenuOption & TreeSelectOption & {
 
 const props = defineProps<{
   value: string,
-  setTitleWhenSelected?: boolean,
   /** Which section of the archive to show. Defaults to everything. */
   section?: StorySection | 'all',
 }>();
@@ -260,35 +259,6 @@ function renderLabel(option: StoryMenuOption) {
   });
 }
 
-function setTitle(key: string) {
-  if (!props.setTitleWhenSelected) {
-    return;
-  }
-  function find(
-    children: StoryMenuOption[],
-  ): StoryMenuOption[] | null {
-    return children.map((child) => {
-      if (child.key === key) {
-        return [child];
-      }
-      if (child.children) {
-        const found = find(child.children);
-        if (found) {
-          found.unshift(child);
-          return found;
-        }
-      }
-      return null;
-    }).filter((x): x is StoryMenuOption[] => x !== null)[0];
-  }
-  const found = find(data.value);
-  if (found) {
-    const label = found.slice(1).map((x) => x.label).join(' > ');
-    document.title = label;
-  } else {
-    document.title = key;
-  }
-}
 const chapterEp = ref('');
 const chartSelected = ref('');
 const showSearch = ref(false);
@@ -347,7 +317,6 @@ function selectItem(v: string) {
   }
   showSearch.value = false;
   showMap.value = false;
-  setTitle(v);
   emit('update:value', v);
 }
 watch(chartSelected, (v) => {

@@ -206,6 +206,18 @@ export class Navigation {
     return graph.routeForNode(graphNodeKey(entry));
   }
 
+  /** Route after picking targetKey at the story containing fromKey. */
+  routeForTransition(fromKey: string, targetKey: string): RouteInfo | undefined {
+    const from = this.getEntry(fromKey);
+    const target = this.getEntry(targetKey);
+    if (!from || !target || from.chapter !== target.chapter) {
+      return this.routeForEntry(targetKey);
+    }
+    const graph = this.branchGraphForChapter(from.chapter);
+    return graph?.routeForNode(graphNodeKey(target), graphNodeKey(from))
+      ?? this.routeForEntry(targetKey);
+  }
+
   /** Graph branch options at the current story, if it is a real split. */
   branchChoicesFor(key: string): BranchChoices | undefined {
     const entry = this.getEntry(key);

@@ -49,17 +49,6 @@ const volumePercent = computed({
 const value = ref('');
 const pendingReset = ref<string[]>([]);
 const autoResumeNext = ref(false);
-const startHint = ref<string | undefined>(undefined);
-let startHintTimer: ReturnType<typeof setTimeout> | undefined;
-function showStartHint(hint?: string) {
-  if (startHintTimer) {
-    clearTimeout(startHintTimer);
-  }
-  startHint.value = hint;
-  if (hint) {
-    startHintTimer = setTimeout(() => { startHint.value = undefined; }, 4200);
-  }
-}
 const resumeAtChoice = ref(false);
 const resumeAtBranchEnd = ref(false);
 const routeDecision = ref<RouteChoiceDecision>();
@@ -118,9 +107,6 @@ watch(() => value.value, (file) => {
   if (file === '') {
     return;
   }
-  if (routeDecision.value && routeDecision.value.sourceKey !== file) {
-    routeDecision.value = undefined;
-  }
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   const target = prepareStoryKey(file);
   if (target !== file) {
@@ -174,12 +160,13 @@ watch(() => settings.language, () => {
   }
 });
 
-function openStory(key: string, hint?: string) {
+function openStory(key: string, preserveRouteContext = false) {
   if (key === '') {
     return;
   }
-  showStartHint(typeof hint === 'string' ? hint : undefined);
-  routeDecision.value = undefined;
+  if (!preserveRouteContext) {
+    routeDecision.value = undefined;
+  }
   const target = prepareStoryKey(key);
   resumePromptAllowed.value = true;
   showHome.value = false;
@@ -299,6 +286,26 @@ const activeRoute = computed<RouteInfo | undefined>(() => {
     return undefined;
   }
   const decision = routeDecision.value;
+  if (decision?.targetKey) {
+    const targetRoute = navigation.routeForTransition(decision.sourceKey, decision.targetKey);
+    if (targetRoute) {
+      const targetStart = targetRoute.steps.findIndex((step) => (
+        step.nodeKey === decision.targetKey
+      ));
+      // Once the chosen branch is open, keep following its route as the
+      // reader advances through later parts and reconverging stories. The
+      // source/target pair disambiguates a rejoin reachable from two splits.
+      const onTargetRoute = targetStart >= 0
+        ? targetRoute.steps.findIndex((step) => step.nodeKey === route.nodeKey)
+        : -1;
+      if (onTargetRoute >= targetStart) {
+        return {
+          ...targetRoute,
+          currentStepIndex: onTargetRoute,
+        };
+      }
+    }
+  }
   if (decision && decision.sourceKey === entry.key) {
     if (decision.inlineDeadEnd) {
       const index = route.steps.findIndex((step) => step.nodeKey === route.nodeKey);
@@ -318,7 +325,7 @@ const activeRoute = computed<RouteInfo | undefined>(() => {
       };
     }
     if (decision.targetKey) {
-      const targetRoute = navigation.routeForEntry(decision.targetKey);
+      const targetRoute = navigation.routeForTransition(decision.sourceKey, decision.targetKey);
       if (targetRoute) {
         const index = targetRoute.steps.findIndex((step) => step.nodeKey === route.nodeKey);
         return {
@@ -513,7 +520,10 @@ function handleNavigate(key: string) {
       }
     }
   }
-  openStory(key);
+  // Route decisions resolve to a branch target; keep that context while the
+  // reader advances along the chosen route. Explicit menu/home navigation
+  // calls openStory without this flag and starts a fresh context.
+  openStory(key, true);
 }
 const endTitleOverride = computed(() => {
   if (branchChoices.value.length > 0) {
@@ -723,7 +733,7 @@ async function importBackup(event: Event) {
               accept="application/json,.json" @change="importBackup" />
           </div>
           <p v-if="backupMessage" class="drawer-message">{{ backupMessage }}</p>
-          <story-list ref="storyList" v-model:value="value" set-title-when-selected
+          <story-list ref="storyList" v-model:value="value"
             :section="homeTab" />
           <button class="script-button" @click="showText = true">View script</button>
         </n-drawer-content>
@@ -746,7 +756,6 @@ async function importBackup(event: Event) {
         :back-to-choice="backToChoice"
         :next-storyline="nextStoryline"
         :end-title-override="endTitleOverride"
-        :start-hint="startHint"
         :chapter-complete="chapterComplete"
         :timeline="chapterTimeline"
         :allow-resume="resumePromptAllowed"
