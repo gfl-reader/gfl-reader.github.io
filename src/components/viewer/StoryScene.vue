@@ -116,13 +116,19 @@ function computeCenter(i: number) {
 
 const resizing = ref(false);
 let resizeStartY = 0;
+let resizeStartX = 0;
 let resizeStartHeight = 0;
+function fakeLandscape() {
+  return document.documentElement.classList.contains('force-landscape')
+    && window.matchMedia('(orientation: portrait)').matches;
+}
 function startResize(event: PointerEvent) {
   if (!props.resizable || !textBox.value) {
     return;
   }
   resizing.value = true;
   resizeStartY = event.clientY;
+  resizeStartX = event.clientX;
   resizeStartHeight = textBox.value.clientHeight;
   (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
   event.preventDefault();
@@ -131,7 +137,12 @@ function moveResize(event: PointerEvent) {
   if (!resizing.value) {
     return;
   }
-  emit('update:textHeight', resizeStartHeight + (resizeStartY - event.clientY));
+  // In the rotated Safari fallback the handle's original vertical axis is the
+  // physical horizontal axis, so pointer movement must be mapped to logical space.
+  const delta = fakeLandscape()
+    ? event.clientX - resizeStartX
+    : resizeStartY - event.clientY;
+  emit('update:textHeight', resizeStartHeight + delta);
 }
 function endResize(event: PointerEvent) {
   if (!resizing.value) {
@@ -143,6 +154,7 @@ function endResize(event: PointerEvent) {
 
 const resizingWidth = ref(false);
 let widthStartX = 0;
+let widthStartY = 0;
 let widthStart = 0;
 function startWidthResize(event: PointerEvent) {
   const dialog = textBox.value?.closest('.dialog') as HTMLElement | null;
@@ -151,6 +163,7 @@ function startWidthResize(event: PointerEvent) {
   }
   resizingWidth.value = true;
   widthStartX = event.clientX;
+  widthStartY = event.clientY;
   widthStart = dialog.clientWidth;
   (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
   event.preventDefault();
@@ -159,9 +172,14 @@ function moveWidthResize(event: PointerEvent) {
   if (!resizingWidth.value) {
     return;
   }
+  const rotated = fakeLandscape();
+  const delta = rotated
+    ? event.clientY - widthStartY
+    : event.clientX - widthStartX;
+  const available = rotated ? window.innerHeight : window.innerWidth;
   const nextWidth = Math.min(
-    window.innerWidth - 16,
-    Math.max(280, widthStart + (event.clientX - widthStartX) * 2),
+    available - 16,
+    Math.max(180, widthStart + delta * 2),
   );
   emit('update:textWidth', Math.round(nextWidth));
 }
@@ -180,7 +198,8 @@ function fitTextHeight() {
     return;
   }
   if (element.scrollHeight > element.clientHeight + 1) {
-    autoFitHeight.value = Math.min(element.scrollHeight, Math.round(window.innerHeight * 0.75));
+    const logicalHeight = fakeLandscape() ? window.innerWidth : window.innerHeight;
+    autoFitHeight.value = Math.min(element.scrollHeight, Math.round(logicalHeight * 0.75));
   }
 }
 watch(() => props.textHtml, async () => {
@@ -229,6 +248,7 @@ watch(() => props.history, (history) => {
     <div class="button-slot" v-show="!history" @click="releaseToolbarFocus">
       <slot></slot>
     </div>
+    <slot name="topRight"></slot>
     <div class="background-image">
       <img v-show="backgroundUrl.endsWith('/') ? '' : backgroundUrl"
         :src="backgroundUrl"
@@ -444,7 +464,7 @@ watch(() => props.history, (history) => {
   position: absolute;
   bottom: 0;
   min-width: 300px;
-  min-height: 6em;
+  min-height: 3.5em;
   margin: auto;
   margin-bottom: 2em;
   width: calc(100% - 2em);
@@ -539,6 +559,26 @@ watch(() => props.history, (history) => {
 .dialog .resize-handle-side:hover::after,
 .dialog .resize-handle-side:active::after {
   background: #fff9;
+}
+@media (pointer: coarse) {
+  .dialog .resize-handle {
+    height: 30px;
+  }
+  .dialog .resize-handle::after {
+    top: 12px;
+    width: 64px;
+    height: 4px;
+    margin-left: -32px;
+  }
+  .dialog .resize-handle-side {
+    width: 30px;
+  }
+  .dialog .resize-handle-side::after {
+    right: 12px;
+    width: 4px;
+    height: 56px;
+    margin-top: -28px;
+  }
 }
 .dialog .text p {
   margin: 0;

@@ -701,8 +701,15 @@ function updateViewport() {
   viewport.value = { width: window.innerWidth, height: window.innerHeight };
 }
 
-function defaultTextHeight() {
+function fakeLandscapeActive() {
+  return settings.landscapeLock && window.matchMedia('(orientation: portrait)').matches;
+}
+function logicalViewport() {
   const { width, height } = viewport.value;
+  return fakeLandscapeActive() ? { width: height, height: width } : { width, height };
+}
+function defaultTextHeight() {
+  const { width, height } = logicalViewport();
   if (width < 700) {
     return Math.round(Math.min(Math.max(height * 0.12, 88), 130));
   }
@@ -717,8 +724,8 @@ const textHeight = computed(() => {
 });
 
 function updateTextHeight(height: number) {
-  const max = Math.max(viewport.value.height * 0.7, 120);
-  settings.textHeight = Math.round(Math.min(Math.max(height, 72), max));
+  const max = Math.max(logicalViewport().height * 0.7, 120);
+  settings.textHeight = Math.round(Math.min(Math.max(height, 36), max));
 }
 
 function resetTextHeight() {
@@ -732,70 +739,14 @@ const landscape = computed({
 
 const touchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
-const timelineExpanded = ref(false);
-const timelineHoverIndex = ref<number | null>(null);
-const timelineElement = ref<HTMLDivElement>();
-let timelineDragging = false;
-let timelineCollapse: ReturnType<typeof setTimeout> | undefined;
-
-function timelineSegment(event: PointerEvent): number | null {
-  const element = timelineElement.value;
-  const parts = props.timeline;
-  if (!element || !parts || parts.length === 0) {
-    return null;
-  }
-  const rect = element.getBoundingClientRect();
-  const x = Math.min(Math.max(event.clientX - rect.left, 0), rect.width - 1);
-  return Math.floor((x / rect.width) * parts.length);
-}
-
-function onTimelineDown(event: PointerEvent) {
-  if (timelineCollapse !== undefined) {
-    clearTimeout(timelineCollapse);
-    timelineCollapse = undefined;
-  }
-  timelineDragging = true;
-  timelineExpanded.value = true;
-  timelineHoverIndex.value = timelineSegment(event);
-  (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
-}
-
-function onTimelineMove(event: PointerEvent) {
-  if (timelineDragging || (event.pointerType === 'mouse' && !timelineExpanded.value)) {
-    timelineHoverIndex.value = timelineSegment(event);
-  }
-}
-
-function onTimelineLeave() {
-  if (!timelineDragging) {
-    timelineHoverIndex.value = null;
-  }
-}
-
-function onTimelineUp(event: PointerEvent) {
-  const index = timelineSegment(event);
-  const parts = props.timeline;
-  if (timelineDragging && index !== null && parts && parts[index]) {
-    emit('timeline-select', parts[index].key);
-  }
-  timelineDragging = false;
-  (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
-  timelineHoverIndex.value = null;
-  timelineCollapse = setTimeout(() => {
-    timelineExpanded.value = false;
-    timelineCollapse = undefined;
-  }, 250);
-}
-
-function onTimelineCancel(event: PointerEvent) {
-  timelineDragging = false;
-  (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
-  timelineHoverIndex.value = null;
-  timelineExpanded.value = false;
+const timelineOpen = ref(false);
+function selectTimeline(key: string) {
+  emit('timeline-select', key);
+  timelineOpen.value = false;
 }
 
 watch(() => props.timeline?.map((part) => `${part.key}:${part.status}`).join('|'), () => {
-  timelineHoverIndex.value = null;
+  timelineOpen.value = false;
 });
 
 const isFullscreen = ref(false);
@@ -861,6 +812,23 @@ async function toggleLandscape() {
   }
 }
 
+function releaseLandscapeMode() {
+  settings.landscapeLock = false;
+  document.documentElement.classList.remove('force-landscape');
+  try {
+    (window.screen.orientation as ScreenOrientation & { unlock?: () => void })?.unlock?.();
+  } catch {
+    // Orientation lock was not active.
+  }
+  try {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => undefined);
+    }
+  } catch {
+    // Fullscreen was not active on this browser.
+  }
+}
+
 watch(() => settings.landscapeLock, (locked) => {
   document.documentElement.classList.toggle('force-landscape', locked);
 }, { immediate: true });
@@ -891,6 +859,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   disposed = true;
+  releaseLandscapeMode();
   auto.value = false;
   cancelAuto();
   flushOnExit();
@@ -1064,24 +1033,32 @@ onUnmounted(() => {
       </div>
     </template>
 
-    <template #timeline>
-      <div v-if="timeline && timeline.length > 1" class="chapter-timeline">
-        <div v-if="timelineHoverIndex !== null && timeline[timelineHoverIndex]"
-          class="timeline-label">
-          {{ timeline[timelineHoverIndex].title }}
-        </div>
-        <div ref="timelineElement" class="timeline-parts"
-          :class="{ expanded: timelineExpanded }"
-          @pointerdown="onTimelineDown" @pointermove="onTimelineMove"
-          @pointerleave="onTimelineLeave" @pointerup="onTimelineUp"
-          @pointercancel="onTimelineCancel">
-          <span v-for="(part, i) in timeline" :key="part.key"
-            :title="part.title"
-            class="timeline-part" :class="[part.status, {
-              current: part.current !== undefined ? part.current : part.key === storyKey,
-              preview: timelineHoverIndex === i,
-            }]">
-          </span>
+    <template #topRight>
+      <div v-if="timeline && timeline.length > 1" class="timeline-widget">
+        <button class="timeline-toggle" :class="{ open: timelineOpen }"
+          aria-label="Open story timeline" :aria-expanded="timelineOpen"
+          @click="timelineOpen = !timelineOpen">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="5" cy="12" r="2.2" /><circle cx="12" cy="12" r="2.2" />
+            <circle cx="19" cy="12" r="2.2" /><path d="M7 12h2.8M14 12h2.8" />
+          </svg>
+          <span>Timeline</span>
+        </button>
+        <div v-if="timelineOpen" class="timeline-panel" @click.stop>
+          <div class="timeline-panel-head">
+            <span>Chapter timeline</span>
+            <span>{{ timeline.length }} parts</span>
+          </div>
+          <div class="timeline-track">
+            <button v-for="part in timeline" :key="part.key"
+              class="timeline-node" :class="[part.status, {
+                current: part.current !== undefined ? part.current : part.key === storyKey,
+              }]"
+              :title="part.title" @click="selectTimeline(part.key)">
+              <span class="timeline-node-dot"></span>
+              <span class="timeline-node-label">{{ part.title }}</span>
+            </button>
+          </div>
         </div>
       </div>
     </template>
@@ -1089,77 +1066,176 @@ onUnmounted(() => {
 </template>
 
 <style>
-.chapter-timeline {
+.timeline-widget {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  top: 0.6em;
+  right: 0.75em;
   z-index: 4;
-  padding: 0 1em 0.35em;
-  background: linear-gradient(0deg, #000a, transparent);
-  touch-action: none;
-}
-.chapter-timeline .timeline-parts {
   display: flex;
-  gap: 2px;
-  height: 4px;
-  transition: height 0.15s ease;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: 'Noto Sans SC', sans-serif;
 }
-.chapter-timeline .timeline-parts:hover,
-.chapter-timeline .timeline-parts.expanded {
+.timeline-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  height: 2.35em;
+  padding: 0 0.75em;
+  color: #fff;
+  background: #0b0b0dd9;
+  border: 1px solid #ffffffb3;
+  border-radius: 0;
+  font: inherit;
+  font-size: 0.8em;
+  cursor: pointer;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.timeline-toggle svg {
+  width: 1.35em;
+  height: 1.35em;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.timeline-toggle:hover,
+.timeline-toggle.open {
+  color: #fdb300;
+  border-color: #fdb300;
+  background: #0b0b0df2;
+}
+.timeline-panel {
+  position: absolute;
+  top: calc(100% + 0.4em);
+  right: 0;
+  width: min(640px, calc(100dvw - 1.2em));
+  max-width: none;
+  padding: 0.65em 0.7em 0.75em;
+  background: #111116f2;
+  border: 1px solid #fdb30099;
+  box-shadow: 0 8px 24px #000b;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+@media (orientation: portrait) {
+  html.force-landscape .timeline-panel {
+    width: min(640px, calc(100dvh - 1.2em));
+  }
+}
+.timeline-panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin-bottom: 0.55em;
+  color: #ffffffb3;
+  font-size: 0.68em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.timeline-panel-head span:last-child {
+  color: #fdb300;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.timeline-track {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  overflow-x: auto;
+  padding: 0.15em 0 0.25em;
+  scrollbar-width: thin;
+  scrollbar-color: #fdb30088 transparent;
+  touch-action: pan-x;
+}
+.timeline-track::before {
+  content: "";
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  top: 8px;
+  height: 2px;
+  background: #ffffff2e;
+}
+.timeline-node {
+  position: relative;
+  flex: 0 0 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0 0.4em;
+  color: #ffffff80;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 0.76em;
+  text-align: center;
+  cursor: pointer;
+}
+.timeline-node-dot {
+  position: relative;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  margin-top: 2px;
+  background: #2a2a32;
+  border: 2px solid #ffffff55;
+  border-radius: 50%;
+  flex: none;
+}
+.timeline-node.read .timeline-node-dot {
+  background: #fdb30099;
+  border-color: #fdb300cc;
+}
+.timeline-node.reading .timeline-node-dot {
+  background: #fdb30055;
+  border-color: #fdb300aa;
+}
+.timeline-node.current .timeline-node-dot {
+  width: 16px;
   height: 16px;
+  margin-top: 0;
+  background: #fdb300;
+  border-color: #fff;
+  box-shadow: 0 0 0 4px #fdb30033;
+}
+.timeline-node-label {
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.3;
+  white-space: normal;
+  word-break: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.timeline-node.read .timeline-node-label {
+  color: #ffffffb3;
+}
+.timeline-node.current .timeline-node-label {
+  color: #fdb300;
+  font-weight: 600;
+}
+.timeline-node:hover .timeline-node-label,
+.timeline-node:focus-visible .timeline-node-label {
+  color: #ffd166;
 }
 @media (pointer: coarse) {
-  .chapter-timeline {
-    padding: 14px 0.8em calc(0.6em + env(safe-area-inset-bottom));
+  .timeline-toggle {
+    height: 2.75em;
+    font-size: 0.82em;
   }
-  .chapter-timeline .timeline-parts {
-    height: 18px;
-    gap: 3px;
+  .timeline-node {
+    min-height: 4.8em;
+    padding-top: 0.25em;
+    padding-bottom: 0.25em;
   }
-  .chapter-timeline .timeline-parts.expanded {
-    height: 30px;
-  }
-  .chapter-timeline .timeline-part {
-    min-width: 4px;
+  .timeline-node-label {
+    -webkit-line-clamp: 3;
   }
 }
-.chapter-timeline .timeline-part {
-  flex: 1;
-  min-width: 2px;
-  padding: 0;
-  border: none;
-  background: #ffffff26;
-  transition: background 0.12s;
-}
-.chapter-timeline .timeline-part.reading {
-  background: #fdb30066;
-}
-.chapter-timeline .timeline-part.read {
-  background: #fdb30099;
-}
-.chapter-timeline .timeline-part.current {
-  background: #fdb300;
-}
-.chapter-timeline .timeline-part.preview:not(.current) {
-  background: #ffd166;
-}
-.chapter-timeline .timeline-label {
-  position: absolute;
-  left: 1em;
-  right: 1em;
-  bottom: 100%;
-  margin-bottom: 4px;
-  text-align: center;
-  font-size: 0.75em;
-  color: #fff;
-  text-shadow: 0 1px 3px #000;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  pointer-events: none;
-}
-
 .viewer-overlay {
   position: absolute;
   inset: 0;

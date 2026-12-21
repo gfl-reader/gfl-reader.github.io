@@ -77,8 +77,8 @@ function optionalPixel(value: unknown, fallback: number | null, min: number): nu
 export function normalizeSettings(raw: unknown): ViewerSettings {
   const value = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {};
   return {
-    textHeight: optionalPixel(value.textHeight, DEFAULT_SETTINGS.textHeight, 72),
-    textWidth: optionalPixel(value.textWidth, DEFAULT_SETTINGS.textWidth, 280),
+    textHeight: optionalPixel(value.textHeight, DEFAULT_SETTINGS.textHeight, 36),
+    textWidth: optionalPixel(value.textWidth, DEFAULT_SETTINGS.textWidth, 180),
     textboxHidden: typeof value.textboxHidden === 'boolean'
       ? value.textboxHidden : DEFAULT_SETTINGS.textboxHidden,
     landscapeLock: typeof value.landscapeLock === 'boolean'
