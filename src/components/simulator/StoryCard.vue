@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import { CheckCircleFilled, CircleOutlined } from '@vicons/material';
+import {
+  CheckCircleFilled, CircleOutlined, CloudDoneOutlined, CloudSyncOutlined,
+  DownloadForOfflineOutlined, ErrorOutlineOutlined,
+} from '@vicons/material';
 
 import {
   backgroundDefaultCrop, defaultDollPlacement, dollFaceAnchorX, skinArtStyle,
@@ -23,6 +26,9 @@ const props = defineProps<{
   total: number,
   read: boolean,
   disabled?: boolean,
+  showOffline?: boolean,
+  offlineStatus?: 'saving' | 'saved' | 'error',
+  offlineProgress?: string,
   variant?: 'main' | 'side' | 'skin',
 }>();
 
@@ -30,6 +36,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   (event: 'open'): void,
   (event: 'toggle-read'): void,
+  (event: 'toggle-offline'): void,
 }>();
 
 const variant = props.variant ?? 'main';
@@ -73,6 +80,18 @@ const dollStyle = computed(() => {
 // Skin Stories bust: scale from the detected face width and anchor the face
 // at the same line/height on every skin card.
 const artStyle = computed(() => skinArtStyle(props.art));
+const offlineTitle = computed(() => {
+  if (props.offlineStatus === 'saving') {
+    return `Saving for offline${props.offlineProgress ? ` – ${props.offlineProgress}` : '…'}`;
+  }
+  if (props.offlineStatus === 'saved') {
+    return 'Available offline – click to refresh';
+  }
+  if (props.offlineStatus === 'error') {
+    return 'Offline download failed – click to retry';
+  }
+  return 'Save chapter for offline reading';
+});
 </script>
 
 <template>
@@ -96,6 +115,14 @@ const artStyle = computed(() => skinArtStyle(props.art));
           <span :style="{ width: `${percent}%` }"></span>
         </span>
         <span class="card-count">{{ readCount }}/{{ total }}</span>
+        <button v-if="showOffline" class="offline-button" :class="offlineStatus"
+          :title="offlineTitle" :aria-label="offlineTitle"
+          @click.stop="emit('toggle-offline')">
+          <cloud-sync-outlined v-if="offlineStatus === 'saving'" class="offline-spin" />
+          <cloud-done-outlined v-else-if="offlineStatus === 'saved'" />
+          <error-outline-outlined v-else-if="offlineStatus === 'error'" />
+          <download-for-offline-outlined v-else />
+        </button>
         <button v-if="total > 0" class="mark-button"
           :title="read ? 'Mark as unread' : 'Mark as read'"
           @click.stop="emit('toggle-read')">
@@ -280,6 +307,36 @@ const artStyle = computed(() => skinArtStyle(props.art));
   border-radius: 50%;
   color: #aaa;
   cursor: pointer;
+}
+.offline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin-right: 0.55em;
+  border: none;
+  background: none;
+  color: #ffffff99;
+  cursor: pointer;
+}
+.offline-button svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+.offline-button:hover {
+  color: #fdb300;
+}
+.offline-button.saved {
+  color: #63e2b7;
+}
+.offline-button.error {
+  color: #ff6b6b;
+}
+.offline-spin {
+  animation: offline-spin 1s linear infinite;
+}
+@keyframes offline-spin {
+  to { transform: rotate(360deg); }
 }
 .mark-button:hover {
   border-color: #fdb300;
