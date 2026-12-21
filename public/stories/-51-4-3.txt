@@ -1,0 +1,770 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-William\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-william/NPC-William_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"XM8MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/xm8mod/XM8MOD_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Nyto\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/nyto/Nyto_black.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/nyto/Nyto_black_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nemhran\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-nemhran/NPC-Nemhran_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/nytowhite/NytoWhite(1).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MrsGray\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(0).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(8).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bramedb\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-bramedb/NPC-Bramedb_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Narciss\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/narciss/Narciss(2).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-7\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-7/BOSS-7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-9\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-9/BOSS-9.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/AVG_Power_Down.m4a\", \"/audio/bgm/GF_EV5_BattleL1.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/2022winter_sickbed.png\", \"/images/background/black.png\", \"/audio/se/AVG_Slap.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_PPT_Switch.m4a\", \"/images/background/2019summer_6.png\", \"/audio/se/AVG_21Winter_FT_Heel.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Shield_Startup.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/2022winter_base_2.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/GF_22W_SFX_chant.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/fullwhite.png\", \"/audio/bgm/GF_EV4_Map1.m4a\", \"/images/background/2022winter_tower_nyto.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2022winter_base_3.png\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Explosion.m4a\", \"/audio/bgm/GUN_CineTense_loop.m4a\", \"/audio/se/AVG_Gatling_gun.m4a\", \"/audio/bgm/GF_EV6_90w_pt2.m4a\", \"/images/background/2022winter_nps.png\", \"/audio/se/Explode.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_sickbed.png
+
+:se[] /audio/se/Heartbeat.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the brink of death, Morridow lies on the surgical table, holding her breath and not daring to make a sound.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At least, not until that man speaks.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A clean, slender hand takes hold of a somewhat dated record player, then guides the needle onto the surface of a vinyl record.</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shortly after, elegant, flowing music breaks the silence, filling the air all around and echoing in the confined space.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Those long, slender fingers are now grasping a surgical scalpel firmly, its translucent blade gleaming in the light.</p>
+
+:sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...Father.</p>
+
+:sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p>Shh.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man presses his index finger to his lips, cutting off Morridow's voice with some dissatisfaction. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The keen edge travels back and forth before Morridow, reflecting the light into her eyes, and she can't help but feel a slight chill.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>(Rustle)</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The scalpel's edge is as thin as a cicada's wing. It slices open her skin, and amidst the cool sensation, she can feel warm, fresh blood flowing down her cheeks.</p>
+
+:sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p>Nemhran says... you claim to have something important to report.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man's voice is very quiet, as though what he was doing was a gentle, loving caress.</p>
+
+:sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p>You know that I hate wasting time.</p>
+
+:sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>(Gulps) </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow swallows reflexively. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...She knows very well that making this request is a huge gamble. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But at the same time... she is certain that it will pay off.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_sickbed.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...Lunasia.</p>
+
+:classes[!fade-in] :sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sharp blade halts on Morridow's cheek. The wounds from earlier keep gushing blood, but none of it touches the scalpel.</p>
+
+:sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p>Where did you learn that name from?</p>
+
+:sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...I saw her in person, Father.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow forces down her fear and keeps the quavering from her voice.</p>
+
+:sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Please... give me a chance.</p>
+
+:sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow musters the last of her strength and connects to the room's holographic projector.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2019summer_6.png
+
+:audio[] /audio/bgm/m_avg_labyrinth.m4a
+
+:se[] /audio/se/AVG_PPT_Switch.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is a familiar garden. Two indistinct figures sit side by side.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>You really do like this garden very much, considering how you come here to keep me company every day.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>My apologies... (Coughs) If only I wasn't so weak and feeble. You still have your own research, right? You don't need to keep worrying about me. Go do what you want to do.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>We're simply taking shelter here for a while. Once the storm passes, Father will surely bring us back.</p>
+
+:background[] :classes[!night] /images/background/2022winter_sickbed.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Slap.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A resounding slap lands on Morridow's cheek, forcing her to stop her simulation.</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p><span style="font-size: 1.0em">THIS IS NOT SOMETHING YOU SHOULD SEE!!</span></p>
+
+:se[] /audio/se/AVG_Water_Drip.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow dares not move, because the edge that could take her life at any moment is now pressed against her throat. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Blood keeps flowing... drop by drop.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...Of course not, Father.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Though she sounded confident enough in front of Gray... right now, the anxiety she feels is choking her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her life, or perhaps her death, is entirely at the whim of the person before her.</p>
+
+:sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>I have had the honor of speaking to her... more than once.</p>
+
+:sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p>Sister...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man mutters quietly, unconsciously letting go of Morridow's face. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His brain seems to be working rapidly, and multiple expressions cross his face in a short span of time.</p>
+
+:sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p>Is she still there?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As she looks at the savage joy on the man's face, Morridow takes a deep breath to help preserve her calm.</p>
+
+:sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>She has already left— </p>
+
+:sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>But I know how to see her again.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before his face can turn gloomy, she hastily adds that last line.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man violently grabs Morridow by the head and stares her dead in the eyes.</p>
+
+:sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She holds her breath once again, meeting his gaze without flinching.</p>
+
+:sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a brief moment of silence, the man slowly lets go.</p>
+
+:sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p>Make sure no one else learns of this.</p>
+
+:sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...Of course. </p>
+
+:sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>I understand, Father.</p>
+
+:sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p>...Good.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man turns around and glances at a White Nyto behind him.</p>
+
+:sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p>Send her to the modification chamber. I'll be there in a few minutes. </p>
+
+:sprites[NPC-William/0/] :remote[] :narrator[William?] :color[#fff] <p>...Be honored. I have not performed a procedure myself in a long time.</p>
+
+:sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Thank you, Father...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow is almost dragged out of the room by the Nyto. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her head droops weakly, and strands of her hair obscure her face. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nobody can see her smile.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>...If that's your wish, I can fulfill it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow closes her eyes, and in the darkness she sees M4 smiling at her, her face full of pity.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_nps.png
+
+:se[] /audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
+
+:audio[] /audio/bgm/GUN_CineTense_loop.m4a
+
+:classes[!fade-in] :sprites[XM8MOD/0/] :remote[] :narrator[XM8] :color[#fff] <p>Um... This is the last place.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After turning off the offline map in her hand, XM8 carefully severs the security circuits in the power distributor before her. Holding her little knife in her teeth, she sticks a bomb onto the device.</p>
+
+:sprites[XM8MOD/0/] :remote[] :narrator[XM8] :color[#fff] <p><span style="color: #A9A9A9">Miss Persica is amazing... I didn't think this offline map could actually simulate the layout of the power plant.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Also, if one thinks about it, it would be practically impossible for her as a single individual to paralyze an entire power plant... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yet the pulse bombs provided by Persica have made the impossible possible.</p>
+
+:se[] /audio/se/AVG_21Winter_FT_Heel.m4a
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>...</p>
+
+:sprites[XM8MOD/0/] :remote[] :narrator[XM8] :color[#fff] <p>...!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the patrolling footsteps draw close, XM8 pulls her entire body behind cover. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Behind her, the white troopers and their accompanying Nyto march primly down their patrol route. XM8 watches their backs nervously until they vanish completely from view. Only then does she dare stick her head out.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[XM8MOD/0/] :remote[] :narrator[XM8] :color[#fff] <p><span style="color: #A9A9A9">...I'd have been dead if they had found me.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The security at the power plant is tighter than she imagined.</p>
+
+:sprites[XM8MOD/0/] :remote[] :narrator[XM8] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She briefly glances downward. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There are less than five minutes until the detonation of the first bombs she planted.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[XM8MOD/0/] :remote[] :narrator[XM8] :color[#fff] <p>Chessmaster here, the mission will be complete in five minutes. Over.</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Umbrella copies.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Right, that's taken care of... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>XM8 takes a deep breath. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The detonation is only the beginning. She's going to make this place the world's messiest battlefield and stand her ground for as long as she can.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This game of chess will be her masterpiece.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_nyto.png
+
+:audio[] /audio/bgm/GF_22W_SFX_chant.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In Avernus' main hall. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ethereal singing fills the air.</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>Through me the way into the city of miserable melancholy, </p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>Through me the way into the tower of utmost delight, </p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>Through me the way into the doomed masses.</p>
+
+:sprites[Nyto/2/position] :remote[] :narrator[Black Nyto] :color[#fff] <p>Two suns, each illuminating a path.</p>
+
+:sprites[NytoWhite/1/position] :remote[] :narrator[White Nyto] :color[#fff] <p>The path of the mundane world, and the path of the merciful Father.</p>
+
+:sprites[NytoWhite/1/position|Nyto/2/position,同时点亮] :remote[] :narrator[Black/White Nyto] :color[#fff] <p>Sanctum turned into the Devil's pit, the scales into an alter, drenched in sinners' blood. </p>
+
+:sprites[NytoWhite/1/position|Nyto/2/position,同时点亮] :remote[] :narrator[Black/White Nyto] :color[#fff] <p>Each Fury with her nails was tearing at her breast; they smote them with their hands, and cried so loud.</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[NPC-MrsGray/8/] :remote[] :narrator[Gray] :color[#fff] <p>When half way through the journey of our life, </p>
+
+:sprites[NPC-MrsGray/8/] :remote[] :narrator[Gray] :color[#fff] <p>Through this Heaven and Hell art we led,</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>Thou wast made before I unmade. </p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>The anguish thou art in perchance withdraws thee from my memory. </p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>We shall be together, in neither Heaven nor Hell, neither cursed nor redeemed. I did not die, nor yet remained alive.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The amassed Nytos gather around the faint light pouring on that fiendish-looking statue. Led by Nemhran, their voices blend into a chorus. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even the maniacal, thoughtless Narciss is quiet and subdued here. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is an occasion where no disturbance or disruption is permitted.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the gathered Nytos pray, Nemhran lifts her eyes slightly toward the spiral staircase above her— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow is there, covered in blood, being helped up its steps by a pair of Nytos.</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p><span style="color: #A9A9A9">Looks like she survived...</span> </p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p><span style="color: #A9A9A9">...Father is truly merciful.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nemhran looks away from them and gazes thoughtfully at the statue before her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Today, the headless goddess points toward the light, just like every other day.</p>
+
+:sprites[NytoWhite/1/position|Nyto/2/position,同时点亮] :remote[] :narrator[Black/White Nyto] :color[#fff] <p>Merciful Father, bring us—</p>
+
+:background[] :classes[night] /images/background/2022winter_tower_nyto.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Power_Down.m4a
+
+:classes[night] :sprites[NPC-MrsGray/0/] :remote[] :narrator[] :color[#fff] <p>Snap. </p>
+
+:classes[night] :sprites[NPC-MrsGray/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, an ominous humming interrupts the prayer. </p>
+
+:classes[night] :sprites[NPC-MrsGray/0/] :remote[] :narrator[] :color[#fff] <p>The black and white Nytos rise to their feet one after the other, looking around at their surroundings, which have been deprived of their illumination for some unknown reason.</p>
+
+:audio[] /audio/bgm/GF_EV5_BattleL1.m4a
+
+:se[] /audio/se/AVG_ElecSpace.m4a
+
+:sprites[NPC-MrsGray/8/] :remote[] :narrator[Gray] :color[#fff] <p>...An alert? What happened?</p>
+
+:sprites[NPC-Bramedb/6/] :remote[] :narrator[Bramedb] :color[#fff] <p>It's the power station.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[NytoWhite/1/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Big Sisters... </p>
+
+:sprites[NytoWhite/1/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Intruders have appeared on the platform!</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>Narciss.</p>
+
+:sprites[Narciss/2/] :remote[] :narrator[Narciss] :color[#fff] <p>...Heh, <span style="font-size: 1.0em">HAHAHAHA!</span> </p>
+
+:sprites[Narciss/2/] :remote[] :narrator[Narciss] :color[#fff] <p><span style="font-size: 1.0em">Good, good, I was getting bored of this anyway!</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Upon receiving Nemhran's go-ahead, the already-antsy Narciss takes off her mask to reveal the crazed look on her face before she runs out of the main hall.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a
+
+:classes[!night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_nyto.png
+
+:se[] /audio/se/AVG_Shield_Startup.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a brief warning chime, the backup power supply kicks in, and the hall returns to its original state.</p>
+
+:classes[!fade-in] :sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>Do not worry.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nemhran's quiet command instantly quells the uneasy Nytos.</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>This was expected... Were you hoping that these bothersome flies would do nothing but buzz around before our eyes?</p>
+
+:sprites[NPC-MrsGray/8/] :remote[] :narrator[Gray] :color[#fff] <p>...</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>I detected 14 Dolls before this. </p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>The one at the power plant is...</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In an instant, the data on Tactical Doll XM8 enters all the Nytos' virtual cognition images. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>From her model number, to her Imprinted weapon, her tactical inclinations, her service history... it's all there.</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>There is no need to panic. </p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>She is merely a capering clown.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nemhran glances at the Nyto next to her casually and beckons at her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The White Nyto obediently steps up.</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>The backup power supply will last one hour. </p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>It is more than enough to eliminate this Doll. Send your people over.</p>
+
+:sprites[NytoWhite/1/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Yes, it shall be done.</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>Also... once it's done, eliminate all the personnel involved and have them replaced. </p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>We do not keep failures here.</p>
+
+:sprites[NytoWhite/1/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Yes...</p>
+
+:sprites[NPC-MrsGray/8/] :remote[] :narrator[Gray] :color[#fff] <p>...I will take responsibility for handling this matter.</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>Of course you will.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nemhran looks disdainfully at Gray.</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>As for the other units... Report to me immediately once the battle begins. </p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>I will be sharing information in real-time.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nemhran looks around at everyone.</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>Leave only one survivor. As for the rest—kill them all.</p>
+
+:sprites[NPC-MrsGray/8/] :remote[] :narrator[Gray] :color[#fff] <p>...Understood.</p>
+
+:sprites[NPC-Bramedb/6/] :remote[] :narrator[Bramedb] :color[#fff] <p>Got it.</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>This may be your last chance, Gray. </p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>...Cherish it.</p>
+
+:sprites[NPC-MrsGray/8/] :remote[] :narrator[Gray] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray closes her eyes. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the darkness before her is Grig, so pale that she is nearly translucent, lying in a repair tank.</p>
+
+:classes[!fade-in] :sprites[NPC-MrsGray/8/] :remote[] :narrator[Gray] :color[#fff] <p>Grig...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_nyto.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She mutters to herself as she leaves the hall.</p>
+
+:classes[!fade-in] :sprites[NPC-Bramedb/6/] :remote[] :narrator[Bramedb] :color[#fff] <p>How sad~</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p>As for the rest of you—resume your prayers! </p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[Nemhran] :color[#fff] <p><span style="font-size: 1.0em">Did anyone say you could stop?</span></p>
+
+:sprites[NytoWhite/1/position,shake] :remote[] :narrator[White Nyto] :color[#fff] <p>...!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At Nemhran's command, the low-ranking Nytos who did not receive any orders return to their places hastily.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And on the tower platform not far from this place, the curtains rise on a bloody massacre.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_base_2.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On the tower platform, Avernus.</p>
+
+:audio[] /audio/bgm/GF_EV6_90w_pt2.m4a
+
+:se[] /audio/se/AVG_21Winter_FT_Heel.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The hollow-eyed Nytos pace out their patrol route like marionettes.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>...</p>
+
+:sprites[NytoWhite/0/position|Nyto/1/] :remote[] :narrator[White Nyto] :color[#fff] <p>How many aircrafts were there in the captured outpost?</p>
+
+:sprites[NytoWhite/0/position|Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>We are taking stock now, but there were at least six of them. However, some of them were destroyed. We can't sync our information at the moment...</p>
+
+:sprites[NytoWhite/0/position|Nyto/1/] :remote[] :narrator[White Nyto] :color[#fff] <p>...</p>
+
+:sprites[NytoWhite/0/position|Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>Do you think the intruders will enter the towers?</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>How likely do you think it is that people willingly go to their deaths?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a hint of disdain in the White Nyto's voice.</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>It would obviously save us the effort of finding them if they come walking in themselves. </p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>The secrets of Avernus must never be revealed. Even if they did not come, our sisters would not permit them to leave with our secrets.</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Black Nyto nods in understanding.</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Have you finished your patrol?</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>Yes. This is the 327th one today. No abnormalities found.</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Then—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The White Nyto nods, then just as she is about to turn and leave—</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A hand suddenly reaches out from beyond the edge of the platform like an earthbound spirit, closing around the Black Nyto's ankle.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before she can cry out, she is forcefully flung off the platform and into the abyss.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NytoWhite/0/position,shake] :remote[] :narrator[White Nyto] :color[#fff] <p>—?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The White Nyto witnesses the whole thing, but just as she is about to cry out—</p>
+
+:audio[] /audio/bgm/GF_EV4_Map1.m4a
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a flash of dazzling white, and a pillar of light rises from below, instantly piercing her throat.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She tumbles to the side, like a puppet whose strings have been cut, and falls from the platform.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Right after that, two girls in black haul themselves up from the edge of the platform.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_base_2.png
+
+:classes[fade-in !blank] :sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>We've reached the platform.</p>
+
+:classes[!fade-in] :sprites[BOSS-9/0/shake] :remote[] :narrator[Architect] :color[#fff] <p>Man, I'm beat... How come THEY get the aircrafts while we have to climb all the way up?!</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>...Cut the crap. It's time to work.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Yup... You're right. ♪</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Architect grins as she loads the cannon she's holding.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Ferrum to Unicorn, we've reached the platform. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Preparing to fire—</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom—</p>
+
+:sprites[NytoWhite/0/position,shake] :remote[] :narrator[White Nyto] :color[#fff] <p><span style="font-size: 1.0em">W-we're under attack!!</span></p>
+
+:se[] /audio/se/AVG_Gatling_gun.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">Bang, bang, bang!!</span> </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Nytos patrolling the platform are suddenly under attack. In a panic, they try to counterattack, but they are promptly shredded by the heavy bombardment of ordnance from above.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Unicorn copies... Oh, you piece of work. Don't just start shooting before I even send an acknowledgement.</span></p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Enemies at 1 o'clock have all been eliminated.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Yaaay! What difference does it make? It all ends up the same anyway! Hahahaha!!!</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Get back behind cover.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_base_3.png
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The ferocious fire abates, and their nimble figures roll behind the transport truck they're using for cover.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!!! </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amidst the glow of the explosions, they stand back to back, holding a cannon and gunbow respectively.</p>
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Oh, well... Not like it's a bad thing.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Umbrella and Nitrogen have begun their infiltration. Hang in there.</span></p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>No problem! I guarantee aaaalll~ eyes will be on us!</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Don't get careless!</p>
+
+:se[] /audio/se/AVG_Gunfire.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After their initial panic, the Paradeus forces respond quickly and immediately surround the two intruders. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, even in the face of so many enemies, the laughing Doll and her grim-faced partner simply raise their weapons and generously baptize their opponents in flames.</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Start by taking out the heavy weapons on the platforms! </p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>All we can count on here is a firepower advantage!</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Got it!</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Architect licks her lips and lifts her cannon. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a round of fire, she takes aim again, but not at the enemy or their aircrafts. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Instead—</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">Boom!</span></p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">Boom!!</span></p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">Boom!!!</span></p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Where the hell are you shooting?!</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>At the tower entrance, of course! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Take that out first and their reinforcements won't be able to get out here so easily!</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>...!</p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before Gager can object, Architect's bombardment has already collapsed the passage that was originally meant for transport trucks. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The white troopers and Nytos who couldn't flee in time have been buried under the metal and rubble.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>That should buy us at least another five minutes, right?</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>You...</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>This is Ferrum, no high-ranking Nytos sighted on the platform.</p>
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Unicorn copies. Don't lower your guard.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">They should have aircrafts inside the towers.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Reinforcements should be arriving soon.</span></p>
+
+:sprites[/0/] :remote[] :narrator[UMP9] :color[#fff] <p><span style="color: #00CCFF">Which high-ranking Nyto do you think will show up?</span></p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>...If it's Grig or Gray, we can handle them. </p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Bramedb is even less of an issue. We're not so weak that electronic disruption would cripple us.</p>
+
+:sprites[/0/] :remote[] :narrator[UMP9] :color[#fff] <p><span style="color: #00CCFF">Haha, then I hope you don't draw the worst card.</span></p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>It'll be fine, I've always been confident in my luck! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Besides, even if they come from above, I'll shoot them down before they land—!!</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!!!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_base_3.png
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzt... Pzzzt... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A sound that is a hundred times louder than Architect's shells shakes them so hard that even their comms emit the sound of electrical static in protest.</p>
+
+:sprites[BOSS-9/0/shake] :remote[] :narrator[Architect] :color[#fff] <p>...Hm?!</p>
+
+:sprites[BOSS-7/0/position,shake] :remote[] :narrator[Gager] :color[#fff] <p>Urgh...!!!</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">...Ferrum? What happened?</span></p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/GF_EV6_90w_pt3.m4a
+
+:se[] /audio/se/AVG_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A powerful explosion sweeps away the piles of twisted steel and debris in front of the passage. The flying metal sheets and rocks crush the white forces and Nytos in front of Architect and Gager. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Not even in their wildest dreams did they expect to be attacked from behind while they were focused on dealing with the enemy. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...But this is not a planned ambush. It is merely "her" kicking a bothersome obstacle out of the way.</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>...Squad Ferrum has encountered a high-ranking Nyto.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ka-clack. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The cannon and gunbow reload at the same time, and the Dolls turn to face "her" with a grave look on their faces.</p>
+
+:sprites[/0/] :remote[] :narrator[UMP9] :color[#fff] <p><span style="color: #00CCFF">...How did they respond so soon?!</span> </p>
+
+:sprites[/0/] :remote[] :narrator[UMP9] :color[#fff] <p><span style="color: #00CCFF">Who is it? Is it Gray? Grig? Or Bramedb?!</span></p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tap.</p>
+
+:sprites[Narciss/2/] :remote[] :narrator[Narciss] :color[#fff] <p>It stinks... It stinks of intruders...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The petite Nyto leisurely strolling down the slope from the tower entrance surveys the ragged battlefield before her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the end, her murderous gaze turns to the two S.F. Dolls standing side by side.</p>
+
+:sprites[Narciss/2/] :remote[] :narrator[Narciss] :color[#fff] <p>Is it you? Are you the maggots who dared disturb Big Sister's rest?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>...It's Narciss.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

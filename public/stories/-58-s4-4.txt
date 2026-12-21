@@ -1,0 +1,280 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-5\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-5/BOSS-6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Rudolf\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-rudolf/NPC-Rudolf_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_20Winter_Burnfire_Loop.m4a\", \"/images/background/2021summer_militaryairport.png\", \"/images/background/black.png\", \"/images/background/2020white-2.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/images/background/2020white-1.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_AMB_Wind.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/AVG_brake.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_MAP11_BGM.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_20Winter_People_Panic.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/m_avg_labyrinth.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alchemist goes down a different route from her friends and boards the standalone elevator.</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After exiting the elevator, Alchemist finds herself one level above, but everything before her eyes is pitch-black. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Upon realizing something is wrong, Alchemist immediately turns to leave, but after taking a few steps, she realizes she can't feel the elevator she took up here.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>...Well, this is annoying.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her communicator doesn't seem to be working, so all she can do is feel around for a way out.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+- <p>Head toward the sound of blowing wind.</p>
+
+  `branch = 1`
+
+- <p>Head toward the fragrance of flowers.</p>
+
+  `branch = 2`
+
+- <p>Head toward the sensation of heat.</p>
+
+  `branch = 3`
+
+`branch = 0`
+
+:se[] /audio/se/AVG_AMB_Wind.m4a
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Reduced to groping around blindly in the darkness, Alchemist decides to trust in her sense of hearing. </p>
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She slowly heads toward the sound of howling wind... when all of a sudden, a brilliant light banishes the darkness before her eyes.</p>
+
+:background[] :classes[!night] /images/background/2021summer_militaryairport.png
+
+:audio[] /audio/bgm/GF_MAP11_BGM.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+`branch == 0 or branch == 1` :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the very next moment, Alchemist finds herself standing under the night sky. </p>
+
+`branch == 0 or branch == 1` :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is an airfield at night. A strong, cold wind buffets her body, and before her is a plane that is about to take off.</p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A clamorous noise comes from behind her. She turns around and sees a group of humans coming her way.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Reporter] :color[#fff] <p>How will the government deal with the contamination from this explosion? </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Reporter] :color[#fff] <p>Why has the spread of the affected area not been curtailed?! </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Reporter] :color[#fff] <p>Could you please tell us what the actual conditions are like?! How many casualties are there?! </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Reporter] :color[#fff] <p>Could you answer us? Mr. Minister! Please answer us!</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Official] :color[#fff] <p>The search and rescue teams are doing their best to rescue victims, and the purification work is underway...</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Reporter] :color[#fff] <p>Then could you please tell us why you chose this moment to leave? </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Reporter] :color[#fff] <p>According to an inside scoop, most of the wealthy residents in the city have packed up and left! </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Reporter] :color[#fff] <p>Is this related to the government's inability to manage the spread of the contamination?!</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Official] :color[#fff] <p>I am leaving on official business! Please do not make false allegations!</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A government official is attempting to fight his way through a throng of pressmen toward his private plane. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tensions are high and tempers are heated, judging by the exchange of words and the jostling bodies.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Reporter] :color[#fff] <p>A moment please, Mr. Minister! Please answer this question! </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Reporter] :color[#fff] <p>Were the funds earmarked by the government for purification purposes used on actual anti-contamination policies?! </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Reporter] :color[#fff] <p>Minister!!</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the end, the official gets on the plane under the cover of his bodyguards. Exasperated, the media begins shouting abuse at him. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as he is about to leave...</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Explode.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom!!</p>
+
+:se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A massive explosion blows the plane to bits right as its engine starts up. The shockwave sends the crowd around it sprawling on the ground. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Merrily burning flames rip through the night in a terrifying scene.</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh...</p>
+
+`branch == 0 or branch == 1` :sprites[BOSS-5/0/shake] :remote[] :narrator[Alchemist] :color[#fff] <p>...!!</p>
+
+:se[] /audio/se/AVG_20Winter_People_Panic.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A troop of Paradeus soldiers suddenly appears. Alchemist reflexively raises her weapons, but then she hears the screams from behind her.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A hail of bullets massacre all the bodyguards and journalists present. They whiz through Alchemist's body, but do her no harm.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After ensuring that there are no survivors, the White Faction troopers surround the area. Then the official, who was apparently killed in the explosion, emerges from among them. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He clears his throat, and then...</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Official] :color[#fff] <p>It was just a small accident. Please keep calm, everyone. The situation is under control. We will devote all our efforts to protecting the people, so please do not panic... </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Official] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+`branch == 0 or branch == 1` :classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Everything goes blank. </p>
+
+`branch == 0 or branch == 1` :classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The lights immediately go out, and Alchemist is plunged into darkness once more. </p>
+
+`branch == 0 or branch == 1` :classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the same time, she realizes she can't hear the wind anymore.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Reduced to groping around blindly in the darkness, Alchemist decides to trust in her sense of smell. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She slowly heads toward the sweet scent of flowers... when all of a sudden, a brilliant light banishes the darkness before her eyes.</p>
+
+`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020white-1.png
+
+:audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
+
+`branch == 0 or branch == 2` :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the very next moment, she finds herself standing in a courtyard. </p>
+
+`branch == 0 or branch == 2` :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The birds are chirping, the bugs are buzzing, and the wind is blowing through the trees—a vista of tranquility. </p>
+
+`branch == 0 or branch == 2` :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is the source of the floral fragrance that Alchemist has smelled.</p>
+
+:se[] /audio/se/AVG_brake.m4a
+
+`branch == 0 or branch == 2` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Vroom...</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sound of an engine comes from behind her. Alchemist turns and sees a black sedan parked at the doorway of the garden. Two bodyguards in black quickly exit the vehicle and pass through Alchemist before entering the mansion in front of her. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just then, a middle-aged man slowly disembarks and quietly peers through Alchemist.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bodyguards emerge from the mansion with a girl in tow. She looks tensely at the middle-aged man, wondering if she should speak.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Rudolf/1/] :remote[] :narrator[Von Oberstein] :color[#fff] <p>...This is a necessary sacrifice, my daughter.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>No sacrifices are ever necessary, Father. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>You are simply tormenting your own daughter for your own personal gains.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Rudolf/1/] :remote[] :narrator[Von Oberstein] :color[#fff] <p>You will understand me someday, ****.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Close.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man waves, and the bodyguards shove the girl into the car.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>Father... Rudolf! You can't!</p>
+
+:se[] /audio/se/AVG_engine_speedup.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a roar of its engine, the car vanishes rapidly into the distance.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+`branch == 0 or branch == 2` :classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Everything goes blank. </p>
+
+`branch == 0 or branch == 2` :classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The lights immediately go out, and Alchemist is plunged into darkness once more. </p>
+
+`branch == 0 or branch == 2` :classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the same time, she realizes she can't smell the flowers anymore.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Reduced to groping around blindly in the darkness, Alchemist decides to trust in her sense of touch. </p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She slowly heads toward the rolling waves of heat... when all of a sudden, a brilliant light banishes the darkness before her eyes.</p>
+
+`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020white-2.png
+
+:audio[] /audio/bgm/m_avg_labyrinth.m4a
+
+`branch == 0 or branch == 3` :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the very next moment, she sees a glowing fireplace before her. </p>
+
+`branch == 0 or branch == 3` :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the darkness, this light is her only signpost.</p>
+
+`branch == 0 or branch == 3` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a sofa beside the fireplace, but nobody is sitting on it. </p>
+
+`branch == 0 or branch == 3` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beyond the sofa is a small table, with several letters on it. </p>
+
+`branch == 0 or branch == 3` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a fire poker by the sofa, its tip glowing red. Upon closer inspection, over a dozen letters are burning in the fireplace.</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alchemist approaches the table and tries to pick up one of the few letters that remain on it, but her hand passes right through. She has no choice but to only read the parts that aren't covered up.</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The Holy Grail Project aims to explore the influence of the Relics civilization on humanity itself, **** in particular. </p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Its director and lead researcher, Professor ** from Johns Hopkins University in Baltimore, was investigated and expelled from the US Relics Agency for academic misconduct. </p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I believe she will be of great help to us.</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>***** is a top-class specialist in Relics scientific research, and she will doubtlessly have an extraordinary effect on pushing our plan forward. We should spare no effort in attempting to recruit her. </p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is currently still in the Neo-Soviet Union, but will return to Germany soon. That will be our chance.</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"The Hela research program is going very poorly. To date, there have been no successful cases. Perhaps I thought too highly of her."</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"She is a lunatic."</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Alchemist tries to learn more...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+`branch == 0 or branch == 3` :classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Everything goes blank. </p>
+
+`branch == 0 or branch == 3` :classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The lights immediately go out, and Alchemist is plunged into darkness once more. </p>
+
+`branch == 0 or branch == 3` :classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the same time, she realizes she can't feel the heat anymore.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The wind has stopped blowing, the scent of flowers has vanished, and even the heat has cooled off into nothingness. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the darkness, Alchemist is completely lost, and she cannot find the elevator.</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>...What a messed up place.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alchemist raises her weapons and revs up her motors, instantly maxing out her strength and mobility outputs... Then she dashes forth and starts tearing wildly at her surroundings.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The tremendous destructive force instantly annihilates the room. Her footing vanishes as the punctured floorboards collapse, plunging her downwards. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

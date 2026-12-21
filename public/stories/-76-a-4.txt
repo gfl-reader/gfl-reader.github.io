@@ -1,0 +1,830 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-WilliamYoung\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-williamyoung/NPC-WilliamYoung_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-williamyoung/NPC-WilliamYoung_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-williamyoung/NPC-WilliamYoung_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Rudolf\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-rudolf/NPC-Rudolf_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-rudolf/NPC-Rudolf_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-rudolf/NPC-Rudolf_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Lunasia\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2020white-2.png\", \"/audio/bgm/BGM_DescartesInTheTheatre.m4a\", \"/audio/se/AVG_2023Slow_Heart_Monitor1.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_2023Slow_Heart_Monitor2.m4a\", \"/audio/se/AVG_2023Slow_Heart_Monitor3.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/2022summer_garden.png\", \"/audio/bgm/BGM_AuguriesofInnocence.m4a\", \"/audio/se/Angel.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/images/background/2020summerflowerfield.png\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/AVG_Applause.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/202407_stasibuilding.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/2022saros_corridor.png\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/images/background/202408_lab.png\", \"/audio/bgm/GF_22W_SFX_chant.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020white-2.png
+
+:audio[] /audio/bgm/BGM_DescartesInTheTheatre.m4a
+
+:se[] /audio/se/AVG_2023Slow_Heart_Monitor1.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>XX/XX/2049, Oberstein Ancestral Estate, Berlin.</p>
+
+:classes[!fade-in] :sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is a bitter afternoon of unending rain. In his memory, the weather remained dreadful throughout those final days.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_2023Slow_Heart_Monitor2.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He no longer remembers how long he had stood at the bedside. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At first, he seemed to be sitting beside the bed. But at some point, he found himself standing close to the heart monitor, staring at the wavering line of life as it gradually flattened... until there was not the slightest ripple left.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_2023Slow_Heart_Monitor3.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Death has ultimately delivered its malice with its own hands.</p>
+
+:sprites[/0/] :remote[] :narrator[Butler] :color[#fff] <p>Young Master, it's over. Let them proceed.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The people in white are not angels. They are not even doctors. Faced with a life fading in their hands, they show no reverence, nor do they offer the customary condolences or assurances of having done their best.</p>
+
+:sprites[/0/] :remote[] :narrator[Medical Staff] :color[#fff] <p>Sir, it's been confirmed that the test subject lost all vital signs. We may need to rethink the project's subsequent experimental direction...</p>
+
+:sprites[NPC-Rudolf/1/] :remote[] :narrator[Oberstein] :color[#fff] <p>I understand. </p>
+
+:sprites[NPC-Rudolf/1/] :remote[] :narrator[Oberstein] :color[#fff] <p>As for the sect... a new candidate must be selected as soon as possible. Have them arrange it immediately.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>...Would you trust me with that, Father?</p>
+
+:sprites[NPC-Rudolf/1/] :remote[] :narrator[Oberstein] :color[#fff] <p>Ballard?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As if only just noticing his youngest son standing to the side, Oberstein looks down and fixes his aged yet piercing eyes on the boy. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The young boy turns toward him with a confident and respectful smile.</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>While my sister was still alive, I observed much of Paradeus' operations. I understand all the procedures. </p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>Being the Holy Maiden's younger brother has its conveniences. At present, only I possess that advantage. </p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>And... recently I have been conducting some research myself. I am far from Professor Laplace's level, of course, but I can certainly assist you, Father.</p>
+
+:sprites[NPC-Rudolf/2/] :remote[] :narrator[Oberstein] :color[#fff] <p>Oh...?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Oberstein studies him as though seeing him for the first time.</p>
+
+:sprites[NPC-Rudolf/2/] :remote[] :narrator[Oberstein] :color[#fff] <p>Enough of this clumsy grown-up masquerade, Ballard. You are only a child. </p>
+
+:sprites[NPC-Rudolf/2/] :remote[] :narrator[Oberstein] :color[#fff] <p>Perhaps your sister's death has struck you too hard. But as things stand...</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/2/] :remote[] :narrator[Ballard] :color[#fff] <p>I am serious, Father. </p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/2/] :remote[] :narrator[Ballard] :color[#fff] <p>You know that I am serious, and you even believe it is feasible. Otherwise, you would not waste time speaking with me. </p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/2/] :remote[] :narrator[Ballard] :color[#fff] <p>You simply paid too little attention to me before to know whether I truly possess this capability.</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[] :narrator[Oberstein] :color[#fff] <p></p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[] :narrator[Oberstein] :color[#fff] <p>Go on.</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[] :narrator[Ballard] :color[#fff] <p>As I said, Father, you need someone trustworthy to manage Paradeus. </p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[] :narrator[Ballard] :color[#fff] <p>The most suitable candidate would be Professor Laplace, but she cares only about her research. If you hand the sect to her, she will let it wither on its own. That is not an outcome you desire. </p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[] :narrator[Ballard] :color[#fff] <p>I admit I am too young to command obedience, but I can begin as her assistant, just as my sister once did. </p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[] :narrator[Ballard] :color[#fff] <p>I will do better than she did. I am more intelligent, and I know when to bow my head.</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[] :narrator[Oberstein] :color[#fff] <p>...A child your age should be weeping beside his sister's body, Ballard.</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Most people my age do not even comprehend the concept of death, Father.</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/0/] :remote[] :narrator[Oberstein] :color[#fff] <p>Until an appropriate candidate is found, I will indulge your horseplay for a time. But there are limits.</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>Thank you. I will not disappoint you... Father.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man gives a slight nod. After one final assessing glance at the cold corpse on the bed, he turns and leaves the room.</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[Medical Staff] :color[#fff] <p>As for the subsequent handling of the test subject...</p>
+
+:classes[!fade-in] :sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>...I will handle it. Naturally, before handing her over to Professor Laplace, a... thorough inspection is required. </p>
+
+:classes[!fade-in] :sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>And as the daughter of the Oberstein family, my sister deserves a grand funeral and memorial service. You would not wish to tarnish our household's name, would you?</p>
+
+:sprites[/0/] :remote[] :narrator[Medical Staff] :color[#fff] <p>Of course not!</p>
+
+:sprites[/0/] :remote[] :narrator[Butler] :color[#fff] <p>...Young Master!</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The elderly butler cries out and drops to his knees, anxiously lifting Ballard's hand.</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ballard lowers his head, staring silently and expressionlessly at his own palm.</p>
+
+:sprites[/0/] :remote[] :narrator[Butler] :color[#fff] <p>Good heavens... fetch bandages! You fools! </p>
+
+:sprites[/0/] :remote[] :narrator[Butler] :color[#fff] <p>How did you injure yourself, Young Master?</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>...Probably on the lab equipment. Those things are... very sharp.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He closes his hand again, allowing blood to stream along the lines of his palm. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Only fools weep meaningless tears.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022summer_garden.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!blank memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Garden, Oberstein Estate.</p>
+
+:audio[] /audio/bgm/BGM_AuguriesofInnocence.m4a
+
+:classes[!fade-in] :sprites[NPC-WilliamYoung/1/shake] :remote[] :narrator[Ballard] :color[#fff] <p>Ow...</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>I'm sorry... gravel and splinters are embedded in the flesh. I need to clean the wound before I can bandage it—</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a small pair of tweezers, Lunasia carefully picks debris from his wound bit by bit. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even with the lightest touch, the pain is unavoidable.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Though he endures as best he can, a cry escapes him.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Ugh...</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>I'm sorry, that still hurt, didn't it? You're bearing it very bravely. </p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>But this pain is necessary. If you avoid it because you're afraid, the wound will never heal.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her eyes are filled with concern, though her seriousness resembles that of a real nurse. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Soon, however, her bright gaze softens further, and she extends her hand toward him.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>If it's too painful, then squeeze my hand.</p>
+
+:sprites[NPC-Lunasia/2/] :remote[] :narrator[Lunasia] :color[#fff] <p>If pain cannot be avoided, then at least let me share it with you.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Without waiting for Ballard's consent, she takes his hand.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He stares blankly at her face for a moment. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She has already resumed her work, scraping once more across raw nerves. A piercing pain shoots straight to his skull.</p>
+
+:sprites[NPC-WilliamYoung/1/shake] :remote[] :narrator[Ballard] :color[#fff] <p>Ugh... Argh!</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Almost reflexively, Ballard clenches his fist, squeezing Lunasia's hand hard.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her expression does not change. She continues her careful movements. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When he loosens his grip slightly, he notices her fair hand is now red and swollen.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But she says nothing.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Soon, the cleaning is complete. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When Lunasia straightens up, he realizes—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To treat his wound more easily, she has been kneeling on the garden's gravel path the entire time. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beneath her skirt, her knees are already marked with deep red abrasions.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After she fetches gauze and antiseptic, Ballard's gaze cannot leave her knees, which are no better off than his own.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>How did you get beaten up so badly?</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>At first there were only two of them. I could handle it. </p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>But more kept coming, and I was knocked down.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ballard speaks softly, avoiding his sister's eyes for some reason.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>In the end, several of them pinned me to the ground and made a fat boy ride a bicycle over me...</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>They did something like that?! Tell me who they are! </p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>They must pay for what they've done and apologize properly!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia immediately rises, fire blazing in her eyes. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is the first time he has seen anger on her face.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>There's no point. It'll be hard to track them down. They're not my classmates, just a group of local thugs.</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>Even if it's difficult, we can't let people like that do as they please. </p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>What was it about? Were they trying to extort you?</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>...No. A stray dog started following me after school. I fed it a little, then those two came over. </p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>They pushed me aside and forcibly took the dog. It was terrified, barking the whole time. </p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>I tried to reason with them, but they said it was their entertainment for the day. If I wanted to stop them, I would have to provide some alternative amusement for them. </p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>I tried to argue... and they hit me.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tears stream uncontrollably. He turns his head away, unwilling to let Lunasia see his disgrace. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After finishing the bandage, she reaches out and gently wipes his tears.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Anyway... they pinned the dog down and rode over it the same way they rode over me... </p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Then they beat me up again before leaving...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>By the time he finishes, Lunasia's face is like frost.</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>Starting tomorrow, we'll go to and from school together. </p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>With me there, no one will bully you, Bill.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>I just... don't understand. I can't make sense of it...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ballard grabs his hair, tugging at it as though that might ease something inside him.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Why would they do that...? It's irrational, isn't it...?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His eyes are red as he rubs and pulls at his hair, strands falling loose. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Maxims, philosophies, and laws concerning the rights of all beings taught to him by prestigious academics tumble inside his mind...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yet none of that education explains his situation.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Aren't humans the only creatures endowed with reason? Then why do people like that exist? Even knowing they'll eventually face punishment or meet someone stronger than themselves, why be so foolish? </p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Is this kind of irrationality permitted? </p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Why would whatever created humanity allow such thoughts to arise in our minds? </p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Just because they have greater numbers, they think they can wield violence freely and beat those weaker than themselves without hesitation.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Is everyone like this? Or only them?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The more he speaks, the more agitated he becomes. Tears fall again. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He tries to wipe them away, but grief and indignation flood like a dam has burst.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, Lunasia draws his head into her arms. A gentle fragrance envelops him—only much later does he learn that it is the scent of jasmine. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A steady, peaceful warmth surrounds him. His sorrow dissolves, replaced by a spreading warmth.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>...Sister?</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>It's not just them. Everyone is the same, Bill. It's simply what the world is like... </p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Cold. Cruel. Hungry. Everywhere there is soil that breeds sin. Everywhere there is senseless predation of the strong upon the weak. </p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>But as long as we remain by each other's side, none of that will matter. </p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>I can protect you. Will you trust me, Bill?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He cannot see her expression. All he can think of is the abrasions on her knees.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>...Why?</p>
+
+:sprites[NPC-Lunasia/0/|NPC-WilliamYoung/1/] :remote[] :narrator[Lunasia] :color[#fff] <p>Why what?</p>
+
+:sprites[NPC-Lunasia/0/|NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Why are you so gentle with me?</p>
+
+:sprites[NPC-Lunasia/2/|NPC-WilliamYoung/1/] :remote[] :narrator[Lunasia] :color[#fff] <p>Isn't it obvious? Because you are my baby brother, and I am your big sister. </p>
+
+:sprites[NPC-Lunasia/2/|NPC-WilliamYoung/1/] :remote[] :narrator[Lunasia] :color[#fff] <p>A big sister is meant to protect her younger brother. You're still so small... </p>
+
+:sprites[NPC-Lunasia/2/|NPC-WilliamYoung/1/] :remote[] :narrator[Lunasia] :color[#fff] <p>One day, when you grow up and gain more strength, it will be your turn to protect your sister.</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>Now then, let's go settle the score with those brats who bullied you...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is on that rainy day that Ballard understands, for the first time, what the word "sister" truly means—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is a word that smells like jasmine.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!blank !memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022summer_garden.png
+
+:se[] /audio/se/Angel.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Garden, Oberstein Ancestral Estate.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next day, a funeral is held in the garden of the historic Oberstein family estate. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ballard has never seen so many people before. The vast mansion is packed with mourners who have come to pay their respects.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They all wear black formal attire, each holding a white chrysanthemum as they step forward to mourn before the enormous coffin.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...What a ridiculous charade.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As he moves through the crowd toward the coffin, Ballard finds himself recalling his childhood. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>From the moment he was born, there has been no memory of a mother in his life.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His father is always either busy with work or wholly absorbed in his research, never sparing him even a fragment of attention. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His endless childhood has been shrouded in gloom and desolation.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Only his sister was different. She was a beam of light that brought color, illuminating the few corners of the world that still held a trace of warmth.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022summer_garden.png
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before he knows it, Ballard has already passed through the crowd and arrived by the coffin. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After the initial round of mourning ends, the centerpiece of the funeral draws no more real attention.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To them, this is merely another gathering for conversation.</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>This will not be the last time we meet... </p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>...Sister.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He lifts a hand and signals to the attendants at his side to carry the coffin away.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020summerflowerfield.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Butler] :color[#fff] <p>...Here? Are you certain, Young Master? </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Butler] :color[#fff] <p>Lord Oberstein instructed us to deliver it to the research institute...</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>Do you believe you understand my father better than I do?</p>
+
+:sprites[/0/] :remote[] :narrator[Butler] :color[#fff] <p>No... that's not what I meant!</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The butler hurriedly directs the workers to set the coffin down, then steps back.</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>...This will do. You may leave now. </p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>Someone else will take over from here.</p>
+
+:sprites[/0/] :remote[] :narrator[Staff] :color[#fff] <p>Th-that... very well.</p>
+
+:sprites[/0/] :remote[] :narrator[Staff] :color[#fff] <p>Then we'll be—</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the workers turn to leave, the expressionless Ballard pulls the trigger behind them. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even though he has modified the handgun to minimize recoil, the repeated shots still leave his hand stinging.</p>
+
+:sprites[/0/] :remote[] :narrator[Butler] :color[#fff] <p><span style="font-size: 1.0em">W-what are you doing, Young Master?!</span></p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>...I'm sorry, Grandpa Caine. </p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>But no one can know about this.</p>
+
+:sprites[/0/] :remote[] :narrator[Butler] :color[#fff] <p>We can pay them off! Lord Oberstein surely wouldn't—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ballard does not lower the gun. Coldly, he turns the barrel toward the old man in front of him.</p>
+
+:sprites[/0/] :remote[] :narrator[Butler] :color[#fff] <p>Y-Young Master...?</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>I said "no one", Grandpa Caine.</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With another gunshot, the old man's shocked gaze gradually turns dull.</p>
+
+:se[] /audio/se/AVG_Applause.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clap. Clap. Clap.</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>...!</p>
+
+:sprites[NPC-Rudolf/1/] :remote[] :narrator[Oberstein] :color[#fff] <p>...You surprise me, Ballard.</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>...Father?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Slow, rhythmic applause echoes alongside that warm, gentle voice, yet it sends a chill crawling down Ballard's spine. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The previously quiet alley is instantly sealed off by black-clad bodyguards blocking every exit.</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>How did you—?!</p>
+
+:sprites[NPC-WilliamYoung/2/|NPC-Rudolf/1/] :remote[] :narrator[Oberstein] :color[#fff] <p>I admit I have neglected you somewhat, Ballard. I never imagined that, without my knowledge, my son would grow to be so capable.</p>
+
+:sprites[NPC-WilliamYoung/2/|NPC-Rudolf/0/] :remote[] :narrator[Oberstein] :color[#fff] <p>But attempting to oppose me is clearly the first sprout of foolishness.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-WilliamYoung/2/|NPC-Rudolf/0/] :remote[] :narrator[Ballard] :color[#fff] <p><span style="font-size: 1.0em">...Enough! Father! Sister is already dead! What more do you want?!</span> </p>
+
+:sprites[NPC-WilliamYoung/2/|NPC-Rudolf/0/] :remote[] :narrator[Ballard] :color[#fff] <p>She was your daughter! Is letting her rest in peace too much to ask?!</p>
+
+:sprites[NPC-WilliamYoung/2/|NPC-Rudolf/0/] :remote[] :narrator[Oberstein] :color[#fff] <p>...I love your sister, and I love you as well, Ballard. </p>
+
+:sprites[NPC-WilliamYoung/2/|NPC-Rudolf/0/] :remote[] :narrator[Oberstein] :color[#fff] <p>You are still too young to understand the immense value of the sacrifice your sister has made.</p>
+
+:sprites[NPC-WilliamYoung/2/|NPC-Rudolf/0/] :remote[] :narrator[Ballard] :color[#fff] <p>I won't... I will never let you lay a hand on her...</p>
+
+:sprites[NPC-WilliamYoung/2/|NPC-Rudolf/1/] :remote[] :narrator[Oberstein] :color[#fff] <p>...You are my son, Ballard. </p>
+
+:sprites[NPC-WilliamYoung/2/|NPC-Rudolf/1/] :remote[] :narrator[Oberstein] :color[#fff] <p>So I forgive you for pointing a gun at me. </p>
+
+:sprites[NPC-WilliamYoung/2/|NPC-Rudolf/1/] :remote[] :narrator[Oberstein] :color[#fff] <p>But there will not be a next time.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-WilliamYoung/2/shake] :remote[] :narrator[Ballard] :color[#fff] <p>No, wait... Don't touch me!</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At Oberstein's signal, several black-clad guards immediately seize Ballard and drag him away.</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He has no chance to resist. A heavy blow to the back of his head plunges his consciousness into darkness.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/202407_stasibuilding.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Oberstein Research Institute.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the dead of night, a small figure appears outside the research institute. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ballard checks the location again and again on the data terminal in his hand.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Oberstein has locked him inside the house and ordered the servants to watch him. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But for his sister's sake, he is calmer, more resolute and agile than ever.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even without a weapon, those foolish servants cannot keep him contained.</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>This is the place...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Security around the institute is tight. The main gates are reinforced and sealed. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But due to safety protocols, several windows are built into the structure, designed to open at any time.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>For Ballard, this is an opportunity. He is small and slender; slipping through a window poses no difficulty at all.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2022saros_corridor.png
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk! </p>
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The instant he climbs through, he loses his balance. His right knee slams hard against the sill, and with an awful crash, he tumbles to the floor.</p>
+
+:classes[!fade-in] :sprites[NPC-WilliamYoung/2/shake] :remote[] :narrator[Ballard] :color[#fff] <p>Tsk...!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A sharp pain shoots through the inside of his knee. He thinks a bone may have snapped.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dammit... dammit... dammit... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">Goddammit!</span></p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Five minutes later, he draws a deep breath and drags himself upright, hauling his injured leg with him.</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No one has heard the noise. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The uneven echo of Ballard's limping footsteps reverberates in the dark corridor.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Enduring the agony in his knee, he carefully memorizes the twists and turns he is taking through the facility.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>What an idiot... Such an idiot.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He pushes open a door. The room inside is empty.</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Another door. Still nothing.</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[Ballard] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the darkness, Ballard mechanically pushes open one door after another. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His knee hurts more and more, but the person who used to share his pain is waiting in some pitch-black corner for him to fulfill his duty as a younger brother.</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>Wait for me, Sister. </p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>I'm coming...</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>I've failed you as a brother. </p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>But at least... at least I won't let you stay here all alone...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even so, the boundless darkness swallows everything around him, and doubt begins to gnaw at his heart. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Is he truly a savior here to bring his sister home, or merely a weak little brother begging her for warmth?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At a time like this, what is he still asking of her? He does not dare to think about it, yet he cannot avoid it either... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He only knows how desperately he longs for the moment when, after opening one of these doors, the sister he yearns for stands before him and tells him that all of this is nothing but a terrible joke.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then they will go home and spend one drizzling day after another, accompanied by the scent of jasmine...</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>Sister...</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His murmured whisper drifts through the air as he limps through the darkness, alone with the twin agonies of body and soul.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>If pain cannot be avoided, then at least let me share it with you.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her words echo in his ears. Ballard sinks into a corner and slowly collapses to the floor.</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>You... </p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>You bunch of devils! </p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>Bastards! </p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>Vermin! </p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>Beasts! </p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>Give my sister back!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His fury spills over, so much so that he forgets he has snuck into the institute. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He begins cursing Oberstein, cursing everything inside this research facility.</p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He pounds the floor, kicks at the wall, trying to use rage to smother his own helplessness...</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Dammit... dammit...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He slumps limply to the floor and covers his face, sobbing.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Sister... if you were here right now, I could hold back my tears, couldn't I?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He begins to fantasize—if she were beside him at this very moment, he would not be so weak. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That tiny fantasy becomes the beginning of everything, the starting point of an endless chain of thought—if he can change the outcome of her death, then his happiness will not have been shattered.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He can forever remain little Bill, and his sister will forever be the gentle Lunasia. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No—even if he cannot change her death, there must be another way. As long as he can retrieve her body, there is still a chance to set things right...</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Bill...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A familiar voice echoes beside his ear again.</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>Who?!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He jolts to his feet and scans his surroundings. There is no one there.</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>I heard it... I definitely heard it!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The voice comes from ahead. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He pushes himself forward.</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>...What is that?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the end of the corridor stands a pitch-black iron door. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It blends into its surroundings in the darkness, nearly impossible to discern without getting close.</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>Sister... Sister! </p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>Are you inside?</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Almost immediately, Ballard straightens up and rushes toward it. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The iron door is not locked. He is certain her voice came from within, that she is calling for his help.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He pushes it open at once.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/black.png
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The room inside is completely dark. Ballard gropes along the walls.</p>
+
+:classes[!fade-in] :sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>She must be here... </p>
+
+:classes[!fade-in] :sprites[NPC-WilliamYoung/2/] :remote[] :narrator[Ballard] :color[#fff] <p>There's no mistake. She's calling me!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly his fingers brush against a hard device—the unmistakable feel of a switch.</p>
+
+:se[] /audio/se/AVG_NightVision_Start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He flicks it. The lights slowly flicker on.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ballard's heart swells with anticipation. She must be waiting for him...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But what awaits him is not a sleeping sister. It is a vision of Hell.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>...Ah... ah... </p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>...</p>
+
+:classes[!night blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_lab.png
+
+:audio[] /audio/bgm/GF_22W_SFX_chant.m4a
+
+:se[] /audio/se/Heartbeat.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the ceiling lights come on, he finds himself face-to-face with the sister of his dreams. </p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The outline of those eyes, that slightly pale face—it is her. It is Lunasia.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is only a solitary head, severed cleanly at the neck...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Submerged in formalin, sealed inside a cylindrical container.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Sis—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His reason ceases to function. He becomes incapable of comprehending the obvious reality before him. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The higher centers of his brain fail to process the information transmitted by his eyes.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When his emotional faculties collapse, his cognitive faculties collapse with them.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>No... this isn't real...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The lights within the other cylindrical containers flicker on more slowly than the ceiling lights above, but they switch on in sequence. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>First, he sees Lunasia's limbs—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thighs, calves, ankles, elbows,</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Upper arms, forearms, ring fingers...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Next, her organs—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Stomach, intestines, liver...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Left kidney, pancreas, right lung, blood vessels...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Finally, slices of her brain, fully intact, preserved carefully, and neatly arranged.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-WilliamYoung/1/shake] :remote[] :narrator[Ballard] :color[#fff] <p>Urgh...!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With his higher functions disabled, primitive reflexes seize control of his body.</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ballard drops to his knees and vomits. His body issues only one command—empty the stomach.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But there is nothing inside but water. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He kneels there, his stomach convulsing violently.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even after it is emptied, the retching does not stop. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The torment continues for more than 20 minutes before it finally eases.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!blank fade-in] :sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>No... impossible... </p>
+
+:classes[!blank fade-in] :sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>This isn't my sister... No, it can't be... There's no way... </p>
+
+:classes[!blank fade-in] :sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>What I saw... No, I didn't see anything at all... This must be a hallucination, just a...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He desperately restrains the urge to lift his head. He cannot bear to meet those hollow eyes again.</p>
+
+:se[] /audio/se/AVG_tinnitus_0.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His desperate screams have deprived his brain of oxygen and filled his ears with ringing.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The repeated vomiting and emotional shock blur his vision.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Bill...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, that familiar voice sounds again beside him.</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Sister...?</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Bill... it's me... </p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>What's wrong?</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Sister!!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He jerks his head up. The containers filled with formalin are still there... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But through the hazy distortion of his vision, he now sees a rough outline overlaying them.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That outline slowly merges together, gradually forming a clear figure...</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[Ballard] :color[#fff] <p>Sister!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The familiar face from his memories appears once more. Tears pour down Ballard's cheeks. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He reaches out and clasps hands with the sister floating before him.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>Did you have a nightmare, my dear little Bill? </p>
+
+:classes[!blank fade-in] :sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>You look terrible...</p>
+
+:classes[!fade-in] :sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>Don't be afraid. It's all right. Sister is right here beside you. It's all over now... </p>
+
+:classes[!fade-in] :sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>I finally woke you from your nightmare, Bill...</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia (?)] :color[#fff] <p>Oberstein will never tear us apart again...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

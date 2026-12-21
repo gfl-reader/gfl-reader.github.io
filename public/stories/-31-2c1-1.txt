@@ -1,0 +1,348 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-PasserbyM\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-passerbym/NPC-PasserbyM.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-PasserbyF\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-passerbyf/NPC-PasserbyF.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AngeStreet\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-angestreet/NPC-AngeStreet.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1Mod\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m4a1mod/M4A1Mod_悲伤.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/m4a1mod/pic_M4A1Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ak12/AK12_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ak12/pic_AK12.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Jason\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-jason/NPC-Jason.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-monument.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/Explode.m4a\", \"/images/background/bg-wall.png\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/bgm/BGM_Sad.m4a\", \"/audio/se/Alarm.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wall.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:se[] /audio/se/Alarm.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The streets in the immediate vicinity of the quarantine wall have become hell on earth.</p>
+
+:sprites[NPC-PasserbyM/0/] :remote[] :narrator[Civilian] :color[#fff] <p>Ahhhhhhhh!</p>
+
+:sprites[NPC-PasserbyF/0/] :remote[] :narrator[Civilian] :color[#fff] <p>S-stay away from me! Help!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[Garrison Soldier] :color[#fff] <p>Residents, evacuate to the nearest shelter immediately! Don't open the door until they stand down the alert! </p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Soldier] :color[#fff] <p>Garrison of Gate E4 hailing Garrison HQ! ELIDs have invaded the city! We have entered combat! Requesting reinforcements!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Garrison Soldier] :color[#fff] <p>Please... E-even here?! Ahhhhh!!</p>
+
+:classes[fade-in !blank] :sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #A9A9A9">M4, AK-12, report! Answer me!</span></p>
+
+:classes[!fade-in] :sprites[M4A1Mod/3/] :remote[] :narrator[M4A1] :color[#fff] <p>Well...</p>
+
+:sprites[AK12/2/] :remote[] :narrator[AK-12] :color[#fff] <p>Ange, we couldn't stop the rebels. They detonated the explosives. </p>
+
+:sprites[AK12/2/] :remote[] :narrator[AK-12] :color[#fff] <p>The explosion wasn't particularly big, it just blew a hole in the quarantine wall, but even so, it's large enough that plugging the breach is not going to be easy.</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">...Copy that. I understand.</span></p>
+
+:sprites[AK12/2/] :remote[] :narrator[AK-12] :color[#fff] <p>What are you planning to do, Ange?</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p>...</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">They punched a hole through the wall...and at the worst possible time...</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">With just half of Task Force DEFY, we're pretty much helpless under the circumstances. At a time like this...</span></p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p><span style="color: #00CCFF">This is Lieutenant Dragović, Acting Commander of the Eastern Garrison.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p><span style="color: #00CCFF">Attention all garrison units - we have received reports that the quarantine wall has been destroyed by rebel forces not long ago.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p><span style="color: #00CCFF">Do not panic. Everyone heed my command and hold your ground!</span></p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p><span style="color: #A9A9A9">That sounds like...the wounded officer we came across.</span></p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Ange, I have an idea.</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Being a busybody again?</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p>Let her finish. What are you trying to say, M4?</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>We coordinated with the officer of the local garrison while clearing the rebel forces. That's how we acquired our military IFF signals and comms frequency. </p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>We alone can't stop the ELIDs, but if we work with the garrison troops...</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p>I see, borrowing the strength of the local garrison is indeed a valid solution. </p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p>Patch me through. I'm gonna have a proper chat with that guy.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After making some small adjustments to the comms settings, Ange's digitally-distorted voice is transmitted through the channel.</p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">You seem to be having some trouble, Lieutenant Dragović.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>Who are you? Which unit are you from? Why do you have access to this channel?</p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">You've met my subordinates before. You probably remember them.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>...I see. </p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>If it hadn't been for you, we'd have been completely crushed by the bastards. </p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>No matter who you're with, I owe you one.</p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Let's leave that for later. We're both short on time.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">What's your current situation? How long can you last? When will your reinforcements arrive?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>It's chaos. My forces are putting their lives on the line to hold the upper wall, but the bottom has already been breached by the ELIDs...</p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>Most of the troops on the wall, including me, don't actually have much combat experience. Our tactical teams have also been separated so it's difficult for us to mount an organized defense.</p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>Also, we haven't been able to contact HQ. There's been no response to our communications. I doubt we'll be getting any reinforcements at all.</p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Tsk... The worst possible scenario, huh...</span></p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Tell your subordinates to save their ammo and try their best to retreat into narrow passages or corridors.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Concentrate your fire and rebuild your defense line. Do that first to make sure you don't get overrun.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>Understood... But if we draw back to within the wall, more ELIDs will force their way into the city...</p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">If you die here, no one will be left to stop the ELIDs.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>...Right, I'll have my forces fire at the infected creatures to give us cover while we safeguard our defense line.</p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Each minute you fight, you'll kill more ELIDs and give the citizens of Belgrade a better chance to survive.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Hold the wall and stay in touch. We'll find a way to give you support. Over.</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">AK-12, M4, you heard that?</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">From now on, support the garrison troops in defending the wall and focus on helping isolated forces return to their garrison.</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Our priority is to minimize their casualities and stop the ELIDs from entering the city. Hold out until reinforcements get here.</span></p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>As always, you're the kind of person who enjoys surfing in a thunderstorm.</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">I'm not that stupid. Besides, we're doing ourselves a favor by helping these garrison troops.</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">We'll find a way to withdraw to the safe zone once this is over.</span></p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>But some ELIDs have already broken through the wall and into the city, and the Collapse contamination has also started seeping in thanks to the destruction of the purification tower and the storm. </p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>If you don't want to take another radiation bath, I suggest you stay indoors. Just leave everything on the frontlines to M4 and me.</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">I know. With ELIDs crawling all over the place, running around like a headless chicken is suicide.</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">If there's only a single breach, it should be pretty easy to tell where the ELIDs are coming from...</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">...If everything goes well, we should be able to keep the damage to a minimum with the help of the garrison troops.</span></p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Question is, will everything actually go that well?</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">To stir up waves in still waters... To turn bad things to our advantage... That's Task Force DEFY's mission.</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Alright, focus on fighting. I have other things to sort out.</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">...K, do you read me?</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">Why have you broken radio silence?</span></p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[Ange] :color[#fff] <p>The purification tower is screwed. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[Ange] :color[#fff] <p>...Not that you'd care about that, I suppose.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">Just get to the point.</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[Ange] :color[#fff] <p>There are too many ELIDs and I don't have enough people, not to mention the oncoming storm. Time is short. I need you to send in more troops to lend me support near the wall.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">I can't.</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[Ange] :color[#fff] <p>Why?!</p>
+
+:sprites[NPC-AngeStreet/0/shake|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[Ange] :color[#fff] <p>Ahem...I just need them to round off the ELIDs; that's hardly an unreasonable request!</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[Ange] :color[#fff] <p>Perhaps I should seriously consider just how much you care about this mission.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">Don't think too much. Just carry out your orders.</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[Ange] :color[#fff] <p>Care to listen to my suspicions about you?</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">Did these suspicions form over the last few seconds?</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">I believe I'm not obliged to listen, nor am I obliged to offer you any explanation—</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[Ange] :color[#fff] <p>For example, maybe there's actually a secret agenda to this mission?</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">You're overthinking it, woman. That's not good for your health, mental or physical.</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">As a Statesec agent, you simply have to do your job. That's the only thing you're good for.</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[Ange] :color[#fff] <p>Oh? And here I thought I was a renegade.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">All the more reason why you need me.</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[Ange] :color[#fff] <p>...What do you—</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">I have no wish to concern myself with what you have done or who you used to be. Those things mean nothing to me.</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">You're nothing more than a tool, and right now I'm the only one who can tell where your loyalties lie.</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">I hope you can remember that. Now shut up.</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[Ange] :color[#fff] <p>...</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[NPC-AngeStreet/0] :narrator[] :color[#fff] <p>Click.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p>Dammit, it's always like this. </p>
+
+:sprites[NPC-AngeStreet/0/] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p>He always says that everything is under his control, that he can provide all the support at his disposal, but when shit goes down, we're always on our own.</p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Disappointed?</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[Ange] :color[#fff] <p>I never had any hopes for reinforcements. There's nothing to be disappointed about.</p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Still, I must say...K actually has a point. Stopping the ELIDs has never been our job to begin with. We can still leave this mess if we want to.</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Judging by the speed at which these ELIDs are swarming in, I'm afraid I can't say the same in another ten minutes. Your location won't be safe for long.</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[Ange] :color[#fff] <p>...It isn't time yet.</p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[Ange] :color[#fff] <p>Abandoning the wall will make the rest of our operation even more difficult. At least hold out till AR-15 and AN-94 complete their objective.</p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">So we're buying them time...</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[Ange] :color[#fff] <p>What's the situation?</p>
+
+:sprites[NPC-AngeStreet/0/|M4A1Mod/0/通讯框] :remote[NPC-AngeStreet/0|M4A1Mod/0] :narrator[M4A1Mod] :color[#fff] <p><span style="color: #00CCFF">Order is gradually being restored, but things still aren't looking good.</span></p>
+
+:sprites[NPC-AngeStreet/0/|M4A1Mod/0/通讯框] :remote[NPC-AngeStreet/0|M4A1Mod/0] :narrator[M4A1Mod] :color[#fff] <p><span style="color: #00CCFF">Almost all garrison outposts are in a state of emergency...</span></p>
+
+:sprites[NPC-AngeStreet/0/|M4A1Mod/0/通讯框] :remote[NPC-AngeStreet/0|M4A1Mod/0] :narrator[M4A1Mod] :color[#fff] <p><span style="color: #00CCFF">From what I saw, these soldiers are practically panic-shooting, and their accuracy is...</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">With this level of training, I'm afraid they won't last very long.</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Also, I just eavesdropped on the comms of the local garrison.</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">It appears that neither the mobilization of backup forces nor the evacuation of civilians are going too well.</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[Ange] :color[#fff] <p>The majority of them are youngsters who have never seen real combat. You can't expect them to be too capable. On top of that, the garrisons have been infiltrated. This must also be part of their plan.</p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Actually, the main reason why things have gone down so badly is because the rebels seized control of all automated heavy weapons beforehand.</span></p>
+
+:sprites[NPC-AngeStreet/0/|M4A1Mod/0/通讯框] :remote[NPC-AngeStreet/0|M4A1Mod/0] :narrator[M4A1Mod] :color[#fff] <p><span style="color: #00CCFF">But they have all pretty much been destroyed in the previous battle...by us.</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-AngeStreet/0/] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p>What else could we have done? We didn't have the luxury to spare the armored units and the tanks.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:classes[blank] :sprites[NPC-AngeStreet/0/] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p>Besides, as long as we still have ammo and we make sure the ELIDs are only coming from one direction, then the situation isn't exactly beyond...</p>
+
+:background[] :classes[!night] /images/background/bg-wall.png
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p>Despair often comes hand-in-hand with hope that is almost within reach.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p>A second explosion on the quarantine wall thoroughly destroys the opportunity that I thought I had within my grasp.</p>
+
+:classes[fade-in !blank] :sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Another explosion?! And the scale...</span></p>
+
+:classes[!fade-in] :sprites[AK12/2/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[AK-12] :color[#fff] <p>I'm investigating, but...</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[M4A1Mod/0/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[M4A1] :color[#fff] <p>Too many people are trying to communicate simultaneously; coupled with the EM storm, the signals are getting all scrambled!</p>
+
+:sprites[M4A1Mod/0/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">M4, can you see the location of the explosion? Do you have visuals?</span></p>
+
+:sprites[M4A1Mod/0/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[M4A1] :color[#fff] <p>There...there's a second opening on the wall! </p>
+
+:sprites[M4A1Mod/0/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[M4A1] :color[#fff] <p>I...I'm sending you the location!</p>
+
+:sprites[M4A1Mod/0/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">No way...</span></p>
+
+:sprites[AK12/2/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[AK-12] :color[#fff] <p>It could be a time-delayed bomb. That would explain why the first explosion was a lot smaller than expected. </p>
+
+:sprites[AK12/2/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[AK-12] :color[#fff] <p>The rebels probably planned to trigger the second explosion as the rescue teams and engineer corps rushed in to plug the first opening.</p>
+
+:sprites[AK12/2/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">That hardly matters anymore. More importantly, if they're caught in between, then the garrison troops...</span></p>
+
+:classes[blank] :sprites[AK12/2/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[AK-12] :color[#fff] <p>Holding our position here no longer serves any purpose. We must leave this place before we're attacked from both sides.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At the quarantine wall.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Lieutenant Dragović, do you copy?! There's been another explosion!</span></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>I know... ELIDs have already started appearing from behind! We're only holding a small section at the top of the wall...</p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">As you can see, the situation has become even more precarious. There's no point in defending the wall at this point.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">For the sake of preserving your strength, I suggest you withdraw immediately.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">My subordinates will cover your evacuation. Please move in an organized manner and follow my plan...</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>...We're not leaving.</p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">There's no time for you to hesitate. This is your only chance of escape. If you drag this on...</span></p>
+
+:audio[] /audio/bgm/BGM_Sad.m4a
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>I can see that the other teams are still doing everything they can to destroy the ELIDs. If we leave, they'll lose fire support and take the brunt of the attack. I can't just abandon them.</p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">You want to drag your subordinates with you to hell?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>...You were right. Every ELID we kill will buy more time for the citizens of Belgrade.</p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Given that you survive!</span></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>Our orders are to defend this wall. This is our post. </p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>Behind the wall is my hometown; behind the wall is my country and my people. I have to protect it. </p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>The same...goes for my subordinates. We've all got family here.</p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>Thank you very much for all the help you've given us. If it hadn't been for you, we wouldn't have made it this far. </p>
+
+:sprites[/0/] :remote[] :narrator[Garrison Officer] :color[#fff] <p>We will stay behind to slow them down. Please withdraw as fast as you can.</p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">...Received.</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Attention Task Force DEFY, we're withdrawing.</span></p>
+
+:sprites[M4A1Mod/0/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[M4A1] :color[#fff] <p>But those people...!</p>
+
+:sprites[AK12/2/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[AK-12] :color[#fff] <p>No buts, M4. We're in combat. Our orders are absolute.</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Rendezvous with me at the Belgrade safe house. We'll plan for our next step when we're there.</span></p>
+
+:classes[blank] :sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Don't think. Just focus on executing my order.</span></p>
+
+:background[] :classes[!night] /images/background/bg-monument.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Click.</p>
+
+:classes[!fade-in] :sprites[NPC-AngeStreet/0/] :remote[] :narrator[Ange] :color[#fff] <p>Soldiers are all the same...be it Yegor or Dragović. </p>
+
+:classes[!fade-in] :sprites[NPC-AngeStreet/0/] :remote[] :narrator[Ange] :color[#fff] <p>I wonder if it's a good thing or a bad thing to train people into such soldiers.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

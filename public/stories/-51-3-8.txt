@@ -1,0 +1,886 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/ar15mod/pic_AR15Mod_8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ar15mod/AR15Mod_无奈.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Griffin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-griffin/NPC-Griffin(0).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-griffin/NPC-Griffin(1).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"KH2002\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/kh2002/pic_KH2002.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ro635mod/pic_RO635Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ro635mod/pic_RO635Mod_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SP9\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sp9/pic_SP9.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/sp9/pic_SP9_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/sp9/pic_SP9_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"QBZ191\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/qbz191/pic_QBZ191.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/qbz191/QBZ191_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/qbz191/QBZ191_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-7\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-7/BOSS-7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Rhino\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/rhino/pic_Rhino.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-9\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-9/BOSS-9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Morridow\", \"sprites\": [{\"name\": \"9\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MrsGray\", \"sprites\": [{\"name\": \"9\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(9).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-grig\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-grig/NPC-grig_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bramedb\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-bramedb/NPC-Bramedb_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-bramedb/NPC-Bramedb_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/images/background/2022winter_city.png\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/images/background/black.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_AMB_Wind.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Geiger_Counter.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/images/background/2022winter_town.png\", \"/images/background/2021white_griffinspawar.png\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg_inner.png\", \"/audio/bgm/GF_21winter_avg_pathfinder.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/bgm/GF_EV5_BattleL3.m4a\", \"/images/background/2022winter_blackarea_2.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/GUN_CineTense_loop.m4a\", \"/audio/bgm/GF_EV6_G&K_pt2.m4a\", \"/audio/bgm/GF_EV6_90w_pt2.m4a\", \"/images/background/2022winter_blackarea_1.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_griffinspawar.png
+
+:audio[] /audio/bgm/GF_21winter_avg_pathfinder.m4a
+
+:se[] /audio/se/AVG_Jet_Passby.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At a temporary safe house near Berlin Airport.</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander is anxiously pacing the room again after losing contact with Kryuger. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a few rounds of going back and forth, the Commander finally comes to a halt.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Have Khaybar contact the Earl.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Got it.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Some time later—</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_griffinspawar.png
+
+:classes[fade-in !blank] :sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">What a coincidence... I was planning to contact you myself, Commander.</span></p>
+
+:classes[!fade-in] :sprites[NPC-Griffin/0/通讯框,同时置暗] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>Sir, I need your help. </p>
+
+:classes[!fade-in] :sprites[NPC-Griffin/0/通讯框,同时置暗] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>Mr. Kryuger is in trouble and I can't do anything about it for the moment. </p>
+
+:classes[!fade-in] :sprites[NPC-Griffin/0/通讯框,同时置暗] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>Only you can help him now!</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">No need to worry, Commander.</span> </p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">I was just about to say... It's just a misunderstanding.</span> </p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">There was a small communication problem earlier.</span> </p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">It has since been resolved.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It's been resolved?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander's eyes widen and a weight suddenly lifts from their chest. Even their voice softens.</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">Yes, they will receive the appropriate treatment that they are due.</span> </p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">However... we'll have to make a small concession.</span></p>
+
+:sprites[NPC-Griffin/0/通讯框,同时置暗] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>...A concession? What kind of concession?</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">Cease all your ongoing operations, Commander. </span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Cease operations? ...What do you mean by that?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander frowns, and the sense of dread returns—they have the feeling that what the Earl is talking about isn't as simple as he makes it sound.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We were about to make some progress with our investigation... If we stop now, all our efforts will have gone to waste. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Also, what does this have to do with Mr. Kryuger?</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">Commander, I know you must be anxious to rescue Ange, but you also need to play by the rules.</span> </p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">Casually breaking the rules or acting impulsively will not bring you victory... This world runs on order.</span> </p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">And not passion.</span></p>
+
+:sprites[NPC-Griffin/0/通讯框,同时置暗] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>...What is that supposed to mean?</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">If you want Kryuger to be safe...</span> </p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">Then you will have to learn to give up certain things... That is the principle of equivalent exchange.</span></p>
+
+:sprites[NPC-Griffin/0/通讯框,同时置暗] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>...So you want me to give up on Ange? Is that it?</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">There are times when we are compelled to make sacrifices.</span> </p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">It is a fact that all mature individuals will eventually have to face.</span></p>
+
+:sprites[NPC-Griffin/0/通讯框,同时置暗] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">...You used us as a bargaining chip again, didn't you?!</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">From where you stand, your view of the world is too narrow, so I do not blame you.</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">However, you must learn to look beyond the surface of things... This is an unfortunate result, to be sure.</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">But we can't have everything our way.</span></p>
+
+:sprites[NPC-Griffin/1/通讯框,同时置暗] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>I've heard enough of that, Sir. </p>
+
+:sprites[NPC-Griffin/1/通讯框,同时置暗] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>"We can't have everything our way". </p>
+
+:sprites[NPC-Griffin/1/通讯框,同时置暗] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>But all this time, all I've done is suffer losses and setbacks. Not once have I ever gained anything. </p>
+
+:sprites[NPC-Griffin/1/通讯框,同时置暗] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>And now, an opportunity presents itself to me. </p>
+
+:sprites[NPC-Griffin/1/通讯框,同时置暗] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Yet you want me to give it up for the sake of a hollow "victory"?</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">Everyone can be sacrificed to achieve a greater goal.</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">Angelia is an agent. She already knew this was coming... Or are you saying you think her life is more valuable than Kryuger's and the very existence of the PMC?</span></p>
+
+:sprites[NPC-Griffin/1/通讯框,同时置暗] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>...Everyone can be sacrificed, you say. </p>
+
+:sprites[NPC-Griffin/1/通讯框,同时置暗] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Then why Ange?</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">Sacrifices have never been partial to anyone. Anyone can be a sacrifice.</span></p>
+
+:sprites[NPC-Griffin/1/通讯框,同时置暗] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>What gives you the right to decide who is to be sacrificed?</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">...Don't miss the forest for the trees, Commander. </span></p>
+
+:sprites[NPC-Griffin/1/通讯框,同时置暗] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>...I've lost my base and my friends and you want me to not get caught up in the details?</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">Drop everything you are doing now. I'll think of a way to resolve Kryuger's situation.</span></p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander bites their lip, their thumbnail digging deep into the second joint of their index finger.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I refuse.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">...</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">So you will abandon Kryuger and the PMC?</span></p>
+
+:sprites[NPC-Griffin/1/通讯框,同时置暗] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>...No. </p>
+
+:sprites[NPC-Griffin/1/通讯框,同时置暗] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>I won't abandon anyone. At least, not until I have to.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Griffin] :color[#fff] <p><span style="color: #00CCFF">This is not a discussion, Commander. Right now, I—</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The transmission ends.</p>
+
+:sprites[KH2002/0/] :remote[] :narrator[Khaybar] :color[#fff] <p>...Commander?</p>
+
+:sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...Did you just hang up on our big boss, Commander? </p>
+
+:sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>And while he was in the middle of saying something?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I guess I did.</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>I think it was an accident. Like, we had a bad signal or something.</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>It's not often that we agree.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander turns off the comms, then sighs heavily. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Now, nobody can call off this operation.</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>Commander, the Aeneas conference room is paging you.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg_inner.png
+
+:audio[] /audio/bgm/GF_EV6_90w_pt2.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In the Aeneas conference room.</p>
+
+:background[] :classes[!night] /images/background/bg_inner.png
+
+:se[] /audio/se/AVG_NightVision_Start.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A massive tactical sand table sits in its midst, with the position of each squad marked on it, to facilitate deployment by the Commander. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Among the various colors used to represent each squad, there is a patch of black that is especially eye-catching—</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The "Dead Sea".</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Is everyone here?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Yes. After compiling the information from everyone, Squad Ferrum will head over to the meetup point with Squad Nitrogen, and they will be the first to enter the "Dead Sea".</span> </p>
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Umbrella, Unicorn and Chessmaster will be behind them.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A gaze containing a mix of fear, uneasiness and anxiety lands on Squad Ferrum and Nitrogen.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Thank you.</p>
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Before we officially enter the "Dead Sea", we will simulate the conditions in the Dead Sea from our experiences and past information to better formulate some simple contingency plans.</span></p>
+
+:sprites[SP9/0/通讯框] :remote[SP9/0] :narrator[Mona] :color[#fff] <p><span style="color: #00CCFF">We are certainly in need of those.</span></p>
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">From what we could find in our database, the location with most similar conditions to a Black Zone's is...</span></p>
+
+:sprites[M4 SOPMOD IIMod/3/通讯框] :remote[M4 SOPMOD IIMod/3] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[SP9/0/通讯框] :remote[SP9/0] :narrator[Mona] :color[#fff] <p><span style="color: #00CCFF">What's the matter?</span></p>
+
+:sprites[RO635Mod/2/通讯框] :remote[RO635Mod/2] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">That would be the area where Ange set off that dirty bomb.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/bg_inner.png
+
+:sprites[SP9/0/通讯框] :remote[SP9/0] :narrator[Mona] :color[#fff] <p><span style="color: #00CCFF">Wait a minute. Isn't Ange the subject of our rescue? How is she still alive after triggering a dirty bomb? And as a human being?</span></p>
+
+:sprites[SP9/0/通讯框,同时置暗] :remote[SP9/0] :narrator[Commander] :color[#fff] <p>Yes.</p>
+
+:sprites[SP9/0/通讯框] :remote[SP9/0] :narrator[Mona] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">After the dirty bomb went off, everything within 500 meters of ground zero was instantly vaporized.</span> </p>
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">The radiation levels of the surrounding area spiked to Black Zone levels, while the air was filled with visible radiation particles.</span> </p>
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">There was intense transmission signal disruption too. We specially built the Aeneas conference room in order to ensure clear comms, so we don't have to worry about that for the moment.</span> </p>
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">In addition, Black Zone radiation has an extreme degenerative effect on both structures and Dolls. While we underwent anti-radiation preparation before setting out, there's no telling how it'll hold out in the Black Zone.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls nervously watch the screen and its depiction of the apocalyptic aftermath of a dirty bomb detonation.</p>
+
+:sprites[QBZ191/0/通讯框] :remote[QBZ191/0] :narrator[No. 9] :color[#fff] <p><span style="color: #00CCFF">It doesn't even look like Earth anymore.</span></p>
+
+:sprites[BOSS-7/0/通讯框] :remote[BOSS-7/0] :narrator[Gager] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">These are the conditions we can expect to face. </span> </p>
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Absolute silence, no movement or life, only the specter of intense radiation stalking you everywhere.</span></p>
+
+:sprites[QBZ191/2/通讯框] :remote[QBZ191/2] :narrator[No. 9] :color[#fff] <p><span style="color: #00CCFF">Makes me think of that time we had to hustle during a sandstorm...</span></p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">That's a very appropriate description.</span></p>
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Mind your radiation protection, and remember to report anything you encounter.</span></p>
+
+:sprites[SP9/3/通讯框] :remote[SP9/3] :narrator[Mona] :color[#fff] <p><span style="color: #00CCFF">Understood.</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_town.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the edge of the Red Zone. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Squad Nitrogen thinks about their upcoming destination, there is an unmistakable grimness to their expressions.</p>
+
+:classes[!fade-in] :sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>It feels like we're going into a dead zone containing all kinds of secrets...</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>This is my first time entering a Black Zone too. </p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>I've run simulations and drills before, but the pressure can't compare to the real thing.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>They say you've been to a lot of places, so I thought you'd been to a Black Zone...</p>
+
+:sprites[QBZ191/4/] :remote[] :narrator[No. 9] :color[#fff] <p>Well, you were only just rolled out, so obviously you'd have gone to fewer places than me.</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Still, entry to Black Zones are always forbidden no matter which country you're in.</p>
+
+:sprites[QBZ191/4/] :remote[] :narrator[No. 9] :color[#fff] <p>Yup, At the very least, I've never been on a mission that required me to go so deep into a Black Zone before. </p>
+
+:sprites[QBZ191/4/] :remote[] :narrator[No. 9] :color[#fff] <p>Although—</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Although?</p>
+
+:sprites[QBZ191/2/] :remote[] :narrator[No. 9] :color[#fff] <p>There was this one time... I got careless during an ELID sweeping op and got separated from my team. </p>
+
+:sprites[QBZ191/2/] :remote[] :narrator[No. 9] :color[#fff] <p>I went the wrong way and accidentally grazed the border of a Black Zone...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 9 suddenly pauses mid-sentence, then begins losing herself in her memories.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>No. 9?</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Was it a bad memory?</p>
+
+:sprites[QBZ191/2/] :remote[] :narrator[No. 9] :color[#fff] <p>...No, I didn't actually enter the place, because my team leader stopped me in time. </p>
+
+:sprites[QBZ191/2/] :remote[] :narrator[No. 9] :color[#fff] <p>Apparently, I was standing like an idiot not far from the Black Zone, staring blankly at it like I was entranced...</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Heh...</p>
+
+:sprites[QBZ191/2/] :remote[] :narrator[No. 9] :color[#fff] <p>It was as though someone was calling out to me.</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>A lot of dangerous places seem to have this strange aura that draws people in, but are Dolls vulnerable to it too?</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>I didn't venture too far into the Black Zone, so I can't answer you, but there is one thing of which I am sure—</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>You must never enter such a place lightly.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>...</p>
+
+:sprites[QBZ191/4/] :remote[] :narrator[No. 9] :color[#fff] <p>Alright, look on the bright side. </p>
+
+:sprites[QBZ191/4/] :remote[] :narrator[No. 9] :color[#fff] <p>We'll have a lot of conversation starters once we finish this mission and head back, right? </p>
+
+:sprites[QBZ191/4/] :remote[] :narrator[No. 9] :color[#fff] <p>Like say, "Hi, I'm a Doll who's been on secret missions in Black Zones before, you'll have to offer me a better price," and all that.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[Rhino/0/shake] :remote[] :narrator[Rhino] :color[#fff] <p><span style="font-size: 1.0em">Is THAT what you call a conversation starter?!</span></p>
+
+:sprites[SP9/2/] :remote[] :narrator[Mona] :color[#fff] <p>Looks like you've got a lot of stories to tell.</p>
+
+:sprites[QBZ191/4/] :remote[] :narrator[No. 9] :color[#fff] <p>Hehe, tell you what, one fine day, we'll go get some snacks and tea and a private room and I'll tell you all about them. How does that sound?</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>... </p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>...Wow, I'm kind of looking forward to it.</p>
+
+:sprites[SP9/2/] :remote[] :narrator[Mona] :color[#fff] <p>That day will come once we take care of the problems at hand.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Yup! When Leader Mona says it, I'm sure of it!</p>
+
+:sprites[SP9/2/] :remote[] :narrator[Mona] :color[#fff] <p>Let's start with the first one. While we wait for Squad Ferrum to return, let's upload our data to the server. </p>
+
+:sprites[SP9/2/] :remote[] :narrator[Mona] :color[#fff] <p>No matter what, we mustn't forget this promise.</p>
+
+:sprites[QBZ191/4/] :remote[] :narrator[No. 9] :color[#fff] <p>Yup!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On the other side. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Architect and Gager have been running all the way and they have finally caught sight of Squad Nitrogen.</p>
+
+:classes[!fade-in] :sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>We made it, Miss Knight!</p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>I see them.</p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Architect] :color[#fff] <p>We'll meet up with Squad Nitrogen, then we'll be entering the Black Zone, huh.</p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Yep.</p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Architect] :color[#fff] <p>If anything happens, just abandon me. I won't hate you or anything. </p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Architect] :color[#fff] <p>After all, you ended up being dragged into this squad because of me, Miss Knight.</p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>...Shut up.</p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Architect] :color[#fff] <p>Aw, don't be so stubborn about it. Otherwise I get the feeling we'll both bite it here.</p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Why have you become so invested in your job after going over to Griffin?</p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Architect] :color[#fff] <p>Have I? Well, you yourself ended up adapting quite well after joining the enemy of your own accord.</p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>I joined them? </p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Huh, do you think Svarog could have caught me if I hadn't gone to rescue some legless moron?</p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Architect] :color[#fff] <p>You've always been such a gentle soul, Miss Knight. You just can't abandon your friends.</p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>...</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>But don't forget that the person you should be nicest to is yourself.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Architect doesn't wait for Gager to reply. Instead, she raises her arms and warmly waves to Squad Nitrogen in the distance.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...After Nitrogen and Squad Ferrum meet up.</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_2.m4a
+
+:classes[!fade-in] :sprites[SP9/2/] :remote[] :narrator[Mona] :color[#fff] <p>Welcome, Squad Ferrum. We desperately need long-range firepower. </p>
+
+:classes[!fade-in] :sprites[SP9/2/] :remote[] :narrator[Mona] :color[#fff] <p>We hope you'll be able to play the role of remote fire support in the upcoming battles.</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>No problem.</p>
+
+:sprites[SP9/2/] :remote[] :narrator[Mona] :color[#fff] <p>...Squad Nitrogen is ready to enter the "Dead Sea". </p>
+
+:sprites[SP9/2/] :remote[] :narrator[Mona] :color[#fff] <p>Do you need time to prepare? We still have some time set aside for it.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Haha, you're so kind~ But nope! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>We backed ourselves up before coming here. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>It'll be A-okay no matter what happens!</p>
+
+:sprites[QBZ191/4/] :remote[] :narrator[No. 9] :color[#fff] <p>So you've come with full expectation that something will happen. I respect that sort of determination. </p>
+
+:sprites[QBZ191/4/] :remote[] :narrator[No. 9] :color[#fff] <p>Or should I say it's a way of thinking? Are all S.F. Dolls like that?</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>...Sorry, we need to verify the terrain. Give me some time to decompress the data.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Uh, so do you need some time or not?</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>I'm sorry, you don't need to listen to that moron.</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[BOSS-9/0/shake] :remote[] :narrator[Architect] :color[#fff] <p><span style="font-size: 1.0em">Who are you calling a moron?!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>During all that bickering, the five Dolls look at each other. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whether they're familiar or strangers, whether or not they want to work together, they are going to have to entrust their lives to each other.</p>
+
+:sprites[SP9/2/] :remote[] :narrator[Mona] :color[#fff] <p>...I've heard a lot about Sangvis Ferri Industries, so I'll let you handle the fire support. </p>
+
+:sprites[SP9/2/] :remote[] :narrator[Mona] :color[#fff] <p>If there's nothing else to say, then we'll head out now.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Mhm... Sure, no problem. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Boom! Boom! Boom! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>That's my specialty... But in turn, can I trust you with leadership? </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Miss Mona?</p>
+
+:sprites[SP9/2/] :remote[] :narrator[Mona] :color[#fff] <p>...Sure.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And so, Squad Ferrum and Squad Nitrogen of Task Force Aeneas officially enter the Black Zone.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/GF_EV6_90w_pt1.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Due to their unique vocations and experiences, both Squad Nitrogen and Squad Ferrum have entered Red Zones before.</p>
+
+:background[] :classes[!night] /images/background/2022winter_town.png
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They have seen things within the Red Zones which are difficult to explain. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Most of the time, it's a barren world strewn with bare rocks everywhere, along with primitive, ruined structures, roving ELIDs, and strange patches of flowers that send chills down one's spine</p>
+
+:background[] :classes[!night] /images/background/2022winter_city.png
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Many lives were lost to the contamination of radiation. The lucky ones simply died. The unlucky ones came back in another form.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At times, even the wind doesn't dare blow wildly, and the air grows stagnant with the intense radiation particles in it, making it thick and nauseating all year round. </p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They understand this—it is a terrifying place, where the radiation intensity can easily kill human beings.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_blackarea_1.png
+
+:se[] /audio/se/AVG_Geiger_Counter.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Even so, despite knowing all this, things feel completely different the moment they enter the Black Zone.</p>
+
+:sprites[Rhino/0/shake] :remote[] :narrator[Rhino] :color[#fff] <p>...Urgh.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rhino can feel a chill crawling up her spine. Every step she takes makes her head feel light, as though she could faint at any moment.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Is this... the sense of pressure you were talking about?</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 9 has been quiet ever since she entered the Black Zone.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The devices on her head twitch unnaturally, as if to convey her anxiety.</p>
+
+:sprites[QBZ191/2/] :remote[] :narrator[No. 9] :color[#fff] <p>...This is what I saw back then, when I was standing on the edge.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She and Mona are walking at the front of the group. They haven't encountered any enemies yet, but they're already high-strung.</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>...Should I say it's surprising that there's still some life in this place?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[BOSS-9/0/shake] :remote[] :narrator[Architect] :color[#fff] <p>(Heaves) ...Please don't make stupid jokes like that, Miss Knight. </p>
+
+:sprites[BOSS-9/0/shake] :remote[] :narrator[Architect] :color[#fff] <p>I feel like I'm going to puke...</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They find it hard to describe the kind of world they're in. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The omnipresent darkness stretches out as far as the eye can see—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ominous-looking green crystal formations protrude from the ground. Massive stone spikes gleam with a profound light. Every step they take lands inside a sticky fluid. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Radiation particles are everywhere. They have clumped up, becoming visible to the naked eye as they settle in low-lying places around them. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They look like stubborn mildew clinging desperately to the terrain, and if one looks at them for too long, one might even start to imagine that they're breathing. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The eerie green mixed with the jet black of the rocks is grotesque and terrifying.</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Stop staring. Stay focused.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[Rhino/0/shake] :remote[] :narrator[Rhino] :color[#fff] <p>Um... urgh, it feels bad. </p>
+
+:sprites[Rhino/0/shake] :remote[] :narrator[Rhino] :color[#fff] <p>I can almost feel them growing inside me...</p>
+
+:sprites[BOSS-9/0/shake] :remote[] :narrator[Architect] :color[#fff] <p>D-D-D-Don't say scary things like that okay?!</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>...You can wash it off when you go back. </p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>Think of it as growing mushrooms.</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>That's not much better either...</p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In addition, the wind here isn't silent. It roars and howls as it coils around the Dolls. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's as though someone who died of hatred poured all their strength into one last, vengeful curse.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Also... do you get the feeling that someone's talking to us...?</p>
+
+:sprites[QBZ191/2/] :remote[] :narrator[No. 9] :color[#fff] <p>It's the wind.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Really? But...</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Rhino, you're an investigator of the unusual, so you're more sensitive to the environment than we are. </p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>So perhaps it might seem particularly obvious to you, but don't worry, it won't cause any real problems.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Okie...</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p><span style="font-size: 1.0em">Ahh, this is such a drag! Why don't I tell a joke to cheer everyone up!</span></p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Don't do unnecessary things.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>But it's not good for everyone to be wound up so tight! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Do you know why some humans' butts make extra loud noises when you spank them?</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>W-Why is that?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Architect's forced cheeriness seems to have put the Dolls at ease for a moment, but just then—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All the Dolls tense up again.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Select.m4a
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>Put your hands up!</p>
+
+:sprites[SP9/3/] :remote[] :narrator[Mona] :color[#fff] <p>Get down!</p>
+
+:audio[] /audio/bgm/GF_EV5_BattleL3.m4a
+
+:se[] /audio/se/AVG_AMB_Wind.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the distance, a sudden gust of wind blows a bank of green fog toward the Dolls. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As it draws closer, the Dolls can see figures within the fog... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They look like humans, but also like a bundle of ugly tree roots all knotted together, or like shadows cast by leaves at night. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whatever they are, they're rushing toward the Dolls at top speed.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>H-Halt!</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clack-clack-clack. The extremely tense Dolls disengage their weapon safeties and take aim at the figures in the fog.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p><span style="font-size: 1.0em">STAY BACK!</span></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rhino, the most sensitive to her environment, fires the first shot.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is soon followed by more shots... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A stream of gunfire fills the air.</p>
+
+:sprites[SP9/3/] :remote[] :narrator[Mona] :color[#fff] <p>Don't fire blindly! Pull back first!</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls avoid the onslaught of the fog with great difficulty, like they're wading through a swamp.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But the creepiest thing is that the fog is moving much faster than them.</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Soon, the fog and the fiendish figures within wash over the Dolls—</p>
+
+:sprites[Rhino/0/shake] :remote[] :narrator[Rhino] :color[#fff] <p><span style="font-size: 1.0em">Noooooooo!</span></p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>Calm down!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rhino collapses to the ground in despair and squeezes her eyes shut, not daring to look at the ominous shapes.</p>
+
+:sprites[SP9/3/] :remote[] :narrator[Mona] :color[#fff] <p>It's just an illusion caused by the fog, Rhino.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Whew... I was so scared I nearly bluescreened back there.</p>
+
+:sprites[BOSS-7/0/position,黑屏1] :remote[] :narrator[Gager] :color[#fff] <p>It's just fog.</p>
+
+:background[] :classes[!night] /images/background/2022winter_blackarea_1.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rhino opens her eyes. They are now inside the green fog. </p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But there are no mysterious figures hidden within. </p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Soon, the fog leaves them, flowing toward an unknown direction...</p>
+
+:classes[!fade-in] :sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Huh...</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Let's stop here and take a break. I'll give RO a sitrep. </p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>If Chessmaster gets the coordinates we provided, we should be able to get a wealth of data from it. </p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>That may even cut our travel time down.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>That would be super helpful...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_blackarea_2.png
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Elsewhere, Gray and company are dashing at top speed.</p>
+
+:classes[!fade-in] :sprites[NPC-Morridow/9/position] :remote[] :narrator[Morridow] :color[#fff] <p>How much longer to the outpost?</p>
+
+:sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>It's still some distance away.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bangbangbang! The sound of intense gunfire comes from afar.</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>Gray! Those Dolls have caught up with us!</p>
+
+:sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p><span style="font-size: 1.0em">Dammit... Where's our backup?</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray is usually calm, but now she's practically snarling into the communicator.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Bramedb/3/通讯框] :remote[NPC-Bramedb/3] :narrator[Bramedb] :color[#fff] <p><span style="color: #00CCFF">Ah, I'm here~♪</span> </p>
+
+:sprites[NPC-Bramedb/3/通讯框] :remote[NPC-Bramedb/3] :narrator[Bramedb] :color[#fff] <p><span style="color: #00CCFF">Don't make such a racket, Gray. Getting worked up does you no good.</span></p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>Where are you? We need backup. </p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>Our tails are following us too closely.</p>
+
+:sprites[NPC-Bramedb/3/通讯框] :remote[NPC-Bramedb/3] :narrator[Bramedb] :color[#fff] <p><span style="color: #00CCFF">Oh, I know that, but what's the point of you constantly rushing me?</span> </p>
+
+:sprites[NPC-Bramedb/3/通讯框] :remote[NPC-Bramedb/3] :narrator[Bramedb] :color[#fff] <p><span style="color: #00CCFF">It'll take some time for me to get there, you know.</span></p>
+
+:sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>You've taken enough time to run to and from Avernus three times already.</p>
+
+:sprites[NPC-Bramedb/5/通讯框] :remote[NPC-Bramedb/5] :narrator[Bramedb] :color[#fff] <p><span style="color: #00CCFF">Really now? That's strange, why does this route feel so long today?</span></p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[NPC-Bramedb/3/通讯框] :remote[NPC-Bramedb/3] :narrator[Bramedb] :color[#fff] <p><span style="color: #00CCFF">Right, enough chit-chat. I'm going to focus on running now.</span> </p>
+
+:sprites[NPC-Bramedb/3/通讯框] :remote[NPC-Bramedb/3] :narrator[Bramedb] :color[#fff] <p><span style="color: #00CCFF">See you soon. ♪</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>she disconnects the call in such a rush, it almost feels like she's hiding her uncontrollable laughter.</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>Gray...</p>
+
+:sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray grinds her teeth.</p>
+
+:sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>...Looks like our backup isn't coming.</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>...No, now isn't the time for despair. </p>
+
+:sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>We need to get to the aircrafts. The most recent patrol is—</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>Gray, we can't allow them to catch up with us.</p>
+
+:sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>...</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>I'll go intercept them.</p>
+
+:sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>But you're hurt, and further combat will be too much of a strain for you.</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>...I'm fine. </p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>If we let them get too far in... You'll be scolded by Father.</p>
+
+:sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bangbangbang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The constant gunfire seems to be drawing closer to them.</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>The aircrafts can only seat two people, so you should go first. </p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>...Also, they can't keep up with my speed. I'll come once I shake them off.</p>
+
+:sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>...Alright.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray takes in the numerous wounds on Grig's body hesitantly. Then with a nod, she props up Morridow, who's on the verge of passing out, and turns to leave.</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whum— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Behind her, Grig's vibrating sabre hums once again.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A cold, terrifying glint cleaves the air beneath the moonlight.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_blackarea_1.png
+
+:audio[] /audio/bgm/GUN_CineTense_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Meanwhile, Nitrogen and Ferrum have recovered from their shock and set out once again.</p>
+
+:classes[!fade-in] :sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>We were running blindly back there. I wonder where the trail went...</p>
+
+:sprites[QBZ191/4/] :remote[] :narrator[No. 9] :color[#fff] <p>Relax. I'm sure you can help us find it again.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>...</p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>What's the matter?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mona suddenly comes to a halt.</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>I think I heard the rustling of fabric.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>It's all the wind, I'm numb to it now.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[QBZ191/2/] :remote[] :narrator[No. 9] :color[#fff] <p>Not picking up enemy signals.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Frankly speaking, I get the feeling someone's giving us a death glare.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>... </p>
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Get ready for battle. This moron's pretty useless, but she has a keen sense for danger.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p><span style="font-size: 1.0em">HEY!</span></p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Just in case, get rea—</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whum—</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[SP9/3/] :remote[] :narrator[Mona] :color[#fff] <p>—?!</p>
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt2.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A familiar metallic hum fills the air. Mona subconsciously raises the muzzle of the gun she's holding.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh—!! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That phantasmal white figure darts through the black and green before them, like a praying mantis springing from its hiding place in a patch of flowers.</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[Rhino/0/shake] :remote[] :narrator[Rhino] :color[#fff] <p><span style="font-size: 1.0em">Urgh...?!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Though they've been forewarned and are on their guard, amidst their hurried evasion, Rhino's body sprouts a great deal of clearly visible wounds in an instant.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh—</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>So fast...</p>
+
+:sprites[SP9/3/] :remote[] :narrator[Mona] :color[#fff] <p><span style="font-size: 1.0em">It's Grig!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The group turns to look at Grig, clad in white. Perching on top of a towering monolith, she looks down at them coldly. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is like a brilliant moon in this sinister world. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A curved, sharp new moon, dripping with fresh blood.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After making sure that the Dolls got a good look at her, Grig nods slightly before kicking off and vanishing. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This time, she doesn't charge into the midst of the squad, but disappears into the fog.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[SP9/3/] :remote[] :narrator[Mona] :color[#fff] <p>...She's trying to wear us down, so keep that in mind! </p>
+
+:sprites[SP9/3/] :remote[] :narrator[Mona] :color[#fff] <p>Squad Ferrum, we'll need your fire support!</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[BOSS-7/0/position] :remote[] :narrator[Gager] :color[#fff] <p>Roger.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

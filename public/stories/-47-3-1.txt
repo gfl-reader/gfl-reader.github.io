@@ -1,0 +1,352 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_baolan\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc_baolan/NPC_baolan_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc_baolan/NPC_baolan_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc_baolan/NPC_baolan_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc_baolan/NPC_baolan_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MDR\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/mdr/pic_MDR_3305.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Welrod\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/welrod/pic_Welrod_2103.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M200\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/m200/pic_M200_4502_02.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-handyman\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-handyman/pic_NPC-handyman.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Thunder50\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/thunder50/pic_Thunder50_3309.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_girill\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc_girill/NPC_girill_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc_girill/NPC_girill_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc_girill/NPC_girill_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Lewis\", \"sprites\": [{\"name\": \"9\", \"url\": \"/images/lewis/pic_Lewis_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/lewis/pic_Lewis_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_alarm.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/white.png\", \"/images/background/bg-dinnernoman.png\", \"/images/background/bg-corridor.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/GF_Swim_Marnie.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/images/background/bg-dorm.png\", \"/audio/se/ClothingUp.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:audio[] /audio/bgm/GF_Swim_Marnie.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Server] :color[#fff] <p>Miss Snow, we have been looking forward to your arrival! </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Server] :color[#fff] <p>We have arranged a private waiting area for you. Should I escort you there?</p>
+
+:classes[!fade-in] :sprites[NPC_baolan/2/] :remote[] :narrator[Paula Snow] :color[#fff] <p>...Uh, no thank you. I can make my way there on my own.</p>
+
+:sprites[NPC_baolan/2/] :remote[] :narrator[Server] :color[#fff] <p>This bottle of champagne has been reserved specially for you—your favorite year.</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The server hands over a champagne flute filled with pale golden liquid smelling of aromatic mixed fruit.</p>
+
+:sprites[NPC_baolan/2/] :remote[] :narrator[Paula Snow] :color[#fff] <p>...Thank you.</p>
+
+:sprites[NPC_baolan/2/] :remote[] :narrator[Server] :color[#fff] <p>I hope it is to your liking. </p>
+
+:sprites[NPC_baolan/2/] :remote[] :narrator[Server] :color[#fff] <p>Please enjoy the ball tonight.</p>
+
+:sprites[NPC_baolan/2/] :remote[] :narrator[Paula Snow] :color[#fff] <p>...Sure.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-dinnernoman.png
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Backstage area of the charity ball.</p>
+
+:classes[!fade-in] :sprites[NPC_baolan/0/] :remote[] :narrator[Paula Snow] :color[#fff] <p>Phew... I'm finally in!</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC_baolan/0/|MDR/4/通讯框] :remote[MDR/4] :narrator[MDR] :color[#fff] <p><span style="color: #00CCFF">Please, you just walked through the door! Why are you so nervous?!</span></p>
+
+:sprites[NPC_baolan/0/|NPC_baolan/4/通讯框] :remote[NPC_baolan/0|NPC_baolan/4] :narrator[Paula Snow] :color[#fff] <p><span style="color: #00CCFF">Miss Lewis is doing a wonderful job.</span> </p>
+
+:sprites[NPC_baolan/0/|NPC_baolan/4/通讯框] :remote[NPC_baolan/0|NPC_baolan/4] :narrator[Paula Snow] :color[#fff] <p><span style="color: #00CCFF">Even I can't impersonate someone else with so little time to prepare.</span></p>
+
+:sprites[NPC_baolan/2/|NPC_baolan/4/通讯框] :remote[NPC_baolan/2|NPC_baolan/4] :narrator[Lewis] :color[#fff] <p>You're too kind, Lady Paula!!!</p>
+
+:sprites[NPC_baolan/2/|NPC_baolan/4/通讯框] :remote[NPC_baolan/2|NPC_baolan/4] :narrator[Paula Snow] :color[#fff] <p><span style="color: #00CCFF">Just Paula, please. That's what my friends call me.</span></p>
+
+:sprites[NPC_baolan/0/|NPC_baolan/4/通讯框] :remote[NPC_baolan/0|NPC_baolan/4] :narrator[Lewis] :color[#fff] <p>P...Paula, c-can I really call you that?</p>
+
+:sprites[NPC_baolan/0/|NPC_baolan/4/通讯框] :remote[NPC_baolan/0|NPC_baolan/4] :narrator[Paula Snow] :color[#fff] <p><span style="color: #00CCFF">Of course, you are all my friends.</span></p>
+
+:sprites[NPC_baolan/2/|NPC_baolan/4/通讯框] :remote[NPC_baolan/2|NPC_baolan/4] :narrator[Lewis] :color[#fff] <p>This...This makes me so happy!!!</p>
+
+:sprites[NPC_baolan/2/|Welrod/2/通讯框] :remote[NPC_baolan/2|Welrod/2] :narrator[Welrod MkII] :color[#fff] <p><span style="color: #00CCFF">May I remind you that you're on a mission here.</span></p>
+
+:sprites[NPC_baolan/0/] :remote[NPC_baolan/0] :narrator[Lewis] :color[#fff] <p>Oh, right, I am the superstar Paula Snow, here to find the man with feather cufflinks!</p>
+
+:sprites[M200/4/通讯框] :remote[M200/4] :narrator[M200] :color[#fff] <p><span style="color: #00CCFF">You don't have to say it out loud.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Paula, it's been a while!</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[Lewis] :color[#fff] <p>(Who's this???) </p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[Lewis] :color[#fff] <p>...It really has.</p>
+
+:sprites[NPC_baolan/4/] :remote[] :narrator[???] :color[#fff] <p>I love "The Wave Wrangler"! I planned this trip just to see you!</p>
+
+:sprites[NPC_baolan/4/] :remote[] :narrator[Lewis] :color[#fff] <p>...Ha...haha... Fancy seeing you here.</p>
+
+:sprites[NPC_baolan/4/] :remote[] :narrator[???] :color[#fff] <p>This isn't a chance meeting though. I am pursuing you one-sidedly. </p>
+
+:sprites[NPC_baolan/4/] :remote[] :narrator[???] :color[#fff] <p>Would you do me the honor of spending some time with me outside later tonight?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[M200/4/通讯框] :remote[M200/4] :narrator[M200] :color[#fff] <p><span style="color: #00CCFF">This guy's cufflinks aren't feather-shaped.</span></p>
+
+:sprites[NPC_baolan/4/] :remote[] :narrator[Lewis] :color[#fff] <p>Sorry, I'm feeling a bit under the weather. Being in the wind gives me a headache.</p>
+
+:sprites[NPC_baolan/4/] :remote[] :narrator[???] :color[#fff] <p>That's a real shame.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lewis is just about to find somewhere to sit down when another man approaches her. From his demeanor, he must've known Paula for at least ten days.</p>
+
+:sprites[NPC-handyman/0/] :remote[] :narrator[???] :color[#fff] <p>I thought you're the main act tonight. Why are you here so early?</p>
+
+:sprites[NPC_baolan/0/|NPC-handyman/0/] :remote[] :narrator[Lewis] :color[#fff] <p>...That's none of your business.</p>
+
+:sprites[NPC_baolan/0/|NPC-handyman/0/] :remote[] :narrator[???] :color[#fff] <p>??? </p>
+
+:sprites[NPC_baolan/0/|NPC-handyman/0/] :remote[] :narrator[???] :color[#fff] <p>Paula?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC_baolan/0/|NPC_baolan/0/通讯框] :remote[NPC_baolan/0|NPC_baolan/0] :narrator[Paula Snow] :color[#fff] <p><span style="color: #00CCFF">...Um, that's Kane, the male lead in "The Wave Wrangler".</span></p>
+
+:sprites[NPC_baolan/1/|NPC_baolan/0/] :remote[NPC_baolan/1|NPC_baolan/0] :narrator[Lewis] :color[#fff] <p>Oh my god, he looks so different in real life! Even his fans wouldn't recognize him in person!</p>
+
+:sprites[NPC_baolan/1/|NPC-handyman/0/] :remote[NPC_baolan/1] :narrator[Kane] :color[#fff] <p>Paula? </p>
+
+:sprites[NPC_baolan/1/|NPC-handyman/0/] :remote[NPC_baolan/1] :narrator[Kane] :color[#fff] <p>Who are you talking to?</p>
+
+:sprites[NPC_baolan/1/|MDR/4/通讯框] :remote[NPC_baolan/1|MDR/4] :narrator[MDR] :color[#fff] <p><span style="color: #00CCFF">He means you!</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[NPC_baolan/4/] :remote[NPC_baolan/4] :narrator[Lewis] :color[#fff] <p>Oh, nothing. I'm just feeling a bit tired today. I thought I'd come early so that I can leave and turn in early as well.</p>
+
+:sprites[NPC_baolan/4/|NPC-handyman/0/] :remote[NPC_baolan/4] :narrator[Kane] :color[#fff] <p>Are you drunk? </p>
+
+:sprites[NPC_baolan/4/|NPC-handyman/0/] :remote[NPC_baolan/4] :narrator[Kane] :color[#fff] <p>These kinds of charity balls don't tend to end before midnight, not to mention you're the final act. You can't leave early...</p>
+
+:sprites[NPC_baolan/4/|NPC-handyman/0/] :remote[NPC_baolan/4] :narrator[Kane] :color[#fff] <p>You should go easy on the booze and drink some more coffee. </p>
+
+:sprites[NPC_baolan/4/|NPC-handyman/0/] :remote[NPC_baolan/4] :narrator[Kane] :color[#fff] <p>Or...we could do something else to clear your head?</p>
+
+:sprites[NPC_baolan/0/] :remote[NPC_baolan/0] :narrator[Lewis] :color[#fff] <p>...I don't need booze or coffee.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC_baolan/0/|M200/4/通讯框] :remote[NPC_baolan/0|M200/4] :narrator[M200] :color[#fff] <p><span style="color: #00CCFF">Jeez, even celebrities have to suffer so much harassment.</span></p>
+
+:sprites[NPC_baolan/0/|NPC_baolan/0/通讯框] :remote[NPC_baolan/0|NPC_baolan/0] :narrator[Paula Snow] :color[#fff] <p><span style="color: #00CCFF">...Actors are always different from the roles they play in movies.</span> </p>
+
+:sprites[NPC_baolan/0/|NPC_baolan/0/通讯框] :remote[NPC_baolan/0|NPC_baolan/0] :narrator[Paula Snow] :color[#fff] <p><span style="color: #00CCFF">Movies are art, after all, and ordinary people have no place in art.</span></p>
+
+:sprites[NPC_baolan/0/|NPC_baolan/4/|NPC_baolan/0/] :remote[NPC_baolan/0|NPC_baolan/4|NPC_baolan/0] :narrator[Lewis] :color[#fff] <p>I feel so sorry that you have to deal with people like this, Paula!</p>
+
+:sprites[NPC_baolan/0/|Thunder50/2/通讯框] :remote[NPC_baolan/0|Thunder50/2] :narrator[Thunder] :color[#fff] <p><span style="color: #00CCFF">Your priority is to search for the man with the feather cufflinks. Don't get distracted.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[NPC_baolan/0/] :remote[NPC_baolan/0] :narrator[Lewis] :color[#fff] <p>Alright!</p>
+
+:sprites[NPC-handyman/0/] :remote[] :narrator[Kane] :color[#fff] <p>Paula, what's wrong with you today? You don't seem to be paying any attention to me.</p>
+
+:sprites[NPC_baolan/0/|NPC-handyman/0/] :remote[] :narrator[Lewis] :color[#fff] <p>(You've got to have something that's worth my attention, for god's sake!) </p>
+
+:sprites[NPC_baolan/0/|NPC-handyman/0/] :remote[] :narrator[Lewis] :color[#fff] <p>...No, I'm just not feeling very well.</p>
+
+:sprites[NPC_baolan/0/|NPC-handyman/0/] :remote[] :narrator[Kane] :color[#fff] <p>Does seeing me not cheer you up? Shouldn't that have cured you of whatever it is?</p>
+
+:sprites[NPC_baolan/0/|NPC-handyman/0/] :remote[] :narrator[Lewis] :color[#fff] <p>...</p>
+
+:sprites[NPC_baolan/0/|NPC-handyman/0/] :remote[] :narrator[Lewis] :color[#fff] <p>Sorry, I need to go!</p>
+
+:sprites[NPC_baolan/0/|NPC-handyman/0/] :remote[] :narrator[Kane] :color[#fff] <p>Wait, you've got to explain yourself...!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC_baolan/0/shake] :remote[] :narrator[Lewis] :color[#fff] <p>Ugh... Don't touch me... Whoa!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While pulling away from Kane, Lewis slips, but just before she falls, another pair of arms catch her.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[Lewis] :color[#fff] <p>Oh, sorry...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lewis quickly regains her footing and finds that it was a young man who caught her.</p>
+
+:sprites[NPC_girill/0/] :remote[] :narrator[???] :color[#fff] <p>It's alright... </p>
+
+:sprites[NPC_girill/0/] :remote[] :narrator[???] :color[#fff] <p>Oh, Miss Snow!</p>
+
+:sprites[NPC_baolan/4/|NPC_girill/0/] :remote[] :narrator[Lewis] :color[#fff] <p>Uh, hello...</p>
+
+:sprites[NPC_baolan/4/|NPC_girill/0/] :remote[] :narrator[???] :color[#fff] <p>It is a great honor to attend this ball with you, Miss Snow.</p>
+
+:sprites[NPC_baolan/4/|NPC_girill/0/] :remote[] :narrator[Lewis] :color[#fff] <p>...Thank you.</p>
+
+:sprites[NPC_baolan/4/|NPC_girill/0/] :remote[] :narrator[???] :color[#fff] <p>The ball won't officially begin until another half an hour. I'm surprised that you don't seem to put on any airs despite being a superstar. </p>
+
+:sprites[NPC_baolan/4/|NPC_girill/0/] :remote[] :narrator[???] :color[#fff] <p>You truly deserved winning Best Actress for "The Wave Wrangler". My friends and I couldn't even set up a proper bet because we were all certain that you would win.</p>
+
+:sprites[NPC_baolan/2/] :remote[] :narrator[Lewis] :color[#fff] <p>"The Wave Wrangler" really is a fantastic movie!</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[Thunder50/2/通讯框] :remote[Thunder50/2] :narrator[Thunder] :color[#fff] <p><span style="color: #00CCFF">Do you see his cufflinks?!</span></p>
+
+:sprites[NPC_baolan/1/] :remote[] :narrator[Lewis] :color[#fff] <p>...It's him!</p>
+
+:sprites[NPC_baolan/1/|NPC_girill/0/] :remote[] :narrator[???] :color[#fff] <p>Who?</p>
+
+:sprites[NPC_baolan/2/|NPC_girill/0/] :remote[] :narrator[Lewis] :color[#fff] <p>Hahaha, oh, nothing. Um, I'd like to have some fruit at the resting area. Would you like to come?</p>
+
+:sprites[NPC_baolan/2/|NPC_girill/0/] :remote[] :narrator[???] :color[#fff] <p>Huh... I thought female celebrities don't eat at all.</p>
+
+:sprites[NPC_baolan/2/|NPC_girill/0/] :remote[] :narrator[Lewis] :color[#fff] <p>...Fruit is fine.</p>
+
+:sprites[NPC_baolan/2/|NPC_girill/0/] :remote[] :narrator[???] :color[#fff] <p>Then should we head over to the resting area now?</p>
+
+:sprites[NPC_baolan/4/] :remote[] :narrator[Lewis] :color[#fff] <p>Sure.</p>
+
+:sprites[NPC-handyman/0/] :remote[] :narrator[Kane] :color[#fff] <p>Hey, Paula! You're just leaving with him? Do you know him?</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[Lewis] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[Welrod/2/通讯框] :remote[Welrod/2] :narrator[Welrod MkII] :color[#fff] <p><span style="color: #00CCFF">Paula, do you know this man?</span></p>
+
+:sprites[M200/4/通讯框] :remote[M200/4] :narrator[M200] :color[#fff] <p><span style="color: #00CCFF">Paula?</span></p>
+
+:sprites[Welrod/2/通讯框] :remote[Welrod/2] :narrator[Welrod MkII] :color[#fff] <p><span style="color: #00CCFF">That's strange, she's offline...</span></p>
+
+:sprites[MDR/4/通讯框] :remote[MDR/4] :narrator[MDR] :color[#fff] <p><span style="color: #00CCFF">That shouldn't happen. She's in our room, why would she get disconnected?!</span></p>
+
+:sprites[Welrod/2/通讯框] :remote[Welrod/2] :narrator[Welrod MkII] :color[#fff] <p><span style="color: #00CCFF">It could be bad reception. Lewis, play it by ear for now and see how things play out. We're all standing by in the corridor. If anything happens, just let us know.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[NPC_baolan/1/] :remote[] :narrator[Lewis] :color[#fff] <p>Huh?! But I...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC_girill/2/] :remote[] :narrator[???] :color[#fff] <p>Alright, missy. He's gone now, so you can drop the act. </p>
+
+:sprites[NPC_girill/2/] :remote[] :narrator[???] :color[#fff] <p>Hand it to me.</p>
+
+:sprites[NPC_baolan/0/|NPC_girill/2/] :remote[] :narrator[Lewis] :color[#fff] <p>...Who are you?</p>
+
+:sprites[NPC_baolan/0/|NPC_girill/2/] :remote[] :narrator[Valentin] :color[#fff] <p>You can call me Valentin. </p>
+
+:sprites[NPC_baolan/0/|NPC_girill/2/] :remote[] :narrator[Valentin] :color[#fff] <p>I'm generally very patient with pretty girls, but there's a limit even to my patience.</p>
+
+:sprites[NPC_baolan/4/|NPC_girill/2/] :remote[] :narrator[Lewis] :color[#fff] <p>Really? Same here! </p>
+
+:sprites[NPC_baolan/4/|NPC_girill/2/] :remote[] :narrator[Lewis] :color[#fff] <p>Actually, I don't quite understand...</p>
+
+:sprites[NPC_girill/2/] :remote[] :narrator[Valentin] :color[#fff] <p>...Don't play dumb with me. Surely you know what's good for you, missy?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[Welrod/2/通讯框] :remote[Welrod/2] :narrator[Welrod MkII] :color[#fff] <p><span style="color: #00CCFF">What's going on?</span></p>
+
+:sprites[Thunder50/2/通讯框] :remote[Thunder50/2] :narrator[Thunder] :color[#fff] <p><span style="color: #00CCFF">I have a bad feeling about this...</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_alarm.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...!</p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The alarm suddenly goes off, and everyone at the resting area instantly becomes uneasy.</p>
+
+:sprites[NPC_baolan/1/] :remote[] :narrator[Lewis] :color[#fff] <p>! </p>
+
+:sprites[NPC_baolan/1/] :remote[] :narrator[Lewis] :color[#fff] <p>What just happened?</p>
+
+:sprites[NPC_baolan/1/|NPC_girill/2/] :remote[] :narrator[Valentin] :color[#fff] <p>That sounds like a fire alarm. There's probably an accident somewhere on the ship... </p>
+
+:sprites[NPC_baolan/1/|NPC_girill/2/] :remote[] :narrator[Valentin] :color[#fff] <p>But that doesn't concern you. Just hand over the stuff...</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[Lewis] :color[#fff] <p>Seriously, what on earth are you talking about?</p>
+
+:sprites[/0/] :remote[] :narrator[Staff] :color[#fff] <p>Sir, I have bad news!</p>
+
+:sprites[NPC_girill/2/] :remote[] :narrator[Valentin] :color[#fff] <p>Pull yourself together and slow down. Don't frighten the lady.</p>
+
+:sprites[NPC_girill/2/] :remote[] :narrator[Staff] :color[#fff] <p>Uh...</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[Lewis] :color[#fff] <p>...?</p>
+
+:sprites[/0/] :remote[] :narrator[Staff] :color[#fff] <p>Sorry... But we just discovered that a fire has broken out in your room and sounded the alarm...</p>
+
+:sprites[NPC_girill/3/] :remote[] :narrator[Valentin] :color[#fff] <p>What about my contracts… </p>
+
+:sprites[NPC_girill/3/] :remote[] :narrator[Valentin] :color[#fff] <p>I mean, is it possible to get any of my personal belongings out of the room?</p>
+
+:sprites[NPC_girill/3/] :remote[] :narrator[Staff] :color[#fff] <p>I'm sorry, the fire is very big... It's impossible to enter the room right now. I'm afraid...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[NPC_girill/3/shake] :remote[] :narrator[Valentin] :color[#fff] <p><span style="font-size: 1.1em">What?!</span> </p>
+
+:sprites[NPC_girill/3/shake] :remote[] :narrator[Valentin] :color[#fff] <p>This goddamned...!! Escort this lady back to her room for now. I'll go and have a look myself.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[Lewis] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-dorm.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Back in the room.</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[!fade-in] :sprites[MDR/4/] :remote[] :narrator[MDR] :color[#fff] <p>Are you done changing?!</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[Lewis/9/] :remote[] :narrator[Lewis] :color[#fff] <p>I'm done, I'm done! It was a real pain dealing with the security droids wearing this! </p>
+
+:sprites[Lewis/9/] :remote[] :narrator[Lewis] :color[#fff] <p>Say, where's the outfit that just got laundered?</p>
+
+:sprites[Welrod/2/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>Just put on the original one. What's up with the alarm just now?</p>
+
+:sprites[Lewis/9/] :remote[] :narrator[Lewis] :color[#fff] <p>Valentin's room was on fire. I haven't even gotten around to asking him about the mafia... </p>
+
+:sprites[Lewis/9/] :remote[] :narrator[Lewis] :color[#fff] <p>What happened to Paula?</p>
+
+:sprites[Welrod/2/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>There are no signs of struggle in the room, so she probably wasn't abducted. But if that's the case, we have no way of determining her whereabouts. </p>
+
+:sprites[Welrod/2/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>Besides, judging by your conversation with Valentin, he doesn't sound like someone who means her any harm...</p>
+
+:sprites[MDR/4/] :remote[] :narrator[MDR] :color[#fff] <p>...Lewis, did you put the statuette in the dressing room?</p>
+
+:sprites[Lewis/9/] :remote[] :narrator[Lewis] :color[#fff] <p>Statuette?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lewis turns around and sees MDR coming out of the dressing room with an extravagant-looking figurine which looks oddly familiar...</p>
+
+:sprites[Lewis/9/] :remote[] :narrator[Lewis] :color[#fff] <p>I never took any statuettes. Hasn't this always been in there?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lewis takes it and studies it up close.</p>
+
+:sprites[Lewis/9/] :remote[] :narrator[Lewis] :color[#fff] <p>But it looks really familiar. I must've seen it somewhere...</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[Lewis/7/] :remote[] :narrator[Lewis] :color[#fff] <p>Hm? Who's there?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Slam! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The door is forced open and ten security droids file into the room.</p>
+
+:sprites[/0/] :remote[] :narrator[Security Droid] :color[#fff] <p>You are under arrest for arson and theft.</p>
+
+:background[] :classes[!night] /images/background/white.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

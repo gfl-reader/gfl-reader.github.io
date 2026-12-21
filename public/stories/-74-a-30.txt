@@ -1,0 +1,522 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR18\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ar18/AR18_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ar18/AR18_N_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AK12Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MSBS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/msbs/pic_MSBS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Styx\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-styx/NPC-Styx_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-styx/NPC-Styx_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Stevens520\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"TPS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/tps/pic_TPS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SPAS15\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/spas15/pic_SPAS15.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MK3A1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mk3a1/pic_MK3A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M6ASW\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m6asw/pic_M6ASW.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bramedb\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/npc-bramedb/NPC-Bramedb_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MorridowNew\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-morridownew/NPC-MorridowNew_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Hebe\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/npc-hebe/NPC-Hebe_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ro635mod/pic_RO635Mod_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/ar15mod/AR15Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022saros_mansionlobby.png\", \"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/202407_elevator_b.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/images/background/202407_passageway_a.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/202407_whitearea.png\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/background/2022winter_bridge.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/bgm/BGM_ev2412_GoTime.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/images/background/202410_industrialpark.png\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_mansionlobby.png
+
+:audio[] /audio/bgm/GF_EV4_Map3.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Near the Stasi Headquarters.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Commander, we have tracked Styx's signal into the White Zone, where it disappeared.</span> </p>
+
+:classes[!fade-in] :sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">And the most prominent building here—is the Stasi headquarters.</span></p>
+
+:sprites[UMP45Mod/0/同时置暗,通讯框] :remote[UMP45Mod/0] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">If she has merely entered the building, our tracking would still be effective.</span> </p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">But her signal vanished entirely. We believe she went underground.</span></p>
+
+:sprites[UMP45Mod/0/同时置暗,通讯框] :remote[UMP45Mod/0] :narrator[Commander] :color[#fff] <p>Underground...</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, the underground is part of the White Zone. </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>The Stasi's intelligence servers are located below the surface... AK-12 has been there before.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p> Can we get access to enter the White Zone?</p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Of course. How do you think we managed to go in and rescue you last time?</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_elevator_b.png
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>10 hours 15 minutes until the Nidhogg Protocol takes full effect.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With 404's help, the Commander gains elevator access into the White Zone. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander divides the Dolls into several squads. Those whose command authorizations will soon expire stay behind to guard, while the rest follow them into the White Zone.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, as of now, we've lost around 20% of our combat strength.</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Are they all secure?</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Yes, we've placed them in the safest locations possible. </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>We've also notified IOP of the pickup spots.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Good. Keep moving.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_passageway_a.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... White Zone. </p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>9 hours 45 minutes until the Nidhogg Protocol takes full effect.</p>
+
+:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, the White Zone is heavily guarded by human soldiers. We need to stay concealed.</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Understood. Our target is Paradeus. They will most likely try to avoid clashing with human soldiers. </p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>In fact, they fear exposure even more than we do.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>I agree. The materials of these structures have good soundproofing. Let's avoid drawing attention.</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Okay.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>45, do we have Styx's trail?</p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">We lost her once she entered the White Zone, and I can't isolate her trail.</span> </p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">There are too many obstacles here. We'll have to search area by area.</span></p>
+
+:sprites[UMP45Mod/0/同时置暗,通讯框] :remote[UMP45Mod/0] :narrator[Commander] :color[#fff] <p>Got it.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander signals the squads to advance.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_whitearea.png
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Stasi Data Center Sector. </p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>8 hours 50 minutes until the Nidhogg Protocol takes full effect.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Commander...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 turns to the Commander with a grave look.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What is it?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>... </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Commander... this... </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...Is the Bee Sting System Data Center.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander stares blankly at the countless servers around them, unable to grasp it at first.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Bee Sting? This is the server hub for the Bee Sting System?</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>...That certainly explains a lot of things.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Pause.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In an instant, memories of past events surge through the Commander's mind like a tsunami, like a tornado.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_whitearea.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>So that's it... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>The Stasi has been working with Paradeus all along. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No wonder their intel on Paradeus was so accurate...</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>In addition, we just intercepted a piece of key intel. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>About the final step of Project Valkyrie...</p>
+
+:sprites[UMP45Mod/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>The final step? What is it...?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>A surgery. The final surgery. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Everything they need is now in place.</p>
+
+:sprites[UMP45Mod/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, we've already lost around 38% of our combat strength. Time is running out...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If Styx isn't here, it means she has gone somewhere more important.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>We just located an elevator leading deeper underground. We are cracking the access now.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Good. I'll rally the squads. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Leave a team here to continue investigating the Bee Sting System.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With clenched jaw, the Commander gathers the remaining squads and pushes deeper into the White Zone...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_elevator_b.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>8 hours 5 minutes until the Nidhogg Protocol takes full effect.</p>
+
+:classes[!fade-in] :sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, our combat strength is at 55%. </p>
+
+:classes[!fade-in] :sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>Our operation has been proceeding smoothly so far.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>According to the latest intel from 45, Styx has stopped moving. </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>That means either she has found the tracker, or she no longer feels the need to run.</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Either way, it won't be easy from here on.</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Right, I'll ready our forces.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, please prioritize your own safety.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bridge.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>8 hours until the Nidhogg Protocol takes full effect.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The squads file into a narrow corridor.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[MSBS/0/position] :remote[] :narrator[MSBS] :color[#fff] <p>Commander, it's clear.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Right.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The corridor has no rooms, only a single exit—the large door at the far end.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Confirming no ambush inside, the Commander signals the squads to proceed one by one.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls' light footsteps are the only sound in the otherwise silent corridor.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bridge.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Soon, the vanguard squad reaches the door at the end...</p>
+
+:classes[!fade-in] :sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>Wait!</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sharp metal spikes shoot out from within, lancing toward the Dolls—</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With no time to react, Several Dolls in the vanguard squad collapse instantly.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>A Paradeus signal!</p>
+
+:audio[] /audio/bgm/BGM_ev2412_GoTime.m4a
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whir... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The heavy door, now bearing several holes, rises slowly, revealing the figure behind.</p>
+
+:sprites[NPC-Styx/6/position,gradientshow] :remote[] :narrator[Styx] :color[#fff] <p>Here you are at last. I was worried you wouldn't make it, so I kindly cleared some of the guards for you along the way. </p>
+
+:sprites[NPC-Styx/6/position,gradientshow] :remote[] :narrator[Styx] :color[#fff] <p>Didn't expect you'd arrive early~</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What's the rush? The real show is still to come.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The squads immediately form ranks, ready to engage Styx.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But Styx has no intention of stepping through the door. She toys with the glowing whip in her hand.</p>
+
+:sprites[NPC-Styx/7/position] :remote[] :narrator[Styx] :color[#fff] <p>Why don't you come to me? Come on~</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Stevens M520] :color[#fff] <p>Well, that's not fair. Attacker her is difficult when she's holding that position.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Shotgun team, get ready.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ignoring the taunts, the Commander calmly rallies the Dolls that specialize in defense.</p>
+
+:sprites[TPS/0/] :remote[] :narrator[TPS] :color[#fff] <p>This looks like a high-difficulty boss. Hard to crack.</p>
+
+:sprites[SPAS15/0/] :remote[] :narrator[SPAS-15] :color[#fff] <p>If it's too much, fall back! Let me take point!</p>
+
+:sprites[MK3A1/0/] :remote[] :narrator[MK3A1] :color[#fff] <p>Need me to reinforce your shields temporarily?</p>
+
+:sprites[M6ASW/0/] :remote[] :narrator[M6 ASW] :color[#fff] <p>Maintain formation. Advance.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M6 gathers the shotgun Dolls. With shields raised, they charge forward under their allies' cover fire...</p>
+
+:sprites[NPC-Styx/6/position] :remote[] :narrator[Styx] :color[#fff] <p>Pretty smart, I'll give you that. You thought of a tactic right away... but it's useless~</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a playful laugh, Styx vanishes from the doorway.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Stay alert.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Darkness suddenly engulfs the corridor.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2022winter_bridge.png
+
+:se[] /audio/se/AVG_NightVision_Start.m4a
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls switch to night vision, waiting.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Waiting for me?</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[TPS/0/shake] :remote[] :narrator[TPS] :color[#fff] <p>...!</p>
+
+:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>TPS's shield crashes to the ground. Her gun hand starts shaking violently.</p>
+
+:sprites[NPC-Bramedb/5/] :remote[] :narrator[Bramedb] :color[#fff] <p>Oh dear, she's putting up such a fight even after getting hacked. How cute~</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Emerging from the shadow, Bramedb wraps her arms around TPS, admiring her own handiwork.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The shotgun team immediately pulls back and takes aim at Bramedb.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Bramedb...</p>
+
+:sprites[SPAS15/0/] :remote[] :narrator[SPAS-15] :color[#fff] <p>Her neural cloud is compromised!</p>
+
+:sprites[M6ASW/0/] :remote[] :narrator[M6 ASW] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Unable to watch TPS's suffering any longer, M6 pulls the trigger and puts an end to it.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[M6ASW/0/] :remote[] :narrator[M6 ASW] :color[#fff] <p><span style="font-size: 1.0em">Focus fire!</span></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Furious bullets rain toward Bramedb, but she slips back behind the door.</p>
+
+:sprites[NPC-Bramedb/5/] :remote[] :narrator[Bramedb] :color[#fff] <p>Oh my, you're a lot more ruthless in finishing off your own friends this time~</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Charge!</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Capitalizing on Bramedb's retreat, the shotgun team surges forward, breaking through the corridor...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202410_industrialpark.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>6 hours 15 minutes until the Nidhogg Protocol takes full effect.</p>
+
+:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, according to intel, the final surgery of Project Valkyrie is taking place here...</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p> No wonder this place is more heavily defended than any other Paradeus base.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>It's not only Styx and Bramedb...</p>
+
+:se[] /audio/se/AVG_BaseDoor_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the last Doll steps into the laboratory, the door seals shut. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A familiar figure descends from above.</p>
+
+:sprites[NPC-MorridowNew/1/gradientshow] :remote[] :narrator[Morridow] :color[#fff] <p>We meet again, Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-MorridowNew/1/] :remote[] :narrator[Morridow] :color[#fff] <p>How do you like this trap? </p>
+
+:sprites[NPC-MorridowNew/1/] :remote[] :narrator[Morridow] :color[#fff] <p>In case you thought it was too easy, I added a little prelude for you~</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>All just to delay your deaths a little longer.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p> A graceful white figure rushes forward like a gust of wind, slicing through several Dolls in an instant.</p>
+
+:sprites[NPC-MorridowNew/1/] :remote[] :narrator[Morridow] :color[#fff] <p>Sister Hebe is so impatient. She started the show before I was even done talking.</p>
+
+:sprites[NPC-Hebe/5/] :remote[] :narrator[Hebe] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hebe raises an eyebrow as she continues the silent slaughter among the Dolls.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>DEFY, surround her. Restrict her movements.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>Yes, Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>45, assist DEFY.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Roger.</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The crack of a whip.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>RO, lead the AR squad and engage Styx.</p>
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>Understood!</p>
+
+:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">I'll tear her apart!</span></p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Commander, watch out for Bramedb's hacks.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yes, I know.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>AR-18, take Stevens 520 and the EW Dolls to suppress Bramedb.</p>
+
+:sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>Roger.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Watching as precious time slips away, the Commander's gaze locks onto the rear of the lab.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That is where the "final surgery" takes place. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>According to Laplace, William himself is the surgeon. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They are one step away from killing William and ending this tragedy. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They were also one step away from being awarded the Golden Star medal. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The thought of all the sacrifices made for this surgery fills the Commander with anger and disgust.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>This is the so-called Coronation Storm. To crown themselves with the blood of six million lives, in the name of power and ambition.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Now... it's time to put an end to it all.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

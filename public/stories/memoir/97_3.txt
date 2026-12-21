@@ -1,0 +1,682 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Thunder50\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/thunder50/pic_Thunder50.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Soldier\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-soldier/NPC-YegorArm3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Yegor\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-yegor/NPC-YegorArm3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Fairy_origin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/fairy_origin/Fairy_origin_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/fairy_origin/Fairy_origin_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/fairy_origin/Fairy_origin_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M950A\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m950a/pic_M950A.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/m950a/pic_M950A_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/m950a/pic_M950A_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Fairy_crit\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/fairy_crit/Fairy_crit.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"FairyTaunt\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/fairytaunt/target_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"DJMAXSUEE\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/djmaxsuee/DJMAXSUEE_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg7-3.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/DJMAX_OnlyForYou.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/images/background/工厂背景avg.png\", \"/audio/bgm/GF_MAP9_BGM.m4a\", \"/audio/bgm/DJMAX_PlasticMethod.m4a\", \"/audio/bgm/GF_Emotional_Without_Chorus_loop.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/cg-djmax1.png\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/17xh-404room.png\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/AVG_bigglassbreak.m4a\", \"/images/background/bg-wildbattle.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>However...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>The Military's forces caught up with us soon enough. </p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>That's how we've been backed into this corner...</p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In the abandoned safe house.</p>
+
+:classes[!fade-in] :sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>That's a complete account of the events before you crashed.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>Dammit...</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>950, keep quiet. The sensors are picking something up. They're nearby.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>Thunder, just leave me here.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>... </p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>Even if I make it out alone, they'll catch me in the end. </p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>Besides, our ultimate objective is to save the Commander.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>I... </p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>I can't think of any way to shake them off.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click, click, click. The sensors indicate that the Military is fast approaching their location.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>...</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[] :color[#fff] <p>Thunder puts a finger to her lips.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>950, I know you've got something.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>What do you mean...?</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>I know what you've been thinking... </p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>You say you can't find a way because you don't want to make any sacrifices.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>No!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunder and M950A stare at each other. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a brief silence...</p>
+
+:audio[] /audio/bgm/GF_Emotional_Without_Chorus_loop.m4a
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>The Military will find us soon. </p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>I'll draw them away and self-destruct.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[Thunder50/0/] :remote[] :narrator[] :color[#fff] <p>Thunder takes out the explosives in her backpack and starts rigging them onto herself.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>I said no! </p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>Are you asking me to crawl my way to the Commander like this?!</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>It's your idea to begin with... I'm the only one who can draw the Military away. </p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>More importantly...950, I want you and the Commander to live.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>No... I won't ever... agree to this!</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>If we win, there will be another Thunder. </p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>Then I can become your friend once more.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M950A turns away.</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>No, that'll be someone else...</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>...Are you sure?</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>I'm certain.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>You've never lost me before...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M950A turns back again.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>It'd be too late by the time I lose you! </p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>I cherish every single person I've encountered and every meeting we've had is special! </p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[M950A] :color[#fff] <p>It's because of everyone, because of you that I'm the M950A you know!</p>
+
+:classes[blank] :sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>...950, you've changed.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>You're right, I have... I used to hate myself for being so by-the-book and not being able to find my way. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>But having met you all, I finally understood... </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>A destiny that's entirely my own has always been right before me. I enjoy walking this path with you...</p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>I've come to love myself! </p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Thunder, will you keep loving me as well?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!fade-in] :sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>Yes... No matter what happens, I'll always love you. </p>
+
+:classes[!fade-in] :sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>... </p>
+
+:classes[!fade-in] :sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>...But we only have 30 more seconds until the Military finds us. </p>
+
+:classes[!fade-in] :sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>If you still can't think of anything by then, I'll have no choice but to go outside.</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Okay!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the seconds tick by, the air in the safe house grows dry.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>...</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[] :color[#fff] <p>Thunder stands guard next to the entrance and gazes wordlessly at M950A.</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p><span style="color: #A9A9A9">The Military assault team is comprised of both human soldiers and mech units. We can't ambush them.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ten seconds have passed.</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p><span style="color: #A9A9A9">Normal traps aren't likely to work against their leader...</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Another five seconds have passed.</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p><span style="color: #A9A9A9">What should I do...? I have a very bad feeling about this.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>20 seconds have now passed.</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p><span style="color: #A9A9A9">I can't think of anything.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p><span style="color: #A9A9A9">But I'll never send Thunder to her death.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p><span style="color: #A9A9A9">Is there really no other way?!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Last five seconds. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M950A's eyes sweep across the entire safe house, then...</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p><span style="color: #A9A9A9">We've still got time... There's still...</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clang - a metallic sound echoes around the room.</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Thun—</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang - a gunshot.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunder crashes onto the floor like a marionette with its strings cut.</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Thunder!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M950A drags herself towards Thunder...</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>ARGHHH—</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The electronic device is hacking into her neural cloud. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Military has thrown an EMP grenade into the safe house.</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>It was me... </p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Thunder died...because of me... </p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>What 30 seconds...? War isn't a game... If I had just asked Thunder to run...</p>
+
+:sprites[/0/] :remote[] :narrator[Thunder] :color[#fff] <p>9...50...</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Thunder! </p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p><span style="color: #A9A9A9">She's still conscious! I have to get her to the repair bay...!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M950A pulls Thunder up with all her might. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However—</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang... M950A also drops like a log.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A soldier walks over.</p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:classes[fade-in] :sprites[NPC-Soldier/0/] :remote[] :narrator[Assault Team Leader] :color[#fff] <p>Prepare to take them apart.</p>
+
+:classes[!fade-in] :sprites[NPC-Soldier/0/|NPC-Yegor/3/] :remote[] :narrator[Assault Team Member] :color[#fff] <p>Yes, sir. Which one do we start with?</p>
+
+:sprites[NPC-Soldier/0/|NPC-Yegor/3/] :remote[] :narrator[Assault Team Leader] :color[#fff] <p>The one with the white hair. Tear off her limbs so she can't run off.</p>
+
+:classes[blank] :sprites[NPC-Soldier/0/|NPC-Yegor/3/] :remote[] :narrator[Assault Team Member] :color[#fff] <p>Yes, sir.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I hate myself. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They don't deserve this fate. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I hope my choice will make it up to them.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>I'm sorry...Thunder...</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Giving up already?</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Who is that...?</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Answer me - are you admitting defeat?</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Never! If I had the chance...</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>If you had the chance...?</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>I'd beat them all to a pulp and bury them so deep they'll never get any closer to Thunder!</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Understood. Enhancement parameters confirmed. </p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Now, let me help you.</p>
+
+:audio[] /audio/bgm/GF_MAP9_BGM.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M950A senses that her data port is being forced open and multiple modules are being repaired and rewritten one after the other.</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Can you answer me now...? Who exactly are you?</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>I've restored part of your visual module. You should be able to see a bit now.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M950A forces her eyes open. Though her vision is still largely impaired, she can just about make out a tiny figure directly in front of her.</p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>I'm with Griffin. You can call me Origin. I'm talking to you through a baseline connection so don't worry about being overheard. </p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Give me some time. I've already started the process of reforging your body.</p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[M950A] :color[#fff] <p>...You can do that?</p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>I have the ability to repair and remake Dolls, though the researchers disagree.</p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[M950A] :color[#fff] <p>Why is that...?</p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>There are two possibilities - one, they've reached the wrong conclusion about me; two, they're being kind. I believe there's a 94% probability that it's the latter.</p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[M950A] :color[#fff] <p>Then...why are you here?</p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>I've been searching for a purpose...so I came to the battlefield. </p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>To tell you the truth, I've always hated myself.</p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[M950A] :color[#fff] <p>...!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[Fairy_origin/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>We're quite alike, aren't we?</p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:classes[fade-in !blank] :sprites[NPC-Soldier/0/] :remote[] :narrator[Assault Team Leader] :color[#fff] <p>Start dismantling them.</p>
+
+:classes[!fade-in] :sprites[NPC-Soldier/0/|NPC-Yegor/3/] :remote[] :narrator[Assault Team Member] :color[#fff] <p>Yes, sir. </p>
+
+:classes[!fade-in] :sprites[NPC-Soldier/0/|NPC-Yegor/3/] :remote[] :narrator[Assault Team Member] :color[#fff] <p>...Uh, sir, our comms are picking up some kind of noise.</p>
+
+:sprites[NPC-Soldier/0/|NPC-Yegor/3/] :remote[] :narrator[Assault Team Leader] :color[#fff] <p>Noise?</p>
+
+:audio[] /audio/bgm/DJMAX_PlasticMethod.m4a
+
+:sprites[NPC-Soldier/0/|NPC-Yegor/3/] :remote[] :narrator[Assault Team Member] :color[#fff] <p>Sounds a bit like... music?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Soldier/0/|NPC-Yegor/3/通讯框] :remote[NPC-Yegor/3] :narrator[Soldier] :color[#fff] <p><span style="color: #00CCFF">Report - a group of Griffin drones have appeared in the northwest. They're heading our way and hacking into our comms.</span> </p>
+
+:sprites[NPC-Soldier/0/|NPC-Yegor/3/通讯框] :remote[NPC-Yegor/3] :narrator[Soldier] :color[#fff] <p><span style="color: #00CCFF">Our heat detectors indicate that they're carrying a small amount of explosives. My guess is we're looking at a suicide attack.</span></p>
+
+:classes[blank] :sprites[NPC-Yegor/3/] :remote[NPC-Yegor/3] :narrator[Assault Team Leader] :color[#fff] <p>Humph, how is it suicide when they're just lumps of metal? </p>
+
+:classes[blank] :sprites[NPC-Yegor/3/] :remote[NPC-Yegor/3] :narrator[Assault Team Leader] :color[#fff] <p>Switch over to radio communications. Two of you stay behind, the rest come with me to wipe them out.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[Fairy_origin/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Looks like the others are catching up. We can't let them find out you're being rebuilt.</p>
+
+:classes[!fade-in] :sprites[Fairy_origin/0/position] :remote[] :narrator[M950A] :color[#fff] <p>Is someone drawing them away?</p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Correct, you probably know them. A pair of sisters and a girl with rabbit ears.</p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[M950A] :color[#fff] <p><span style="color: #A9A9A9">It's Sehra, Nina, and Suee...</span></p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>The repair is going to take some time. </p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Would you like to hear the story of how I got here?</p>
+
+:sprites[Fairy_origin/0/position] :remote[] :narrator[M950A] :color[#fff] <p>Sure.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Like a running tape, the Prototype Fairy's memories come flooding into M950A's neural cloud.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>As the world before you grows larger, the more choices you have to face. </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>There are some people can always make choices in dire, crucial moments... to advance, or to retreat... </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Then, there are some who only stay rooted to the spot, fraught with indecisiveness. </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>I hate people like that.</p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:classes[fade-in !blank] :sprites[Fairy_origin/2/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>So this is...the battlefield?</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Prototype Fairy hides beneath a piece of rubble.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Explosion after explosion...and the occasional screams of Dolls.</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>950, wake up!</p>
+
+:sprites[M950A/0/] :remote[] :narrator[M950A] :color[#fff] <p>...</p>
+
+:sprites[Fairy_origin/2/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p><span style="color: #A9A9A9">That T-Doll is under electronic interference. I can probably repair her.</span></p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>950!</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM! Another artillery barrage has begun. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M950A gets caught in the blast and her legs are ripped clean off.</p>
+
+:sprites[Fairy_origin/2/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>!</p>
+
+:sprites[Thunder50/0/] :remote[] :narrator[Thunder] :color[#fff] <p>Hang in there, 950!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunder carries herself on her back and runs in the other direction.</p>
+
+:sprites[Fairy_origin/2/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p><span style="color: #A9A9A9">I'm meant to assist them in battle, but I'm frozen stiff at a time like this...</span> </p>
+
+:sprites[Fairy_origin/2/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p><span style="color: #A9A9A9">Do we advance? Or should we fall back? ...No, I can't decide.</span> </p>
+
+:sprites[Fairy_origin/2/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p><span style="color: #A9A9A9">I hate...myself.</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A stray bullet hits the Prototype Fairy.</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Error - 0xc0000225</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Prototype Fairy falls to the ground.</p>
+
+:sprites[Fairy_crit/0/position] :remote[] :narrator[Fury Fairy] :color[#fff] <p>Are you new? You can't space out on the battlefield!</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Error- 0xc0000001</p>
+
+:sprites[Fairy_crit/0/position] :remote[] :narrator[Fury Fairy] :color[#fff] <p>Oh boy, even the processor is kaput.</p>
+
+:classes[blank] :sprites[FairyTaunt/0/position] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>Don't just stand there, prepare to provide support. </p>
+
+:classes[blank] :sprites[FairyTaunt/0/position] :remote[] :narrator[Taunt Fairy] :color[#fff] <p>And can someone haul this unfortunate idiot back?</p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:classes[fade-in memories !blank] :sprites[Fairy_origin/2/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Researcher, may I ask you a question?</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Female Researcher] :color[#fff] <p>Sure, Origin. What do you want to know?</p>
+
+:sprites[Fairy_origin/2/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Why don't you destroy me? You said I have no ability whatsoever, which means I have no reason to exist. </p>
+
+:sprites[Fairy_origin/2/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Sustaining my activity will only be a waste of resources.</p>
+
+:sprites[/0/] :remote[] :narrator[Female Researcher] :color[#fff] <p>No, Origin.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The female researcher bends down and rests her right fist on the Prototype Fairy's chest.</p>
+
+:classes[blank] :sprites[Fairy_origin/2/position] :remote[] :narrator[Female Researcher] :color[#fff] <p>A reason to exist is something you need to look for yourself. </p>
+
+:classes[blank] :sprites[Fairy_origin/2/position] :remote[] :narrator[Female Researcher] :color[#fff] <p>I hope you can find what you are meant to do the way we humans do.</p>
+
+:background[] :classes[!night] /images/background/bg7-3.png
+
+:classes[fade-in !memories !blank] :sprites[Fairy_origin/1/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[DJMAXSUEE/0/position] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>Have you regained consciousness?</p>
+
+:sprites[Fairy_origin/1/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Affirmative. According to my combat records, I've created trouble for you. Sorry about that.</p>
+
+:sprites[DJMAXSUEE/0/position] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>Don't mention it. I've only moved you here. </p>
+
+:sprites[DJMAXSUEE/0/position] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>Speaking of which, you look kinda different than before.</p>
+
+:sprites[Fairy_origin/1/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>It's the price for repairing myself. Don't worry about it. </p>
+
+:sprites[Fairy_origin/1/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Are you... listening to music?</p>
+
+:sprites[DJMAXSUEE/0/position] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>Yeah, I'll be heading to the frontlines after this song. </p>
+
+:sprites[DJMAXSUEE/0/position] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>Do you like music?</p>
+
+:sprites[Fairy_origin/1/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Not particularly. But why are you listening to music?</p>
+
+:sprites[DJMAXSUEE/0/position] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>You're strange. Why would I need a reason? </p>
+
+:sprites[DJMAXSUEE/0/position] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>Still, I suppose I do it to make some happy memories.</p>
+
+:sprites[Fairy_origin/1/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Happy memories?</p>
+
+:sprites[DJMAXSUEE/0/position] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>Yeah, I want to remember the happy times even if I'm about to confront the enemy.</p>
+
+:sprites[Fairy_origin/1/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>That makes no sense. It's just a waste of time.</p>
+
+:sprites[DJMAXSUEE/0/position] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>Heheh, there are things that make even less sense - such as two people taking a walk during the apocalypse.</p>
+
+:sprites[Fairy_origin/1/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>What?</p>
+
+:sprites[Fairy_origin/1/position|DJMAXSUEE/0/position] :remote[] :narrator[] :color[#fff] <p>The Fairy with silver hair and rabbit ears offers a pair of earphones to the Prototype Fairy.</p>
+
+:audio[] /audio/bgm/DJMAX_OnlyForYou.m4a
+
+:classes[blank] :sprites[Fairy_origin/1/position|DJMAXSUEE/0/position] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>Wanna listen? Just a song, and a story...about finding yourself.</p>
+
+:background[] :classes[!night] /images/background/cg-djmax1.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>You said you hate yourself and have given up on yourself...? </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Then how did she get back on her feet?</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>Don't you understand? </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>No matter how low she falls, she always has friends who trust her by her side. These friends help her.</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>So her friends found their reason to live because of her?</p>
+
+:sprites[/0/] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>No, but her friends walked with her as she found her way.</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Was she lost?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>Maybe, maybe not. </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>But in the end, she found her direction and started to accept herself.</p>
+
+:background[] :classes[!night] /images/background/bg7-3.png
+
+:classes[fade-in !blank] :sprites[Fairy_origin/1/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>It still makes no sense. That can't be the best course of action at the end of the world.</p>
+
+:classes[!fade-in] :sprites[Fairy_origin/1/position|DJMAXSUEE/0/position] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>But it's a course of action that will create wonderful memories, don't you think?</p>
+
+:sprites[Fairy_origin/1/position|DJMAXSUEE/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Affirmative. </p>
+
+:sprites[Fairy_origin/1/position|DJMAXSUEE/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>I want to join them. </p>
+
+:sprites[Fairy_origin/1/position|DJMAXSUEE/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Maybe it's the story, maybe it's the song... </p>
+
+:sprites[Fairy_origin/1/position|DJMAXSUEE/0/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>But I can finally bring myself to make a choice.</p>
+
+:sprites[Fairy_origin/1/position|DJMAXSUEE/0/position] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>Heheh. </p>
+
+:sprites[Fairy_origin/1/position|DJMAXSUEE/0/position] :remote[] :narrator[Fairy with Rabbit Ears] :color[#fff] <p>Are you going then?</p>
+
+:classes[blank] :sprites[Fairy_origin/1/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Yes, be it you or them, everyone lives to make themselves happy. </p>
+
+:classes[blank] :sprites[Fairy_origin/1/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>In that case, instead of living aimlessly, I've decided to create happy memories for myself. </p>
+
+:classes[blank] :sprites[Fairy_origin/1/position] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Do you mind helping me?</p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>So those are your memories...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>The repair is complete. Giving you an opportunity - that's the memory that I'd like to give myself the most.</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>Thank you.</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Try to stand up.</p>
+
+:sprites[/0/] :remote[] :narrator[M950A] :color[#fff] <p>But there are two soldiers guarding the door.</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Your performance has improved far beyond its past parameters. Trust me, stand up.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>Okay... </p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>Wow! This gear...and my weapon... Did you make all this yourself?</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Correct. I recreated the physical appearance from your memory.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>Where are you? Let me hide you.</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Don't worry about me. Watch out for the enemy.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang bang bang! One of the guards fires three consecutive shots in M950A's direction.</p>
+
+:sprites[M950A/9/] :remote[] :narrator[] :color[#fff] <p>M950 ducks beneath the mechanical bed out of reflex.</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[] :color[#fff] <p>By then, the other soldier has already dashed up to M950A. He takes out an EMP grenade from his backpack.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clang!</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[Assault Team Member] :color[#fff] <p>Arghhhh!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M950A flings out an axe, slicing the soldier's hand clean off and knocking the grenade onto the floor.</p>
+
+:sprites[M950A/9/] :remote[] :narrator[M950A] :color[#fff] <p><span style="color: #A9A9A9">This is my...reaction speed?! Thanks, Origin!</span></p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p><span style="color: #A9A9A9">Then...I won't let them lay a finger on Thunder.</span></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang bang bang. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The soldier at the door starts firing non-stop at M950A, sending sparks flying off the edge of the mechanical bed.</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[] :color[#fff] <p>Meanwhile, he has also fished out an EMP grenade, ready to throw it any moment.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[M950A/8/] :remote[] :narrator[] :color[#fff] <p>M950A lowers her center of gravity and gathers strength in her legs, then with a massive crash...</p>
+
+:classes[blank] :sprites[NPC-Soldier/0/] :remote[] :narrator[Military Guard at the Door] :color[#fff] <p>⁠—!</p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She punches her way through the wall and makes it outside the safe house.</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:classes[!fade-in] :sprites[M950A/9/] :remote[] :narrator[] :color[#fff] <p>Bang.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A bullet cracks open the soldier's helmet. He slumps onto the ground without even a chance to scream.</p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The other soldier who has lost a hand has also passed out due to excessive blood loss.</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:classes[!fade-in] :sprites[M950A/9/] :remote[] :narrator[M950A] :color[#fff] <p>I've neutralized...both of them.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[] :color[#fff] <p>M950A gently lifts Thunder off the floor.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>I'm taking you away from this place now. </p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>Origin, where are you?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzt. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Only the sound of electricity buzzing could be heard.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>Origin? Was she caught in the blast?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The electric crackling is coming from a corner of the house.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>What is that?</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[M950A/8/] :remote[] :narrator[] :color[#fff] <p>With Thunder on her back, M950A follows the sound into the corner, but finds no trace of the Prototype Fairy.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>Origin? Come with us.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then, she hears a teeny tiny voice. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She tries to locate its source...and eventually directs her gaze at the rubble on the floor... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beneath the rubble, a vocal module is emitting sound.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>Origin...? Is that you?</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Affirmative...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzt... The electric crackling is almost drowning out the voice.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>...What happened to you? That can't be the doing of some stray bullets.</p>
+
+:audio[] /audio/bgm/GF_Memorial.m4a
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>This is...the price. </p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>I was able to rebuild your body because I gave you my own parts.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>W-What?!</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>It's nothing surprising. My ability has always been simple - give you Dolls support at the cost of myself. </p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>I've known this since the moment of my creation.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M950A suddenly recalls the conversation between the Protoype Fairy and the researcher.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>That's why the researcher said... </p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>It was a...heavy price to pay.</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>She...was so kind to me... She could've just given me an order.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M950A's eyes grow moist.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>So you were created to sacrifice yourself for others... T-That's ridiculous!</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>That's why she gave me a choice, and I don't regret making it. </p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>It's a big world, I've met a lot of interesting people and done some interesting things. I'm content.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>Origin... You've had so little time.</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>That's fine, I have happy memories, and thanks to you, I've found my way. </p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Thank you. I've come to love myself.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>⁠—!</p>
+
+:sprites[/0/] :remote[] :narrator[Prototype Fairy] :color[#fff] <p>Can I also be your friend?</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>Of c⁠—</p>
+
+:se[] /audio/se/AVG_bigglassbreak.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before M950A can finish, cracks appear on the Prototype Fairy's vocal module, breaking it into chunks in a matter of seconds.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...M950A takes off her jacket and drapes it over the Fairy's remains.</p>
+
+:sprites[M950A/8/] :remote[] :narrator[M950A] :color[#fff] <p>Of course.</p>
+
+:classes[blank] :sprites[M950A/8/] :remote[] :narrator[] :color[#fff] <p>She then wipes her face forcefully. </p>
+
+:classes[blank] :sprites[M950A/8/] :remote[] :narrator[] :color[#fff] <p>Holding onto Thunder, she leaves the safe house...</p>

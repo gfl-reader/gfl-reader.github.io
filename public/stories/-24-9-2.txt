@@ -1,0 +1,114 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SOPII\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sopii/pic_M4 SOPMOD II.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/sopii/SOPII_T.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/sopii/SOPII_SAD.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-1/Scarecrow.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Cx4Storm\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/cx4storm/pic_Cx4Storm.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/black.png\", \"/images/background/bg-wildbattle.png\", \"/audio/bgm/BGM_Brain.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...SOP2 crosses the battlefield.</p>
+
+:classes[!fade-in] :sprites[SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Hey! Scarecrow!</p>
+
+:sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>Where are your companions?</p>
+
+:sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>They stayed behind. It is just you and me here.</p>
+
+:sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>You didn't bring a weapon?</p>
+
+:sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>...</p>
+
+- <p>No.</p>
+
+  `branch = 1`
+
+- <p>(Lying) I did.</p>
+
+  `branch = 2`
+
+`branch == 0 or branch == 1` :sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>You're lying!</p>
+
+`branch == 0 or branch == 2` :sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>Are you joking?</p>
+
+`branch == 0 or branch == 1` :sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>I really don't have one. Otherwise, at this distance I could have taken you out ten times—three of them bare-handed!</p>
+
+`branch == 0 or branch == 2` :sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Even you think so, right? Why would I break my own rules?</p>
+
+:sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>You really are crazy, SOP2.</p>
+
+:sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>You haven't seen me when I am really crazy.</p>
+
+:sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Scarecrow does not answer, only beckons behind her.</p>
+
+:sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>...?</p>
+
+:sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...A Sangvis Ferri Dinergate drags a box over to SOP2.</p>
+
+:sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>This is the backup power supply you asked for.</p>
+
+:sprites[BOSS-1/0/|SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Aren't you going to ask what I need it for?</p>
+
+:sprites[SOPII/0/] :remote[] :narrator[] :color[#fff] <p>...Scarecrow turns and walks away.</p>
+
+:sprites[BOSS-1/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>Not interested. I don't need it right now.</p>
+
+:sprites[SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>So this is the end of it?</p>
+
+:sprites[BOSS-1/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>We're already withdrawing. Hurry up and get out of here.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...SOP2 opens the box and checks. It really is a Sangvis Ferri backup power supply.</p>
+
+:sprites[SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>(Shouting) You know I don't like doing this kind of thing, right? Between you and your head, I would rather have a chat with your head!</p>
+
+:sprites[BOSS-1/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>I only agreed to this negotiation on objective grounds. There will not be a next time.</p>
+
+:sprites[SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Then can you escape, Scarecrow? You know the military will prioritize pursuing you, right?</p>
+
+:sprites[BOSS-1/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>Why do you care about something like that?</p>
+
+:sprites[SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>To us, you would make pretty good bait. If you died, we would be very sad too.</p>
+
+:sprites[SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>So while we still have the chance, I want to say thanks for the backup power supply. You have no idea how important it is to me!</p>
+
+:sprites[SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Of course, you had better not take this 'thank you' seriously.</p>
+
+:sprites[BOSS-1/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>By the time you are all dead, I will have forgotten those words too.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Scarecrow disappears behind the outpost facilities.</p>
+
+:sprites[Cx4Storm/0/通讯框] :remote[Cx4Storm/0] :narrator[Cx4Storm] :color[#fff] <p><span style="color: #00CCFF">SOP2! The military is on the move. Did you get your things!</span></p>
+
+:sprites[Cx4Storm/0/|SOPII/0/] :remote[Cx4Storm/0] :narrator[M4 SOPMOD II] :color[#fff] <p>Got it. I am on my way back!</p>
+
+:sprites[Cx4Storm/0/|SOPII/0/] :remote[Cx4Storm/0] :narrator[M4 SOPMOD II] :color[#fff] <p>Hold your positions! Once I am back, we start the retreat!</p>
+
+:sprites[Cx4Storm/0/|SOPII/0/] :remote[Cx4Storm/0] :narrator[Cx4Storm] :color[#fff] <p><span style="color: #00CCFF">The military is closing in. Our only retreat route is into Sangvis Ferri territory.</span></p>
+
+:sprites[Cx4Storm/0/|SOPII/0/] :remote[Cx4Storm/0] :narrator[Cx4Storm] :color[#fff] <p><span style="color: #00CCFF">SOP2, find a safe route as quickly as possible and avoid the Sangvis Ferri defense strongpoints!</span></p>
+
+:classes[blank] :sprites[Cx4Storm/0/|SOPII/3/] :remote[Cx4Storm/0] :narrator[M4 SOPMOD II] :color[#fff] <p>Understood!</p>
+
+:classes[blank] :sprites[Cx4Storm/0/|SOPII/3/] :remote[Cx4Storm/0] :narrator[M4 SOPMOD II] :color[#fff] <p>I'll work out a plan on the way!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[SOPII/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Hurry... hurry, SOP2!</p>
+
+:classes[!blank fade-in] :sprites[SOPII/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>We've made it this far. We absolutely can't let everyone fall here!</p>
+
+:classes[!blank fade-in] :sprites[SOPII/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Check the current map and put it together with the plans M4A1 and the Commander left behind—which one was meant for this moment?!</p>
+
+:classes[!fade-in] :sprites[SOPII/2/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Wait... if it's Sangvis Ferri territory, wouldn't this get a lot more interesting?</p>
+
+:sprites[SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>M16... I think I understand what you were saying...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>............</p>

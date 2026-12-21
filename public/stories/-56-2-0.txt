@@ -1,0 +1,796 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Persica\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-persica/pic_NPC-Persica.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-persica/pic_NPC-Persica_C.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ar15mod/AR15Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Cheryl\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-cheryl/NPC-Cheryl_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-cheryl/NPC-Cheryl_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-cheryl/NPC-Cheryl_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-cheryl/NPC-Cheryl_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-SCAR-H\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-scar-h/NPC-SCAR-H_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-SCAR-L\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-scar-l/NPC-SCAR-L_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-SCR\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-scr/NPC-SCR_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M26MASS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m26mass/pic_M26MASS.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/bg-sewer.png\", \"/audio/se/AVG_Crowd.m4a\", \"/images/background/2021summer_corridor_broken.png\", \"/audio/se/AVG_2022Saros_timebomb.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/GF_EV5_BattleL1.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/bgm/GF_21winter_battle_1.m4a\", \"/images/background/black.png\", \"/images/background/2022saros_workshop.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Spanner.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/GF_2022_Summer_Battle_1.m4a\", \"/audio/bgm/GF_Swim_Marnie.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/images/background/2021summer_toilet.png\", \"/audio/bgm/GF_21summer_avg_Crisis.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_Crowd_Run.m4a\", \"/audio/se/AVG_20Winter_Doorbell.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_AMB_Street.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/bgm/GF_21summer_avg_SecretAgent.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_21Winter_Error.m4a\", \"/audio/se/AVG_20Winter_People_Panic.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Berlin, in the temporary Griffin base.</p>
+
+:background[] :classes[!night] /images/background/2022saros_workshop.png
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh—</p>
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An inch-wide shaft of light illuminates the darkened room which was previously only lit by electronic screens.</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica marches inside, locking eyes with ST AR-15, who's standing off to the side.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>...Triple sugar, thank you.</p>
+
+:sprites[NPC-Persica/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Is your body alright? Do you need a checkup?</p>
+
+:sprites[NPC-Persica/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>You were out for a long time and Aliana's a Tactical Doll, she doesn't know how to pull her punches...</p>
+
+:sprites[NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p>Hah? I haven't slept a wink for the past two weeks of work. I was just catching up on my rest; why are you making it sound like I was ambushed?</p>
+
+:sprites[NPC-Persica/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...Er, as I recall, you asked me to go see Aliana in the lab earlier. Didn't Aliana knock you out? </p>
+
+:sprites[NPC-Persica/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>ST AR-15 carried you back to the dorm and I was about to send the medics over...</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>I haven't slept in that bed for ages... No wonder I woke up on it.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Speaking of which, my lab's a mess, it looks like someone blew it up. Was it you guys!?</p>
+
+:sprites[NPC-Persica/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Huh? You mean, when we found you on the ground earlier with coffee splashed everywhere... You mean you weren't knocked out by someone?</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>...The lab was so cramped that I had to go downstairs to lie down for a bit!</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Anyway, stop changing the subject! I'm here to talk to you about SCAR-L, as in Aliana. There's something troublesome about her neural cloud.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>What? Troublesome!?</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>But the Commander already sent her out on a mission.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander sighs in resignation.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...What kind of troublesome are we talking about? Is it going to be a major issue?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I mean, she can run and jump and kidnap people right after waking up. I don't see a problem there.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>If someone like you could see the problem then I'd be out of a job, wouldn't I?</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>I suppose it isn't a huge issue. I'm just saying that there's some code in her neural cloud that can't be reset. You can think of it as a virus.</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>A virus!? And that's not an issue??? The Commander sent her on a secret mission!</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Relax. That code needs a suitable environment to activate. She was probably a military-use Doll, so I guess she has base layer directives for the sake of confidentiality. Anyway, it probably won't be a big deal considering the war's over and her designers have long since vanished.</p>
+
+:sprites[NPC-Persica/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...And what are the effects of that virus?</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>They're currently unknown. Technology from back then was pretty crude, pretty much rudimentary trial and error, so it shouldn't pose a big challenge to monitoring her in real-time.</p>
+
+:sprites[NPC-Persica/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Well, if it's just phoning home it won't be a big deal, but it might be problematic if she's got a whole other mission in there.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>...How was I to know you were in such a hurry!?</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Also, is my coffee ready yet? I can't think without glucose.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...On it!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:se[] /audio/se/AVG_AMB_Street.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the Berlin Hauptbahnhof, at the crowded ticket gate in the waiting lounge.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl checks the time annoyedly. It's been over half an hour since the original departure time, but they haven't even seen the train yet.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Why isn't it here yet? You watch the luggage; I'll ask the staff.</p>
+
+:audio[] /audio/bgm/GF_Swim_Marnie.m4a
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Wait!</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Don't go...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo, who's sitting on the steps and hugging a suitcase, lazily reaches out to tug on Cheryl. Upon seeing how she's acting, the latter realizes what's going on.</p>
+
+:sprites[NPC-Cheryl/2/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Wait, did you use up all those powerbanks...</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Yeah... Here you go.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo hands a suitcase back to Cheryl.</p>
+
+:sprites[NPC-Cheryl/2/position] :remote[] :narrator[Cheryl] :color[#fff] <p>You're giving them back to me after using them up!?</p>
+
+:sprites[NPC-Cheryl/2/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Why, you... If it wasn't because I couldn't find a suitable friend after an entire week of searching, I'd never have brought you outside!</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo weakly collapses onto Cheryl, and the latter can't help rolling her eyes at this once again.</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl looks around as she supports Samo with one hand. Her blank eyes notice something, and then they light up.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Get up and sit down here now!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl pushes her way through the crowd and drags Samo over to the vending machine section.</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then, she waits until nobody is looking before unplugging the vending machine's power cable and plugging Samo into it instead.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Ah... I feel safe again after so long...</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl sighs in relief, then stacks her luggage on top of Samo to block the power line.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>You wait here while I find someone to explain what's going on.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>My guess is that the staff don't have the time to attend to you.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>How do you know that?</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_SecretAgent.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo indicates the display panel above her as she valiantly staves off the urge to sleep.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The screen which was previously filled with an ever-changing gamut of train arrival times has suddenly been replaced by a bright red series of "NOT IN SERVICE" messages.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The staff at the ticket gate move along hastily, muttering into their walkie-talkies as they run.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>What's going on?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As if in response to Cheryl's question, the train loudspeakers chime in.</p>
+
+:se[] /audio/se/AVG_20Winter_Doorbell.m4a
+
+:sprites[/0/] :remote[] :narrator[Station Announcement] :color[#fff] <p><span style="color: #00CCFF">Ladies and gentlemen, your attention please! Due to a track fault, the Berlin Hauptbahnhof will now be enforcing temporary traffic controls. All trains will temporarily cease service, to be restored at a later date.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Station Announcement] :color[#fff] <p><span style="color: #00CCFF">If you wish to refund your tickets, please proceed to manned windows 1 to 4 to process your transactions. We sincerely apologize for any inconvenience this may have caused. Thank you for your understanding and cooperation.</span></p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Argh... I spent all night packing my luggage!!!</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>While being able to sell off the ticket is pretty good too... Why did the damn train have to break down AFTER I got to the station? Would it have killed them to send out a notification earlier!?</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>I don't think things are that simple.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo suddenly stands up, and her face is serious for once.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>If this were an ordinary track fault, they wouldn't have put up signal jamming.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>The internet here has been cut off.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Wait, seriously?</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Could it be that the signal sucks because there are too many people here?</p>
+
+:se[] /audio/se/AVG_21Winter_Error.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl furiously jabs at her communicator, but she remains unable to access the internet.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...What's the meaning of this? Why would they cut off the internet at the train station?</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>The authorities might not have done it.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Signal rebroadcasters and transport hubs are a top priority for terror attacks.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...An attack?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl's eyes narrow.</p>
+
+:sprites[NPC-Cheryl/3/position] :remote[] :narrator[Cheryl] :color[#fff] <p>You've got a great future ahead of you with that imagination of yours! However, you should wait until I refund my ticket before expanding on it.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Hey—</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl drags Samo along as she looks for the ticket refund window. The massive station is filled with an endless stream of humanity and Cheryl loses her way for a moment.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...Where's the window? It was right here just now...</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Even if you find it, the lines are going to be very long. Let's just go for now... </p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>I have a really bad feeling about this.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>It's just a few more people! What could possibly go wrong?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That said, Cheryl's own doubts start filling her heart as she looks at the crowd.</p>
+
+:se[] /audio/se/AVG_Crowd.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Unfamiliar faces of all kinds stream in front of and pass behind her, like the waters of a rushing river trapping her on a lone boulder in the middle of the stream.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Good thing Samo's here, Cheryl thinks as she whines to herself.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Cheryl...</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>What now?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo suddenly comes to a halt. The crowd keeps Cheryl from seeing what Samo sees.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, she can hear a sound that's so familiar that it sounds like it's coming from her memories—</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:se[] /audio/se/AVG_20Winter_People_Panic.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl's mind goes blank.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_corridor_broken.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Our daily lives are formed from familiar environments, people, and incidents. What upsets this sense of routine is the intrusion of the unfamiliar.</p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Once the unfamiliar breaks in, then even after the unfamiliar things are eliminated, we can never go back to our daily lives in the past.</p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Right now, a squad of armed men have appeared in the school corridor that she would normally walk through every day.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Cheryl] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A still-youthful Cheryl froze dumbly in place, unable to move, unable even to scream like her other little classmates had.</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All she could do was watch dumbly as these unfamiliar people invaded her familiar corridors, killed her familiar classmates and teachers, before finally arriving in front of her—</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang—Her world goes dark.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank !memories !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:audio[] /audio/bgm/GF_2022_Summer_Battle_1.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl emerges from the fog of days gone by and by the time she returns to her senses, she finds that she has been draped on top of her luggage.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo is pushing her as they cut a path out of the panicked crowd.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...Where are we going?</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>We're finding a place to hide, of course! The exits are crammed full of people. We need to keep ourselves safe until we figure out what's going on.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom—</p>
+
+:se[] /audio/se/AVG_Crowd_Run.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl flinches and looks back. There is a disturbance among the crowd, and the clueless passengers react on instinct and flee towards the exits. Angry shouts and wails of despair fill the air.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Faced with this familiar scenery and this familiar sense of powerlessness, all Cheryl can do is avert her gaze in despair.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>This way!</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Wait, this is...</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before Cheryl can object, Samo has stuffed her into the ladies' bathroom.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the special road leading to the Berlin Hauptbahnhof.</p>
+
+:se[] /audio/se/AVG_AMB_Street.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The throngs of noisy people have jammed the few exits to the building completely shut.</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amidst this racket, Aliana leads her team into the lockdown zone.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[Police Officer] :color[#fff] <p>Wait—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the police officer responsible for maintaining the perimeter sees this armed-to-the-teeth squad, he steps in front of Aliana and blocks her path.</p>
+
+:sprites[/0/] :remote[] :narrator[Police Officer] :color[#fff] <p>The station is currently on high alert and unauthorized personnel are not allowed to enter.</p>
+
+:sprites[/0/] :remote[] :narrator[Police Officer] :color[#fff] <p>Who are you? Do you have permission to enter?</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Aliana says nothing. Instead, she produces a permit from her pocket.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, the police officer merely glances at it before looking away. His attitude is unchanged.</p>
+
+:sprites[/0/] :remote[] :narrator[Police Officer] :color[#fff] <p>...This was not issued by our system.</p>
+
+:sprites[NPC-SCR/2/] :remote[] :narrator[SCR] :color[#fff] <p>What did you say—!</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Aliana pats SCR on the shoulder and turns to the side.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>M26, contact the Stasi on the special line.</p>
+
+:sprites[/0/] :remote[] :narrator[Police Officer] :color[#fff] <p>...What kind of attitude is that?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The officer frowns, seemingly very unhappy with their actions.</p>
+
+:sprites[/0/] :remote[] :narrator[Police Officer] :color[#fff] <p>Did I not make myself clear? Get lost and stop interfering with official business!</p>
+
+:sprites[M26MASS/0/position] :remote[] :narrator[M26-MASS] :color[#fff] <p>It's done, Leader.</p>
+
+:sprites[/0/] :remote[] :narrator[Police Officer] :color[#fff] <p>If you don't leave, I will be forced to use—</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep, beep.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Almost right after M26 hangs up, the communicator on the officer's waist rings.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...Answer it.</p>
+
+:sprites[/0/] :remote[] :narrator[Police Officer] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The officer looks at Aliana's blank face in surprise before warily picking up his communicator. The number on it comes from the police station for this region.</p>
+
+:sprites[/0/] :remote[] :narrator[Police Inspector] :color[#fff] <p><span style="color: #00CCFF">Let the squad with Permit No. 425093 enter.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Police Officer] :color[#fff] <p>...Understood.</p>
+
+:sprites[/0/] :remote[] :narrator[Police Inspector] :color[#fff] <p><span style="color: #00CCFF">Cooperate with them.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Police Inspector] :color[#fff] <p><span style="color: #00CCFF">We are to cooperate and allow passage to the holders of all permits ending in 090 to 150. This notice only just came down.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Police Officer] :color[#fff] <p>...Understood.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The officer closes his eyes, and when he opens them again his attitude is completely different from before.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[Police Officer] :color[#fff] <p>This way, please.</p>
+
+:audio[] /audio/bgm/GF_EV5_BattleL1.m4a
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Aliana nods and leads the others in the direction indicated by the police officer.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Please brief us on the situation.</p>
+
+:sprites[NPC-SCAR-L/0/同时置暗] :remote[] :narrator[Police Officer] :color[#fff] <p>10 minutes ago, many train workers found unknown objects suspected to be bombs in multiple locations throughout the station. Our superiors ordered us to lock down all train stations in Berlin.</p>
+
+:sprites[NPC-SCAR-L/0/同时置暗] :remote[] :narrator[Police Officer] :color[#fff] <p>Riot control police and the bomb squad are on their way.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>That is why we are here.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>From now on, we will be in charge of inspecting all dangerous materiel.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>A copy of the Hauptbahnhof map has been shared with all of you. Remember your assignments.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>M26, you're in charge of checking the B2 parking lot, the waiting rooms, and other passenger-related facilities.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>M60, you'll be handling the duty rooms and the repair bay.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>FF M249SAW will be checking all the departing trains.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Contender will check all the incoming trains.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>SCR, you're with me. We'll be checking the cargo cars and warehouses.</p>
+
+:sprites[NPC-SCAR-L/0/同时置暗] :remote[] :narrator[Police Officer] :color[#fff] <p>Wait a minute, as a third party, you'll need a special search warrant to perform a cargo search.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...That's why we need you to gather people to perform body checks on people.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>As for the other locations, don't worry; we'll be using instruments to scan them. We won't be opening any crates. </p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>If we find anything suspicious, we'll seal the crate in question and then take it away. All other procedures will be duly followed.</p>
+
+:sprites[NPC-SCAR-L/0/同时置暗] :remote[] :narrator[Police Officer] :color[#fff] <p>...Understood. Could you sign here as well, then? We need to be able to give the other departments an explanation.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>We can leave our permit here. That's the best signature we can give.</p>
+
+:sprites[NPC-SCAR-L/0/同时置暗] :remote[] :narrator[Police Officer] :color[#fff] <p>Alright. Thank you all.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_toilet.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The commotion in the waiting lounge draws everyone's attention.</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl paces back and forth, as though she's forgotten that she's in a bathroom. The little teddy bear dangling from her backpack is completely unrecognizable from all the twisting and wringing it has suffered in her hands.</p>
+
+:audio[] /audio/bgm/GF_Swim_Marnie.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo surreptitiously flips the sign on the door to read "CLEANING IN PROGRESS" while taking stock of Cheryl's condition.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p><span style="color: #A9A9A9">This human girl is a recluse and has never seen such things before. She must be scared out of her wits.</span></p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p><span style="color: #A9A9A9">Things will be bad if she ends up crying. I have no experience dealing with that sort of thing...</span></p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p><span style="color: #A9A9A9"> I guess I'll have to use "that".</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just then, Cheryl stops pacing around and mutters to herself, with her back to Samo.</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo slowly creeps over and rests her hands on Cheryl's shoulders before modulating her voice to its most gentle tone and saying—</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Don't be scared, I'll protect you until we get to safety...</p>
+
+:sprites[NPC-Cheryl/3/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...</p>
+
+:sprites[NPC-Cheryl/3/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Hehe.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl emits a deranged laugh before leaning her head back. There is something scary hidden behind her smile that paralyzes Samo.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo reflexively backs away, but Cheryl grabs her hand.</p>
+
+:sprites[NPC-Cheryl/3/position] :remote[] :narrator[Cheryl] :color[#fff] <p>What a perfect opportunity, this is my lucky day.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Lucky day?</p>
+
+:sprites[NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>What do you think happened in the station? Use your imagination.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>...A robbery?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo frowns.</p>
+
+:sprites[NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>What kind of people are doing this robbery? Who are they robbing?</p>
+
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/1/position] :remote[] :narrator[Samo] :color[#fff] <p>...</p>
+
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>What kind of robbery would need them to cut the internet? What kind of robbery would need them to lock down the station platforms? What kind of robbery would need them to stop every single train going in and out of Berlin Hauptbahnhof?</p>
+
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Come on, ask me!</p>
+
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/1/position] :remote[] :narrator[Samo] :color[#fff] <p>W-What kind, then?</p>
+
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Do you think it's possible that the robbers' plan to board the train was revealed, so they've mixed with the passengers and are planning to create chaos and flee? You know, just like in those Niam Leeson movies—</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Then don't you think the police are overreacting a little too much to this...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo wants to go on, but after seeing the light shining in Cheryl's eyes, her voice trails off.</p>
+
+:sprites[NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Do you think it's possible that there's an ELID infection in the station? Maybe there were Infected among the crowd, or someone deployed a bioweapon...</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>But the radiation detectors haven't gone off...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo indicates the radiation index detectors overhead. Absolutely nothing out of the ordinary is happening with them.</p>
+
+:sprites[NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Alright, then after eliminating all other possibilities, there's only one option.</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>And that is—</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>...</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Do you want to come down first, maybe get a drink of water and calm down?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo watches Cheryl, who's gotten so excited that she's jumped onto the sink to deliver her deductions.</p>
+
+:sprites[NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Stop interrupting me! I'm inspired now. The god of inspiration must be blessing me, and this is the stage for my new work... </p>
+
+:sprites[NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>The only possibility now is that the station has been rigged with bombs and the perpetrators are holding all the passengers on the train hostage, with us among them!</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo quietly sits back down. It seems Cheryl does not need her comfort.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rather, SHE is the one who needs comforting now.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>You seem to be in good spirits. Once things outside calm down, we should leave ASAP—</p>
+
+:se[] /audio/se/AVG_2022Saros_timebomb.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a sound of something activating outside.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...Wait a minute. Did you hear that?</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p><span style="color: #A9A9A9">No way.</span></p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Why are there sound effects to match my story...</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Crisis.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep, beep, beep... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The beeps grow steadily more frequent over time.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They progress evenly and neatly...</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Despair starts to creep into Samo's heart. In some ways, this woman's instincts are so keen that it makes her want to cry.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>It's a time bomb.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo squats under the sink and points at a bomb in a hidden corner. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The display says that they have 21 seconds left.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo quickly calculates just how far she can run with Cheryl in tow in 21 seconds...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After thinking about the volume of traffic outside, they might not be able to completely escape the blast, but they might be able to avoid most of the damage.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Let's go!</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo reaches toward the place where Cheryl was standing just now, but she grabs nothing but empty air.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Cheryl?</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl's petite form has already crawled under the sink.</p>
+
+:sprites[NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>My guess was right. The day has come at last!</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>What are you saying!? There's no time!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl turns and begins rummaging through her heavy suitcase.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There are four seconds left. Time is swiftly ticking by.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Heedless to the charge level warnings in her neural cloud, Samo immediately rushes up to stop her and instead crashes into a big case that Cheryl has produced from her suitcase.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>What's this?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After opening it, Cheryl pulls out—</p>
+
+:sprites[NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>A! Liquid! Nitrogen! Freeze! Gun!</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Wait a minute...</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Why do you have this on you? Why did you stuff something so dangerous in your suitcase...</p>
+
+:sprites[NPC-Cheryl/1/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Well, it's finally come in handy now.</p>
+
+:se[] /audio/se/AVG_Spanner.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl calmly inserts the nozzle into the bomb's innards, and then she squeezes the lever to infuse it with liquid nitrogen.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her practiced pose and steady back mesh with events from Samo's memories.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Who taught you all this...</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p><span style="color: #A9A9A9">She looks like she's done this before, and I've also seen this before...</span></p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thanks to Cheryl's actions, the rapidly-ticking timer is frozen solid.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However Cheryl doesn't look happy about it. Rather, she seems... crestfallen?</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>There's no time to space out, Cheryl. Let's go.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Yeah.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:se[] /audio/se/AVG_Crowd.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo escorts Cheryl out of the bathroom. The moment the door opens, the cacophony of the outside world hits them in the face </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Panicked people flee toward the exits, like they were trying to outrun machine guns.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>The exit is that way!</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Stay away from crowds. You don't want to get trampled.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>I know, but—</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A bomb planted in the corner of the waiting lounge detonates. They're some distance away from it, but it still frightens Cheryl.</p>
+
+:audio[] /audio/bgm/GF_21winter_battle_1.m4a
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>There are still bombs outside, Samo!</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>I can tell.</p>
+
+:se[] /audio/se/AVG_20Winter_People_Panic.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The huge explosion sends the survivors wailing and screaming in all directions.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Fear is like ink dumped into a tank of water; it spreads on its own even without deliberate stirring, diffusing, and dying everything naturally.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The murky waters soon churn into a raging tide...</p>
+
+:sprites[/0/] :remote[] :narrator[Passengers] :color[#fff] <p>Run away! There's a bomb!!! People are dying in here!</p>
+
+:sprites[/0/] :remote[] :narrator[Passengers] :color[#fff] <p>Help! Let us out! People are dead in here!</p>
+
+:sprites[/0/] :remote[] :narrator[Security Guard] :color[#fff] <p>Don't push! Don't rush, stay calm, and leave in an orderly manner!!!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the explosions grow nearer, the passengers streaming toward the exits are unaware that the way ahead has been jammed by fallen debris and continue adding to the forward pressure.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The police try to disperse the crowds, but are driven back again and again by each wave of humanity crashing into them.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Don't just stand there, we need to get out of here too.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo struggles to leave the crowd with four suitcases in hand and looks for another way out.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl stands dumbstruck in front of the bathroom, watching the flood of humanity.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>We... We can't just leave like this.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>What nonsense are you talking—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Someone in the crowd suddenly shouts, "There's a bomb here too! It's going to blow!"</p>
+
+:se[] /audio/se/AVG_Crowd_Run.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In that moment, the crowd boils with commotion and they change the direction they're heading before rushing out with unstoppable force.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Upon closer inspection, many people in this tide have fallen and do not get up again...</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>They're heading our way!</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>We need to take cover somewhere else!</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two of them can't avoid the surging crowd in time and Cheryl is hit dead-on by a massive muscular man.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Knocked off-balance, Cheryl trips over her feet and falls out of the crowd, which at least spares her a trampling.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Are you alright?</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>I'm fine...</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>Come on, get up. We'll head that way, I'll support you.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>...There's more than one bomb here. We're sitting ducks if we just follow the crowds.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>The way out is blocked, the bomb squad can't get here in time, and the cops are helpless...</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Looks like I won't be the star of this story...</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cheryl sits down on a piece of empty ground and rotates her ankle as she continues in a depressed tone.</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>...Oh, forget it. Give me that.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo reaches out to Cheryl.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Give you what?</p>
+
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position] :remote[] :narrator[Samo] :color[#fff] <p>That freeze gun of yours.</p>
+
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position] :remote[] :narrator[Samo] :color[#fff] <p>If we can disarm the bombs in time, the sound of the explosions will stop and the passengers won't be so panicked. That way we might be saved.</p>
+
+:sprites[NPC-SCAR-H/2/|NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>What you say makes sense, but can you even use it? Maybe I should do it...</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>I saw you use it just now, and besides, I'm more suited to disarming bombs in situations like these.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Samo takes the liquid nitrogen freeze gun and weighs it in her hands, as though she was born to use it.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Then I'll...</p>
+
+:sprites[NPC-SCAR-H/2/] :remote[] :narrator[Samo] :color[#fff] <p>I'll put you somewhere safe. Keep in touch; I'll be back before I run out of power.</p>
+
+:sprites[NPC-Cheryl/0/position] :remote[] :narrator[Cheryl] :color[#fff] <p>Okay... Stay safe, then.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -1,0 +1,462 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416/pic_HK416.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/hk416/pic_HK416_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Nyto\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/nyto/Nyto_black.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/nyto/Nyto.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/ak12/AK12_battle.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ak12/AK12_angry.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94/pic_AN94.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/an94/AN94_angry.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SOPIIDamage\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sopiidamage/M4 SOPMOD IIDamage.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/sopiidamage/M4 SOPMOD IIDamage2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/ro635/RO635Dinergate.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M82A1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m82a1/pic_M82A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AngeDamage\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_EV4_Boss2.m4a\", \"/images/background/bg7-4.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/audio/se/MachineGunBurst.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/bg-contaminatedzone.png\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/GF_MAP1_BGM.m4a\", \"/images/background/bg-interrogationroom.png\", \"/audio/se/Explode.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg7-4.png
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The battle enters the final stage.</p>
+
+:classes[blank !fade-in] :sprites[HK416/0/通讯框] :remote[HK416/0] :narrator[416] :color[#fff] <p><span style="color: #00CCFF">Commander, we've eliminated the enemies in the perimeter! We're looking for a chance to make our way in!</span> </p>
+
+:classes[blank !fade-in] :sprites[HK416/0/通讯框] :remote[HK416/0] :narrator[416] :color[#fff] <p><span style="color: #00CCFF">Please be ready. We'll be right—</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/GF_EV4_Boss2.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The transmission gets cut off all of a sudden! </p>
+
+:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Crash! The back door of the safe house is broken down! </p>
+
+:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The commander feels an abrupt sting of electric current from head to toe and slumps onto the ground.</p>
+
+:background[] :classes[!night] /images/background/bg7-4.png
+
+:classes[!blank] :sprites[Nyto/1/] :remote[] :narrator[Black Doll] :color[#fff] <p>Good morning, Griffin Commander. </p>
+
+:classes[!blank] :sprites[Nyto/1/] :remote[] :narrator[Black Doll] :color[#fff] <p>We are under orders to capture you...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Smack!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, a figure comes rushing up from behind the black Doll and slaps her across the face with a force way more incredible than it appears. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Doll flies across a considerable distance and slams into the wall...</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[White Doll] :color[#fff] <p>That was for walking in front of me.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The black Doll gets to her feet slowly, red fluid dripping down the corner of her mouth.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Smack!</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[White Doll] :color[#fff] <p>That was for your stupidity that resulted in a failed mission. </p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[White Doll] :color[#fff] <p>There were only a few Dolls at the Griffin base, yet you still failed. You also wasted quadruple the amount of time and five times more resources than expected on gathering and analyzing their data.</p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[Black Doll] :color[#fff] <p>That...was not me... </p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[Black Doll] :color[#fff] <p>They...have already given their all...</p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>To me, you are all the same, and you keep making the same mistake mission after mission. </p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Our lives are short and precious, yet you squander them time and time again with your impotence. I am ashamed to share your name and appearance. Father should never have created you. </p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>This is why I am standing here, teaching you what it means to have a "self".</p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[Black Nyto] :color[#fff] <p>I...understand...</p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Our success today is all thanks to me. That human is my trophy.</p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[Black Nyto] :color[#fff] <p>I...have no objection...</p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Take the human to Father's desired location... </p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>And the "we" over there will acquire what Father wants from the prisoner. </p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Griffin is about to break through our blockade. When will our transport arrive?</p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[Black Nyto] :color[#fff] <p>It is going to take some time. The automated carrier is still on its way— Sister, where are you going?</p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>This is a demonstration. I'm going to buy you some time.</p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[Black Nyto] :color[#fff] <p>But you will not get to leave. Your soul will not stay anchored to this body.</p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Genuine freedom can only be attained through sacrifice. I shall "awaken" once more with this freedom. </p>
+
+:sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Take the human and report my achievements to Father. Do you understand?</p>
+
+:classes[blank] :sprites[Nyto/1/|NytoWhite/0/position] :remote[] :narrator[Black Nyto] :color[#fff] <p>Yes, I will make sure Father remembers you...I swear.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Ten minutes later.</p>
+
+:background[] :classes[!night] /images/background/bg-contaminatedzone.png
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in] :sprites[AK12/3/] :remote[] :narrator[AK-12] :color[#fff] <p>Their defense line is about to collapse! Keep it up!</p>
+
+:classes[!fade-in] :sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Your actions are meaningless, Griffin Dolls. </p>
+
+:classes[!fade-in] :sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>No matter how many times you attack, you will not be able to get close to my scythe.</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>We know we can't... </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>But they can.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Terrifying howl] :color[#fff] <p>GUARGHHHHHHH!</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>The Baptized?</p>
+
+:sprites[SOPIIDamage/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Guys, RO and I have drawn the ELID zombies this way!</p>
+
+:sprites[RO635/6/] :remote[] :narrator[RO635] :color[#fff] <p>I told you I'd come in handy!</p>
+
+:sprites[SOPIIDamage/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Humph, you mean your megaphone. I didn't know it comes with so many modes!</p>
+
+:sprites[RO635/6/] :remote[] :narrator[RO635] :color[#fff] <p>I am a T-Doll of many talents! </p>
+
+:sprites[RO635/6/] :remote[] :narrator[RO635] :color[#fff] <p>Hey, hurry! They're about to get me!</p>
+
+:sprites[AN94/2/] :remote[] :narrator[AN-94] :color[#fff] <p>SOP-II, you might have attracted too many of them.</p>
+
+:sprites[SOPIIDamage/2/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Didn't you say to draw them all from every direction?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The ELIDs surge towards the blockade.</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>All units, stand down. Do not attack the Baptized.</p>
+
+:sprites[SOPIIDamage/2/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Huh? Why aren't the white enemies attacking? They'll be torn to pieces!</p>
+
+:sprites[AK12/3/] :remote[] :narrator[AK-12] :color[#fff] <p>Does that matter? M82, I've located the target. Can you make a snipe from this distance?</p>
+
+:sprites[M82A1/0/通讯框] :remote[M82A1/0] :narrator[M82A1] :color[#fff] <p><span style="color: #00CCFF">Wouldn't be a problem even if you tripled the distance.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/MachineGunBurst.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The white Doll takes a bullet in the head, which explodes like a watermelon.</p>
+
+:classes[blank] :sprites[AK12/2/] :remote[] :narrator[AK-12] :color[#fff] <p>We did our part. </p>
+
+:classes[blank] :sprites[AK12/2/] :remote[] :narrator[AK-12] :color[#fff] <p>Now...it's up to Ange and 416.</p>
+
+:background[] :classes[!night] /images/background/bg7-4.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Meanwhile, inside the safe house.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Bam! 416 kicks the door open.</p>
+
+:sprites[HK416/3/] :remote[] :narrator[416] :color[#fff] <p>Commander! Where are you? Come out!</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Angelia] :color[#fff] <p>The Commander isn't here! Search the house!</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>Do not bother. </p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>You are too late.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The black Doll walks slowly into the room.</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Angelia] :color[#fff] <p>Why...why are you here?! </p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Angelia] :color[#fff] <p>What about the Commander? Tell us where the Commander is!</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>We have taken the Griffin Commander away.</p>
+
+:sprites[HK416/3/] :remote[] :narrator[416] :color[#fff] <p>... </p>
+
+:sprites[HK416/3/] :remote[] :narrator[416] :color[#fff] <p>Why...? </p>
+
+:sprites[HK416/3/] :remote[] :narrator[416] :color[#fff] <p>What exactly are you after?!</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>You...know nothing about "us"... </p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>"Our" greatness is beyond your comprehension.</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>What...?</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Angelia] :color[#fff] <p>You must be here for a reason. You couldn't possibly have fallen out from the sky...</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>What do you hope to achieve with that piece of knowledge?</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Angelia] :color[#fff] <p>Indeed, I have no interest in your identity or intentions. Hand the commander over!</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>Unfortunately, the human has already departed from this location. </p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>There is nothing you can do. </p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>I only stayed behind to relay a message.</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>"The shining beacon in a brave new world."</p>
+
+:se[] /audio/se/MachineGunBurst.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Ange kills the black Doll with a single shot.</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Angelia] :color[#fff] <p>Don't say that in my presence. It revolts me.</p>
+
+:sprites[AK12/2/通讯框] :remote[AK12/2] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Ange, the battlefield is getting out of hand! We must withdraw!</span></p>
+
+:sprites[AN94/2/通讯框] :remote[AN94/2] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">Can you confirm if the commander...has really been abducted?</span></p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>There are no life signs in the safe house. I believe it's true...</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Those white Dolls...were only here to slow us down.</span></p>
+
+:sprites[SOPIIDamage/2/通讯框] :remote[SOPIIDamage/2] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="color: #00CCFF">Ange...</span> </p>
+
+:sprites[SOPIIDamage/2/通讯框] :remote[SOPIIDamage/2] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="color: #00CCFF">Did we fail the mission...?</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Ange stares at the remains of the black Doll and the pool of crimson fluid on the floor in silence.</p>
+
+:classes[blank] :sprites[NPC-AngeDamage/3/] :remote[] :narrator[Angelia] :color[#fff] <p>No, not yet... </p>
+
+:classes[blank] :sprites[NPC-AngeDamage/3/] :remote[] :narrator[Angelia] :color[#fff] <p>We simply...haven't completed the mission yet. </p>
+
+:classes[blank] :sprites[NPC-AngeDamage/3/] :remote[] :narrator[Angelia] :color[#fff] <p>No one is going to get left behind, I swear. </p>
+
+:classes[blank] :sprites[NPC-AngeDamage/3/] :remote[] :narrator[Angelia] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/bg-interrogationroom.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I think I finished the entire story. I'm sure I didn't make any mistakes. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A heavy weight is lifted off my mind - I no longer have to fight against the truth serum. Of course, this also means I'm about to face something much worse...</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:sprites[Nyto/0/] :remote[] :narrator[Nyto] :color[#fff] <p>...Father. </p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Nyto] :color[#fff] <p>The Griffin Commander has completed the statement. It tallies with our information.</p>
+
+:sprites[Nyto/0/通讯框] :remote[Nyto/0] :narrator[Distorted voice] :color[#fff] <p><span style="color: #00CCFF">Finally spilled it all?</span> </p>
+
+:sprites[Nyto/0/通讯框] :remote[Nyto/0] :narrator[Distorted voice] :color[#fff] <p><span style="color: #00CCFF">It took you so long to interrogate a simple PMC employee. Just how useless are you?</span></p>
+
+:sprites[Nyto/0/] :remote[Nyto/0] :narrator[Nyto] :color[#fff] <p>We are very sorry, Father. We did our best.</p>
+
+:classes[blank] :sprites[Nyto/0/] :remote[Nyto/0] :narrator[Distorted voice] :color[#fff] <p><span style="color: #00CCFF">I know. I never expected much from garbage like you. Now tell me what you learned. Keep it brief.</span></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[Calm T-Doll's voice] :color[#fff] <p><span style="color: #00CCFF">...Commander.</span></p>
+
+:background[] :classes[!night] /images/background/bg-interrogationroom.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just then, I hear a voice in my ear. I hear hope.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Calm T-Doll's voice] :color[#fff] <p><span style="color: #00CCFF">Please check your restraints discreetly, but don't make a move. We've hacked into the system and deactivated them.</span> </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Calm T-Doll's voice] :color[#fff] <p><span style="color: #00CCFF">Once you confirm this, feel around for the pistol hidden beneath the straps. If you can find it, please lower your gaze, look to the right, and blink twice. Then look straight ahead again.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I can feel that the restraints have indeed been deactivated and I follow her instructions. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I can now move freely, but I know it isn't time yet.</p>
+
+:sprites[/0/] :remote[] :narrator[Calm T-Doll's voice] :color[#fff] <p><span style="color: #00CCFF">Understood, Commander. We'll be there in the interrogation room right away.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Calm T-Doll's voice] :color[#fff] <p><span style="color: #00CCFF">If these Nytos try to attack you before we get there, don't hesitate to fight back. They're only interrogator models and have no weapons or combat capabilities. I'm sure you can handle them.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Calm T-Doll's voice] :color[#fff] <p><span style="color: #00CCFF">By the way, don't forget our code. To acknowledge, please lift your gaze, look to the left, furrow your brows, then pull the right corner of your mouth downward. Oh, and stick out your tongue.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's a bit challenging, but I do everything she asks...</p>
+
+:sprites[/0/] :remote[] :narrator[Calm T-Doll's voice] :color[#fff] <p><span style="color: #00CCFF">A wonderful face. I've documented the image in retaliation for ruining my reputation in your story.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Calm T-Doll's voice] :color[#fff] <p><span style="color: #00CCFF">Now, please wait patiently. We still need a little bit more time.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I want to tell her I don't have much time left, but she's already ended the conversation. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the other end of the Nyto's communicator, the owner of that male voice whose haughtiness is so apparent even through the digital distortion that he must be lying on a sofa right now, listening to a record player and staring at the ceiling. Then he'll casually read out my sentence. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>What awaits me...what this "Father" wants to do to me...is quite obvious...</p>
+
+:sprites[/0/] :remote[] :narrator[Distorted voice] :color[#fff] <p><span style="color: #00CCFF">...So you're telling me, that there was no way for the Commander and all the other targets to have come into contact with Mastermind?</span></p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Nyto] :color[#fff] <p>Indeed. The evidence offers no contradiction from any aspect.</p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Distorted voice] :color[#fff] <p><span style="color: #00CCFF">Then we have no need for contradiction. Your work is over.</span></p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Nyto] :color[#fff] <p>What should we do with the commander?</p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Distorted voice] :color[#fff] <p><span style="color: #00CCFF">Do you have to ask? How many times have you done this already?</span> </p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Distorted voice] :color[#fff] <p><span style="color: #00CCFF">Chop off the Commander's head and send it to me. Then destroy all evidence.</span> </p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Distorted voice] :color[#fff] <p><span style="color: #00CCFF">Stand closer this time and put your back into the swing. Make it a clean cut and keep the head in good shape for my research.</span></p>
+
+:sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>Will my rescue not make it in time? The four Nytos are closing in with blades in hand! </p>
+
+:sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>I'm not sure other than the head, what other body parts would make effective targets. I must wait for them to come even closer so that I can get them all in the head in one go.</p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Commander] :color[#fff] <p> </p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Commander] :color[#fff] <p></p>
+
+- <p>What are you doing? </p>
+
+  `-- Cosmetic question: all three questions receive the same reply.`
+
+- <p>This isn't what we agreed! </p>
+
+  `-- Cosmetic question: all three questions receive the same reply.`
+
+- <p>This is your last chance. Got anything to say?</p>
+
+  `-- Cosmetic question: all three questions receive the same reply.`
+
+:classes[blank] :sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>The four Dolls offer no response at all. They just keep walking towards me. </p>
+
+:classes[blank] :sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>No...I can't make a move yet. They're not close enough. Just a bit closer! </p>
+
+:classes[blank] :sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>Besides...I don't know which one...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The moment the Nytos raise their blades—</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>"I've brought misfortune."</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Bang! Bang, bang!</p>
+
+:background[] :classes[!night] /images/background/bg-interrogationroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>I aim my pistol at the last standing Nyto. </p>
+
+:classes[!fade-in] :sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>She gazes at me, but I don't pull the trigger because...</p>
+
+:audio[] /audio/bgm/GF_MAP1_BGM.m4a
+
+:sprites[Nyto/0/] :remote[] :narrator[Commander] :color[#fff] <p>My motto has always been "treat ladies gently".</p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Nyto?] :color[#fff] <p>I told you you didn't have to respond to my code phrase. </p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Nyto?] :color[#fff] <p>But I like that reply. Looks like you know who we are.</p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Commander] :color[#fff] <p> </p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Commander] :color[#fff] <p></p>
+
+- <p>It's been a while, UMP45. </p>
+
+  `branch = 1`
+
+- <p>Is everyone from Squad 404 here?</p>
+
+  `branch = 2`
+
+`branch == 0 or branch == 1` :sprites[Nyto/0/] :remote[] :narrator[Nyto under UMP45's control] :color[#fff] <p>I'm very honored to take part in this mission, Commander.</p>
+
+`branch == 0 or branch == 2` :sprites[Nyto/0/] :remote[] :narrator[Nyto under UMP45's control] :color[#fff] <p>416 is with me. Gr G11 and 9 are giving us off-site support. Don't worry, we'll get you out.</p>
+
+`branch == 0 or branch == 1` :sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>Somehow I doubt your sincerity.</p>
+
+`branch == 0 or branch == 2` :sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>I'm relieved to hear that. I suppose I can at least trust you as allies.</p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Nyto under UMP45's control] :color[#fff] <p>I would very much like to smile in response to that, but simply hacking into this Nyto is taking up all my processing capacity. </p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Nyto under UMP45's control] :color[#fff] <p>I can't do much about the face or the voice. Hope you don't mind.</p>
+
+:sprites[Nyto/0/] :remote[] :narrator[] :color[#fff] <p>The Nyto walks toward the entrance and studies the door.</p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Nyto under UMP45's control] :color[#fff] <p>They seem to take you very seriously. To keep this interrogation room under wraps, the door can only be opened from within, and the only ones with access are these Nytos. </p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Nyto under UMP45's control] :color[#fff] <p>Of course, we could've blasted it open from outside, but I didn't want to blow you to bits as well.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Nyto fiddles with some mechanism, and the door opens with a creak. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then a T-Doll walks in.</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>...Looks like you're safe, Commander.</p>
+
+:sprites[HK416/0/] :remote[] :narrator[] :color[#fff] <p>The calm T-Doll that has been corresponding with me was 416. Then the one in control of the Nyto...</p>
+
+:sprites[UMP45Mod/0/|HK416/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Nicely done, Commander. </p>
+
+:sprites[UMP45Mod/0/|HK416/0/] :remote[] :narrator[UMP45] :color[#fff] <p>You managed to finish off three Nytos all by yourself under these circumstances. </p>
+
+:sprites[UMP45Mod/0/|HK416/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Now, let me add the finishing touch.</p>
+
+:sprites[UMP45Mod/0/grey|HK416/0/grey] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 executes the hacked Nyto with a bang.</p>
+
+:sprites[UMP45Mod/0/|HK416/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Your suffering is over.</p>
+
+:sprites[UMP45Mod/0/grey|HK416/0/grey] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p> </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p></p>
+
+- <p>UMP45? ...Is that you? </p>
+
+  `branch = 1`
+
+- <p>We meet again, 416.</p>
+
+  `branch = 2`
+
+`branch == 0 or branch == 1` :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Like my new look? I don't think you get to see me too often.</p>
+
+`branch == 0 or branch == 1` :sprites[UMP45Mod/0/|HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Just give her some compliments. Who knows when we'll see each other again.</p>
+
+`branch == 0 or branch == 1` :sprites[UMP45Mod/0/|HK416/0/] :remote[] :narrator[UMP45] :color[#fff] <p>The next time we meet, you'll probably have forgotten about me, or you won't dare remember me. </p>
+
+`branch == 0 or branch == 1` :sprites[UMP45Mod/0/|HK416/0/] :remote[] :narrator[UMP45] :color[#fff] <p>But I'll be happy so long as you remember our secret code. Now, let's get on with the job.</p>
+
+`branch == 0 or branch == 2` :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>We've kept you waiting, Commander. Can you still move? </p>
+
+`branch == 0 or branch == 2` :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Your stories were a bit over-the-top, but you didn't deserve such punishment...</p>
+
+`branch == 0 or branch == 2` :sprites[HK416/0/] :remote[] :narrator[] :color[#fff] <p>416 walks up to me and looks a bit concerned. Either my mind is starting to get foggy, or the punishment really was that heavy...</p>
+
+:sprites[UMP45Mod/0/|HK416/0/] :remote[] :narrator[UMP45] :color[#fff] <p>416, hold the Commander up. We're getting out of here.</p>
+
+:sprites[UMP45Mod/0/|HK416/0/] :remote[] :narrator[416] :color[#fff] <p>That's not going to be easy. Are they coming, 45?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Of course. They won't give up the Commander just like that. Let's go! We should find somewhere to hide first!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...With the help of a brand new UMP45 and the same old 416, I stumble out of the interrogation room unsteadily. </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At long last, I'm leaving this damn place, where I've spent god-knows-how many hours or days. But I can't help but look back at the remains of the Nytos in there... </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Remains? Or...? </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I take in the fluid that looks exactly like blood and the body parts mangled by bullets.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>What on earth...are "they"? </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With my brain still addled by chemicals, all kinds of notions tumble around uncontrollably inside my head. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45's hack could only last for a minute at a time? </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO mentioned something about fluid leaking out of their bodies after they got shot...? </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And the voice that sounded both real and hollow... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I can't think straight. The sounds of gunshots, artillery fire, and UMP45's calls overlap in my mind as I gradually slip into oblivion...</p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>What exactly have I achieved? Victory? Freedom? Or...an even deeper level of hell?</p>

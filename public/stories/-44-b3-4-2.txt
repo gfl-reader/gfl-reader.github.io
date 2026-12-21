@@ -1,0 +1,618 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"VP1915\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/vp1915/pic_VP1915.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Fedorov\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/fedorov/pic_Fedorov.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Savage99\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/savage99/pic_Savage99.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/nytoisomer/Nyto_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Machlian\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/npc-machlian/NPC-Machlian(5).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-machlian/NPC-Machlian(6).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-machlian/NPC-Machlian(7).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-machlian/NPC-Machlian(8).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/rpk16/pic_RPK16.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/npc-ange/NPC-Ange(7).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-ange/NPC-Ange(6).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-ange/NPC-Ange(4).png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Crowd.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_21Winter_FT_Heel.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/bgm/GF_EV5_BattleL2.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/2021white_jail.png\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/images/background/2021white_jail_people.png\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/bg-interrogationroom.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_jail_people.png
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:se[] /audio/se/AVG_Crowd.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Criminal] :color[#fff] <p>Ahhhhhh!!!!</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>It's just like a zombie game!</p>
+
+:sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>These people are definitely not normal. </p>
+
+:sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>They must've ingested or inhaled something, but it doesn't look like a stimulant.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>Perosa! What about the explosives?</p>
+
+:sprites[VP1915/0/通讯框] :remote[VP1915/0] :narrator[Perosa] :color[#fff] <p><span style="color: #00CCFF">They've all been disarmed!</span> </p>
+
+:sprites[VP1915/0/通讯框] :remote[VP1915/0] :narrator[Perosa] :color[#fff] <p><span style="color: #00CCFF">But some of them still managed to go off.</span> </p>
+
+:sprites[VP1915/0/通讯框] :remote[VP1915/0] :narrator[Perosa] :color[#fff] <p><span style="color: #00CCFF">There's a breach in the prison wall, and all the convicts are heading for it!</span></p>
+
+:sprites[Fedorov/0/通讯框] :remote[Fedorov/0] :narrator[Fedorov] :color[#fff] <p><span style="color: #00CCFF">...It's no good, the prison guards' casualties are too heavy.</span> </p>
+
+:sprites[Fedorov/0/通讯框] :remote[Fedorov/0] :narrator[Fedorov] :color[#fff] <p><span style="color: #00CCFF">I can't manage!</span></p>
+
+:sprites[Savage99/0/通讯框] :remote[Savage99/0] :narrator[Savage] :color[#fff] <p><span style="color: #00CCFF">I can't hold them!</span> </p>
+
+:sprites[Savage99/0/通讯框] :remote[Savage99/0] :narrator[Savage] :color[#fff] <p><span style="color: #00CCFF">They're going to spill out onto the streets!</span></p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>Let them go! We can't stop numbers like this! </p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>Ensure the safety of the innocent first!</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_jail.png
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang bang bang!</p>
+
+:se[] /audio/se/Select.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>45 shoots the last Paradeus unit standing and changes her magazine with practiced ease.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>That's the last one.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>But I saw a few escape just now.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Hunting down stragglers wasn't part of our services. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>I left a few alive as requested, so don't push it.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Of course, I'm very grateful for that. </p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Though they don't seem to be of much use...</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion peers at the Paradeus units that members of 404 have subdued.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Their memories are even more of a mess than Machlian's. </p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>There's no useful intel in there at all.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Speaking of which... </p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Is it really okay to leave her alone with the Commander?</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Given the present circumstances, the control room is the safest place for them to be. </p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Also, if Machlian was putting on an act all this while, now would be the best time for her to strike.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...You're using the Commander as bait?</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>I simply have faith in the Commander's judgment. If the Commander trusts Machlian, then so do I.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>45!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>I hear you. Sheesh, why the rush? </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>It's not like we're on a timer here.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-interrogationroom.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside the control room.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander and Machlian sit far apart in silence, both avoiding looking at each other. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is the first time the two of them have been alone, but the timing is a little awkward. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ever since leaving Bohnsdorf, and after the conversation in the truck, the Commander is suddenly at a loss for how to deal with Machlian.</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...This is the last location, right?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the end, it is Machlian who breaks the awkward silence.</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Commander] :color[#fff] <p>Yeah.</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>When this is all over... </p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>I'll take you to...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian shudders. A certain instinctive terror prevents her from speaking of "the place".</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>I'll take you to...to...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You don't need to force it out.</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...I'll take you to where the medicine is made.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian calms her ragged breath. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She has not yet forgotten her promise—even if she made it in the middle of an emotional breakdown.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Thank you.</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>I'm your captive. You don't need to thank me.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander frowns, then turns to face her.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm making the request, but you're the one who ultimately decides whether or not to comply, Machlian. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Everything we've done is for our common goal. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We want to help more people with your medicine. You have endorsed this goal and aided us in our endeavors. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>That is what you are doing now.</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>... </p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>But things almost never turn out well when I get involved.</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Commander] :color[#fff] <p>Nothing will ever take away from the good you've done. </p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Commander] :color[#fff] <p>You don't need to blame yourself for the suffering Paradeus has caused. </p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Commander] :color[#fff] <p>...The decision you make now could prevent countless tragedies like what happened to Elsa from playing out again.</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The commotion outside has hasn't died down. Even from here, the Commander can tell that the situation is rather grim. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The chief warden is still lying unconscious on the floor. The Commander takes a deep breath, then smacks their knee as they come to a decision.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Machlian.</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...Hm?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Commander] :color[#fff] <p>Let's go.</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>Where to?</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Commander] :color[#fff] <p>Things are starting to quiet down. They probably have the situation more or less under control now. </p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Commander] :color[#fff] <p>It would be safer for us to link up with the AR Team or Squad 404.</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...Alright.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian nods and rises from her chair.</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...What is it?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After getting up, Machlian stands rooted to the spot, completely motionless.</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>Do you hear something, Robin?</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Commander] :color[#fff] <p>What?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander frowns as they strain their hearing.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_FT_Heel.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tap. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tap tap. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A series of crisp taps, like a woman's high heels striking the ground, come from the other side of the door.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Footsteps? </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>A woman?</p>
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>It doesn't sound like...the Dolls. </p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>And...I...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian balls her hands up into fists so tight that her knuckles turn white. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She looks up and clings to the Commander's clothing with evident unease.</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>In...In my memories, I've heard footsteps like this before.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...And then? What happened?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander understands instinctively that something's wrong. They chamber a round in their pistol as they ask Machlian to elaborate.</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>I knew it... I can't cheat fate. </p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>There is nothing I can do, Robin. </p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>...I will die here.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tap. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The steadily approaching footsteps suddenly come to a stop. The person seem to be standing right outside the door.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...You'll be fine.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander shoots her a comforting smile before carefully pressing themselves to the wall with their pistol in hand.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They move up to the door, double check that their pistol is loaded, then glance outside through the gap in the door.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[ELID] :color[#fff] <p>(Howls)</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Tsk...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-interrogationroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's one of the Infected. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>One of the prisons staff, by the look of it. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It was her heels that produced the footsteps they just heard... At least the Commander can still make out that she's female.</p>
+
+:classes[!fade-in] :sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>Robin.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Wait... Be quiet.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Commander shoots Machlian a glance to warn her not to speak, but seeing the despair on her face... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander takes a deep breath and puts a hand on the door handle.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Not today, Machlian.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Not today... I was not present in all your visions of the future. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But here I am, so it doesn't match up.</p>
+
+:background[] :classes[!night] /images/background/2021white_jail.png
+
+:audio[] /audio/bgm/GF_EV5_BattleL2.m4a
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam!</p>
+
+:sprites[/0/] :remote[] :narrator[ELID] :color[#fff] <p>(Snarls)</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander savagely kicks the door open, and before the ELID can react, the Commander already has her head in their sights.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A spray of blood explodes from her head. The Commander can hear the crisp sound of a bullet striking bone.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just to be extra thorough, the Commander fires two more shots and drops the ELID's stinking body to the ground.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Tango down!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is immediately followed by more intense footsteps coming from the end of the corridor.</p>
+
+:sprites[NPC-Machlian/7/] :remote[] :narrator[Machlian] :color[#fff] <p>...Robin!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Wait, don't panic!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>—!</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 emerges from around the corner in a tactical roll, her muzzle pointed squarely at the Commander.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...What the heck, I thought you were dead.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seeing that the person still standing is her employer, she quickly lowers her gun.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Commander. </p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Are you alright?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion strolls out casually from behind. As she greets the Commander, her gaze falls on Machlian.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I'm fine.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander also breathes a sigh of relief at the arrival at Squad 404.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>I almost forgot you had actually undergone training.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Want to go a round with me one of these days, if we have the chance? </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm fairly confident in my skills.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>If you can pay, I don't mind having some fun with you. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>You're footing your own medical bills, though.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Never mind, then.</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian walks out from inside the room and peers down at the ELID on the ground.</p>
+
+:sprites[NPC-Machlian/8/] :remote[] :narrator[Machlian] :color[#fff] <p>...You did it, Robin. </p>
+
+:sprites[NPC-Machlian/8/] :remote[] :narrator[Machlian] :color[#fff] <p>We survived.</p>
+
+:sprites[NPC-Machlian/8/] :remote[] :narrator[Commander] :color[#fff] <p>...It's not as big a deal as you make it out to be, Machlian. </p>
+
+:sprites[NPC-Machlian/8/] :remote[] :narrator[Commander] :color[#fff] <p>I told you already, these are small potatoes.</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian seems a bit dazed. The Commander turns around and leaves her to her thoughts.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Dandelion, what's the status of the prison?</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>We've purged the Paradeus infiltrators, but we couldn't fully suppress the rioting convicts. </p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>The AR Team and Squad Griffin had their hands full just protecting the wardens. </p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Not to mention Paradeus released some kind of low-dosage radiation gas here... We had no choice but to let the convicts escape onto the streets. </p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>The rest will be a problem for the local authorities.</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Tsk.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander punches the wall in anger. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The mission can hardly be considered a success... And Collapse Particles again? Just how many does Paradeus have, anyway? </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian's medicine may be a lot more valuable and important than they originally thought.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just then, the Commander's communicator rings.</p>
+
+:sprites[RPK16/0/通讯框] :remote[RPK16/0] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Hello? Commander? Are you there?</span> </p>
+
+:sprites[RPK16/0/通讯框] :remote[RPK16/0] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">Our boss wants to talk to you.</span></p>
+
+:sprites[RPK16/0/通讯框] :remote[RPK16/0] :narrator[Commander] :color[#fff] <p>RPK? Is Ange looking for me? </p>
+
+:sprites[RPK16/0/通讯框] :remote[RPK16/0] :narrator[Commander] :color[#fff] <p>I'm currently...</p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Commander.</span></p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Commander] :color[#fff] <p>Ange?</p>
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Good afternoon, Commander... How are things on your end?</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander eyes the corpse on the ground and snorts.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Going well, I guess. We just found a lead. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>How about you?</p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">...Humph, I'm getting by.</span> </p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Actually , I have a favor to ask of you.</span></p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Commander] :color[#fff] <p>Why so formal? Just ask.</p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Morridow—that Nyto. Is she still with you?</span></p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Commander] :color[#fff] <p>Morridow... You mean Machlian?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander looks back at Machlian behind them.</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yeah, she is.</p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Have you got anything out of her?</span></p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Commander] :color[#fff] <p>Hm? Haven't I told you already?</p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">...So did you not learn anything new after that?</span></p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Commander] :color[#fff] <p>Nothing worth mentioning for the moment, or at least nothing worth bothering you over.</p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">You need to pick up the pace. </span> </p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">I've told you before, Morridow is very crafty.</span> </p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">She's stalling for time. You should be able to tell.</span></p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian looks like she's about to say something, but then she looks at the Commander and shakes her head. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander pauses a little.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yeah, I'm prepared for that. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>But this is Machlian, a completely different person from Morridow altogether.</p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">...Do you really believe that?</span></p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Commander] :color[#fff] <p>Yes, I believe she is not the person you're talking about.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gazing at Machlian's face, the Commander makes a steadfast reply.</p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Forget it... Who cares what she's called.</span> </p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">I have some questions for her. Send her to me.</span></p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Commander] :color[#fff] <p>You have something to ask her? </p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Commander] :color[#fff] <p>But I've told you everything she knows.</p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Then she must be hiding something!</span> </p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">... I don't have time to waste on this bullshit!</span> </p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">What are you going to do? Do you believe me or her?</span></p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Commander] :color[#fff] <p>Calm down, Ange. </p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Commander] :color[#fff] <p>I know what you want, but I can't do that right now. </p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Commander] :color[#fff] <p>She revealed something about a medicine that's very effective against ELID, and we're handling it right now.</p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">An ELID medicine?</span></p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Commander] :color[#fff] <p>She told me about a research on radiation sickness therapy and certain drug samples. </p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Commander] :color[#fff] <p>If I can get my hands on them, we'll be able to help a lot of people.</p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">You actually believe that rubbish?</span></p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Commander] :color[#fff] <p>I'm not certain either, but it's worth a try. If such a medicine really does exist...</p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">You can save your precious little adjutant?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander feels the blood rushing to their head.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No, this isn't just for Kalina's sake...</p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Enough! It has nothing to do with me.</span> </p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">All I'm asking is if you can send her over.</span></p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Commander] :color[#fff] <p>...I can't do that right now.</p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[NPC-Ange/7/通讯框] :remote[NPC-Ange/7] :narrator[Commander] :color[#fff] <p>Ange...</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[NPC-Ange/4/通讯框] :remote[NPC-Ange/4] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">What the FUCK is wrong with you?!</span> </p>
+
+:sprites[NPC-Ange/4/通讯框] :remote[NPC-Ange/4] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">How many times do I have to tell you?! Morridow excels in disguise and deception!</span> </p>
+
+:sprites[NPC-Ange/4/通讯框] :remote[NPC-Ange/4] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">And now you believe everything she says?</span> </p>
+
+:sprites[NPC-Ange/4/通讯框] :remote[NPC-Ange/4] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Are you just going to ignore all my warnings?!</span></p>
+
+:sprites[NPC-Ange/4/通讯框] :remote[NPC-Ange/4] :narrator[Commander] :color[#fff] <p>She is not Morridow! </p>
+
+:sprites[NPC-Ange/4/通讯框] :remote[NPC-Ange/4] :narrator[Commander] :color[#fff] <p>...Look, are you having some difficulties? </p>
+
+:sprites[NPC-Ange/4/通讯框] :remote[NPC-Ange/4] :narrator[Commander] :color[#fff] <p>We can talk later. Once things are settled on my end, we can pick a place and meet. </p>
+
+:sprites[NPC-Ange/4/通讯框] :remote[NPC-Ange/4] :narrator[Commander] :color[#fff] <p>I'll be able to explain everything then!</p>
+
+:sprites[NPC-Ange/4/通讯框] :remote[NPC-Ange/4] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Ha! Oh yes, she's Machlian, yeah? You'd rather believe all that crap she's spewing.</span> </p>
+
+:sprites[NPC-Ange/4/通讯框] :remote[NPC-Ange/4] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">You think Kalina's life is more important than tens of thousands of Berlin citizens?</span> </p>
+
+:sprites[NPC-Ange/4/通讯框] :remote[NPC-Ange/4] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Are you out of your damn mind?!</span></p>
+
+:sprites[NPC-Ange/4/通讯框] :remote[NPC-Ange/4] :narrator[Commander] :color[#fff] <p>I'm not!</p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Commander] :color[#fff] <p>...The Earl gave me discretion over how to handle Machlian, and I've exercised it.</p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">So you're pulling his rank on me now, is that it?</span></p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Commander] :color[#fff] <p>That's not my intention.</p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Fine... Fine. I get it. </span> </p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Ange] :color[#fff] <p><span style="color: #00CCFF">Suit yourself!</span></p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Commander] :color[#fff] <p>...I'm sorry, but I think you need to calm down a little. </p>
+
+:sprites[NPC-Ange/6/通讯框] :remote[NPC-Ange/6] :narrator[Commander] :color[#fff] <p>We'll talk later. Once I'm finished here, I'll call you again.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The transmission ends.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...She didn't sound like herself.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[Commander] :color[#fff] <p>The Earl did mention that Ange was a little on edge... Looks like it was true.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>I wonder if she ran into any problems on her side? </p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>She must be at her wits' end to be making such a request.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>This is Ange we're talking about. Don't underestimate her. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Once we settle things here, I'll go have a good chat with her.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander turns to address Machlian, only to find that she's also just about to speak.</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...Robin. </p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>About Morridow...</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Commander] :color[#fff] <p>I know you're not the same person.</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>...But she was right. </p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>Morridow is very devious and calculating. </p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>She would disguise herself, insert herself close to you, and wait for the right moment to strike. </p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>That is definitely something she's capable of.</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Commander] :color[#fff] <p>...But I trust you. </p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Commander] :color[#fff] <p>You're just an ordinary person who wants to do good.</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian claps her hands. She seems to have made up her mind.</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...I trust you too, Robin. </p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>I have a set of coordinates for you.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Coordinates?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Looking at Machlian, the Commander comes to a realization.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

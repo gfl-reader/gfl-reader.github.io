@@ -1,0 +1,446 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AA12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/aa12/pic_AA12.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MP7\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mp7/pic_MP7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PDW\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/pdw/pic_PDW_4005.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/audio/se/Runstep.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/background/bg-barxmas.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>You! Dirty! Rat—！</p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Hold it right there!</p>
+
+:se[] /audio/se/Runstep.m4a
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">...Christmas comes but once a year, it would be nice if this one didn't begin with a headache so early in the morning...</span></p>
+
+:background[] :classes[!night] /images/background/bg-barxmas.png
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...So, what happened?</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">When I arrived at the scene of the disturbance, what greeted me was a mess of a corridor.</span></p>
+
+:sprites[AA12/0/] :remote[] :narrator[AA-12] :color[#fff] <p>Ah...you've come at last, Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">The first person to see me was AA-12, with an annoyed look on her face. She looks immensely relieved; she's clearly been in distress for a long time.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>AA-12... So that noise just now was Gr MP7?</p>
+
+:sprites[AA12/0/] :remote[] :narrator[AA-12] :color[#fff] <p>I'm not too sure myself. In any case, you should go over and take a look for yourself. </p>
+
+:sprites[AA12/0/] :remote[] :narrator[AA-12] :color[#fff] <p>I seriously don't want to get involved in this...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I understand how you feel...and I think I have an idea about what happened here.</p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>It's strange, don't you think?! Why is it that I have fewer and fewer lollipops, even though I haven't been eating them? It must have been your rat's doing!</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Betty is NOT a rat!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">Pretty much what I expected...</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>There there...Gr MP7, Honey Badger, stop fighting. I could hear you from my office. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What's going on?</p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Ah, you're just in time, Caretaker! </p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>This rat has been ordering her rat to steal my lollipops!</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Betty is not a rat! Betty is my friend! And I'm not a rat either! Also, you were clearly using violence on Betty, weren't you?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>That's enough! Quit fighting! If you ask me...</p>
+
+- <p>This is Betty's fault...</p>
+
+  `branch = 1`
+
+- <p>You overreacted, Gr MP7.</p>
+
+  `branch = 2`
+
+- <p>Why don't the two of you each take a step back?</p>
+
+  `branch = 3`
+
+`branch == 0 or branch == 3` :sprites[MP7/0/|PDW/2/] :remote[] :narrator[Both] :color[#fff] <p>HELL NO!</p>
+
+`branch == 0 or branch == 2` :sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>No I didn't!</p>
+
+`branch == 0 or branch == 1` :sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>I know, right!</p>
+
+:sprites[MP7/0/|PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>It's just a lollipop, right?</p>
+
+:sprites[MP7/0/|PDW/2/] :remote[] :narrator[Gr MP7] :color[#fff] <p>"It's just a lollipop" — I can't believe you just said that, do you know how offensive that is?!</p>
+
+:sprites[MP7/0/|PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>And what's wrong with that? You're not a kid any more, it's unbecoming of you to flare up like that over a mere lollipop.</p>
+
+:sprites[MP7/0/|PDW/2/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Why you—!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>ENOUGH!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">Neither of them looks like they're going to give in, and the fighting is getting fiercer by the minute. I can feel the beginnings of a headache in my temples.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>The two of you...are always at each other's throats, aren't you?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">And why would Betty eat lollipops...? I don't get it, is it deliberately trying to make Gr MP7 mad?</span></p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Of course! I hate her!</p>
+
+:sprites[MP7/0/|PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>The same.</p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Grrrrrrr—!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Both of you, stop fighting. </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I have a plan.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...After the explanation.</p>
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Gr MP7 & Honey Badger] :color[#fff] <p>Whaaaaaaat?!</p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Is your brain malfunctioning, Caretaker? Why should I give a present to someone who stole my lollipops?!</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>I was just about to say that, Commander. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>I do not understand the point of doing such a thing. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>What good would exchanging gifts with her do?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Alright, alright, both of you calm down and listen to me. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If the two of you keep arguing like this, there'll be no end to it, don't you think? </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Since nobody wants to back down, why don't the both of you reconcile on even terms...? That said, do you remember what day it is today?</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>...It's Christmas.</p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>It's Christmas, right?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm glad that you know. I don't want to referee a duel on Christmas, so wouldn't it be perfect to settle the matter in a way that's befitting Christmas? </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'll give the two of you one day to prepare. The winner will be whoever's gift impresses the other more, and the loser will have to apologize.</p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>No way! Giving this rat a gift is nothing more than a waste of time and money!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>So you're saying... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You're worried that you'll lose to her in a challenge like this, Gr MP7?</p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>...</p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Say what?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">I knew it. Gr MP7 raised her voice.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">She's not stupid, but she's easily baited.</span></p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>How bold, Caretaker... To think you'd actually dare to say that. </p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Bring it on, then! You think I'm scared?! </p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>You'd better have your will written and waiting for me, you dirty rat!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gr MP7 storms off angrily.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">...Honey Badger's gaze feels like it's piercing through me.</span></p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Settling things isn't an issue. After all, Betty and I won't lose no matter what we compete in. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Since you requested this, I'll play along, Commander... I just don't want to lose to her. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>In any way.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I've been meaning to ask, but do you and Gr MP7 have some huge grudge against each other?</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Well, it's not up to that degree. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>I guess we just don't get along?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I don't think that's simply a matter of "not getting along." </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It's true that Gr MP7's always been that way, but I also know she's not a bad girl. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It's the same with you, Honey Badger. You've always been very reliable...you and Betty.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Is that why you came up with this weird "present exchange" idea to encourage us?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Of course the so-called competition is just an excuse. If possible, I'd like this to be a chance for the two of you to make up with each other. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>After all, the way you two keep feuding everywhere you go causes me a lot of headaches.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>It's not that I don't understand what you're trying to do, Commander. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>I just think you're wasting your effort.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Why do you say that?</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>I don't think she'll put any serious effort into preparing a present. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>At the very most, she'll bring over something childish, or she might even try a prank to make things difficult for me.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Would she really do that?</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>It might sound strange for me to say this... </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>But our history of mutual spite can't be resolved so easily.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Well, if it has already gotten to such a point, even I'm starting to feel a little uneasy. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Personally, I don't think Gr MP7 would do something like that. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Like I said before, Gr MP7 might have a difficult personality, but she's not a bad girl.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Hmm... Looks like you place a lot of trust in her.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I trust ALL of you.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>That includes you too. I believe that none of you are bad people.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>In that case, would you like to make a bet with me, Commander?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>A bet?</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>I bet she won't be serious about getting a present for me.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I don't think there's a point in betting on that sort of thing.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Don't you trust us all, Commander? </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Let's have a bet then; whether your trust in her or her grudge against me comes up on top. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>If you win...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If I win?</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>It's a secret.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...What's the point then? </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Still, I'll accept if just to prove my point. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>However, you have to promise me one thing, Honey Badger.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>What is it?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You need to put in serious thought when getting Gr MP7 a present, too. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Ultimately, this was all Betty's fault, right? </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It would be good if you could give her a proper apology after all this.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>I'll give it some thought. I won't cause trouble for you, Commander. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>But if she gives me a hard time, I'm not going to just roll over and take it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Honey Badger turns and leaves as well.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I hope this turns out well.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">While I understand just how bad their relationship is, there should be a way to fix it as long as there's a good catalyst.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">If Gr MP7 and Honey Badger can both accept this proposition, it'll be a good start.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">As for the rest, all I can do is wait until tonight.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Huh? AA-12? Why are you still here?</p>
+
+:classes[blank] :sprites[AA12/0/] :remote[] :narrator[AA-12] :color[#fff] <p>... </p>
+
+:classes[blank] :sprites[AA12/0/] :remote[] :narrator[AA-12] :color[#fff] <p>...Wait, so you're saying I could have gone back a while ago?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At night.</p>
+
+:audio[] /audio/bgm/GF_Daily02_loop.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Come in.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>... </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>...Looks like I was the first to arrive. Does that count as a win for me?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Those aren't the terms of the contest, are they? </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Also, winning isn't the point. Please spare a thought for me.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Winning is probably everything for her.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It seems you're pretty concerned with victory yourself... So, what did you get for her?</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Please allow me to keep that a secret for now. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Also, there may not be a chance for me to bring out what I have. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>If she doesn't stick to the rules, I don't mind settling the matter in a simpler way.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Please don't just challenge her to a duel out of the blue... Still, that's a relief. Does this mean you prepared a proper present?</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>But of course. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>I'm not like some people who are both childish and unbelievably juvenile.</p>
+
+:sprites[PDW/2/|MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>—Who are you calling "childish and unbelievably juvenile", you dirty rat?!</p>
+
+:sprites[PDW/2/|MP7/0/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Ah, speak of the devil.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">Don't "childish" and "juvenile" mean the same thing?</span></p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Dammit... All you know how to do is talk behind people's backs. </p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>That's why I hate you.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gr MP7 looks angry, but she doesn't press the matter further. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In her hands is a medium-sized box, which despite the somewhat crude wrapping, still looks pretty. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Honey Badger seems to notice this as well and is slightly taken aback.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Ahem... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Gr MP7... Do you have a present that'll make Honey Badger speechless?</p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Hmph, who do you think you're talking to? </p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Of course I'm going to perfectly fulfill any task I'm given no matter what it is, stupid Caretaker.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This seems to rattle Honey Badger.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>...What the hell? Let me guess, you're buttering me up before you scare me with a prank gift?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">She's still being stubborn...</span></p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>A thieving little rat certainly deserves a prank gift, but losing this competition would annoy me more. </p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>And besides...it's Christmas, like Caretaker said. </p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>I don't want to do anything that spoils the mood.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gr MP7 hands the present over to Honey Badger.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>... </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>...It's not going to explode if I open it, right?</p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Of course not! Who the hell do you think I am?!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What's this?</p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Hair accessories and silk ribbons. </p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>That stupid rat's been wearing weird clothes since this morning. </p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>So I thought, since it's Christmas, why not give her something to match it? </p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>I made those by hand, so you'd better shed tears of gratitude and thank me, got it?!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Ah, those do suit her very well. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>So...what about your present, Honey Badger?</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>... </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>...Here.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a brief period of silence, Honey Badger takes an exquisite box from Betty.</p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Hmph, well, whatever it is, it still... What IS this?</p>
+
+:sprites[PDW/2/|MP7/0/] :remote[] :narrator[Honey Badger] :color[#fff] <p>It's a lollipop.</p>
+
+:sprites[PDW/2/|MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>Huh?</p>
+
+:sprites[PDW/2/|MP7/0/] :remote[] :narrator[Honey Badger] :color[#fff] <p>It's a specially-made Christmas Lollipop. </p>
+
+:sprites[PDW/2/|MP7/0/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Betty ate yours this morning, right? </p>
+
+:sprites[PDW/2/|MP7/0/] :remote[] :narrator[Honey Badger] :color[#fff] <p>So consider this an apology and stop blaming Betty for it.</p>
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>You're...apologizing to me?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gr MP7 freezes in place. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Honey Badger also looks very uncomfortable and the mood in the air turns awkward.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Have you changed your minds now?</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>...I was wrong. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>You were right, Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Even the two of you can understand each other as long as you're willing to communicate. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm very glad that you listened to me and got Gr MP7 a present. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You must have put a lot of effort into this.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Well, you were very concerned about things between us, Commander. Even I can feel gratitude for that. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>And it's true that I racked my brains for this...although I don't think this is enough to make us friends. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>But perhaps it's like you said, Commander. There has to be a first step for everything.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Honey Badger takes out another box.</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Looks like I lost our bet, Commander. Here's my present for you.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>For me?</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Yeah. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>I need to give it while the mood's still good. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Merry Christmas, Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Thank you, I can feel the thought you put into this. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Wait a minute.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>..."While the mood's still good?" What did you mean by that?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[MP7/0/] :remote[] :narrator[Gr MP7] :color[#fff] <p>—Ack.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Gr MP7? What's wrong... Wait, what's with that lollipop?</p>
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:sprites[MP7/0/shake] :remote[] :narrator[Gr MP7] :color[#fff] <p>Aiiiiiiiiiieeeeeee— It's jumping around! Something's jumping around in my mouth! </p>
+
+:sprites[MP7/0/shake] :remote[] :narrator[Gr MP7] :color[#fff] <p>Caretaker! It's a bug! A bug's jumping around in my mouth!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Calm down! That's probably not a bug, it's fizzy candy... Honey Badger!</p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Well, I'll be taking my leave then, Commander. </p>
+
+:sprites[PDW/2/] :remote[] :narrator[Honey Badger] :color[#fff] <p>Betty, let's go!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You stop right there!</p>
+
+:sprites[MP7/0/shake] :remote[] :narrator[Gr MP7] :color[#fff] <p>Noooooo—! It's jumping around so much— Don't bite my mouth!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Calm down!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The scene immediately descends into chaos. </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Looks like it'll be a long time before things get better between the two of them.</p>

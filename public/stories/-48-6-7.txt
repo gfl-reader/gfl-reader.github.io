@@ -1,0 +1,866 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MrsGray\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(0).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(3).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(4).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Nyto\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nyto/Nyto.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-grig\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-grig/NPC-grig_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-grig/NPC-grig.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-grig/NPC-grig_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bramedb\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-bramedb/NPC-Bramedb_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-bramedb/NPC-Bramedb_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Keven\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-keven/pic_NPC-Keven_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-keven/pic_NPC_Kevin_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-keven/pic_NPC_Kevin_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Jason\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-jason/pic_NPC-Jason_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-jason/pic_NPC-Jason_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-jason/pic_NPC-Jason_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Romy\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-romy/NPC-Romy_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-2\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/boss-2/Excutioner.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ro635mod/pic_RO635Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ro635mod/pic_RO635Mod_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ro635mod/pic_RO635Mod_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow_nervous.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ar15mod/AR15Mod_无奈.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-8\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-8/BOSS-8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-7\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-7/BOSS-7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-5\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-5/BOSS-6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-1/Scarecrow.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-3\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-3/Hunter.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/images/background/bg7-3.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/bgm/GF_Bingocard_loop.m4a\", \"/images/background/bg-warehouseoff.png\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_20_Winter_TVnews_Start.m4a\", \"/images/background/white.png\", \"/images/background/black.png\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/images/background/2021white_newstitle.png\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2021white_n-2-3.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/bg_city.png\", \"/images/background/2021white_jail.png\", \"/audio/bgm/GF_EV5_BattleL3.m4a\", \"/images/background/2021summer_securitybureau.png\", \"/images/background/2021white_galatea.png\", \"/images/background/2021white_n-0-1.png\", \"/images/background/19winter_inbg_2.png\", \"/audio/se/AVG_Walk.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_newstitle.png
+
+:se[] /audio/se/AVG_20_Winter_TVnews_Start.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Emergency News Report.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p>This is Shadowless, here is the latest international news.</p>
+
+:sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p>A few days ago, large-scale firefights occurred across the territory of the Neo-Soviet Union. Multiple PMCs were subjected to bombardment by unknown forces, but due to the lack of information caused by an electronic blockade, little is known until further investigations can be carried out. </p>
+
+:sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p>Now let us direct our attention to some local news.</p>
+
+:background[] :classes[!night] /images/background/2021white_n-0-1.png
+
+:sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p>There have been new developments regarding the closures of pharmaceutical plants under the Galatea Corporation.</p>
+
+:sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p>The National Health Commission and the National Drug Regulatory Administration received a number of reports from partners of the Galatea Corporation accusing the company of various crimes, such as falsification of research data and analysis reports. </p>
+
+:sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p>Former Galatea staff member Miller also filed reports to relevant government departments against the corporation regarding the alleged corrupt practices and stock market manipulation perpetrated by the company's management level. The government has officially opened the case and commenced investigation into the matter.</p>
+
+:background[] :classes[!night] /images/background/2021white_n-2-3.png
+
+:sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p>The director of the Gray Institute of Biotechnology has earlier been replaced by Professor Heine, who committed suicide yesterday evening. The former director Gray is currently missing. </p>
+
+:sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p>Our reporter is already on site at the institute, we shall now pass it over to him.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg_city.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[On-Site Reporter] :color[#fff] <p>Yes, we are now outside the Gray Institute of Biotechnology, ready to interview some random citizens in the area. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[On-Site Reporter] :color[#fff] <p>Hello, are you aware of the recent closures of the Galatea pharma plants? They've caused quite a stir.</p>
+
+:sprites[/0/] :remote[] :narrator[Passer-By A] :color[#fff] <p>Of course! You'd see their marketing everywhere; they made themselves out to be some kind of "savior", but they've actually been lying to us and sabotaging other pharma companies that genuinely want to conduct proper research!</p>
+
+:sprites[/0/] :remote[] :narrator[On-Site Reporter] :color[#fff] <p>Right, thank you for sharing your opinion. </p>
+
+:sprites[/0/] :remote[] :narrator[On-Site Reporter] :color[#fff] <p>Hello, sir. What do you think of the closures of Galatea's pharma plants?</p>
+
+:sprites[/0/] :remote[] :narrator[Passerby-By B] :color[#fff] <p>It's over... It's all over! My investments have all gone down the drain... </p>
+
+:sprites[/0/] :remote[] :narrator[Passerby-By B] :color[#fff] <p>Hahahaha! Who could've known?! Hahahahahaha...</p>
+
+:sprites[/0/] :remote[] :narrator[On-Site Reporter] :color[#fff] <p>This gentleman seems a bit emotional, let's move on to the next. Hello, what are your views regarding the closures of Galatea's pharma plants?</p>
+
+:sprites[/0/] :remote[] :narrator[Passer-By C] :color[#fff] <p>All these rich people are absolute scums! The more saintly they pretend to be, the more unscrupulous they actually are! </p>
+
+:sprites[/0/] :remote[] :narrator[Passer-By C] :color[#fff] <p>How dare they trample upon our lives?! They can all go right to hell!!! And this Gray woman! I trusted her, and she ended up running away taking all our money! I would come back as a ghost and haunt you, you hear that, Gray?!</p>
+
+:sprites[/0/] :remote[] :narrator[On-Site Reporter] :color[#fff] <p>Apologies, the situation is getting a little chaotic, so I'll be wrapping up the interviews here...</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The on-site reporter hurriedly cuts the connection with the TV station as the crowd starts jostling wildly.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_n-0-1.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p>Thank you for showing us the situation at the institute.</p>
+
+:background[] :classes[!night] /images/background/2021white_newstitle.png
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p>That concludes today's news, brought to you by the DFF.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_galatea.png
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:se[] /audio/se/AVG_Walk.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the Paradeus base, the black Nytos milling about all stop as they hear a familiar voice. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray strides into the room.</p>
+
+:classes[!fade-in] :sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>Get out, all of you.</p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Nyto] :color[#fff] <p>You...</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>Don't make me repeat myself.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Nyto is so frightened by Gray she ends up dropping all the documents in her hands. Under their superior's sharp glare, the black Nytos file out of the room promptly. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Stepping over the unimportant documents, Gray slowly walks over to her chair, sits down, and rubs her temple.</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig has once again slipped up behind her silently.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...You've brought her back.</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>It's the only thing that I can be glad about.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Having calmed her high-strung nerves, Gray lets out a long sigh.</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>Teacher will need some time to recover... I've delivered her back to Father. </p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>We can't afford to wait too long. We need her to take charge of the situation.</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>...Perhaps it's better for her to rest for a while.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig places her hands on Gray's shoulders from behind.</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>Morridow is irreplaceable, Grig.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-grig/2/] :remote[] :narrator[Grig] :color[#fff] <p>...To me, you are the irreplaceable one.</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>...Grig.</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>What did Father say?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before Gray gets even more cross, Grig changes the subject delicately.</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>Father didn't say anything... I can sense that he's displeased. </p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>Teacher would know what to do...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's a moment of unprecedented crisis for Galatea. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even Gray's social status, which she has always relied on, is in shambles.</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>Perhaps...It's time I give up my identity.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray grips the armrests of her chair and says indignantly.</p>
+
+:sprites[/0/] :remote[] :narrator[Bramedb] :color[#fff] <p>Not perhaps, my dear Mrs. Gray. </p>
+
+:sprites[/0/] :remote[] :narrator[Bramedb] :color[#fff] <p>I'm afraid you must do that immediately.</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>...!</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An insolent voice speaks up from outside the room. Bramedb pushes open the door and saunters in.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...Bramedb.</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Hello, Grig. I'm very happy to see that you're well.</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>What are you doing here instead of minding your own business? </p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>Don't tell me you're starting to feel nervous now that Teacher has returned?</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Why should I be nervous? Even if Morridow wants a cull, her vengeance won't come down on me. </p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>...Besides, Father just handed me a new assignment. </p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>I suppose it will be quite some time until Morridow returns to the frontlines.</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>What?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray fixes Bramedb with a cold stare, her voice a little higher than usual. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bramedb takes in her surprise and obviously takes great pleasure in it.</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>It's an order issued by Father himself~</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bramedb plops herself down on the sofa in front of Gray without invitation. She strokes the seat flippantly.</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>...Father always makes wise choices. </p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>Teacher must have endured a lot of torture by those Soviets' hand, she needs time to rest. </p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>But she didn't come back empty-handed. At the very least, she has come into close contact with the being who overpowered Narciss. </p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>When she's awake, Father will have use for her again.</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>When she returns together with Narciss and sees your impudence, she will not be pleased.</p>
+
+:sprites[NPC-Bramedb/4/] :remote[] :narrator[Bramedb] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bramedb reins in her cockiness just a little.</p>
+
+:sprites[NPC-Bramedb/4/] :remote[] :narrator[Bramedb] :color[#fff] <p>Remind me of that when the day comes, Gray. </p>
+
+:sprites[NPC-Bramedb/4/] :remote[] :narrator[Bramedb] :color[#fff] <p>For now, take your lackeys...As well as those defective specimens and trash... </p>
+
+:sprites[NPC-Bramedb/4/] :remote[] :narrator[Bramedb] :color[#fff] <p>And scram.</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>...</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Count your blessings. Our merciful Father has given you all a second chance. </p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>If you fail again...Even I won't be able to put in a good word for you, Gray.</p>
+
+:sprites[NPC-MrsGray/4/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray's eyes narrow. She slowly gets to her feet and gives Bramedb a superficial smile.</p>
+
+:sprites[NPC-MrsGray/4/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>Why, thank you, Bramedb.</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>You're very welcome, Mrs. Gray.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_securitybureau.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Chief's Office, Stasi HQ.</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The moment the door to the chief's office opens, J jumps up restlessly from the sofa. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But when he sees who it is, his disappointment is immense and apparent.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>...Why is it you?</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>...Why can't it be me? </p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>What brought you here so early?</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>I've been sitting here for half an hour already... You're always telling me to be punctual, but you end up being late yourself.</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>It's good that you're fixing your attitude. </p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>But don't forget it's also rude to show up too early.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K shrugs and sits down next to J with a leather satchel tucked under his arm.</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>...You seem very restless.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>I'm actually very excited... So excited my palms are sweating. </p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Just the thought that I can once again participate in the investigation makes me giddy.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K takes out a cigarette but suddenly remembers he is in his superior's office. He puts the cigarette away with a sigh.</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>...I was worried you would be down in the dumps. </p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>Looks like I worried for nothing.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Mona is still in a repair tank, and the first thing she'll remember is my suicide attempt. </p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>...If I don't start pulling myself together, the first thing she does when she comes back will be to smack me on the noggin.</p>
+
+:sprites[NPC-Jason/3/] :remote[] :narrator[K] :color[#fff] <p>Haha, you're right.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K smiles with relief and lowers his voice.</p>
+
+:sprites[NPC-Jason/3/] :remote[] :narrator[K] :color[#fff] <p>...Don't shoulder it all alone.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>...I know.</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The door opens once again, interrupting their conversation. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Romy strides into her office and puts down a stack of documents without so much as a glance at the two agents.</p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>Don't get up, stay seated.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even though she never looked up, Romy can still tell they were just about to get to their feet, as if she had eyes on the back of her head.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>...What is our mission this time?</p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>A very important one. </p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>But I have other matters to attend to, so the PIC of this mission...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K sits up a little straighter unconsciously.</p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>...Will be a special consultant that I've invited.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>A special consultant?</p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>Listen to them and don't give me any more trouble. </p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>I have already discussed the details of the mission with the consultant, and they will be briefing you later. </p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>Are we clear? Schwaben, what's with that face?</p>
+
+:sprites[NPC-Jason/4/] :remote[] :narrator[K] :color[#fff] <p>...Nothing.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K is visibly dismayed.</p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>Then I'll be leaving it to you. Don't forget, you represent the Stasi.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With that, Romy prepares to take her leave.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Wait!</p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>...Is something else the matter, Agent Kevin?</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>...You're just leaving? Aren't you going to introduce this consultant?</p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>I don't think that'll be necessary.</p>
+
+:sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>What do you mean that'll not be necessary?!</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Knock knock. Someone is at the door.</p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>Come in.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The door to the office opens slowly. A familiar face walks in. They look a little nervous and uneasy.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...K? It's been a while.</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K gawks at this "special consultant".</p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>As I said, it wouldn't be necessary.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Romy shrugs.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_securitybureau.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Ms. Romy would like us to search all these Galatea facilities.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander picks up the stack of documents that Romy has left on the desk and starts flipping through the pages. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Many sections have been redacted. The Stasi is clearly keeping many things from them.</p>
+
+:sprites[NPC-Keven/5/] :remote[] :narrator[J] :color[#fff] <p>I see... I see.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J clenches his fists, his eagerness palpable.</p>
+
+:sprites[NPC-Keven/5/] :remote[] :narrator[J] :color[#fff] <p>We're finally doing something about them!</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>But...Even if we don't read the details, just look at how thick this stack is. </p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>It must be a really long list of facilities.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Staring at the stack in the Commander's hands, K points out his concern with a frown.</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>If we're to act, we must make it a blitz. </p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>This is a race against both time and Paradeus. </p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>If we give them the time to relocate any important information, we will have failed our mission.</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>I think we should focus on a specific location.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>It's a no-brainer—Gray's office must be full of secrets.</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>That's a great suggestion, and I agree. </p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>We owe almost all the breakthroughs in our previous investigation to information leaked from that place. </p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>The place has been locked down now, so all the data should still be there.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander has been reading the documents intently and only looks up in the middle of J and K's discussion.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I have another idea.</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>What idea?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Not expecting his own suggestion to be vetoed, K peers at the Commander curiously.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'd like to make a trip to Berlin Prison.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>The prison? You mean the one...Where you kicked up a huge fuss? The one that's also sealed off right now? </p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Sure, that place was involved in a scandal, but what could be left there? Why have you thought of the prison?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I talked to Ange once.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Upon recalling the fight that day, the Commander clenches their fists, crumpling the papers in their hands.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>What?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J's eyes widen.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It's a long story so I'll just tell you the gist. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Back then, Ange was at Paradeus' mercy. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>She was only allowed to talk to me very briefly, but she gave me a hint.</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>A hint? About the prison?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K immediately catches on.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>In the Soviet Union, only people in one kind of place have a significant association with tattoos.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander recalls Ange's defiant face again. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...She wouldn't have made a completely irrelevant remark at such a crucial moment.</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>...I see. </p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>I'll send other teams to search the Galatea labs. </p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>The main force will come with us to the abandoned prison.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Good.</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K nods and turns to leave. The Commander's directs their attention back to the photograph of Gray on one of the documents.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What is it?</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Nothing... I'm just very glad that you're here.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J smacks the Commander on the shoulder with a grin before following K out of the office.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander stays in the room all by themselves, just spacing out. A short while later, they can hear J shouting desperately outside the door.</p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p><span style="font-size: 1.1em">Hey! I'm begging you, ladies! Don't treat the Stasi armory as your backyard!</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_securitybureau.png
+
+:audio[] /audio/bgm/GF_Bingocard_loop.m4a
+
+:classes[fade-in !blank] :sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Oh, don't be so stingy!</p>
+
+:classes[!fade-in] :sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>And you! I saw you stuffing ammo into your suitcase! Those rounds aren't even the right caliber for you, are they?!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>You're talking to me? How could you slander me without proof...?</p>
+
+:sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>I can forget about the ammo, but why are you sharpening your knives now?!</p>
+
+:sprites[BOSS-2/1/] :remote[] :narrator[Executioner] :color[#fff] <p>Hm? There aren't any signs saying that I can't...</p>
+
+:sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>Commander! Aren't you gonna do something about this?!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Pffft...</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suppressing a laugh, the Commander pretends they didn't hear anything and continued reading the documents.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_jail.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the abandoned Berlin Prison.</p>
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A cordon tape stretches across the wide opening in the damaged wall. The site is quiet like a tomb. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ever since the riot, this building has been abandoned, and the remaining inmates were transferred to other prisons. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Because of a series of incidents, the government still hasn't been able to produce a complete restoration plan, and it is just left here in its derelict state.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...If you think about it, this does make for a perfect blind spot for hiding things.</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>This place is so quiet now. It was really lively when we last visited.</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>I much prefer the peace and quiet to an ELID rave...</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>15, what are you thinking about?</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 avoids everyone's eyes awkwardly. The Commander knows exactly what's on her mind.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>...I will die by an unnatural cause, and that too is destined.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_jail.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That woman walks up to the Commander once more in the sunlight, peering up at them with teary eyes. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander gives their head a firm shake. This isn't the time to be thinking about her.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Found anything?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">The control system is still the same as before. Nothing has changed.</span></p>
+
+:sprites[NPC-Keven/0/通讯框] :remote[NPC-Keven/0] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">Nothing special about this area. It's just common living facilities for the prisoners over here.</span></p>
+
+:sprites[NPC-Jason/2/通讯框] :remote[NPC-Jason/2] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">Nothing to report here either.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Keep searching.</p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Don't be in such a hurry to hang up. The system hasn't changed, but I do have a new discovery.</span></p>
+
+:sprites[UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[Commander] :color[#fff] <p>What discovery?</p>
+
+:sprites[UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">They've shut down the surveillance system and even deleted all previous CCTV footage, but the cameras have not been moved.</span> </p>
+
+:sprites[UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">I noticed that the security cameras are located everywhere, even in the toilets and bathrooms.</span> </p>
+
+:sprites[UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">But there's one particular storage room that has no camera at all.</span></p>
+
+:sprites[UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[Commander] :color[#fff] <p>Which area? Mark it on the map.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Done. It seems to be the closest to Mr. J.</span></p>
+
+:sprites[NPC-Keven/0/通讯框] :remote[NPC-Keven/0] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">Copy that. I'll take my men and check it out right away.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We'll head over there too.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-warehouseoff.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At the storage room indicated by UMP45.</p>
+
+:classes[!fade-in] :sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>You're here, Commander?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Have you found any clues?</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>My subordinates have turned the room upside down, but other than some cleaning tools, we've found nothing.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>RO, take everything out and check all the objects one by one.</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Roger.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander enters the emptied storage room and starts inspecting each piece of tile with their fingers.</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>This wall is hollow.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Commander, can you show me the wall behind you? Yes, the one facing the door.</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>This one?</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>That's right. </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>...Hold on, Commander, don't touch it.</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>SOP-II.</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Leave it to me!</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP-II squeezes past the Commander and smacks the wall with no hesitation.</p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Hm?!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg7-3.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Ack?!</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next second, SOP-II's body tilts forward and she falls quite literally head over heels into another place.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What...?</p>
+
+:sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>So that's where the secret mechanism is hidden!</p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">I knew something was fishy. Hang on, Commander, we're coming over as well.</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>J, get your people here too.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>K, we've made a huge discovery over here!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Let's go down together and take a look.</p>
+
+:se[] /audio/se/AVG_door_storehouse.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The elevator button glows a mysterious green.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_inbg_2.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With an ear-splitting screech, the elevator slowly reaches the bottom level. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The doors slide open to reveal a spacious warehouse.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Ange.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander mutters, a little astounded by the sight. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Delivery crates are scattered all over the warehouse, each clearly bearing Galatea's logo.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>...I can't believe there's such a place hidden beneath the prison.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>This is Galatea. Nothing they do can really take me by surprise anymore. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Stay on your guard. J, K, get your men down here and pack everything up. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...We're heading further in. RO, 45, stand guard here. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Agent, cover me.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Okay, leave it to us.</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[Agent] :color[#fff] <p>Be careful, Commander... Don't trip.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Following the the dust on the floor, the Commander starts searching for traces left behind by Paradeus. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The warehouse is very large with winding passages. Under the protection of various Sangivs units, the Commander slowly heads deeper.</p>
+
+:sprites[RO635Mod/2/] :remote[] :narrator[RO635] :color[#fff] <p>...I still can't quite get used to this.</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>You're not alone.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ignoring the AR Team's remark, Agent silently walks on at the forefront. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All of a sudden, she comes to a halt upon noticing something.</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[Agent] :color[#fff] <p>Commander, these footprints are still fresh.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Hm?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander makes their way through the group of Sangvis bodyguards and comes up to Agent.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Hm, I believe they have only just started moving the crates... Moreover, they're probably still here.</p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>If we had Architect with us, we could just blow this whole place up.</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>Please stay within our protective circle... If those monsters are who we'll be dealing with, we must be very careful.</p>
+
+:sprites[BOSS-1/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>The drone hasn't detected any enemies.</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[Agent] :color[#fff] <p>Should we search in a different direction?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Dandelion?</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>There is a familiar presence in this warehouse, but I can't pinpoint it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander's brow furrows, a little troubled by the ambiguous information.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NytoIsomer/5/] :remote[] :narrator[Dandelion] :color[#fff] <p>...Wait, no. </p>
+
+:sprites[NytoIsomer/5/] :remote[] :narrator[Dandelion] :color[#fff] <p>It's not that I can't pinpoint her, her position is constantly changing. </p>
+
+:sprites[NytoIsomer/5/] :remote[] :narrator[Dandelion] :color[#fff] <p>She's moving at high speed—she's too fast! Commander, get back here!</p>
+
+:audio[] /audio/bgm/GF_EV5_BattleL3.m4a
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whum! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The familiar hum of a sharp blade cuts through the air. Before the Commander can react, the white figure is already right in front of them.</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Blades of black and white collide, sending out sparks that light up the entire passage.</p>
+
+:sprites[BOSS-2/1/] :remote[] :narrator[Executioner] :color[#fff] <p>Tsk, what the hell?!</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the blink of an eye, Grig has already darted back to several meters away. She gazes coldly at Executioner, who blocked her attack.</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[Agent] :color[#fff] <p>Are you alright, Executioner?</p>
+
+:sprites[BOSS-2/1/] :remote[] :narrator[Executioner] :color[#fff] <p>No, not at all.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Executioner's arms are trembling uncontrollably.</p>
+
+:sprites[BOSS-2/1/] :remote[] :narrator[Executioner] :color[#fff] <p>If I parry more of her strikes, you'll have to buy me new bionic muscles.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander stares at Grig on the other end of the passage. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig... If she is here, that means...</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig looks up, then with a flash, the slender figure disappears into thin air once more.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>She's getting away! Give chase!</p>
+
+:sprites[/0/] :remote[] :narrator[Sangvis Units] :color[#fff] <p>Roger!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_inbg_2.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[BOSS-8/0/] :remote[] :narrator[Agent] :color[#fff] <p>...The trail of footprints stopped right here.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>There's nothing around that can help people disappear...</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We've lost her, 45. Have you found anything on your end?</p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Nothing. All we've got were some goods, which have been handed over to J and K.</span> </p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">We're now coming over to join you.</span></p>
+
+:sprites[UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[Commander] :color[#fff] <p>Right. Keep an eye out for tracks on your way.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander raises their communicator to turn it off, and the screen turns black. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The smooth dark surface reflects the Commander's face...And the white figure behind them...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Behind us!</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whum! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clang! Clang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The crisp sound of metal colliding rings out twice. This time, Executioner and Alchemist spring into action at the same time, deflecting Grig's lethal blade and pushing her away.</p>
+
+:sprites[BOSS-2/1/] :remote[] :narrator[Executioner] :color[#fff] <p>Ha! I was waiting for it!</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>...The sharp blade whistles too loudly as it slices through air. </p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>A bit hard to miss.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Standing on top of a Paradeus apparatus, Grig flicks her sabre, making it hum again.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>Don't go any further. </p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>Turn back.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Why are you trying so hard to keep us out? What's in there?</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[Hunter] :color[#fff] <p>...A wheelchair.</p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[Commander] :color[#fff] <p>What?</p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[Hunter] :color[#fff] <p>I can see what I believe is a wheelchair behind the door. </p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[Hunter] :color[#fff] <p>Scarecrow?</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[BOSS-1/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>The drone is in position... You are correct. </p>
+
+:sprites[BOSS-1/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>The wheelchair is outfitted with shackles for the wrists and ankles. These are covered in bloodstains. </p>
+
+:sprites[BOSS-1/0/] :remote[] :narrator[Scarecrow] :color[#fff] <p>It seems to be...Prepared for a prisoner.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Ange... It's Ange! </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Ange, are you in there?!</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>The door is very thick. Even if someone is behind it, they can't possibly hear you.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Ange!!</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whum! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sabre blocks the Commander's advance.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Since you insist on getting in my way, I'm afraid I must have you removed first.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To the Commander's left, Executioner starts caressing her black blade. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To their right, Alchemist is looking at Grig intently with mounting excitement.</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[Agent] :color[#fff] <p>...You heard the order. </p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[Agent] :color[#fff] <p>Eliminate her.</p>
+
+:background[] :classes[!night] /images/background/white.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

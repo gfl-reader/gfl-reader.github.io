@@ -1,0 +1,598 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SKS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sks/pic_SKS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"OTs12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ots12/pic_OTs12.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94/pic_AN94.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/an94/AN94_surprise.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/an94/AN94_sad.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/an94/AN94_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/an94/AN94_laugh.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK47\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak47/pic_AK47.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak12/pic_AK12.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ak12/AK12_laugh.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"14\", \"url\": \"/images/ak12/AK12(14).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ak12/AK12_battle.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-ange/NPC-Ange.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/rpk16/pic_RPK16_eyes2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/rpk16/pic_RPK16_eyes4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/rpk16/pic_RPK16.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/rpk16/pic_RPK16_eyes6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/rpk16/pic_RPK16_eyes5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94mod/pic_AN94Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15mod/AK15MOD_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/images/background/bg-warehouseoff.png\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/images/background/black.png\", \"/images/background/17xh-shootingrange.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/19winter_lab.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_Zipper.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-shootingrange.png
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[!fade-in] :sprites[SKS/0/] :remote[] :narrator[SKS] :color[#fff] <p>(Sighs) Why is my score even lower than last time?</p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>The moving targets create great variables, so fluctuations in your performance are only natural. </p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>It takes more than just a few days to see tangible improvement.</p>
+
+:sprites[SKS/0/] :remote[] :narrator[SKS] :color[#fff] <p>But there must be some trick to this.</p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>As if it'd be so sim—</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...Your firing posture is too stiff. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>This is a common problem for civilian Dolls with a newly installed fire-control core. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Relying too much on data hinders your ability to make full use of your body.</p>
+
+:sprites[SKS/0/] :remote[] :narrator[SKS] :color[#fff] <p>A... AN-94?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A voice suddenly interrupts the Dolls' conversation, making both of them jump.</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>You don't have to be so loud. I can hear you just fine.</p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>Uh, no, sorry. She's just a bit surprised. </p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>You've never talked to us before.</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...Tiss, I've been meaning to tell you since our last training session. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>When you were operating on your own, you were too engrossed in your surroundings. You wanted to keep an eye on every direction. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Your attention ended up being stretched too thin, and your distraction was easy to exploit. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>If you don't want to get taken out like that again, you'll have to get rid of that habit.</p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>...I see.</p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK-47] :color[#fff] <p>...</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>...What is it, AK-47?</p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK-47] :color[#fff] <p>Nothing, it's just a little unexpected. </p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK-47] :color[#fff] <p>You're suddenly being so nice to us. What's gotten into you?</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>It's just a small favor. Giving you such feedback won't bring you much closer to my level. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...Besides, it'd make me feel better if I can be of some help.</p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK-47] :color[#fff] <p>Feel better?</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>...It's nothing. </p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>It's just that I now understand how it feels to be defeated.</p>
+
+:sprites[SKS/0/] :remote[] :narrator[SKS] :color[#fff] <p>Defeated? You? Really?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SKS's face is the very image of shock.</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...There will always be someone better than you.</p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK-47] :color[#fff] <p>...Are you talking about AK-15? You've been training with her for a while.</p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>I see. Well, then it isn't so surprising... </p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>AK-15 and AK-12... Hm, from what I know, they're both insanely powerful.</p>
+
+:sprites[SKS/0/] :remote[] :narrator[SKS] :color[#fff] <p>Are they really that big of a deal...? But powerful as they may be, they still botched a mission, didn't they?</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...What?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 does a double take at that.</p>
+
+:sprites[SKS/0/] :remote[] :narrator[SKS] :color[#fff] <p>You haven't heard? They went on a mission together and ended up getting the target they were meant to protect—</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Now, now, let's stop right there. How about letting us sisters have a private conversation?</p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK-47] :color[#fff] <p>—?! </p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK-47] :color[#fff] <p>AK-12?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Someone abruptly interrupts the discussion. This Doll with closed eyes and a smile who has just entered the training ground is none other than AK-12, the key member of the Wolf Pack.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>A word, AN-94?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Unlike AK-15, this Doll who has just strolled up casually to her isn't of extraordinary stature, nor does she seem particularly intimidating. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But the moment AN-94 first sets eyes on her, she can instinctively tell that there is something dangerous about her.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-shootingrange.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Your results are much better than your records suggest, 94.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...I've been training regularly. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Still, I am nowhere near as good as AK-15.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 turns around and puts away her weapon, then she starts tidying up the slightly messy desk behind her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Now that AK-47 and the others have left, AN-94 is alone on the training ground with AK-12, who still hasn't explained why she wanted to talk.</p>
+
+:se[] /audio/se/AVG_Zipper.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 speculates about AK-12's intentions as she organizes the ammo stores—accumulated spent casings, low-quality cartridges, blanks... She sorted them all out and stacked up all the ammo boxes tidily.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>You're a far cry from what's written in the records, AN-94. </p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Your neural cloud has clearly undergone changes that Shaw didn't see coming. That's no easy feat.</p>
+
+:sprites[AN94/0/|AK12/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>Doctor Shaw didn't see this coming because she doesn't care about me. </p>
+
+:sprites[AN94/0/|AK12/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>I don't think these changes are anything remarkable anyway. I just feel like I should be doing a little more.</p>
+
+:sprites[AN94/0/|AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Why is that?</p>
+
+:sprites[AN94/4/|AK12/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>...Because I have no purpose. </p>
+
+:sprites[AN94/4/|AK12/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>If I don't do something, I can't justify my own existence.</p>
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:sprites[AK12/4/position] :remote[] :narrator[AK-12] :color[#fff] <p>Hahahahahahahahaha.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 bursts into a peal of shrill laughter at AN-94's reply.</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>...Was that funny?</p>
+
+:sprites[AN94/5/|AK12/4/position] :remote[] :narrator[AK-12] :color[#fff] <p>Wasn't it? I thought you were breaking the ice with humor.</p>
+
+:sprites[AN94/2/|AK12/4/position] :remote[] :narrator[AN-94] :color[#fff] <p>...Are you trying to pick a fight?</p>
+
+:sprites[AN94/2/|AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>No way. I just wanted to see if you're really the sort who'd take jibes lying down.</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After cleaning the weapon she has been practicing with and returning it to its original storage place, AN-94 looks up and stares at the wall in front of her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She doesn't want to turn around and look at AK-12... This Doll's very existence is a proclamation that "AN-94 is trash".</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>So... what business do you have with a useless Doll like me?</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>AK-15 and I separated.</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>...What?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 turns around dubiously and stares at AK-12, who looks decidedly flippant.</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>That's no laughing matter.</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK-12] :color[#fff] <p>I'm not joking. AK-15 and I aren't compatible at all. Our differences are so great it put our mission in jeopardy. </p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK-12] :color[#fff] <p>So I've decided to ditch her.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 gazes at AK-12, dumbfounded. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She's been immensely tormented because of AK-15's greatness, yet here stands AK-12, casually telling her that she's ditched AK-15. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And what she doesn't understand is...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...What does this have to do with me?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sitting on the bench with her chin resting in a hand, AK-12 studies AN-94 with great interest. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her usually closed eyes are now open. The faint glow characteristic of the Wolf Eye sends a jolt down AN-94's spine, making her flinch a little.</p>
+
+:sprites[AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>You just said you had no purpose, yeah? </p>
+
+:sprites[AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>Well, here's your chance, 94—I need a partner.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She holds out a hand to AN-94.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>I need you.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Wolf Pack Project is an elite T-Doll research and development scheme initiated by the Bureau of State Security of the Neo-Soviet Union and led by the renowned military tech specialist Samantha Shaw. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Only two ultra high-spec elite T-Dolls were planned for the project, their designations being AK-15 and AK-12. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This two-Doll team was to be deployed on a variety of high-risk and critical missions under the command of Anna Viktorovna Tsoi.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...That was the original plan.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:audio[] /audio/bgm/GF_EV6_90w_pt1.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In an underground passage inside a submarine base.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The dull clanking above ground can be heard faintly even from so far below ground level. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 follows silently behind her teammate and commander and carefully cleans up their tracks.</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK-12] :color[#fff] <p>You do know that we can't handle that Sinner with just the two of us, right?</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Of course I do. </p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I can't attest to the aesthetics of Shaw's creations, but they are definitely the most effective in the Neo-Soviet Union.</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>But it's just a matter of time for Yegor to make his way down here.</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Luckily for us, our backup will join us before he can get here. </p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>We'll still have time to discuss strategies.</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK-12] :color[#fff] <p>Let me put it more plainly, Ange. </p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK-12] :color[#fff] <p>Do you know what we'd need in order to take down the Sinner? </p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK-12] :color[#fff] <p>A team that can pin it down in direct combat and three or more highly skilled blasters. </p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK-12] :color[#fff] <p>The key would be the one leading the assault. I could do that, but what can you do about the very specific things that we don't have? </p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK-12] :color[#fff] <p>Even two more T-Doll squads would be useless against that kind of monstrous mech.</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...I can pin it down.</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK-12] :color[#fff] <p>No, it's too dangerous for you, 94. </p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK-12] :color[#fff] <p>That's not something that a Doll can handle alone.</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>Right...</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>If 94 can't do it, what about AK-15?</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>...Who?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>—?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94's hands twitch as she looks up in shock.</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Your former partner, THE AK-15.</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>AK-15... is here?</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Yep, together with RPK-16, so there's your blaster.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange turns around and looks at her two subordinates.</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>With them in the equation, what are our chances of winning?</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>They jumped from 0% to 1%—rejoice, Ange.</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>...So it went from "utterly impossible" to "worth a try", eh?</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>I envy your optimism. </p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>But it's true. So long as that gorilla stays on her feet, we'll stand a chance of bringing down the Sinner.</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>But... is AK-15 back on the frontline already?</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Thanks to AK-12, I don't know much about what she's been up to in the last two years. </p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>But I hear that she gets along swell with RPK, unlike with a certain someone.</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>They'll be here any minute, so get ready.</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...Right. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>AK-15 isn't one to skim on ammo, so she'll need some spares. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>I'll see if I can find any in the ammo dump we passed by earlier.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a shake of her head, AN-94 turns and leaves hastily.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I'll go and scout out the terrain. </p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Start coming up with a battle plan.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Alright, you're the boss.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-warehouseoff.png
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside the ammunition depot, AN-94 gathers all the 7.62mm cartridges she managed to find.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>There are still some explosives here... </p>
+
+:classes[!fade-in] :sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>They could come in useful later...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...AK-15 is coming. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 stops what she's doing and stands rooted to the spot. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The thought buzzes inside her head incessantly.</p>
+
+:sprites[AN94/3/] :remote[] :narrator[AN-94] :color[#fff] <p>That's great...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is certainly a huge relief. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Powerful support is coming their way in this hour of desperation and despair, bringing them a sliver of hope. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Ange has said, AK-15's arrival makes their plan worth a try.</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15... was AK-12's original partner. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They went their separate ways because of irreconcilable differences, but that was a long time ago. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>If AK-15 is willing to put aside her disagreements with AK-12, then... will AK-12...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>Does 12... need a stronger partner after all...?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...What she cannot do, AK-15 can. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the end, she is still just a substitute. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Turns out the one who claimed to need AN-94 is still going to—</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>AN-94.</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>1-12? W-why are you here?!</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>If we're to bring down the Sinner, ammo alone won't do. </p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>We'll need a large amount of explosives, so I've come to take a look... You've already gathered them? </p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>I really shouldn't be surprised. You're always so thoughtful and attentive.</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>Yes... I thought we might have use for them.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 takes in AN-94's awkward unease and walks up to her with a smile.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>I've never considered you a substitute for anyone. </p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>It's my problem that I don't gel with the gorilla, but you're a fantastic partner.</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>...! </p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>I... How do you...</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>How long have we been partners now?</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>...It has almost been two years since Shaw disappeared.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 pats AN-94 on the back warmly.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>You don't have to keep thinking about how to beat her. It's stupid to compare muscles with a gorilla like that. </p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>You are you. You are AN-94, and you have your own strengths. </p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>You must be yourself, and not another AK-15.</p>
+
+:sprites[AN94/5/|AK12/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>Strengths? ...Do I have any?</p>
+
+:sprites[AN94/5/|AK12/4/position] :remote[] :narrator[AK-12] :color[#fff] <p>AK-15 wouldn't have thought to gather the explosives even she spent a whole day in here.</p>
+
+:sprites[AN94/5/|AK12/4/position] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>My partner will only be you, AN-94. You are you.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 says cheerfully as she makes for the door.</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>They're almost here so Ange asked me to go collect them. Get everything ready and go back to her...</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Partner. ♪</p>
+
+:se[] /audio/se/AVG_BaseDoor_Close.m4a
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>... </p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>Got it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12's plan is absolutely insane. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even with AK-15's exceptional strength on their side, the chances of success are still extremely minimal. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In other words... the challenge they're facing this time is incredibly difficult.</p>
+
+:classes[!fade-in] :sprites[RPK16/2/] :remote[] :narrator[RPK-16] :color[#fff] <p>What's on your mind, 94?</p>
+
+:sprites[AN94/5/|RPK16/2/] :remote[] :narrator[AN-94] :color[#fff] <p>Huh...?! </p>
+
+:sprites[AN94/5/|RPK16/2/] :remote[] :narrator[AN-94] :color[#fff] <p>Oh... Nothing, I'm just familiarizing myself with the plan.</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>Yeah, AK-12 is asking for the impossible, isn't she? </p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>Even if we pull it off, we'll most probably still be wiped out.</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>That would already be quite ideal. </p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>I'm worried that we won't even succeed. Right now, we're about to face...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...An enemy even more powerful than AK-15.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 looks at AK-12, who is standing with her back towards her, and clenches her fists.</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>...I've been snarking AK-12 the whole time, but I've got to admit that this is the only feasible solution. </p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>Besides, the deciding factor of our success or failure isn't actually AK-15.</p>
+
+:sprites[AN94/5/|RPK16/0/] :remote[] :narrator[AN-94] :color[#fff] <p>What?</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>15's job is just to pin the Sinner down. </p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>It doesn't matter if she can last five seconds or ten, the result will still be the same. </p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>The key to taking out the Sinner for good... is you.</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[AN-94] :color[#fff] <p>Me...?</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>In AK-12's eyes, you're better than AK-15... More outstanding than AK-15, even. </p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>Before the moment of truth, you must protect AK-12, our chief assaulter. </p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>Whether she can deliver the killing blow... depends entirely on how much strength you can help her preserve.</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+
+:sprites[AN94/5/|RPK16/6/] :remote[] :narrator[RPK-16] :color[#fff] <p>She trusts you a great deal, 94.</p>
+
+:sprites[AN94/5/|RPK16/6/] :remote[] :narrator[AN-94] :color[#fff] <p>12...</p>
+
+:sprites[AN94/5/|RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>Oh, by the way, before we set off, let me look upon your face one last time.</p>
+
+:sprites[AN94/5/|RPK16/5/] :remote[] :narrator[AN-94] :color[#fff] <p>...?</p>
+
+:sprites[RPK16/6/] :remote[] :narrator[RPK-16] :color[#fff] <p>Hm, now I'm brimming with motivation. </p>
+
+:sprites[RPK16/6/] :remote[] :narrator[RPK-16] :color[#fff] <p>Let's do our best together.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>The target is within visual range.</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...Understood. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Ready for the assault.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Looking at AK-12's back, AN-94 exhales slowly and walks up to her side. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...RPK-16 was right. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She shouldn't get hung up... on how to be AK-15. For both AK-15 and AK-12, she should focus on being AN-94.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There are things that AK-15 can do, just as there are things that AN-94 can do. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She isn't anyone else... She is AN-94.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>(Exhales)</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 comes out of her meditation and raises her head. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...That's not enough.</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>What's not enough?</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>15? ...What's that you're holding?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>An explosive rivet—a part of a Stasi anti-armor weapon. </p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>The launcher is a write-off, leaving only the ammo, but it can still be useful.</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>What were you talking about that's not enough?</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...Did I say that out loud?</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>Yes.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 closes her eyes. In the darkness behind her eyelids, she can almost see the awe-inspiring back again. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 has dragged her out of the abyss and given her salvation. She told her, "You are needed." </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 is undoubtedly a light that has shone upon her... And now it is her turn to repay her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As AK-12 has been telling her all along—she is AN-94.</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...It's not enough that I just walk out from your shadow, AK-15.</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>The challenge we're facing right now is even more trying than what we went through in the submarine base. </p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>If we are to overcome it, we must each do our part to the best of our ability. </p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>I will no longer ask myself, "What would AK-15 or AK-12 do?" </p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...Instead, I'll ask, "What can AN-94 do at a time like this?"</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>...The Commander is summoning us.</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...Let's go.</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 slowly rises and picks up her weapon. She turns and looks through the door. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...This time, she will be standing at the forefront, in the lead.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

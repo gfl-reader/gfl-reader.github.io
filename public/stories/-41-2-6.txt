@@ -1,0 +1,612 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ro635mod/pic_RO635Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-9\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-9/BOSS-9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/nytoisomer/Nyto_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-7\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-7/BOSS-7.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Danger.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/树林.png\", \"/images/background/black.png\", \"/images/background/2020summerbattle1.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/2020summerbattle2.png\", \"/images/background/bg-wildbattle.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/bgm/GF_EV9_Battle1.m4a\", \"/images/background/17xh-butterflyfactory.png\", \"/audio/se/Explode.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/树林.png
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The cannon roars, and the base that was an empty shell to begin with is consumed by flames in the blink of an eye.</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>RO! Do you read me?!</p>
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Get...out...base...!</span></p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>What did you say? </p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>I can't hear you!</p>
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Get...out...base...catch...Gager...</span> </p>
+
+:sprites[RO635Mod/0/通讯框] :remote[RO635Mod/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Will...find...you...!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP-II and Architect have long since fled to a safe area. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While they don't know the reason why, Gager has not made any more announcements after the first one. They easily broke through the encirclement around them and escaped the base. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...And that is why the sight before them defies explanation. They know Gager isn't bluffing, but they have no idea why she's still shooting.</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>...Dammit!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP-II starts running towards the source of the explosions. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Architect, on the other hand, suddenly stops and looks into the distance.</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Why did you stop?! </p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>You want me to scrap you?!</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>You Griffin Dolls really are very dumb. Unfortunately, time flies when you're having fun. Bye bye, little doggo.</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Huh?!</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Architect suddenly flees into another room. Just as SOP-II is about to give chase, a Jupiter cannon shell turns the passage ahead into rubble.</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Ack!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The shockwave from the blast throws SOP-II into a wall. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She hurriedly scrambles to her feet, but the way ahead is now a sea of flames.</p>
+
+:sprites[AR15Mod/0/通讯框] :remote[AR15Mod/0] :narrator[ST AR-15] :color[#fff] <p><span style="color: #00CCFF">SOP-II, do you read me?</span> </p>
+
+:sprites[AR15Mod/0/通讯框] :remote[AR15Mod/0] :narrator[ST AR-15] :color[#fff] <p><span style="color: #00CCFF">We're approaching your position now. What's the situation? Are you engaged with S.F.?!</span></p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>15! </p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Gager's in the base! </p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>She has control over the Jupiter Cannons! Comms with RO are breaking up and Architect just made a run for it!</p>
+
+:sprites[NytoIsomer/7/通讯框] :remote[NytoIsomer/7] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">...Well, this is a surprise.</span> </p>
+
+:sprites[NytoIsomer/7/通讯框] :remote[NytoIsomer/7] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">And we only just left the team for a little while.</span> </p>
+
+:sprites[NytoIsomer/7/通讯框] :remote[NytoIsomer/7] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">What on earth happened for things to have gone so ugly?</span></p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>R-RO's still deep inside the base! </p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>A Jupiter cannon shot hit her position! We need to find her!</p>
+
+:sprites[NytoIsomer/7/通讯框] :remote[NytoIsomer/7] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">Actually...</span> </p>
+
+:sprites[NytoIsomer/7/通讯框] :remote[NytoIsomer/7] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">I don't think we need to worry about that anymore.</span></p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Huh?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before Dandelion can finish, a sooty figure emerges from the smoke amidst a sea of flames.</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>(Coughs)</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>RO!</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Sorry I'm late. </p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Are 15 and Dandelion back?</p>
+
+:sprites[AR15Mod/0/通讯框] :remote[AR15Mod/0] :narrator[ST AR-15] :color[#fff] <p><span style="color: #00CCFF">Yeah, we just arrived.</span></p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>What about Architect?</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>She...she just escaped...</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Gager must have covered for her. </p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>We'll continue the pursuit outside; they're just two Dolls, they can't have gotten far.</p>
+
+:sprites[AR15Mod/0/通讯框] :remote[AR15Mod/0] :narrator[ST AR-15] :color[#fff] <p><span style="color: #00CCFF">The only threat to us are those Jupiter Cannons. Can you deal with them remotely, Dandelion?</span></p>
+
+:sprites[NytoIsomer/7/通讯框] :remote[NytoIsomer/7] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">The way you boss people around is getting more and more like her.</span></p>
+
+:sprites[AR15Mod/0/通讯框] :remote[AR15Mod/0] :narrator[ST AR-15] :color[#fff] <p><span style="color: #00CCFF">Yes or no?</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[NytoIsomer/7/通讯框] :remote[NytoIsomer/7] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">Yes, yes, I am delighted to be of service.</span></p>
+
+:background[] :classes[!night] /images/background/17xh-butterflyfactory.png
+
+:audio[] /audio/bgm/GF_EV9_Battle1.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amidst the flames.</p>
+
+:classes[!fade-in] :sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Who~ killed Cock Robin? </p>
+
+:classes[!fade-in] :sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>I~ killed Cock Robin. </p>
+
+:classes[!fade-in] :sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>With my shot and shell! ♪</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Ahhhh, home sweet home. My backup weapon is in the storage locker right where I left it. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>I haven't fought for so long; I wonder if I've gotten rusty.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Step.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amidst the crackling of the flames... </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A familiar figure steps out of a blind spot.</p>
+
+:background[] :classes[!night] /images/background/2020summerbattle2.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>...Architect.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Hey, it's been a while.</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>Architect...! </p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>I finally found you! </p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>We still have time! There's no way that lot from Griffin would try to force their way through the flames! </p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>If we can get away from here, we—</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Hold it, hold it~</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Goodness, we haven't met in so long and you get all panicky on me. How unsightly.</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>Architect...?</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>You just said you wanted me to go with you, right? </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Honestly...you've gotten the situation completely wrong, dear Lady Knight.</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>Me? Gotten things wrong? </p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>...I created an opportunity for you to escape, and you managed to free yourself from those Dolls. </p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>Why are you playing the fool at a time like this?</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Huh? Me? Playing the fool? </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Good grief... It seems you still don't understand what I'm trying to say. </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Gager, I am here on a Griffin mission. </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>And I only came to you alone because the others were an annoyance. </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Do you understand what I'm saying?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gager stiffens.</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>That's right. </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Enough of that "take me away" nonsense. </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>I'm the one on the hunt, Lady Knight. </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>The Big Bad Wolf's coming for Little Red Riding Hood, muahaha!</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>...What are you talking about?</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>(Sighs) You're the same as ever. Not a single reaction to my painstakingly-crafted jokes.</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>J-Joke? </p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>Quit messing with me... This is no time for jokes, we need to hurry and—</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Gager, come to Griffin. I'm serious.</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>...What did you say?</p>
+
+:background[] :classes[!night] /images/background/2020summerbattle1.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Architect's words are casual, yet forceful, and Gager's reply is one of disbelief. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The flames crackle every now and then and the heat feels like it's going to melt their epidermal layers. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The silence is terrifying.</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Don't you get it? </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>What I'm saying is that S.F. is FINISHED. Come live with me. </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>I wouldn't give a damn about anyone else, but because of you, I've come all the way to these crumbling ruins and risked my butt to find you. </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Come back with me. Griffin's a pretty nice place, you know?</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>...You brought those Griffin people here and there to avoid my ambushes, just so you could do this? </p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>Because you've completely renounced Sangvis Ferri?</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Please, darling. Those traps of yours were pretty rubbish, you know? </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Even the kitties at the base gate could bushwhack people better than that. </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>I honestly don't understand why you're so dead set on serving S.F. </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Do you have some kind of weird fetish like Agent? </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Thing is, that midget Mastermind isn't around anymore. </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Compared to them, don't you think I came out ahead? </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>I mean, you can crawl around in the dirt all you want, but it won't turn out well for you, you know?</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>Who do you...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gager's hands tremble as her neural cloud blazes with anger. The fire within her burns even brighter than the actual flames. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh—! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She points her weapon at Architect.</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>Who do you think I did all this for?!</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>W-Wait a minute... No need to get mad! I've got your best interests at heart!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gager's wrath is something that Architect did not anticipate.</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>I'm just telling the truth, okay? </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>I mean, I've got a pretty cushy life at Griffin, so why do I have to go back to S.F. where there's nothing? </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Kind of unfair, don't you think?</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>Shut UP! </p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>You TRAITOR!</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>...What are you doing? </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Why are you pointing your weapon at me? </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Listen to me, don't be so stubborn, Lady Knight. </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Things being what they are now, your chivalry is only going to land you in a really bad place, you know? </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>I mean, does anyone even care about stuffy old chivalry in this day and age...? Wait, seriously?</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>I told you...to shut UP.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom—! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gager's shots blast the location where Architect was standing, but the latter easily dodges them.</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Whoa, you're serious!</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gager's eyes blaze up, as though she's going to shoot fire from them.</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>I'm taking you with me...even if I have to drag you along kicking and screaming!</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Oh, come ON... Give me a break... </p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>It's been so long, why haven't you changed in the least?</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>As I've told you a long time ago... </p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>You talk too much.</p>
+
+:sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Good grief... You want me to fight you, eh?</p>
+
+:sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>Just...behave!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Sadly, I...refuse! </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Come guns! Come flames! </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Let's dance, my fair Lady Knight!</p>
+
+:background[] :classes[!night] /images/background/17xh-butterflyfactory.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[!fade-in] :sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>...I actually lost. </p>
+
+:classes[!fade-in] :sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>You've become really strong.</p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>...Dammit.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Feel better now?</p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>You did that on purpose, didn't you?</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Nonono, I really am that weak. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>I should actually be thanking my lucky stars that you didn't blast a hole through me.</p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>Don't think I can't tell. You're lying to me again.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>It's true! I lost fair and square! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Still, that was a good fight. It's been a while since I last got a proper workout.</p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>In that case, you should leave with me. After that, you can do anything you want.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Look, I understand what you're thinking, I really do. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>The truth is, I'm actually very happy, because you never gave up on me even until now. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>However, let's say I leave with you. What are we going to do after that?</p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>After that...there'll be a way.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Rather than chasing my shadow... </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>You should think more about your future. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>My neural cloud was half-baked from the start, and I kinda like how things are for me right now. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>But you're different. Sangvis Ferri is finished, so you don't need to chain yourself up with duty and obligation. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Do you at least understand what I'm trying to say when I put it that way?</p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>...I don't get it.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Hm?</p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>I don't understand you at all! </p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>I never have! </p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>We're Sangvis Ferri! We were created to follow orders!</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Sangvis Dolls were made for revenge, so we never had true freedom. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>But there must be some reason for us to exist beyond that. We don't need to bear someone else's hatred. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Everything is over. Nobody can order us around now.</p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>If I don't have new orders, then I'll continue carrying out my old ones. </p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>My orders are to ensure your safety. </p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>I've failed again and again, but as long as I still exist, I need to obey this order. </p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>So why won't you let me do that when you're right in front of me?!</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>But that's exactly why I can't let you carry out that order. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>If you don't realize you need to change, then there'd be no point even if I left with you.</p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>...</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>The Griffin Dolls will soon be here. Will you not change your mind and come with me?</p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>Griffin will always be our enemy. I can't forgive them.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Welp, I've said my piece. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Think on it and just get out of here for now. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Don't worry, I'll wait for you. We have all the time in the world.</p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>I...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Don't worry. We'll meet again.</p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sudden rain puts out the dying flames. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is at this moment that the AR Team once again set foot into the ruined base.</p>
+
+:classes[!fade-in] :sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...What a bleak sight. </p>
+
+:classes[!fade-in] :sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>So this is how Sangvis Ferri ends.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Oi, you don't mince words, do you?</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Dandelion, we've found Architect.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Gager has already fled far away. Want to go after her?</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>No need for that. It's getting dark and we need to get back to base.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>"We'll just confirm her general location and let Svarog do the rest." </p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Is that what you're thinking?</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>We've completed our main task. I've found a lot of information about M16 in S.F.'s main command systems.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>How exciting. I can't wait to get back to base.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Can we go back? </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Awesome! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>I am SO tired!</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Hey! </p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>You ran away from me, eh? </p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>I can't let that slide! </p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>I'm going to rip your legs off right now to prevent it from happening again!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SNAP!</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Aaahhhh! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Give me back my legs!</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Well, you made SOP-II mad, looks like you're pretty much done for at this point. </p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>If you don't confess what you did just now, I'm guessing her next move will be to chop your head off.</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>(Enthusiastic cackle)</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Eeeeeeep! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>I didn't try to escape! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>That...that was an accident! It just so happened that a shell fell between me and SOP-II! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>I even fought Gager to try and capture her! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>I mean, look at me, I'm covered in wounds here!</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>But you lost. </p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>And Gager got away.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Haha. Well, how could a princess beat a knight?</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Still, I can't believe she didn't just drag you away... </p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Doesn't that make everything she did before totally meaningless?</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>You really think so? </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>I think it's a lot more meaningful than what she started out doing. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Uh, could you give me back my legs now? </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>I would really appreciate that.</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>... </p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>You must have told her something, right? </p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Otherwise, I doubt she would have given up that easily, given the personality of most Sangvis Dolls.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>... </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>How shall I put this? </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>My aims and hers are completely different, and we're doing different things. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>But as long as we're both alive, we'll be able to meet again someday, and work hard towards the same goal again. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>But if she's only concerned about carrying out her orders... </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Then I'd rather she not be with me.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...Humph. </p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>You talk as if Sangvis Dolls had a sense of camaraderie.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>I mean, you Griffin Dolls are all made to order. Unlike you, the bonds between us Sangvis Dolls are a lot more genuine. </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Uh...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Architect realizes that she has said the wrong thing. She nervously looks up and finds the three Griffin Dolls staring down at her with cold eyes.</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>I think it's about time we headed back to base. The chopper's going to land outside the Sangvis base. ETA is around 3 minutes.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Got it. We'd better move, then.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Uh... Would you mind returning my legs before you head out?</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>What should we do, leader?</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>After we leave the base, dump her legs in the first grass patch that you see.</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Sure thing!</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Whaaaaaat?! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>You're not going to leave me here, are you?!</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Well, the mission's over. </p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>She can't even beat Gager, so she'll just be deadweight. Might as well just dump her here.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>H-Hold on! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>How are you going to explain this to the Commander when you get back?!</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>It'll be fine. I'll tell the Commander of your heroic sacrifice where you were blasted into sightless atoms.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Don't go! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Are you really going to abandon me?! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>I mean, you were starting to trust me, right? </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Eh? Come back! Someone, please bring me back to Griffin! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Architect] :color[#fff] <p>Gager! Help meeeeeeee—!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And so, the Griffin Dolls leave the base while ignoring Architect's mournful cries.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Is it really okay to leave her there?</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>She and Gager are in the same sector. When Svarog's people come by later, they'll pick her up too.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>How cruel. She'll be crying there for a long time, won't she? </p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>What got you so mad all of a sudden?</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Even if we're Dolls, our feelings aren't manufactured. </p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Every moment of our memories is a precious to us. </p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>These feelings are real beyond any shadow of a doubt. </p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Our memories and feelings have forged us into what we are now. </p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>So what Architect said was especially infuriating.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO looks at the other two Dolls of the AR Team, who both give her approving looks.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>It's just as the Commander said, you really are very much like Lunasia.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Don't act like such a know-it-all. You haven't completely earned our trust yet.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>I know that, and someday, you will trust me too. </p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Alright, there's nothing left here, you've got what you wanted, so you can count the mission as accomplished. </p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>The chopper's here, so let's go back.</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Woohoo! </p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>We need to hurry back so the Commander can praise us!</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>I hope we won't have to check corpses again. </p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Honestly, it does no good to the body or the mind. </p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Speaking of which, stop waving Architect's legs around like that. Throw them away, it's super gross.</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Okay! </p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Heave...ho! </p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Wow, they went really far!</p>
+
+:classes[blank] :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank !fade-in] :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>...We'll eventually meet again. </p>
+
+:classes[blank !fade-in] :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p> Someday. </p>
+
+:classes[blank !fade-in] :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>When will you return?</p>

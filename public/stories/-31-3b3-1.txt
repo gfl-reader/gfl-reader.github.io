@@ -1,0 +1,152 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak12/pic_AK12.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ak12/AK12_angry.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4a1mod/pic_M4A1Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/m4a1mod/M4A1Mod_悲伤.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-2\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-2/Excutioner.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-3\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-3/Hunter.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/MachineGunBurst.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/audio/se/Runstep.m4a\", \"/audio/bgm/BGM_Boss.m4a\", \"/audio/bgm/bossbattle_loop.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/bg-theatre.png\", \"/audio/se/Explode.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/bg-theatre.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pushing open the door reveals a dark and empty theater stage.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The debris all over the ground, the bullet holes scattered across the room, and the pungent smell of burnt flesh all indicate that a ferocious battle took place here not long ago.</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Looks like we're alone.</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>But this is where they last communicated with us. Where have they gone...?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh!</p>
+
+:sprites[M4A1Mod/3/shake] :remote[] :narrator[M4A1] :color[#fff] <p>It's...Sangvis Ferri! You're from back then...</p>
+
+:audio[] /audio/bgm/BGM_Boss.m4a
+
+:sprites[BOSS-2/0/] :remote[] :narrator[Executioner] :color[#fff] <p>It's been a long time, ditzy young lady. Have you missed me?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Executioner dashes at them from behind with her long blade, but M4 blocks her attack with her weapon case.</p>
+
+:se[] /audio/se/MachineGunBurst.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before M4 can reply, a swift and accurate burst of bullets forces Executioner to take evasive maneuvers.</p>
+
+:se[] /audio/se/MachineGunBurst.m4a
+
+:sprites[AK12/2/] :remote[] :narrator[AK-12] :color[#fff] <p>Stay back, M4! Leave this to...whoa!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clash!</p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[Hunter] :color[#fff] <p>An unfamiliar Griffin Doll. What interesting prey. </p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[Hunter] :color[#fff] <p>However, Executioner said she wanted to take M4A1's head as a souvenir...</p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[Hunter] :color[#fff] <p>...So you mustn't get in the way.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A large amount of Sangvis units come swarming into the theater and start launching a fierce attack under the coordination of the two Sangvis ringleaders.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4A1 and AK-12, now separated from each other, have to fight alone on opposite ends of the auditorium.</p>
+
+:sprites[BOSS-2/0/] :remote[] :narrator[Executioner] :color[#fff] <p>Hahahahaha, you've grown a lot stronger, but so have I! </p>
+
+:sprites[BOSS-2/0/] :remote[] :narrator[Executioner] :color[#fff] <p>It's been a while since I last fought such an exhilirating battle!</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p><span style="color: #A9A9A9">I expected this, but their numbers are far greater than I imagined...</span></p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p><span style="color: #A9A9A9">If we don't take out the ringleaders soon, we're going to waste a lot of time here...</span></p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[Clear Voice] :color[#fff] <p>There's a hidden passage in this theater that leads where everyone is trying to get to.</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Do you know where it is?</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[Clear Voice] :color[#fff] <p>One of the floorboards in the backstage area is hollow.</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>But if I go in blindly, I could run into even more S.F. and white units...</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>And AK-12 is...</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[Clear Voice] :color[#fff] <p>You'll have to go around the Sangvis units. As for the white ones, I can handle them no matter how many of them there are.</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[Clear Voice] :color[#fff] <p>If you want to help your partner, you'll have to trust me. You should also have some faith in your friend.</p>
+
+:sprites[M4A1Mod/3/] :remote[] :narrator[M4A1] :color[#fff] <p>Then...AK-12!</p>
+
+:sprites[AK12/2/] :remote[] :narrator[AK-12] :color[#fff] <p>...!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The moment their eyes meet, Executioner's and Hunter's attacks force them apart and send them running again.</p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[Hunter] :color[#fff] <p>As if we'd let you join forces.</p>
+
+:sprites[BOSS-2/0/] :remote[] :narrator[Executioner] :color[#fff] <p>Why are you running? Fight me fair and square, M4A1!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Backed to the edge of the auditorium, M4A1 stops and turns around. Executioner flashes her a genuine smile.</p>
+
+:sprites[BOSS-2/0/] :remote[] :narrator[Executioner] :color[#fff] <p>That's it! Let's fight until one of us drops dead!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[M4A1Mod/3/] :remote[] :narrator[M4A1] :color[#fff] <p>Do it!</p>
+
+:sprites[BOSS-2/0/] :remote[] :narrator[Executioner] :color[#fff] <p>Huh?</p>
+
+:audio[] /audio/bgm/bossbattle_loop.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A massive explosion goes off.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Sangvis forces are blown up into pieces, their debris falling all around like unseasonal snow. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The explosion has blasted a large hole on half of the theater wall, dust and rubble come crashing down onto the stage like a landslide.</p>
+
+:sprites[BOSS-2/0/] :remote[] :narrator[Executioner] :color[#fff] <p>Cough cough...! That...was a bomb? When...</p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[Hunter] :color[#fff] <p>Watch out, Executioner!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The explosion has thrown Executioner onto the stage. The last image she sees is M4 lifting her weapon case and aiming at her.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a deafening boom, Executioner is reduced to ashes along with the stage.</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>That was trickier than I expected...</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Good thing we anticipated the possibility of walking into an ambush and rigged a bomb outside beforehand.</p>
+
+:se[] /audio/se/Runstep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beneath the decimated stage, M4 finds the entrance to the secret passage and runs up to it.</p>
+
+:sprites[M4A1Mod/3/] :remote[] :narrator[M4A1] :color[#fff] <p>I'm leaving things here to you!</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Go, M4!</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>No matter what you want to do, do it!</p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[Hunter] :color[#fff] <p>You think we'll let you have your way?!</p>
+
+:se[] /audio/se/MachineGunBurst.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A heavily-wounded Hunter aims her gun at M4's back, but AK-12 shoots her weapon out of her hands.</p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[Hunter] :color[#fff] <p>Ugh! </p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[Hunter] :color[#fff] <p>You Griffin bastards...!</p>
+
+:sprites[AK12/2/] :remote[] :narrator[AK-12] :color[#fff] <p>Sangvis Manufacture Model SP721, "Hunter", isn't it? </p>
+
+:sprites[AK12/2/] :remote[] :narrator[AK-12] :color[#fff] <p>Actually...I'm not with Griffin. </p>
+
+:sprites[AK12/2/] :remote[] :narrator[AK-12] :color[#fff] <p>And just like your friend, you will soon pay the price for your ignorance.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

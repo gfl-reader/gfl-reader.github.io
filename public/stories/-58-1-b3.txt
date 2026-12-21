@@ -1,0 +1,688 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Pan\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-pan/NPC-Reynard_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"28\", \"url\": \"/images/npc-ange/NPC-ange_student_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"29\", \"url\": \"/images/npc-ange/NPC-ange_student_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"23\", \"url\": \"/images/npc-ange/NPC-ange_student_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"24\", \"url\": \"/images/npc-ange/NPC-ange_student_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"30\", \"url\": \"/images/npc-ange/NPC-ange_student_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"31\", \"url\": \"/images/npc-ange/NPC-ange_student_8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Alexander\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-alexander/NPC-Reynard_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Wiktor\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-wiktor/NPC-Reynard_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Pamzan\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SVT38\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/svt38/pic_SVT38.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"KS23\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ks23/pic_KS23.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/images/background/2022winter_redareab.png\", \"/audio/bgm/GF_2022_Summer_Battle_3.m4a\", \"/audio/bgm/BGM_23S_War_Sacrifice.m4a\", \"/audio/se/AVG_Power_Down.m4a\", \"/audio/se/Explode.m4a\", \"/images/background/2023slow_destroyportrait_b.png\", \"/images/background/17xh-networld.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_20Winter_Burnfire_Loop.m4a\", \"/audio/bgm/2023_springact_tower_battle.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/images/background/2023slow_destroyportrait_c.png\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/images/background/2023slow_destroyportrait_a.png\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/images/background/bg-burncity.png\", \"/images/background/cg4n.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Explosion.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/audio/bgm/BGM_23SF_zonghe_1.m4a\", \"/audio/bgm/GF_21winter_avg_betray.m4a\", \"/audio/se/AVG_21Winter_Error.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-burncity.png
+
+:audio[] /audio/bgm/2023_springact_tower_battle.m4a
+
+:se[] /audio/se/Battlefield.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>3rd Platoon temporary command post, outer rim of the Red Zone. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's impossible to make out anyone within view; the ceaseless sound of barrages is the only proof that the battle is still ongoing. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The wrecks of three destroyed transport vehicles within the crater are producing thick clouds of black smoke.</p>
+
+:classes[!fade-in] :sprites[NPC-Pan/0/position] :remote[] :narrator[Pan  Squad 2 Leader] :color[#fff] <p>We actually intercepted the American troops?! With our pretty much non-existent experience?! </p>
+
+:classes[!fade-in] :sprites[NPC-Pan/0/position] :remote[] :narrator[Pan  Squad 2 Leader] :color[#fff] <p>I've got to write a ballad to commemorate this!</p>
+
+:sprites[NPC-Ange/28/] :remote[] :narrator[Anna] :color[#fff] <p>Fighting isn't that hard. I'll teach you little by little later on.</p>
+
+:sprites[NPC-Pan/0/position] :remote[] :narrator[Pan  Squad 2 Leader] :color[#fff] <p>You're awesome, ma'am! From now on, I'll do whatever you say!</p>
+
+:sprites[NPC-Ange/28/] :remote[] :narrator[Anna] :color[#fff] <p>Rest up for five minutes while we wait for further directives.</p>
+
+:sprites[NPC-Pan/0/position] :remote[] :narrator[Pan  Squad 2 Leader] :color[#fff] <p>Yes, ma'am!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh! Whoosh! Whoosh! Several objects whizz past above them towards 3rd Platoon's battle position.</p>
+
+:se[] /audio/se/AVG_Explosion.m4a
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">Get down!!!</span></p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna pulls Alexander, who is the closest to her, down to the ground. Then, a powerful shockwave sends her rolling almost immediately.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The world brightens and darkens. Dirt mixed with green crystal fragments smelling of rust and decay is sprinkled all over her head and body. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Someone seems to be shouting something. Anna glimpses a familiar figure, then darkness claims her...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_destroyportrait_c.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Command College. </p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Many portraits of renowned figures are hanging on the wall in the fourth floor corridor. </p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The fifth from the right is a female scientist—Martha Meitner, who "gained international fame for her groundbreaking achievements in Relic technology research.”</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On this quiet afternoon, Anna hears the hiss of a spray paint can as she walks down the corridor.</p>
+
+:sprites[NPC-Ange/23/] :remote[] :narrator[Anna] :color[#fff] <p>Hm?</p>
+
+:sprites[/0/] :remote[] :narrator[Tall Male Student] :color[#fff] <p>amerikosi have no place in our school!</p>
+
+:sprites[/0/] :remote[] :narrator[Small Male Student] :color[#fff] <p>Get the hell out of the NSU, pindosi!</p>
+
+:audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
+
+:sprites[NPC-Ange/24/] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">What are you doing?!</span></p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna runs up to the two cadets and shoves them angrily aside. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha's face on the portrait is now a smear of black, and profanities are scrawled above her head.</p>
+
+:sprites[NPC-Ange/24/] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">You assholes!!!</span></p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna punches one of them right in the face. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The cadet freezes in shock for a second, then he returns the blow, and the three of them are locked in an all-out brawl.</p>
+
+:se[] /audio/se/AVG_Combat_Hits.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna takes a few blows before unleashing a flurry of punches on the two cadets, making them cower and back away. She glares at them with blazing eyes.</p>
+
+:sprites[/0/] :remote[] :narrator[Tall Male Student] :color[#fff] <p>You assault your fellow cadets over a portrait of some pindosi bitch?!</p>
+
+:sprites[NPC-Ange/23/] :remote[] :narrator[Anna] :color[#fff] <p>Ha. And you take your anger out on a portrait just because you don't have the balls to fight on the battlefield?</p>
+
+:sprites[/0/] :remote[] :narrator[Tall Male Student] :color[#fff] <p>Херня! I'm gonna go out there and kill her right now!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The cadet suddenly spots a figure in his peripheral vision. He looks up.</p>
+
+:sprites[/0/] :remote[] :narrator[Small Male Student] :color[#fff] <p>I-I-Instructor Ra-Ramzan?!</p>
+
+:sprites[/0/] :remote[] :narrator[Tall Male Student] :color[#fff] <p>Run! That's her brother!</p>
+
+:sprites[/0/] :remote[] :narrator[Small Male Student] :color[#fff] <p>...</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two cadets sprint down the corridor and disappear like the wind. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan is standing silently at the end of the corridor, his eyes dark and flat.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_destroyportrait_a.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna spits out a gob of blood angrily and dusts herself off. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The tall, straight-backed instructor finally walks up to her.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>You saw the whole thing, then?</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>I've got to say, you fight like a gorilla drunk on vodka.</p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>Ha, well, sorry for embarrassing you, Combat Instructor.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna turns to leave.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_destroyportrait_b.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Stop right there.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna keeps walking without looking at Ramzan.</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p><span style="font-size: 1.0em">Anna Viktorovna Tsoi!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>What, are you going to give a personal demonstration on how to fight properly because I was so bad, Instructor? Right here?</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Take the portrait down. Martha Meitner's.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna whirls around.</p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>Ramzan, are you human?!</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>I'm a Soviet, without a doubt. </p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>What about you?</p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>What kind of Soviet? The kind that cower in the safety of this school and can only gloat by defacing portraits?</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>She is an American researcher of Relic tech. What is your nationality?</p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>I don't need to prove anything to you.</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>You need to prove it to yourself. </p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Take it down, or... take that off.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan points first at the portrait, then at Anna's cadet armband.</p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>You have no right!</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>I will never let someone who doesn't know which side they're on go on the battlefield.</p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>You're the one who doesn't know!</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Are you taking it down or not?</p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>...You just don't want me out there.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan gazes at Anna coldly.</p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>Are you scared that I'd outrank you one day? </p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>You've always been like this. Back in Beslan—</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>How dare you bring up Beslan?! </p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>My brother is dead, but you live. </p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Anna Tsoi, why wasn't it you who died that day?!</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>...!!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Heartbeat.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-burncity.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:classes[!memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna can feel herself being dragged along. Her head is spinning as if she had downed a whole bottle of vodka.</p>
+
+:audio[] /audio/bgm/BGM_23S_War_Sacrifice.m4a
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p><span style="font-size: 1.0em">Ma'am? Ma'am!</span></p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Are you... trying to shake me to death...? Promotion?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna's ears keep buzzing. She retches twice, but nothing comes out.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alexander rolls his eyes and lets go of Anna. He offers her a transparent pack labeled "glucose".</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Drink this.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna takes the pack, tears it open at the slit, and starts taking small sips from it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The survivors of 3rd Platoon are either lying prone or sitting upright. A medical Doll is tending to their injuries.</p>
+
+:se[] /audio/se/AVG_Camera_Focus.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Wiktor is sitting back-to-back with another soldier and fiddling with the communicator in his hands.</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Captain Ramzan got here and mounted a rescue with a Doll force. </p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Look at that pretty medic Doll. If Pan saw her, he'd definitely try to flirt...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The burly man suddenly starts blinking back tears.</p>
+
+:sprites[NPC-Ange/30/] :remote[] :narrator[Anna] :color[#fff] <p>What... happened to Pan?</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>The pindosi fired four mortar shells when they were retreating. </p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>One of them hit Squad 2's position. Pan... was right where it landed.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>...How many have we lost?</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>...Four. Four more are injured.</p>
+
+:sprites[NPC-Ange/31/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Not far away, an injured soldier moans in pain. Other survivors stare dazedly at the sky while cradling their guns. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alexander's head is buzzing and blank.</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Pan was always going on and on about how popular he was with women and how great a poet he was. He kept calling himself the Pushkin of the 21st century...</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>I know it was an order from the brass. We had no choice but to fight. I just... I just...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alexander takes a deep and shaky breath and turns his face away.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna pats him on the shoulder.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Alexander, you are the only veteran who enlisted willingly in the 3rd Platoon. Why did you enlist?</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>...I've got nothing left. </p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>No family, no friends, no lovers... </p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>I couldn't throw away even my country, could I...? </p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Well, it wasn't actually that noble. I simply had nowhere else to go, so I stayed with the Military.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He tries to keep his tone casual and nonchalant, as if he were talking about the weather or what to have for lunch.</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Enough about me. What's your story? </p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>You want to be a field marshal. I, for one, know that's not true.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>You want the truth?</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna finishes her last sip of the glucose solution.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>...I want to end the war.</p>
+
+:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[Alexander] :color[#fff] <p>...I've heard many people say that.</p>
+
+:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>And?</p>
+
+:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[Alexander] :color[#fff] <p>And they all died. </p>
+
+:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[Alexander] :color[#fff] <p>And the war carries on.</p>
+
+:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>... </p>
+
+:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>I have a question.</p>
+
+:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[Alexander] :color[#fff] <p>Shoot.</p>
+
+:sprites[NPC-Alexander/0/position|NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>If everything in life is futile, then what is the point in struggling?</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>I think...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Wiktor/0/position] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p><span style="font-size: 1.0em">Vice-Leader, Leader, I detected that radio signal again!</span></p>
+
+:audio[] /audio/bgm/BGM_23SF_zonghe_1.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alexander's answer is interrupted.</p>
+
+:sprites[NPC-Wiktor/0/position] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>These people are definitely nearby. Could they be the Rangers in the Red Zone?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Wiktor holds onto their one last compact radio transceiver and stares at Anna with wide eyes.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna turns to Alexander.</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Didn't you say you couldn't crack their channel encryption?</p>
+
+:sprites[NPC-Wiktor/0/position] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>I can't with our equipment, but it'd be a walk in the park for those Dolls! </p>
+
+:sprites[NPC-Wiktor/0/position] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>I hear Tactical Dolls come with a bunch of functions. They're fearsome fighters and are also computers on legs. If we can just borrow one or two...</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>They're elite forces. They are off-limits for 3rd Platoon.</p>
+
+:sprites[NPC-Wiktor/0/position] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>Isn't that captain your—</p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[NPC-Wiktor/0/position,shake] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p><span style="font-size: 1.0em">OW!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alexander kicks Wiktor in the shin. Still holding the transceiver in one hand, Wiktor hugs his shin and hops around, howling in pain.</p>
+
+:sprites[NPC-Ange/31/] :remote[] :narrator[Anna] :color[#fff] <p>I'm dizzy.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna leans against a large rock and closes her eyes. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alexander shrugs, and Wiktor limps away miserably.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Wearing the protective suit in this muggy wind is as unpleasant as wearing a wet raincoat that sticks hotly to one's skin. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna keeps her eyes closed and drums her fingers lightly against her thigh. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a moment of silence, Alexander eventually decides to venture a question.</p>
+
+:classes[!fade-in] :sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>...Are you two fighting?</p>
+
+:sprites[NPC-Ange/31/] :remote[] :narrator[Anna] :color[#fff] <p>Don't stick your nose into things that don't concern you.</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>It's a good thing that you can still fight. </p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>If Martina was still alive, we would be fighting every day, and nothing would make me happier.</p>
+
+:sprites[NPC-Ange/28/] :remote[] :narrator[Anna] :color[#fff] <p>If... </p>
+
+:sprites[NPC-Ange/28/] :remote[] :narrator[Anna] :color[#fff] <p>Ha, you almost sound like a babushka who has to mediate all the fights at home.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alexander watches as Wiktor returns just as miserably. Anna opens her eyes.</p>
+
+:sprites[NPC-Wiktor/0/position] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>Ma'am, the captain won't talk to me. He's asking for you personally.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Мудак!</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Why don't I go?</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Are you asking for a dressing down?</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>If it means he'll lend us the Dolls, he can dress me down as much as he wants. </p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>"Merits on the battlefield don't just jump into your hand", no?</p>
+
+:sprites[NPC-Wiktor/0/position] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>What do we do, ma'am?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna gets to her feet sullenly.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>I'll go ask for them. Don't follow me.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_redareab.png
+
+:audio[] /audio/bgm/GF_2022_Summer_Battle_3.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Temporary command post. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan is talking to a Doll with a grim look on his face.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna approaches him and gives him a standard military salute.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Captain.</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>...Take KS-23 to the Red Zone entrance and gather topographical data in the area. </p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>If you encounter any life forms, you are authorized to decide if they're friend or foe and open fire at your own discretion. </p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>If you lose our signal, save the data offline until you return to the rendezvous point and then share them with your teammates.</p>
+
+:sprites[SVT38/0/] :remote[] :narrator[SVT-38] :color[#fff] <p>Yes, Commander.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The T-Doll turns to leave.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Wait.</p>
+
+:sprites[SVT38/0/] :remote[] :narrator[SVT-38] :color[#fff] <p>Ma'am?</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Captain, I—</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>Junior Lieutenant Tsoi, thank you for your help in intercepting the enemy reinforcements. The subsequent recon mission will be undertaken by the Dolls under my command.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>The 3rd Platoon has already conducted scans and surveillance on the terrain of the outer rim of the Red Zone. </p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>I can hand over the data on one condition.</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>You want to borrow some Dolls to crack the enemy's radio encryption system? </p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>Anna, what is the top priority in any recon mission?</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Staying hidden. </p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>You're no longer an instructor, so don't talk to me in that tone.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna quips out of habit.</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>What if you expose your own location in the process of doing that? Have you considered that at all?</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>What if the intelligence that we fail to obtain due to our own inaction ends up putting us at a massive disadvantage in the war?</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>Get out.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Ha, booting me out already? Fine, I'll go.</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>Stop right there! </p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>You, get out.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SVT-38 stares in confusion for a second, then she hurries away immediately.</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>Listen, our mission is to intercept the American's reinforcements. We've done that, you understand?</p>
+
+:sprites[NPC-Ange/29/|NPC-Pamzan/4/] :remote[] :narrator[Anna] :color[#fff] <p>You're just gonna ignore Capita? That person is in the Dead Sea, and the Rangers can take him away at any moment.</p>
+
+:sprites[NPC-Ange/29/|NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>That's the main force's job, not ours.</p>
+
+:sprites[NPC-Ange/29/|NPC-Pamzan/4/] :remote[] :narrator[Anna] :color[#fff] <p>What, scared they'd give me a medal for this? Or maybe you simply don't want the 3rd Platoon to take the credit from you?</p>
+
+:sprites[NPC-Ange/29/|NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>If military merits could be quantified in a bank account, your balance after ten years would still be small change compared to mine. </p>
+
+:sprites[NPC-Ange/29/|NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>Remember—don't do anything outside of your assignment. Making unnecessary moves could very well drag us all down.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[NPC-Ange/29/|NPC-Pamzan/4/] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">Am I hearing this right? Are you telling me to run away from a fight?!</span></p>
+
+:sprites[NPC-Ange/29/|NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>Doing too much could lead to even more casualties. Just count the numbers. How many men you still have in 3rd Platoon?</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Doing too little will definitely result in irreversible loss, Captain. You know that better than I do.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan's eyes harden.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He closes his eyes and rubs the center of his brow. His eyes are ringed by dark circles.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>I know what I'm doing. </p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>The way forward may be covered in barbed wire, but I have no choice but to keep going, even if I must do it on all fours.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Ever since that day, there's been no going back for me.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:audio[] /audio/bgm/2023_springact_tower_battle.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p><span style="color: #00CCFF">...The Professor won't wait. Hurry up, you lot.</span></p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Team 9, two vehicles just loaded. Preparing to return.</span></p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Team 6 still searching. No specimens found yet.</span></p>
+
+:sprites[/0/] :remote[] :narrator[????] :color[#fff] <p><span style="color: #00CCFF">Team 7 is on our way back.</span></p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p><span style="color: #00CCFF">If the Professor's work is delayed, you'll be the first to be thrown into the specimen processing room.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p><span style="color: #00CCFF">Make sure you complete the preliminary screening and loading of the specimens back at the plant by 1122. We'll all be out of here by 1130.</span></p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Understood.</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_redareab.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Temporary command post.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two Dolls pool their computational capacity together as a torrent of data flash across their eyes. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna and Ramzan are both deep in their own thoughts.</p>
+
+:sprites[NPC-Wiktor/0/position] :remote[] :narrator[Wiktor  Squad 1 Leader] :color[#fff] <p>What are they saying?</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p>Is that English? I only caught a few words here and there.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>Shut up.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan glances at the map from time to time with a frown.</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>Are they the Army? Mercs?</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>"Professor"? "Specimens"?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan and Anna exchange looks and continue listening.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Still, the USA is practically a powder keg. They have a civil war on their hands any day now, so what are they doing over here?</span></p>
+
+:sprites[/0/] :remote[] :narrator[????] :color[#fff] <p><span style="color: #00CCFF">Haha, if the Rangers hadn't come, how would we make a fortune?</span> </p>
+
+:sprites[/0/] :remote[] :narrator[????] :color[#fff] <p><span style="color: #00CCFF">We should thank them for giving us so many specimens.</span></p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">But we wouldn't have had to relocate if the Rangers hadn't attracted a bunch of enemy troops. It's always a chore every time we move.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Anna & Ramzan] :color[#fff] <p>The Professor is Capita!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two blurt out the same realization they have come to at the same time, then look away from each other.</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>Capita will slip through the Rangers' net and escape unscathed.</p>
+
+:sprites[NPC-Ange/28/] :remote[] :narrator[Anna] :color[#fff] <p>We've caught a big fish this time.</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>What you've caught is a shark. We don't have enough manpower. </p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>KS-23, withdraw from the information black zone.</p>
+
+:sprites[KS23/0/] :remote[] :narrator[KS-23] :color[#fff] <p>Yes, sir.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>[Disconnecting...]</p>
+
+:se[] /audio/se/AVG_21Winter_Error.m4a
+
+:sprites[KS23/0/] :remote[] :narrator[KS-23] :color[#fff] <p>Commander, I cannot break the connection.</p>
+
+:sprites[/0/] :remote[] :narrator[????] :color[#fff] <p><span style="color: #00CCFF">The enemy troops are still a long way away. We'll be long gone by the time they get here.</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Pause.m4a
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p><span style="color: #00CCFF">Are you having fun eavesdropping, little bugs?</span></p>
+
+:audio[] /audio/bgm/GF_21winter_avg_betray.m4a
+
+:sprites[KS23/0/] :remote[] :narrator[KS-23] :color[#fff] <p>They've traced it back to us!</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p>!!!</p>
+
+:sprites[NPC-Pamzan/6/] :remote[] :narrator[Ramzan] :color[#fff] <p><span style="font-size: 1.0em">Force reboot!</span></p>
+
+:se[] /audio/se/AVG_Power_Down.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep. The Dolls' eyes grow dull. They have initiated a forced reboot.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[SVT38/0/] :remote[] :narrator[SVT-38] :color[#fff] <p>Commander, an unidentified flying object has appeared within the Red Zone.</p>
+
+:sprites[/0/] :remote[] :narrator[Sentry] :color[#fff] <p><span style="font-size: 1.0em">What is that?!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bright blue orbs of flames light up in pairs amidst the light green fog like eyes.</p>
+
+:se[] /audio/se/AVG_Jet_Passby.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whum... The unidentified aircraft comes hurtling in their direction, its fiery tail leaving a bright trail in the sky.</p>
+
+:sprites[NPC-Pamzan/6/] :remote[] :narrator[Ramzan] :color[#fff] <p>We have a situation. Withdraw at once.</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">It's coming for us? Find cover!!!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The aircraft passes by at low altitude, and a shell falls on them.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!!! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tongues of flames and black smoke rise into the sky amidst the explosion.</p>
+
+:sprites[NPC-Ange/29/shake] :remote[] :narrator[Anna] :color[#fff] <p>Ramzan!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/cg4n.png
+
+:se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The aircraft roars away in an instant. Anna immediately scrambles to her feet and stumbles towards where she remembers her men are. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There are no soldiers standing anymore. One of the survivors is trying to save his comrade next to him, but even just dragging the comrade a little makes him howl in agony. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Memories of the past suddenly wash over Anna like a large wave.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gunshots, pitiful wails and cries, the delirious moans of dying people... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The terror-stricken crowd, the girl shivering behind a safety box, her eyes brimming with tears...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Ange/30/shake] :remote[] :narrator[Anna] :color[#fff] <p>...!!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Someone grabs Anna by the arm, making her shudder.</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[Alexander] :color[#fff] <p><span style="font-size: 1.0em">Ma'am!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Half of Alexander's face is suffering from burns. He is in a terrible state.</p>
+
+:sprites[NPC-Pamzan/6/size=50,size] :remote[] :narrator[Ramzan] :color[#fff] <p>Anna? Anna!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan also claws his way out of a mud pit. His protective suit is riddled with holes and scorch marks.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan holds on to Anna's arm as if to make sure of something. Then he drops her arm and pays no more attention to her.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Pamzan/6/] :remote[] :narrator[Ramzan] :color[#fff] <p>Dolls, to me. Prepare to force our way through.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The smoke slowly dissipates.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They can just about make out the rows of heavily armed soldiers closing in on them from a distance...</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">Whoever can still move in 3rd Platoon, follow me! We're getting out of here!</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

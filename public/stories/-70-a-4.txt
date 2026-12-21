@@ -1,0 +1,790 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Embla_RPK\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc_embla_rpk/NPC_Embla_RPK_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc_embla_rpk/NPC_Embla_RPK_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MorridowNew\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-morridownew/NPC-MorridowNew_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Keven\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-keven/pic_NPC-Keven_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"12\", \"url\": \"/images/npc-keven/pic_NPC-Keven_9.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/npc-keven/pic_NPC-Keven_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/npc-keven/pic_NPC-Keven_10.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-keven/pic_NPC-Keven_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/npc-keven/pic_NPC-Keven_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bodyguard2\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-bodyguard2/NPC-Bodyguard2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Hoffmann\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-hoffmann/NPC-Hoffmann_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-hoffmann/NPC-Hoffmann_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-hoffmann/NPC-Hoffmann_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-maya\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-maya/NPC-Maya_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-maya/NPC-Maya_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15mod/AK15MOD_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/202407_opera_b.png\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/images/background/2021summer_street.png\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/202407_bridge_near_b.png\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/images/background/black.png\", \"/images/background/202407_passageway_a.png\", \"/audio/se/AVG_21Winter_Water_Tap.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_21Winter_FT_Heel.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/GF_20HW_Theme_Selfloop_Freesync.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_20Winter_Doorbell.m4a\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Highcut.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/bg-bar.png\", \"/audio/se/RunStep.m4a\", \"/images/background/202407_opera_a.png\", \"/images/background/202407_whitearea.png\", \"/audio/se/AVG_Applause.m4a\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/images/background/202407_elevator_a.png\", \"/images/background/202407_stasibuilding.png\", \"/audio/bgm/GF_EV9_Intermission.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_opera_a.png
+
+:audio[] /audio/bgm/GF_20HW_Theme_Selfloop_Freesync.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alte Oper, Frankfurt District, Frankfurt.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>For those who have a love for historical monuments, the Alte Oper in Frankfurt, which was rebuilt on "Germany's most beautiful ruin", could be considered an affront to heritage. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Although the Baroque façade with its statues of Pegasus and the Muses has been preserved, the interior design is very different from before it was destroyed. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The vestibule is the only part of the Alte Oper that resembles the original design. The Großer Saal has been expanded, not only increasing the number of people it can accommodate at a time, but also incorporating the latest media technology and equipment to catch up with the times. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As a result, the magnificent royal staircase of old could not be recreated. To find what little splendor remains of the pre-WWIII opera house, one can only admire the restored crystal chandelier beneath the vaulted dome in the Großer Saal.</p>
+
+:background[] :classes[!night] /images/background/202407_opera_a.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is a few hours away from showtime. Below the chandelier, the director of the opera and several members of the crew are watching the rehearsal on stage from their front row seats in the auditorium.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Faust] :color[#fff] <p>Two souls, alas! reside within my breast, </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Faust] :color[#fff] <p>And each withdraws from, and repels, its brother. </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Faust] :color[#fff] <p>One with tenacious organs holds in love... </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Faust] :color[#fff] <p>And clinging lust the world in its embraces; </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Faust] :color[#fff] <p>The other strongly sweeps, this dust above, </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Faust] :color[#fff] <p>Into the high ancestral spaces.</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>If Man, that microcosmic fool, can see... </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>Himself a whole so frequently, </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>Part of the Part am I, once All, in primal Night,— </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>Part of the Darkness which brought forth the Light, </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>The haughty Light, which now disputes the space, </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>And claims of Mother Night her ancient place. </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>And yet, the struggle fails; since Light, howe'er it weaves, </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>Still, fettered, unto bodies cleaves.</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Faust] :color[#fff] <p>I see the plan thou art pursuing...</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>Cut! </p>
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>Mephisto, move two steps toward Faust. Yes, perfect! Just like that!</p>
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>Make sure you get your facial expressions right, this is where you make your first appearance, Mephisto.</p>
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>Right, Faust, get back to your original position. We're starting again from the top! </p>
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>We've been given the rare opportunity to stage this version, so we must make sure we nail all the details!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep-beep-beep—the communicator on the director's belt chirps with a sense of urgency.</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>What is it?</p>
+
+:sprites[/0/] :remote[] :narrator[Costume Assistant] :color[#fff] <p><span style="color: #00CCFF">Bad news, Director! Our truck is stuck at the junction!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>What do you mean?</p>
+
+:sprites[/0/] :remote[] :narrator[Costume Assistant] :color[#fff] <p><span style="color: #00CCFF">All the junctions entering the city have been teeming with police since 1700!</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Costume Assistant] :color[#fff] <p><span style="color: #00CCFF">I tried to ask them what the deal was, but they wouldn't say. They're checking each vehicle one by one for contraband.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Costume Assistant] :color[#fff] <p><span style="color: #00CCFF">There are at least 1,000 cars ahead of me!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>...What are they looking for? We haven't got anything illegal on the truck, do we?</p>
+
+:sprites[/0/] :remote[] :narrator[Costume Assistant] :color[#fff] <p><span style="color: #00CCFF">...We do.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>Huh?</p>
+
+:sprites[/0/] :remote[] :narrator[Costume Assistant] :color[#fff] <p><span style="color: #00CCFF">Our flame machines and windproof candles are banned for fire safety reasons!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>Scheiße! Why now, of all times...? </p>
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>Can't you just grease their palms?</p>
+
+:sprites[/0/] :remote[] :narrator[Costume Assistant] :color[#fff] <p><span style="color: #00CCFF">...You want me to pay them all? There really are a lot of them.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>Please, use that brain of yours. Sweet talk one of them cops at the junction and see if he can look the other way just this once. I'll get help right now.</p>
+
+:sprites[/0/] :remote[] :narrator[Costume Assistant] :color[#fff] <p><span style="color: #00CCFF">Right, I'll give it a go.</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Director] :color[#fff] <p>AD, take over the rehearsal!</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The director summons the assistant director and gestures for the rehearsal to continue before leaving the Alte Oper in a rush.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_opera_b.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In a dark corner backstage, the actors, still wearing their costumes, are chatting idly.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The "Emperor" quirks an eyebrow at "Mephistopheles" while rubbing his cold hands together to warm them up.</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing the Emperor] :color[#fff] <p>I hear the female lead now has a stand-in?</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>Frau Justine has always been part of the cast but only helped with the blocking during rehearsals. She's basically the understudy.</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing the Emperor] :color[#fff] <p>Is that so? So Helen of Troy was supposed to be played by Frau Bramedb?</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>She has no respect for the spirit of contract at all, good thing she wasn't part of the press tour. </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>She hasn't been heard from since she went off to Berlin. They say she often attends parties thrown by some bigwigs, and maybe she's climbing up the social ladder.</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing the Emperor] :color[#fff] <p>Well, she is a beauty, I'll give her that.</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Faust] :color[#fff] <p>Alright, enough of this ungentlemanly talk. It's very rude.</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>Hey, didn't you try to ask her out before?</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Faust] :color[#fff] <p>I was thoroughly rejected. </p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Faust] :color[#fff] <p>A woman of that caliber has no eyes for a small-time actor like me.</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[Actress Playing Helen] :color[#fff] <p>What are you talking about?</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>Oh! Nothing! What's with all these flowers by the door, Frau Justine?</p>
+
+:sprites[/0/] :remote[] :narrator[Actress Playing Helen] :color[#fff] <p>They were brought in by a woman wearing a green coat. She specifically said they're for Herr "Mephistopheles". Should I bring them into your room?</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>Ha... don't worry about it, that was probably a fan of mine...</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Faust] :color[#fff] <p>So are we carrying on with the rehearsal?</p>
+
+:sprites[/0/] :remote[] :narrator[Actress Playing Helen] :color[#fff] <p>The director and producer were talking about what to do with the costumes and props. Something must've gone wrong during transportation.</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Faust] :color[#fff] <p>Do we just keep waiting?</p>
+
+:sprites[/0/] :remote[] :narrator[Actress Playing Helen] :color[#fff] <p>I think the problem will be resolved soon. The director is getting help...</p>
+
+:sprites[/0/] :remote[] :narrator[Actor Playing Mephistopheles] :color[#fff] <p>If it doesn't get resolved, the performance will be completely screwed.</p>
+
+:sprites[/0/] :remote[] :narrator[Actress Playing Helen] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[Actress Playing Helen] :color[#fff] <p>God knows if we'll make it through Halloween...</p>
+
+:se[] /audio/se/AVG_Applause.m4a
+
+:sprites[/0/] :remote[] :narrator[Assistant Director] :color[#fff] <p><span style="font-size: 1.0em">Hey, enough chit-chat! Get ready! We're running through the play one more time!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Cast] :color[#fff] <p><span style="font-size: 1.0em">Alright!</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-bar.png
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At a café near the Alte Oper.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Main glistens dazzlingly in the early winter twilight. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The golden haze coats the dark and dreary landscape in a layer of warmth. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even the cup of coffee seems exceptionally romantic in the dwindling sunlight shining through the window.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A woman in a green coat admires the view outside while fiddling idly with a flyer promoting an opera.</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just then, a man pulls out the chair across from her.</p>
+
+:sprites[/0/] :remote[] :narrator[Flirting Man] :color[#fff] <p>Many come here just to see "Faust". </p>
+
+:sprites[/0/] :remote[] :narrator[Flirting Man] :color[#fff] <p>If I may be frank, Frau, you won't be getting your money's worth if you don't come knowing the play.</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[???] :color[#fff] <p>Is that so? </p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[???] :color[#fff] <p>I took this flyer simply because I liked it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man who has randomly struck up a conversation with the woman eyes the flyer in her hand. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The tagline is featured in bold print—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"If the Devil can satisfy all your heart's desires, will you sell your soul?"</p>
+
+:sprites[/0/] :remote[] :narrator[Flirting Man] :color[#fff] <p>I would've thought a beautiful woman like you would appreciate Helen more— </p>
+
+:sprites[/0/] :remote[] :narrator[Flirting Man] :color[#fff] <p>"True, the Immortals appointed Fame, and Fate, as the two ambiguous, doubtful companions of Beauty, to stand here at this threshold with me."</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[???] :color[#fff] <p>Why would fate be ambiguous? And how do you know that the Gods are immortal?</p>
+
+:sprites[NPC_Embla_RPK/0/同时置暗] :remote[] :narrator[Flirting Man] :color[#fff] <p>Pursuit and desire, truth and falsehood. </p>
+
+:sprites[NPC_Embla_RPK/0/同时置暗] :remote[] :narrator[Flirting Man] :color[#fff] <p>"Faust" explores such profound and fascinating themes. </p>
+
+:sprites[NPC_Embla_RPK/0/同时置暗] :remote[] :narrator[Flirting Man] :color[#fff] <p>If you have time, why don't we find a more comfortable place to continue our chat?</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[???] :color[#fff] <p>About "Faust"?</p>
+
+:sprites[NPC_Embla_RPK/0/同时置暗] :remote[] :narrator[Flirting Man] :color[#fff] <p>And about the beautiful Helen.</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[???] :color[#fff] <p>I'm sorry to say, but if I were to star in this prestigious opera, I would not be playing Helen of Troy.</p>
+
+:sprites[NPC_Embla_RPK/1/同时置暗] :remote[] :narrator[Flirting Man] :color[#fff] <p>Gretchen then? </p>
+
+:sprites[NPC_Embla_RPK/1/同时置暗] :remote[] :narrator[Flirting Man] :color[#fff] <p>Gretchen is nice, but her charm is no match for yours.</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[???] :color[#fff] <p>...Do all men in Frankfurt have a sweet tongue like you?</p>
+
+:sprites[NPC_Embla_RPK/0/同时置暗] :remote[] :narrator[Flirting Man] :color[#fff] <p>I apologize if I seem too forward, but it's not every day I get to meet a woman as beautiful as you on the riverside. </p>
+
+:sprites[NPC_Embla_RPK/0/同时置暗] :remote[] :narrator[Flirting Man] :color[#fff] <p>Could you please tell me your name?</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[???] :color[#fff] <p>My name, huh...</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>Embla Petrovskaya.</p>
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>Embla... What a lovely name. You may call me Paul. </p>
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>I have tickets for the 1930 show of "Faust" at the Alte Oper in two weeks. Would you do me the honor of going to the show with me, Frau Embla?</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[Embla] :color[#fff] <p>Why wait another two weeks? If you don't seize your chance at happiness, it may slip away through your fingers.</p>
+
+:sprites[NPC_Embla_RPK/1/同时置暗] :remote[] :narrator[Paul] :color[#fff] <p>Because one of the largest Halloween celebrations in Germany will soon be held at the Taunus near Frankfurt. On that day, countless people will take part in the celebration, exploring the corn maze. Or would you like to join me in braving the "Slaughterhouse"? </p>
+
+:sprites[NPC_Embla_RPK/1/同时置暗] :remote[] :narrator[Paul] :color[#fff] <p>That would also be fun. The "blood bags" there are filled with the most famous local wine. </p>
+
+:sprites[NPC_Embla_RPK/1/同时置暗] :remote[] :narrator[Paul] :color[#fff] <p>Or if you prefer something more suited to a lady's sensibilities, we could try our hands at pumpkin carving.</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>Am Tag vor Allerheiligen, als der Teufel wieder einmal auf der Suche nach neuen Seelen war, begann auch diese Geschichte. </p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>The story began on the day before All Saints' Day, as the Devil was once again searching for new souls.</p>
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>In der Kneipe traf er auf Jack Oldfield den irischen Hufschmied und Trunkenbold, um ihn seiner Seele zu entreißen. </p>
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>In a tavern, he encountered Jack Oldfield, an Irish blacksmith and drunkard, intending to claim his soul.</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>Dieser bot dem Teufel seine Seele im Austausch für einen letzten Drink. </p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>Jack offered his soul in exchange for one last drink.</p>
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>Um diesen zu bezahlen fehlte dem Teufel allerdings das Geld. </p>
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>However, the Devil didn't have any money to pay for it.</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[Embla] :color[#fff] <p>Da der Teufel kein Geld dabei hatte, verwandelte er sich selbst in eine Münze. </p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[Embla] :color[#fff] <p>Since the Devil had no money on him, he transformed himself into a coin.</p>
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>Doch statt damit zu bezahlen, legte Jack die Münze zusammen mit einem Silberkreuz in seinen Geldbeutel. </p>
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>But instead of using the coin to pay for the drink, Jack placed it in his purse alongside a silver cross. </p>
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>Der Teufel war gefangen und konnte sich nicht mehr zurückverwandeln. </p>
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>The Devil was trapped and could not transform back into his original form.</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>In einem Handel schlug er dem Teufel vor ihn freizulassen, wenn er Jack zehn Jahre nicht mehr belaestigt. </p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>Jack then struck a deal with the Devil—he would release him if the Devil promised not to bother him for ten years.</p>
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>Der Handel wurde vollbracht. </p>
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>And so the deal was made.</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[Embla] :color[#fff] <p>That was a lovely tale about Jack O'Lantern, Paul. </p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[Embla] :color[#fff] <p>I had a great time talking to you, but I must go.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>Frau Embla, please stay just a little longer for me.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man named Paul runs up to the counter and orders a hot and toasty latte for Embla.</p>
+
+:sprites[/0/] :remote[] :narrator[Paul] :color[#fff] <p>Please take this with you. May it keep you warm on this cold winter night in Frankfurt after the sun goes down.</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[Embla] :color[#fff] <p>Thank you, goodbye.</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a soft smile, Embla leaves the café. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Paul is left in a trance for a long time, lost in the lingering magic of that bewitching smile.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_street.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_21Winter_FT_Heel.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Walking through the streets of Frankfurt, Embla finds herself both thrilled and fascinated by the footsteps of her human gait.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A breeze blows, and she feels a little cold. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Not because an in-built sensor tells her that the temperature is low, but because she can feel the chill on her skin and the shudder in her muscles. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After all, she is no longer a Doll with no physical sensation.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She strolls leisurely down the street, in no hurry to return to her accommodation. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She has done the same thing many times before, but never has it felt so liberating... and stifling.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An untimely call interrupts her peaceful promenade.</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_1.m4a
+
+:sprites[NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">Miss Pandora, have you completed the mission?</span></p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[Embla] :color[#fff] <p><span style="color: #00CCFF">I'd like to remind you that I wish to be addressed as Miss Embla Petrovskaya.</span></p>
+
+:sprites[NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">...Fine, Miss Embla.</span> </p>
+
+:sprites[NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">I'll let you enjoy yourself as a human in peace.</span></p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>If the Devil can satisfy all your heart's desires, will you sell your soul?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla reads the flyer in her hand again. The paper crinkles in the wind by the river.</p>
+
+:sprites[NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">Unfortunately, I don't actually have a soul.</span></p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/] :remote[NPC-MorridowNew/0] :narrator[Embla] :color[#fff] <p>Tut-tut, I thought you and I would get along well at Paradeus.</p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">Rather than having this question posed to me, I prefer being the one who poses the question.</span> </p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">If I must choose a role from the play, I think I'd make a good Mephistopheles.</span></p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/] :remote[NPC-MorridowNew/0] :narrator[Embla] :color[#fff] <p>...Well, that's a shame.</p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">Looks like you've chosen a place.</span></p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/] :remote[NPC-MorridowNew/0] :narrator[Embla] :color[#fff] <p>There is no better place than this. </p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/] :remote[NPC-MorridowNew/0] :narrator[Embla] :color[#fff] <p>The location is also perfect.</p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">The old opera house built in 1880?</span> </p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">Thrice reduced to ruin, and thrice rebuilt.</span> </p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">It is indeed a great choice.</span></p>
+
+:sprites[NPC_Embla_RPK/1/|NPC-MorridowNew/0/] :remote[NPC-MorridowNew/0] :narrator[Embla] :color[#fff] <p>Frankfurt is a metropolis rebuilt on the ruins of war. </p>
+
+:sprites[NPC_Embla_RPK/1/|NPC-MorridowNew/0/] :remote[NPC-MorridowNew/0] :narrator[Embla] :color[#fff] <p>How heartbreakingly beautiful.</p>
+
+:sprites[NPC_Embla_RPK/1/|NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">What, have you also picked up the humans' penchant for sentimentality?</span> </p>
+
+:sprites[NPC_Embla_RPK/1/|NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">That's one of their many inherent flaws.</span></p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/] :remote[NPC-MorridowNew/0] :narrator[Embla] :color[#fff] <p>Compared to dealing with Nemhran, who is incredibly dull, and Bramedb, who gets on your nerves, isn't it much more fun talking to me?</p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">No, it's just part of my job to keep tabs on you.</span></p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/] :remote[NPC-MorridowNew/0] :narrator[Embla] :color[#fff] <p>But you're not around.</p>
+
+:sprites[NPC_Embla_RPK/0/|NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">Oh? How can you be so sure?</span></p>
+
+:sprites[NPC_Embla_RPK/1/|NPC-MorridowNew/0/] :remote[NPC-MorridowNew/0] :narrator[Embla] :color[#fff] <p>...I'm every bit as sharp as you, Morridow.</p>
+
+:sprites[NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">Ha, is it just my imagination?</span> </p>
+
+:sprites[NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">You're not as meek as you used to be.</span></p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>It could be the Angelia in me. </p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>Her Neo-Soviet blood must've made me a bit impure.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A soft snicker comes through the comms channel. Embla lowers her eyes.</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>Any good news for me?</p>
+
+:sprites[NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">Congratulations, DEFY has reached Frankfurt, just as we expected.</span> </p>
+
+:sprites[NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">They made it before the rigorous inspections today.</span> </p>
+
+:sprites[NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">Had they been delayed even by a little, your plan could be derailed.</span></p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>Not necessarily, Morridow. </p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>You should never underestimate Task Force DEFY. Don't make the same stupid mistake as Gray. </p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>You have no idea how bound and determined of a Doll AK-12 is. </p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>If she wants to come, she WILL make her way here even if she must swim down the Main.</p>
+
+:sprites[NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">Then let me congratulate you in advance.</span> </p>
+
+:sprites[NPC-MorridowNew/0/通讯框] :remote[NPC-MorridowNew/0] :narrator[Morridow] :color[#fff] <p><span style="color: #00CCFF">I hope you get everything you wish for, Miss Embla.</span></p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[Embla] :color[#fff] <p>I've made a deal with the Devil. I will not falter so easily before I attain my goal.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_stasibuilding.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Stasi HQ, Wiesbaden District, Frankfurt.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The gray building has perfectly square corners and a flag of the Stasi on the roof. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Without the flag and the sign hanging on its main entrance, it would be exactly like an office building that could be found everywhere in the early 21st century.</p>
+
+:audio[] /audio/bgm/m_wv_title.m4a
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>Hey bro, in case your watch is broken, let me tell you...</p>
+
+:sprites[NPC-Keven/12/] :remote[] :narrator[J] :color[#fff] <p><span style="font-size: 1.0em">It's now 1900, and I've been waiting here for FOUR HOURS!</span></p>
+
+:sprites[NPC-Bodyguard2/0/] :remote[] :narrator[Security Guard] :color[#fff] <p>Please wait a little longer. Our colleagues are busy with other matters. You are not allowed to enter the office area without signed permission from authorized personnel.</p>
+
+:sprites[NPC-Keven/12/] :remote[] :narrator[J] :color[#fff] <p>Are you human? Why do you keep repeating the same thing over and over?!</p>
+
+:sprites[NPC-Bodyguard2/0/] :remote[] :narrator[Security Guard] :color[#fff] <p>Please wait a little longer. Our colleagues are busy with other matters. You are not allowed to enter the office area without signed permission from authorized personnel.</p>
+
+:sprites[NPC-Keven/10/] :remote[] :narrator[J] :color[#fff] <p>...Look, can you at least let me know when she'll be free? </p>
+
+:sprites[NPC-Keven/10/] :remote[] :narrator[J] :color[#fff] <p>Just give me a rough idea, so I can maybe take a walk in the neighborhood and come back later?</p>
+
+:sprites[NPC-Bodyguard2/0/] :remote[] :narrator[Security Guard] :color[#fff] <p>You have already missed your original appointment. </p>
+
+:sprites[NPC-Bodyguard2/0/] :remote[] :narrator[Security Guard] :color[#fff] <p>To ensure you do not miss your new appointment, it's better for you to stay here and wait for her summons.</p>
+
+:sprites[NPC-Keven/12/] :remote[] :narrator[J] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Utterly exasperated, J has no choice but to plop himself down on the sofa outside the door. Right now, he and the security guard are the only people in the lobby. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is so quiet he can clearly hear the footsteps coming from within the building. J closes his eyes and listens to the people coming and going...</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh. The door behind the security guard suddenly opens, and a somewhat familiar-looking man in a suit comes out. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The moment J catches sight of him, he wishes the ground would open up and swallow him, but it's clearly too late for that.</p>
+
+:sprites[NPC-Hoffmann/2/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>Hey, if it isn't Agent J? </p>
+
+:sprites[NPC-Hoffmann/2/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>Everyone has heard of you here at HQ, and your legendary deeds are known everywhere from Berlin to Frankfurt. </p>
+
+:sprites[NPC-Hoffmann/2/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>What brings you here today?</p>
+
+:sprites[NPC-Keven/10/] :remote[] :narrator[J] :color[#fff] <p>...What would happen if I decided I've had enough of this job and jumped ship?</p>
+
+:sprites[NPC-Hoffmann/2/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>You'd be given a state-owned residence for treason.</p>
+
+:sprites[NPC-Keven/13/] :remote[] :narrator[J] :color[#fff] <p>Can you pretend you haven't seen me?</p>
+
+:sprites[NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>I'm afraid not. After all, the "Narcissistic Agent" is practically a household name in the entire Stasi. </p>
+
+:sprites[NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>From Admin to Department 26, from Intelligence to Medical. </p>
+
+:sprites[NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>Every new recruit in every department is told a funny story during their induction training. It's tradition at this point. </p>
+
+:sprites[NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>Now that I set eyes on your legendary face again, I find it impossible to look away.</p>
+
+:sprites[NPC-Keven/10/] :remote[] :narrator[J] :color[#fff] <p>I apologize for what I said all those years ago. </p>
+
+:sprites[NPC-Keven/10/] :remote[] :narrator[J] :color[#fff] <p>Couldn't you let bygones be bygones?</p>
+
+:sprites[NPC-Hoffmann/2/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>All those years ago? </p>
+
+:sprites[NPC-Hoffmann/2/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>Then how come I heard someone make fun of me behind my back recently, calling me... </p>
+
+:sprites[NPC-Hoffmann/2/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>"The ornamental vase next to an ornamental vase"?</p>
+
+:sprites[NPC-Keven/12/] :remote[] :narrator[J] :color[#fff] <p>...I knew Schwaben couldn't be trusted.</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as the conversation is starting to get heated, the door behind the security guard opens once again. This time, it is the woman who has been keeping J waiting.</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>Hm? You're here as well, Herr Hoffmann. Quite unusual to see you getting off work early.</p>
+
+:sprites[NPC-Hoffmann/0/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>Indeed. I'm glad I decided not to work extra hours tonight. </p>
+
+:sprites[NPC-Hoffmann/0/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>If I'd stayed, I wouldn't get to see your student, would I?</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>She's just my mentor when I first started the job. It's not like she actually taught me anything!</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>That's not true, Agent J. </p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>I taught you a very important life lesson.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>...Have you summoned me all the way back to Frankfurt just to take jabs at me?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Now that the person who has left him hanging for hours is finally here, J crosses his arms and refuses to look at her.</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>As if. It was K who wanted you to come. </p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>He's passing his work to you. </p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>Follow me. </p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>Herr Hoffmann, if you'll excuse us.</p>
+
+:sprites[NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>Of course. I still can't believe I ran into the legend himself right before I sign off for the day. This is going to be a very pleasant night for me.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J is already halfway through the door, but he can't help but turn back and roll his eyes at Hoffmann.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_elevator_a.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:se[] /audio/se/AVG_door_storehouse.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whirrrr... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sound of the elevator echoes loudly as it descends slowly down the shaft that extends deep underground.</p>
+
+:se[] /audio/se/AVG_21Winter_Water_Tap.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pssssssst... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The eight nozzles in the ceiling start spewing a fine white mist that soon envelopes all the passengers in the elevator. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Having gone through security check after security check and been stripped of all his dignity, J finally bursts into a tirade when he and Q are the only ones left in the elevator.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Keven/12/] :remote[] :narrator[J] :color[#fff] <p>I'm thoroughly marinated by the smell of this disinfectant! If I drop dead now, I'm sure I'll turn up in some museum as an immortal mummy in a hundred years! </p>
+
+:sprites[NPC-Keven/12/] :remote[] :narrator[J] :color[#fff] <p>Where the hell are you taking me that requires such stringent security checks?</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>Don't worry, the sterilization spray is harmless to the human body. </p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>If your skin feels dry, there's some body lotion at the next checkpoint.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J glances at his watch out of habit.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>It's been 65 seconds, and we're still going down.</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>We're almost there.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Doorbell.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Right on cue... Clunk—the elevator comes to a stop.</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_passageway_a.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The door slides open slowly. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beyond the door is a corridor illuminated by soft light. It is not very wide, but the ceiling is about three meters high. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smooth walls curve together to form an arch overhead, and four pipes of varying thickness are attached to the walls. Below the ceiling are two gray tracks, each sandwiched between two handrails—clearly a set of moving walkways, though he can't tell where they lead.</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Q exits the elevator. She performs a retina scan and swipes her pass at the terminal at the starting point. The light above the terminal flashes green.</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>I always feel like canned food on a factory conveyor belt whenever I go down this bit. </p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>Come along.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J steps onto the moving walkway, which has started moving, carrying them forward steadily. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Every ten meters, he sees a radiation detector on the wall. The reading is always zero.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>This place... is ridiculously clean.</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>It only takes a split second for a missile to explode, but it takes decades to clean up the fallout. </p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>Even if the government spends 1.9% of the country's GDP to manage the contamination every year, all it can do is keep the radiation levels in check in the Green Zone. </p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>The only way to block out all Collapse radiation is building a new city underground.</p>
+
+:se[] /audio/se/AVG_BaseDoor_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Q speaks, the moving walkway comes to a halt in front of a metal gate.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Q walks up to the terminal. This time, it's a four-factor identity authentication—retina, palm print, voice print, and access pass.</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>Your turn.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J also walks up to the terminal. The spherical scanner to the left spins once, and his basic information is immediately displayed on the screen.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J places his right hand on the palm print scanner.</p>
+
+:se[] /audio/se/AVG_Card_Reader.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The system emits a beep and a pop-up window appears on the screen—palm print recognized.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>How rigorous.</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>You wanted to say "troublesome", didn't you? </p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>Behind every seemingly troublesome rule is a painful lesson learned by our predecessors.</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep.</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The gate opens.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_whitearea.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beyond the gate is a grand and spacious hall, with soft, bright light cast from the ceiling. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The entire space is held up by tall pillars, the surfaces of which are made into large electronic screens, with an endless stream of information scrolling past, like blood flowing through the arteries of Frankfurt.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Some of the staff—J notices that they are all wearing government IDs—are operating the terminals at the bottom of the pillars, whispering to each other occasionally. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There are many more gates on the surrounding walls, opening and closing from time to time as people come and go. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the end of the hall, light seems to ripple behind a large transparent wall of glass, but it is too far away to make out clearly. All J can be sure is that there is water flowing behind the glass. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In such a huge space, the two of them are as insignificant as grass under a big tree.</p>
+
+:sprites[NPC-Keven/9/] :remote[] :narrator[J] :color[#fff] <p>This is...</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>Welcome to the sanctum of human civilization—the White Zone. </p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>From now on, your job is to guard the secrets that we store in here.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_bridge_near_b.png
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Eiserner Steg, Frankfurt District, Frankfurt.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Night has already fallen. This wrought iron bridge has existed for almost 200 years. It has borne witness to the wars that have left deep scars on this city.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Leaning against the railing, Embla quietly admires the rippling waves on the Main.</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The flyer slips out of her fingers. It falls into the flowing water and is slowly washed away.</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night_Highcut.m4a
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>And all of life for all mankind created... shall be within mine inmost being tested. </p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>The highest, lowest forms my soul shall borrow, shall heap upon itself their bliss and sorrow, </p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>And thus, my own sole self to all their selves expanded, </p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[Embla] :color[#fff] <p>I too, at last, shall with them all be stranded!</p>
+
+:se[] /audio/se/AVG_2022Saros_Gunpast.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Masked by the sound of the blowing wind, something comes whizzing toward her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is a bullet. Tearing through the wind, the night, and the sound of the flowing river, it closes in on her.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla leans sideways, barely dodging it. She fixes her sharp gaze on the south bank. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Across the wrought iron bridge and the slow-moving traffic, a pair of Doll eyes glow crimson behind a row of trees.</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[Embla] :color[#fff] <p>Long time no see... </p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[Embla] :color[#fff] <p>AK-15. </p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[Embla] :color[#fff] <p>...Why didn't you aim for my head?</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[AK15MOD/0/gradientshow] :remote[] :narrator[AK-15] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The towering figure slowly emerges from the shadow of the night.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla turns around and holds out her arms with a smile that is extremely familiar to both of them.</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[Embla] :color[#fff] <p>It makes me so happy that you're the first one I see~</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A gunshot rings out.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

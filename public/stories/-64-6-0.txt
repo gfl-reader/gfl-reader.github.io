@@ -1,0 +1,556 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-BoysAntiTank\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Purin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-purin/pic_Purin_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-purin/pic_Purin_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-purin/pic_Purin_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-HK433\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-hk433/pic_HK443_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-hk433/pic_HK443_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-hk433/pic_HK443_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-hk433/pic_HK443_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-hk433/pic_HK443_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Motoko\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-motoko/pic_Motoko_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Batou\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-batou/pic_Batou_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Suzuka\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-suzuka/pic_Suzuka_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Scene_Transfer.m4a\", \"/images/background/作战室avg.png\", \"/audio/bgm/GF_EV5_BattleL1.m4a\", \"/audio/se/AVG_tableware.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_21Winter_FT_Heel.m4a\", \"/audio/se/AVG_Shield_Startup.m4a\", \"/images/background/单挑.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Tinnitus.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/2021white_jail.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2021summer_securitybureau.png\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_21Winter_Click_Keyboard.m4a\", \"/audio/se/AVG_Knock.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Several hours ago.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the command room at the Griffin base, back in reality.</p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a few minutes of silence, Boys tries to keep her brow from furrowing and her voice calm.</p>
+
+:classes[!fade-in] :sprites[NPC-BoysAntiTank/1/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Commander, I still think this plan is too risky. We simply know too little about Sector 2Z64, and Purin is our only source of information.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Purin's virus is indeed able to break the seal on the Dolls' memories, but I'm concerned about all the unforeseen problems we could encounter if we went in so ill-prepared.</p>
+
+:sprites[NPC-BoysAntiTank/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I know, but this is urgent. We can't afford to wait any longer.</p>
+
+:sprites[NPC-BoysAntiTank/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>If you're discovered, you have the permission to withdraw immediately.</p>
+
+:sprites[NPC-BoysAntiTank/1/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>But...</p>
+
+:sprites[NPC-BoysAntiTank/2/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Understood.</p>
+
+:se[] /audio/se/AVG_Knock.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Knock, knock.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After knocking on the half-open door, Purin enters the command room with a box.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Since we're doing this, I'll share our key to victory with you~</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Oh, stop looking so glum. The Commander is anxious to rescue the Dolls, and Boys is worried that the plan will fail because of the risks.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>You are both working toward the same goal, so why are you at each other's throat?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm not. I'm just a bit tired and on edge.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>I also don't mean to be insubordinate. Don't take this the wrong way.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Alright, alright, I'm mistaken.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>C'mon, resources are in short supply, so we'll need to share this~</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>What's this?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Something that always comes in clutch whenever I find myself in a difficult predicament—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin opens the lid with a flourish.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[NPC-Purin/0/position,shake] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Ta-daa! It's pudding!</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Why aren't you even a little bit surprised?</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Purin, you wasted five minutes just for a pudding?</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>This pudding is super important!</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Ah, never mind. Just make sure both of you eat some!</p>
+
+:se[] /audio/se/AVG_tableware.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin shoves a spoonful of pudding into Boys' mouth with exasperation.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Eat this, and our plan will go perfectly!</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Do you believe me, Commander?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Yes, I do.</p>
+
+:se[] /audio/se/AVG_tableware.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She shoves another spoonful into the Commander's mouth.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Eat this, and promise you'll live a good life no matter what happens!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/单挑.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In an old, deserted area in the Ministry of Truth, Sector 2Z64.</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Following the Commander's plan, Boys successfully infiltrates Sector 2Z64 with Purin Esaki.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>During Purin's previous infiltration, she has already created a false identity for herself in the system, so all she needs to do is meet up with 433 again.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While lying low at her hideout, Boys keeps trying to run simulations of how the plan will unfold, but due to insufficient data as well as limited sources of information, her simulations are inconclusive.</p>
+
+:sprites[NPC-BoysAntiTank/1/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...</p>
+
+:sprites[NPC-BoysAntiTank/1/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p><span style="color: #A9A9A9">Commander, can Purin really be trusted?</span></p>
+
+:sprites[NPC-BoysAntiTank/1/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p><span style="color: #A9A9A9">Why would a stranger we've never met go so far for us?</span></p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as Boys' paranoia is about to spiral out of control, a sound can be heard from the end of the corridor.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>This is a passage in a deserted part of the building. Hardly anyone would ever come this way.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>It is indeed a secure location. We don't have to worry about being tracked.</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Boys, come on out.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boys peers out from her hiding place. Purin and a familiar figure are standing against the light. Their faces are obscured by shadow.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Are you No. 390 or 433?</p>
+
+:sprites[NPC-HK433/0/position,gradientshow] :remote[] :narrator[433] :color[#fff] <p>I have recovered my memory.</p>
+
+:sprites[NPC-HK433/0/position,gradientshow] :remote[] :narrator[433] :color[#fff] <p>Boys, is the Commander safe?</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Yes.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin looks back and forth curiously at the two Dolls, who remain tense and motionless despite being clearly overcome with feelings.</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>This is supposed to be a touching reunion... Is that all you have to say to each other?</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>Cut the crap; what is the Commander's plan?</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>As an elite Doll, I've never had to ask about the operation plan in the middle of an operation...</p>
+
+:sprites[NPC-HK433/2/position|NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>The Commander believes that the abducted Dolls have their real memories sealed the way yours were.</p>
+
+:sprites[NPC-HK433/2/position|NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Purin has created an "Alarm Clock" virus that can help the Dolls recover their memories. Our job is to make it spread as much as we can.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>I remember when Purin infected me with the virus, it only took minutes for it to work...</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>If this virus is so effective, why don't we just infect each Doll as we come across them?</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>That's too slow. We'll only break the memory seal on a handful of Dolls, and Shimamura will be onto us.</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Besides, every time we help a Doll, we'll have to explain the situation to her and make sure she is on board with the Commander's plan.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>I doubt any Doll would refuse the Commander.</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>But it's undeniable that the Commander's plan is extremely risky. If we're discovered, there's no telling what awaits us.</p>
+
+:sprites[NPC-HK433/2/position|NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>It's true. There are too many variables in Sector 2Z64.</p>
+
+:sprites[NPC-HK433/2/position|NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>We can only take a gamble and try to unseal everyone's memories in one go and put an end to it all before Shimamura can stop us.</p>
+
+:sprites[NPC-HK433/0/position|NPC-Purin/1/position] :remote[] :narrator[433] :color[#fff] <p>All in one go...</p>
+
+:sprites[NPC-HK433/2/position|NPC-Purin/1/position] :remote[] :narrator[433] :color[#fff] <p>I see. That's why we need to get to the broadcast studio.</p>
+
+:sprites[NPC-HK433/2/position|NPC-Purin/1/position] :remote[] :narrator[433] :color[#fff] <p>We can connect with all the Dolls from there.</p>
+
+:sprites[NPC-HK433/2/position|NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Looks like I called it~</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>Sector 2Z64 conducts mandatory system-wide upgrades regularly. The next one will be later in the afternoon.</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>During the upgrade, all Dolls will be forced to connect with the broadcast studio to be vetted for the system upgrade.</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[433] :color[#fff] <p>So we'll make use of this opportunity, mix the "Alarm Clock" into the vetting process and send it out...</p>
+
+:sprites[NPC-HK433/1/position|NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Wait, mandatory systemwide upgrades?</p>
+
+:sprites[NPC-HK433/2/position|NPC-BoysAntiTank/0/] :remote[] :narrator[433] :color[#fff] <p>It's essentially a compulsory checkup to make sure there are no fatal loopholes or viral infections in the Dolls' system.</p>
+
+:sprites[NPC-BoysAntiTank/1/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Sector 2Z64 is isolated from the outside, right? In this kind of vacuum, why would they...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin comes to an abrupt halt.</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>This could be their weakness.</p>
+
+:sprites[NPC-HK433/0/position|NPC-Purin/2/position] :remote[] :narrator[433] :color[#fff] <p>Weakness?</p>
+
+:sprites[NPC-HK433/0/position|NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>It means that even with the memory seal, the Dolls' neural clouds are still unstable and require regular inspection.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>That would certainly explain the system upgrades...</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>What if they fail the vetting process for the system upgrade?</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>According to Mizukane, they will be taken to Big Brother's room for repairs.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>They will be released after passing the next system upgrade.</p>
+
+:sprites[NPC-BoysAntiTank/1/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Repairs... That sounds really fishy.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Has anyone ever returned from such repairs?</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>Yes.</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Just so you know, Miss 433, since you sound so self-assured... Before I broke your memory seal, more than half of your memories were fabricated.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Alright, I'm not absolutely certain, but I do remember a Doll who was taken away for failing the upgrade vetting process.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Then she came back after a few days, looking perfectly fine.</p>
+
+:sprites[NPC-HK433/0/position|NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Who was it?</p>
+
+:sprites[NPC-HK433/0/position|NPC-BoysAntiTank/0/] :remote[] :narrator[433] :color[#fff] <p>Ibis.</p>
+
+:sprites[NPC-HK433/0/position|NPC-BoysAntiTank/1/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Ibis...</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>If we can find Ibis, we must ask her about Big Brother's room.</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>Big Brother's room... It's certainly a key location.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Sounds almost like a hidden boss room in video games.</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>Hush, we're here.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>433 opens the door of the broadcast studio using a key, and the trio enter the room.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The playback freezes on this frame.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_jail.png
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Back in the present.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In an unknown area in Sector 2Z64.</p>
+
+:audio[] /audio/bgm/m_avg_labyrinth.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Major points at Purin in the simulation created from Boys' memory fragment.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She strokes her chin thoughtfully with a slight frown.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Up to this moment, things were still going according to plan.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What are you thinking, Major?</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Esaki made quite an important observation here.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You mean the instability of the Dolls' neural clouds in Sector 2Z64 even with the memory seal?</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[Batou] :color[#fff] <p>Yes. She's as astute as ever, zeroing in on their weakness the moment she got here.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Big Brother's room is no doubt just as important. We don't have any information about it, but I believe it will prove crucial to a breakthrough.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yeah, I agree.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander redirects their attention to the simulation playback. Purin is still deep in thought.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">Back then, you were clearly still...</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">So what made you change your mind?</span></p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Commander, I'm going to comb through the rest of Boys' memory fragments.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Okay.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_securitybureau.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Several hours ago.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the broadcast studio of the Ministry of Truth, Sector 2Z64.</p>
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As soon as the door opens, the gloomy, oppressive air spills out from within.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The dimly-lit room is jam-packed with flickering screens.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...There are so many surveillance cameras?</p>
+
+:sprites[NPC-BoysAntiTank/0/|NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Yeah. All these feeds are transmitted from the telescreens.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>The telescreens? Aren't those for communication?</p>
+
+:sprites[NPC-BoysAntiTank/0/|NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>What kind of communication port would have to be installed all over the place?</p>
+
+:sprites[NPC-BoysAntiTank/0/|NPC-Purin/1/position] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...Then could they have spotted us already?</p>
+
+:sprites[NPC-BoysAntiTank/0/|NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Took you long enough to realize that, but luckily for you, I've been scrubbing us off the telescreen feeds along the way!</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Beautifully done.</p>
+
+:se[] /audio/se/AVG_Shield_Startup.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>433 activates the broadcast system deftly.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>I was tasked with broadcasting the system upgrade announcement this time.</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>The system upgrade will begin in ten minutes. We must complete our preparations by then.</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>Purin, please take care of the security system. Boys, help me with installing the "Alarm Clock" virus.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Sure.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Alright!</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Hm? Wait, why are you just bossing me around like the Commander...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin mutters as she walks over to the security system operation terminal.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Without her constant jabbering, the entire broadcast studio is now silent.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Following the standard procedure, 433 sets up a broadcast to announce the upcoming system upgrade, while Boys prepares for the installation of the "Alarm Clock" virus.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>...</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Are you the only Doll at the base right now?</p>
+
+:sprites[NPC-HK433/0/position|NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Yes.</p>
+
+:sprites[NPC-HK433/0/position|NPC-BoysAntiTank/0/] :remote[] :narrator[433] :color[#fff] <p>Then you are the adjutant-on-duty.</p>
+
+:sprites[NPC-HK433/3/position|NPC-BoysAntiTank/0/] :remote[] :narrator[433] :color[#fff] <p>How... how's the Commander doing?</p>
+
+:sprites[NPC-HK433/3/position|NPC-BoysAntiTank/1/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>They took it pretty hard, but they haven't lost hope yet.</p>
+
+:sprites[NPC-HK433/3/position|NPC-BoysAntiTank/1/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>The Commander is working out a way to rescue the abducted Dolls.</p>
+
+:sprites[NPC-HK433/2/position|NPC-BoysAntiTank/1/] :remote[] :narrator[433] :color[#fff] <p>As an adjutant, your report can't be so ambiguous!</p>
+
+:sprites[NPC-HK433/4/position|NPC-BoysAntiTank/1/] :remote[] :narrator[433] :color[#fff] <p>What do you mean, "took it pretty hard"? What were their exact bio indicators? Were you also monitoring their mental state? Keeping track of their nutritional intake? Have they been exercising regularly?</p>
+
+:sprites[NPC-HK433/4/position|NPC-BoysAntiTank/2/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/4/position|NPC-BoysAntiTank/2/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Such stalkerish behavior is unbecoming of a knight.</p>
+
+:sprites[NPC-HK433/2/position,shake|NPC-BoysAntiTank/2/] :remote[] :narrator[433] :color[#fff] <p>Then you're clearly slacking off!</p>
+
+:sprites[NPC-HK433/2/position,shake|NPC-BoysAntiTank/2/] :remote[] :narrator[433] :color[#fff] <p>When I get back, I'll strike your name off the next adjutant duty roster!</p>
+
+:sprites[NPC-HK433/2/position|NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Do whatever you want when you get home.</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/2/position|NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...Stop giving me that look.</p>
+
+:sprites[NPC-HK433/2/position|NPC-BoysAntiTank/2/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>To tell you the truth, the Commander's mental health hasn't been the best lately. Their eating and sleeping schedule has also been rather erratic.</p>
+
+:sprites[NPC-HK433/2/position|NPC-BoysAntiTank/2/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Probably due to their emotional state, even their command style has become much more aggressive.</p>
+
+:sprites[NPC-HK433/4/position|NPC-BoysAntiTank/2/] :remote[] :narrator[433] :color[#fff] <p>Do you know what is bothering the Commander?</p>
+
+:sprites[NPC-HK433/4/position|NPC-BoysAntiTank/1/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>They didn't say anything explicitly, but I suspect they might be worried that the Dolls, deceived by this beautiful illusion, would refuse to return to reality.</p>
+
+:sprites[NPC-HK433/3/position|NPC-BoysAntiTank/1/] :remote[] :narrator[433] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/3/position|NPC-BoysAntiTank/1/] :remote[] :narrator[433] :color[#fff] <p>If I had known, I would've told the Commander about it.</p>
+
+:sprites[NPC-BoysAntiTank/3/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>You mean the thing we're preparing?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>What thing?</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[433] :color[#fff] <p>You know, our—</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>Hey, why are you eavesdropping on us?</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>You didn't seem to be having a secret conversation at such decibels.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>You're done?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Yep, their security system is surprisingly backward. I sorted it out in minutes.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I even had a browse around their database, but I didn't find anything interesting, sadly.</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[433] :color[#fff] <p>Right, we're basically ready as well.</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Three minutes until the system upgrade!</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Should we start the activation process?</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[433] :color[#fff] <p>Yeah, let's do it.</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>433 finishes the final setup for the broadcast and turns on the microphone.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>No. 390 here. All set.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Commencing broadcast of system upgrade.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The monitors all start showing the face of an avatar, and a cold, emotionless voice announces the start of the system upgrade.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>What else do we need to do?</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Just wait for the Dolls to connect to the system.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A comms request from the Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">Purin, Boys, I have located the Doll signals.</span></p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Commander, we are in the process of breaking the memory seal on the Dolls.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">Good. I'm also attempting to retake command.</span></p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Understood! Remember to have the Major and Mr. Batou be your pathfinders.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The trio is just starting to feel a bit relieved when...</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzt... The line cuts out abruptly.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Commander?!</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>What's going on? Purin, are we getting signal fluctuations?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin's attention is drawn to the monitors.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>...The "Alarm Clock" wasn't transmitted.</p>
+
+:sprites[NPC-HK433/4/position,shake] :remote[] :narrator[433] :color[#fff] <p>How is that possible?!</p>
+
+:audio[] /audio/bgm/GF_EV5_BattleL1.m4a
+
+:se[] /audio/se/AVG_21Winter_Click_Keyboard.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>433 pulls up the backend logs to check the execution of their earlier command.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But no matter what she does, the monitors do not react. It is just the same face reading out the announcement emotionlessly.</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[433] :color[#fff] <p>Why isn't the system responding to my command?</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>The security system didn't register any errors... What is going on?</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Can you force quit?</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>...I could, but that would draw attention to the broadcast studio immediately.</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Should we risk it?</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>There are no alternatives. Do it.</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>433 opens the force quit terminal and presses the button without hesitation.</p>
+
+:se[] /audio/se/AVG_tinnitus_0.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzzt! The ear-splitting noise almost shorted their neural clouds, but the impassive face remains on the monitors.</p>
+
+:sprites[NPC-HK433/4/position,shake] :remote[] :narrator[433] :color[#fff] <p>It didn't work!</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Were they onto us all along? The system isn't acknowledging any of our commands...</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>...</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Should we withdraw?</p>
+
+:se[] /audio/se/AVG_Tinnitus.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzzt! The noise is growing increasingly torturous.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boys grabs 433's pale face and shouts at the top of her voice—</p>
+
+:sprites[NPC-BoysAntiTank/0/shake] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p><span style="font-size: 1.0em">Get out of here, 433!</span></p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[433] :color[#fff] <p>It's already...</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>All the exits have been sealed!</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[433] :color[#fff] <p>Too late...</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>What?!</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Buy me some time. I'm gonna try—</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crackle—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The monitors showing the face suddenly emit a blinding flash.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boys presses her palms against her eyes. Before she can react, another flash burns her eyes.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>What is happening...?</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Trapped in the room and assaulted continuously by what feels like countless flashbangs going off one after another, Boys and co. are utterly decapacitated.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Purin/2/position,shake] :remote[] :narrator[Purin Esaki] :color[#fff] <p><span style="font-size: 1.0em">Boys, watch out!</span></p>
+
+:se[] /audio/se/AVG_21Winter_FT_Heel.m4a
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...What?</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[433] :color[#fff] <p>Miss Mizukane...</p>
+
+:se[] /audio/se/AVG_Scene_Transfer.m4a
+
+:sprites[NPC-Suzuka/0/position,gradientshow] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Hello, strangers.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boys jumps in surprise, but it's already too late—</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A soft hand is wrapped around her jaws.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The grip is gentle, as if it was just scratching a cat's chin, but Boys might as well have been struck by lightning.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Darkness obscures her vision, and the world melts away...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

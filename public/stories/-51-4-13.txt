@@ -1,0 +1,650 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ro635mod/pic_RO635Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ro635mod/pic_RO635Mod_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Koleda\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-koleda/NPC-Koleda.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ump9mod/pic_UMP9Mod_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ump9mod/pic_UMP9Mod_dislike.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ump9mod/pic_UMP9Mod_happy.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/ar15mod/AR15Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/ar15mod/pic_AR15Mod_8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ar15mod/AR15Mod_伤心.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AngeDamage\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Rifle.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_PPT_Switch.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/2021white_griffinspawar.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2022winter_tower_inside_e.png\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/images/background/2022winter_onway.png\", \"/audio/bgm/GF_21summer_intro_DemonVariation.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/GF_EV6_Motor_Loop.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_PPT_Switch.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Aeneas Conference Room current progress saved. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 1 - 100% complete. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 2 - 50% complete. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 3 - 0% complete. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 4 - 100% complete. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 5 - 0% complete.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 0 - 99% complete.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Operation Aeneas—"Phase 0". </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Target—Anna Viktorovna Tsoi.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+
+:audio[] /audio/bgm/GF_EV6_Motor_Loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the Eastern Tower, Avernus.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>(Rapid footsteps) </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635, now utterly alone, dashes up the spiral staircase while keeping close to the wall.</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is incredibly fast. When she reaches a floor, she'd kick open the door and rush in without even bothering to check if it's safe. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She cannot afford to waste even half a second.</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>...?!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[???] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All of a sudden, a black blur darts out from around the corner and blocks her path.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635 lifts her gun without pause and is about to pull the trigger when her opponent grabs it by the barrel—</p>
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The shot misses its mark and smashes the light on the ceiling instead.</p>
+
+:se[] /audio/se/AVG_Combat_Hits.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smack! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635 switches effortlessly over to hand-to-hand combat and delivers a series of physical blows with her gun.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Much to her surprise, her opponent starts countering her attacks with the same technique. After exchanging a few blows, they each end up tugging at one end of the submachine gun and arrive at a stalemate. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just then, her opponent speaks.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[???] :color[#fff] <p>Are you looking for Angelia, RO635?</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>...?!</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_1.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It all happened in just a few seconds. Only now does RO get a good look at the assailant. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is a nondescript-looking Nyto.</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[???] :color[#fff] <p>Go back to where you came from, RO. </p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[???] :color[#fff] <p>Ange won't go with you.</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[NPC-Koleda/0/shake] :remote[] :narrator[???] :color[#fff] <p>...?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Nyto can barely finish her sentence when a force suddenly knocks her off her feet.</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk!</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clack. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635's muzzle is pressed firmly against the Nyto's face. She blinks, then she raises her arms in silent cooperation.</p>
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>Who are you?</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>You can call me Koleda.</p>
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>Where is Ange?</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>As I said, Ange won't be going with you.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p><span style="font-size: 1.0em">I'm asking you one more time—where the hell is Ange?!</span></p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Looking at the murderous T-Doll before her, Koleda knows that the only thing keeping her from pulling the trigger is her last remaining shred of reason.</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[Koleda] :color[#fff] <p>...Come with me.</p>
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>If you waste my time, I'll make you regret you ever existed.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Koleda can sense RO635's raging fury even without turning her head. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>If she does anything even remotely suspicious, she will experience the most ruthless retribution in the world. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She has no choice but to keep her hands high up in the air and lead RO635 to Ange's room.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_onway.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
+
+:audio[] /audio/bgm/GF_21summer_intro_DemonVariation.m4a
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Tsk...!</p>
+
+:sprites[UMP9Mod/4/position] :remote[] :narrator[UMP9] :color[#fff] <p>45!</p>
+
+:se[] /audio/se/AVG_The_Division_Grenade.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 lobs a grenade at the Paradeus forces that are pouring in before ducking back behind cover. She resumes her typing on the portable terminal.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Cover me for a bit, 9! </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...I'm going to try and get the comms back up.</p>
+
+:sprites[UMP9Mod/2/position] :remote[] :narrator[UMP9] :color[#fff] <p>45...</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bramedb's cyber attack has left UMP9 very weak and feeble, and she is sustaining even more damage in this confrontation with Paradeus. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is still doing much better than UMP45, who is taking the brunt of enemy fire, but the two sisters are utterly helpless against these persistent black and white Nytos and their forces. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The only good news is that no high-ranking Nyto units are present.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Most of their equipment have been left at the outpost that they abandoned. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 must rely on her own processing capacity to keep the comms up and running... but she cannot spare it when she is busy escaping from enemy pursuit.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP9 watches as UMP45 types furiously on her terminal. She looks back at the forces closing in from behind.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[UMP9Mod/2/position] :remote[] :narrator[UMP9] :color[#fff] <p>Say, 45. </p>
+
+:sprites[UMP9Mod/2/position] :remote[] :narrator[UMP9] :color[#fff] <p>Your neural cloud has a lot of storage, right?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...I suppose. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Why do you ask?</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Transferring data.</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45's eyes widen when she realizes what it is that UMP9 is transferring to her.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...Neural cloud backup? </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="font-size: 1.0em">What are you doing, 9?!</span></p>
+
+:sprites[UMP9Mod/3/position] :remote[] :narrator[UMP9] :color[#fff] <p>Stay safe, 45.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>9, come back!!!</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 reaches out to grab UMP9 by the shoulder, but grasps nothing.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As if her previous frailty never was, UMP9 vaults over her cover nimbly and charges straight towards the Paradeus troops, who are just several feet away.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="font-size: 1.0em">9!!</span></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!!!!</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 scrambles to her feet and tries to go after UMP9, but the moment she gets up, she is thrown back on the ground by the shockwave.</p>
+
+:se[] /audio/se/AVG_tinnitus_0.m4a
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p>(Coughs)</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzt... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her neural cloud crackled dangerously upon impact.</p>
+
+:se[] /audio/se/AVG_NightVision_Start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her neural cloud only recovers after three seconds.</p>
+
+:background[] :classes[!night] /images/background/2022winter_onway.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>—!!</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The moment she regains consciousness, she picks herself off the ground. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The horde of Nytos that were almost upon her have disappeared. Only vaguely recognizable severed limbs and body parts remain near the crater left by the explosion. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She spots the broken shards of UMP9's goggles right away.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>(Static)</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Comm signals connected...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">(Static) Umbre... (Static) to U... (Static) ...corn.</span> </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Mission... (static) accom... (Static)</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>......</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Operation Aeneus, successful. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>99% complete.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_griffinspawar.png
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the silent conference room, the Commander gazes at the map before them with furrowed brow and crossed arms. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It has already been an hour since they lost contact with Task Force Aeneas. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No matter how many times they attempt to re-establish the connection, they just can't get through the signal jam. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nobody but Dandelion can do anything to try to solve the issue, and try she has. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Next to the Commander, ST AR-15 is trying her best to remain calm, but her restless pacing betrays her anxiety.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>Commander...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">—Have you gotten through?!</span></p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>...Not yet. </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>I was just going to suggest that it's better to have more than one string to our bow. </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>What if they're already...</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p><span style="font-size: 1.0em">Just shut the fuck up if you have jack shit to say!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander may not be as verbally aggressive as ST AR-15, but they are equally disheartened by Dandelion's words.</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>Hold on...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just then, Dandelion's expression shifts.</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>What is it now? This isn't the time for jokes!</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>I'm not joking... Commander. </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>I just connected to the conference room...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">Log in at once!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander jumps up from their seat.</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>...Yes, Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion nods, but her odd expression does not escape the Commander's eyes.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Connecting...</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Logging into Aeneas Conference Room... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Designation - Dandelion.</p>
+
+:se[] /audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Identity verified.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>...I have nothing to do with this.</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_2.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The three of them all stare at the screen. Both the Commander and ST AR-15 are rendered speechless as they read through the list of users.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Umbrella - Offline. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ferrum - Offline. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Unicorn - Offline. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nitrogen - Offline. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Chessmaster - Logged Out. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Wolf Pack - Extracted. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Black Box - Logged Out.</p>
+
+:sprites[AR15Mod/2/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Have they all...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...We just lost their signals, so no conclusion can be drawn from that. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Dandelion, what's this?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander points at a new file in the conference room.</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>The file is titled "For the Commander".</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>Extracting... It's a video clip. I'm opening it now.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Analyzing format... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Playing.</p>
+
+:se[] /audio/se/AVG_PPT_Switch.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a flicker, the screen reveals a familiar figure. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander stops breathing for a second.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_griffinspawar.png
+
+:classes[fade-in !blank] :sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...Long time no see, Commander.</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange looks very battered and bruised in the clip, but her firm and resolute gaze shows that her spirit remains unbroken. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>For some reason, just the sight of her face puts the Commander at ease.</p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Time is short so I'll get to the point.</span> </p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">I'm really sorry, but I can't leave this place just yet.</span></p>
+
+:sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>What?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before the Commander can react, ST AR-15 exclaims with wide eyes. RO635 and SOP-II's fate is still unknown—she has never been more high-strung.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But the Commander simply waits quietly for Ange to continue.</p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...This may be hard for you to swallow.</span> </p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">You went to such great lengths and arranged for a task force to rescue me... yet this is the answer you get.</span> </p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">However, I have a very compelling reason for my decision.</span></p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">I will tell you the reason—you deserve that much.</span> </p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">But before that, you must answer a question.</span></p>
+
+:sprites[NPC-AngeDamage/0/通讯框,同时置暗] :remote[NPC-AngeDamage/0] :narrator[ST AR-15] :color[#fff] <p>Question?</p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Commander, what should we look to in order to save the world?</span></p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Go on, give me your answer.</span></p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">This will tell me... whether we are really on the same side.</span></p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>What the hell...? Why has it stopped?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Dandelion?</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>The second half of the video is encrypted. </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>It will only resume with a password... I'm guessing that's the "answer". </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>I can also try to break the code by force... if you don't know the correct answer?</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>What a strange question... Who knows what it is that she wants to hear.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange... I believe the answer you're looking for is... </p>
+
+- <p>The past... </p>
+
+  `branch = 1`
+
+- <p>The present... </p>
+
+  `branch = 2`
+
+- <p>The future...</p>
+
+  `branch = 3`
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...To uphold the past and carve up the world the old way—like the Earl, like Oberstein, like those bureaucrats. </p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To restore their idea of "order" to the world, where their rules are followed, their authority is obeyed, and their interests are protected. </p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the Earl puts it, the minority decides the rules, and the majority has to follow the "right path". </p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But are they really right? </p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>If they were... the world wouldn't be in this sorry state. </p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The past is a mistake. Their immutability will only lead to repeated tragedies. </p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No, this isn't it.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...It's the present.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...To blaze a trail to the future—that does sound very appealing. </p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander mulls over these words and imagines the possibilities that the future holds. </p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However... in order to realize such a world, what would be the cost, and who would bear the cost? </p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>If people who pin all their hopes on the future squander what they have in the present. How much of what should be saved will remain when the future comes? </p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>How can we talk of the future if the present is lost?</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...To safeguard the present. Yes, that's right. Like what Ange, Mr. Kryuger, Machlian, and all the people on their side have been doing. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Forget the countless tragedies of the past. Forget how the self-righteous hypocrites spin their lies... Forget all the sacrifices, and the bright but intangible future. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Them. Us. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>What we can protect, what we can maintain, what we can trust and what is within reach... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's the present.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_griffinspawar.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The present...</p>
+
+:classes[!fade-in] :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Hm?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...It's the present, Ange. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Our focus has never changed. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It's not something in the past. It's not something intangible. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It's the present that we're living and breathing.</p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:se[] /audio/se/AVG_PPT_Switch.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzt...</p>
+
+:sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...! </p>
+
+:sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>It-it's playing again!</p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...I knew it all along.</span> </p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">In the end, we really are allies, Commander.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the screen, Ange smiles in relief before turning serious again.</p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">The situation has changed, Commander.</span> </p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">His goal isn't to eradicate Paradeus.</span> </p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">What he wants... is to bring William under his control.</span></p>
+
+:sprites[NPC-AngeDamage/0/通讯框,同时置暗] :remote[NPC-AngeDamage/0] :narrator[Commander] :color[#fff] <p>...?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even though Ange didn't give the name, the Commander understands right away who she's referring to.</p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">...I will never let that happen.</span> </p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">If he decides to withdraw from this operation, then I'll pick up where he's left off and eradicate Paradeus.</span></p>
+
+:sprites[NPC-AngeDamage/0/通讯框,同时置暗] :remote[NPC-AngeDamage/0] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">A demon is a demon, not because of his greed, but because he possesses a demon's powers.</span> </p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">We must not let him acquire this power, which has already cost so many lives...</span> </p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">As for William, I think it's time we settle things with him.</span></p>
+
+:sprites[NPC-AngeDamage/0/通讯框,同时置暗] :remote[NPC-AngeDamage/0] :narrator[Commander] :color[#fff] <p>You're using yourself as bait...?</p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">I have received the gift that you had RO deliver to me.</span> </p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">I also have some help here. You don't have to worry about me.</span></p>
+
+:sprites[NPC-AngeDamage/0/通讯框,同时置暗] :remote[NPC-AngeDamage/0] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">...Time's almost up, Ange.</span></p>
+
+:sprites[NPC-AngeDamage/0/通讯框,同时置暗] :remote[NPC-AngeDamage/0] :narrator[] :color[#fff] <p>Ange smiles at the camera, her eyes gleaming with great determination.</p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Listen, Commander.</span> </p>
+
+:sprites[NPC-AngeDamage/0/通讯框] :remote[NPC-AngeDamage/0] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">My plan is to—</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>......</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The screen goes dark.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

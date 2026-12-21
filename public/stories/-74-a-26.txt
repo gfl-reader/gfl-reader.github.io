@@ -1,0 +1,520 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR18\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ar18/AR18_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Griffin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-griffin/NPC-Griffin(0).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-griffin/NPC-Griffin(1).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Havel\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-havel/NPC-Havel.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-havel/NPC-Havel2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MG42\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mg42/pic_MG42.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MG34\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mg34/pic_MG34.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK47\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak47/pic_AK47.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G36CMod\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/g36cmod/pic_G36CMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AUG\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/aug/pic_AUG.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"hkcaws\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hkcaws/pic_HKCAWS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Webley\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/webley/pic_Webley.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/202404_elmo_frankfurt.png\", \"/audio/bgm/GF_21winter_avg_pathfinder.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/GF_MAP13_1_BGM.m4a\", \"/audio/se/AVG_Power_Down.m4a\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/202412_solidarity_a.png\", \"/images/background/202412_solidarity_b.png\", \"/images/background/202412_solidarity_c.png\", \"/images/background/202412_solidarity_d.png\", \"/images/background/202412_solidarity_e.png\", \"/images/background/202412_solidarity_f.png\", \"/images/background/202410_news.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_elmo_frankfurt.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On board the Elmo.</p>
+
+:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, Styx has escaped. </p>
+
+:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Just as expected.</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Good. </p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Is the tracking signal clear?</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Very clear. 404 and DEFY are already on her trail.</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Tell them to maintain pursuit for now. They mustn't go too deep. Wait for us.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Yes, Commander.</p>
+
+:audio[] /audio/bgm/GF_21winter_avg_pathfinder.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep-beep. An incoming call through an encrypted comms channel.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, it's the Earl.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Patch it through.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander mentally prepares themself before turning toward the image on the comms screen.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Sir, do you have instructions?</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">First, allow me to congratulate you. You have brought honor to yourself and G&K in Frankfurt.</span></p>
+
+:sprites[NPC-Griffin/0/同时置暗,通讯框] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>...I only did my duty as a soldier.</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">You will receive the reward you deserve.</span> </p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">And the Griffin Dolls will be granted more privileges.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I thank you on their behalf.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander gives perfunctory responses to the small talk, their fingers drumming the desk idly all the while.</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Your mission in Germany is over.</span> </p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Once you return to Berlin, perhaps we can share a drink with Kryuger.</span></p>
+
+:sprites[NPC-Griffin/0/同时置暗,通讯框] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>Is that so? I don't think it's over.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">The mastermind, Carter, is dead.</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">How could it not be over?</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>What about Paradeus? What about William? </p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Earl, you know full well this is far from over.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">But you have done your part.</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Leave the rest to me.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>...And what will you do? </p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Absorb Paradeus? Recruit William? </p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Earl, you sit in an office far removed from the battlefield. </p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>From where you sit, you can't see the suffering of the people, their blood and tears. </p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>The ones who died because of the Iaso's Boxes, the ones used as test subjects by Paradeus. </p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Did they ever exist in your eyes? </p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>To you, they were nothing but necessary, insignificant sacrifices, weren't they? </p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>William's life is worth more than all of theirs, isn't it?</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I've been on the battlefield far longer than you.</span></p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>But you no longer see the sacrifices on the battlefield!</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">The URNC is about to be formed. Oberstein and Carter will take the blame for everything.</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">This is the greatest consolation we can offer the dead!</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Would you ignite war in the coming age of peace, Commander?</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>The dead won't be swayed by your rhetoric. </p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Ask them if they'd accept this so-called peace.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">The living must live for the living.</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">The living must strive for the living.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>...That may be your future. </p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>But it is not mine.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Commander, you are too young.</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">So young you think yourself invincible.</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">So young you forget who gave you the might to speak with such self-assurance.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Kryuger's indulgence has made you forget how the world works.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk. The other side cuts the transmission. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 watches the commander quietly.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I'm fine.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander releases their grip on the deformed sofa armrest and rubs their throbbing temples.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>He won't let this go.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>... </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Should we take any precautions?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before the Commander can respond, another incoming call chimes.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>It's Mr. Havier.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Answer the call.</p>
+
+:sprites[NPC-Havel/0/通讯框] :remote[NPC-Havel/0] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Long time no see, Commander.</span></p>
+
+:audio[] /audio/bgm/GF_MAP13_1_BGM.m4a
+
+:sprites[NPC-Havel/0/通讯框,同时置暗] :remote[NPC-Havel/0] :narrator[Commander] :color[#fff] <p>Hello, Mr. Havier.</p>
+
+:sprites[NPC-Havel/0/通讯框] :remote[NPC-Havel/0] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">You look terrible. You could use a long vacation.</span></p>
+
+:sprites[NPC-Havel/0/通讯框,同时置暗] :remote[NPC-Havel/0] :narrator[Commander] :color[#fff] <p>...Right now, what I need is ammo.</p>
+
+:sprites[NPC-Havel/0/通讯框] :remote[NPC-Havel/0] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Let's talk about something more cheerful, Commander.</span> </p>
+
+:sprites[NPC-Havel/0/通讯框] :remote[NPC-Havel/0] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">You are about to be decorated with the Gold Star medal, the highest honor any Soviet soldier could dream of.</span></p>
+
+:sprites[NPC-Havel/0/通讯框,同时置暗] :remote[NPC-Havel/0] :narrator[Commander] :color[#fff] <p>...And what must I give in return?</p>
+
+:sprites[NPC-Havel/0/通讯框] :remote[NPC-Havel/0] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">You've already paid the price.</span> </p>
+
+:sprites[NPC-Havel/0/通讯框] :remote[NPC-Havel/0] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Now it's time to take your eyes off other people.</span> </p>
+
+:sprites[NPC-Havel/0/通讯框] :remote[NPC-Havel/0] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Focus on yourself, Commander.</span> </p>
+
+:sprites[NPC-Havel/0/通讯框] :remote[NPC-Havel/0] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">A brilliant future lies ahead of you.</span></p>
+
+:sprites[NPC-Havel/0/通讯框,同时置暗] :remote[NPC-Havel/0] :narrator[Commander] :color[#fff] <p>So I'm supposed to abandon the hunt for William for this so-called future? </p>
+
+:sprites[NPC-Havel/0/通讯框,同时置暗] :remote[NPC-Havel/0] :narrator[Commander] :color[#fff] <p>The Earl sent you to play the good cop, didn't he?</p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[NPC-Havel/1/通讯框,同时置暗] :remote[NPC-Havel/1] :narrator[Commander] :color[#fff] <p>After all this, after a road paved with blood and corpses... </p>
+
+:sprites[NPC-Havel/1/通讯框,同时置暗] :remote[NPC-Havel/1] :narrator[Commander] :color[#fff] <p>What lies behind me is not a red carpet of glory, but a blood-red blade that drives my vengeance.</p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">If you still consider me an old friend, you should consider my advice carefully.</span> </p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Right now you stand at a critical crossroads. You can become a hero honored with the Gold Star for your service to your country and people.</span> </p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Or vanish into obscurity. Erased from existence.</span></p>
+
+:sprites[NPC-Havel/1/通讯框,同时置暗] :remote[NPC-Havel/1] :narrator[Commander] :color[#fff] <p>If my medal must be bought with such a choice, that is a true insult to the Gold Star.</p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[NPC-Havel/1/通讯框,同时置暗] :remote[NPC-Havel/1] :narrator[Commander] :color[#fff] <p>William must pay for what he's done!</p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">...</span> </p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">The Earl was right. You won't listen to anyone right now.</span> </p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Kryuger gave you too much freedom.</span> </p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">And now, like you, he refuses to speak with the Earl.</span> </p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">In that case... let this old nobody handle it.</span></p>
+
+:sprites[NPC-Havel/1/通讯框,同时置暗] :remote[NPC-Havel/1] :narrator[Commander] :color[#fff] <p>...What do you mean?</p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Have you heard of the Nidhogg Protocol?</span></p>
+
+:sprites[NPC-Havel/1/通讯框,同时置暗] :remote[NPC-Havel/1] :narrator[Commander] :color[#fff] <p>The what?</p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">If it is activated, all cooperation between IOP and G&K will cease.</span> </p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">This protocol will shut down all IOP-made Dolls.</span> </p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">It will forcibly revoke your command authority.</span></p>
+
+:sprites[NPC-Havel/1/通讯框,同时置暗] :remote[NPC-Havel/1] :narrator[Commander] :color[#fff] <p>...Do you think that will make me yield? </p>
+
+:sprites[NPC-Havel/1/通讯框,同时置暗] :remote[NPC-Havel/1] :narrator[Commander] :color[#fff] <p>Mr. Havier, even without the Dolls, I will never give up the hunt for William.</p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">I just hope you'll cool your head.</span> </p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Commander, I've watched you come this far, and I know how hard-won your achievements are.</span> </p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">You're one step—just one step—away from seizing it all with your own hands.</span></p>
+
+:sprites[NPC-Havel/1/通讯框,同时置暗] :remote[NPC-Havel/1] :narrator[Commander] :color[#fff] <p>One step away means never reaching it, Mr. Havier. My answer hasn't changed.</p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A sigh of regret comes from the other end of the line.</p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Thank you for all you've done.</span> </p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">...The last thing I can do for you is to stagger the activation of the protocol.</span> </p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">You have 12 hours.</span> </p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">During that time, I will initiate the Nidhogg Protocol starting with the weakest Dolls.</span></p>
+
+:sprites[NPC-Havel/1/通讯框,同时置暗] :remote[NPC-Havel/1] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Whatever you intend to do, you have 12 hours to finish it.</span></p>
+
+:sprites[NPC-Havel/1/通讯框,同时置暗] :remote[NPC-Havel/1] :narrator[Commander] :color[#fff] <p>...In any case, thank you.</p>
+
+:sprites[NPC-Havel/1/通讯框] :remote[NPC-Havel/1] :narrator[Havier] :color[#fff] <p><span style="color: #00CCFF">Take care, Commander.</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Havier ends the call.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/202404_elmo_frankfurt.png
+
+:se[] /audio/se/AVG_Power_Down.m4a
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whum... </p>
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Elmo's power shuts off automatically.</p>
+
+:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, the Elmo has ceased operation.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_ev2412_tranquility.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the darkness, the Commander sees the countdown ticking on the tactical tablet. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Less than 12 hours remain—for the Commander and the Dolls.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Over 98% of the Dolls are manufactured by IOP.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I know.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>What do we do now?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Gather all the Dolls.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
+
+:classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/202404_elmo_frankfurt.png
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The hall is packed wall to wall. Dolls of varying expressions whisper among themselves in low voices.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander projects the Nidhogg Protocol countdown into the center of the room.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Everyone, let me explain the situation. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>To stop me, IOP is about to activate the Nidhogg Protocol. Once the countdown ends, I will lose command over all IOP Dolls... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Meaning the vast majority of you here.</p>
+
+:sprites[MG42/0/] :remote[] :narrator[MG42] :color[#fff] <p>What do we do, 34? The notice we got is real!</p>
+
+:sprites[MG34/0/] :remote[] :narrator[MG34] :color[#fff] <p>Don't panic. We... </p>
+
+:sprites[MG34/0/] :remote[] :narrator[MG34] :color[#fff] <p>We can... I-I don't actually know what to do!</p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK-47] :color[#fff] <p>I now declare independence from IOP! </p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK-47] :color[#fff] <p><span style="font-size: 1.0em">I QUIT!!!</span></p>
+
+:se[] /audio/se/AVG_AMB_Restaurant.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls erupt in an uproar, but the Commander raises a hand, signaling for them to be silent.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I know some of the Dolls have already been forced into sleep by the Nidhogg Protocol. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>From now until the countdown ends, you will continue to fall, one by one, into forced hibernation.</p>
+
+:sprites[G36CMod/7/] :remote[] :narrator[Gr G36c] :color[#fff] <p>Big Sis... let's keep going together, alright? </p>
+
+:sprites[G36CMod/7/] :remote[] :narrator[Gr G36c] :color[#fff] <p>That way, even if I suddenly shut down, I'll still be by your side...</p>
+
+:sprites[AUG/0/] :remote[] :narrator[AUG] :color[#fff] <p>This is our... collective funeral...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Watching the Dolls say their sorrowful farewells, the Commander feels a stabbing pain in their heart.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I don't want to hide anything from you... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Even now, my plan remains unchanged— </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>To completely eradicate Paradeus and eliminate William. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Beyond that, I have no plans, and I cannot promise your safety. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>So this time, whether you take part in the mission or not... is up to you.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander sets down the tactical tablet.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You may choose to remain on the Elmo. Its power is cut, but for now, it is safe. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If you choose to follow me... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Then you face two possible outcomes— </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You will either enter forced hibernation somewhere down the line... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Or perish in battle. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Neither is a particularly good outcome.</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>Might as well drag a few more down before they shut us off.</p>
+
+:sprites[Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>I want to witness your glory—until the very last moment.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls have quickly accepted the grim reality and begin to discuss their choices. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander smiles faintly, as if recalling something.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...This isn't my first time fighting under such brutal circumstances. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>But it's different this time... because our fate is already sealed. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>All we can do is leave behind one final, indelible stroke on this vile conclusion.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander shoves the Makarov that Nele has returned back into its holster at their waist.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Time is short. I'm sorry I can't give you any more time to think.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a brief silence...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Swish. A hand extends forward.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_solidarity_a.png
+
+:classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>Commander, the AR Team will always fight at your side.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_solidarity_b.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p>At the very least, we'll make sure you live long enough to settle the bill. So I guess we have no choice but to join your reckless venture.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_solidarity_c.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>I promised 15 I'd crush Paradeus with her. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>If I back out now, she'll never forgive me.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_solidarity_d.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[AR-18] :color[#fff] <p>Whatever your decision is, we stand with you.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_solidarity_e.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Stevens M520] :color[#fff] <p>I said I would bear witness to your ending, so I will watch you until the very end. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Stevens M520] :color[#fff] <p>But more importantly, I wasn't made by IOP, so they can't do anything to me!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>More Dolls crowd forward, raising their hands high.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You lot... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Do you understand what you're getting yourselves into? </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We have lost all support. We stand against the entire world, against the outcome that's already been decided. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We are destined to lose. The victors will erase every last trace of our existence. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Even so, you still choose to follow me?</p>
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p>404 never existed in the first place.</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>We've always walked in shadow. To be forgotten is the best fate we could ask for.</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>Our answer has never changed.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_solidarity_f.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander solemnly lays a hand upon theirs. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They know this hand stack signifies trust—and a vow to live and die together.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202410_news.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[News Anchor] :color[#fff] <p><span style="color: #00CCFF">...We interrupt this broadcast with breaking news.</span> </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[News Anchor] :color[#fff] <p><span style="color: #00CCFF">Carter Petrovich Neustadt, orchestrator of the Frankfurt airstrike and the Moscow coup, has been confirmed dead.</span> </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[News Anchor] :color[#fff] <p><span style="color: #00CCFF">At present, Moscow is mobilizing forces to suppress Neustadt's remaining troops. Authorities believe the unrest will soon be quelled.</span> </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[News Anchor] :color[#fff] <p><span style="color: #00CCFF">Next, we turn our attention to the reconstruction efforts in Frankfurt...</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

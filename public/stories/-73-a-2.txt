@@ -1,0 +1,836 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tony_AB\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-tony_ab/NPC-Tony_AB_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-tony_ab/NPC-Tony_AB_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak12/pic_AK12.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-ange/NPC-Ange.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/rpk16/pic_RPK16.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94/pic_AN94.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15/pic_AK15.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_TK_loading.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/images/background/2022winter_blackcity.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/images/background/2021white_safehouse.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/images/background/主界面背景.png\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_Zipper.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/bg-wildbattle.png\", \"/audio/se/AVG_Amb_Rain_0.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/images/background/bg-slum.png\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/202408_room.png\", \"/audio/bgm/GF_MAP10_BGM.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/bgm/GF_22W_BGM_4.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/se/AVG_Tinnitus.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/202407_taskforcedefy_room.png\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/se/AVG_splash_water.m4a\", \"/audio/se/AVG_Fire_Bonfire.m4a\", \"/audio/se/AVG_2022Saros_SCARL3.m4a\", \"/audio/bgm/BGM_TK_face.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_TK_loading.m4a
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dark Zone, Kamona.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is a world with countless rules, yet ruled by none.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_blackcity.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You've been following us down two blocks. Why don't you show yourself?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the eastern part of the Dark Zone lies a run-down town. Pedestrians are few and hurried; bullet holes scar the crude buildings—a silent testament to the town's poverty and lawlessness.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A weathered woman steps out from her hiding spot and approaches cautiously.</p>
+
+:sprites[/0/] :remote[] :narrator[Woman] :color[#fff] <p>Excuse me... are you special operatives?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She bows nervously as she addresses the Commander, who is clad in full combat gear with a rifle strapped to their back.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I am.</p>
+
+:sprites[/0/] :remote[] :narrator[Woman] :color[#fff] <p>Thank goodness! Please... you have to help me! Please save my son!</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The woman drops to her knees and lunges to throw her arms around the Commander's leg.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander swiftly steps back, chambers a round, and levels their gun at her head.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Back off.</p>
+
+:sprites[/0/] :remote[] :narrator[Woman] :color[#fff] <p>...Ah! I-I mean no harm!</p>
+
+:sprites[/0/] :remote[] :narrator[Woman] :color[#fff] <p>I'm sorry. I heard special operatives take all kinds of requests in the Dark Zone.</p>
+
+:sprites[/0/] :remote[] :narrator[Woman] :color[#fff] <p>I just want you to save my child. His name is Tony...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Heard from where?</p>
+
+:sprites[/0/] :remote[] :narrator[Woman] :color[#fff] <p>A relief doctor in town. She came from a big hospital in Marulos.</p>
+
+:sprites[/0/] :remote[] :narrator[Woman] :color[#fff] <p>She said if I found someone armed and in combat gear but bearing no insignia, they'd be a special operative, and they could help...</p>
+
+:sprites[/0/] :remote[] :narrator[Woman] :color[#fff] <p>I'm sorry... I didn't mean to trouble you.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>In the Dark Zone, one can't be too cautious around strangers... Get up.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander stows away their weapon, but still keeps a careful distance from the woman. They scan her hands and coat for any concealed weapons.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Talk. Maybe I can help.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2021white_safehouse.png
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Late at night. At a makeshift camp in the eastern Dark Zone.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>All the "cargo" sent out yet?</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>All but the new kid. The rest are at the port. Boat leaves in two days.</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Keep a close watch. Things have been tense lately—</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Who's there?!</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, the silence is broken by the dogs' barking. One of the guard curses and grabs his rifle.</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Go check it out.</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/主界面背景.png
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the darkness, pounding footsteps and ragged breathing can be heard.</p>
+
+:classes[!fade-in] :sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>(Pants) I-I can't run anymore...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Keep going! Don't stop!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Not far behind, four or five gang members are sweeping the area with flashlights. Two guard dogs start barking wildly.</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Over here!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beams of light converge at once. The two fleeing figures are caught in full view.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Down!</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander yanks the boy beside them to the ground as a burst of bullets rips overhead.</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Stop!</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Careful, we still need that "cargo" in one piece.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A man who appears to be in charge stops his subordinates from firing. He gives them a hand signal, and four men start circling toward the target.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Behind a haystack, the boy is curled beneath the Commander, his eyes wide with panic.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>What now?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Shhh...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No answer. The Commander gestures for silence, then edges to the right, using the haystack as cover. Suddenly—</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>F*ck! Over there!</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander drops two of them in quick succession, then dives and rolls behind a nearby truck as bullets throw sparks into the night.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Serve them some Molotovs! Let's give 'em a show!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Their position is completely exposed. Two gangsters are closing in from either side. The Commander is out of options.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smoke from the explosion clears to reveal the boy's stunned face. His right arm is still frozen mid-throw.</p>
+
+:classes[!fade-in] :sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>It... it worked?!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The commander steps out from behind the truck, still holding an unused smoke grenade. They kick one of the fallen gangsters, checking for signs of life. Nothing. They wave at the boy.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Where'd you get that grenade? Not bad, kid.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Come on, search the bodies. Let's see what we can use.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Zipper.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander combs through the fallen gangsters' gear, making sure not to leave a single bullet or medkit. They lift a bulging backpack and toss it to the boy.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Here. Catch.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clang.</p>
+
+:se[] /audio/se/AVG_2022Saros_Gunpast.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A sniper shot zips past, grazing the Commander's arm and slamming into the truck door behind them.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Get behind the oil drum! Now!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The boy drops the backpack and dives behind the vehicle, but he soon realizes that the Commander hasn't followed.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>Hurry—</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A second explosion drowns out his cry.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>—over here...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rustle. Crunch. The sound of military boots crushing grass.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The boy picks up a rock from the ground and clutches it tightly. He counts silently. One step... two steps...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As soon as the footsteps cross the front of the truck, he leaps up and hurls the rock—</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[NPC-Tony_AB/1/shake] :remote[] :narrator[Tony] :color[#fff] <p><span style="font-size: 1.0em">Go to hell!</span></p>
+
+:sprites[NPC-Tony_AB/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Hey! It's me!</p>
+
+:sprites[NPC-Tony_AB/1/] :remote[] :narrator[Tony] :color[#fff] <p>Huh?!</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>Whew... Sorry, you scared the hell outta me.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seeing the Commander's face, the boy sighs in relief and tosses away the rock sheepishly. It clatters under the truck.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Let's move. Grab the pack and stay sharp. Bullets could come at you anytime.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Always remember—this is the Dark Zone.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/bg-wildbattle.png
+
+:se[] /audio/se/AVG_Amb_Rain_0.m4a
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>M32 tactical headset? This will do. Noise cancellation is mediocre, but the sound amplification is alright.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Traveling through the jungle on a rainy night with a burden in tow is not a good idea. The Commander finds a place to take shelter and begins sorting through the spoils in their backpack.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Didn't expect them to be this tough... This job will probably lose me money.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The boy hands over his own backpack.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>Here. Take these too.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander glances at the boy's mud-streaked face and malnourished arms, then lowers their head and continues packing.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I gave them to you, so just keep it.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Your mother went to great lengths to get you out. She offered this much for this job.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They hold up their hand to indicate a figure. The boy's jaw drops.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>We don't have that kind of money!</p>
+
+:sprites[NPC-Tony_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I thought so too. She didn't look like someone wealthy.</p>
+
+:sprites[NPC-Tony_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I was going to do this for free, but she insisted on following the rules... Now tell me, how did the Sewer Rats end up going after you?</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>The Sewer Rats? You mean the ones who kidnapped me?</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>I don't know. I was on my way home when someone knocked me out. When I woke up, I was already here.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>There were others locked up with me at first, but they were taken away during the day... Said something about a transfer to the port.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>The port...?</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander seems to be lost in thought as they go through the motions of cleaning their gun, with no intention of continuing the topic.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>What's wrong?</p>
+
+:sprites[NPC-Tony_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Nothing. Get some sleep. I'll keep watch.</p>
+
+:sprites[NPC-Tony_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>We'll get you home when the sun comes up.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-slum.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Early morning. In a town on the northern outskirts of Marulos, Eastern Dark Zone.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tony excitedly throws open the front door of a dilapidated shack.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>We're here! Come on in!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Wait—</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_room.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A harsh red stains the moldy floor. Inside the room, a middle-aged man and woman lie lifeless in a pool of blood.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tony stands rooted at the doorway, stuck in the motion of opening the door, his smile still frozen on his face.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Back off!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Deaf to the world around him, Tony breaks free of the Commander's hand and rushes inside.</p>
+
+:sprites[NPC-Tony_AB/1/shake] :remote[] :narrator[Tony] :color[#fff] <p><span style="font-size: 1.0em">Dad! Mom! ...Who? Who did this?!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander lingers at the doorway, glances at the sunlit street, then back at the sobbing boy kneeling over his parents in the darkened room.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a sigh, they remove the newly-acquired tactical headset and step inside.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We need to leave—</p>
+
+:audio[] /audio/bgm/GF_MAP10_BGM.m4a
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Leave?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The door slams shut behind them.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_room.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A group of gangsters emerge from the adjoining room, surrounding them.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Got the guts to scam me out of my money? You're bold, alright.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Outnumbered and cut off, the Commander raises their hands to show that they mean no harm.</p>
+
+:sprites[NPC-Tony_AB/1/] :remote[] :narrator[Tony] :color[#fff] <p>You killed them?</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Your old man lost you at the gambling table and had you stolen back later. You should ask him—did he not see this coming when he came up with this scheme to hoodwink me?</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Can you read? See for yourself.</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A contract is thrown to the ground. Tony's hands tremble as he reads and rereads it, unable to believe what he sees. Then he suddenly rips it into pieces.</p>
+
+:sprites[NPC-Tony_AB/1/shake] :remote[] :narrator[Tony] :color[#fff] <p><span style="font-size: 1.0em">No! This isn't true! Dad would never do this!</span></p>
+
+:sprites[NPC-Tony_AB/1/] :remote[] :narrator[Tony] :color[#fff] <p>My mom... She hired someone to rescue me!</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>You mean this bitch?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The gang leader prods the lifeless woman on the floor contemptuously with the tip of his boot. He pulls a droplet-shaped gold pendant from his pocket and tosses it in his hand.</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Tut-tut. She'd rather sell her son than pawn the gold to pay the debt... What a real piece of work. Hahahaha...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His gaze shifts to the Commander, who is still standing with their hands raised.</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>I know the rules—you're just a paid merc doing your job; I shouldn't hold it against you... but you did hurt a few of my boys...</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Let's make this easy for both of us. Leave your valuables and walk away.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Fair enough...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander slowly crouches down and slips off their backpack.</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>That's more like it. No need to make this harder than it is—</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">Tony!</span></p>
+
+:audio[] /audio/bgm/GF_22W_BGM_4.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At that very moment, Tony lunges forward, heedless of the guns around him, and sinks his teeth into the gang leader's leg.</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p><span style="font-size: 1.0em">Son of a—! Pull him off me!</span></p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Not wanting to kill the boy, the leader raises his gunstock to strike.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the same time, the Commander reaches for a flashbang on their chest rig.</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_room.png
+
+:se[] /audio/se/AVG_Tinnitus.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SQUEEEEEE—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A piercing sound fills the room.</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Dammit! Stun grenade! Ear pro off! Off, damn it! Don't let them get away! Freaking hell! You hear me?!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hauling the stunned boy, the Commander shoves the guard aside and barrels through the door.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-slum.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Feeling better? Can you run on your own?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After staggering for a bit, Tony slowly regains some orientation despite the lingering effects of the stun grenade. He plants his feet and scans the streets.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p></p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>...Yeah.</p>
+
+:sprites[NPC-Tony_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Split up. Lose them and regroup at the west-side ruins.</p>
+
+:sprites[NPC-Tony_AB/1/] :remote[] :narrator[Tony] :color[#fff] <p>Stay with me!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No time. I'll draw them off—GO!</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a firm shove, the Commander sends the boy running. They wait a moment until they see the gangsters coming after them in the distance.</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Get 'em! Dead or alive!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander turns and sprints the other way.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/202407_taskforcedefy_room.png
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Night falls. After shaking off the pursuers, the Commander arrives at the agreed hideout in the west.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>You made it!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tony is already inside, covered in dust and grime. He also got there somehow.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No one followed you?</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>N-no...</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander steps in and carefully shuts the door.</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>!</p>
+
+:audio[] /audio/bgm/GF_EV4_Map2.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The door locks—from the outside.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>I'm sorry!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tony drops to his knees and lowers his head to avoid the Commander's eyes.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Familiar voices sound from beyond the door.</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Shouldn't have gone soft on you. No more Mr. Nice Guy. Light it up!</p>
+
+:se[] /audio/se/AVG_splash_water.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a splash. A pungent smell seeps through the doorframe—gasoline.</p>
+
+:sprites[NPC-Tony_AB/1/] :remote[] :narrator[Tony] :color[#fff] <p>Wait! You said you'd let me go!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[NPC-Tony_AB/1/shake] :remote[] :narrator[Tony] :color[#fff] <p>Let me out! Let me out!</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tony pounds the door. The Commander has already moved aside.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shuk—the sound of a match being struck.</p>
+
+:se[] /audio/se/AVG_Fire_Bonfire.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Flames rise.</p>
+
+:sprites[NPC-Tony_AB/1/] :remote[] :narrator[Tony] :color[#fff] <p>Dammit!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/202407_taskforcedefy_room.png
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tony stumbles away from the burning entrance and sees the Commander calmly leaning against a table, watching him.</p>
+
+:classes[!fade-in] :sprites[NPC-Tony_AB/1/] :remote[] :narrator[Tony] :color[#fff] <p>Do something!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander eyes the panicking, pale-faced boy. For a moment, they consider saying nothing, but then they chuckle nonchalantly.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Save your energy. They're just waiting for us to break the door down. Cover your mouth, wait until they let their guard down—</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before they can finish, gunfire erupts outside.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! The door bursts open.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A young woman with long dark hair tied in a ponytail stands in the doorway. Four pale-haired girls are engaged in combat behind her.</p>
+
+:sprites[AK12/0/] :remote[] :narrator[???] :color[#fff] <p>Focus fire!</p>
+
+:se[] /audio/se/AVG_2022Saros_SCARL3.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Bunch of busybodies...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander studies the dark-haired woman. They don't recognize her, but the group's coordinated movements remind them of a name...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You're...</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[???] :color[#fff] <p>Now's not the time for introductions. Got a gun?</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She tosses them a UMP9 and joins the fray. Not bothering to check on Tony, who is still huddling in the corner, the Commander follows suit.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/202407_taskforcedefy_room.png
+
+:audio[] /audio/bgm/BGM_TK_face.m4a
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The gang is routed, and the fire is extinguished. Inside, the group finally sits down to talk.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Thanks for the save.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If I'm not mistaken... you're Task Force DEFY?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The dark-haired woman raises an eyebrow but doesn't deny it.</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Name's Angelia.</p>
+
+:sprites[NPC-Ange/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>A five-operator strike team known for taking tough contracts together—widely respected in the Dark Zone, but also rarely seen.</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Rarely seen? I suppose.</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>We were passing through, heard the Sewer Rats was after a civvie and a operator, so we tracked the trail... showed up just in time.</p>
+
+:sprites[NPC-Ange/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>And thank goodness you did. I almost ate it right here.</p>
+
+:sprites[AK12/0/] :remote[] :narrator[Lucia] :color[#fff] <p>Getting locked in a one-exit room? Not typical of a seasoned merc.</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[Renate] :color[#fff] <p>Taking a no-pay job? Not typical of seasoned operator either.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AK12/0/] :remote[] :narrator[Lucia] :color[#fff] <p>...</p>
+
+:sprites[AN94/0/] :remote[] :narrator[Antje] :color[#fff] <p>So, that's the abducted kid?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tony stands quietly in the shadows under the light, trying to disappear.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'll let him explain himself.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>I'm sorry! I really had no other choice! Please forgive me!</p>
+
+:sprites[AN94/0/] :remote[] :narrator[Antje] :color[#fff] <p>What's going on?</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tony throws himself at the Commander's feet, smacking his forehead against the floor. Then he slumps back in a daze.</p>
+
+:sprites[NPC-Tony_AB/1/] :remote[] :narrator[Tony] :color[#fff] <p>I just...</p>
+
+:sprites[NPC-Tony_AB/1/] :remote[] :narrator[Tony] :color[#fff] <p>...Wanted to live...</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[Renate] :color[#fff] <p>So that's why you got locked in. You don't seem surprised.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>The Dark Zone's like that, isn't it?</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander shrugs. Erwin, who has been silent until now, suddenly plucks Tony off the floor by the collar.</p>
+
+:sprites[AK15/0/] :remote[] :narrator[Erwin] :color[#fff] <p>I'll teach him a lesson.</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Erwin.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erwin releases him. Tony stumbles behind the Commander, cowering.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[Renate] :color[#fff] <p>You're letting him go?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Let it be.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Betrayal, exploitation... might get him killed someday. Or maybe that's how you survive here in the Dark Zone.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm in no place to be his judge.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You can go.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tony scans the Commander's face for signs of anger or disappointment, but he is utterly calm—like it's nothing new.</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The others watch on as he makes for the door wordlessly.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After several paces, he suddenly stops. He looks conflicted and hesitant.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Finally, he turns back and presses something into the Commander's hand.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>I picked this up earlier. No idea where she got it from, but... my mom promised you a reward for saving me.</p>
+
+:sprites[NPC-Tony_AB/0/] :remote[] :narrator[Tony] :color[#fff] <p>Take it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Without meeting their eyes, Tony mutters quickly and flees into the night.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander opens their hand. A droplet-shaped gold pendant gleams faintly in the dim light.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm heading to Marulos next; got a job there. What about you all?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Angelia shakes her head, not answering the question.</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>We're done here. Maybe we'll meet again.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Take care.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander doesn't press further. Angelia and the rest of Task Force DEFY gather their gear and take their leave.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the door, Angelia pauses.</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Oh, one more thing.</p>
+
+:sprites[NPC-Ange/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Hm?</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Betrayal and exploitation may be the norm here... but having teammates still beats being alone.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She turns, waving goodbye.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ahead of her, Erwin is adjusting her gear in silence, Antje is consulting a map, and Renate has an arm thrown lazily over Lucia's shoulder.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Heh...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a wry chuckle, the Commander glances at their watch.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Still plenty to do tonight...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank !night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-slum.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next day.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Town Resident] :color[#fff] <p>Did you hear? Someone hit the Sewer Rats's villa by the river—tore the place apart! Serves 'em right!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The town has been bustling with gossip since the morning. Everyone is discussing the skirmish that took place the night before.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A masked operative passes by the crowd unnoticed.</p>
+
+:sprites[/0/] :remote[] :narrator[Town Resident] :color[#fff] <p>Whoever did it... I hope they don't get caught. Otherwise... sigh.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>One hand in their pocket, the Commander toys with a string of metal tags—stamped with the Sewer Rats's insignia.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Too bad... job's done, but the client didn't make it...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They adjust the gold pendant around their neck, tucking it deeper into their collar, and smiles wanly as they walk toward the crowd.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Excuse me, how do I get to Marulos?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

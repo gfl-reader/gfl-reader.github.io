@@ -1,0 +1,668 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Arla\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-arla/NPC-Arla.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Rudolf\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-rudolf/NPC-Rudolf_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"gsh18\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/gsh18/pic_GSH18_523.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Helian\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-helian/pic_NPC-Helian.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"WelrodMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/welrodmod/pic_WelrodMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NTW20Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ntw20mod/pic_NTW20Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MAC10\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mac10/pic_MAC10.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/mac10/pic_MAC10_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Persica\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-persica/pic_NPC-Persica_C.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-persica/pic_NPC-Persica_T.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-persica/pic_NPC-Persica.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kyruger\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-kyruger/pic_NPC-Kyruger.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1928A1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m1928a1/pic_M1928A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"ColtDefender\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/coltdefender/pic_ColtDefender_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Liberator\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/liberator/pic_Liberator.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Webley\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/webley/pic_Webley.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"98k\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/98k/pic_98K.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"WA2000\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/wa2000/pic_WA2000.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/wa2000/pic_WA2000_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MLEMK1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mlemk1/pic_MLEMK1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Spitfire\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/spitfire/pic_Spitfire.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"TT33\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/tt33/pic_TT33.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PPK\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ppk/pic_PPK.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"mp443\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mp443/pic_MP443.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Ribeyrolles\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ribeyrolles/pic_Ribeyrolles.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/2021summer_jiankong2.png\", \"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/images/background/bg7-3.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_21Winter_Medicine_Bottle.m4a\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/images/background/bg-warehouseoff.png\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/se/AVG_Rain2.m4a\", \"/images/background/bg-dinnernoman.png\", \"/images/background/树林.png\", \"/images/background/black.png\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/se/AVG_Firework.m4a\", \"/images/background/2021summer_jiankong4.png\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/GF_EV6_G&K_pt3.m4a\", \"/images/background/2021summer_jiankong3.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2021summer_hq_broken.png\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/images/background/bg-warehouseon.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Winter_Cheers_People.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/images/background/2021summer_jiankong1.png\", \"/audio/se/Explode.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/se/AVG_Saw_Door.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-dinnernoman.png
+
+:se[] /audio/se/AVG_Firework.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At the dinner party, where the mood is slowly cooling off. Standing alone by the window, Oberstein watches the fireworks soar into the sky and reduce themselves to ashes.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep. It's a message, one that came while the fireworks were blooming. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Oberstein glances at his communicator, and a rare smile graces his face.</p>
+
+:sprites[NPC-Arla/0/] :remote[] :narrator[Schweinsteiger] :color[#fff] <p>Ladies and gentlemen, let us raise one final glass to bring this wonderful celebration to a perfect end.</p>
+
+:sprites[/0/] :remote[] :narrator[Guests] :color[#fff] <p>To Unity Day! Prost!</p>
+
+:se[] /audio/se/AVG_20Winter_Cheers_People.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amidst the clamor of clinking glasses, Oberstein makes his own toast to Schweinsteiger from afar.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[NPC-Rudolf/1/position] :remote[] :narrator[Oberstein] :color[#fff] <p>May the fireworks tonight be more brilliant than in all the previous years.</p>
+
+:background[] :classes[!night] /images/background/bg7-3.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Basement 3, in the Research Lab of the Griffin base.</p>
+
+:classes[!fade-in] :sprites[gsh18/2/通讯框] :remote[gsh18/2] :narrator[GSh-18] :color[#fff] <p><span style="color: #00CCFF">We're currently moving damaged Dolls from the assembly hall. </span></p>
+
+:sprites[NPC-Helian/0/|gsh18/2/通讯框] :remote[gsh18/2] :narrator[Helian] :color[#fff] <p>Why were there so many Dolls in the main hall this late at night, anyway?</p>
+
+:sprites[NPC-Helian/0/|gsh18/2/通讯框] :remote[gsh18/2] :narrator[GSh-18] :color[#fff] <p><span style="color: #00CCFF">Well, uh... </span></p>
+
+:sprites[NPC-Helian/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[Welrod MkII] :color[#fff] <p><span style="color: #00CCFF">Miss Helian, we've cleared out the armory, now doing an inventory of our vital resources. </span></p>
+
+:sprites[NPC-Helian/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[Helian] :color[#fff] <p>We need to speed up the supply transfer. Mr. Kryuger and several other squads are drawing fire to buy you time.</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>NTW-20, progress report.</p>
+
+:sprites[NPC-Helian/0/|NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[NTW-20] :color[#fff] <p><span style="color: #00CCFF">Breakthrough squad is doing their best, but it's hard to gauge their progress for now. </span> </p>
+
+:sprites[NPC-Helian/0/|NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[NTW-20] :color[#fff] <p><span style="color: #00CCFF">Flanker squad has finished assembling and just deployed. </span></p>
+
+:sprites[NPC-Helian/0/|NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[Helian] :color[#fff] <p>Understood, stay safe.</p>
+
+:sprites[NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[NTW-20] :color[#fff] <p><span style="color: #00CCFF">Roger. </span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After quickly going through the messages on her command tablet, she looks up and begins searching for Persica's lab.</p>
+
+:sprites[MAC10/0/] :remote[] :narrator[Ingram] :color[#fff] <p>This is the third time we've come this way, Miss Helian.</p>
+
+:sprites[NPC-Helian/0/|MAC10/0/] :remote[] :narrator[Helian] :color[#fff] <p>That's strange. Miss Persica's lab ought to be nearby...</p>
+
+:sprites[NPC-Helian/0/|MAC10/0/] :remote[] :narrator[Ingram] :color[#fff] <p>That blast just now was pretty intense. Maybe Miss Persica has already fled?</p>
+
+:sprites[NPC-Helian/0/|MAC10/0/] :remote[] :narrator[Helian] :color[#fff] <p>No way, she'd rather die than flee her lab empty-handed.</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>I'll try contacting her, but she might not pick up at a time like this...</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Helian dials Persica's number. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a dozen or so rings, an annoyed female voice answers.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">You're right on time! Helian, I want to complain about the late-night renovations at your base!</span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[Helian] :color[#fff] <p>...</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/通讯框] :remote[NPC-Persica/3] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">It's gone too far! Are you doing demolition work or something? The whole place was shaking!</span> </p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/通讯框] :remote[NPC-Persica/3] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">My coffee's all over the floor now... </span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/] :remote[NPC-Persica/3] :narrator[Helian] :color[#fff] <p>We do not have any renovations scheduled for the near future. </p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/] :remote[NPC-Persica/3] :narrator[Helian] :color[#fff] <p>The disruption just now was due to the base being targeted by rocket artillery fire from parties unknown. A group of enemies are already outside the base and launching an attack.</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/通讯框] :remote[NPC-Persica/0] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">... </span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">Why do I have such rotten luck?! I just moved in and we got attacked right away... </span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[Helian] :color[#fff] <p>Enough complaining. Open your lab door, I need to talk to you.</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/通讯框] :remote[NPC-Persica/0] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">I have a bad feeling about this. Tell me what this is all about. </span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/通讯框] :remote[NPC-Persica/0] :narrator[Helian] :color[#fff] <p>It concerns your research.</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">Hm? In what way? Have the new instruments I requisitioned arrived? Or was it the materials I ordered?</span> </p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">Wait a minute, did someone publish a paper on one of my topics ahead of me?</span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[Helian] :color[#fff] <p>It's none of the above. I'm referring to the neural cloud servers.</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>If things go badly for Mr. Kryuger, we need to make preparations for a full retreat. That will involve taking the neural cloud servers with us.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">Whaaaaat?!</span></p>
+
+:se[] /audio/se/AVG_21Winter_Medicine_Bottle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh— A small panel in the wall opens, and Persica's angry eyes glare through the hole.</p>
+
+:sprites[NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p>What do you think a neural cloud server is?! </p>
+
+:sprites[NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p><span style="font-size: 0.8em">A slice of cake you take home from a deli? You think a cute little maid Doll can deliver it to your house for you?</span> </p>
+
+:sprites[NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p><span style="font-size: 1.0em">It's a neural cloud SERVER! Don't you get it?</span> </p>
+
+:sprites[NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p><span style="font-size: 1.0em">ABSOLUTELY NOT! I am completely opposed to this plan!!!</span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[] :narrator[Helian] :color[#fff] <p>Just open the door, we can talk this over.</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p>Do you even KNOW what could happen if you move a neural cloud server without preparation? </p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p>You might lose some data if you're lucky, but if you're not, you could end up losing ALL of it! </p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p>The entirety of all the data and knowledge that the Griffin base has accumulated in the last few years, gone down the drain!</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[] :narrator[Helian] :color[#fff] <p>...</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>Okay, I get the idea, so please open the door.</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>I refuse. The last time I opened the door like you asked, you sent in your Dolls to scrub all my coffee mugs.</p>
+
+:sprites[MAC10/0/] :remote[] :narrator[Ingram] :color[#fff] <p>...That doesn't sound so bad.</p>
+
+:sprites[NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p>I won't open the door! You can just forget about it!</p>
+
+:se[] /audio/se/AVG_21Winter_Medicine_Bottle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh— Persica closes the little panel behind her.</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>... </p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>Ingram, where's that piece of gear I told you to bring along?</p>
+
+:sprites[MAC10/0/] :remote[] :narrator[Ingram] :color[#fff] <p>Here.</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>You see where that panel is? Cut the door open from that.</p>
+
+:sprites[MAC10/1/] :remote[] :narrator[Ingram] :color[#fff] <p>No problem. I'm very good at this.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Saw_Door.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a maniacal grin, Ingram revs up the specially made chainsaw she's holding...</p>
+
+:background[] :classes[!night] /images/background/2021summer_jiankong1.png
+
+:audio[] /audio/bgm/GF_EV4_Map2.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At the base entrance. All the defense systems are offline due to the rocket bombardment, and the enemy can walk right in. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The shotgun squad was the first to reach the entrance, and they are engaged in an intense firefight with the first wave of enemies. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The squads behind them follow Kryuger's commands and help suppress the enemy vanguard unit.</p>
+
+:background[] :classes[!night] /images/background/2021summer_hq_broken.png
+
+:classes[fade-in] :sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>...Hold the line! Don't let enemy fire separate you! </p>
+
+:classes[fade-in] :sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>The enemy has already broken through the base's outer perimeter, we can't let them get any further. </p>
+
+:classes[fade-in] :sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>We're going to stop all the enemies trying to break through!</p>
+
+:classes[!fade-in] :sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Roger!</p>
+
+:se[] /audio/se/AVG_Gunfire.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The shotgun squad is in the thick of the fighting, but they are slowly being pushed back.</p>
+
+:sprites[ColtDefender/1/] :remote[] :narrator[Defender] :color[#fff] <p>I'll tear you apart! I'll break every last one of your ribs! </p>
+
+:sprites[ColtDefender/1/] :remote[] :narrator[Defender] :color[#fff] <p>Let me go! LET ME GO! I CAN STILL FIGHT!</p>
+
+:sprites[Liberator/0/] :remote[] :narrator[Liberator] :color[#fff] <p>Defender's lost it! Cover me! Commencing emergency evac!</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Shotgun Squad A, fall back quickly for treatment! Shotgun Squad B, take their place!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thanks to Kryuger's leadership, the battered Doll squads somehow manage to keep their fragile defense line intact.</p>
+
+:sprites[Webley/0/通讯框] :remote[Webley/0] :narrator[Webley] :color[#fff] <p><span style="color: #00CCFF">Mr. Kryuger, enemy reinforcement squad at 1 o'clock. </span> </p>
+
+:sprites[Webley/0/通讯框] :remote[Webley/0] :narrator[Webley] :color[#fff] <p><span style="color: #00CCFF">There's roughly 7 of them and they aren't carrying heavy weapons. </span></p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Thompson, send a squad over to ambush them.</p>
+
+:sprites[98k/0/] :remote[] :narrator[Kar98k] :color[#fff] <p>Miss Lee and I will go.</p>
+
+:sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Got it! WA, cover Kar and Lee with me!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bangbangbang—</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lee Enfield and Kar98k nimbly avoid the dense web of enemy fire and vanish from Kryuger's sight. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He looks away and surveys the remaining enemies on the battlefield.</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Ladies, we can catch our breath once we mop up this wave.</p>
+
+:sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Heard that? Give them everything you've got!</p>
+
+:sprites[WA2000/0/] :remote[] :narrator[WA2000] :color[#fff] <p>Roger!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As they hear the call to victory, the tired Dolls launch a ferocious charge, falling on the enemy with staggering intensity...</p>
+
+:sprites[Webley/0/通讯框] :remote[Webley/0] :narrator[Webley] :color[#fff] <p><span style="color: #00CCFF">Sir! The enemy reinforcement squad has lost three people and they've withdrawn. </span></p>
+
+:sprites[NPC-Kyruger/0/|Webley/0/通讯框] :remote[Webley/0] :narrator[Kryuger] :color[#fff] <p>Very good, Webley. Are there any more incoming enemy units?</p>
+
+:sprites[NPC-Kyruger/0/|Webley/0/通讯框] :remote[Webley/0] :narrator[Webley] :color[#fff] <p><span style="color: #00CCFF">None that I can see so far. </span></p>
+
+:sprites[NPC-Kyruger/0/|Webley/0/通讯框] :remote[Webley/0] :narrator[Kryuger] :color[#fff] <p>Ladies, take this opportunity to rest up and recover!</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Kar98k and Lee Enfield, fall back.</p>
+
+:sprites[MLEMK1/0/通讯框] :remote[MLEMK1/0] :narrator[Lee Enfield] :color[#fff] <p><span style="color: #00CCFF">Returning to unit. </span></p>
+
+:sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Well done, my brandy is yours.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thompson stands on a burning pile of rubble and holds up her personal brandy flask. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After crushing the first wave of enemies, the squad led by Kryuger has won a brief respite.</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>NTW-20, how's the breakthrough squad doing?</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[NTW-20] :color[#fff] <p><span style="color: #00CCFF">Sorry... Mr. Kr...Failed... </span></p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Come again? I didn't hear—</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>INCOMING! Get down—</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom!</p>
+
+:background[] :classes[!night] /images/background/2021summer_jiankong2.png
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After receiving her mission, NTW-20 immediately assembled a breakthrough squad, who followed their orders to bypass the enemy to force their way through the blockade and call for help. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Scans revealed that Entrance D1 had the weakest defenses, and the breakthrough squad chose to make their play there. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After expending most of their ammo and Dummies, the breakthrough squad managed to take Entrance D1. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But before they could celebrate, the enemy sent over their attack helicopters, which turned the vacuous black muzzles of their machine guns on them...</p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:classes[fade-in night] :sprites[/0/] :remote[] :narrator[NTW-20] :color[#fff] <p><span style="color: #00CCFF">Come in, breakthrough squad! Are there any survivors?</span> </p>
+
+:classes[fade-in night] :sprites[/0/] :remote[] :narrator[NTW-20] :color[#fff] <p><span style="color: #00CCFF">The base needs support urgently! I repeat, the base needs support urgently!</span></p>
+
+:se[] /audio/se/AVG_Rain2.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pale white lightning rips through the night sky, followed by a continuous rumbling of thunder, like a string of explosions. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Spitfire hefts CZ75 on her back, then uses her still-intact right leg to haul herself forward, bringing CZ75 along.</p>
+
+:se[] /audio/se/AVG_Rain_Heavy.m4a
+
+:sprites[/0/] :remote[] :narrator[CZ75] :color[#fff] <p>Put me down... Spitfire... </p>
+
+:sprites[/0/] :remote[] :narrator[CZ75] :color[#fff] <p>They'll be coming soon...</p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[Spitfire] :color[#fff] <p>This isn't the time for jokes, Big Sis 75.</p>
+
+:se[] /audio/se/AVG_Explo_Distance.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Spitfire carefully pulls herself past the corpses of her squadmates. Stray shots from distant enemies whiz past the pair. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two broken Dolls are the only ones left of the squad that had been fighting together just moments ago.</p>
+
+:sprites[/0/] :remote[] :narrator[CZ75] :color[#fff] <p>At this rate...Neither of us will make it...</p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[Spitfire] :color[#fff] <p>Perfect, then we can join them.</p>
+
+:sprites[Spitfire/0/同时置暗] :remote[] :narrator[CZ75] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's harder to move in the treeline, but Spitfire makes her way in there to hide their tracks. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rain pours down in torrents, and Spitfire struggles to wade through the mushy sod. Each step is accompanied by a shrill mechanical grinding.</p>
+
+:sprites[/0/] :remote[] :narrator[NTW-20] :color[#fff] <p><span style="color: #00CCFF">Breakthrough squad! Come in!</span></p>
+
+:sprites[/0/] :remote[] :narrator[CZ75] :color[#fff] <p>Your body is still largely intact, you can still fight, they'll need you over in the base...</p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[Spitfire] :color[#fff] <p>Save it, GSh-18's medical squad is just up ahead.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CZ75 looks back. The bodies of their squadmates lie in the dirt like lost children, quietly accepting the baptism of the rain.</p>
+
+:sprites[/0/] :remote[] :narrator[CZ75] :color[#fff] <p>Spitfire... Keep fighting... </p>
+
+:sprites[/0/] :remote[] :narrator[CZ75] :color[#fff] <p>Give them hell...For us...</p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The faint sound of rustling branches comes from behind them. Dread fills Spitfire, and her pace starts becoming erratic.</p>
+
+:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crack—her hastily repaired left leg burst open again, sending Spitfire and CZ75 hurtling to the ground.</p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[Spitfire] :color[#fff] <p>Are you okay, Big Sis 75?</p>
+
+:sprites[Spitfire/0/同时置暗] :remote[] :narrator[CZ75] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Spitfire quickly puts her left leg back together and prepares to sling CZ75 on her back again.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[Spitfire/0/] :remote[] :narrator[Spitfire] :color[#fff] <p>Big Sis 75?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CZ75 does not answer anymore.</p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[Spitfire] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Spitfire picks up her gun without a word and limps toward the base.</p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[Spitfire] :color[#fff] <p>This is Spitfire from the breakthrough squad.</p>
+
+:sprites[NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[NTW-20] :color[#fff] <p><span style="color: #00CCFF">Spitfire! Where are the others?</span></p>
+
+:sprites[Spitfire/0/|NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[Spitfire] :color[#fff] <p>Everyone's dead.</p>
+
+:sprites[Spitfire/0/|NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[NTW-20] :color[#fff] <p><span style="color: #00CCFF">... </span></p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[Spitfire] :color[#fff] <p>Returning to reinforce the base now.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Spitfire hangs up the call. </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nobody can see it, but her tears mix with the rainwater as they roll down Spitfire's face...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Water_Drip.m4a
+
+:classes[!night fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep.</p>
+
+:background[] :classes[!night] /images/background/2021summer_jiankong1.png
+
+:audio[] /audio/bgm/GF_EV4_Map3.m4a
+
+:se[] /audio/se/AVG_Gunfire.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At the base entrance, the defense line which Kryuger has fought so hard to build crumbles in a single blow. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The enemy's second wave of troops successfully breaks through and enters the base. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thanks to the Dolls' protection, Kryuger manages to avoid the enemy scout teams.</p>
+
+:background[] :classes[!night] /images/background/2021summer_hq_broken.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After verifying that the enemy has left, Kryuger emerges from the darkness. </p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His vision is filled with smoke and dust. He orders a retreat while looking for any surviving Dolls.</p>
+
+:classes[!fade-in] :sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>All Doll forces, retreat! Fall back immediately! </p>
+
+:classes[!fade-in] :sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Shotgun squad? Are you from the shotgun squad? Hurry and cover the retreat!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kryuger notices a badly damaged shield in the drifting smoke. He feels his way over.</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Can you still move?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is only a mechanical arm beside the shield.</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>... </p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Are there any more survivors? Come in!</p>
+
+:sprites[/0/] :remote[] :narrator[Thompson] :color[#fff] <p>...WA and I are here.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A Doll limps into view in front of him.</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Gather the survivors, we're pulling back immediately!</p>
+
+:sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Roger!</p>
+
+:sprites[WA2000/1/] :remote[] :narrator[WA2000] :color[#fff] <p>Lee! Kar! Say something!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Behind Thompson, WA shakes the bodies of Lee Enfield and Kar98k.</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>... </p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>WA2000, we haven't lost yet. More of our comrades still need us.</p>
+
+:sprites[WA2000/1/] :remote[] :narrator[WA2000] :color[#fff] <p>I-I understand...</p>
+
+:sprites[WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[Welrod MkII] :color[#fff] <p><span style="color: #00CCFF">Requesting backup! Supply transport team is requesting backup!</span> </p>
+
+:sprites[WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[Welrod MkII] :color[#fff] <p><span style="color: #00CCFF">The enemy's made it to the warehouse, we can't fight back!</span></p>
+
+:sprites[NPC-Kyruger/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[Kryuger] :color[#fff] <p>Received, backup is on its way.</p>
+
+:sprites[NPC-Kyruger/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[Welrod MkII] :color[#fff] <p><span style="color: #00CCFF">...Mr. Kryuger! Can you hear me?</span> </p>
+
+:sprites[NPC-Kyruger/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[Welrod MkII] :color[#fff] <p><span style="color: #00CCFF">Thompson! Hailing Thompson!</span> </p>
+
+:sprites[NPC-Kyruger/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[Welrod MkII] :color[#fff] <p><span style="color: #00CCFF">Requesting backup! Requesting backup! The enemy has us trapped in the warehouse!</span></p>
+
+:sprites[NPC-Kyruger/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[Kryuger] :color[#fff] <p>She can't hear our replies? God damn signal...</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>WA2000, you and—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kryuger's gaze wanders around the empty ops room. There are no Dolls in sight.</p>
+
+:sprites[WA2000/1/] :remote[] :narrator[WA2000] :color[#fff] <p>Leave it to me, Mr. Kryuger.</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>... </p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>I'm counting on you.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After some quick repairs, WA2000 rushes over to the warehouse...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thump thump thump...</p>
+
+:background[] :classes[!night] /images/background/2021summer_jiankong3.png
+
+:audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Inside the warehouse, Welrod has organized a team to go in and transfer the most critical supplies away on Helian's order. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With the transfer almost complete, most of the team members have already left the warehouses to escort the supplies, leaving just a few people behind. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as Welrod is about to fall back with the last few team members, the enemy breaks through the defense line set up by Kryuger's squad with the help of a sustained bombardment...</p>
+
+:background[] :classes[!night] /images/background/bg-warehouseon.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A drop of blood splashes on Tokarev's face, accompanied by a visceral scent of metal from the warm blood of a human being.</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Out of ammo, Tokarev wrenches a shovel free and shoves away the corpse of a rebel soldier away off herself.</p>
+
+:sprites[TT33/0/] :remote[] :narrator[Tokarev] :color[#fff] <p>До свидания.</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Countless human and Doll corpses are piled up here. Tokarev has already become indifferent to all the death and destruction around her. She just keeps wielding her shovel like a machine.</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>...Mr. Kryuger! Can you hear me? </p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>Thompson! Hailing Thompson! </p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>Requesting backup! Requesting backup! The enemy has us trapped in the warehouse!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Welrod yells futilely into the comms channel, which offers no response.</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>Frankly speaking, Welrod, this event is MUCH more exciting than the previous one.</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP-443] :color[#fff] <p>Stop talking! Ribeyrolles, PPK needs urgent repairs!</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>Tokarev, take PPK's place!</p>
+
+:sprites[TT33/0/] :remote[] :narrator[Tokarev] :color[#fff] <p>Got it!</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! Welrod helps take out the enemies in Tokarev's blind spot as she rushes toward PPK.</p>
+
+:sprites[M1928A1/0/通讯框] :remote[M1928A1/0] :narrator[Thompson] :color[#fff] <p><span style="color: #00CCFF">Welrod, this is Thompson. How are things on your end?</span></p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>Thompson! A huge enemy force is surrounding the warehouse, we can't break out while carrying the supplies!</p>
+
+:sprites[M1928A1/0/通讯框] :remote[M1928A1/0] :narrator[Thompson] :color[#fff] <p><span style="color: #00CCFF">WA's heading over to help you out, hang in there. </span></p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>PPK, just hold on a little longer! Help is on its way!</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>Don't bother with us troublemakers. Tokarev's still intact, so take her while she's still standing. Break out of here and find Mr. Kryuger.</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>Born in the night as I am, you and the Commander are my only source of light. </p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>No matter how boundless the darkness is, I will never abandon my search for the light.</p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam! One of the warehouse's ventilators is kicked off the ceiling. WA2000 throws down a rope ladder from the hole where it used to be.</p>
+
+:sprites[WA2000/0/] :remote[] :narrator[WA2000] :color[#fff] <p>Welrod! I'll cover you! Hurry and climb up!</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>Load up your supplies and evacuate!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP-443 carries PPK and goes up the rope ladder first, while Tokarev carries Ribeyrolles and follows close behind.</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! Welrod shoots down the enemies who are rushing at them like madmen.</p>
+
+:sprites[WA2000/0/] :remote[] :narrator[WA2000] :color[#fff] <p>Welrod, you're the last one!</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>Got—</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Welrod climbs up the rope ladder.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom! </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A shell goes off at almost point blank range. Blazing heat chews into Welrod's back. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amidst the confusion, the fiery shockwave slams her into the wall...</p>
+
+:background[] :classes[!night] /images/background/bg-warehouseoff.png
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When she opens her eyes again, she sees the bottom half of the rope ladder in her hands. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Welrod quickly examines her body and concludes that she has lost all combat capability.</p>
+
+:sprites[WA2000/0/通讯框] :remote[WA2000/0] :narrator[WA2000] :color[#fff] <p><span style="color: #00CCFF">Welrod!</span> </p>
+
+:sprites[WA2000/0/通讯框] :remote[WA2000/0] :narrator[WA2000] :color[#fff] <p><span style="color: #00CCFF">Can you hear me? That blast knocked us down!</span></p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>... </p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>You should go. Leave this place to me.</p>
+
+:sprites[WA2000/0/通讯框] :remote[WA2000/0] :narrator[WA2000] :color[#fff] <p><span style="color: #00CCFF">This is no time to be acting cool!</span></p>
+
+:sprites[TT33/0/通讯框] :remote[TT33/0] :narrator[Tokarev] :color[#fff] <p><span style="color: #00CCFF">Welrod, come out already!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Welrod grimaces as she looks at her ruined body. Alerts flash continuously in her field of vision. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The wall itself has also been damaged—the ceiling is tilting at a dangerous angle and chunks of debris are raining down steadily.</p>
+
+:sprites[WA2000/0/通讯框] :remote[WA2000/0] :narrator[WA2000] :color[#fff] <p><span style="color: #00CCFF">Hold on, I'll find some other way to save you!</span></p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>Don't worry, it's only a few enemies, they're no problem for me.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Not far from her are the enemy forces, which have also taken heavy casualties. However, they're already regrouping with the incoming reinforcements. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Welrod calculates the angle and pulls her last grenade out from under her vest.</p>
+
+:sprites[PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">You're not planning to die just to save us, are you?</span></p>
+
+:sprites[Ribeyrolles/0/通讯框] :remote[Ribeyrolles/0] :narrator[Ribeyrolles] :color[#fff] <p><span style="color: #00CCFF">I...Am worthless... </span></p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>Everyone...Is worth saving.</p>
+
+:sprites[TT33/0/通讯框] :remote[TT33/0] :narrator[Tokarev] :color[#fff] <p><span style="color: #00CCFF">Wel... Move...!</span></p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A burst of static comes over the comms. Welrod switches off the choppy transmission and clutches her grenade tightly.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>This is all I can do for you...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The rustling of the enemy's footsteps draws close. There are eight of them in total, and judging by their footfall, six of them are Military automatons and the other two are the humans commanding them. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A dull thumping echoes through the warehouse walls, as though someone is pounding one in grief.</p>
+
+:sprites[/0/] :remote[] :narrator[Tokarev] :color[#fff] <p>Welrod, don't...Don't...</p>
+
+:sprites[/0/] :remote[] :narrator[WA2000] :color[#fff] <p>Keep the channel open! Wait for me!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Welrod lets out a chuckle, but she suddenly feels like crying at the same time. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The enemy notices the activity at the wall and cautiously approaches the source of the sound. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Welrod forces herself to stand up, and uses the last of her strength to slap her hand down on the warehouse shelves.</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>"Do not go gentle into that good night." </p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>"Old age should burn and rave at close of day."</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The enemy team turns and moves toward Welrod... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With her back against the shelves, Welrod ducks into their blind spot and silently counts the enemy's footsteps... . </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Close, closer now, the Grim Reaper's tread draws ever closer... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Welrod smiles, and pulls the pin on her grenade.</p>
+
+:classes[blank] :sprites[WelrodMod/0/] :remote[] :narrator[Welrod MkII] :color[#fff] <p>"Rage, rage against the dying of the light."</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom!</p>
+
+:background[] :classes[!night] /images/background/2021summer_jiankong4.png
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt3.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thompson has gathered all the survivors in the Ops Room in preparation of their withdrawal. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kryuger contacts the various squads and gains the latest information on the progress of the battle as well as the degree of enemy penetration.</p>
+
+:background[] :classes[!night] /images/background/2021summer_hq_broken.png
+
+:classes[fade-in] :sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Helian! We've had it, time to initiate the evacuation plan.</p>
+
+:classes[!fade-in] :sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[Helian] :color[#fff] <p><span style="color: #00CCFF">...Roger. </span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[Kryuger] :color[#fff] <p>Is Persica ready to move the neural cloud server?</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[Helian] :color[#fff] <p><span style="color: #00CCFF">She's making the preparations. </span> </p>
+
+:sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[Helian] :color[#fff] <p><span style="color: #00CCFF">But are we really going to relocate underground, Mr. Kryuger?</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[Kryuger] :color[#fff] <p>The damage underground isn't too bad, none of the original structure was destroyed. </p>
+
+:sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[Kryuger] :color[#fff] <p>Don't forget, the layout of our base favors the defender.</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[Helian] :color[#fff] <p><span style="color: #00CCFF">...Understood. </span></p>
+
+:sprites[NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[Helian] :color[#fff] <p><span style="color: #00CCFF">All Griffin Dolls still on the comms channel, immediately withdraw to Basement 3!</span> </p>
+
+:sprites[NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[Helian] :color[#fff] <p><span style="color: #00CCFF">I repeat! Fall back to Basement 3 immediately! Don't get caught up in combat!</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Helian's voice reaches the hearing modules of every single Griffin Doll through the communications channel. </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, most of them are unable to respond to the call.</p>

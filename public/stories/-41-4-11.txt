@@ -1,0 +1,414 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Morridow\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Keven\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-keven/pic_NPC-Keven_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-ange/pic_NPC-Ange_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Hopps\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-hopps/pic_NPC-Hopps_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"12\", \"url\": \"/images/ak12/pic_AK12_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/ak12/pic_AK12_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/an94/pic_AN94_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"12\", \"url\": \"/images/an94/pic_AN94_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/images/background/2020summerorphanage.png\", \"/images/background/bg_inner.png\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_Crowd_Run.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Broken_Glass.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/bg-slum.png\", \"/audio/se/Alarm.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020summerorphanage.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Zone B, Refugee Settlement.</p>
+
+:sprites[NPC-Morridow/1/] :remote[] :narrator[Morridow] :color[#fff] <p>(Inhales and gags) </p>
+
+:sprites[NPC-Morridow/1/] :remote[] :narrator[Morridow] :color[#fff] <p>Oof, this room stinks. I thought this organization was as "cheery" as it advertised itself, but...</p>
+
+:sprites[NPC-Keven/0/|NPC-Morridow/1/] :remote[] :narrator[J] :color[#fff] <p>I didn't take you for the type who'd fall for marketing ploys.</p>
+
+:sprites[NPC-Keven/0/|NPC-Morridow/1/] :remote[] :narrator[Morridow] :color[#fff] <p>I know it's all about marketing, but the least they could do is keep up a certain level of appearances. I didn't expect such a large difference.</p>
+
+:sprites[NPC-Ange/2/|NPC-Morridow/1/] :remote[] :narrator[Angelia] :color[#fff] <p>There are two sides to everything. This is also true about people.</p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...</p>
+
+:sprites[NPC-Keven/0/|NPC-Hopps/0/] :remote[] :narrator[J] :color[#fff] <p>The HR records here are intriguing. What do you make of this? </p>
+
+:sprites[NPC-Keven/0/|NPC-Hopps/0/] :remote[] :narrator[J] :color[#fff] <p>Some refugees have found employment in the White Zone—all floriculturists. There are about 1,400 of them, and all of them are working for that botanical institute you investigated.</p>
+
+:sprites[NPC-Keven/0/|NPC-Morridow/1/] :remote[] :narrator[Morridow] :color[#fff] <p>Huh? Surely the Flora Institute doesn't have that many vacancies?!</p>
+
+:sprites[NPC-Ange/2/|NPC-Morridow/1/] :remote[] :narrator[Angelia] :color[#fff] <p>This is confirmed in the ledger, and coincidentally, Powell is also the one who signed these receipts. </p>
+
+:sprites[NPC-Ange/2/|NPC-Morridow/1/] :remote[] :narrator[Angelia] :color[#fff] <p>This place has ties with both the orphanage and the botanical research institute.</p>
+
+:sprites[NPC-Ange/2/|NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>So the GIP is really working with Paradeus?</p>
+
+:sprites[NPC-Ange/2/|NPC-Keven/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Most definitely, but we need more incontestable evidence. </p>
+
+:sprites[NPC-Ange/2/|NPC-Keven/0/] :remote[] :narrator[Angelia] :color[#fff] <p>It wouldn't mean a thing to those bastards even if Ulrich threw what we've found at their faces. </p>
+
+:sprites[NPC-Ange/2/|NPC-Keven/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Lucia, how are things out there?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Ange/2/|AK12/12/通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">There are more and more refugees surrounding the church.</span> </p>
+
+:sprites[NPC-Ange/2/|AK12/12/通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">There are also people who don't look like refugees hidden in the crowd.</span></p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>We can't stay here for long. </p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Renate, report. </p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>... </p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Renate?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange attempts to establish contact with RPK-16, but before the call can connect, a thunderous explosion erupts in Zone A.</p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hopps immediately moves Ange behind him, but Ange steps around him and stares outside the window in silence. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>More refugees have taken to the disordered streets due to the noise and tremor of the explosion.</p>
+
+:sprites[NPC-Morridow/1/] :remote[] :narrator[Morridow] :color[#fff] <p>What was that?!</p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>The enemy must be on the move.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[AN94/11/通讯框] :remote[AN94/11] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">Ange, there was an explosion of unknown origin in Zone A. The refugees are getting agitated. This is bad.</span></p>
+
+:sprites[NPC-Ange/2/|AN94/11/] :remote[AN94/11] :narrator[Angelia] :color[#fff] <p>That must've been a signal. Someone is about to get serious.</p>
+
+:sprites[AN94/12/] :remote[AN94/12] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">We can't get in touch with Renate or AK-15.</span> </p>
+
+:sprites[AN94/12/] :remote[AN94/12] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">Ange, their comms are offline. </span></p>
+
+:sprites[AK12/12/通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Is it because of the explosion?</span></p>
+
+:se[] /audio/se/Alarm.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just then, the "silence" is shattered by the klaxons that are blaring throughout the settlement.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Good God, what is it this time?!</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>(Beep)</p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Speaking. What? Then what should we do? </p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...Understood. We'll think of something.</p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>What's wrong?</p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>The garrison guarding the gates are sustaining casualties... </p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Someone has activated the turrets along the wall. Those things are now firing indiscriminately.</p>
+
+:sprites[NPC-Morridow/1/|NPC-Hopps/0/] :remote[] :narrator[Morridow] :color[#fff] <p>What?! Then...what about the refugees?!</p>
+
+:sprites[NPC-Morridow/1/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...They will prevent anything from passing through the gates alive—us, the refugees, or even just a rat...</p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Looks like someone is trying to start a riot. It's easier for them to act when everyone is distracted by the chaos.</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Yeah, even our escape route is no-go. </p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Our only hope of getting out of here is that helicopter.</p>
+
+:sprites[NPC-Ange/2/|NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Isn't this supposed to be a disastrous situation? </p>
+
+:sprites[NPC-Ange/2/|NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Somehow you said that in the same tone as how someone would say, "oh drat, there's only bread for breakfast today."</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>It's kinda like that, actually. </p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Lucia, can you join us?</p>
+
+:sprites[AK12/12/通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">I can jump in through the roof.</span></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 leans out of the window but AN-94, sensing something wrong in the distance, immediately pulls her back inside. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bullets smash the window to bits. The two Dolls switch positions and try to locate the shooter.</p>
+
+:sprites[AK12/12/通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Ange, someone's firing at us!</span> </p>
+
+:sprites[AK12/12/通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Can you see them from where you are?</span></p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>I heard it. Holy crap, what the heck are those?</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A row of automatons are advancing on the church with riot shields and submachine guns, muzzles flashing menacingly. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The surrounding refugees scatter in panic but a lot of them are shot.</p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>The garrison's anti-riot automatons. Have they also been hacked?</p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Not necessarily.</p>
+
+:sprites[NPC-Ange/2/|NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Our pistols won't even leave a dent on them. </p>
+
+:sprites[NPC-Ange/2/|NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>They're closing in fast!</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Lucia, can you hack them?</p>
+
+:sprites[NPC-Ange/2/|AK12/12/通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">I've tried, but they can't be accessed remotely at all.</span> </p>
+
+:sprites[NPC-Ange/2/|AK12/12/通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">All their ports are closed.</span></p>
+
+:sprites[NPC-Ange/2/|AK12/12/] :remote[AK12/12] :narrator[Angelia] :color[#fff] <p>They know us and they came prepared. </p>
+
+:sprites[NPC-Ange/2/|AK12/12/] :remote[AK12/12] :narrator[Angelia] :color[#fff] <p>You have permission to use your weapons. Link up with us once you destroy those automatons. </p>
+
+:sprites[NPC-Ange/2/|AK12/12/] :remote[AK12/12] :narrator[Angelia] :color[#fff] <p>We'll be leaving soon.</p>
+
+:sprites[AK12/12/] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Acknowledged.</span> </p>
+
+:sprites[AK12/12/] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Antje, get out our rifles and prepare to move.</span></p>
+
+:sprites[AN94/11/通讯框] :remote[AN94/11] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">Right.</span> </p>
+
+:sprites[AN94/11/通讯框] :remote[AN94/11] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">We don't have much ammo with us so we need to make every shot count.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 takes a second to observe the situation. Under such intense enemy fire, it's impossible to reach the church by jumping across rooftops.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She and AN-94 promptly return to ground level. A few of the anti-riot automatons are charging straight toward the church. The two Dolls take out the closest ones from around the corner.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With the most imminent threats neutralized, AK-12 reloads and makes for the church while keeping her body close to the ground. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The automatons start shifting their attention to AN-94, who proceeds to switch positions and lay down suppressive fire. Meanwhile, AK-12 dives next to a refugee's corpse, using it as a meat shield while returning fire at the enemies.</p>
+
+:sprites[AK12/12/通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">They're pretty slow. This won't be too difficult.</span></p>
+
+:sprites[AN94/11/通讯框] :remote[AN94/11] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">Lucia, watch out!</span></p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The anti-riot automaton that got shot down in front of AK-12 suddenly blows up. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Understanding the dreadful implication, she scrambles quickly to her feet and dashes towards the church. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>94 also makes a run for it under the cover of the billowing smoke. They both reach the perimeter of the church with lightning speed.</p>
+
+:sprites[AK12/13/通讯框] :remote[AK12/13] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Ange, get out of there!</span> </p>
+
+:sprites[AK12/13/通讯框] :remote[AK12/13] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">The automatons are rigged with explosives! This church can't withstand the impact!</span></p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Shit! They must be insane. Everyone out the windows!! NOW!!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>More exploding anti-riot automatons are trying to break into the church. AK-12 stops their approach with accurate shots.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But the explosions are getting dangerously close to this eighth-century church. The weathered stones and bricks are starting to shake.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-slum.png
+
+:se[] /audio/se/AVG_Broken_Glass.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange smashes one of the mosaic glass windows on the second floor and jumps out. The others promptly follow suit.</p>
+
+:classes[!fade-in] :sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Where did they get this amount of explosives?! </p>
+
+:classes[!fade-in] :sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>What the hell are they trying to do?</p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>We can't stay here any longer! We should retreat to the wall!</p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>And get shot full of holes by those turrets? </p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Follow me! </p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Morridow, can you run?</p>
+
+:sprites[NPC-Ange/2/|NPC-Morridow/1/] :remote[] :narrator[Morridow] :color[#fff] <p>I...I suppose...</p>
+
+:sprites[NPC-Ange/2/|NPC-Morridow/1/] :remote[] :narrator[Angelia] :color[#fff] <p>When I give the word, run with all your might and do not stop! </p>
+
+:sprites[NPC-Ange/2/|NPC-Morridow/1/] :remote[] :narrator[Angelia] :color[#fff] <p>J, if she can't keep up, carry her.</p>
+
+:sprites[NPC-Ange/2/|NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>Alright!</p>
+
+:sprites[NPC-Ange/2/|AK12/12/通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Ange, go!</span> </p>
+
+:sprites[NPC-Ange/2/|AK12/12/通讯框] :remote[AK12/12] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">We're almost out of ammo!</span></p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>We're leaving our backs to you!</p>
+
+:se[] /audio/se/AVG_Crowd_Run.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange's group start running towards the residential area while the two Dolls cover their escape.</p>
+
+:sprites[AN94/11/] :remote[] :narrator[AN-94] :color[#fff] <p>...We've got to go too.</p>
+
+:sprites[AK12/12/|AN94/11/] :remote[] :narrator[AK-12] :color[#fff] <p>No, we need to stay just a little longer.</p>
+
+:sprites[AK12/12/|AN94/12/] :remote[] :narrator[AN-94] :color[#fff] <p>But we're running dangerously low on ammo and those automatons are getting close.</p>
+
+:sprites[AK12/12/|AN94/12/] :remote[] :narrator[AK-12] :color[#fff] <p>Trust me, trust Ange, and trust our stupid teammates. </p>
+
+:sprites[AK12/12/|AN94/12/] :remote[] :narrator[AK-12] :color[#fff] <p>We have to make our stand here.</p>
+
+:sprites[AN94/11/] :remote[] :narrator[AN-94] :color[#fff] <p>... </p>
+
+:sprites[AN94/11/] :remote[] :narrator[AN-94] :color[#fff] <p>Understood. I trust you. </p>
+
+:sprites[AN94/11/] :remote[] :narrator[AN-94] :color[#fff] <p>Enemy reinforcements incoming!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anti-riot automatons are making a beeline for the church, but the DEFY Dolls shoot them down accurately one after the other.</p>
+
+:sprites[AK12/12/] :remote[] :narrator[AK-12] :color[#fff] <p>Tsk, I'm out of ammo.</p>
+
+:sprites[AN94/11/] :remote[] :narrator[AN-94] :color[#fff] <p>Lucia, straight ahead!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With only one Doll firing, one of the anti-riot automatons has made it to the entrance of the church. AN-94's final round hits it on a weak spot. It topples and slides along the muddy ground, stopping right next to a building.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next second, the automaton erupts in a dazzling ball of fire. The impact causes the rickety building to collapse instantaneously. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When the smoke and dust finally settle, there is already no sign of AK-12 and AN-94.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In an abandoned house about 100 meters away, a person puts down their binoculars.</p>
+
+:sprites[/0/] :remote[] :narrator[Unknown Personnel] :color[#fff] <p>Sir, two of the target's Tactical Dolls are confirmed to be KIA.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[Distorted Voice] :color[#fff] <p><span style="color: #00CCFF">Acknowledged. The target's unit is down to four people, and we will encounter no further T-Doll intervention.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Unknown Personnel] :color[#fff] <p>Only four? What about the other two Dolls?</p>
+
+:sprites[/0/] :remote[] :narrator[Distorted Voice] :color[#fff] <p><span style="color: #00CCFF">Unknown. Nobody has been in touch since the explosion in Zone A 15 minutes ago. We haven't heard from our recon unit or task force either.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Unknown Personnel] :color[#fff] <p>Did the Dolls wipe them out? </p>
+
+:sprites[/0/] :remote[] :narrator[Unknown Personnel] :color[#fff] <p>But how is that possible? There are only two of them, and they're not armed with explosives. Don't tell me... </p>
+
+:sprites[/0/] :remote[] :narrator[Unknown Personnel] :color[#fff] <p>Oh crap, it must be them. Those bastards are making their move. </p>
+
+:sprites[/0/] :remote[] :narrator[Unknown Personnel] :color[#fff] <p>Is the ground unit ready to deploy?</p>
+
+:sprites[/0/] :remote[] :narrator[Distorted Voice] :color[#fff] <p><span style="color: #00CCFF">Yes, all ready.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Unknown Personnel] :color[#fff] <p>Then tell them to get the fire burning. We've got work to do, brothers.</p>
+
+:sprites[/0/] :remote[] :narrator[Distorted Voice] :color[#fff] <p><span style="color: #00CCFF">Understood. Do you have any instructions for Pigeon?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Unknown Personnel] :color[#fff] <p>No, Pigeon is free to use their discretion.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg_inner.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meanwhile, in a room on the second floor of a building in Zone B that was formerly the Kunsthalle Bremen, a unit of masked and well-armed personnel are listening to this conversation.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Armed Operative] :color[#fff] <p>Your heard the man. Let's get to work.</p>
+
+:sprites[/0/] :remote[] :narrator[Officer in Command] :color[#fff] <p>Finally, the foreplay is over. It's time we made our entrance. </p>
+
+:sprites[/0/] :remote[] :narrator[Officer in Command] :color[#fff] <p>Since we're all showing our hand, don't blame me for not pulling my punches. </p>
+
+:sprites[/0/] :remote[] :narrator[Officer in Command] :color[#fff] <p>These voodoo fanatics think they'll be bagging all the chips, but little do they know we still have an ace up our sleeve. </p>
+
+:sprites[/0/] :remote[] :narrator[Officer in Command] :color[#fff] <p>Alright, listen up. I don't want any of them to leave the refugee settlement alive. Send them all to meet their beloved maker.</p>
+
+:sprites[/0/] :remote[] :narrator[Armed Force] :color[#fff] <p>Yes, sir!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-slum.png
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:se[] /audio/se/AVG_Crowd_Run.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange's group move rapidly down the street while keeping their eyes on their surroundings. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange watches as wafts of black smoke billow into the sky. She knows what's producing them. Garbage and tires being burned. An omen of imminent pandemonium.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After looking left and right, Ange kicks open the door to a tall building and leads the others inside. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>From the window upstairs, she can see that a massive crowd has been gathering. Dreadful howls fill the air. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Another explosion erupts in the distance. Morridow stares at Ange hesitantly. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There are questions she is burning to ask, but somehow she can't bring herself to voice them as she studies Ange's calm features.</p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>The refugees are already on the verge of a riot in a matter of minutes. </p>
+
+:sprites[NPC-Keven/0/] :remote[] :narrator[J] :color[#fff] <p>The GIP aren't the only ones that have infiltrated the settlement. It looks like even Powell himself has been stirring the pot here. He must be far more influential than we thought.</p>
+
+:sprites[NPC-Keven/0/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>They rile up the refugees and start a riot; we conveniently "go missing" in the midst of this chaos and won't cause any more trouble. </p>
+
+:sprites[NPC-Keven/0/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Did you expect this to happen, Frau Ange?</p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Their plan isn't all that surprising. Actually, it's so logical it's almost unnerving. </p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>It's true that I didn't expect them to go to such great lengths just to eliminate us, but it's not over for us yet. </p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>We may still be able to capture Powell.</p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Are you out of your mind?! </p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>How are we supposed to catch that bastard when all hell has broken loose out there?! </p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>We should find a safe location and wait for the helicopter to extract us!</p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>My Dolls have sent me Powell's last-known coordinates. </p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I'm not leaving until I have him. If you're scared of the mess outside, stay here and keep Morridow safe.</p>
+
+:sprites[NPC-Ange/2/|NPC-Morridow/1/] :remote[] :narrator[Morridow] :color[#fff] <p>Huh?! Do we have to stay here? </p>
+
+:sprites[NPC-Ange/2/|NPC-Morridow/1/] :remote[] :narrator[Morridow] :color[#fff] <p>I'd rather go with Ange!</p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Are you all insane?! </p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>I can't keep all of you safe out there without any extra help!</p>
+
+:sprites[NPC-Keven/0/|NPC-Hopps/0/] :remote[] :narrator[J] :color[#fff] <p>Don't worry, I will also guard the ladies with my life~</p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>With K being the only exception, do all German guys talk like idiots? </p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Still, even though you're cringy as hell, I do appreciate the support. </p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Well, Hopps? You can stay here by yourself if that's what you want.</p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Tsk...! </p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Fine, but we'd better hurry! </p>
+
+:sprites[NPC-Ange/2/|NPC-Hopps/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Do you know where to find Powell?</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>I'll manage. </p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>But hold on a sec. Something doesn't look right down there.</p>
+
+:sprites[NPC-Morridow/1/] :remote[] :narrator[Morridow] :color[#fff] <p>The weird howling is getting closer... </p>
+
+:sprites[NPC-Morridow/1/] :remote[] :narrator[Morridow] :color[#fff] <p>It sounds really scary...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange looks out of the window again. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amid the rising black smoke and surging crowds, she catches sight of creatures that don't exactly look human.</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>I knew you'd be here. </p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[Angelia] :color[#fff] <p>It's time I dragged you out of your hidey hole...William.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

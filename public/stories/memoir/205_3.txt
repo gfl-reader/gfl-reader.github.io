@@ -1,0 +1,552 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15/pic_AK15.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ak15/pic_AK15_eyes5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ak15/pic_AK15_eyes2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ak15/pic_AK15_eyes4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94/pic_AN94.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/an94/AN94_surprise.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/an94/AN94_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/an94/AN94_sad.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-shaw\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-shaw/NPC-shaw_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-shaw/NPC-shaw_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-shaw/NPC-shaw_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AngeYoung\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-angeyoung/NPC-AngeYoung_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-angeyoung/NPC-AngeYoung_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-angeyoung/NPC-AngeYoung_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/2021summer_office.png\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/bg-corridor.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/工厂背景avg.png\", \"/images/background/17xh-shootingrange.png\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/se/AVG_Scene_Transfer.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In a corridor in Statesec HQ, Neo-Soviet Union.</p>
+
+:classes[!fade-in] :sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15's dull footsteps echo through the empty corridor. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...She has just completed her training for the day and is on her way back to the dormitories.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just then, she comes to a stop.</p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>...Is something the matter, AN-94?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She turns her head and looks behind her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A Doll much shorter than her but no less striking strides out from the shadows.</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>You've been following me since I left Doctor Shaw's office. </p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>If there's anything you'd like to say, just say it.</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>Let's have a duel, AK-15.</p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>Pardon?</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN-94] :color[#fff] <p>I want a duel with you.</p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>...I don't understand. </p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>What is the point of that?</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Doctor Shaw never lets anyone question her decisions. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Unless they can prove that she's mistaken. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Whether I'm Unit 1 or Unit 0, I don't care. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>But I must prove that I'm better than you, AK-15. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>I'm not some experimental unit left to rot in the factory. I am the forerunner of the Wolf Pack.</p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>I still don't understand. If that's the case... </p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>Your action is even more pointless, AN-94.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 turns around and faces AN-94.</p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>My performance is superior to yours in every way. </p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>You cannot win against me.</p>
+
+:sprites[AN94/2/] :remote[] :narrator[AN-94] :color[#fff] <p>...How will we know without trying? </p>
+
+:sprites[AN94/2/] :remote[] :narrator[AN-94] :color[#fff] <p>I really hate the way you look at everything so indifferently. </p>
+
+:sprites[AN94/2/] :remote[] :narrator[AN-94] :color[#fff] <p>Can't you even be bothered to look me in the eye?</p>
+
+:sprites[AK15/5/] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 is silent for a while.</p>
+
+:sprites[AK15/2/] :remote[] :narrator[AK-15] :color[#fff] <p>...Alright. </p>
+
+:sprites[AK15/2/] :remote[] :narrator[AK-15] :color[#fff] <p>As you wish... </p>
+
+:sprites[AK15/2/] :remote[] :narrator[AK-15] :color[#fff] <p>Prototype.</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Much obliged.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:classes[!fade-in] :sprites[AN94/2/shake] :remote[] :narrator[AN-94] :color[#fff] <p><span style="font-size: 1.0em">Hm?!</span></p>
+
+:sprites[NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94's eyes snap open as she awakens abruptly. She jumps right out of the repair tank.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shaw is sitting on a chair with her back to her, breaking open a cigarette and scattering the tobacco on the table.</p>
+
+:sprites[NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>Run a self-diagnostics to see if anything's wrong with your neural cloud, little nutter.</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>D-Doctor Shaw? </p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>...Why are you calling me that? </p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>Wait, where's AK-15?</p>
+
+:sprites[NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shaw swivels around on her chair and stares at AN-94 in silence. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She's looking at her with a strange expression—she seems angry, but there's something more. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>What just happened? As AN-94 recalls, she was on the training ground with AK-15...</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[AN94/4/shake] :remote[] :narrator[AN-94] :color[#fff] <p>Ugh...!</p>
+
+:sprites[NPC-shaw/4/] :remote[] :narrator[Shaw] :color[#fff] <p>How dare you do that behind my back.</p>
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ba-dump.</p>
+
+:sprites[NPC-shaw/4/] :remote[] :narrator[Shaw] :color[#fff] <p>...Anna was right. </p>
+
+:sprites[NPC-shaw/4/] :remote[] :narrator[Shaw] :color[#fff] <p>I've made you too human.</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>(Groans)</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She remembers now. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Effortlessly, like a grown-up teasing a child, like a mastiff hunting a hare... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She was defeated... unequivocally, as expected.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-shootingrange.png
+
+:classes[fade-in memories !blank] :sprites[AK15/2/] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 is superior in every way. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Be it performance, tactics, or skills. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She simply cannot hold a candle to this insurmountable mountain of a Doll. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To AN-94, this is an unprecedented experience. She has always won. She has always been victorious. This is the first time she has experienced crushing defeat.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...She cannot accept it.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[AN94/2/] :remote[] :narrator[AN-94] :color[#fff] <p>I'll never, ever—</p>
+
+:sprites[AK15/4/] :remote[] :narrator[AK-15] :color[#fff] <p>—!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The last thing she remembers doing was lunging at AK-15 like a lunatic. </p>
+
+:classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It wasn't even a duel at that point. All she wanted was to beat AK-15, because if she didn't do that, she would never recover from the defeat. </p>
+
+:classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However...</p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:se[] /audio/se/AVG_Scene_Transfer.m4a
+
+:sprites[AN94/2/] :remote[] :narrator[AN-94] :color[#fff] <p>Ugh...</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[AN94/2/shake] :remote[] :narrator[AN-94] :color[#fff] <p><span style="font-size: 1.0em">AAAAAAAAAAAAAAAAAARGH!!!</span></p>
+
+:sprites[NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>...Tsk. </p>
+
+:sprites[NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>Nadia, deactivate her!</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">Yes, madam.</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She remembers it all. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She suffered a one-sided beatdown against AK-15, but she refused to give up. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the end, AK-15 disabled her completely, and she was taken to the repair workshop.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_office.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">Wild fluctuations detected in AN-94's neural cloud.</span> </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">It is inadvisable to assign her any tasks for the time being. More lenient management is recommended.</span></p>
+
+:classes[!fade-in] :sprites[NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>...Right.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shaw tosses her cigarette butt into the garbage can and picks up the postcard lying on her desk.</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I told you so.</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>Get off it. You're the last person who can say that.</p>
+
+:sprites[NPC-AngeYoung/2/|NPC-shaw/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Is it so difficult to admit that you made a mistake?</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>What mistake? My only mistake was making her too human.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange walks around Shaw's desk and sits down across her quietly. She studies the chessboard lying on the surface. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shaw eyes the notation written on the postcard morosely and moves a white piece.</p>
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>She is a Doll.</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>As well as a weapon. </p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>Which makes her, quite simply, a weapon.</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Angelia] :color[#fff] <p>T-Dolls are not just weapons. </p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Angelia] :color[#fff] <p>She is far more human than you think.</p>
+
+:sprites[NPC-shaw/5/] :remote[] :narrator[Shaw] :color[#fff] <p>Tell me, Nadia, are you human?</p>
+
+:sprites[/0/] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">I do not comprehend your question, Doctor Shaw.</span> </p>
+
+:sprites[/0/] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">According to official information, humans, also known as homo sapiens, are the only surviving species within the genus of Homo.</span> </p>
+
+:sprites[/0/] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">A human is, first and foremost, a member of the kingdom of Animalia.</span> </p>
+
+:sprites[/0/] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">Since I am an artificial intelligence, I cannot be classified as a human.</span></p>
+
+:sprites[NPC-shaw/5/] :remote[] :narrator[Shaw] :color[#fff] <p>You heard her.</p>
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>You know that's not what I mean.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange watches the chessboard. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Now fiddling with a black piece, Shaw ponders how to counter white's previous move. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is playing against someone far, far away. He is the investor of the Wolf Pack Project as well as a friend of Shaw's.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>A Doll's neural cloud has infinite potential. It is more than just programs and data that you wrote and compiled. </p>
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Whether you acknowledge that or not, the fact is you've created AN-94, so why are you destroying her by your own hand?</p>
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>...Persica would never do that.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-AngeYoung/0/同时置暗] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">Everyone has their own strengths and weaknesses.</span> </p>
+
+:sprites[NPC-AngeYoung/0/同时置暗] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">There are also certain fields where Doctor Shaw's expertise far surpasses Doctor Persica's.</span></p>
+
+:sprites[NPC-AngeYoung/1/] :remote[] :narrator[Angelia] :color[#fff] <p>I'm talking to your master, Nadia.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-AngeYoung/1/|NPC-shaw/4/] :remote[] :narrator[Shaw] :color[#fff] <p>You're interrupting my thoughts.</p>
+
+:sprites[NPC-AngeYoung/1/|NPC-shaw/4/] :remote[] :narrator[Angelia] :color[#fff] <p>Shaw.</p>
+
+:sprites[NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>Anna.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shaw squeezes the chess piece in her hand. Her voice grows steely.</p>
+
+:sprites[NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>I've never taught you how to use a gun, have I?</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Angelia] :color[#fff] <p>If I ever start behaving like a stubborn idiot like you, feel free to tell me.</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>Stop making unsolicited comments about my work.</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Dolls and weapons are two totally different things. </p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Angelia] :color[#fff] <p>If you want to succeed, you must let go of your prejudice.</p>
+
+:sprites[NPC-shaw/5/] :remote[] :narrator[Shaw] :color[#fff] <p>Prejudice?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shaw snickers as she moves the black queen.</p>
+
+:se[] /audio/se/AVG_Grey_Hand_Mech.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nadia records her move quietly and prints the notation onto an empty postcard with a robotic arm.</p>
+
+:sprites[NPC-shaw/5/] :remote[] :narrator[Shaw] :color[#fff] <p>Would a Doll made according to your philosophy be able to defeat AK-15?</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/5/] :remote[] :narrator[Angelia] :color[#fff] <p>...</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>AK-15 is the most ideal and perfect T-Doll—she doesn't question her orders, and she is practically a one-man army. </p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>Right now, she is definitely the most powerful T-Doll in the Neo-Soviet Union, no doubt about it.</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Angelia] :color[#fff] <p>...If you truly believe that... </p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Why did you make 94 so much like a human? </p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Angelia] :color[#fff] <p>So much like...</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>...</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Angelia] :color[#fff] <p>That's because you never intended for her to head onto the battlefield, isn't that right? </p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Angelia] :color[#fff] <p>That's terribly selfish of you, and you're hurting her with your selfishness.</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/4/] :remote[] :narrator[Shaw] :color[#fff] <p>I don't know what you're talking about.</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/4/] :remote[] :narrator[Angelia] :color[#fff] <p>In any case, I'm sure you don't actually hate 94 as much you pretend to. I'd stake my life on it.</p>
+
+:sprites[NPC-shaw/4/] :remote[] :narrator[Shaw] :color[#fff] <p>Whatever you say. I don't have the energy to argue with you. </p>
+
+:sprites[NPC-shaw/4/] :remote[] :narrator[Shaw] :color[#fff] <p>Can we change the subject now?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Angelia looks at Shaw and lets out a long, exasperated sigh. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She finds it unbelievable that there's someone in the world who's even more hard-headed than herself.</p>
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I read your proposal on improving the Assault Artillery. You really are second to none when it comes to creating weapons. </p>
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>But you're creating Dolls right now... and there's a lot more to Dolls than simple weapons. AK-15 is indeed very powerful. </p>
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>But she also comes with a fatal flaw. You just haven't noticed it yet.</p>
+
+:sprites[NPC-shaw/5/] :remote[] :narrator[Shaw] :color[#fff] <p>A flaw that you see, but I don't?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shaw snorts.</p>
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>That Wolf Eye System is pretty useful, but it's stifling AK-15's ability to learn and grow. </p>
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>She makes a brilliant soldier, but without flexible thinking, she won't be an effective leader.</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>Would you let your gun order you around?</p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Angelia] :color[#fff] <p>You're letting Nadia help you with your research, aren't you? </p>
+
+:sprites[NPC-AngeYoung/0/|NPC-shaw/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Can't you create a Doll that can both fight and lead?</p>
+
+:sprites[NPC-shaw/0/] :remote[] :narrator[Shaw] :color[#fff] <p>Trying to goad me into doing it? You think that'd work?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shaw narrows her eyes dangerously, as if she's about to do something to Ange. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, Ange only returns her gaze and crosses her legs the other way round.</p>
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Yep.</p>
+
+:sprites[NPC-shaw/5/] :remote[] :narrator[Shaw] :color[#fff] <p>Ha! You're right, it always works. </p>
+
+:sprites[NPC-shaw/5/] :remote[] :narrator[Shaw] :color[#fff] <p>I'll make you eat your words... There's no need for another high-performance weapon anyway. AK-15 alone will do. </p>
+
+:sprites[NPC-shaw/5/] :remote[] :narrator[Shaw] :color[#fff] <p>I'll give AK-12 some additional features.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shaw takes the postcard offered by Nadia's robotic arm and stamps her own seal on it.</p>
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Persica is giving a lecture. </p>
+
+:sprites[NPC-AngeYoung/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I suggest you have a listen and broaden your mind.</p>
+
+:sprites[NPC-shaw/4/] :remote[] :narrator[Shaw] :color[#fff] <p>Screw off.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shaw dismisses this ridiculous suggestion without hesitation.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A few days later... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Statesec Lab, Neo-Soviet Union.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dragging her battered body, AN-94 slowly sits down before a one-way mirror. She gazes at the half-assembled Doll lying on the other side of the glass with hollow eyes.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">You challenged AK-15 to another duel.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A light flickers in the empty room as a familiar voice offers her some company.</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...Nadia? </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>So you're still here.</p>
+
+:sprites[AN94/0/同时置暗] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">I'm in charge of the security of Doctor Shaw's lab.</span> </p>
+
+:sprites[AN94/0/同时置暗] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">Besides, I'm just an AI. I'm always on duty as long as the power supply is running.</span> </p>
+
+:sprites[AN94/0/同时置暗] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">So I saw everything that had happened on the training ground.</span></p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+
+:sprites[AN94/0/同时置暗] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">The first time you fought AK-15, both your body and neural cloud experienced an unprecedented breakdown.</span> </p>
+
+:sprites[AN94/0/同时置暗] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">You are putting yourself in excessive danger with your actions. I advise against further duels.</span></p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Nadia, am I weak?</p>
+
+:sprites[AN94/0/同时置暗] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">You are without a doubt one of the strongest T-Dolls in existence.</span></p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>I once believed I represented a long-awaited new generation of Dolls in Statesec. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>I thought I was special. A powerful soldier destined to shoulder extraordinary responsibility.</p>
+
+:sprites[AN94/0/同时置暗] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">...Well, you are indeed very special.</span></p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>But I'm weak. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Maybe not objectively speaking, but no matter how many times I take on AK-15, the result is always the same. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>I'm pathetically weak, Nadia. </p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Doctor Shaw is right. She doesn't need me for no reason other than because I'm weak.</p>
+
+:sprites[AN94/0/同时置暗] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">...AK-15 is an exception among exceptions.</span> </p>
+
+:sprites[AN94/0/同时置暗] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">Even Doctor Shaw herself may not be able to produce another Doll that powerful.</span></p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>What about her?</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 points to the slumbering T-Doll on the other side of the glass.</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>...How do you explain her?</p>
+
+:sprites[/0/] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">"Snow Wolf" is only half-complete. It's too early to tell what kind of Doll she'll be at this stage.</span></p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>Stop lying to me, Nadia. </p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>I found out about what the Wolf Pack Project is all about. </p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>Right from the start, only two Dolls were planned—White Mastiff, the direct combat specialist, and Snow Wolf, the commander and strategist. </p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>They are the Wolf Pack. They are destined to work together and blaze a trail into the future for Statesec. As for me... I'm just a simple puppet.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 puts her hand against the glass and stares at the Doll in the workshop. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Who exactly is she? What was the purpose of her creation? </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>If AK-15 is a weapon, then she... is just a useless gun.</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>Griffin Dolls may be weak, but they're still needed; they still have a place where they belong. </p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>But I... I was born in the lab, and I will never get to leave the lab.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>My creator has no use for me, and neither does anyone else.</p>
+
+:sprites[/0/] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>If I can't win against AK-15... Doctor Shaw will never spare me even a glance. </p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>I thought I was important, but in truth, I'm useful to no one. </p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>Nadia, I have no "value".</p>
+
+:sprites[/0/] :remote[] :narrator["Nadia"] :color[#fff] <p><span style="color: #00CCFF">94...</span></p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>They... THEY are the Dolls that Doctor Shaw, Statesec, and the world need.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Looking at Snow Wolf through the window, AN-94 lowers her head bitterly.</p>
+
+:sprites[AN94/4/shake] :remote[] :narrator[AN-94] :color[#fff] <p><span style="font-size: 0.6em">I am, quite simply, superfluous...</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even Nadia doesn't know what to say to that.</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 clenches her fists and curls up into a ball on the floor. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her shoulders shake lightly.</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p><span style="font-size: 0.6em">I'm... superfluous.</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[AN-94] :color[#fff] <p>AK-15's existence made me realize that. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[AN-94] :color[#fff] <p>There's nothing special about me. I am not the least bit valuable.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Neither Shaw nor Statesec expected anything of me. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Nobody is counting on me. Nobody needs me. I don't have to do anything. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...Can I even say that I'm alive?</p>
+
+:sprites[/0/] :remote[] :narrator[AN-94] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...The truth is too much for me to bear. </p>
+
+:sprites[/0/] :remote[] :narrator[AN-94] :color[#fff] <p>If I'm not needed... If I have no value, then what is my purpose?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

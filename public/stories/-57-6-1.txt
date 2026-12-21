@@ -1,0 +1,302 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ninja\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/npc-ninja/Pic_Ninja_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-kalin/版娘-1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-kalin/版娘.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-kalin/版娘-2.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/2023saga_studio.png\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Sad.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_bedroom.png\", \"/audio/bgm/GF_Swim_Marnie.m4a\", \"/audio/se/AVG_Into_stone.m4a\", \"/audio/se/AVG_Rromantic.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/2022saros_corridor.png\", \"/audio/bgm/BGM_Saga_AVG_Day.m4a\", \"/audio/bgm/GF_Lobby_New_loop.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/bgm/BGM_Saga_AVG_Dusk.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_1.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_studio.png
+
+:audio[] /audio/bgm/BGM_Saga_AVG_Day.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You are sitting inside the television studio, feeling a little anxious. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Once Franchouchou's concert was confirmed last night, you resolved to help them promote it so that more people can see their radiance. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is why you're here. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You have made every preparation, and you believe that Franchouchou has also steeled themselves for what's to come.</p>
+
+:classes[!fade-in] :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>Let me know when you're ready.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Right.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You can sense that Franchouchou has placed their fate in your hand. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This isn't the first time you've held sway over others' fate, but this is very different. What you have in your hand is the girls' dreams. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And you will fight for these dreams to the bitter end.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm ready.</p>
+
+:sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>Then let's begin.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You look up at the camera and put on your most sincere smile.</p>
+
+:sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>Hold on!</p>
+
+:sprites[NPC-Ninja/5/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Huh?</p>
+
+:sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>Give me a rough idea of how you're planning to sell this...</p>
+
+- <p>A. Make it wholesome and sentimental.</p>
+
+  `branch = 1`
+
+- <p>B. Keep it cool and professional.</p>
+
+  `branch = 2`
+
+- <p>C. Show off your sense of humor and be approachable.</p>
+
+  `branch = 3`
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I want to go the professional, classy route to highlight Franchouchou's outstanding skills and attract people to purchase tickets to the concert.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>Let's hear you rehearse it.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Franchouchou.</p>
+
+:audio[] /audio/bgm/GF_Swim_Marnie.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You start speaking with a low and alluring voice.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We are a low-key idol group with a diverse and versatile repertoire. Rock, hip-hop, rap, jazz, R&B, reggae... we can do it all. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Our group comprises No. 3, an extremely talented dancer who can learn a dance routine after watching it once, no matter the difficulty; </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No. 4, a prodigious song writer who can compose 50 original songs in a single day; No. 0, whose falsetto is even higher than Vitas'—</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+`branch == 0 or branch == 2` :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>Stop.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The production assistant interrupts you expressionlessly.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>What kind of monsters are these? Are you even talking about Franchouchou?!</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Ninja/5/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I think that would sound very impressive... </p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Ninja/5/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>If I heard that, I'd definitely want to buy a ticket to see them.</p>
+
+:se[] /audio/se/AVG_Into_stone.m4a
+
+`branch == 0 or branch == 2` :sprites[NPC-Ninja/5/position,scale,shake] :remote[] :narrator[Production Assistant] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It might be your imagination, but you think you just saw a vein throbbing on the production assistant's temple.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I want to go the wholesome and sentimental route and focus on the hardships that Franchouchou has experienced, the setbacks that they have overcome along the way...</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>Let's hear you rehearse it.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Franchouchou...</p>
+
+:audio[] /audio/bgm/BGM_Sad.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You feel a lump in your throat just saying this word.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>In the beginning, we were just an unknown group. People wouldn't even spare us a glance even when we were busking for free in the streets. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We often had to go hungry, we couldn't sleep, and we dared not complain even when we were treated badly at performances... </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>But despite all the scorn, all the derision, we never gave up our dream! </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Our dream is to bring Saga—</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+`branch == 0 or branch == 1` :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>Stop.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The production assistant interrupts you expressionlessly.</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>What do you think this is? Oliver Twist? Are you even talking about Franchouchou?!</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Ninja/5/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Isn't this the unspoken rule in the entertainment industry? Reasonable exaggeration plus a little bit of artistic embellishment?</p>
+
+:se[] /audio/se/AVG_Into_stone.m4a
+
+`branch == 0 or branch == 1` :sprites[NPC-Ninja/5/position,scale,shake] :remote[] :narrator[Production Assistant] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It might be your imagination, but you think you just saw a vein throbbing on the production assistant's temple.</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I want to go the friendly and approachable route and make Franchouchou seem more down-to-earth. I want Franchouchou to leave a good impression on the audience, so that they will come and support us at the concert.</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>Let's hear you rehearse it.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Franchouchou.</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_1.m4a
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You put on a benevolent smile and start introducing the group in a friendly and jocular tone.</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>All seven members were selected from girls with ordinary backgrounds. They are positively radiant on stage, but they are no different from the ordinary girls around you in daily life. </p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>They are very skilled singers and dancers, but they are also flawed like ordinary people. They are clumsy; they sometimes quite literally lose their heads. They can also be very childish and have a habit of gnawing on others' heads... </p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>But the moment they put on their idol outfits and step on stage, they—</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+`branch == 0 or branch == 3` :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>Stop.</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The production assistant interrupts you expressionlessly.</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>You think you're very funny, don't you?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yep!</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You nod with confidence.</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I believe such an introduction will make the audience find Franchouchou very approachable. Coming to our concert will feel as natural as coming home to them.</p>
+
+:se[] /audio/se/AVG_Into_stone.m4a
+
+`branch == 0 or branch == 3` :sprites[NPC-Ninja/5/position,scale,shake] :remote[] :narrator[Production Assistant] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It might be your imagination, but you think you just saw a vein throbbing on the production assistant's temple.</p>
+
+:sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>Right. Go and relax for a bit. I'll write you a script.</p>
+
+:sprites[NPC-Ninja/5/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Thank you very much.</p>
+
+:sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>Hold on, why do I feel like I've been tricked...</p>
+
+:sprites[NPC-Ninja/5/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Should I come up with another idea, then?</p>
+
+:sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>No, thank you! Just wait outside!</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The production assistant starts rushing to put together your script as you leave the studio with an enigmatic smile.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bedroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You enter the VVVIP waiting room that the production unit has reserved for you. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The moment you walk through the door, you spot a familiar figure waiting for you by the window.</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[!fade-in] :sprites[NPC-Kalin/1/position,scale,gradientshow] :remote[] :narrator[Kalina?] :color[#fff] <p>It's been a while, Commander. Who'd have thought Franchouchou would improve by leaps and bounds in just a few days?</p>
+
+:sprites[NPC-Kalin/1/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What do you want with me?</p>
+
+:sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[Kalina?] :color[#fff] <p>Oh, don't be so cold.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina enthusiastically invites you to take a seat. You can see the dollar signs gleaming in her eyes.</p>
+
+:sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[Kalina?] :color[#fff] <p>Let's talk business that will benefit both of us~</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm busy right now. Maybe some other day.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You're about to get up and ask her to leave, but she grabs you by the arm before you can say anything.</p>
+
+:sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[Kalina?] :color[#fff] <p>I'm very interested in the Griffin base that you mentioned the other day!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[Kalina?] :color[#fff] <p>I did some research after our conversation, but all I could find about that was...</p>
+
+:audio[] /audio/bgm/GF_Lobby_New_loop.m4a
+
+:sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[Kalina?] :color[#fff] <p>"Girls' Frontline" is a gacha and real-time strategy mobile game that features a fascinating story in an expansive post-apocalyptic world! </p>
+
+:sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[Kalina?] :color[#fff] <p>Hundreds of T-Dolls, illustrated by many renowned artists, assemble at Griffin! In these dark times, what will fate have in store for the Griffin Commander and the T-Dolls?</p>
+
+:se[] /audio/se/AVG_Rromantic.m4a
+
+:sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[Kalina?] :color[#fff] <p>Commander, please give the order!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Kalin/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[Kalina?] :color[#fff] <p>You are the Griffin Commander mentioned here, yeah? </p>
+
+:sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[Kalina?] :color[#fff] <p>Word has it, you have hundreds of T-Doll subordinates. If we can turn them all into idols... Actually, we can just organize an idol bootcamp! It will be an insanely lucrative business opportunity!</p>
+
+:sprites[NPC-Kalin/1/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[Kalina?] :color[#fff] <p>Why aren't you saying anything? Don't you agree I have a point? </p>
+
+:sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[Kalina?] :color[#fff] <p>Please give me a tour of this Griffin base. I might even agree to working as your so-called adjutant...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Saga_AVG_Dusk.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All the things you have experienced in the last few days flash before your eyes—all the laughter and tears you have shared with Franchouchou, the sense of confusion and loss when you tried to reconnect with the Griffin Dolls... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Franchouchou laughing through tears after their performance last night. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They gathered around and embraced you to express their genuine gratitude for your support...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bedroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Griffin Commander?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You snicker as you rise to your feet, as if in defiance of the destiny forced unto you.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Right now, I am Franchouchou's Commander!</p>
+
+:sprites[NPC-Kalin/2/position,scale] :remote[] :narrator[Kalina?] :color[#fff] <p>Commander...</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I should head back to the studio and start campaigning for Franchouchou.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_corridor.png
+
+:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You bid Kalina farewell and return to the television studio. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You are fully aware this isn't the Kalina that you know, but you still suddenly feel conflicted about leaving everything behind. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You suddenly realize that at this moment, you have truly become a part of Franchouchou. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You stick together, through thick and thin.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

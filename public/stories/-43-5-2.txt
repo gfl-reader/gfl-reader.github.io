@@ -1,0 +1,478 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/hk416/pic_HK416_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Vector\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/vector/pic_Vector_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/vector/pic_Vector.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Dima\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-dima/NPC-Dima(0).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-dima/NPC-Dima(2).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-dima/NPC-Dima(3).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Agent\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416agent/pic_HK416Agent.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Deele\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-deele/pic_NPC-Deele.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-kalin/版娘-2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-kalin/版娘-8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-kalin/版娘-1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-kalin/版娘-3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ump9mod/pic_UMP9Mod_angry.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G11\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/g11/pic_G11.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Seele\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-seele/pic_NPC-Seele_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/images/background/作战室avg.png\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Division_Flare_Gun.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/bgm/BGM_Battle.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_The_Division_ISAC_On.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_The_Division_ISAC_Off.m4a\", \"/images/background/17xh-404room.png\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/bgm/m_avg_tension.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_The_Division_Ola_Strandh_Prologue.m4a\", \"/images/background/2020tctddarkarea1.png\", \"/images/background/2020tctdsnow2.png\", \"/audio/se/Explode.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The cold wind and snow cannot freeze the blazing remains of the helicopter wreckage, but the battle at the UN Plaza has come to an end.</p>
+
+:background[] :classes[!night] /images/background/2020tctddarkarea1.png
+
+:classes[fade-in] :sprites[HK416/7/] :remote[] :narrator[Fang] :color[#fff] <p>Ugh—! </p>
+
+:classes[fade-in] :sprites[HK416/7/] :remote[] :narrator[Fang] :color[#fff] <p>It shouldn't... It shouldn't be like this!</p>
+
+:classes[!fade-in] :sprites[Vector/7/] :remote[] :narrator[Hellfire] :color[#fff] <p>Is this...my salvation?</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Whew... Those guys were tough. </p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Still, it's over now.</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>R93, K5, PP-90...</p>
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With "416" and "Vector" collapsed on the ground, the last of the enemy have been wiped out. Their opponents allow themselves to relax at last.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They are about to exchange looks of mutual approval amidst the firelight when "Dier" ruins the mood.</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[Dier?] :color[#fff] <p>Yaaay—! You won! At long last, you won!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>... </p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>That chap over there seems very happy.</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>...That reminds me, I need to take care of some unfinished business.</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[Dier?] :color[#fff] <p>(Chokes and coughs)</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[Dier?] :color[#fff] <p>S-sorry about that, I just got too excited... Wait a minute, why are you pointing your gun at me?!</p>
+
+:sprites[NPC-Dima/0/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Don't forget, we've still got a score of our own to settle.</p>
+
+:sprites[NPC-Dima/2/|HK416Mod/0/] :remote[] :narrator[Dier?] :color[#fff] <p>Huh? D-do we?</p>
+
+:sprites[NPC-Dima/2/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Still going to play dumb?</p>
+
+:sprites[NPC-Dima/2/|Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>I get it. You're the kind who doesn't realize how badly they've screwed up until it's rubbed into their face, right?</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>In that case...</p>
+
+:sprites[NPC-Dima/3/] :remote[] :narrator[Dier?] :color[#fff] <p>Okay! I'll talk! I'll talk!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Should have done that from the start.</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[Dier?] :color[#fff] <p>Er, actually... At first, I didn't expect things to end up like this.</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[Dier?] :color[#fff] <p>It was a winter afternoon, a peaceful, quiet time as always...</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Get to the point!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[NPC-Dima/0/] :remote[] :narrator[Dier?] :color[#fff] <p>Owie!</p>
+
+:background[] :classes[!night] /images/background/2020tctdsnow2.png
+
+:audio[] /audio/bgm/BGM_Battle.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several days ago, inside "The Division"...</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[!fade-in] :sprites[HK416Agent/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>Enemies eliminated.</p>
+
+:sprites[NPC-Dima/0/|HK416Agent/0/] :remote[] :narrator[Dier] :color[#fff] <p>A-amazing! </p>
+
+:sprites[NPC-Dima/0/|HK416Agent/0/] :remote[] :narrator[Dier] :color[#fff] <p>Playing this game solo is hard, but now it's like I've got god mode activated!</p>
+
+:sprites[NPC-Dima/0/|HK416Agent/0/] :remote[] :narrator[Dier] :color[#fff] <p>I have to say, Dolls are amazing... To think I could use my secret backups of their neural clouds here. All I need to do is to make some slight adjustments to the game data and I can turn them into ally characters. This is great!</p>
+
+:sprites[NPC-Dima/0/|HK416Agent/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>What are you giggling about? Call the chopper already!</p>
+
+:sprites[NPC-Dima/0/|HK416Agent/0/] :remote[] :narrator[Dier] :color[#fff] <p>...Still, I didn't expect her personality to be duplicated as well. If only 416 were a little nicer.</p>
+
+:sprites[NPC-Dima/0/|HK416Agent/0/] :remote[] :narrator[Dier] :color[#fff] <p>(Sighs) I actually had a copy of Gr G11's neural cloud as well, but who'd have thought she'd freeze to death right after I uploaded her to the game... Hm, that was an accident, I guess?</p>
+
+:se[] /audio/se/AVG_Division_Flare_Gun.m4a
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>Might as well tweak her data. How about making her stronger?</p>
+
+:sprites[/0/] :remote[] :narrator[Helicopter Pilot] :color[#fff] <p>Evac chopper approaching.</p>
+
+:se[] /audio/se/AVG_The_Division_ISAC_On.m4a
+
+:sprites[/0/] :remote[] :narrator[ISAC] :color[#fff] <p>Warning, high-threat targets detected.</p>
+
+:se[] /audio/se/AVG_The_Division_ISAC_Off.m4a
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>Here it comes, here it comes! Now that I've got a Doll to help me out, let's see what you can do to me, ahahahaha—</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[System] :color[#fff] <p>X Dima was killed by an NPC. </p>
+
+:sprites[/0/] :remote[] :narrator[System] :color[#fff] <p>All players have been killed. The game will restart in 30 seconds...</p>
+
+:sprites[NPC-Dima/3/] :remote[] :narrator[Dier] :color[#fff] <p>Eeeehhhhhhhh?!</p>
+
+:sprites[NPC-Dima/3/|HK416Agent/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>Dier, what the hell are you doing?!</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[Dier] :color[#fff] <p>I...I just...!</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>You just what? You can skip the explanation if all you're going to do is make excuses for how much you suck.</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[Dier] :color[#fff] <p>T-that's not true, I only died because that rogue agent ambushed me...</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>Here we go again, Dier's favorite - pushing the blame to someone else.</p>
+
+:sprites[NPC-Dima/3/|HK416Agent/0/] :remote[] :narrator[Dier] :color[#fff] <p>Grrr...!</p>
+
+:sprites[NPC-Dima/3/|HK416Agent/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>Instead of quibbling here all day, why don't you just log off and play something more suited to a noob like you?</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[Dier] :color[#fff] <p>Y-you're just an AI replica! Where do you get off dissing me like that?!</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>You just suck. Either get good or get lost.</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[Dier] :color[#fff] <p>(Sniffles)</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>Now what?</p>
+
+:sprites[HK416Agent/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>Are you going to cry?</p>
+
+:classes[blank] :sprites[NPC-Dima/3/] :remote[] :narrator[Dier] :color[#fff] <p>I'm not crying!</p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[System] :color[#fff] <p>Logged off.</p>
+
+:classes[!fade-in] :sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Dammit, why did I have to take that crap from a copy of 416's AI while playing a game...?</p>
+
+:classes[!fade-in] :sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Did she preserve her personality data because she knew I'd use her neural cloud for something like this?</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Hm, in any case, let's try adjusting 416's personality data. To begin with, I'll make her kinder...</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Like this... And like this... Yep, looks like it's gonna work!</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Hehe, no matter how sharp your tongue is, it's useless against the power of program editing!</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>416, don't look down on the technical skills of this genius human engineer!</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Game start!</p>
+
+:sprites[/0/] :remote[] :narrator[System] :color[#fff] <p>Warning, data not compatible.</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Ehhh?! What's wrong? </p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Game start!</p>
+
+:sprites[/0/] :remote[] :narrator[System] :color[#fff] <p>Warning, data not compatible.</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Why isn't it compatible? Don't tell me the system can't accept a kind and gentle 416?!</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Game start!</p>
+
+:sprites[/0/] :remote[] :narrator[System] :color[#fff] <p>Warning...</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Shut up, now take this!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dier seems to have forgotten all about his self-proclaimed technical genius and bashes the neural cloud adjustment terminal with a wrench.</p>
+
+:sprites[/0/] :remote[] :narrator[System] :color[#fff] <p>Warning, hardware malfunction, initiating emergency safe mode.</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Oh crap crap crap... Whoa!</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Upon realizing something is wrong, Dier reaches out to cut the backup power, but a voice that sounds like 416 is talking through the VR helmet—</p>
+
+:sprites[/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>The data flow...is in disarray? Could this be some kind of virus attack?! </p>
+
+:sprites[/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>No, this feels...</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Wait a minute, what's wrong with you, 416?</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>It was a cold winter day...an abandoned city and an armed unit...</p>
+
+:sprites[/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>Who...who am I?</p>
+
+:sprites[/0/] :remote[] :narrator[Agent 416] :color[#fff] <p>Am I...part of the Last Man Battalion?</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>The Last Man Battalion? D-don't tell me 416's neural cloud has merged with the game data?</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[Dier] :color[#fff] <p>Oh no, I need to hurry and...ahhhh—!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A terrifying notion dawns on Dier, but he is powerless to stop anything from happening—</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As a sudden electrical current sweeps away his consciousness, everything is calm again...</p>
+
+:background[] :classes[!night] /images/background/2020tctddarkarea1.png
+
+:audio[] /audio/bgm/m_avg_tension.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[fade-in !memories !blank] :sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>So in the end, the terminal activated safe mode, I couldn't log off normally, and I got stuck in the game.</p>
+
+:classes[fade-in !memories !blank] :sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>From past experience, if I tried to forcibly break the connection, I'd end up losing years of game files!</p>
+
+:classes[fade-in !memories !blank] :sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>And the worst part is, the neural cloud data I entered into the game was rewritten for some reason.</p>
+
+:classes[fade-in !memories !blank] :sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>As you can see, 416 became "Fang" from the Last Man Battalion.</p>
+
+:classes[fade-in !memories !blank] :sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>She was the main reason why safe mode kept running. In order to turn off safe mode, I'd have to beat the game and lure her out to defeat her, but...trying to beat the game by myself was way too hard!</p>
+
+:classes[fade-in !memories !blank] :sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>A couple of days ago, I found a way to send a message to the outside world and got two Dolls to help me out while I pretended to be an NPC to guide them, but Fang, who had inherited 416's combat data, was way too strong, and they just weren't enough...</p>
+
+:classes[!fade-in] :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[Dier] :color[#fff] <p>W-why are you looking at me like that?</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Who gave you permission to mess around with my neural cloud backups?!</p>
+
+:sprites[NPC-Dima/3/] :remote[] :narrator[Dier] :color[#fff] <p>Uwah! I'm against violence! No violence allowed!</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>I think I understand what's going on now, but why was my AI in the game too? </p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>Did you hack into our main server?</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[Dier] :color[#fff] <p>Oh, no!</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[Dier] :color[#fff] <p>It's just that a lot of players suddenly joined and I noticed your exceptional performance so I secretly copied your data and made "Agent Vector".</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[Dier] :color[#fff] <p>But I didn't expect Fang to be like a trojan; she absorbed Agent Vector and turned her into Hellfire of the Cleaners.</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[Dier] :color[#fff] <p>In other words, now I have to take out the two of them to leave the game...</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>...Unforgivable.</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>Wait, I'm actually an admin in the game, if you kill me, the game will restart!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>You know, if you had just come out and told us this earlier, it would have saved us all that troublesome crap!</p>
+
+:sprites[NPC-Dima/3/] :remote[] :narrator[Dier] :color[#fff] <p>But if I told you earlier, you'd know I was posing as a girl online, right?!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...Is that really something worth worrying about?!</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>Of course it is! I'm coming clean here because only the two of you know! So please, don't tell anyone else no matter what!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>What should we do?</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>I don't care. I don't even know you anyway.</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>Please help me keep it secret! If I get any new parts, I'll give them to you at a 20... no, 50% discount!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Now why didn't you say so earlier? </p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Fine, it's not like I'm into gossiping about your crossdressing fetish anyway.</p>
+
+:classes[blank] :sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>Th-thank you very much—!</p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In Griffin HQ.</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/2/] :remote[] :narrator[Kalina] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Gathered Dolls] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The room is dead silent.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pfffft.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nobody knows who started it, but like ripples from a drop of water, laughter begins to spread through the room.</p>
+
+:sprites[/0/] :remote[] :narrator[Siscon Doll A] :color[#fff] <p>Pffffhahahaha... Big Sis Gr G36, look at that NPC, he's a total perv.</p>
+
+:sprites[/0/] :remote[] :narrator[Kitchen Verboten Doll B] :color[#fff] <p>That...that's disgusting! </p>
+
+:sprites[/0/] :remote[] :narrator[Kitchen Verboten Doll B] :color[#fff] <p>Who'd want to work with this crossdressing otaku brat anyway?!</p>
+
+:sprites[/0/] :remote[] :narrator[Shark That Can't Swim Doll C] :color[#fff] <p>Hahahahaha! Oh this is hilarious! </p>
+
+:sprites[/0/] :remote[] :narrator[Shark That Can't Swim Doll C] :color[#fff] <p>Hey, VHS! Did you see that?</p>
+
+:sprites[/0/] :remote[] :narrator[Unhappy Doll D] :color[#fff] <p>...Heh.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">While I don't know who you are... I believe you have lost something very precious, Mr. Dier.</span></p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside 404's lair.</p>
+
+:classes[!fade-in] :sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>Holy crap, seriously?! So it was actually Dier?!</p>
+
+:sprites[G11/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>(Groans) Seriously, it's kind of gross.</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pomf!</p>
+
+:classes[blank] :sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>Huh? 45! Where are you going in such a hurry? </p>
+
+:classes[blank] :sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>Hey! 45! Don't just take the folding chair! Your gun! Your gun's here!</p>
+
+:background[] :classes[!night] /images/background/2020tctddarkarea1.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside the game, in the Dark Zone.</p>
+
+:classes[!fade-in] :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Don't act like everything's over! We're not finished yet! </p>
+
+:classes[!fade-in] :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>We may have sorted everything out and cleaned up your mess, but I'm not going to let you off this easily even if I do get the prize money!</p>
+
+:sprites[NPC-Dima/3/] :remote[] :narrator[Dier] :color[#fff] <p>Huh? Prize money? What prize money?</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>What prize money...? It's the reward for winning this officially-sponsored tournament. Aren't you playing to get it?</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>I just started playing the game because I liked it, but I haven't heard anything about a tournament or reward...?</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416 looks back and sees Vector, who's as stunned as she is. She takes a deep breath before pressing her gun muzzle into Dier's forehead and driving him backward until he's pressed against the chain link fence.</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[Dier] :color[#fff] <p>W-wait! Please give me a chance!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>My patience has run dry!</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[Dier] :color[#fff] <p>Wait, wait, I know! I'll give you a big discount on your repairs next time! This is premium treatment that no other Doll gets to enjoy!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:sprites[NPC-Dima/3/] :remote[] :narrator[Dier] :color[#fff] <p>I'll give you a 2—no, 3—no, 10... Alright, a 70% discount!!</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>—Morning, in the Griffin command room.</p>
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[!fade-in] :sprites[NPC-Kalin/8/] :remote[] :narrator[Kalina] :color[#fff] <p>Good~ Morning!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Morning. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You're in a good mood today, aren't you?</p>
+
+:sprites[NPC-Kalin/8/] :remote[] :narrator[Kalina] :color[#fff] <p>That's because yesterday's event was a great success!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Ah, I truly didn't expect that... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>To think a nonexistent tournament could spark a successful event.</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>Ahaha, I checked in on Vector when I was passing by the dorms just now. She seems to be taking the whole thing pretty hard.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yeah, nobody could have expected this to happen. I'll go console her in a bit.</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[Kalina] :color[#fff] <p>But the good news is, I made an absolute mint! </p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[Kalina] :color[#fff] <p>Commander, should we organize things like this more often?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Well, even if Miss Helian approves, the Dolls don't have that much money to spend on this.</p>
+
+:sprites[NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>Aw, that's a shame.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>That's not the only thing you have to report, right?</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>Oh, right. </p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>I received an anonymous apology letter today.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>An anonymous apology letter? </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Sync it over to my terminal.</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>Okay!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Message forwarded. Extracting... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[NPC-Seele/1/] :remote[] :narrator[] :color[#fff] <p>LETTER OF APOLOGY </p>
+
+:sprites[NPC-Seele/1/] :remote[] :narrator[] :color[#fff] <p>To everyone in Griffin.</p>
+
+:sprites[NPC-Seele/1/] :remote[] :narrator[] :color[#fff] <p>A certain someone ended up causing a huge fiasco which greatly inconvenienced everyone in Griffin due to my negligence in disciplining him. I humbly apologize on behalf of that moron.</p>
+
+:sprites[NPC-Seele/1/] :remote[] :narrator[] :color[#fff] <p>This letter includes a token of our sincerity. Please accept it.</p>
+
+:sprites[NPC-Seele/1/] :remote[] :narrator[] :color[#fff] <p>I hope you can all find it in yourselves to forgive his mistakes.</p>
+
+:sprites[NPC-Seele/1/] :remote[] :narrator[] :color[#fff] <p>Thank you!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...And you say you have no idea where the email came from?</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>Nope, couldn't find anything. </p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>Still, the style of this letter reminds me of 404... But I guess I'm imagining things, huh?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>They asked us to accept their apology, but what losses did we actually take yesterday?</p>
+
+:sprites[NPC-Kalin/8/] :remote[] :narrator[Kalina] :color[#fff] <p>None at all. Rather, everyone had lots of fun playing the game!</p>
+
+:sprites[NPC-Kalin/8/] :remote[] :narrator[Kalina] :color[#fff] <p>And most Importantly, thanks to the huge sum we earned this time round, we've made up for all the red in our ledgers!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>How much money did they put into the pot, anyway?</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[Kalina] :color[#fff] <p>Let's just say everyone went all in~ </p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[Kalina] :color[#fff] <p>Now everyone's happy!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I see... Then all's well that ends well, I suppose.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/GF_The_Division_Ola_Strandh_Prologue.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Server] :color[#fff] <p>Connecting to online server. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Server] :color[#fff] <p>15%. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Server] :color[#fff] <p>46%. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Server] :color[#fff] <p>99%. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Server] :color[#fff] <p>—Connection Complete.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【Bounty Feast - END】</p>

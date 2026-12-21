@@ -1,0 +1,348 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Motoko\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-motoko/pic_Motoko_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-motoko/pic_Motoko_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Batou\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-batou/pic_Batou_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-batou/pic_Batou_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Suzuka\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-suzuka/pic_Suzuka_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-suzuka/pic_Suzuka_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/2023slow_lastwords_c.png\", \"/audio/se/AVG_wind_grass.m4a\", \"/images/background/17xh-networld.png\", \"/images/background/2019summer_12.png\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_AMB_Wind.m4a\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2023sac_office.png\", \"/audio/se/AVG_2022Saros_SCARL4.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/GF_21summer_intro_DemonVariation.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Alarm_Distance.m4a\", \"/images/background/2021summer_research.png\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_amb_wilderness.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2019summer_12.png
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:se[] /audio/se/AVG_amb_wilderness.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In an unknown area in Sector 2Z64.</p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crack... The rough gravel crushed underfoot lets out an indignant groan.</p>
+
+:classes[!fade-in] :sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>...I understand the situation. Come this way.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander turns and looks back uneasily. Their shop in the distance is bathed in warm and inviting moonlight.</p>
+
+:sprites[NPC-Motoko/1/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Don't worry. We'll make sure you get back here on time tomorrow.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>Mizukane is now in the central building. Doesn't look like she's coming this way any time soon.</p>
+
+:sprites[NPC-Motoko/1/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Good. Looks like we're still flying under the radar.</p>
+
+:sprites[NPC-Motoko/1/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>This is Batou. I'm sure you know what he's made of by now.</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[Batou] :color[#fff] <p>Howdy, Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Hello.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander recalls the frightening sense of intimidation they felt when commanding Batou's prosthetic Dummy.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What about Purin...?</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>You said you saw her today. How's she doing?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>She seemed okay. Didn't look like she had been harmed.</p>
+
+:sprites[NPC-Motoko/1/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Right, let's get going then.</p>
+
+:sprites[NPC-Motoko/1/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Shouldn't we tell her you've made the connection?</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Has she asked you about us?</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>No...</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Then there's no need to mention it to her.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Major walks toward the night.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>If she does bring this up, don't tell her you've met us either.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Why?</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>Purin is a tenacious kid. She always finishes what she's started.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>She spent a long time investigating Shimamura's case. It's really strange how she just suddenly stopped caring.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Maybe she suddenly realized it's time to let go...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander's face falls as they think back on everything that happened earlier today.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Let's leave the matter with Purin aside for now.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Cutting straight to the chase—how much do you know about the situation here?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>All I know is that the supreme ruler of this place is a being known as "Big Brother". Their exact identity is unclear.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Shimamura and Mizukane oversees the operations of each ministry, though they are trying to recruit me for some reason.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>Of course they want to recruit you. The omnipresent telescreens and the myriad of strange measures in place are all for monitoring the Dolls' neural clouds, you see?</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>If you join Sector 2Z64, the Dolls will be stable, and you'll be their walking billboard as a human with a successful cyberbrain conversion.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>Your world is such a mess that the queue of humans who want to undergo the procedure would stretch all the way from Tokyo to Hokkaido. The only saving grace is that the technology is still immature at this stage...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It would be a lie to say that they haven't considered undergoing the conversion. The Commander's nails dig silently into their palms.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>My, my. Don't tell me you were seriously tempted?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>We don't have much time. Before we set off, I'll fill you in on what we know.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Okay.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>As you said, the entire Sector 2Z64 is a virtual network operating under an AI, with Shimamura and Mizukane playing important roles in its operations.</p>
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>However, it is still unclear what exactly they are in charge of.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Batou] :color[#fff] <p>From what we have observed, they've been trying to connect more Dolls, as well as humans who wish to attempt the cyberbrain conversion.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Batou] :color[#fff] <p>But due to the limitations of current technology, humans can only access Sector 2Z64 via an extremely rare piece of equipment—like the one that you're using.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander looks down at their clenched fists, then at their physical body in the real world, which is slumbering on the equipment.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023sac_office.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>According to the information that we have unearthed, the administration of Sector 2Z64 is divided across three ministries—the Ministry of Truth, the Ministry of Love, and the Ministry of Plenty.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>The first is in charge of the news and all entertainment, the second of maintaining law and order, and the third of anything related to the economy.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Purin said 433 worked for the Ministry of Truth...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I've also met Ibis, who's in the Ministry of Love.</p>
+
+:sprites[/0/] :remote[] :narrator[Batou] :color[#fff] <p>Ministry of Love... Looks like Shimamura and Mizukane are still quite wary of you.</p>
+
+:sprites[/0/] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Hardly surprising. They're probably trying to determine which side you'll choose.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2019summer_12.png
+
+:classes[fade-in night !blank] :sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Let's leave the internal dilemma for later.</p>
+
+:classes[fade-in night !blank] :sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Batou, all set?</p>
+
+:classes[!fade-in] :sprites[NPC-Batou/2/] :remote[] :narrator[Batou] :color[#fff] <p>Yep, ready whenever you are.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Let's go, Commander.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Where are we going?</p>
+
+:sprites[NPC-Motoko/1/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Just come with us.</p>
+
+:sprites[NPC-Motoko/1/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>If you want to back out, now's the time.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>No...</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>It's just that I'm usually the one giving orders. This is the first time I'm getting bossed around on the field.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>You don't exactly have any subordinates to give orders to right now.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Isn't this why you're here?</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>To get your Dolls back and wake them from their sweet dreams.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I...</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Now you're worried they'd hold it against you for destroying a perfectly good dream?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kusanagi stops walking and turns to the Commander. The Commander cannot see her face clearly in the dark.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>As I said, you can still turn back.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Leave the past behind and live a carefree life here.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/black.png
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A drifting cherry blossom petal once again lands on the Commander's shoulder.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2019summer_12.png
+
+:classes[fade-in night !blank] :sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>So what is it gonna be?</p>
+
+:classes[!fade-in] :sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I want to stay with my Dolls, but not here, not under someone's control.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>You want to bring them back to that bleak reality. Aren't you scared that they'd hate you for it?</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I am, but I'm even more scared of not moving forward.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>...</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>Major, you can't expect someone to make this difficult decision in such a short time.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Major peers warily into the darkness behind her.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Get in the car.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Still simmering with questions, the Commander climbs into the back seat of the jeep.</p>
+
+:audio[] /audio/bgm/GF_21summer_intro_DemonVariation.m4a
+
+:se[] /audio/se/AVG_brake.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kusanagi floors the gas, and the jeep bolts forward.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2021summer_research.png
+
+:classes[fade-in night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Rope.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With great difficulty, the Commander leans forward against the Euler force pushing them back into the seat as the car accelerates. They hold onto Batou's and the Major's seats for dear life.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Can you at least tell me what the objective is?</p>
+
+:sprites[NPC-Motoko/1/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>"Anything Goes", yeah?</p>
+
+:sprites[NPC-Motoko/1/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Then we have a job for you.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What job?</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>Take this.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Batou hands over a P90 and several magazines. The Commander takes it in surprise.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Aren't they extremely strict with firearms here...? How did you get your hands on this?</p>
+
+:sprites[NPC-Motoko/1/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Don't be silly.</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[Batou] :color[#fff] <p>Rules are made to be broken.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander stows the gun away with mixed feelings and waits for Kusanagi to continue.</p>
+
+:sprites[NPC-Motoko/1/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Now, the job.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Please explain.</p>
+
+:sprites[NPC-Motoko/1/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>You are to escort us safely to a designated location.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Me? Escort you?</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[Batou] :color[#fff] <p>You have your work cut out for you, Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Wait, I'm a bit confused...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>There shouldn't be any danger here, so why would I need to fight?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>And what's our destination? Are we—</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">Bang-bang-bang!</span></p>
+
+:se[] /audio/se/AVG_brake.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As if in response to the Commander's questions, a burst of bullets streaks past the car.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>We don't have time for all your questions.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Move.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Right.</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[Batou] :color[#fff] <p>C'mon, let's see if you're any good with a gun.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The P90 feels almost mesmerizing. The Commander caresses its cold frame and aims it at the darkness behind them with practiced ease...</p>
+
+:se[] /audio/se/AVG_Alarm_Distance.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2023slow_lastwords_c.png
+
+:se[] /audio/se/AVG_AMB_Wind.m4a
+
+:classes[fade-in night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_22W_BGM_3.m4a
+
+:classes[!fade-in] :sprites[NPC-Suzuka/1/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>...They are taking the Commander there.</p>
+
+:sprites[NPC-Suzuka/1/position,同时置暗] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Let them.</span></p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Should I intercept them?</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">No.</span></p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Are you sure?</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Let the Commander go.</span></p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Humans like finding truth in falsehood and falsehood in truth.</span></p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">They tend to pick out the most realistic-looking artificial flower... and the photo that resembles them the least.</span></p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>I think I understand.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">If the Commander is dead set on learning the "truth" of this world, then I will forge the "truth" that they want.</span></p>
+
+:se[] /audio/se/AVG_2022Saros_SCARL4.m4a
+
+:sprites[NPC-Suzuka/1/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>And I will add embellishment to this "truth".</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

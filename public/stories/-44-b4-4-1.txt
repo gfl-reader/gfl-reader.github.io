@@ -1,0 +1,562 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ro635mod/pic_RO635Mod_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ro635mod/pic_RO635Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ro635mod/pic_RO635Mod_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/nytoisomer/Nyto_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ar15mod/AR15Mod_无奈.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ar15mod/AR15Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/ar15mod/pic_AR15Mod_8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Machlian\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-machlian/NPC-Machlian(6).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-machlian/NPC-Machlian(7).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-machlian/NPC-Machlian(8).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-machlian/NPC-Machlian(5).png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/2021white_machlian04.png\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/background/white.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/images/background/2021white_galatea_old.png\", \"/audio/se/Rope.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/bgm/GF_Emotional_Without_Chorus_loop.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2021white_machlian03.png\", \"/images/background/19winter_lab.png\", \"/images/background/2021white_machlian05.png\", \"/audio/se/AVG_Walk.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/se/AVG_20Winter_Prison_Door.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/19winter_lab.png
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the gunshots gradually die down behind them, the Commander and Dandelion advance silently through the confusing layout of the drug plant, protected by the AR Team.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[RO635Mod/2/] :remote[] :narrator[RO635] :color[#fff] <p>...Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Sorry, RO. My delay cost us a lot of time.</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>...No, that is something you would do.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>The layout here has changed too much. I can't find a path that leads upward.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We don't have much time. If we don't find a way up... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Then Squad Griffin will have sacrificed themselves in vain.</p>
+
+:sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Can't we just blow up the ceiling?!</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Of course not! Who knows what's on top of us! </p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>What if we cause a chain reaction of cave-ins that traps us here?!</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Also, we do not have enough explosives to destroy such sturdy walls.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...If we delay any longer, Paradeus' pursuers will catch up and we'll all die here.</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander clenches their teeth and punches the wall in the corridor.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>God dammit!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Knock knock knock. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As though in response, a gentle knocking comes from the other side of the wall.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Who's that!</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>...Robin? Is that you, Robin?! </p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Can you hear me?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>Machlian?</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Tsk!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 chambers a round immediately.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Wait, 15.</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>What are you waiting for?! Do you still think she's innocent at this point? Really? </p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Listen up! I think Perosa and the others were tricked by her!</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>How do you know that?</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>I just know! And I have proof!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Proof? What proof...</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>Robin! Robin!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian starts pounding the wall, and the frantic beats interrupt the Commander's train of thought. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander hesitates for a second before knocking on the wall by way of response.</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Machlian, where are you?</p>
+
+:sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>I'm in the passage on the other side. </p>
+
+:sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>Follow the sound of my voice.</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>...Commander?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Go over and take a look.</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Yes.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO nods and creeps slowly along the wall, following Machlian's voice.</p>
+
+:sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>Yes... Over here, Robin. </p>
+
+:sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>There should be a secret door on this wall. Push the switch for about 15 seconds and it'll open up. </p>
+
+:sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>The exit is here. Come in after you open it, I'll lead you out.</p>
+
+:sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Do you want me to KO her?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Don't be hasty. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Let's hear her out first, I'm still thinking.</p>
+
+:se[] /audio/se/AVG_20Winter_Prison_Door.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO feels around on the wall as directed and finds the switch for the hidden door. After pressing down on it, the wall in front of her opens slowly. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO leads the way in. The only person inside the empty secret passage is Machlian, who is leaning against a wall and cradling several vials in her arm.</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>Robin...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She looks very weak. One arm hangs limply. Her wounds have already scabbed over, but it's clear that she has lost an incredible amount of blood.</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>...It's the serum.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion whispers to the Commander when she sees what Machlian is holding.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Machlian, how did you get here?</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>This...place hasn't changed too much... </p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>Someone had tempered with the blood-extraction device to capture me, but I managed to avoid the Paradeus troops with my knowledge of this place... </p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>But since I couldn't find you, I had to keep running up...until I ended up here...</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Do you really think we'll believe that? At least put some effort into making up your pathetic lies!</p>
+
+:sprites[NPC-Machlian/7/] :remote[] :narrator[Machlian] :color[#fff] <p>...I'm not lying... Please, will you believe me, Robin?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian directs a pleading look at the Commander. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She pants heavily as she speaks, and her feebleness doesn't seem to be an act. She looks like she might collapse at any time if she weren't leaning against a wall.</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Can't you hear the falseness in her lies?!</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Thanks to you, we're surrounded and in danger, while Squad Griffin's fate hangs in the balance... </p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>We have no reason to believe you unless you provide a convincing reason.</p>
+
+:sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>The Commander was so nice to you! </p>
+
+:sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Why did you even come back after sneaking off by yourself?!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Commander!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Dandelion... What do you think?</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>If Lunasia were here, I know she would trust her.</p>
+
+:sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Huh?! Why are you bringing up M4 at a time like this?!</p>
+
+:sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Do you disagree?</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...In any case, I don't trust her!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I...</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>...Robin. </p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>You once promised...that you would trust me... </p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>And I also promised...I would get you out of this place.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+- <p>Trust her.</p>
+
+  `branch = 1`
+
+- <p>Don't trust her.</p>
+
+  `branch = 2`
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...15.</p>
+
+:audio[] /audio/bgm/GF_Emotional_Without_Chorus_loop.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the Commander's cold and indifferent gaze, Machlian comes to a realization. Sadness creeps into her eyes.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>Robin...</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I trusted you once, Machlian. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>And I paid the price for it.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian's face is fraught with sorrow.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Oh, just drop the act!</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 points her gun at Machlian, but even if she didn't, Machlian lacks the strength...and the will to put up any resistance.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 snatches the serum roughly from her hands and passes the vials to RO.</p>
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>You take these.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then she fishes out a UV flashlight from her waist pouch.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What's that?</p>
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Perosa and I had an arrangement. </p>
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>She sprinkled fluorescent powder on Machlian's body. That is ironclad proof that she had run into Machlian in the plant earlier.</p>
+
+`branch == 0 or branch == 2` :sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>I see.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 looks at the dull-eyed Machlian and turns on the UV flashlight almost triumphantly.</p>
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Now let's see you weasel your way out of—</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, the UV flashlight reveals nothing.</p>
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...Huh?</p>
+
+`branch == 0 or branch == 2` :sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>What is it?</p>
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>W-Wait a minute...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 starts to panic as she turns Machlian this way and that. The latter offers no resistance at all as she shines the flashlight on the other shoulder, but it is just as empty. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander seems to have lost patience and waves ST AR-15 off.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We're out of time. Just leave her here. We're moving on.</p>
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Wait, let me think...</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>...Robin.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Machlian/6/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What else do you have to say?</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>...Go all the way down this passage and you'll find a fork in the path. </p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>Remember, go left. That will take you to the top level.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Machlian/6/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...Do you think I'll still believe you?</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian gives the Commander a sad smile.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Machlian/8/] :remote[] :narrator[Machlian] :color[#fff] <p>...I promised I would you out of here.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander turns and gestures to the others.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Let's go.</p>
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Wait, don't go yet...!</p>
+
+`branch == 0 or branch == 2` :sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Who would have thought that at a time like this, YOU would be the one to split hairs. </p>
+
+`branch == 0 or branch == 2` :sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>You're such a fussy one.</p>
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>That's not what I mean! </p>
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>I just think this doesn't make sense!</p>
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/5/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What doesn't make sense?! She lied to us! </p>
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/5/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Isn't that the truth?!</p>
+
+`branch == 0 or branch == 2` :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>But—</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as the Commander bellows in rage, the lights overhead suddenly flicker. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The stifling air in the secret passage suddenly grows damp and cold.</p>
+
+:se[] /audio/se/AVG_Walk.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tap, tap... </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the empty corridor, in the darkness. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A pair of high heels pound out a bone-chilling rhythm on the ground.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...What's going on?</p>
+
+`branch == 0 or branch == 2` :sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Commander!</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What?!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The moment the Commander turns around, a flash of cold light streaks out of the darkness!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+`branch == 0 or branch == 2` :sprites[NPC-Machlian/7/] :remote[] :narrator[Machlian] :color[#fff] <p>Robin! Look out!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+`branch == 0 or branch == 2` :classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>—!</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I believe you. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Where's the exit?</p>
+
+`branch == 0 or branch == 1` :sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Commander!</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 gapes at the Commander with abject disbelief. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian breathes a sigh of relief and gives the Commander a grateful look, all the while struggling to keep herself upright. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander is about to reach out when ST AR-15 steps in and blocks everyone's path.</p>
+
+`branch == 0 or branch == 1` :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Commander, there really is something fishy about her!</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Didn't you say you had proof, 15? </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If you don't agree with my decision, show me your evidence.</p>
+
+`branch == 0 or branch == 1` :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Humph! Fine! I'll show you all right now!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 takes a UV flashlight out of her waist pouch.</p>
+
+`branch == 0 or branch == 1` :sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>What's that?</p>
+
+`branch == 0 or branch == 1` :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Look closely now!</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 points the UV flashlight at Machlian and turns it on.</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>(Whimpers)</p>
+
+`branch == 0 or branch == 1` :sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...Huh?</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She directs the beam onto Machlian's shoulder. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, even under UV light, Machlian's shoulder is still clean.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>15?</p>
+
+`branch == 0 or branch == 1` :sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>No way... It can't be?!</p>
+
+`branch == 0 or branch == 1` :sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Lunasia would have laughed at this.</p>
+
+`branch == 0 or branch == 1` :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Shut up! </p>
+
+`branch == 0 or branch == 1` :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...This can't be right! Perosa clearly gave me a hint back then!</p>
+
+`branch == 0 or branch == 1` :sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Stop wasting time. SOP-II, help her up. </p>
+
+`branch == 0 or branch == 1` :sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Machlian, get us out of here.</p>
+
+`branch == 0 or branch == 1` :sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Gimme your hand!</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/8/] :remote[] :narrator[Machlian] :color[#fff] <p>...Okay!</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While ST AR-15 is still reeling from the shock, the group is ready to move out. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With SOP-II's taking some of her weight and all the vials handed over to RO, Machlian hobbles up to the front of the group.</p>
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_galatea_old.png
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With Machlian leading the way, their progress is much faster. </p>
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As she has promised, she is intimately familiar with the mechanisms in this facility.</p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander looks up. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> The surroundings are now familiar to even the Commander. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15, still seething in silence, has been shining her UV flashlight around all this time, until the illumination shows that the group is moving along a familiar trail. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At this point, even ST AR-15 has to admit that they're almost at the exit.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Dandelion?</p>
+
+`branch == 0 or branch == 1` :sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>We haven't fully left the jamming radius yet. </p>
+
+`branch == 0 or branch == 1` :sprites[NytoIsomer/7/] :remote[] :narrator[Dandelion] :color[#fff] <p>Once we get out of here, we'll be fine no matter how many Paradeus units come at us.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They are about to succeed.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Machlian?</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/8/] :remote[] :narrator[Machlian] :color[#fff] <p>...Thank you, Robin.</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/8/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What?</p>
+
+:audio[] /audio/bgm/GF_Memorial.m4a
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/8/] :remote[] :narrator[Machlian] :color[#fff] <p>...Thank you for believing in me.</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/8/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>We made a promise.</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/8/] :remote[] :narrator[Machlian] :color[#fff] <p>Yeah. I promised I'd give you the serum.</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/8/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>And you did.</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/8/] :remote[] :narrator[Machlian] :color[#fff] <p>I also promised that I'd get you out of here.</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/8/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>You're doing that right now.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian smiles weakly, then with energy that she seemingly conjures out of nowhere, she skips a few steps forward in excitement.</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/8/] :remote[] :narrator[Machlian] :color[#fff] <p>We're almost there, Robin! </p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/8/] :remote[] :narrator[Machlian] :color[#fff] <p>Look!</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian points ahead. Natural light is coming in through the entrance up ahead, beckoning to them like a lighthouse. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian turns around and spreads her arms, displaying her joy like an ordinary girl.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Ah.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sight also puts the Commander more at ease, and they smile back at Machlian. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just a few more steps, and their mission will be...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Walk.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>—</p>
+
+`branch == 0 or branch == 1` :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>—!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A familiar sound suddenly come from the end of the corridor. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 holds up her UV flashlight and shines beam forward. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>For just a moment, the Commander's breath catches in their throat.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>—Machlian!!!</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Machlian/6/] :remote[] :narrator[Machlian] :color[#fff] <p>Ro...</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian doesn't even realize what has happened. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Those nightmarish footsteps which have always tormented her have now arrived behind her.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>—!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_machlian05.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator["Machlian"] :color[#fff] <p>...Got you at last, my dear big sister.</p>
+
+:audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Limbs, segmented like spider legs, reach out from behind Machlian, pinning her arms in place and stabbing her through the chest. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A face which looks completely identical to Machlian's emerges from beside her, gently pressing her chin to the cheek of the steadily weakening Machlian. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That bewitching smile is definitely not an expression which could ever be found on the Machlian that the Commander knows.</p>
+
+:sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator["Machlian"] :color[#fff] <p>We don't feel so far apart when we're in each other's embrace, don't you think?</p>
+
+:background[] :classes[!night] /images/background/2021white_machlian04.png
+
+:sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>No matter how many times we embrace each other...</p>
+
+:sprites[/0/] :remote[] :narrator["Machlian"] :color[#fff] <p>Hm?</p>
+
+:sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>But you will never close the distance between us...</p>
+
+:sprites[/0/] :remote[] :narrator["Machlian"] :color[#fff] <p>My dear sister, you are ever so stubborn. Still refusing to reconcile with me even in death, huh. </p>
+
+:sprites[/0/] :remote[] :narrator["Machlian"] :color[#fff] <p>But that's fine. Go in peace. </p>
+
+:sprites[/0/] :remote[] :narrator["Machlian"] :color[#fff] <p>I will send off everyone close to you to keep you company, one by one...</p>
+
+:background[] :classes[!night] /images/background/2021white_machlian03.png
+
+:sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian looks at the Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>Ro...bin...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian's body twitches slightly, and streams of tears flow from her eyes.</p>
+
+:sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>The exit's...just... </p>
+
+:sprites[/0/] :remote[] :narrator[Machlian] :color[#fff] <p>...Up ahead.</p>
+
+:sprites[/0/] :remote[] :narrator["Machlian"] :color[#fff] <p>Oh, how pitiful.</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The massive cybernetic limbs retract. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Machlian's last words lodge in her throat, inaudible. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They can only be vaguely guessed from the shape of her lips.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"...Thank you, Robin."</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.2em">MORRIDOW!!!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And as Machlian falls, the fluorescent powder on Morridow's shoulder glows with brilliant, dazzling intensity.</p>
+
+:background[] :classes[!night] /images/background/white.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

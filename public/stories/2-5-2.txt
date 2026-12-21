@@ -1,0 +1,80 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-kalin/版娘-2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Persica\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-persica/pic_NPC-Persica_C.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-persica/pic_NPC-Persica.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-persica/pic_NPC-Persica_J.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4a1/pic_M4A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Helian\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-helian/pic_NPC-Helian.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-helian/pic_NPC-Helian_A.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/机场.png\", \"/images/background/作战室avg.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Combat over.</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>Finally. That's the last time, right? That's what you said, Miss Persica.</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>But we didn't find much, just this tape...</p>
+
+:sprites[NPC-Persica/1/通讯框|NPC-Kalin/4/] :remote[NPC-Persica/1] :narrator[Persica] :color[#fff] <p>Ah! The tape! Show...Show it to me!</p>
+
+:classes[blank] :sprites[NPC-Persica/1/|NPC-Kalin/2/] :remote[NPC-Persica/1] :narrator[Kalina] :color[#fff] <p>Huh? Well... Could you play it, Commander?</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[Kalina] :color[#fff] <p>All right, here it goes...</p>
+
+:background[] :classes[!night] /images/background/机场.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Day 70 on the run. No progress at all... Or rather, the operation is in jeopardy...</p>
+
+:classes[!fade-in] :sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>...As I am being targeted by Sangvis troops.</p>
+
+:classes[!fade-in] :sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>I did expect Sangvis pursuit, but they are coming hot on my heels. Things are looking very bad...</p>
+
+:classes[blank] :sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>I do not know how much longer I can keep this up. I have to get in touch with someone from Griffin as soon as possible.</p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>End of recording.</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>What...is this? Is it what you're looking for, Miss Persica?</p>
+
+:sprites[NPC-Persica/0/通讯框|NPC-Kalin/4/] :remote[NPC-Persica/0] :narrator[Persica] :color[#fff] <p>...</p>
+
+:sprites[NPC-Persica/0/|NPC-Kalin/4/] :remote[NPC-Persica/0] :narrator[Kalina] :color[#fff] <p>Miss Persica?</p>
+
+:sprites[NPC-Persica/1/|NPC-Kalin/4/] :remote[NPC-Persica/1] :narrator[Persica] :color[#fff] <p>AH!</p>
+
+:sprites[NPC-Persica/1/|NPC-Kalin/4/] :remote[NPC-Persica/1] :narrator[Persica] :color[#fff] <p>Oh... Well...</p>
+
+:sprites[NPC-Persica/2/] :remote[NPC-Persica/2] :narrator[Persica] :color[#fff] <p>In any case, thank you, Commander.</p>
+
+:sprites[NPC-Persica/2/] :remote[NPC-Persica/2] :narrator[Persica] :color[#fff] <p>As expected of the ace that Helian thinks highly of. Hats off to you.</p>
+
+:sprites[NPC-Persica/2/] :remote[NPC-Persica/2] :narrator[Helian] :color[#fff] <p>It doesn't matter how highly I think of the commander. It's up to Kryuger to decide who to focus on training.</p>
+
+:classes[blank] :sprites[NPC-Persica/2/] :remote[NPC-Persica/2] :narrator[Persica] :color[#fff] <p>Ah! True, the boss has the final say in everything. By the way...</p>
+
+:classes[fade-in !blank] :sprites[NPC-Helian/0/通讯框|NPC-Persica/2/通讯框] :remote[NPC-Helian/0|NPC-Persica/2] :narrator[Helian] :color[#fff] <p>By the way, Persica...</p>
+
+:classes[fade-in !blank] :sprites[NPC-Helian/0/通讯框|NPC-Persica/2/通讯框] :remote[NPC-Helian/0|NPC-Persica/2] :narrator[Helian] :color[#fff] <p>Was your mission accomplished?</p>
+
+:classes[!fade-in] :sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[NPC-Helian/0|NPC-Persica/1] :narrator[Persica] :color[#fff] <p>Uh... Don't worry.</p>
+
+:classes[!fade-in] :sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[NPC-Helian/0|NPC-Persica/1] :narrator[Persica] :color[#fff] <p>I've got the data. The results will be out in a mo.</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[NPC-Helian/0|NPC-Persica/1] :narrator[Helian] :color[#fff] <p>Then please make haste. We're running out of time, as you well know.</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[NPC-Helian/0|NPC-Persica/1] :narrator[Helian] :color[#fff] <p>Besides, we're not training the commander to help you find your beakers.</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[NPC-Helian/0|NPC-Persica/0] :narrator[Persica] :color[#fff] <p>Hmm... Commander... Thanks for this time...</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/2/] :remote[NPC-Helian/0|NPC-Persica/2] :narrator[Persica] :color[#fff] <p>Next time I'll treat you to coffee...in my lab...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica terminated the call.</p>
+
+:sprites[NPC-Helian/1/] :remote[] :narrator[Helian] :color[#fff] <p>(Sighs) Unless you fancy drinking dirty water used for doing the dishes while sitting in a freezer, I'd suggest you forget it.</p>
+
+:classes[blank] :sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>Let's get back on track, Commander.</p>
+
+:classes[blank] :sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>Griffin is now assigning an important mission to you. I'll give you a detailed explanation...</p>

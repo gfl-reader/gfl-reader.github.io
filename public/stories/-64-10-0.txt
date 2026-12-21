@@ -1,0 +1,418 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"QSB91\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/qsb91/pic_QSB91.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-BoysAntiTank\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"TPS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/tps/pic_TPS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-QBU191\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-qbu191/pic_QBU191_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1903\", \"sprites\": [{\"name\": \"10\", \"url\": \"/images/m1903/pic_M1903_10.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Purin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-purin/pic_Purin_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-purin/pic_Purin_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-HK433\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-hk433/pic_HK443_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-hk433/pic_HK443_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-hk433/pic_HK443_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Motoko\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-motoko/pic_Motoko_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Batou\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-batou/pic_Batou_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-batou/pic_Batou_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Persica\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-persica/pic_NPC-Persica_C.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-persica/pic_NPC-Persica_T.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-persica/pic_NPC-Persica.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/2021summer_street.png\", \"/audio/bgm/BGM_SAC2045_LastSunset.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/2023sac_2z64collapse.png\", \"/images/background/作战室avg.png\", \"/images/background/black.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/2023newyear_office.png\", \"/images/background/2022winter_chesskingteam.png\", \"/images/background/2021white_bar.png\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/bgm/BGM_SAC2045_Utopia.m4a\", \"/images/background/19winter_inbg_2.png\", \"/audio/se/AVG_Bell.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_street.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In a street near the residential area in Sector 2Z64.</p>
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 322 looks up and stares at the clock tower, which has always been out of order, in bemusement.</p>
+
+:se[] /audio/se/AVG_Bell.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It has started ticking again.</p>
+
+:audio[] /audio/bgm/BGM_SAC2045_Utopia.m4a
+
+:sprites[QSB91/0/position] :remote[] :narrator[No. 322] :color[#fff] <p>Something just doesn't feel right today...</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...Hey, Multi. Long time no see.</p>
+
+:sprites[QSB91/0/position] :remote[] :narrator[No. 322] :color[#fff] <p>Oh, hello, comrade. Welcome! The canteen is running full steam ahead right now~</p>
+
+:sprites[QSB91/0/position] :remote[] :narrator[No. 322] :color[#fff] <p>On today's menu, we've got boiled potatoes, shredded potato stir-fry—</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Wakey-wakey.</p>
+
+:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clatter—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 322 drops the menu she was holding up.</p>
+
+:sprites[QSB91/0/position] :remote[] :narrator[No. 322] :color[#fff] <p>What just flashed past my eyes...?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cabbages blooming like water lilies in bone broth, a fabulous dish made of 18 ingredients...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Astounding culinary ideas explode in her neural cloud, and a new universe is born.</p>
+
+:background[] :classes[!night] /images/background/19winter_inbg_2.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In a supply warehouse in the Ministry of Plenty, Sector 2Z64.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A petite figure is burrowing in the warehouse, searching frantically for something.</p>
+
+:classes[!fade-in] :sprites[TPS/0/position] :remote[] :narrator[No. 387] :color[#fff] <p>Where is it... Where has it gone?!</p>
+
+:classes[!fade-in] :sprites[TPS/0/position] :remote[] :narrator[No. 387] :color[#fff] <p>The familiar interface... the familiar feel in my hands... I must've seen it somewhere!</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU-191] :color[#fff] <p>TPS.</p>
+
+:sprites[TPS/0/position] :remote[] :narrator[No. 387] :color[#fff] <p>...Huh? No. 388?</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU-191] :color[#fff] <p>It still hasn't come back to you?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ibis hands a brand new game cartridge to TPS.</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU-191] :color[#fff] <p>A gift from the Commander.</p>
+
+:sprites[TPS/0/position] :remote[] :narrator[TPS] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>TPS takes it in a daze...</p>
+
+:background[] :classes[!night] /images/background/2021white_bar.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At the café in the residential area, Sector 2Z64.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The café is empty in the late afternoon. Springfield serves up a glass of earl grey gin cocktail that she has just mixed on the bar.</p>
+
+:classes[!fade-in] :sprites[M1903/10/position] :remote[] :narrator[Springfield] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[M1903/10/position] :remote[] :narrator[Springfield] :color[#fff] <p>I've mixed the drink that they like.</p>
+
+:classes[!fade-in] :sprites[M1903/10/position] :remote[] :narrator[Springfield] :color[#fff] <p>But I don't know if they'll be coming today.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Leaning against the bar and propping her chin in her hand, Springfield watches the sun set slowly outside the window.</p>
+
+:background[] :classes[!night] /images/background/2021summer_street.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In an unknown region in Sector 2Z64.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>433 and Purin are sitting on the roadside. The sun exudes its final rays in defiance as it sinks into oblivion.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just like this virtual world, which is floating in mid-air.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Why don't you go with them and wake everyone up?</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>They can handle it themselves.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Alright.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin looks toward Sector 2Z64 in its state of collapse. Entire buildings are falling apart as if they were melting in the sun.</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Look, over there!</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>What is it?</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>That's the Ministry of Truth, where I met you!</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>It's now all crumbled, like cookies in a school bag!</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>The Ministry of Love, where Miss Ibis works, is still standing. Oh, it's also starting to fall apart...</p>
+
+:sprites[NPC-HK433/0/position|NPC-Purin/2/position] :remote[] :narrator[433] :color[#fff] <p>Purin.</p>
+
+:sprites[NPC-HK433/0/position|NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Hm?</p>
+
+:sprites[NPC-HK433/0/position|NPC-Purin/0/position] :remote[] :narrator[433] :color[#fff] <p>The Major and her team have already logged out of Sector 2Z64 and returned to reality. Why are you still here?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Um...</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>You seem to be keeping a lot of secrets from me.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I'm still here because I can't go back, 433.</p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Back in the real world, in the command room at Griffin's base.</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Tachikomas are rummaging excitedly through the files shared by the Commander while muttering something about "parallelization" and "natural engine oil". The Commander scratches their head and looks over to the Major, who has finished her preparations.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>...That's all for now, Commander. We should head back.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>We still have a lot of questions for Takashi Shimamura, things that we haven't quite figured out.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Batou taps the hard drive in which Shimamura's consciousness is stored.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What about Suzuka Mizukane...? Are we just keeping her here at our base like this?</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[Batou] :color[#fff] <p>She should have a taste of amnesia.</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[Batou] :color[#fff] <p>You look like you could use some help around here anyway.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>It's too dangerous to have her and Shimamura together in one place. Separating them is the way to go.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Alright.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I've already said this once, but I would like to extend the invitation again...</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Your prosthetics will be preserved for as long as the Griffin base stands. You're very welcome to visit again if you get the chance.</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[Batou] :color[#fff] <p>Sure, let's go out for a drink next time.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Don't get your hopes up.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>We may meet again, or we may not.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Right.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander glances uneasily at the no longer functional AR equipment.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Also...</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>About Purin?</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Yeah... Can she really not return from Sector 2Z64?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Batou sighs.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>She's too reckless.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>After taking serious damage the first time we entered Big Brother's room, instead of undergoing repairs, she just had to return to the battlefield first thing.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>Then she went and came up with the crazy idea of combining the AI of 2Z64 with her own data just to achieve our aim. Now she's completely tied up with Sector 2Z64...</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>You're both reckless.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>One is trapped in Sector 2Z64, and the other can never return to Sector 2Z64 even if he shoots himself.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Don't worry, at least we can guide Purin back to our original world.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>She'll just end up losing her memories of this place.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>I'll do my best to restore her.</p>
+
+:sprites[NPC-Batou/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Please give her my thanks. I haven't had the time to thank her properly.</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[Batou] :color[#fff] <p>No problem.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Then it's time for us to go.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Please take care.</p>
+
+:sprites[/0/] :remote[] :narrator[Batou] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Major's and Batou's prosthetics become inactive.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After giving them a solemn salute, the Commander leaves the command room.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>...</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>Major, have you forgotten something?</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>No.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>I just have a sudden feeling that we may end up visiting this place quite frequently.</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[Batou] :color[#fff] <p>Well, you know Purin. She'll nag us about coming here once she finds out about everything.</p>
+
+:classes[blank] :sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>You're right.</p>
+
+:background[] :classes[!night] /images/background/2021summer_street.png
+
+:audio[] /audio/bgm/BGM_SAC2045_LastSunset.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In an unknown region in Sector 2Z64.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Standing next to Purin, 433 gazes morosely at the faraway sunset.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The setting sun, which was still so glorious just a moment ago, is now about the size of a cocoa bean.</p>
+
+:classes[!fade-in] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Boys and Miss Ibis have finished helping all the other Dolls log out.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Yeah.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Aren't you going?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>The Commander must be waiting for you, no?</p>
+
+:sprites[NPC-HK433/0/position|NPC-Purin/0/position] :remote[] :narrator[433] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/0/position|NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Don't worry about me. The Major and Mr. Batou will bring me back safely.</p>
+
+:sprites[NPC-HK433/0/position|NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Just not all of me...</p>
+
+:sprites[NPC-HK433/2/position|NPC-Purin/0/position] :remote[] :narrator[433] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/2/position|NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Oh, I shouldn't have said that. You're looking even more upset...</p>
+
+:sprites[NPC-HK433/0/position|NPC-Purin/2/position] :remote[] :narrator[433] :color[#fff] <p>Purin, thank you for fighting with us till the very end.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Without you, we couldn't have made it home.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Why are you so serious all of a sudden? I don't know what to say...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Look, the sun is almost gone!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin points toward the sunset in the distance.</p>
+
+:background[] :classes[!night] /images/background/2023sac_2z64collapse.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>It's quite wondrous if you think about it. There are countless stars in the universe, but not a single one can illuminate this world once the sun goes down.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[433] :color[#fff] <p>That's because the universe we're in isn't entirely static, homogenous, or infinite. Besides, we need to consider the effects of the expansion of space—</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>...I'm being sentimental here!</p>
+
+:sprites[/0/] :remote[] :narrator[433] :color[#fff] <p>Oh, sorry.</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Haven't you ever wondered?</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Where does the sun go after it sets? Why does it give the world light then take it away so cruelly?</p>
+
+:sprites[/0/] :remote[] :narrator[433] :color[#fff] <p>Once the sun sets here, it rises and lights up somewhere else. The Earth is round, after all.</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Forget it. I shouldn't be waxing poetic to you.</p>
+
+:sprites[/0/] :remote[] :narrator[433] :color[#fff] <p>Also, I don't think the sun takes away the light it gives the world.</p>
+
+:sprites[/0/] :remote[] :narrator[433] :color[#fff] <p>At least not all of it.</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Oh?</p>
+
+:sprites[/0/] :remote[] :narrator[433] :color[#fff] <p>Thanks to sunlight, grass grows from the soil, young leaves burgeon on branches, and cats can laze around licking their new-grown fur...</p>
+
+:sprites[/0/] :remote[] :narrator[433] :color[#fff] <p>Sunlight brings the world new life.</p>
+
+:sprites[/0/] :remote[] :narrator[433] :color[#fff] <p>These don't get taken away when the sun sets.</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Proof that the sun has shone here, huh...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The last ray of sunshine fades away, leaving darkness behind.</p>
+
+:background[] :classes[!night] /images/background/2022winter_chesskingteam.png
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Thank you, 433. Thank you for humoring me with this whimsical discussion before my time is up.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I should get going. Say goodbye to the Commander for me.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Okay...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>433 mutters to the airy darkness.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[433] :color[#fff] <p>When the sun has set, I will remember the traces that it leaves behind and wait for it to rise again.</p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/BGM_SAC2045_Utopia.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Back in the real world, in the command room at Griffin's base.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You're back at last.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Sorry to have kept you waiting, Commander.</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Is Purin gone?</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Yes, she said goodbye.</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>We really owe her a great deal...</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>I hope we'll get to make it up to her.</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>So do I.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>433 picks up her adjutant's logs with a smile.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Now let's get on with our work.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Right, let's start with Miss Persica's lab. I have received hundreds of complaint messages from her.</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I've just sent someone to fetch her...</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>On an unrelated note, for some reason, the cafeteria has made a heap of procurement requests for food ingredients. The total price tag is pretty horrific...</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>The depot has also made procurement requests for new supplies. TPS demands a special logistics system dedicated to entertainment purposes...</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Next up—</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[433] :color[#fff] <p>Commander, are you listening?</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[433] :color[#fff] <p>Commander?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander is slumped on the chair, already missing those listless days with nothing to do.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through the Looking-Glass – END.</p>
+
+:background[] :classes[!night] /images/background/2023newyear_office.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In Persica's lab.</p>
+
+:classes[!fade-in] :sprites[NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p>What the hell?! I got kidnapped out of the blue for a few days, and now that I'm back, everything is wrong!</p>
+
+:classes[!fade-in] :sprites[NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p>My material quantities are wrong, all my equipment is in the wrong place, even my coffee machine is off!</p>
+
+:classes[!fade-in] :sprites[NPC-Persica/1/] :remote[] :narrator[Persica] :color[#fff] <p><span style="font-size: 1.0em">When is the goddamned Commander finally gonna come?!</span></p>
+
+:se[] /audio/se/AVG_Card_Reader.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whirrrr...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sound of some device turning on interrupts Persica's griping.</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>My God, another thing has gone kaput!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica clambers through the mess and approaches the device that has randomly activated.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>...Why is it running a frame-sculpting program?</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Terminate.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>...</p>
+
+:sprites[NPC-Persica/1/shake] :remote[] :narrator[Persica] :color[#fff] <p>I can't terminate it?! Who's using my equipment?!</p>
+
+:se[] /audio/se/AVG_Card_Reader.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ding!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Process completed.</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A familiar-looking girl slowly sits up in the machine.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Hello, nice to meet you! My name is Purin Esaki!</p>
+
+:sprites[NPC-Persica/1/shake] :remote[] :narrator[Persica] :color[#fff] <p>...</p>
+
+:sprites[NPC-Persica/1/|NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Oh, here's my profile—</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[NPC-Persica/1/|NPC-Purin/0/position] :remote[] :narrator[Persica] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Ma'am?! Are you alright?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica has passed out on the floor.</p>

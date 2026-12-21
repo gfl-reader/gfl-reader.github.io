@@ -1,0 +1,384 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-grig\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-grig/NPC-grig.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-grig/NPC-grig_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-grig/NPC-grig_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ro635mod/pic_RO635Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ro635mod/pic_RO635Mod_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ro635mod/pic_RO635Mod_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/ar15mod/AR15Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/ar15mod/pic_AR15Mod_8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Morridow\", \"sprites\": [{\"name\": \"9\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_9.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/nytoisomer/Nyto_Isomer_11.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"12\", \"url\": \"/images/nytoisomer/Nyto_Isomer_12.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/nytoisomer/Nyto_Isomer_10.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"KH2002\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/kh2002/pic_KH2002.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MrsGray\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(1).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(2).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(3).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(5).png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/images/background/树林.png\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/19winter_lab.png\", \"/images/background/fullwhite.png\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/GF_EV5_BattleL3.m4a\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/AVG_Car_Skid.m4a\", \"/images/background/机场.png\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>By an Autobahn in Berlin, Germany.</p>
+
+:classes[!fade-in] :sprites[NPC-grig/0/] :remote[] :narrator[???] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A tall and slender figure is standing on the other side of the highway. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her cold eyes are unlike those of anyone the Dolls have fought before. She gazes at her targets as though they were already corpses. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls can clearly tell just by this brief standoff that she is totally different from the regular white Nytos.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>... Can we gauge their numbers and combat style?</p>
+
+:classes[!fade-in] :sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">There is only one unknown Nyto. Judging by the way she moves, she's probably the frontal assault type.</span></p>
+
+:sprites[UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[Commander] :color[#fff] <p>45, get word to J. Let him know we've got the clues and their M.O figured out.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">AR Team, we're making our way back to our vehicle. We're not here for a fight.</span></p>
+
+:classes[!fade-in] :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Rog—!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shingggg... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Nyto brandishes her sabre, and the blade produces a chilling hum. In just an instant, the sharp edge is already glinting coldly under RO635's eyes.</p>
+
+:audio[] /audio/bgm/GF_EV5_BattleL3.m4a
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>Tsk!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">RO?! What's happening?!</span></p>
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>—She's here! 15, get SOP-II and go! I'll hold her off!</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[AR15Mod/5/通讯框] :remote[AR15Mod/5] :narrator[ST AR-15] :color[#fff] <p><span style="color: #00CCFF">I can't!</span> </p>
+
+:sprites[AR15Mod/5/通讯框] :remote[AR15Mod/5] :narrator[ST AR-15] :color[#fff] <p><span style="color: #00CCFF">...She's here with me!</span></p>
+
+:sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>What?!</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shingggg... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The white shadow moves like a phantom. Even though she's so close, no one can catch a proper glimpse of her appearance. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The blade slices through the air with a piercing sound.</p>
+
+:sprites[AR15Mod/5/通讯框] :remote[AR15Mod/5] :narrator[ST AR-15] :color[#fff] <p><span style="color: #00CCFF">Dammit!</span></p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a flash, a deep crevice opened up at RO635's original position. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A Tactical's Doll's body is about as fragile as a piece of paper under that blade.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[fade-in night !blank] :sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Protect the Commander!</p>
+
+:classes[!fade-in] :sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">15!</span></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP-II pulls her trigger immediately and starts strafing at the elusive target.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Stop! Your body is in no state to fight this kind of battle!</p>
+
+:sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>But I can't just stand here and watch you die! We just got M4 back!</p>
+
+:sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Who's going to die?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 grits her teeth... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She will have to slow down. That shadow can't keep up this speed forever. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Focus... Focus...</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Now!</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seizing this fleeting opportunity, ST AR-15 fires off a few consecutive shots, hitting the white blade accurately.</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[NPC-grig/0/] :remote[] :narrator[???] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The blade is knocked off-course by a few centimeters. The figure pauses for a fraction of a second in surprise. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just then, a shout comes from behind...</p>
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>Gangway!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a mighty throw, RO635 launches a lit tube of dynamite forward. ST AR-15 dives straight for the ground.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">Argh!!</span></p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The blade pierces through the smoke of the explosion. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP-II lets out a cry, but RO635 doesn't even have the time to look back.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>At least M4 and the Commander can—</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander stares at the glint flashing amidst the smoke.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bangbangbang! ST AR-15's shots only manage to slow down the flitting shadow, but she soon disappears again.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next second... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The mysterious Nyto comes to a stop for the first time and finally reveals her ruthless features. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Right in front of the Commander.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Commander, watch out!!!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, much to everyone's surprise, she tightens her grip on her sword, leaps over the Commander, and rushes straight toward the truck in the back.</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shingggg! With another flash of the blade, the entire truck is sliced cleanly into two!</p>
+
+:sprites[NPC-Morridow/9/position] :remote[] :narrator[Morridow] :color[#fff] <p>(Coughs) ...Grig?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thrown out by the massive impact, Morridow rolls a few times after hitting the ground. Then she can finally make out the approaching Nyto.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...Sister.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The blade hovers above Morridow's head. The white Nyto gazes coldly down at Morridow, ignoring the T-Dolls catching up from behind.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>Those who fail have outlived their purpose. </p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>You taught me that.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dirt and smoke are still billowing in the air after the explosion...</p>
+
+:sprites[NPC-Morridow/9/position] :remote[] :narrator[Morridow] :color[#fff] <p>...You're going to kill me?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow gapes at Grig—she came straight for her, skipping over the most important target. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nobody saw this coming.</p>
+
+:sprites[NPC-Morridow/9/position] :remote[] :narrator[Morridow] :color[#fff] <p>Hold on... D-do you have any idea what you're doing?</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...Goodbye, Morridow.</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig lifts her sabre high up in the air. The sharp edge is about to slice Morridow's body open...</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[NytoIsomer/11/] :remote[] :narrator[M4A1] :color[#fff] <p>STOP!</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...?!</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But just before it makes contact, a massive force rushes towards Grig. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A force so powerful it defies comprehension. Grig makes a split-second decision.</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh!</p>
+
+:sprites[NPC-Morridow/9/position] :remote[] :narrator[Morridow] :color[#fff] <p>What...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The lethal strike never comes. The agile figure darts back several meters apprehensively.</p>
+
+:sprites[NytoIsomer/12/] :remote[] :narrator[M4A1] :color[#fff] <p>(Pants)</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow stares at M4 in a daze. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4 is panting heavily and looks visibly strained.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Don't let her get what she's after!</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 and RO635 each throw a grenade at Grig promptly.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...Tsk!</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smoke grenades erupt both in the air and on the ground. RO635 and ST AR-15 freeze in surprise.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The grenades they lobbed only explode in the next second.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Please come with me!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An unfamiliar voice shouts, then more smoke grenades rain down in front of Grig.</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ten explode at the same time... The scent is almost strong enough to induce paralysis.</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Twenty more explode simultaneously again... Even Grig is forced to slow down and stay vigilant against possible attacks from her enemies.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:classes[!night] :sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When the smoke finally clears, nobody is there anymore.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:se[] /audio/se/AVG_Car_Skid.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After speeding for a good while, the group exits the vehicle, their legs still weak and jittery.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:classes[!fade-in] :sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>(Coughs)</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Thanks. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If it hadn't been for your smoke grenade bonanza and ride, we would've all died there.</p>
+
+:sprites[KH2002/0/] :remote[] :narrator[Khaybar] :color[#fff] <p>Oh, don't mention it. </p>
+
+:sprites[KH2002/0/] :remote[] :narrator[Khaybar] :color[#fff] <p>Nice to meet you, Commander! I'm Khaybar, sent by the Earl to aid you. I wasn't late, was I?</p>
+
+:sprites[KH2002/0/] :remote[] :narrator[Commander] :color[#fff] <p>Your arrival was most timely.</p>
+
+:sprites[KH2002/0/] :remote[] :narrator[Khaybar] :color[#fff] <p>Good to hear~</p>
+
+:sprites[NytoIsomer/12/] :remote[] :narrator[M4A1] :color[#fff] <p>(Coughs)</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Standing a small distance away from the group, M4 coughs softly to avoid bringing attention to herself.</p>
+
+:sprites[NPC-Morridow/8/position] :remote[] :narrator[Morridow] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow glares at the weakened M4, her eyes filled with disbelief and hate.</p>
+
+:sprites[NPC-Morridow/8/position] :remote[] :narrator[Morridow] :color[#fff] <p>...Why did you save me, Nimogen?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She questions M4 under her breath, also making sure the Dolls don't hear her.</p>
+
+:sprites[NytoIsomer/10/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4 takes two deep breaths to slow her breathing. She peers at Morridow and just shakes her head.</p>
+
+:sprites[NytoIsomer/10/] :remote[] :narrator[M4A1] :color[#fff] <p>Is helping others really such an unfathomable concept to you?</p>
+
+:sprites[NPC-Morridow/8/position] :remote[] :narrator[Morridow] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/19winter_lab.png
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig steps in lightly, her blade retracted back into her body. </p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray offers her a glass of red wine.</p>
+
+:classes[!fade-in] :sprites[NPC-MrsGray/1/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>How did it go?</p>
+
+:sprites[NPC-grig/2/] :remote[] :narrator[Grig] :color[#fff] <p>...The cargo has been taken care of, but I lost the target.</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>...Thanks for the hard work.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig shakes her head. She opens her mouth as if to speak, but hesitates.</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>What is it? There's no need for secrets between us.</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>Actually...I almost managed to kill her.</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>...What?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray's eyes widen slightly, her usual calmness threatening to crumble.</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>...Who gave you permission to take Teacher's life?</p>
+
+:sprites[NPC-grig/2/] :remote[] :narrator[Grig] :color[#fff] <p>I believe...You will make a better leader for Paradeus. </p>
+
+:sprites[NPC-grig/2/] :remote[] :narrator[Grig] :color[#fff] <p>There is no real need for her to return. </p>
+
+:sprites[NPC-grig/2/] :remote[] :narrator[Grig] :color[#fff] <p>I like you better when she is not around.</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>...You!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gray lets her anger show for the first time in front of Grig.</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>Morridow is the most exceptional individual out of all of us... I thought you understood that.</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>I...</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>That's enough. </p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[Mrs. Gray] :color[#fff] <p>...Don't do it again, or I'll execute you myself.</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig lowers her eyes and murmurs.</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[Grig] :color[#fff] <p>...Understood.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

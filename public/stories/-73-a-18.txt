@@ -1,0 +1,454 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Doss_AB\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-doss_ab/NPC-Doss_AB_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-doss_ab/NPC-Doss_AB_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MDR_AB\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-mdr_ab/NPC-MDR_AB_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-M16_AB\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-m16_ab/NPC-M16_AB_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tony_AB\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-tony_ab/NPC-Tony_AB_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-PasserbyM\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-passerbym/NPC-PasserbyM.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-P90_AB\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-p90_ab/NPC-P90_AB_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2024ab_m16c.png\", \"/audio/bgm/GF_EV6_90w_pt2.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/AVG_Bullte_Ricochet.m4a\", \"/images/background/202408_room.png\", \"/images/background/2024ab_freighter.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_20Winter_Horn_Car.m4a\", \"/images/background/2024ab_m16.png\", \"/audio/bgm/BGM_arenabreakout_battle1.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/2024ab_m16b.png\", \"/audio/se/AVG_Moto_Start.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\", \"/audio/se/AVG_Moto_Run.m4a\", \"/images/background/2024ab_room.png\", \"/audio/bgm/.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Door_Hit.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2024ab_m16c.png
+
+:audio[] /audio/bgm/GF_EV6_90w_pt2.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-Doss_AB/1/] :remote[] :narrator[Doss] :color[#fff] <p>Not bad.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a fierce battle, only a few of Doss' bodyguards remain by the bridge. They now stay close to him, giving up on any offensive.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the other side, the Commander and the Dolls are down to their last magazines.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Don't even think about taking that thing with you.</p>
+
+:sprites[NPC-Doss_AB/1/] :remote[] :narrator[Doss] :color[#fff] <p>Count your bullets before you speak.</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>...</p>
+
+:sprites[NPC-Doss_AB/0/] :remote[] :narrator[Doss] :color[#fff] <p>Where is it?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga jerks her head toward the car's trunk.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A bodyguard steps up, opens it, carefully checks something inside, then returns to whisper to Doss.</p>
+
+:sprites[NPC-Doss_AB/0/] :remote[] :narrator[Doss] :color[#fff] <p>Alright. At least for this part, you did well.</p>
+
+:sprites[NPC-Doss_AB/1/] :remote[] :narrator[Doss] :color[#fff] <p>I'll leave the rest to you. Since you volunteered for this mission, see it through to the end.</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Doss taps his cane, and two bodyguards carry the box out of the car.</p>
+
+:sprites[NPC-Doss_AB/1/] :remote[] :narrator[Doss] :color[#fff] <p>Farewell. I hope to see you again, my entrusted... loyal subordinate.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga remains behind, gun in hand, facing the Commander's group.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Doss turns away, escorted by his guards, and retreats across the bridge with the box in tow.</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! Bang! Two consecutive gunshots ring out.</p>
+
+:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kuro raises her gun and fires at Doss, but Beluga predicts her move and shoots first, hitting the weapon in Kuro's hand.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kuro's aim jerks, her submachine gun almost slipping from her grip. The bullets miss.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Stop wasting bullets.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kuro steadies herself, her gun still aimed at Doss—but he's already shielded by his guards.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander and Mityl are completely out of ammo, and don't dare expose that fact by firing.</p>
+
+:sprites[NPC-Doss_AB/1/] :remote[] :narrator[Doss] :color[#fff] <p>Give it up. The only reason you're still alive isn't because I couldn't kill you.</p>
+
+:sprites[NPC-Doss_AB/1/] :remote[] :narrator[Doss] :color[#fff] <p>You should be grateful for tonight's moonlight. It put me in a good mood.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even now, in what could be called a retreat, Doss remains composed and gentlemanly. He pulls out a handkerchief to wipe the gunpowder off his cane.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>The Sewer Rats' business on the canal—was that your doing?</p>
+
+:sprites[NPC-Doss_AB/0/] :remote[] :narrator[Doss] :color[#fff] <p>Sewer Rats?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Doss pauses on the bridge, glancing back at the Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>They kidnapped people from towns and sent them to the mines via the canals.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Was that the Antonio family's business?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_room.png
+
+:classes[!blank memories fade-in] :sprites[NPC-Tony_AB/1/] :remote[] :narrator[Tony] :color[#fff] <p>Dad! Mom! ...Who? Who did it?!</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2024ab_freighter.png
+
+:classes[!blank memories fade-in] :sprites[NPC-PasserbyM/0/shake] :remote[] :narrator[Man] :color[#fff] <p>Let me go! Let me—!</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank !memories fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2024ab_m16c.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-Doss_AB/0/] :remote[] :narrator[Doss] :color[#fff] <p>...Perhaps. I don't remember such trivial things.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Doss shrugs dismissively and continues walking. Several cars are parked at the far side of the bridge.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga fires a shot into the ground in front of the Commander.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Don't move. I'm not out of ammo yet.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Heh...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ignoring the threat, the Commander tosses aside their empty gun, draws a knife, and crouches to charge forward.</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>!</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mityl is out of bullets, but Kuro fires to cover the Commander's charge.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga dodges, and the Commander sprints past her, heading toward the bridge. Doss has just reached the far end.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a massive explosion, part of the bridge collapses.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2024ab_m16c.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Horn_Car.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep— beep—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There's no path ahead of the Commander now. Across the river, Doss's convoy honks in a cacophony of mockery.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The headlights grow smaller, the honking fades, and eventually everything vanishes into the dark forest of Kamona.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander turns back, knife in a reverse grip, and faces Beluga.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Now, it's between us.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2024ab_m16.png
+
+:audio[] /audio/bgm/BGM_arenabreakout_battle1.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A dark cloud blots out the moon. By the ruined bridge, tension crackles between both sides.</p>
+
+:sprites[/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Just go. The bridge is gone, you can't chase him.</p>
+
+:sprites[/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Forget the box. This has nothing to do with you to begin with.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga stands at the bridge alone, calm and unshaken.</p>
+
+:sprites[/0/] :remote[] :narrator[Mityl] :color[#fff] <p>Says who? This is our gig.</p>
+
+:sprites[/0/] :remote[] :narrator[Kuro] :color[#fff] <p>I didn't care at first. It's just a job from a faceless client.</p>
+
+:sprites[/0/] :remote[] :narrator[Kuro] :color[#fff] <p>But having it taken right under my nose... someone has to answer for that.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bridge is destroyed. There's no way to cross the canal.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The tires on the Commander's car have been shot out. If they want to chase Doss, they'll have to seize Beluga's car.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I have one more question.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If you're with Doss, why did you let those civilians go back on the boat?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga doesn't answer.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...There's nothing more to talk about.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 0.5em">Stall her. I'll grab her car.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander whispers to the two girls beside them and prepares to rush forward.</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang—another shot lands in front of them.</p>
+
+:sprites[/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Drop it, Mityl. I know you're out of ammo.</p>
+
+:sprites[/0/] :remote[] :narrator[Mityl] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Kuro. If I counted right, are you planning to threaten me with four bullets?</p>
+
+:sprites[/0/] :remote[] :narrator[Kuro] :color[#fff] <p>One is enough.</p>
+
+:sprites[/0/] :remote[] :narrator[Beluga] :color[#fff] <p>I'll say it one last time—leave. Forget the box.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I don't know what's inside or who hired us.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>But Doss... Ha...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If I had to choose between them, I'd never hand the box over to someone like him!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Oddly, the Commander thinks they catch a glimpse of Beluga's smile.</p>
+
+:sprites[/0/] :remote[] :narrator[Kuro] :color[#fff] <p><span style="font-size: 1.0em">Watch out!</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga shifts her aim toward the Commander, one corner of her mouth curling upward.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang—</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A gunshot. Someone hits the ground with a thud.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2024ab_m16b.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the woods, one of Doss' bodyguards collapses.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga's barrel is still smoking in the moonlight.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You...?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander, Mityl, and Kuro stand rooted to the spot, all dumbfounded by Beluga's sudden about-face turn.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Beluga] :color[#fff] <p>There, now we've gotten rid of our tail.</p>
+
+:background[] :classes[!night] /images/background/2024ab_m16c.png
+
+:se[] /audio/se/AVG_Moto_Start.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga lowers her weapon, walks to the driver's seat, and starts the engine. Seeing the trio still frozen, she leans out of the window.</p>
+
+:audio[] /audio/bgm/GF_EV6_90w_pt1.m4a
+
+:classes[!fade-in] :sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>C'mon, get in.</p>
+
+:se[] /audio/se/AVG_Moto_Run.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2024ab_room.png
+
+:audio[] /audio/bgm/.m4a
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They pull up at a cabin in the woods at a remote location not too far away. It looks long abandoned.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Come in.</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga opens the door and enters first. The Commander and the others exchange glances, then follow suit.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>!</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>What is it?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander freezes in the doorway. Kuro and Mityl step forward and peer inside.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside, the box that should've been taken by Doss is sitting quietly in the center of the cabin.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Why are you all blocking the door?</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>What's going on? Didn't Doss take the box? Why is it here? And that guard you shot—why was he there?</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>...You ask too many questions.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The three walk inside. Kuro circles the box twice, inspecting it.</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Looks exactly the same... Is it the real deal?</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She knocks on it with her knuckles.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It is.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander, who has crouched down to examine it, stands back up.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Before we set off, I scratched some markings under the security lock—three left, one right.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>They're very small and hard to spot. Shouldn't be any way to fake them.</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>There they are! You thought of that? That's genius!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I was worried you all might... Never mind. It came in handy after all.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga leans down to check the box, then straightens up and shoots the Commander an unfathomable glance.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Alright. I admit I didn't see those marks at all.</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>What's going on? Can you tell us now?</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Just as you've surmised, the one that Doss took wasn't your box. It was another.</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Another?</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Yes. Your client simultaneously hired at least six teams to escort identical boxs.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>!</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Each team departed at 1900 hrs from different locations, heading to different destinations. No one knew which box was real.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>But there was a leak saying that the real one was with you. So I'm afraid your team was just bait.</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kuro slams her fist onto the box.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>So the one Doss took...?</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Another team gave up the mission. Nobody else knew.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>So I swapped the boxes and let Doss take theirs.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>To people like Doss or Blackgold Universal, it doesn't matter which is real. They'll split up and chase down all six.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>But I had to find the real one.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You want it too?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga doesn't answer immediately. She gazes quietly at the box, brushing off a few leaves that have fallen on top of it.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>No, I want you to deliver it safely.</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Then why steal it earlier?</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>If people didn't think Doss had taken your box... how long could you have kept it safe?</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Hey, we're strong, okay? We had you and Doss running scared just now...</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kuro waves her hands proudly, but accidentally punches the box again. She winces, holding in the pain to keep up appearances.</p>
+
+:sprites[NPC-P90_AB/0/position,shake] :remote[] :narrator[Mityl] :color[#fff] <p>Pfft...</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>...Shut up...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Ahahaha...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Laughter finally returns among the four of them. The past few hours of deception and conflict seem all but forgotten.</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>If—and I mean if—we had given up the box like the other team, what would you have done?</p>
+
+:sprites[NPC-M16_AB/0/|NPC-MDR_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Do you know why no one knew I had theirs?</p>
+
+:sprites[NPC-M16_AB/0/|NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>...</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Still, I never even entertained the possibility that you'd abandon her. After all...</p>
+
+:sprites[NPC-M16_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>After all...?</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>...People and circumstances change, but bonds don't.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Anyway, I've bought you some time. The car is yours. You'll find ammo and supplies in the back.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>The rest is up to you.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga gives the box one last look, then turns to leave.</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Where are you going?</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>There's still clean-up to do on Doss' side.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Wait! One last question...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Why are you so sure ours is the real one?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beluga pauses and turns slightly. The Commander sees her eyes. They are filled with certainty, without a hint of doubt.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Because... this is the reason I exist.</p>
+
+:sprites[NPC-M16_AB/0/] :remote[] :narrator[Beluga] :color[#fff] <p>Take the box and go. The road ahead will not be easy.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

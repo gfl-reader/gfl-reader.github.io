@@ -1,0 +1,188 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"8\", \"url\": \"/images/npc-kalin/版娘-8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-kalin/版娘-1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-kalin/版娘-3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-kalin/版娘-2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SL8\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/sl8/pic_SL8_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ro635/pic_RO635.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Jason\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-jason/NPC-Jason_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/Select.m4a\", \"/images/background/19winter_aurora.png\", \"/audio/se/Explode.m4a\", \"/images/background/19winter_ sea.png\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/19winter_inbg_2.png\", \"/audio/bgm/BGM_Brain.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several minutes ago.</p>
+
+:background[] :classes[!night] /images/background/19winter_inbg_2.png
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the ground floor of the base, not far from the seawater valves.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>This is UMP45. AR Team, where are you? </p>
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>We're almost out of ammo.</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>I'm out of handgun rounds too! </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Commander, lend me your gun!</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[Commander] :color[#fff] <p>There's two minutes until detonation. You should get out of here.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Who'd pay us if we left? I don't make bad deals. </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Last mag!</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[UMP45Mod/0/|NPC-Kalin/8/通讯框] :remote[NPC-Kalin/8] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Commander! We're sending someone through the blockade!</span></p>
+
+:sprites[UMP45Mod/0/|NPC-Kalin/8/通讯框] :remote[NPC-Kalin/8] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">What's your current position?!</span></p>
+
+:sprites[UMP45Mod/0/|NPC-Kalin/8/] :remote[NPC-Kalin/8] :narrator[Commander] :color[#fff] <p>I told you to forget about me! Just evacuate!</p>
+
+:sprites[UMP45Mod/0/|NPC-Kalin/8/] :remote[NPC-Kalin/8] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Nobody would ever do that!</span></p>
+
+:sprites[UMP45Mod/0/|NPC-Kalin/8/] :remote[NPC-Kalin/8] :narrator[Kalina] :color[#fff] <p><span style="color: #00CCFF">Tell me your position now!</span></p>
+
+:sprites[UMP45Mod/0/|NPC-Kalin/1/] :remote[NPC-Kalin/1] :narrator[UMP45] :color[#fff] <p>I've synced it to you. How many people can you send over?</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[SL8/1/|NPC-Kalin/1/] :remote[NPC-Kalin/1] :narrator[Gr SL8] :color[#fff] <p>Sorry, it's just me. I came in by sea.</p>
+
+:sprites[SL8/1/|NPC-Kalin/1/] :remote[NPC-Kalin/1] :narrator[Gr SL8] :color[#fff] <p>Still, I can hold a gun and I've brought ammo with me.</p>
+
+:sprites[SL8/1/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>That's better than nothing!</p>
+
+:sprites[SL8/1/] :remote[] :narrator[Gr SL8] :color[#fff] <p>You are absolutely right. Wow, Commander, you're a mess.</p>
+
+:sprites[SL8/1/] :remote[] :narrator[Gr SL8] :color[#fff] <p>...Oh, don't talk, save your strength!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Doll who broke through is heavily damaged, but she still rushes to my side. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After replenishing their ammunition, Squad 404 is once again capable of fighting back.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[RO635/0/通讯框] :remote[RO635/0] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">RO hailing 404, we're approaching from your flank. Check your fire.</span></p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>You're late.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The AR Team's firepower rips through the Military squad's flank. Between the two grenades going off amidst the soldiers and the Dolls' accurate shooting, the enemy squad is swiftly eliminated.</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>Commander, are you alright?</p>
+
+:sprites[RO635/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm not dead yet. There's one minute until detonation, let's hurry and get out of here.</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>No problem. We're going to stage a breakout. 404, please stick close to us.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Naturally.</p>
+
+:sprites[SL8/1/] :remote[] :narrator[Gr SL8] :color[#fff] <p>Oh, don't over-exert yourself, Commander. Come, it'll be faster if I carry you!</p>
+
+:classes[blank] :sprites[SL8/1/] :remote[] :narrator[Commander] :color[#fff] <p>Wait, I'm not... Never mind. Then if you'd please.</p>
+
+:background[] :classes[!night] /images/background/19winter_ sea.png
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thanks to the AR Team's superior firepower, the Griffin team breaks through the Military's final blockade. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Not long after we exited the base from the side, a chain of explosions goes off, and titanic quantities of seawater gush into the base through the breaches. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls carry me to the upper levels and spare me from being swept away by the seawater.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, the soldiers still in the base are obviously not as fortunate.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!fade-in] :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>I didn't think we'd actually wipe out the Military in the end... even if it was in such a way. </p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>It's just inconceivable...</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[Commander] :color[#fff] <p>But Ange and DEFY are still down there, and we can't contact M4. </p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[Commander] :color[#fff] <p>If the seawater keeps pouring in, the under-levels of the base will be flooded.</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[Kalina] :color[#fff] <p>I'm sure they'll be able to escape.</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[Commander] :color[#fff] <p>I hope so, because we can't do anything for them from here. </p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[Commander] :color[#fff] <p>Who are these kids?</p>
+
+:sprites[NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>Squad 404 brought them back here.</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:sprites[NPC-Kalin/3/] :remote[] :narrator[Commander] :color[#fff] <p>...Are they juvenile Nytos?</p>
+
+:sprites[NPC-Kalin/3/] :remote[] :narrator[Commander] :color[#fff] <p>Are they the objective of Ange's investigation?</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[NPC-Jason/1/|NPC-Kalin/3/] :remote[] :narrator[K] :color[#fff] <p>Commander!</p>
+
+:sprites[NPC-Jason/1/|NPC-Kalin/3/] :remote[] :narrator[Commander] :color[#fff] <p>Oh, I see you're still alive, K.</p>
+
+:sprites[NPC-Jason/1/|NPC-Kalin/3/] :remote[] :narrator[K] :color[#fff] <p>Were you expecting otherwise?</p>
+
+:sprites[NPC-Jason/1/|NPC-Kalin/3/] :remote[] :narrator[Commander] :color[#fff] <p>You came at a perfect time. These are the children that Ange asked Squad 404 to bring out. You must know something about them.</p>
+
+:sprites[NPC-Jason/1/|NPC-Kalin/3/] :remote[] :narrator[K] :color[#fff] <p>So they're the ones she found within the base?</p>
+
+:sprites[NPC-Jason/1/|NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>Yes.</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[] :color[#fff] <p>K studies the little Nyto hiding behind UMP45 with a complicated look on his face.</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[Commander] :color[#fff] <p>Is there something you can tell us, Herr Schwaben of the Stasi?</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>These children are not our main objective. Actually, we weren't even aware of their existence.</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>However, when I was conducting my investigation on Paradeus in Southern Europe, I came across information related to the prototypes of juvenile Nytos. </p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>It was a case report concerning an illegal orphanage.</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[Commander] :color[#fff] <p>An orphanage?</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>Yes, an orphanage in the south of Germany. We believe that was where Paradeus began their experiments. These children are clones created by Paradeus.</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[Commander] :color[#fff] <p>For what purpose?</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>Paradeus was trying to create a human that could access the digital network in order to enter the OGAS System.</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>However, that was just our conjecture. Nobody knows exactly how far along Paradeus is in their research.</p>
+
+:sprites[NPC-Jason/1/|NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>A neural cloud computing space constructed from a human consciousness?</p>
+
+:sprites[NPC-Jason/1/|NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>That's...not possible, is it?</p>
+
+:sprites[UMP45Mod/0/|NPC-Kalin/4/] :remote[] :narrator[UMP45] :color[#fff] <p>Unfortunately, it's true. I saw it in the lab.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[Commander] :color[#fff] <p>Really...? </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[Commander] :color[#fff] <p>This is just too strange. What on earth is Paradeus trying to make?</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! Boom!! Boom!!! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The ground starts shaking again.</p>
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:sprites[NPC-Kalin/2/] :remote[] :narrator[Kalina] :color[#fff] <p>Are they still fighting down there?</p>
+
+:classes[blank] :sprites[NPC-Kalin/2/] :remote[] :narrator[Commander] :color[#fff] <p>It means someone is still alive, at least.</p>
+
+:background[] :classes[!night] /images/background/19winter_aurora.png
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A brilliant blue light flares up from the submarine base in the distance, stretching all the way to the utmost limits of the sky, brighter than ever before.</p>

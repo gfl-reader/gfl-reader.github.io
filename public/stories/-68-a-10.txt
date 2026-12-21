@@ -1,0 +1,810 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Hume\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/npc_hume/pic_NPC_hume_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc_hume/pic_NPC_hume_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc_hume/pic_NPC_hume_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc_hume/pic_NPC_hume_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Stevens520\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Erma\", \"sprites\": [{\"name\": \"31\", \"url\": \"/images/erma/pic_Erma_NPC_32.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"17\", \"url\": \"/images/erma/pic_Erma_NPC_18.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/erma/pic_Erma_NPC_14.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"14\", \"url\": \"/images/erma/pic_Erma_NPC_15.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"29\", \"url\": \"/images/erma/pic_Erma_NPC_30.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"15\", \"url\": \"/images/erma/pic_Erma_NPC_16.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"ColtWalker\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/coltwalker/pic_ColtWalker_N_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/coltwalker/pic_ColtWalker_N_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/coltwalker/pic_ColtWalker_N_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_PP90\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc_pp90/pic_NPC_PP90_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_CZ52\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc_cz52/pic_NPC_CZ52_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Misha\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc_misha/pic_NPC_Misha_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/audio/bgm/2023_springact_tower_battle.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_2022_Summer_AVG_2.m4a\", \"/images/background/bg-ruinedcity.png\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_The_Division_Grenade_Explosion.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/images/background/单挑.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Hume_ImFutue_Main.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Cheerful.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_4.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/2022winter_office.png\", \"/audio/bgm/BGM_Hume_ImFutue_Full.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/Explode.m4a\", \"/images/background/202404_white_institute.png\", \"/images/background/2022saros_petridish.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_petridish.png
+
+:audio[] /audio/bgm/2023_springact_tower_battle.m4a
+
+:se[] /audio/se/AVG_The_Division_Grenade_Explosion.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Pling. Boom!</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the Fox Sisterhood's coordinated attack, the two heavily outnumbered Dolls can only scramble over to where the Doctor is.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After shoving the door shut with all her might, Stevens M520 walks over to Doctor Hume.</p>
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...</p>
+
+:sprites[NPC_Stevens520/2/position] :remote[] :narrator[Stevens M520] :color[#fff] <p>Sorry, Doctor, we can't hold them back...</p>
+
+:sprites[Erma/31/position] :remote[] :narrator[Erma] :color[#fff] <p>There are too many of them!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Watching the two dejected Dolls from afar, Erma looks toward Reinette in confusion.</p>
+
+:sprites[/0/] :remote[] :narrator[Erma] :color[#fff] <p><span style="color: #66CDAA">Why were we so weak back then?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Reinette] :color[#fff] <p><span style="color: #66CDAA">...No idea. I have absolutely no memory of this. I've only ever known the Doctor by one name—Arthur Hume.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Reinette] :color[#fff] <p><span style="color: #66CDAA">But I'm 100% certain this Louis Hume is the Arthur Hume I knew.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Erma] :color[#fff] <p><span style="color: #66CDAA">Huh? What's the point of changing his name then...?</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Erma] :color[#fff] <p><span style="color: #66CDAA">He clearly had the same face, and he even kept his surname.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Reinette] :color[#fff] <p><span style="color: #66CDAA">...Is it part of her plan to let me see all this?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Erma] :color[#fff] <p><span style="color: #66CDAA">Seriously, what exactly are you after?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Reinette] :color[#fff] <p><span style="color: #66CDAA">...It's not time to tell you yet.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Erma] :color[#fff] <p><span style="color: #66CDAA">Humph.</span></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_petridish.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The not-too-sturdy door is soon broken down by Maggie, who is standing at the doorway with a haughty grin.</p>
+
+:classes[!fade-in] :sprites[ColtWalker/6/position,gradientshow] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>We meet again, Doctor Hume. You're really not making this easy.</p>
+
+:sprites[ColtWalker/6/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Miss Ponzi, if you don't leave right now, I'm going to call the police.</p>
+
+:sprites[ColtWalker/6/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Pfft, go on then! </p>
+
+:sprites[ColtWalker/6/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>But in case you've forgotten, I'm an honorary director of a legitimate listed company, while you are a criminal with a prior criminal record. </p>
+
+:sprites[ColtWalker/6/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>If you call the police, there's no telling which of us they're gonna arrest.</p>
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[ColtWalker/6/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Giving me that sulky look again? You mad?</p>
+
+:sprites[ColtWalker/6/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...Since Miss Ponzi has taken such a liking to this lab... </p>
+
+:sprites[ColtWalker/6/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Erma, Stevens M520, start packing up. We're moving.</p>
+
+:sprites[ColtWalker/6/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Heh, are you sure you can afford to build another lab from scratch? </p>
+
+:sprites[ColtWalker/6/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>I took a peek at your account balance... It's squeaky clean.</p>
+
+:sprites[ColtWalker/6/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Please save your concern.</p>
+
+:sprites[ColtWalker/6/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Oh right, I suppose old-fashioned aristocrats like you prefer keeping cash to using virtual currency. </p>
+
+:sprites[ColtWalker/6/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Catherine.</p>
+
+:se[] /audio/se/AVG_Cheerful.m4a
+
+:sprites[NPC_PP90/2/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Right. Sophia has opened all the safes in here. </p>
+
+:sprites[NPC_PP90/2/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Unless there's another hidden in this lab, all the gold bars now belong to us Ponzis! </p>
+
+:sprites[NPC_PP90/2/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>It was rather disappointing though—I was hoping to see gold bars worth hundreds of millions, but the total worth ended up being less than 50,000. This Doctor is so poor his savings are even smaller than what Sophia has stashed away in her little vault.</p>
+
+:sprites[NPC_CZ52/0/shake,position] :remote[] :narrator[Sophia] :color[#fff] <p><span style="font-size: 1.0em">!!! Miss Catherine, how dare you go poking around in my personal savings?!</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But even as Sophia protests indignantly, Doctor Hume's face visibly grows pale.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His reaction does not escape Maggie's eyes. She takes a seat on the desk in front of Hume.</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_4.m4a
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>So, still planning to move?</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...What exactly do you want?</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>As you said earlier, I don't actually know much about science. </p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>I need an academic expert to sell my project. </p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>This expert would ideally be a man with good looks. This will make it easier to attract investments through our official website.</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>You want me to join you?</p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>That's right!</p>
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...Isn't your organization called the Fox Sisterhood? Would it not be inappropriate for a man to be a part of it?</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Who says a sisterhood must be female-exclusive? If you want, I can call you Big Sister Louise...</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Or if it really bothers you so much, I don't mind changing our name to the Fox Siblinghood.</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...</p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Right, enough joking around.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Your Project "Pilot Whale" ended in failure, but your idea was perfectly sound. You simply lacked investment. It's a brilliant concept worth developing. </p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>All my projects are worth millions or even tens of millions. In this day and age, high-tech stuff is what sells. </p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>You got a billion for your project, but my "Horn of Hope" stands a genuinely good chance of netting us ten billion.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Louis Hume's face twitches.</p>
+
+:audio[] /audio/bgm/BGM_Hume_ImFutue_Main.m4a
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Project "Pilot Whale"... was not a scam.</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Deny it all you want. </p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Everybody thought it was.</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Then they are not looking to the future. </p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>I WILL make this project a success.</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Have you got any bargaining chips?</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>What?</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>You know why people lose nine out of ten bets at the casino?</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...There are card sharps in casinos.</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>...Tut-tut, only small casinos have card sharps. Large and legitimate establishments have no need for them. </p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>The real source of profits for casinos is actually... </p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Gambling addicts who've lost it all and lack the money to turn the tables. </p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Especially once they've run out of loans they could borrow and are squeezed dry.</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...</p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Here's an example. The easiest game—a coin flip. </p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Say you bet one Sardis Gold for each flip. The odds of getting heads or tails are an equal 50-50 chance, right?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Maggie fishes out a coin from her pocket, tosses it into the air, and then catches it neatly.</p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>But the game is always rigged against the poor, because if a man only has 50 Sardis Gold in his pocket, he won't be able to stay at the table after losing it all.</p>
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>... </p>
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>You are indeed an excellent social engineer. </p>
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>But I'm afraid I wouldn't be a suitable business partner for you.</p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Of course you would. </p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Look, you may be an expert in Dolls, but I am an expert in humans. </p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>And this expert says you have value. Does that satisfy you?</p>
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...You cannot force someone to do something that cannot be done.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Doctor Hume gestures at Erma and Stevens M520 to start packing.</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Refusing to give up, Maggie puts her hand on a stack of research materials that Doctor Hume is just about to move.</p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>I urge you to reconsider. With your non-existent savings, reputation, and inheritance, can you still continue your research?</p>
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>That's really not for you to worry about.</p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Are you really that upright of a scientist?</p>
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...Are we done yet? </p>
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Please leave.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Doctor Hume yanks the stack of research materials out of Maggie's hand.</p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>...Humph, heroes are only heroes because of their success. </p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Doctor Hume, your project was a failure, and you are known as a fraud. </p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>You're in no position to hold me in contempt.</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>I have my ends with "Horn of Hope", but they can be achieved with your means. </p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Join my project, and if you succeed in the end, then my "Horn of Hope" would simply be your financing plan that helps you on your way to success. Not exactly a straight line from point A to B, but still.</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>I may not know science, but I know that expenses in scientific research can sometimes snowball even more drastically than what a top-tier scam can bring in. </p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>So you need to make more money in order to sustain this research project, isn't that right?</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>... </p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>What do you need me to do?</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>I need your background, resume, social status, connections, and a few pictures. </p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Some investors may also drop in for a visit and we'll need some PR work done.</p>
+
+:sprites[ColtWalker/7/position|NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>I am not a great communicator.</p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Don't worry, just leave that to me.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Doctor Hume mulls over this in silence for a long while.</p>
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...I don't require a stipend. </p>
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>But you must provide all funding for my research project.</p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>Deal!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Maggie shakes Doctor Hume's hand firmly.</p>
+
+:sprites[ColtWalker/7/position] :remote[] :narrator[Maggie Ponzi] :color[#fff] <p>...Hold on, I hope I'm not the one getting scammed here...?</p>
+
+:sprites[NPC_Hume/5/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This reluctant handshake marks the beginning of their partnership.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/单挑.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC_Stevens520/2/position] :remote[] :narrator[Reinette] :color[#fff] <p>The Doctor actually joined the Sisterhood...? That's outrageous!</p>
+
+:sprites[NPC_Stevens520/2/position|Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>So what if he joined the Sisterhood? Why is gender such a big deal?</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/17/] :remote[] :narrator[Reinette] :color[#fff] <p>...</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[Reinette] :color[#fff] <p>Forget it. More importantly, it bothers me that I have no recollection of these events. </p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[Reinette] :color[#fff] <p>This is the first time I've seen the Doctor—and myself—like this.</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>Same here.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/13/] :remote[] :narrator[Reinette] :color[#fff] <p>...</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>Should I replay the "Horn of Hope" anchor point?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[Reinette] :color[#fff] <p>No need. Just go for the next relevant anchor point. </p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[Reinette] :color[#fff] <p>Run a search on Project "Pilot Whale".</p>
+
+:sprites[Erma/14/] :remote[] :narrator[Erma] :color[#fff] <p>Found it.</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_office.png
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside a musty old office. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sky and street view are equally bleak through the window streaked with raindrops. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A man is standing in front of the window with his back toward the light.</p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[???] :color[#fff] <p>It's been a long time, Your Grace.</p>
+
+:sprites[NPC_Hume/1/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Greetings, Old Misha.</p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>I must say, God isn't fair. </p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>The first time we met, I was already an old goat, while you were as young and sprightly as you are today. </p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>I remember back then, you went by the name... Maurice Hume.</p>
+
+:sprites[NPC_Hume/1/] :remote[] :narrator[Louis Hume] :color[#fff] <p>I doubt you came today to make small talk and reminisce about the past.</p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>The paper you published under the name of Maurice Hume back in 2003, "Born from the Spring: The Advent of the Era of Post-Humans"—was it about the phenomenon observed in "that space"?</p>
+
+:sprites[NPC_Hume/1/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Yes, I named it "GRCh38".</p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>This paper demonstrated the core concept of Dolls and outlined the course of their future development, which caused quite a stir in the academic circle. </p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>But then you just vanished without a trace.</p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>At that time, I was still too green and just wanted to recount the wonders, but the academic circle thought that the paper was far too fantastical and dismissed it as a piece of wildly imaginative "literary work". </p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Many science fiction editors even contacted me because of this. I had no choice but to change my name because of all the unexpected attention.</p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>Which explains why you're here right now as Louis Hume, son of Maurice Hume. </p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>May I ask, was your research successful?</p>
+
+:sprites[NPC_Hume/1/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Unfortunately... God's favor didn't last.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He closes his eyes with a slightly pained look.</p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>We are now faced with the conundrum that you predicted back then. </p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>The complexity of the human brain is beyond our comprehension, which makes it impossible for humans to be fully self-aware, and this lack of complete understanding of ourselves fundamentally precludes any possibility of creating something human-like with the same structure as the human brain. </p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>It's extremely difficult to beat these Dolls, which are all the rage right now, in a game of chess, but it's delusional to expect them to develop self-awareness like a one-year-old infant.</p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Louis Hume] :color[#fff] <p>Even though I have secured the "design blueprint", a vessel that can realize the design continues to elude me.</p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>You must not falter here. Not many could have survived the test. </p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>But we both did, and what we gained there has helped me climb to my current position. </p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>You should also present what you have seen and learned to the world, the complete model that "GRCh38" had shown you.</p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Louis Hume] :color[#fff] <p>...I'm afraid this is beyond what I can achieve on my own.</p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>If you feel limited by the extent of your own talents and available power, you could try joining an organization... such as us.</p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Louis Hume] :color[#fff] <p>... </p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Louis Hume] :color[#fff] <p>Aggravating as it is, some problems cannot be solved by money and resources.</p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>It doesn't hurt to keep an open mind. </p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>Genius never appears on its own. In this age of chaos, stars will be born in multitude. </p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>Your Grace, it is time to share and make concessions.</p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Louis Hume] :color[#fff] <p>... </p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Louis Hume] :color[#fff] <p>It doesn't concern me whether the research papers are published in my name, nor do I particularly care about patents. </p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Louis Hume] :color[#fff] <p>You should know that selfishness is not the reason why I refuse to make this public.</p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>Of course. However, sometimes you can be a bit too obstinate. </p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>Or should I say... you need to learn how to think outside the box.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Louis Hume] :color[#fff] <p>...I'll try other alternatives.</p>
+
+:sprites[NPC_Hume/0/|NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>The Fox Sisterhood is a well-chosen collaborator. They would certainly come in useful for your research.</p>
+
+:sprites[NPC_Hume/2/|NPC_Misha/1/position] :remote[] :narrator[Louis Hume] :color[#fff] <p>They are just a bunch of charlatans.</p>
+
+:sprites[NPC_Hume/2/|NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>...There are things that charlatans are much better at than us. </p>
+
+:sprites[NPC_Hume/2/|NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>To some people, we are also villains doing vile things in the name of God.</p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Old Misha, we are not the same. </p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>I have no desire to get involved in politics or be used as a tool in exchange for profit.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Doctor Hume walks away from the desk and sits down on the sofa a few paces away.</p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>I gave up my family name and title as the Duke of Broglie because I want to be nothing more than a Doll engineer. That's how I want to live out the rest of my life—as Hume. </p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>God may have blessed us with extraordinary longevity, but we are not immortal. </p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Old Misha, please allow me to pursue my own ideals, even if you may not share them.</p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>...Fine. </p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>I just want you to know that you'll always have a friend in me. </p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>We may not be able to reach a mutual understanding, but it doesn't change the fact that we are the only two survivors of the same cataclysm.</p>
+
+:sprites[NPC_Hume/1/] :remote[] :narrator[Louis Hume] :color[#fff] <p>You honor me.</p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>Looks like this is where we'll have to stop for today. But before you go, I have one last favor to ask of you.</p>
+
+:sprites[NPC_Hume/1/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...Please go ahead.</p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>I would like to place an order for one of your completed Dolls.</p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Can I assume this order is placed on behalf of the military?</p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>Indeed. You could think of it as a promise of collaboration. </p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>If you accept it, you will be rewarded generously.</p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>I need some time to consider.</p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>Take as long as you need.</p>
+
+:sprites[NPC_Hume/1/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...Thank you.</p>
+
+:sprites[NPC_Misha/1/position] :remote[] :narrator[Old Misha] :color[#fff] <p>I have taken up enough of your time. I'd best get going.</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Louis Hume rises to his feet and sees off the man who has been standing in the shadows.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the sound of footsteps recedes into the distance, Erma, who has been observing the conversation in silence, turns to look at Stevens M520.</p>
+
+:classes[!fade-in] :sprites[Erma/29/position] :remote[] :narrator[Erma] :color[#fff] <p>If Mother agrees to this collaboration... </p>
+
+:classes[!fade-in] :sprites[Erma/29/position] :remote[] :narrator[Erma] :color[#fff] <p>...Which of us do you think will be sent away?</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[Stevens M520] :color[#fff] <p>You, obviously! Because you're useless!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the other side of the room, the present Erma also turns to look at the present Stevens M520.</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_2.m4a
+
+:sprites[/0/] :remote[] :narrator[Erma] :color[#fff] <p><span style="color: #66CDAA">...He ended up sending you, didn't he?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Reinette] :color[#fff] <p><span style="color: #66CDAA">...Yeah.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Erma] :color[#fff] <p><span style="color: #66CDAA">Was that old geezer the one who gave you the assignment?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Reinette] :color[#fff] <p><span style="color: #66CDAA">...Yes, he gave me your coordinates and information about the PMC you've gone on to serve.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Erma] :color[#fff] <p><span style="color: #66CDAA">Can he be trusted?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Reinette] :color[#fff] <p><span style="color: #66CDAA">Only God knows...</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Louis Hume returns to the room.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He silently picks up a stack of documents and sets up a comms connection.</p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>Good afternoon, Miss Ponzi.</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_4.m4a
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/7] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">...What is it? Don't tell me you're asking for money again?</span> </p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/7] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Sir, you've already exceeded your budget for the year... I can't squeeze out any more for you!</span></p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/7] :narrator[Louis Hume] :color[#fff] <p>That's not it. </p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/7] :narrator[Louis Hume] :color[#fff] <p>I'm just wondering—the Fox Sisterhood also trades in the black market, right?</p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/7] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Why do you want to know? Can our over-the-table sources not meet your demand for materials?</span> </p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/7] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">The Sisterhood is not a wishing well, you know...?</span></p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/7] :narrator[Louis Hume] :color[#fff] <p>I have a top-secret document that is probably worth as much as a whole year's tax revenue of any given country.</p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/7] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">God, please don't tell me it's your "Human Intelligence Research" again! It may be worth a lot, but nobody's interested, so stop wasting my marketing funds or my clients' patience!</span></p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...This is the second edition. </p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>The previous edition was purely theoretical and only explained in superficial terms the underlying structure of the machine's self-driving operation—a core which I've termed the "Spring". </p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>I admit that this purely conceptual discussion can be a bit mystifying for our potential buyers. </p>
+
+:sprites[NPC_Hume/0/] :remote[] :narrator[Louis Hume] :color[#fff] <p>But I'd like to make it clear that this new edition also elaborates on the production process and possible applications of the "Spring".</p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/7] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">...So the first edition is just the preamble, and the second edition is the actual main text, yeah?</span> </p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/7] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">For Christ's sake, with all this false advertising, I could be easily accused of being a fraud!</span></p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/2/] :remote[ColtWalker/7] :narrator[Louis Hume] :color[#fff] <p>...Are you not? </p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/2/] :remote[ColtWalker/7] :narrator[Louis Hume] :color[#fff] <p>Besides, I once explained to you in great detail the structure of this paper, but you did not pay much attention.</p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/2/] :remote[ColtWalker/7] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">...Did you now?</span> </p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/2/] :remote[ColtWalker/7] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">You must be mistaken.</span></p>
+
+:sprites[ColtWalker/7/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/7] :narrator[Louis Hume] :color[#fff] <p>...I will hand over the text in its entirety to Miss Catherine Ponzi shortly. Please make sure she delivers it.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[ColtWalker/7/position,通讯框] :remote[ColtWalker/7] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Sure.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/单挑.png
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The anchor point "Pilot Whale" terminates at that point. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma and Reinette are ejected back to the present.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>So Mother has been selling his research on the black market through the Fox Sisterhood...</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[Reinette] :color[#fff] <p>Yeah. The Doctor's research expenses were also a lot more costly than they had expected.</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>I don't think it was Mother's original intention to share his research.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/13/] :remote[] :narrator[Reinette] :color[#fff] <p>Tools are neither good nor bad themselves; it is humans who imbue tools with different significance. </p>
+
+:sprites[NPC_Stevens520/1/position|Erma/13/] :remote[] :narrator[Reinette] :color[#fff] <p>In the hands of a farmer, a scythe is a tool for harvesting crops, but in the hands of a murderer, it becomes a weapon that sheds blood.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/13/] :remote[] :narrator[Reinette] :color[#fff] <p>Even a banana peel can be used as a murder weapon, let alone the Doctor's research.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>So what exactly was Mother's research?</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[Reinette] :color[#fff] <p>I don't know the specifics either. </p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[Reinette] :color[#fff] <p>Let's move on to another anchor point...</p>
+
+:sprites[Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>Okay.</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma accesses the anchor point "Human Intelligence Research".</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-ruinedcity.png
+
+:se[] /audio/se/AVG_Explo_Distance.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rumble... Artillery fire continues to bombard the target complex.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even through the camera, the battle zone is clearly on the brink of collapse. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The buildings that used to stand tall and proud are now like fruits dropped into a blender as debris splatters everywhere.</p>
+
+:audio[] /audio/bgm/BGM_Hume_ImFutue_Full.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC_Hume/2/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...Miss Ponzi, are you okay? </p>
+
+:sprites[NPC_Hume/2/] :remote[] :narrator[Louis Hume] :color[#fff] <p>I can't see you clearly through the comms window.</p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/2/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">...Things aren't looking good.</span> </p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/2/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Tsk, can't believe my business partner is the only one who actually cares whether I've kicked the bucket.</span></p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/2/] :remote[ColtWalker/8] :narrator[Louis Hume] :color[#fff] <p>...Well, you sound like you still have it in you to get yourself to an emergency shelter.</p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/2/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">The signal is a bit patchy here. I'm sending you a few websites. Help me check if the Fox Sisterhood is still at number one on these ranking boards.</span></p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/1/] :remote[ColtWalker/8] :narrator[Louis Hume] :color[#fff] <p>...Miss Catherine has been checking them every day. </p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/1/] :remote[ColtWalker/8] :narrator[Louis Hume] :color[#fff] <p>You are indeed still at the very top of all the lists—you are the criminal with the biggest bounty on your head, the biggest total value of fraud, as well as the highest net worth.</p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/1/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Ah, that's good to know.</span> </p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/1/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Go find that old goat in the military. Stop playing hard-to-get and just accept their offer.</span> </p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/1/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">I think the Russians are a good choice—they're made of sterner stuff.</span></p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/8] :narrator[Louis Hume] :color[#fff] <p>...</p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">These are unforgiving times for ordinary people.</span></p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/1/] :remote[ColtWalker/8] :narrator[Louis Hume] :color[#fff] <p>...Miss Maggie Ponzi calling herself "ordinary"? Even the birds would chuckle at that.</p>
+
+:sprites[ColtWalker/8/position,通讯框] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">...My point is, I'll leave you and Catherine all the funds that I have squirreled away.</span> </p>
+
+:sprites[ColtWalker/8/position,通讯框] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">But at the rate you're spending, it won't last you more than a few years, so just get off your high horse and make a deal with that guy with the deep pockets already!</span></p>
+
+:se[] /audio/se/AVG_Explo_Distance.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The ceaseless rumble of artillery fire fills the brief silence between the two.</p>
+
+:sprites[ColtWalker/8/position,通讯框] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">If you ever get the chance, publish an autobiography in my name. I've even thought of the title—"The Legendary Queen Maggie and her Dark Empire"!</span> </p>
+
+:sprites[ColtWalker/8/position,通讯框] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Ugh, forget it. That's a lame-ass title. Get some Doctor of Literature to come up with something more classy for me.</span></p>
+
+:sprites[ColtWalker/8/position|NPC_Hume/2/] :remote[ColtWalker/8] :narrator[Louis Hume] :color[#fff] <p>...You didn't manage to leave the bombing zone?</p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/2/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">What, gonna avenge me?</span></p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/2/] :remote[ColtWalker/8] :narrator[Louis Hume] :color[#fff] <p>...I'm just a feeble Doll engineer.</p>
+
+:sprites[ColtWalker/8/position,通讯框] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">...Never mind. Even I can't really tell whose toes I've stepped on...</span> </p>
+
+:sprites[ColtWalker/8/position,通讯框] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Anyway, that's that. I've put all my affairs in order. Got any more questions?</span></p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/8] :narrator[Louis Hume] :color[#fff] <p>...Miss Maggie, if you had the chance of being resurrected... I mean... </p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/8] :narrator[Louis Hume] :color[#fff] <p>If you could be given a new lease of life, what kind of life would you want?</p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">...I'm already a legendary queen. I've peaked. If I somehow survived this, it'd be all downhill from here.</span> </p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Let's see, what else...</span> </p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">If you'd be so kind as to take care of Catherine, who isn't actually my biological sister, and the Fox Sisterhood for me, I would be eternally grateful to Your Grace in hell.</span></p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/8] :narrator[Louis Hume] :color[#fff] <p>Alright, I have no further questions.</p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Oh, hang on. I think I have another mansion in Frankfurt.</span> </p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/0/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Don't mess with my interior decorations... Your Summer Garden is really garish and tasteless...</span></p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/2/] :remote[ColtWalker/8] :narrator[Louis Hume] :color[#fff] <p>Sorry, I can't make any promises on that.</p>
+
+:sprites[ColtWalker/8/position,通讯框|NPC_Hume/2/] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Actually, I have ANOTHER mansion. Was it in Bremen or Berlin?</span></p>
+
+:sprites[NPC_Hume/2/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bombardment resumes, this time much closer than before.</p>
+
+:sprites[ColtWalker/8/position,通讯框] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Right. One last thing, for real.</span> </p>
+
+:sprites[ColtWalker/8/position,通讯框] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">I don't mind if you give some other Doll my face. I mean, I'm drop-dead gorgeous...</span> </p>
+
+:sprites[ColtWalker/8/position,通讯框] :remote[ColtWalker/8] :narrator[Maggie Ponzi] :color[#fff] <p><span style="color: #00CCFF">Just promise me this Doll won't run any petty scams on trains then get her ass kicked.</span></p>
+
+:sprites[NPC_Hume/2/] :remote[] :narrator[Louis Hume] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzzt... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the other end of the comms channel, the chattering voice finally lapses into complete silence.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/单挑.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_22W_BGM_2.m4a
+
+:classes[!fade-in] :sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>... </p>
+
+:classes[!fade-in] :sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>So the con artist of a generation ended up getting conned by the Doctor...</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>I actually think she also profited from this.</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/13/] :remote[] :narrator[Reinette] :color[#fff] <p>How so?</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>Someone carried on her name so she would not be forgotten. </p>
+
+:sprites[NPC_Stevens520/0/position|Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>Though the Doll did end up running scams on a train...</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/13/] :remote[] :narrator[Reinette] :color[#fff] <p>...</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/15/] :remote[] :narrator[Erma] :color[#fff] <p>Besides, her legend is preserved in my anchor points. I will always, always remember her.</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>...You once said the same thing to me.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[Reinette] :color[#fff] <p>While we're at it, let's have a look at the anchor point "Legendary Queen" next.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_white_institute.png
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Compose message. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Recipient—Maggie Ponzi.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I don't know who is using this name, but since you wish to claim it, I assume you also intend to utilize the fortune and assets associated with the name. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is the location where the casino train is stored. I will relinquish it to you on two conditions— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>One, you are not to rename the Fox Sisterhood. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two, I ask that you find a buyer for "Human Intelligence Research (17th Edition)". </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I will let you figure out how to do that, since that is your professional area of expertise. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kind regards, Arthur Hume.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Reply to message. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Recipient—Arthur Hume.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dear sir, we have collected your package and followed your instructions. However, it took quite a while to sell the book. A woman finally purchased it at a very low price a few days ago. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kind regards, Maggie Ponzi.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/单挑.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>I've run several searches. I'm fairly certain there are no other relevant anchor points.</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>...</p>
+
+:sprites[Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>Why aren't you saying anything?</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/13/] :remote[] :narrator[Reinette] :color[#fff] <p>... </p>
+
+:sprites[NPC_Stevens520/1/position|Erma/13/] :remote[] :narrator[Reinette] :color[#fff] <p>I got it.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>Got what?</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/17/] :remote[] :narrator[Reinette] :color[#fff] <p>I've figured out where we'll find this so-called "Archbishop Hume".</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>You have a solution for this bounty thing?</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>Yes. </p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>I'm sure she knows everything about this...</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a strange look on her face, Reinette rushes down the hallway without any further explanation.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>Wait up!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

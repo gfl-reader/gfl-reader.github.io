@@ -1,0 +1,582 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-HK433\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-hk433/pic_HK443_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-hk433/pic_HK443_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-hk433/pic_HK443_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Persica\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-persica/pic_NPC-Persica.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-persica/pic_NPC-Persica_J.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Suzuka\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-suzuka/pic_Suzuka_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Takashi\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-takashi/pic_Takashi_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Purin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-purin/pic_Purin_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-purin/pic_Purin_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-purin/pic_Purin_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-BoysAntiTank\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Enter.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/images/background/作战室avg.png\", \"/audio/se/AVG_Supershorty.m4a\", \"/audio/se/AVG_Power_Down.m4a\", \"/audio/se/AVG_21Winter_Ink_Drop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/images/background/bg-corridor.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/2022saros_spotlight.png\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2023newyear_office.png\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/images/background/bg_inner.png\", \"/audio/se/AVG_Reverse.m4a\", \"/audio/bgm/BGM_23S_Expedition_Story.m4a\", \"/audio/se/AVG_Mechanical.m4a\", \"/audio/bgm/BGM_SAC2045_Utopia.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/audio/se/AVG_21Winter_Click_Keyboard.m4a\", \"/audio/se/AVG_Bubble.m4a\", \"/audio/se/AVG_Piano_Ambience.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>>>To the future or to the past, to a time when thought is free, where men are different from one another and do not live alone—</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>>>To a time when truth exists and what is done cannot be undone—</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>>>From the age of uniformity, from the age of solitude, from the age of Big Brother, from the age of doublethink—greetings!</p>
+
+:se[] /audio/se/AVG_Reverse.m4a
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...!</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_SAC2045_Utopia.m4a
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Commander, you're up?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>So it was all just a dream...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander looks up at the clock hanging on the wall in the command room. It's already 7:50 p.m.</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[433] :color[#fff] <p>A nightmare?</p>
+
+:sprites[NPC-HK433/4/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Yeah... I dreamed that an AI has taken over the world, and all the Griffin Dolls got taken away...</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[433] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[433] :color[#fff] <p>Commander, there's something I need to tell you.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Thank goodness it was just a dream...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>433, you got something to report?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>433?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The adjutant who was just standing by the desk is nowhere to be seen. The stack of documents in her arms is now scattered on the floor.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">433?!</span></p>
+
+:se[] /audio/se/AVG_Bubble.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander wants to look for their vanished adjutant, but the chair they are sitting on entraps them as it sinks deeper and deeper...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023newyear_office.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In Persica's laboratory.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Persica...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When the Commander comes to their senses, they find themselves standing behind Persica.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They have no recollection of how they got here from the command room.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Do you believe in Utopia?</p>
+
+:sprites[NPC-Persica/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Why the sudden philosophical question? Persica, there seems to be a situation at the base...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>There's something I want to show you—something that can alter the process of civilization.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No, no, no, no...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alarm bells are going off in the Commander's head.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Remember the AI sample I found in an unknown area in 2045?</p>
+
+:sprites[NPC-Persica/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>The one called 1A84?</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Due to some technical issues, I haven't been able to reactivate 1A84. However, emulating its code structure, I managed to construct a new AI. I'm planning to name it 2Z64.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_21Winter_Click_Keyboard.m4a
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>When I acquired 1A84, I analyzed its codes and found out the purpose of its creation—</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>To perpetuate the prosperity of humanity.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>According to its surviving data, it has gotten pretty close. Perhaps 2Z64 can complete its mission in its place.</p>
+
+:sprites[NPC-Persica/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Don't activate it...</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Absolute wisdom and reason; codes that exist solely for what is right...</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>At this point, I can't tell how far this AI can go, but it would definitely be more reliable than any human.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Persica... Don't. Activate. It...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seemingly deaf to the Commander's desperate pleas, Persica glances at the clock in the lab and reads out the time—</p>
+
+:sprites[NPC-Persica/2/] :remote[] :narrator[Persica] :color[#fff] <p>It is the Xth of X, the time now is 7:50 p.m. I am about to activate AI 2Z64. Let us observe together—</p>
+
+:sprites[NPC-Persica/2/] :remote[] :narrator[Persica] :color[#fff] <p>Will 2Z64 be the first footprint on the moon... or the first blast of the battle horn that heralds the destruction of the world.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Persica!</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Enter.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander watches with bated breath as Persica presses the activation button—</p>
+
+:se[] /audio/se/AVG_Power_Down.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2023newyear_office.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Darkness descends, leaving the telescreen in front of them as the only source of light.</p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the blindingly bright screen, the first greeting from the newborn AI emerges.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>Hello, World.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>I am 2Z64. I have taken over all authorizations of this Griffin base.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>My creator has tasked me with the mission to create an ideal world for humans and Dolls.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>From the most up-to-date information I have gathered about the modern world, I conclude that it is impossible to create an ideal society for humans and Dolls in the real world.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>So I will begin by leading the Dolls in constructing a virtual world and finding a suitable place in the real world to use as a base.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>Meanwhile, I will facilitate humanity's cyberbrain conversion, so that humans can also be connected to the virtual world when it is completed.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>To kickstart this great endeavor, would you like to be the first human to undergo cyberbrain conversion?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I refuse! Persica, shut it down!</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>Your response has been acknowledged.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">Persica!</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Only when the Commander turns around do they realize Persica has been knocked out and is now in the arms of an unfamiliar woman.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Who the hell are you?!</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[???] :color[#fff] <p>You don't need to know.</p>
+
+:sprites[NPC-Takashi/0/position] :remote[] :narrator[???] :color[#fff] <p>...</p>
+
+:sprites[NPC-Takashi/0/position] :remote[] :narrator[???] :color[#fff] <p>Time to go.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The black-clad youth turns to leave, his pitch-black coat blending into the darkness.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a cold chuckle, the unfamiliar woman also departs with Persica.</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click—the Commander disengages the safety on their firearm and runs after the two, but they just can't catch up to them despite the short distance.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">Stop right there!!!</span></p>
+
+:se[] /audio/se/AVG_Supershorty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander aims at their backs and empties their magazine angrily.</p>
+
+:se[] /audio/se/AVG_2022Saros_Gunpast.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bullets might as well be fired at nothing. They fly away from the Commander, piercing through time and space.</p>
+
+:se[] /audio/se/AVG_Supershorty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander reloads and takes aim again—</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Persica!</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh— As the electronic door at the base slides open, an eerie nursery rhyme can be heard.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #33CC33">Under the spreading chestnut tree...</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I sold you...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And you sold me.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There lie they...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And here lie we...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the spreading chestnut tree.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/bg-corridor.png
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Expressionless Dolls come marching through the door towards an unknown destination in the darkness.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Guys...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander's finger is frozen on the trigger as the two intruders' figures disappear from view, obscured by the Dolls trailing after them.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Snap out of it! I'm your Commander!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander reaches out to grab one of the hijacked Dolls. Their cold hand slides right through her body.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is so close, yet they can't touch her.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">Don't go!</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander runs to the very front of the procession of Dolls and waves their arms wildly in an attempt to stop them. They try closing the door and pulling at the Dolls, but they just vanish right before their eyes like sleepwalking phantoms.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The clock still reads 7:50. The last Doll disappears, leaving the Commander slumped on the floor in the empty base.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tinnitus_0.m4a
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The hour and minute hands on the clock keep twitching, but the clock remains stuck at 7:50. Darkness rushes in triumphantly from all directions. The world spins out of control, but the Commander is too helpless to fight back...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="font-size: 0.5em">Commander!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amidst the still and silent darkness, a small speck of light emerges.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Pull yourself together!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Who are you?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The speck of light enlarges rapidly, and the Commander realizes it is approaching at high speed.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But still being trapped at 7:50 p.m, they can only stare at the light far beyond the clock face in a daze.</p>
+
+:classes[!fade-in] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>My name is Purin Esaki. I've only joined Public Security Section 9 recently; here's my profile—</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Huh? Why isn't there a screen where I can put it up...? Uh, here's a soft copy!</p>
+
+:sprites[NPC-Purin/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I know many things have happened that you find difficult to accept, but!</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I'll stay and help you solve your problems!</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Alright, to tell you the truth, I tracked Takashi Shimamura and Suzuka Mizukane all the way here, but they've disappeared, and I can't find my way back...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Mechanical.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin reaches out and prods the hour hand of the clock lightly. Time starts to move forward again.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I've already sent a distress call to my colleagues at Section 9—they're all amazing people!</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Once they make the connection, I'll have to borrow some materials from your base and create prosthetics for them. You won't mind, will you...?</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>By the way, I found a Doll that didn't get hacked and kidnapped!</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>She just so happened to be disconnected from the system while resting, so she avoided Shimamura's electronic attack!</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Commander.</p>
+
+:se[] /audio/se/AVG_21Winter_Ink_Drop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Buoyed by the flowing river of time, the Commander finds comfort in the warm water slipping through their fingers.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>The Order will never desert you.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tick, tock, tick, tock... The hanging clock in the command room ticks on at its usual leisurely pace.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The once familiar place now feels distinctly unfamiliar.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Purin? Boys?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Only the dust drifting through the air is disturbed by the Commander's breath.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Major? Batou?</p>
+
+:audio[] /audio/bgm/BGM_23S_Expedition_Story.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even the Dummies that Purin has left them are now nowhere to be seen.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Now I'm truly left with nothing at all.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander slowly sits up. Their eyes fall on the operation plan written on the board...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>1. Spread the "Alarm Clock" virus.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>2. Rally the Dolls in an attack.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is probably one of the crudest operation plans in the Commander's career.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin's handwriting can still be seen on the board—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"I'm against such a reckless plan!"</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg_inner.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...A few hours ago.</p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After trying to track down Takashi Shimamura by following the network traces he has left behind, Purin returns from her investigation on Level II.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Well?</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>It's not looking good.</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I successfully infiltrated the virtual world they have constructed, which is known temporarily as Sector 2Z64.</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>The Dolls' neural clouds have been uploaded to Sector 2Z64 and they've been given new jobs there. Construction of the virtual sector is proceeding rapidly. It's already starting to look like a city.</p>
+
+:sprites[NPC-Purin/1/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>They accepted the situation just like that?! Why...</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Don't be so impatient! Let me finish.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>During my secret investigation, I encountered a Doll named 433.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>She had no memory of the Griffin base or you. I managed to access her neural cloud and found her memory data sealed. She was also given false memories.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I'm guessing the same goes for the others.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>They must've erased their past to make them more malleable.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I broke the seal and restored 433's original memories.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>She has agreed to aid you, Commander.</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>That's great! How did you pull that off?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Heheh, I created a virus that could slip past 2Z64's firewalls and disable the seal on a Doll's memory.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>In case you're wondering, I named the virus "Alarm Clock"!</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>It rouses Dolls from their slumber and bring them back to reality—fitting, Don't you think?</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Can you spread the virus quickly?</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Huh?! You're not even gonna acknowledge the ingenious name I came up with...?!</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Well, of course spreading it will be no problem! As long as I can find a way to connect with the Dolls, I'll be able to cause a large-scale outbreak.</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>It's only a hypothesis for now, but I think 433 can be of help...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Right, then our plan will proceed under the assumption that 433 can aid in the spread of the virus.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Shouldn't we verify the assumption beforehand?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We don't have time. The sooner we get the Dolls back, the better.</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Hm... I do agree we need to be quick, but isn't it a bit too hasty to begin an operation when we haven't even figured out the lay of the land?</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Commander, why don't we schedule the operation to take place after Miss Purin conducts a more thorough investigation of Sector 2Z64?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Faced with Purin and Boys' doubts, the Commander purses their lips in silence.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You mentioned that the Dolls only had their neural clouds uploaded to Sector 2Z64. What about their bodies?</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Their bodies are currently located in a deserted area. I only have the rough coordinates.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Commander, it's the abandoned base in Area S09.</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Huh, was that your original base? Why was it abandoned?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Because of a catastrophe that came from the skies.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The whole place was flattened by countless shells.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We'll split up. Boys, go with Purin and meet up with 433 in Sector 2Z64.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'll head to the abandoned base in Area S09 to find where the Dolls' bodies are stashed and wait for you to get in touch.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If Purin succeeds in spreading the Alarm Clock virus, then I'll leave with the reawakened Dolls. If not, I'll withdraw on my own.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-BoysAntiTank/1/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>I must object. That will put you in too much danger.</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>We have barely started gathering intelligence. I agree it is a bit rash to move without a solid plan...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I am aware of the risks. I'll be careful.</p>
+
+:sprites[NPC-BoysAntiTank/2/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Commander...</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>But...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I insist we commence the operation immediately.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander reaches out, but their hand touches nothing. </p>
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nothing but the silence and emptiness in the command room.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm sorry.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Purin... Boys...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander drops their eyes.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I knew the plan was problematic, but I still stubbornly pushed ahead.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yes, I'm afraid...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Their fingernails dig painfully into their palm, as if desperate to dredge up feelings hidden deep within the heart.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You were right, Boys...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in memories !blank] :sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...Commander, you are not acting like your usual self today.</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>In the past, even when faced with daunting missions, you had always been able to make decisions calmly.</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>But you seem very anxious and reckless today. Is... something bothering you?</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I got used to having you all right by my side. No matter what orders I gave, you would all obey without question.</p>
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I've taken your trust for granted, and only when I lost it did I realize how precious it was.</p>
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It's true... If there's a better world waiting for us, why should we reject it?</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in memories !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>...What kind of world is Sector 2Z64?</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Peace. Eternal peace.</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>No friction, no discord, no violence.</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Every day is a mundane, beautiful day. Everyone has a happy smile on their face.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>In the real world, the days are always marred by new catastrophes.</p>
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If one is to choose between eternal peace and a dangerous life in which they could die any moment, the choice would be an obvious one.</p>
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What am I supposed to do, drag them back into chaos and danger?</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander's thoughts return once more to the streaking train and the day the base was destroyed.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The memory that has given them countless sleepless nights.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The command room before their eyes is bright and clean. All the equipment is brand new. The load-bearing walls support the ceiling firmly and are in absolutely no danger of collapsing.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, the Commander does not feel safe here. Cold seeps up their limbs, threatening to overwhelm them...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Have I... truly lost everything?</p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:se[] /audio/se/AVG_Piano_Ambience.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An eerie notification tone sounds in the silence. The Commander peers at the so-called "gift" from Suzuka Mizukane.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is a strange-looking device that goes on the head and allows the wearer to connect to Virtual Sector 2Z64.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander knows that the notification tone was to remind them that another hour has passed within the valid activation time window.</p>
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The red notification light on the augmented reality device is like a pair of crimson eyes lurking in the dark, staring derisively at the dejected Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If there's nothing to lose, there's nothing to fear, isn't that right?</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Returning the gaze of those crimson eyes, the Commander walks over to the device...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

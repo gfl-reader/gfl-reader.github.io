@@ -1,0 +1,130 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Helian\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-helian/pic_NPC-Helian.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kyruger\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-kyruger/pic_NPC-Kyruger.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Zielinski\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-zielinski/NPC-Zielinski.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Maid\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-maid/NPC-Maid.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"9\", \"url\": \"/images/nytoisomer/Nyto_Isomer_9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ro635mod/pic_RO635Mod_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-8\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-8/BOSS-8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Persica\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-persica/pic_NPC-Persica_C.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Soldier\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-soldier/NPC-YegorArm3.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/m_avg_hope.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-corridor.png\", \"/images/background/black.png\", \"/images/background/bg-ruinedcity.png\", \"/images/background/室内战斗.png\", \"/audio/bgm/GUN_CineTense_loop.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_tele_connect.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-ruinedcity.png
+
+:audio[] /audio/bgm/m_avg_hope.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With the help of Zelinsky's reinforcements, the rebel troops outside the base suffer a devastating blow. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the rebels' morale wavers, Kryuger leads the remaining Dolls in breaking out of the base.</p>
+
+:classes[!fade-in] :sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>We did it!</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>Yeah...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Kryuger looks up at the long-awaited sky, he suddenly keels over backward.</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>Mr. Kryuger!</p>
+
+:sprites[NPC-Helian/0/同时置暗] :remote[] :narrator[Zelinsky] :color[#fff] <p><span style="color: #00CCFF">Miss Helian, can you hear me?</span></p>
+
+:sprites[NPC-Helian/0/|NPC-Zielinski/0/通讯框] :remote[NPC-Zielinski/0] :narrator[Helian] :color[#fff] <p>Yes I can, Director Zelinsky!</p>
+
+:sprites[NPC-Helian/0/同时置暗] :remote[] :narrator[Zelinsky] :color[#fff] <p><span style="color: #00CCFF">The reinforcements have arrived. </span> </p>
+
+:sprites[NPC-Helian/0/同时置暗] :remote[] :narrator[Zelinsky] :color[#fff] <p><span style="color: #00CCFF">You are safe. </span></p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[Rescue Doll] :color[#fff] <p>Miss Helian, please let us take care of Mr. Kryuger. </p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[Rescue Doll] :color[#fff] <p>Please load the neural cloud servers onto the vehicle. The wounded Dolls can also come with us.</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>Thank you... Thank you all...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kryuger forces his eyes open.</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>I'm fine, Helian...</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>Right...</p>
+
+:classes[blank] :sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>...Help me contact the Commander.</p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The Commander paces around restlessly in the airport waiting area. The surrounding Dolls have an unspoken understanding that they are not to disturb them.</p>
+
+:classes[!fade-in] :sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Is it really okay to leave the Commander alone...?</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Let the Commander calm down by themselves.</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>But the Commander almost pulled out all their hair...</p>
+
+:sprites[NytoIsomer/9/] :remote[] :narrator[Dandelion] :color[#fff] <p>Human hair can grow back.</p>
+
+:sprites[RO635Mod/2/] :remote[] :narrator[RO635] :color[#fff] <p>I wonder what's happening at the base...</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[Agent] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep beep beep... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The communicator goes off.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Ah!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>When they see the name on the caller ID, the Commander almost loses their grip on the communicator.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Mr. Kryuger!!! </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Is the base alright? H-how is everyone?</p>
+
+:sprites[NPC-Kyruger/0/通讯框] :remote[NPC-Kyruger/0] :narrator[Kryuger] :color[#fff] <p><span style="color: #00CCFF">It's fine, although it looks like a Brobdingnagian stepped on it. </span> </p>
+
+:sprites[NPC-Kyruger/0/通讯框] :remote[NPC-Kyruger/0] :narrator[Kryuger] :color[#fff] <p><span style="color: #00CCFF">...Just kidding. The neural cloud servers are still intact. </span> </p>
+
+:sprites[NPC-Kyruger/0/通讯框] :remote[NPC-Kyruger/0] :narrator[Kryuger] :color[#fff] <p><span style="color: #00CCFF">Helian and I have sustained some light injuries, and Persica has only lost a few lab instruments. </span></p>
+
+:sprites[NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">ONLY a few lab instruments?! Y-you haven't heard the last of this!</span></p>
+
+:sprites[NPC-Persica/1/通讯框,同时置暗] :remote[NPC-Persica/1] :narrator[Commander] :color[#fff] <p>What about Kalina, how is she?</p>
+
+:sprites[NPC-Kyruger/0/通讯框] :remote[NPC-Kyruger/0] :narrator[Kryuger] :color[#fff] <p><span style="color: #00CCFF">They sent her to a hospital to recover several days ago. Her condition is very stable. </span> </p>
+
+:sprites[NPC-Kyruger/0/通讯框] :remote[NPC-Kyruger/0] :narrator[Kryuger] :color[#fff] <p><span style="color: #00CCFF">How about you? How are things in Germany?</span></p>
+
+:sprites[NPC-Kyruger/0/通讯框,同时置暗] :remote[NPC-Kyruger/0] :narrator[Commander] :color[#fff] <p>Things went very well here. Paradeus is running from me like Lilliputians sighting Gulliver.</p>
+
+:sprites[NPC-Kyruger/0/通讯框] :remote[NPC-Kyruger/0] :narrator[Kryuger] :color[#fff] <p><span style="color: #00CCFF">Good, I knew you could handle it. </span> </p>
+
+:sprites[NPC-Kyruger/0/通讯框] :remote[NPC-Kyruger/0] :narrator[Kryuger] :color[#fff] <p><span style="color: #00CCFF">Zelinsky's men are here to back us up, so no need to worry on that front. </span> </p>
+
+:sprites[NPC-Kyruger/0/通讯框] :remote[NPC-Kyruger/0] :narrator[Kryuger] :color[#fff] <p><span style="color: #00CCFF">Havier's MCV is on its way. I'll be coming personally to Berlin after this. </span></p>
+
+:sprites[NPC-Kyruger/0/通讯框,同时置暗] :remote[NPC-Kyruger/0] :narrator[Commander] :color[#fff] <p>Take care. I'll be waiting for you in Berlin.</p>
+
+:sprites[NPC-Kyruger/0/通讯框] :remote[NPC-Kyruger/0] :narrator[Kryuger] :color[#fff] <p><span style="color: #00CCFF">Alright. See you in Berlin. </span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The call ends.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'll wipe out every last trace of Paradeus in Berlin so you can have the perfect place to recover...</p>
+
+:background[] :classes[!night] /images/background/室内战斗.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Rope.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The rebel Spetsnaz squad leader tightens his grip around his gun and adjusts his posture to listen to the transmission.</p>
+
+:audio[] /audio/bgm/GUN_CineTense_loop.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Spetsnaz Officer] :color[#fff] <p><span style="color: #00CCFF">Our mission is over. Gather everyone and withdraw. </span></p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[Spetsnaz Squad Leader] :color[#fff] <p>But Kryuger and Helian have not been eliminated yet. Are we really going to fall back just like that?</p>
+
+:sprites[NPC-Soldier/0/同时置暗] :remote[] :narrator[Spetsnaz Officer] :color[#fff] <p><span style="color: #00CCFF">Yes, but we still have a more important mission. </span></p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[Spetsnaz Squad Leader] :color[#fff] <p>Understood.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Spetsnaz Officer] :color[#fff] <p><span style="color: #00CCFF">The first snow of Moscow awaits us. </span></p>

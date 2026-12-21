@@ -1,0 +1,416 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MG36\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mg36/pic_MG36.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/mg36/pic_MG36_4205.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"JS9mm\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/js9mm/pic_JS9mm_4204.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-PasserbyF\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-passerbyf/NPC-PasserbyF.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-PasserbyM\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-passerbym/NPC-PasserbyM.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-dinnernoman.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/bg-corridor.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/se/AVG_tele_connect.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">You have a new comms request.</span></p>
+
+:classes[!fade-in] :sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>So you're saying we need to sell furniture to generate income?</p>
+
+:sprites[JS9mm/2/通讯框|MG36/0/] :remote[JS9mm/2] :narrator[JS9] :color[#fff] <p><span style="color: #00CCFF">Yes, can I leave sales to you?</span></p>
+
+:sprites[JS9mm/2/|MG36/0/] :remote[JS9mm/2] :narrator[Gr MG36] :color[#fff] <p>I believe I would be better off handling logistics. However...I make it a point to complete whatever assignment I receive. </p>
+
+:sprites[JS9mm/2/|MG36/0/] :remote[JS9mm/2] :narrator[Gr MG36] :color[#fff] <p>So I'll do my best.</p>
+
+:sprites[JS9mm/2/|MG36/0/] :remote[JS9mm/2] :narrator[JS9] :color[#fff] <p><span style="color: #00CCFF">I'm counting on you then.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[MG36/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">Transmission terminated.</span></p>
+
+:classes[blank] :sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Now then... I need to arrange these items in the display area. </p>
+
+:classes[blank] :sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Just putting them in doesn't pose much of a challenge.</p>
+
+:background[] :classes[!night] /images/background/bg-dinnernoman.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>10 minutes later.</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[!fade-in] :sprites[NPC-PasserbyF/0/] :remote[] :narrator[Passerby] :color[#fff] <p>Look, the display over there are open! Shall we go take a look? Who knows, it might end up being as stunning as "Miss Ginkgo Leaf"!</p>
+
+:sprites[NPC-PasserbyF/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>What's with this expo anyway, why are they letting people in while they're still setting up? </p>
+
+:sprites[NPC-PasserbyF/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>Well, let's go take a look.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Welcome.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>...</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Can I help you?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Passerby] :color[#fff] <p>Uh... Why is the table on the bed?</p>
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>It is the dashboard for our voyage. When we awaken from our hibernation, it helps us get our bearings and swiftly take control of the situation.</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/shake] :remote[] :narrator[Passerby] :color[#fff] <p>A...dashboard?</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/shake] :remote[] :narrator[Passerby] :color[#fff] <p>Then where are the dials and displays?</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Inside your user manual.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>This booth is utterly ridiculous, why are all these perfectly good pieces of furniture scattered around like a junkyard sale... Ow! </p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>What...what's this lantern doing on the floor?!</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Are you talking about the smart trash can?</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>Huh? Smart trash can? Is there even such a thing?</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Yes, they glow dimly in the dark to ensure you don't misplace your garbage. </p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>In addition, their cloud patterns ease the guilt you feel when wasting food.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>...What the hell is this wacky logic? It actually kind of makes sense, but who would make trash out out of paper-mâché?</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Its replaceability is one of its selling points. You can discard anything you don't need inside it, be they bad feelings or disgusting food. </p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Then all you need to do is take hold of this...</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Passerby] :color[#fff] <p>That's the switch for the electric lantern... What are you going to do?</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>(Clicks) </p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>And just like that, the trash can engages its complete incineration protocols, burning everything you've thrown away into nothingness.</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Passerby] :color[#fff] <p>Er...but if it burns everything away, doesn't that mean there's no way to retrieve the items inside?</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Yes, which is why you should think carefully before throwing trash away.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>That kind of makes sense... Are all pieces of replica furniture so well-made? </p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>Wait a minute, this is just a lantern!</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>It's a smart trash can.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>It can't be, you're just messing with your customers!</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>All things exist for a reason.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>But where's the practicality? It's useless if you overstuff it and it breaks, right?</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Nothing in this world is unbreakable, just as all life must someday end.</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Passerby] :color[#fff] <p>That... Well, it sounds pretty profound, but aren't you just making excuses for its quality?</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>This furniture is covered by a guarantee, as long as it's used correctly...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Gr MG36 continues stating her case to the customers, more and more people start to gather around.</p>
+
+:sprites[JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>Apologies, everyone! This booth needs to be rearranged, so please take a look at our other booths in the meantime!</p>
+
+:sprites[JS9mm/2/] :remote[] :narrator[Passersby] :color[#fff] <p>Aw, but I want to hear more...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[JS9mm/2/] :remote[] :narrator[] :color[#fff] <p>The people scatter in dejection.</p>
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:classes[fade-in !blank] :sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>...JS9. Why are you in such a hurry?</p>
+
+:classes[!fade-in] :sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>Didn't you realize how many people were here? </p>
+
+:classes[!fade-in] :sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>Just squeezing in took me a lot of effort.</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Sorry about that. So what needs to be fixed?</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>Do you really not know the functions of all this furniture?</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>I found suitable uses for them.</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>Yeah, I heard... Arghhhhhh, I don't even know where you went wrong! </p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>Things are meant to be put to use, and you can technically use them however you want.  </p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>But products are all manufactured to serve an initial purpose.</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Toothpaste doesn't actually sanitize human teeth, but it can be used for many other things.</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>That's an exception. </p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>Look, how much force can this lantern take if you use it as a trash can?</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>It would break easily, so maybe we should use this ceramic item instead? </p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Would it make a good trash can?</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>That's a flower vase.</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Can't it be used to hold other things?</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>Its capacity is too small. It was made to hold flowers.</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Got it.</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>Hm... Alright, let's lay it out like this. </p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>What do you think?</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>It definitely looks more orderly than just now...like something you'd see in everyday life.</p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>Good. </p>
+
+:sprites[MG36/0/|JS9mm/2/] :remote[] :narrator[JS9] :color[#fff] <p>I gotta go, so do your best!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>See you later.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>...Furniture was made for use in everyday life, and I was made to be used. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>So am I a piece of furniture too?</p>
+
+:background[] :classes[!night] /images/background/bg-dinnernoman.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[Passing Child] :color[#fff] <p>Get it!</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>Squeeeeak!</p>
+
+:sprites[/0/] :remote[] :narrator[Passing Child] :color[#fff] <p>(Pants) Don't let it get away! That's one fat rat!</p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>Squeak—!</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Squeak squeak...beep beep...The square root of 10 is 3.162277660168379... The natural logarithm of 10 is 0.434294481903252... No, I mean, in base 10, the logarithm of e is...</p>
+
+:sprites[MG36/0/] :remote[] :narrator[??] :color[#fff] <p>Squeak?</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>...A hamster.</p>
+
+:sprites[MG36/0/] :remote[] :narrator[] :color[#fff] <p>Gr MG36 looks down and a hamster looks back up at her. As she bends down, the hamster immediately breaks into a sprint...</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Wait a minute, we're not open... </p>
+
+:sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Ah, looks like it's fainted.</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Passing Child] :color[#fff] <p>Uh, excuse me, miss!</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Hello, can I help you?</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Passing Child] :color[#fff] <p>Did you see a big rat just now?</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>A big rat?</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Passing Child] :color[#fff] <p>Yeah, it was super fat! </p>
+
+:sprites[MG36/0/] :remote[] :narrator[Passing Child] :color[#fff] <p>I wonder how many rockets I'd need to send it into the sky. We were just about to find out when it ran off from the launch platform!！</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>I haven't seen any rats that are "super fat" around. </p>
+
+:sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Why are you conducting these experiments?</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Passing Child] :color[#fff] <p>Just for fun.</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Passerby] :color[#fff] <p>There you are... I've been searching for you all day, Mom and Dad are worried.</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Passing Child] :color[#fff] <p>Oh, big sis!</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Passerby] :color[#fff] <p>Let's go. Dad says his legs are killing him.</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Passing Child] :color[#fff] <p>Ah well... It can't be helped, then. Let's go!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Have a good trip.</p>
+
+:audio[] /audio/bgm/GF_Daily02_loop.m4a
+
+:sprites[MG36/0/] :remote[] :narrator[] :color[#fff] <p>After sending away the customers, Gr MG36 moves her foot aside. The hamster that passed out just now is trembling as it hugs her heel.</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>There there, you're not fat or anything.</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Hamster] :color[#fff] <p>Squeak...</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>Oh, it's opened again! </p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>How much is this lantern?</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>...We have customers. Take these cookies and wait here until I come back.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Hamster] :color[#fff] <p>Squeak?</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Welcome, would you like this lantern? Is there anything else you'd like?</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>Weren't you calling it a smart trash can?</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Lanterns and trash cans are just names. </p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>No matter what you call it, it won't keep you from using it as you see fit.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>You've got a silver tongue on you. I'm actually more interested in you than the furniture.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Sorry, but I'm not for sale. Would you like anything else besides the lantern?</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>That'll do. Oh, and that "dashboard" from just now. </p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>What is this "dashboard" called now?</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>It is the Eight Immortals Virtual Dashboard Table.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>And what does a virtual dashboard have to do with an Eight Immortals Table?</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>When people are unable to control their destiny, they imagine beings who can influence the way things unfold and call them gods. </p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>When the table is unable to control its own fate, we then become its gods.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>But why Eight Immortals?</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Seven people have stopped by to ask its price. You are the eighth, which means this virtual dashboard now belongs to you.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>Haha, I like you. I'll take these two items, then.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Thank you for shopping with us.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>Won't you consider changing jobs? With your gift of the gab, you could do well in sales.</p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>...If I had a chance to change jobs, I would. </p>
+
+:sprites[MG36/0/|NPC-PasserbyM/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Please support the movie that I may or may not film one day.</p>
+
+:sprites[MG36/0/] :remote[] :narrator[] :color[#fff] <p>After sending off the first customer, people start pouring nonstop into the booth. The furniture is soon sold out. </p>
+
+:sprites[MG36/0/] :remote[] :narrator[] :color[#fff] <p>Gr MG36 sees that her work is almost done and bends down to check on the hamster.</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Are you alright?</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Hamster] :color[#fff] <p>Squeak!</p>
+
+:sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Wonderful, you seem to have recovered. </p>
+
+:sprites[MG36/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Now be good and stay here. Once I'm done, I'll play with...</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Passerby] :color[#fff] <p>Ah, I almost forgot I was supposed to buy something... And you're still here!</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Indeed I am. May I know what you would like?</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Passerby] :color[#fff] <p>How much is this vase? I want it.</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Alright, anything else?</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Passerby] :color[#fff] <p>Those paper window shades look good, I'm taking them too.</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Very well. </p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Is that all?</p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Passerby] :color[#fff] <p>Yes, thank you. Oh right, my little brother asked me to pass on a message. </p>
+
+:sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Passerby] :color[#fff] <p>"You're really pretty, miss."</p>
+
+:classes[blank] :sprites[MG36/0/|NPC-PasserbyF/0/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Thank you.</p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...After the furniture expo is over.</p>
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Gr MG36? Are you there? </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Everyone's gathering up.</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[Gr MG36's Voice] :color[#fff] <p>The rope contains optical fibers. And the spacesuit's communicator is working normally.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">Who's she talking to... Optical fibers? Communicator?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">I'd better go check things out.</span></p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[Gr MG36's Voice] :color[#fff] <p>Don't worry, Hal. </p>
+
+:sprites[/0/] :remote[] :narrator[Gr MG36's Voice] :color[#fff] <p>The best place we can hope for is that geyser under the caldera of Mini Mt. Etna, but it has dried up for nearly a thousand years.</p>
+
+:sprites[/0/] :remote[] :narrator[Gr MG36's Voice] :color[#fff] <p>...If we can't find the cave entrance, you are not to proceed any further within. If we lose contact with the Commander, you are not to explore any further without my orders.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">Losing contact with me?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">Gr MG36 doesn't have a command module, and this doesn't sound quite like her voice. I need to check it out!</span></p>
+
+:background[] :classes[!night] /images/background/bg-dinnernoman.png
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Gr MG36? Are you in there?</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>...Commander?</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Commander] :color[#fff] <p>There's nobody else in here?</p>
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:sprites[MG36/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>That's right, the only ones here are myself and HAL 9002.</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Commander] :color[#fff] <p>HAL 9002...</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Yes, Hal for short. </p>
+
+:sprites[MG36/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Here he is.</p>
+
+:sprites[MG36/2/] :remote[] :narrator[] :color[#fff] <p>Gr MG36 holds up a hamster.</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Commander] :color[#fff] <p>Er... That's a nice name.</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>He is a talented performer, and I think he could act beside me in the movie I'm preparing for. We would shine on the silver screen.</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Commander] :color[#fff] <p>Are you planning to shoot a movie?</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>It was just an idea... About a dream that humanity had a long time ago, and the re-emergence of that dream a long time after. </p>
+
+:sprites[MG36/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>If I simply carry out my orders, then I am no different from a lantern.</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Commander] :color[#fff] <p>Lantern? You mean like the one printed on the poster behind you?</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>No, that's a smart trash can.</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Commander] :color[#fff] <p>...Huh?</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>Do you have more work for me?</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Commander] :color[#fff] <p>Not going to explain yourself?</p>
+
+:sprites[MG36/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>I never reveal spoilers to the audience, especially when the outline isn't finished yet. </p>
+
+:sprites[MG36/2/] :remote[] :narrator[Gr MG36] :color[#fff] <p>All in all... Please look forward to it.</p>
+
+:sprites[MG36/2/] :remote[] :narrator[HAL 9002] :color[#fff] <p>Squeak!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>What kind of idea has this expo given Gr MG36, and what kind of movie is she going to make? </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As a prospective member of her audience, I have no idea. </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, it'll probably be a good one. </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With that thought in mind, I move on to the next display booth.</p>

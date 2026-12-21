@@ -1,0 +1,516 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MorridowNew\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-morridownew/NPC-MorridowNew_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Laplace\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/npc-laplace/NPC-Laplace_11.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/npc-laplace/NPC-Laplace_13.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Nyto\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nyto/Nyto.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15mod/AK15MOD_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/ak15mod/AK15MOD_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94mod/pic_AN94Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AK12Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_10.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022saros_workshop.png\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_Spanner.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/background/bg-sewer.png\", \"/audio/se/AVG_Power_Down.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/images/background/202407_car_a.png\", \"/audio/se/Explode.m4a\", \"/audio/bgm/GF_22W_BGM_4.m4a\", \"/audio/se/AVG_Car_Crash.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_Bullte_Ricochet.m4a\", \"/audio/se/AVG_brake.m4a\", \"/images/background/202410_scar-h.png\", \"/audio/se/AVG_2022Saros_SCARH1.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_Summer_Battle_2.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_workshop.png
+
+:audio[] /audio/bgm/GF_22W_BGM_3.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>......At the secret underground entrance to a Paradeus factory.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow leads Laplace swiftly through the tunnel, using a secure internal line to contact the squad assigned to her by Nemhran.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Meet me at ST3 immediately.</p>
+
+:sprites[NPC-MorridowNew/0/|NytoWhite/0/position,通讯框] :remote[NytoWhite/0] :narrator[White Nyto] :color[#fff] <p><span style="color: #00CCFF">Sister Morridow, the ST-series tunnels require top-level clearance. We—</span></p>
+
+:sprites[NPC-MorridowNew/0/|NytoWhite/0/position] :remote[NytoWhite/0] :narrator[Morridow] :color[#fff] <p>I've already approved your access. Be in position in two minutes.</p>
+
+:sprites[NytoWhite/0/position,通讯框] :remote[NytoWhite/0] :narrator[White Nyto] :color[#fff] <p><span style="color: #00CCFF">Understood!</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After ending the call, Morridow executes a complex authentication process at the control center.</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whirrr—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The smooth floor parts open, revealing a small elevator platform.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Please mind your step, Lady Laplace.</p>
+
+:sprites[NPC-Laplace/11/] :remote[] :narrator[Laplace] :color[#fff] <p>Right.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Supporting Laplace carefully, Morridow presses the button to descend.</p>
+
+:se[] /audio/se/AVG_BaseDoor_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whirrrr— The ground returns to normal as the platform disappears beneath.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Spanner.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Creak... creak.</p>
+
+:sprites[Nyto/0/] :remote[] :narrator[Black Nyto] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A near-crippled Nyto sneaks toward the control center, but its severely damaged frame continues to emit sharp metallic screeches.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After confirming no one is watching, the Nyto links into the control center.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Sister Morridow, we are here.</p>
+
+:se[] /audio/se/AVG_BaseDoor_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before the elevator platform carrying Morridow and Laplace fully settles, they hear the voice of a waiting Nyto.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Split into two teams and take a vehicle each—one in the front and one in the back—to cover Lady Laplace.</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Yes, ma'am.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Laplace/11/] :remote[] :narrator[Laplace] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Laplace stares at the surveillance cameras in the underground tunnel.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Lady Laplace, is something wrong?</p>
+
+:sprites[NPC-Laplace/11/] :remote[] :narrator[Laplace] :color[#fff] <p></p>
+
+:sprites[NPC-Laplace/11/] :remote[] :narrator[Laplace] :color[#fff] <p>Take all ST-series tunnel surveillance cameras offline.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Yes, ma'am.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Power_Down.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Once the surveillance system is fully disabled, Laplace turns to Morridow.</p>
+
+:classes[!fade-in] :sprites[NPC-Laplace/11/] :remote[] :narrator[Laplace] :color[#fff] <p>What's the current plan?</p>
+
+:sprites[NPC-Laplace/11/|NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Lady Laplace, my plan is to pass through the Fasanerie Conservation Area via the ST3 tunnel.</p>
+
+:sprites[NPC-Laplace/11/|NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Then, we'll swap vehicles at the parking lot in the Albrecht Dürer Garden and proceed above ground onto Aarstraße, heading for the White Zone.</p>
+
+:sprites[NPC-Laplace/11/|NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Once we reach the entrance, our contacts in the White Zone will receive us.</p>
+
+:sprites[NPC-Laplace/11/|NPC-MorridowNew/0/] :remote[] :narrator[Laplace] :color[#fff] <p>Going above ground is too risky. Why are we not going via the ST4 tunnel?</p>
+
+:sprites[NPC-Laplace/11/|NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Because of geological issues and proximity to White Zone military cabling, the ST4 tunnel hasn't been fully repaired...</p>
+
+:sprites[NPC-Laplace/11/|NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Only a short, abandoned stretch remains; I'm not even sure if it's usable. Should I send someone to scout it ahead of time?</p>
+
+:sprites[NPC-Laplace/13/|NPC-MorridowNew/0/] :remote[] :narrator[Laplace] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/13/|NPC-MorridowNew/0/] :remote[] :narrator[Laplace] :color[#fff] <p>No need. Stick to your plan.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Yes, ma'am.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow commands the Nytos to form a convoy, then helps Laplace into a vehicle.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_engine_speedup.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_car_a.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Laplace gazes coldly out the window at the scenery flashing by, her fingers rhythmically tapping on the communicator.</p>
+
+:sprites[NPC-Laplace/13/] :remote[] :narrator[Laplace] :color[#fff] <p>Nemhran still hasn't called?</p>
+
+:sprites[NPC-Laplace/13/|NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Not yet. There hasn't been any comms request from her so far.</p>
+
+:sprites[NPC-Laplace/13/|NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Should I check in?</p>
+
+:sprites[NPC-Laplace/13/|NPC-MorridowNew/0/] :remote[] :narrator[Laplace] :color[#fff] <p>No need. If she hasn't called, it means the transfer hasn't finished.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Got it.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow focuses on driving when suddenly, the vehicle's internal comms crackle to life.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>What did you find?</p>
+
+:sprites[NytoWhite/0/position,通讯框] :remote[NytoWhite/0] :narrator[White Nyto] :color[#fff] <p><span style="color: #00CCFF">Sister Morridow, I just received a command from Sister Gray...</span></p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Gray? Her access should've been revoked again...</p>
+
+:sprites[NytoWhite/0/position,通讯框] :remote[NytoWhite/0] :narrator[White Nyto] :color[#fff] <p><span style="color: #00CCFF">She said to tell you... she's prepared a surprise for you...</span></p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As if to confirm those words, a violent crash erupts ahead in the tunnel—</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:audio[] /audio/bgm/GF_22W_BGM_4.m4a
+
+:se[] /audio/se/AVG_Car_Crash.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then comes the shrill screech of metal being torn apart. Morridow watches in alarm as the ventilation shaft ahead is ripped open.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A familiar Doll emerges.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[AK15MOD/0/gradientshow] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/11/] :remote[] :narrator[Laplace] :color[#fff] <p>Did that brat really produce such a low-quality replica?</p>
+
+:sprites[NPC-Laplace/11/] :remote[] :narrator[Laplace] :color[#fff] <p>You should out-spec her, no?</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Theoretically, yes.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>But tactically speaking, reactivating Gray was probably the smartest move those rats have made.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Gray knows the Paradeus base even better than I do.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...Open fire!</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Yes, Sister!</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Without reducing speed, the Nytos shove their gun barrels out of the windows and fire at AK-15.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang!</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 nimbly drops down and charges the lead vehicle...</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crash!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under AK-15's intense firepower, the front vehicle loses control and slams into the tunnel wall.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>White Nytos crawl out of the overturned vehicle and concentrate their fire on AK-15.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang!</p>
+
+:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+
+:sprites[AK15MOD/6/shake] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_brake.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow calmly maneuvers the vehicle to swerve past AK-15, who is currently surrounded, and speeds toward their destination.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Pin her down.</p>
+
+:sprites[NytoWhite/0/position,通讯框] :remote[NytoWhite/0] :narrator[White Nyto] :color[#fff] <p><span style="color: #00CCFF">...Understood.</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_car_a.png
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sound of gunfire fades behind them. Laplace turns to Morridow.</p>
+
+:sprites[NPC-Laplace/11/] :remote[] :narrator[Laplace] :color[#fff] <p>The surveillance system is all offline, yet the enemy can still track us. It's clear that information security is now our top priority.</p>
+
+:sprites[NPC-Laplace/11/|NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Understood... I'm searching for their breach point.</p>
+
+:sprites[NPC-Laplace/11/|NPC-MorridowNew/0/] :remote[] :narrator[Laplace] :color[#fff] <p>Don't bother. Just erase the entire ST-series tunnel from the main control system.</p>
+
+:sprites[NPC-Laplace/11/|NPC-MorridowNew/0/] :remote[] :narrator[Laplace] :color[#fff] <p>You hardly need a satellite map down here, do you?</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Got it.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Erasing it will take a bit of time and require privilege elevation...</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Morridow accelerates, she begins the process of severing the connection between the tunnel and the system.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202410_scar-h.png
+
+:se[] /audio/se/AVG_2022Saros_SCARH1.m4a
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[Amaris] :color[#fff] <p>...Has DEFY engaged Morridow already?</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Yes, AK-15 is pursuing the target.</span></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang!</p>
+
+:se[] /audio/se/AVG_brake.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amaris hears intense gunfire, along with the sudden roar of revving engines.</p>
+
+:sprites[/0/] :remote[] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">Morridow has disconnected the entire tunnel system from main control.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Oh, she just did us a huge favor...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amaris' lips curl into a cruel smile.</p>
+
+:sprites[/0/] :remote[] :narrator[Amaris] :color[#fff] <p>I'll have Gray cut all power to the tunnels.</p>
+
+:sprites[/0/] :remote[] :narrator[Amaris] :color[#fff] <p> Let's give our grand entrance a bit of dramatic flair.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/bg-sewer.png
+
+:audio[] /audio/bgm/GF_2022_Summer_Battle_2.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[night !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clang.</p>
+
+:classes[night !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All lights go out. In the pitch-black tunnel, only headlights remain.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NytoWhite/0/position,通讯框] :remote[NytoWhite/0] :narrator[White Nyto] :color[#fff] <p><span style="color: #00CCFF">Sister Morridow, there seems to be a power failure. Should we stop?</span></p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>No. Keep going.</p>
+
+:sprites[NytoWhite/0/position,通讯框] :remote[NytoWhite/0] :narrator[White Nyto] :color[#fff] <p><span style="color: #00CCFF">Yes, Sister.</span></p>
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A loud noise rings out from the vehicle in the back of the convoy.</p>
+
+:se[] /audio/se/AVG_Car_Crash.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then comes a thunderous crash—</p>
+
+:se[] /audio/se/AVG_brake.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow feels a massive impact to the rear of their vehicle and brakes hard.</p>
+
+:sprites[NytoWhite/0/position,通讯框] :remote[NytoWhite/0] :narrator[White Nyto] :color[#fff] <p><span style="color: #00CCFF">Sister Morridow, we're under attack!</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through the rearview mirror, Morridow sees the figure of a Doll emerging in the trailing vehicle's headlights, her hair catching the light.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>No way! DEFY has caught up!</p>
+
+:se[] /audio/se/AVG_Spanner.m4a
+
+:sprites[NytoWhite/0/position,通讯框] :remote[NytoWhite/0] :narrator[White Nyto] :color[#fff] <p><span style="color: #00CCFF">Sister Morridow, our vehicle won't start...</span></p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...You distract her.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Watch out for other DEFY members.</p>
+
+:sprites[NytoWhite/0/position,通讯框] :remote[NytoWhite/0] :narrator[White Nyto] :color[#fff] <p><span style="color: #00CCFF">Understood!</span></p>
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Almost as soon as the words leave her mouth, Morridow watches as the remaining Nytos get taken down.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/11/] :remote[] :narrator[Laplace] :color[#fff] <p>This vehicle's done. Time for a new plan.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Lady Laplace, I'll cover the rear...</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>You keep going. There's an emergency elevator up ahead—it leads to an abandoned castle in the Fasanerie Conservation Area.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>I'll have someone meet you there. Once I shake DEFY, I'll regroup with you right away.</p>
+
+:sprites[NPC-Laplace/13/] :remote[] :narrator[Laplace] :color[#fff] <p>Alright.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p> Half-opening the door, Morridow fires behind her to cover Laplace's retreat.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the cover of darkness, Laplace merges into the shadows, heading forward.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Why are you strays even here? </p>
+
+:classes[!fade-in] :sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p> The entire world's hunting you—got nowhere else to go?</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Nowhere's better than dead.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 coldly pulls the trigger. Bang-bang-bang!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow jumps from the vehicle and gives chase.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Swish...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She suddenly realizes AN-94 is merely drawing her away from the vehicle.</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A heavy blow strikes from behind. Morridow narrowly dodges, but the close brush with death leaves her drenched in cold sweat.</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>I was too slow.</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>No matter. There'll be plenty more chances.</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud. Something heavy hits the vehicle roof.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 deactivates her cloak and reveals herself.</p>
+
+:sprites[NPC-AK12Mod/4/gradientshow] :remote[] :narrator[AK-12] :color[#fff] <p>We've been looking forward to finishing that fight we started at Avernus.</p>
+
+:sprites[NPC-AK12Mod/4/gradientshow] :remote[] :narrator[AK-12] :color[#fff] <p>If you go down in one hit, we'll be pretty disappointed, Miss Morridow.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow glances toward the darkness where Laplace has already vanished. She spreads her hands and shrugs in mild exasperation.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>The star has already exited. Isn't that your cue to wrap it up?</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>This business of war always comes with risks. In an unlit, unmonitored tunnel like this, accidents are only natural.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Hey now, I've already done as you asked—I got the target to the designated location. Don't tell me you're here to kill the informant too?</p>
+
+:sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>That's between you and the Commander.</p>
+
+:sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>Our orders...</p>
+
+:sprites[NPC-AK12Mod/7/] :remote[] :narrator[AK-12] :color[#fff] <p>...Are to clean out Paradeus.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>And here I thought the Commander was someone with mercy and principle. Turns out they're as cold-blooded as the rest...</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>I've done plenty to help their plan—guess this is what I get for my kindness.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow looks at DEFY... with an exaggerated look of disappointment.</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>"Kindness". You?</p>
+
+:se[] /audio/se/AVG_Grey_Hand_Mech.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow stands up and unfolds her mechanical limbs as she prepares for battle.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

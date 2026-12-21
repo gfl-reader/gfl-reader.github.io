@@ -1,0 +1,362 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Purin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-purin/pic_Purin_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-purin/pic_Purin_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-QBU191\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-qbu191/pic_QBU191_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-BoysAntiTank\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-HK433\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-hk433/pic_HK443_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-hk433/pic_HK443_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-hk433/pic_HK443_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Motoko\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-motoko/pic_Motoko_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-motoko/pic_Motoko_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Batou\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-batou/pic_Batou_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tachikoma\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-tachikoma/NPC_Tachikoma.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Suzuka\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-suzuka/pic_Suzuka_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Takashi\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-takashi/pic_Takashi_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-sewer.png\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/se/AVG_Bullet_Hit_Wall.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/se/AVG_21Winter_FT_Heel.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/2022winter_chesskingteam.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_Gatling_gun.m4a\", \"/audio/se/AVG_Piano_Ambience.m4a\", \"/audio/se/AVG_Fire_SMG.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/bgm/GF_MAP10_BGM.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:audio[] /audio/bgm/GF_MAP10_BGM.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In an unknown area in Sector 2Z64.</p>
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Following information provided by Ibis, the Commander's company enter an underground tunnel.</p>
+
+:se[] /audio/se/AVG_Water_Drip.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Unlike the sunny surface of Sector 2Z64, the tunnel is cold, damp, and smells of mold.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Big Brother's room is just down this tunnel.</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU-191] :color[#fff] <p>I remember we almost got stomped by the enemies swarming at us the first time we came...</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Does this underground tunnel have any forks where the enemy can lie in ambush? How big are their forces?</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>The tunnel is made of a single thoroughfare with a handful of forks.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>The enemy did ambush us at the forks, and there were about 30 to 50 of them.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>We should at least pick up some signals from a force of that size.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>But right now the area is quiet like a tomb.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Is it possible that there's no ambush?</p>
+
+:sprites[NPC-Motoko/2/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>We can tackle an ambush. I'm worried about something else.</p>
+
+:sprites[NPC-Motoko/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Staring into the dark passage ahead of them, the Commander recalls the way Mizukane and Shimamura move.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Their inhuman speed and strength.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>In such a narrow and enclosed space, they have a significant advantage.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We can't draw out the fight by keeping our distance.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>This is probably why they put Big Brother's room here.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>Should I scout ahead?</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Yes. I need to know the exact distance between us and the entrance to Big Brother's room. Also take note of the forks where they could stage an ambush.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>Right, I'll go have a look.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I'm coming too! I've been here before, so I can provide some reference data!</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What about your injuries?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>No worries, I can move just fine!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Ibis, go with Batou and Purin and give them a hand. 433 and Boys can handle things here.</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU-191] :color[#fff] <p>Roger.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The trio that splits from the group soon disappears into the shadow down the tunnel.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The remaining members rest quietly on the spot. The Commander can feel the worried glances that 433 keep shooting them frequently.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What's wrong?</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[433] :color[#fff] <p>...Nothing.</p>
+
+:sprites[NPC-HK433/3/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>My connection decay is accelerating, isn't it?</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[433] :color[#fff] <p>...</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>What connection decay?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander holds up a hand. The lines on their palm are still quite clear and distinct, but as they peer through their fingers at the Major standing a few paces away, her figure is significantly more blurry.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Major walks closer, and her face gradually comes into focus.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Connection decay... Have your five senses started to weaken in here?</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Yes. My vision is deteriorating. It's starting to get patchy in dimly lit places.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>But don't worry about it. I'll be fine once I return to reality.</p>
+
+:sprites[NPC-Motoko/2/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>...</p>
+
+:sprites[NPC-Motoko/2/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Looks like even Shimamura's creation can't prevent human brains' inevitable disconnect with the virtual world.</p>
+
+:sprites[NPC-BoysAntiTank/1/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>It's just your vision for now, but what other symptoms are there when it gets worse?</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[433] :color[#fff] <p>When it gets worse... the Commander will start losing their hearing, senses of smell and taste, until finally...</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[433] :color[#fff] <p>Only their sense of touch will remain.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>433's voice trails off as her mind wanders.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>What are you thinking?</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[433] :color[#fff] <p>The onset of the Commander's symptoms is a bit too rapid... I suspect foul play...</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Their connection decay started too soon?!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>According to the information I was given before, connection decay usually starts a week after a human is first connected to a simulation.</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>There were occasional cases where the onset of symptoms occurred a little early, but there has never been a case as extreme as the Commander's.</p>
+
+:sprites[NPC-BoysAntiTank/1/shake] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Those bastards definitely aren't playing fair!</p>
+
+:sprites[NPC-Motoko/2/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Then things are getting out of hand. We must prepare for the possibility that the Commander could be put out of action any second.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Trying their best to remain calm, the Commander moves their body, which is still functional and under their control for the time being.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No matter what happens, we must ensure the plan succeeds.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Understood.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Major leans in closer.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Commander, regarding the finer details of the plan...</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Don't worry about me. I can still do my part if I'm only losing my five senses.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Alright, then we stick to the plan.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I'm counting on you.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_FT_Heel.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Footsteps once again echo through the cavernous underground tunnel.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Are they back?</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Hold on.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Tachikoma.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Motoko/0/position|NPC-Tachikoma/0/position,通讯框] :remote[NPC-Tachikoma/0] :narrator[Tachikoma] :color[#fff] <p><span style="color: #00CCFF">Hm... Whoever's coming is emitting signal interference. I can't tell how many people there are.</span></p>
+
+:sprites[NPC-Motoko/0/position|NPC-Tachikoma/0/position,通讯框] :remote[NPC-Tachikoma/0] :narrator[Tachikoma] :color[#fff] <p><span style="color: #00CCFF">But I have detected the presence of Suzuka Mizukane!</span></p>
+
+:audio[] /audio/bgm/GF_EV4_Map2.m4a
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Commander, prepare for battle.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Tachikoma... is your backup?</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>It's an AI combat vehicle ideal for conducting recon. I've ordered it to stay hidden and wait for my command.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I see. Looks like it's come in pretty useful...</p>
+
+:sprites[NPC-Tachikoma/0/position,通讯框] :remote[NPC-Tachikoma/0] :narrator[Tachikoma] :color[#fff] <p><span style="color: #00CCFF">Heheh, it's kinda embarrassing to be praised by a stranger.</span></p>
+
+:sprites[NPC-Tachikoma/0/position,通讯框,同时置暗] :remote[NPC-Tachikoma/0] :narrator[Commander] :color[#fff] <p>Then please keep an eye on Mizukane and her forces.</p>
+
+:sprites[NPC-Tachikoma/0/position,通讯框] :remote[NPC-Tachikoma/0] :narrator[Tachikoma] :color[#fff] <p><span style="color: #00CCFF">No problem!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>433, send an encrypted message to Ibis. Get them to return immediately.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>Got it!</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Commander—</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ka-chak—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A soft but threatening sound almost goes unnoticed in the confusion.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next moment—</p>
+
+:sprites[NPC-Motoko/2/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Duck!</p>
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
+
+:se[] /audio/se/AVG_tinnitus_0.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An RPG sails over their heads and explodes behind them.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>It's Mizukane.</p>
+
+:sprites[NPC-Suzuka/0/position,gradientshow] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>How unexpected, Commander. I thought you'd appreciate our gift.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Fire_SMG.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! The Commander draws their weapon, aims, and fires in one fluid motion in response.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mizukane dances nimbly through the gaps between the bullets.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>An unfortunate outcome...</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>But that's alright. I will make you pay the commensurate price.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mizukane vanishes out of sight amidst the smoke and dust thrown up by the explosion.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Tachikoma!</p>
+
+:sprites[NPC-Tachikoma/0/position,通讯框] :remote[NPC-Tachikoma/0] :narrator[Tachikoma] :color[#fff] <p><span style="color: #00CCFF">Roger!</span></p>
+
+:se[] /audio/se/AVG_Explo_Distance.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An artfully accurate shot forces Mizukane out of the smokescreen.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Commander, cover me!</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Alright!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! While Mizukane is exposed, the Major unleashes a barrage on her.</p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mizukane takes the bullets head-on before disappearing from view once more.</p>
+
+:sprites[/0/] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>You lot from Section 9 are always an eyesore.</p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Wall.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang! The Major fires promptly at the voice.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But the shots miss their mark.</p>
+
+:sprites[NPC-Tachikoma/0/position,通讯框] :remote[NPC-Tachikoma/0] :narrator[Tachikoma] :color[#fff] <p><span style="color: #00CCFF">Target detected! Coming in from two o'clock!</span></p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Fire!</p>
+
+:se[] /audio/se/AVG_Gatling_gun.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! The Tachikoma's powerful barrage follows Mizukane, who flits by like a specter.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But once again, she disappears before the Commander's eyes.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...433, Boys, stay together!</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Roger!</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>I can't determine her position!</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>She is incredibly fast. Even I have trouble keeping up with her.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Major draws close to the Commander and sets up a private channel.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p><span style="color: #00CCFF">Commander, our objective is to connect with all the Dolls and disable their memory seal using the terminal in Big Brother's room.</span></p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p><span style="color: #00CCFF">There's no point in wasting time here with her.</span></p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">You're right. Should we force our way through?</span></p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p><span style="color: #00CCFF">Batou is making his way back here. We will cover your escape with Tachikoma.</span></p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p><span style="color: #00CCFF">Take this. Tachikoma will be able to locate you with it.</span></p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">...Got it.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander gestures at 433 and Boys to fall back and keep close.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Leaving already?</p>
+
+:se[] /audio/se/AVG_Gatling_gun.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! The Tachikoma spots Mizukane the moment she speaks.</p>
+
+:sprites[NPC-Suzuka/0/position,shake] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Tsk, what a nuisance.</p>
+
+:sprites[NPC-Tachikoma/0/position] :remote[] :narrator[Tachikoma] :color[#fff] <p>You're not getting away from me!</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Tachikoma, it's time to close in on her.</p>
+
+:sprites[NPC-Tachikoma/0/position] :remote[] :narrator[Tachikoma] :color[#fff] <p>Okie!</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Once the Commander is sure that the Major has Mizukane cornered, they dash toward their destination.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Oh, I almost forgot.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Commander, you've already started experiencing symptoms of connection decay, haven't you?</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Haha.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rustle...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is the sound of a coat flapping in the wind.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander looks up and finds a young man dressed in black gazing down at them from a great height.</p>
+
+:sprites[NPC-Takashi/0/position] :remote[] :narrator[Takashi Shimamura] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Piano_Ambience.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He conjures up a command interface in the air and increases the settings on a few parameters while still staring down at the Commander.</p>
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The ground that was clearly visible a second ago suddenly grows dark. The Commander starts stumbling blindly.</p>
+
+:classes[!fade-in] :sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>What's the matter, Commander?</p>
+
+:sprites[NPC-BoysAntiTank/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>It's dark...</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Dark? Have you lost even more of your vision...?</p>
+
+:classes[blank] :sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>Mizukane, what have you done?!</p>
+
+:background[] :classes[!night] /images/background/2022winter_chesskingteam.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dark patches have appeared in the Commander's vision. Everything is distorted and misshapen beyond recognition, as if viewed on a screen hit by a bullet.</p>
+
+:classes[!fade-in] :sprites[NPC-Motoko/2/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Protect the Commander!</p>
+
+:sprites[NPC-Motoko/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I'm fine! I can't see properly, but I can keep going!</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Commander, how far can you run in your current state?</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander sees several blurry figures running towards them.</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Commander!</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU-191] :color[#fff] <p>What happened? Commander...</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>Purin, give the Commander a hand. The Major and I will cover you.</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>On it!</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The people around the Commander rush to their protection. Distorted shadows streak past the corner of their eye in a blur, turning their world into a dreamland of abstraction.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All the Commander can do is keep running as fast as they humanly can...</p>

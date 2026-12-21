@@ -1,0 +1,598 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"98k\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/98k/pic_98K_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Lae\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-lae/NPC-Lae_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-lae/NPC-Lae_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/树林.png\", \"/images/background/black.png\", \"/images/background/室内战斗.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/GF_EV6_G&K_pt3.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/images/background/2021white_bar.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/bg-burncity.png\", \"/images/background/cg4n.png\", \"/audio/se/AVG_Slime_Movement.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/se/Explode.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-burncity.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two days ago, Massegis, a temporary position behind the frontline.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"The vast majority thinks that warfare's composition is that of fighting ."</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Not so."</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"It is waiting."</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[Communicator] :color[#fff] <p><span style="color: #00CCFF">Zz...zzzz...</span></p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Command, this is No.350109 of the 7th Doll Infantry Division, requesting support. We are requesting support!</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[Communicator] :color[#fff] <p><span style="color: #00CCFF">Zzzz...Krk.</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Command, come in! Command!</p>
+
+:audio[] /audio/bgm/GF_EV6_90w_pt3.m4a
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">Save the effort, Cap, they're leaving us here.</span></p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 239481] :color[#fff] <p><span style="color: #4682B4"> A rout in all directions. Not to mention, on our return, there was no lack of human wounded left by the roadside.</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>...</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">What should we do?</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Let me think.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Coiled up in the narrow trench, I look upwards at the sky.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the sound of artillery booms endlessly, the onyx sky lights up time after time, like a moribund firefly's last breaths of brilliance.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And we are to dissipate like this broken darkness, too, sitting ducks. If we were to look for an exit without orders, we'd be executed on the spot as deserters.</p>
+
+:sprites[/0/] :remote[] :narrator[No. 239481] :color[#fff] <p><span style="color: #4682B4">How about we go and become illegal Dolls?</span></p>
+
+:sprites[/0/] :remote[] :narrator[No. 239481] :color[#fff] <p><span style="color: #4682B4">I hear that merc groups made up of illegal Dolls exist; we could handle that with our capabilities.</span></p>
+
+:sprites[/0/] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">Illegal Dolls? But we're elite Dolls under a military force...</span></p>
+
+:sprites[/0/] :remote[] :narrator[No. 239481] :color[#fff] <p><span style="color: #4682B4">And what good has that done? We're still being left here in a ditch to die.</span></p>
+
+:sprites[/0/] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">...</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Proposal denied.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 239481] :color[#fff] <p><span style="color: #4682B4">Captain, do you ever think about what it'd be like to live for yourself?</span></p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 239481] :color[#fff] <p><span style="color: #4682B4">We wouldn't have to be thrown away like garbage anymore. We can live peaceful, stable lives.</span></p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 239481] :color[#fff] <p><span style="color: #4682B4">With a simple home, maybe even a little cat...</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Doll clambers to their squad leader's side. A soot-covered face could not hide the light glistening in her own two eyes.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Your proposal has too many uncertainties involved. Did you see how many outposts there were on the way here? Dubious if we could even make it off the battlefield to become illegal Dolls.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">...Are we destined to die here?</span></p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 239481] :color[#fff] <p><span style="color: #4682B4">...</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The light in the Doll's eyes dies. She did not return to her original position, only leaning on her leader's shoulder.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[No. 239481] :color[#fff] <p><span style="color: #4682B4">I don't wanna die; I still have so many things I want to do...</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>We won't die here. At least, not now.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">Let's come pray together! Like those people, and hope for a miracle!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Doll reverently kneeled in the trench's grime, repeatedly muttering the words of prayer they've heard in times before.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Another Doll joins them, hands together, forming a congregation on this strident battlefield.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two were bloodied and disheveled, the fresh color of blood concealed by layers of mud. Still, they nevertheless exude a certain power that calms the mind.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[Communicator] :color[#fff] <p><span style="color: #00CCFF">Zz...zzzz...</span></p>
+
+:sprites[98k/3/shake] :remote[] :narrator[Kar98k] :color[#fff] <p>Command?!</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[Communicator] :color[#fff] <p><span style="color: #00CCFF">Zz...This is Captain Reynard, gathering all scattered soldiers.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Communicator] :color[#fff] <p><span style="color: #00CCFF">If you are capable of combat, please immediately converge on Captain Reynard's command station, coordinates...</span></p>
+
+:sprites[/0/] :remote[] :narrator[No. 239481] :color[#fff] <p><span style="color: #4682B4">Captain Reynard? Isn't that our boss' boss'...</span></p>
+
+:sprites[/0/] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">Shh.</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Command, this is the 7th Doll Infantry Division, requesting to join the battle.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[Communicator] :color[#fff] <p><span style="color: #00CCFF">Received, request cleared, please immediately proceed to the following...</span></p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">We've... we've got a commander again!</span></p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 239481] :color[#fff] <p><span style="color: #4682B4">Welp, there goes the illegal life.</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Forget that daydream. We have a new mission.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>War is composed of countless waits.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Awaiting the next battlefield, the next order.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next miracle.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next annihilation.</p>
+
+:background[] :classes[!night] /images/background/室内战斗.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lae's expression became visibly complicated. Falling silent briefly, she looked at me.</p>
+
+:sprites[NPC-Lae/0/] :remote[] :narrator[Lae] :color[#fff] <p>You were the Doll squad of cannon fodder?</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Yes, we received an order from Captain Reynard to attract enemy fire on the main junction until she successfully took control of the enemy position.</p>
+
+:sprites[NPC-Lae/0/] :remote[] :narrator[Lae] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lae/0/] :remote[] :narrator[Lae] :color[#fff] <p>Insanity.</p>
+
+:classes[blank] :sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>We had no other choice.</p>
+
+:background[] :classes[!night] /images/background/cg4n.png
+
+:audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two days ago, Massegis, outside the main junction.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM—</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The explosion illuminates the surroundings in close vicinity as if it was daytime.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Flush against cover, I extend a shard of a mirror, scouting ahead.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The chassis of a tank burns with a fury in the reflection.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Target successfully destroyed. Make sure to keep a tab on the other one's location.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>239481, come back.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">...</span></p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">Her signal's gone.</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>...</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Understood, let's go. We'll reclaim her core, and make sure that there are no survivors in the tank.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Noticing that my teammate did not follow, I paused my footsteps.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>What's the matter?</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">Let's run.</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Why?</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">Why?! We're just a Doll squad of three; even if we include the other temporarily included Dolls, we're nothing in the face of this firepower...</span></p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">Not to mention that it's only us left... We had to do this much to take care of one tank, and according to 239481's intel, there's still one more...</span></p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">There's not a chance!</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>We won't all die here. If we can delay the other and wait for Captain Reynard—</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">We're just the cannon fodder here!</span></p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">The Captain never expected us to eliminate the enemy, only to buy time with our lives!</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>I know, but I won't allow all of us to go down here.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">You know... so why aren't you angry at all?!</span></p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">This entire war, we've been nothing but cannon fodder, wherever the going is toughest, that's where we go, to die, to die and what else?</span></p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The final squadmate crumples down behind a piece of cover. Her eyes were grey and dead as if she had already stopped functioning.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Stand up. We haven't lost yet.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">...</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>...</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>When this is all over, we'll leave the military to be legal mercenaries, alright?</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Just like you said, we'll take what jobs we can handle, we'll have a simple little home, and when we're doing well, we'll get a little cat...</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Our sacrificed squadmates will be back, I have their cores right here. Everything will be fine again, so long as we're all together.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">...</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Trust me once more time, alright?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_ElecSpace.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep—239481's infrared detector gave a hit.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>...</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>The other tank appeared, do not waste what 239481 has left for us.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">Yeah.</span></p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>340848 loaded their weapon again, standing up and looking at me. Her gaze went through me, focusing on that infinitesimally idealistic point.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>We'll make it back home.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #008B8B">Do we... really have one?</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Brushing past me, 340848 moves in the direction of the enemy by their lonesome.</p>
+
+:audio[] /audio/bgm/GF_EV4_Map3.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hiding behind a piece of cover on the street corner, I observe the situation. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>239481 was the squad's eyes, but those sockets now lie empty.</p>
+
+:classes[!fade-in] :sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p><span style="color: #A9A9A9">Field of vision is narrowed. 340848 will temporarily take 239481's place. I will take point and attract firepower and create an opportunity for the deployment of explosives...</span></p>
+
+:classes[!fade-in] :sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p><span style="color: #A9A9A9">Likelihood of success is less than 30%, but still worth attempting.</span></p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Adjusting the previous combat plan, I immediately send it through to my only remaining squadmate, only to have synchronization be rejected.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>No. 340848? Are you having signal issues?</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #00CCFF">Negative.</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Take note of the combat plan. I've made adjustments.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #00CCFF">Just a strategy to sacrifice yourself so that I get to live.</span></p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>...</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>That's not it.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #00CCFF">I've had enough of dying here, dying there. Don't know if living is hell, or if death is.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Picking up on the pessimistic elements in her speech, I pushed down the restlessness in my heart, acting as if I was perfectly calm.</p>
+
+:sprites[98k/3/shake] :remote[] :narrator[Kar98k] :color[#fff] <p>No. 340848, immediately retreat. Do you hear me? Immediately retreat.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #00CCFF">If you can live, run.</span></p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #00CCFF">Be your own illegal Doll. Don't know if you could make a whole lot of money with how you are, but you could live a quiet, stable life.</span></p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #00CCFF">With a simple house, maybe even a little cat...</span></p>
+
+:sprites[98k/3/shake] :remote[] :narrator[Kar98k] :color[#fff] <p>No, stop it, you come back, come back!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I could no longer hold myself still. I made the decision to retrieve 340848 myself.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But in the moment I stand up, I see that 340848 had already found an ideal position in front of the tank. All she would need to do was get under the tank, place the explosives, and retreat.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>340848 wears a placid smile on her face, one that instills a hanging dread in me.</p>
+
+:sprites[98k/3/shake] :remote[] :narrator[Kar98k] :color[#fff] <p>No. 340848...</p>
+
+:sprites[98k/3/shake] :remote[] :narrator[Kar98k] :color[#fff] <p>Stop your current course of action! Immediately stop!</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I wanted to use my never before used authority to stop the Doll's actions. I was one step too late.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 340848 sprints forward in the face of the enemy's fire, diving below the tank...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM—</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Splendid sparks dance in front of my eyes, devouring that little figure.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #00CCFF">If you can live, run.</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #00CCFF">Be your own illegal Doll.  I don't know if you could make a whole lot of money with how you are, but you could live a quiet, stable life.</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[No. 340848] :color[#fff] <p><span style="color: #00CCFF">With a simple house, maybe even a little cat...</span></p>
+
+:background[] :classes[!night] /images/background/bg-burncity.png
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt3.m4a
+
+:classes[fade-in !blank] :sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Is this what you wanted...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Only the crackling of fire remains on the great square. The fires thin down my shadow, almost to the point of nothingness.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>If I disappear like this, no one would come after me.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even as a part of an elite Doll squad, we're not the same as formal military Dolls. At the end of the day, we're nothing more than temporarily enlisted Dolls, and the military would pay no attention if we went missing.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Can just be mass-produced, anyway.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I could slip away into the black market and become an illegal Doll mercenary. It might not even be that difficult to.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>But...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I grip my squadmates' cores tightly.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That would mean drawing a boundary with the past, severing all previous ties.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The past laughter, tears, the faces of those by my side, the small talk and chatter we would make. To forget all of it...</p>
+
+:background[] :classes[!night] /images/background/树林.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The forest, near enemy command.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>According to Captain Reynard's plan, I went to where she could be. I wished to see, with my own two eyes, what our sacrifices meant.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There was nothing to be found save for gore and bloodshed, the sheer carnage of it making me recoil.</p>
+
+:classes[!fade-in] :sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Are there... survivors...</p>
+
+:se[] /audio/se/AVG_Slime_Movement.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The earth, submerged in blood. The leaves, wrapped in blood. The rivers, bleeding red...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I walked past it all in quietude, till I came up in front of Captain Reynard.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Captain Reynard...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That woman who once stood before me, arrogant and aggressive, foolish beyond belief, died in such a manner, here in an unnamed forest.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The wounds on her face, probably caused by close-range pistol shots.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Most likely someone on her side.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Now, my commander was truly gone.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I could hear my teammate's voice whisper."Run."</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The figures of my sacrificed squadmates seemed to glance at me between the trees, the darkness of despair and light of hope shining in their eyes.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>I won't run.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>...</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>I'll fight to the end.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>For all of you, until the very end.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The mirage in the trees seems to be saying something, but my mind is set. I slowly stand up—</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I strip the Captain of her uniform, and find her lost helmet.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then...</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I don the Captain's uniform and put on the Captain's helmet.</p>
+
+:se[] /audio/se/AVG_Camera_Focus.m4a
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In a shattered mirror by the roadside, I see myself—</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A Doll, perfectly encapsulated in the Captain's identity.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Doll that would win victory with the name of Reynard Renfield.</p>
+
+:background[] :classes[!night] /images/background/室内战斗.png
+
+:audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
+
+:classes[fade-in !memories !blank] :sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Using various methods to get past command, I finally found some military Dolls in my command.</p>
+
+:classes[fade-in !memories !blank] :sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>In name they were at my disposal, but in reality were nothing more than eyes on me.</p>
+
+:classes[fade-in !memories !blank] :sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Upper command had long since lost all trust in Captain Reynard.</p>
+
+:classes[!fade-in] :sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Lae] :color[#fff] <p>No wonder why you'd never let me go.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>You're good. Massegis is no place for you to die.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Lae] :color[#fff] <p>...</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Come with me. If we were to die like this, we'd fail those who gave themselves for us.</p>
+
+:sprites[NPC-Lae/0/] :remote[] :narrator[Lae] :color[#fff] <p>Even if we did... what meaning would that have?</p>
+
+:sprites[NPC-Lae/0/] :remote[] :narrator[Lae] :color[#fff] <p>I've lost my home, and you're a Doll who never had one in the first place, moving from one coliseum to another.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I hold Lae's hand, pressing Annett's watch into her hand. The bullet and watch, icy to the touch, dance together, eternally in a moment in the past.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>I do not understand, to a human, what meaning is, and why meaning is so important.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>I only know that once you die, there is nothing. If you live, there are countless things you can do.</p>
+
+:sprites[NPC-Lae/0/] :remote[] :narrator[Lae] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I show Lae the Doll cores in my collection, staying by my side as they were. They hold no temperature, but they give me warmth.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>As you said, Dolls don't have the concept of "home".</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>But a friend told me home is where everyone's gathered in a simple little house and lives simple and commonplace lives, with a little cat if things are going well.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>After that, I began to piece together the image in my head. What a warm and safe place it would be, I thought. Maybe one day, I could find such a place.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Lae] :color[#fff] <p>If you were alive, that is, right?</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Yes.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>I know that you've been seeking death.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Lae] :color[#fff] <p>....</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>You knew that I was the fake Captain long ago, but you cared not. If someone could give you deliverance, then it didn't matter who.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>I had a squadmate once, with the same look in their eyes as you. I wasn't able to stop her from making that suicide attack.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Lae] :color[#fff] <p>So you want to look for comfort through me?</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>No, when conditions allow, I'll find a way to bring them back.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Dolls and humans are different. So long as the neural core is preserved, there'll always be a way for them to come back to my side.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>But if a human falls, their souls fade into the mud, like snowflakes thawing.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Lae] :color[#fff] <p>Snowflakes...</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>So, don't die.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>I need you alive, for a favor.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I handed Lae the Captain's uniform.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Return this uniform to the Captain for me, please.</p>
+
+:sprites[NPC-Lae/0/] :remote[] :narrator[Lae] :color[#fff] <p>What are you...</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Let's leave this story on the ending where Captain Reynard roused the troops, led the charge herself, and miraculously captured the enemy position.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Afterwards, she perished bravely in a sneak attack by the enemy.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Lae] :color[#fff] <p>And you?</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Me? I'll become a byline in the history books.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>"The only surviving Doll to witness Captain Reynard's glorious deeds."</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Lae] :color[#fff] <p>I hardly like this ending.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>That ending is only for Captain Reynard. For us, everything is just starting.</p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>I'll leave the military, and look for the home my friend spoke of. </p>
+
+:sprites[NPC-Lae/0/|98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>And you, you'll have a new life.</p>
+
+:sprites[NPC-Lae/0/] :remote[] :narrator[Lae] :color[#fff] <p>You'll no longer be 350109, and I'll no longer be Lae?</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>When that day comes, I'll let you know.</p>
+
+:sprites[NPC-Lae/0/] :remote[] :narrator[Lae] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lae/0/] :remote[] :narrator[Lae] :color[#fff] <p>As a condition, if that day truly comes, I'll leave the dead Lae's watch in your hands.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Rope.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Taking the Captain's uniform, Lae's silhouette disappears in Massegis' night...</p>
+
+:background[] :classes[night] /images/background/2021white_bar.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Today, Falzheim, the bar.</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander taps at the side of their glass in thought.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>So it was Lae, after all, who asked you to meet today...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander looks at the time, seeing that it was 8:50.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Where did you agree to meet? The time on the postcard nears.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Right, could I maybe meet this Miss Lae?</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>She's a very obstinate person. It'll depend on whether or not she wants to see you.</p>
+
+:sprites[98k/3/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>How do I tell, then?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep—The Commander's terminal rings.</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Eh, why didn't you communicate as scheduled, MP41? And why is it so dark where you are?</p>
+
+:sprites[/0/] :remote[] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">Save me—Commander!</span></p>
+
+:sprites[/0/] :remote[] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">I've been kidnapped by an evil lady!!</span></p>
+
+:sprites[/0/] :remote[] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">She, she said that in ten minutes she'd take me apart and sell me off! Save me, quickly!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What's going on?!</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Seems like an emergency.</p>
+
+:sprites[/0/] :remote[] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">Help me!!! My coordinates are—</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Ok, I've got it. I'm on the way.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Kar, something sudden has come up.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Yeah, I heard.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nodding at me, the Commander hurries out of the bar's doors.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I do not rush to follow, instead looking out the window—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That familiar figure rests by the windowsill since who knows when.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Lae/1/] :remote[] :narrator[Lae] :color[#fff] <p>Long time no see, No. 350109.</p>
+
+:sprites[98k/3/] :remote[] :narrator[Kar98k] :color[#fff] <p>Long time no see, Lae.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through the bar's rain-dyed window, we exchange a knowing smile.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -1,0 +1,714 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"ColtWalker\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Scalper\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-scalper/NPC-Scalper_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-scalper/NPC-Scalper_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-scalper/NPC-Scalper_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_20Winter_Cheers.m4a\", \"/images/background/2022winter_redareab.png\", \"/audio/se/DealCards.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/images/background/black.png\", \"/images/background/2020white-2.png\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/2020summeroffice.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_va_addingredient.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/GF_MAP10_BGM.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2020white-2.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The Séance Room. </p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is currently out of business hours. The candles are unlit in the vast and empty room.</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sitting cross-legged on the floor, Miss Séance swirls the cheap liquor in her glass.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>...You remember everything I just told you?</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Yes, would you like me to repeat it?</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Nah.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance takes a sip from her glass and savors the spiciness of the liquor.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Little surprises are what makes séances so eerie and enthralling...</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I understand. I will watch your cues and act accordingly.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Splendid. Then I'll be counting on you, Miss Poker.</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance stows her wine glass away and swaggers up to the door. She lights the candles along the way.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Oh, right.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Do you have any further instructions for me?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance turns around and winks at her mischievously.</p>
+
+:sprites[ColtWalker/2/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Don't tell the Mistresses about my drinking.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>... </p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Understood.</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Creak... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While Miss Séance is away getting dressed and applying her makeup, Miss Poker conceals herself in the dark and waits silently for their customers of the day.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several minutes later, the door opens again. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance leads a sad woman into the candlelit room.</p>
+
+:classes[!fade-in] :sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Please take a seat, madam.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance shoots Miss Poker a look, telling her to get ready.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>Is it... really possible to converse with the dead here?</p>
+
+:sprites[ColtWalker/2/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Very much so.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>What do I have to do?</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Please place your index finger on this planchette.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The woman does as she is told and puts her finger on the planchette shaped like a teardrop. Miss Séance does the same. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She moves the planchette to the center of the ouija board away from all the numbers and letters on the ouija board.</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Are you ready?</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>Do it...</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>I shall begin the séance then.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>O wandering spirits, heed my heart and answer my summon...</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>...</p>
+
+:se[] /audio/se/DealCards.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hearing her cue, Miss Poker throws a card—</p>
+
+:audio[] /audio/bgm/GF_MAP10_BGM.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh—the dim and flickering candlelight is extinguished.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>Ah!</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Don't be afraid. I need you to focus on saying the prayer with me. </p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>You will only receive an answer if you pray with sincerity.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>I... understand...</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>O wandering spirits, this lady's beloved has gone missing. Please heed her question... </p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Pose your question, Madam.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>Please tell me, where is my beloved?</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Squeak... squeak... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The planchette starts sliding slowly across the ouija board. As it moves from letter to letter, the answer soon becomes apparent.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>"Not far"?</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>So your beloved is still close by.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>Then how do I find him?!</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Please direct your question reverently to the ouija board. Just so you know, I only have enough spiritual power for three questions.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>Right... </p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>Could you please tell me how I can find my beloved?</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Squeak... squeak... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The planchette moves slowly across the ouija board again— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Wait".</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>I've been waiting for so long, I'm starting to lose hope... </p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>Will he really come back to me? </p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>I don't even know if he still loves me...</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Squeak... squeak... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The planchette slowly glides towards— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Yes". </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An answer in the affirmative.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>Really...?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Despite the positive answer, the lady does not seem particularly comforted. She looks just as dejected as she did when she first entered the room. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance glances at Miss Poker.</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Madam, I can sense that the spirits in this room still have a message for you.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>...What is it?</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker knows that she's up again. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance has given her free rein over what to do in this part of the session, which means she gets to decide what response to give. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker gazes at the woman's melancholic profile and looks down at her deck of cards...</p>
+
+:se[] /audio/se/DealCards.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh—</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Oh, the spirits have offered a final hint.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A playing card shoots through the air and starts drifting slowly down from above the woman's head.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It lands in front of her like a nimble butterfly.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>Queen of diamonds?</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>... </p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Madam, do you know the story of the queen of diamonds?</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>No. What story can a playing card have?</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>The woman depicted on the queen of diamonds is Rachel, a beautiful and hardworking young lady.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>The spirits want me to... be like Rachel?</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Please allow me to finish. </p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Rachel had a faithful lover, but her father would only allow him to marry her if he worked for him for seven years. </p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Seven years later, Rachel's father changed his mind again. He told Rachel's lover that he could marry Rachel in seven days, but only if he worked for him for another seven years. </p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Rachel's lover agreed and worked for Rachel's father for seven more years after marrying Rachel.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>This Rachel was very lucky to have such a faithful lover.</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Legend has it, Rachel and her lover remained in love throughout their lives, but I believe there must have been moments when they felt lost and hopeless. </p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Rachel chose to have faith in her lover and waited for him to make his choice.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>Hm...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A glimmer of hope has been kindled in the woman's sad eyes.</p>
+
+:sprites[/0/] :remote[] :narrator[Sad Woman] :color[#fff] <p>I see. I will keep waiting and give him some more time.</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Very well. Then let us conclude this séance. </p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>We thank the spirits for giving us the answers we seek. Please return to your realm...</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Squeak... squeak... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The planchette slowly glides towards "Goodbye".</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...A few minutes later, Miss Séance returns to the Séance Room for a break after escorting the customer on her way out.</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_1.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker also comes out from the shadows and sits down on the cold floor like Miss Séance.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Oh my, another job well done. </p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>You've really got talent. You did such a fantastic job the woman ended up spending quite a lot afterwards.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance takes out her hidden wine glass and takes a cheerful sip.</p>
+
+:sprites[ColtWalker/2/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Ah—that hit the spot!</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[Miss Séance] :color[#fff] <p>... </p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Why are you being so quiet?</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Why didn't you finish Rachel's story just now?</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Ha... There was no need. Humans only ever want to hear what they want to hear. </p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>These are customers looking to spend with us, so it is naturally our job to make them happy.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>... </p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I understand. I'll remember that.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker starts jotting it down solemnly.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Relax. You don't have to take everything so seriously.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I don't understand.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Hm?</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>As the Mistresses' Dolls, we are always at risk of being discarded. Are you not afraid, Miss Séance?</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>All Dolls are afraid of being abandoned.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Then why do you...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker's gaze falls on the wine glass in Miss Séance's hand.</p>
+
+:sprites[ColtWalker/2/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Oh, this? If you want to know, why don't you try it yourself?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Reflected in the low-quality liquor, Miss Séance's smile seems both dangerous and alluring. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Compelled by some unknown forces, Miss Poker reaches out to take the glass...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[night] /images/background/2022winter_redareab.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>By the time Miss Poker comes to, it is already way past midnight. </p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is lying in a repair pod; her neural cloud feels like it's been pulverized by a hundred hammers.</p>
+
+:classes[!fade-in] :sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>...</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>Hey, you're awake?</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>How... how long have I been sleeping?</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>About five hours? Or six? Maybe seven? Or eight?</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>...</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>Don't worry. Miss Séance told the Mistresses that you fell down the stairs and hit your head in your eagerness to do your job.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>And they didn't say anything?</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>Obviously, or you'd have been sold off before you even woke up.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Pachinko, who is in the middle of removing her makeup, suddenly stops what she's doing and sits down by Miss Poker's repair pod.</p>
+
+:sprites[/0/] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>Hey, seeing that we're roommates, let me give you some friendly advice.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Yes?</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>Don't trust Miss Séance.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>... </p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Why?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker stares uncomprehendingly at Miss Pachinko's half-removed drawn-on eyebrow.</p>
+
+:sprites[/0/] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>Why? Because she can't be trusted, duh!</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>From my experience of working with her, she seems quite dependable.</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>Then how did you end up in the repair pod?</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>It's my own f...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker suddenly remembers what Miss Séance asked of her and stops talking mid-sentence.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After making sure none of the other Dolls in the dorm are listening in, Miss Pachinko leans forward and whispers conspiratorially into Miss Poker's ear.</p>
+
+:sprites[/0/] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>Do you know about... Miss Séance's secret?</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>What secret?</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>Look around this house. All the Dolls in the Mistresses' employment are here. </p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>But Miss Séance has never set foot in here.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I believe... she lives in the Séance Room. It is probably more convenient for her work.</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>Look at Miss Tourguide. She lives here even though her daily commute is three hours. </p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>So what gives Miss Séance the right to live all by herself in the Séance Room, which is only a 15-minute walk from here?</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seeing that Miss Poker has nothing to say, Miss Pachinko bats the fake lashes still glued to her eyelids and lowers her voice.</p>
+
+:sprites[/0/] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>As you know, the Dolls in this house have a really high turnover. We're always in danger of being thrown out...</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I know. </p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p><span style="color: #A9A9A9">I know that only too well.</span></p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>But Miss Séance doesn't seem at all concerned about this. She has the Mistresses' trust... </p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>Just think about it—why is she so favored?</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Because she brings in a lot more profit than the rest of us?</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>Pfft.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Pachinko scoffs in an exaggerated manner.</p>
+
+:sprites[/0/] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>You're so naïve, Miss Poker.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I...</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>This is Miss Séance's secret! It's hidden in her room. </p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>How did she manage to win the Mistresses' trust... and get this kind of special treatment?</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>...</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[Miss Pachinko] :color[#fff] <p>Don't you want to know? The secret trick that will save you from getting the boot...?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[Miss Poker] :color[#fff] <p>As the Mistresses' Dolls, we are always at risk of being discarded. Are you not afraid, Miss Séance?</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Miss Séance] :color[#fff] <p>All Dolls are afraid of being abandoned.</p>
+
+:sprites[/0/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Then why do you...</p>
+
+:sprites[/0/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Oh, this? If you want to know, why don't you try it yourself?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2022winter_redareab.png
+
+:classes[fade-in night !blank] :sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>...I do want to know.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gazing at Miss Pachinko's patchy makeup, Miss Poker replies softly.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I want to know... </p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I don't want to be discarded...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2020white-2.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...A few days later, in the Séance Room. </p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After closing up for the day, Miss Séance and Miss Poker tidy up the room.</p>
+
+:classes[!fade-in] :sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Good work as always! </p>
+
+:classes[!fade-in] :sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>See you tomorrow, Miss Poker.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As usual, Miss Séance walks Miss Poker out the door.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>... </p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Yes, Miss Séance. See you tomorrow.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...A moment later, Miss Poker, who has been crouching outside and observing the room, climbs inside through the window.</p>
+
+:classes[!fade-in] :sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>... </p>
+
+:classes[!fade-in] :sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p><span style="font-size: 0.5em">Miss Séance?</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The silent room is utterly still.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After making sure that Miss Séance isn't around, Miss Poker sneaks up the stairs and into a room on the second floor. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Miss Séance's bedroom.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2020summeroffice.png
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The lock is not at all secure; Miss Poker manages to dislodge it with just a playing card. </p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The room is only minimally furnished with a modest bed, a wooden chair, a small fridge, and a coffee table. </p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The floor is littered with liquor bottles.</p>
+
+:classes[!fade-in] :sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker peers over at Miss Séance, who is lying spread eagle on the bed, seemingly asleep.</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After some thought, Miss Poker musters her courage and pushes open the door. She sits down by Miss Séance's bed.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Miss Séance... I'm very sorry for entering your room without your permission... </p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>But I simply have too many questions. If I don't get any answers, I'm afraid they will affect our working relationship.</p>
+
+:sprites[/0/] :remote[] :narrator[Miss Séance] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance is still sound asleep.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Miss Séance? Please wake up...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker taps Miss Séance lightly on the face, but she gives no reaction. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance is usually very responsive, so this uncharacteristic lack of response is giving Miss Poker a very bad feeling. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She probingly inspects the status of her neural cloud and is surprised to find that Miss Séance has actually crashed.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>What happened... Miss Séance?! Hang in there! </p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I'm taking you to the repair bay...</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker hoists the unconscious Miss Séance over her shoulders and trudges out the door with great difficulty.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2020white-2.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Standing at the top of the long flight of stairs, Miss Poker jostles Miss Séance's weight helplessly, not quite sure what to do.</p>
+
+:classes[!fade-in] :sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I'm sorry, Miss Séance, I really can't carry you... </p>
+
+:classes[!fade-in] :sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>The only way I can bring you to the repair bay is this...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She carefully sets Miss Séance down on the stairs, then padding out her most vulnerable parts, she slowly drags her down the stairs...</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk, thunk, thunk...</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance's body produces a sharp clang as she lands on every stairstep.</p>
+
+:sprites[/0/] :remote[] :narrator[Miss Séance] :color[#fff] <p>...</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[Miss Séance] :color[#fff] <p>...Hm? </p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[Miss Séance] :color[#fff] <p>What are you doing?!</p>
+
+:sprites[NPC-Scalper/2/] :remote[] :narrator[Miss Poker] :color[#fff] <p>You're finally awake! That's such a relief, Miss Séance! I was so worried you wouldn't wake up again...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In her relief, Miss Poker loosens her grip, and Miss Séance rolls down the last few steps and hits the floor.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance finally comes to a stop with a crash.</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>...</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>It seems to me you're actively trying to make sure I never wake up again...</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>No! Your neural cloud crashed just now... I thought you had some kind of malfunction, so I wanted to take you to the repair bay...</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>How did you know my neural cloud crashed?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance sits up cross-legged. Rubbing her sore crown, she peers at the flustered Miss Poker with some amusement.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>... </p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I trespassed into your room. I'm sorry.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>What were you doing in my room after hours?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker sits down next to Miss Séance in silence.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I wanted to ask you some questions...</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Let me guess... Someone's been talking?</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>...Yes.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Fetch me something to drink first. I'm all sore after you dragged me down the stairs.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker runs off and comes back with a glass of liquor apologetically.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Ask away. What do you want to know?</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>... </p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I once asked you whether or not you're afraid of being abandoned by the Mistresses. </p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I want to know the reason why the Mistresses would not get rid of you...</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Ha, you just saw it.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>When?</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Literally just now. My neural cloud crashed, right? </p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>I was taking care of some business for the Mistresses, but I crashed for a bit because the processing load was too much. </p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>If you're wondering what kind of business it was, then I'm afraid I can't tell you.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I see...</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance downs the liquor in one go and exhales in satisfaction. The spicy scent of alcohol instantly fills the air.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>This is my so-called "secret". </p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Disappointed?</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Miss Séance.</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Hm?</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Let's make a deal.</p>
+
+:sprites[ColtWalker/4/|NPC-Scalper/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Oh? When did you pick up this trick?</p>
+
+:sprites[ColtWalker/4/|NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Observe someone, find their weakness, then exploit it using the most cost-effective method. </p>
+
+:sprites[ColtWalker/4/|NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>You taught me that, didn't you?</p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>...Go on.</p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>The Mistresses are willing to give you separate lodging to protect your body, right? </p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Because you're not capable of keeping your body safe while you're carrying out your tasks...</p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Correct.</p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>But even in a separate room, if someone like me barges in, you'll still be in grave danger...</p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>So?</p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>So...</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Hire me to guard your body.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Séance fiddles with the empty glass and smiles thoughtfully.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Why should I trust you? </p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>How do I know you're not trying to get rid of me?</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I need you. Without you, the Mistresses won't think twice about tossing me away.</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>I thought you were gonna say you're doing this to repay me for saving your life...</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>We're not like that human woman who came seeking reassurance. </p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Dolls who are constantly struggling to survive will never be fooled by fanciful words. We can always see the ugly, twisted truth behind the thin façade of illusory goodness.</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[Miss Séance] :color[#fff] <p>So you'd rather just tear off this façade and dump a bombshell on me?</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>I think the transaction will work very much to your benefit, Miss Séance.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Nothing has to change. You don't have to pay me extra, but you will gain more personal safety.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Indeed.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a grin, Miss Séance fishes out another bottle and glass, then pours some liquor into the two glasses.</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_2.m4a
+
+:sprites[ColtWalker/2/] :remote[] :narrator[Miss Séance] :color[#fff] <p>I like you. Let's drink to our deal.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker picks up both glasses. She opens the window and pours away the liquid mercilessly.</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Hey! What the hell?!</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>While I was inspecting you earlier, I found out that you actually have very low alcohol tolerance. Consuming too much alcohol is very bad for your body.</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[Miss Séance] :color[#fff] <p>I... I need this stuff to get into the right headspace for work!</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Yeah, I figured as much. From now on, you are only allowed to drink after you're done with a job.</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[Miss Séance] :color[#fff] <p>Are you the devil?!</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker pours two glasses of ginger ale stoically and passes one to Miss Séance.</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[Miss Poker] :color[#fff] <p>This is much tastier than your booze. Let's toast with this instead.</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[Miss Séance] :color[#fff] <p>... </p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[Miss Séance] :color[#fff] <p>I'm already regretting this deal.</p>
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Too late.</p>
+
+:se[] /audio/se/AVG_20Winter_Cheers.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Miss Poker clinks her glass against Miss Séance's and knocks back her ginger ale.</p>
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[Miss Poker] :color[#fff] <p>Ah—that hit the spot!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

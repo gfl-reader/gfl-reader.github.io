@@ -1,0 +1,152 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak12/pic_AK12.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ak12/AK12_battle.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/rpk16/pic_RPK16.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AngeDamage\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94/pic_AN94.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15/pic_AK15.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/white.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/19winter_lab.png\", \"/audio/bgm/GF_EV6_G&K_pt2.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/Alarm.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Task Force DEFY is in ambush position. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The cantankerous mech is fast approaching. The Dolls confirm each other's location. There is no room for failure in the coming battle.</p>
+
+:classes[!fade-in] :sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>The Sinner has overwhelming firepower. If it locks onto you, you're shredded metal.</p>
+
+:sprites[RPK16/0/|AK12/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>That's 12 for you, ever so observant.</p>
+
+:sprites[RPK16/0/|AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Honestly, storing all your backup copies is really slowing down my processing speed. </p>
+
+:sprites[RPK16/0/|AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Maybe I should delete yours to make some space?</p>
+
+:sprites[RPK16/0/|AK12/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Then I'll get to meet you for the first time again the next time I wake up. </p>
+
+:sprites[RPK16/0/|AK12/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>How wonderful – I love surprises.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-AngeDamage/4/通讯框|AK12/0/position] :remote[NPC-AngeDamage/4] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Cut the crap. I can't hear the mech properly.</span></p>
+
+:sprites[NPC-AngeDamage/4/通讯框|AK12/0/position] :remote[NPC-AngeDamage/4] :narrator[AK-12] :color[#fff] <p>Once it's close enough, I'll sync everything with you.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>94, detonate at points 3 and 5.</p>
+
+:sprites[AN94/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>Done.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rumbling explosions come from a distance.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Now 7, 11, and 19.</p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>Done.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Another series of explosions.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Nervous, RPK?</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>If I say yes, will you blindfold me? </p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>I may perform better.</p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>You should also get some proper eyes. </p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>Otherwise there's no point in being blindfolded.</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>The things you see dictate the way you see the world, my dear 15. </p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>I like seeing the world from a human's perspective. </p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>Besides, 12's eyes are pretty unnerving because you never know if she's actually looking at you.</p>
+
+:sprites[AN94/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>It has always been like this, we are all used to it.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>When you are all destroyed, I'll rewrite your backup copies. </p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Maybe then you'll know the meaning of "respect".</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Alarm.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All of a sudden, the alarm goes off in their channel. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The wolf pack immediately cease their tomfoolery – the enemy has entered the ambush zone right on schedule.</p>
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt2.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-AngeDamage/4/通讯框] :remote[NPC-AngeDamage/4] :narrator[Angelia] :color[#fff] <p><span style="color: #00CCFF">Yegor has crossed your safety perimeter!</span></p>
+
+:sprites[NPC-AngeDamage/4/通讯框|AK12/0/position] :remote[NPC-AngeDamage/4] :narrator[AK-12] :color[#fff] <p>Roger that. Make sure you stay hidden.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>RPK!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[RPK16/0/|AK12/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Opening fire!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>Mag emptied! Switching positions!</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The mech's engine is clearly audible now. RPK-16's volley has successfully drawn the Sinner's attention.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two grenades explode at RPK's previous position. The shockwave knocks her heavily to the ground as she vaults over a barricade.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Second wave!</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>12's instruction is followed immediately by an explosion behind the Sinner, which has completely collapsed its only way of retreat.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before Yegor can react, AN-94 and AK-15 have moved to opposite sides of the mech and fired accurate shots at its legs.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But at this distance, projectiles from their light weapons are completely ineffective against the mech's shield. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Still, this comes as no surprise to DEFY. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Once they've completed their barrage, they switched positions.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Sinner returns fire. The Dolls are fast, but the mech's counterattack is just as swift. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Debris flies through the air in the confined space, leaving dents all over the Dolls' bulletproof bodies. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But this amount of damage is not enough to deter them. They keep changing positions, not even bothering to pull the shrapnel off themselves. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bit by bit, they draw the mech into the trap that they have laid.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An enormous explosion comes from the upper levels. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Everyone understands the implication – it is time to attack. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meanwhile, Yegor's Sinner has finally been lured into the generator room.</p>
+
+:sprites[AK12/3/] :remote[] :narrator[AK-12] :color[#fff] <p>It's go time.</p>
+
+:background[] :classes[!night] /images/background/white.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the leader gives the signal, the pack charge into battle. </p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The outcome will be decided in the next three minutes.</p>

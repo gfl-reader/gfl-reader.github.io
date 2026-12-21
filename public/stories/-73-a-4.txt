@@ -1,0 +1,478 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-P90_AB\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-p90_ab/NPC-P90_AB_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MDR_AB\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-mdr_ab/NPC-MDR_AB_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Evita_AB\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-evita_ab/NPC-Evita_AB_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2019summer_12.png\", \"/audio/bgm/BGM_TK_face.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/images/background/202410_warehouse.png\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/images/background/2022winter_study.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_21Winter_Medicine_Bottle.m4a\", \"/images/background/大桥.png\", \"/audio/se/AVG_amb_wilderness.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Select.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2019summer_12.png
+
+:audio[] /audio/bgm/BGM_TK_face.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The city of Marulos—an important hub in the eastern Dark Zone. Being in close proximity of both seaport and canal, its strategic transport connections draw all kinds of people chasing opportunity.</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[Vendor] :color[#fff] <p>Hey, just finished a mission? Brought back anything good? I'll buy whatever you've got.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Empty-handed this time. Maybe next run.</p>
+
+:sprites[/0/] :remote[] :narrator[Vendor] :color[#fff] <p>No goods? Then take a look at this fresh batch of gear. Fair prices, and it'll help you take down a few more bastards next time.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander nods a polite thanks to the vendor and continues forward. On their left, two men are kicking someone pinned to the ground.</p>
+
+:se[] /audio/se/AVG_Combat_Hits.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Man] :color[#fff] <p>You dare steal my gun? You've got a death wish?</p>
+
+:sprites[/0/] :remote[] :narrator[Downed Man] :color[#fff] <p>N-no, please! Just lend me one, I'll take on a job! I swear I'll pay you back, double, triple!</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[Man] :color[#fff] <p>For f*ck's sake! A loser like you's just gonna get killed and hand the reward to someone else.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Turning another corner, the Commander spots two heavily armed operatives sitting on a stairwell, cracking open a can of food.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Special Operative] :color[#fff] <p>That last client was so stingy. Promised us ten thousand Koens but gave only eight.</p>
+
+:sprites[/0/] :remote[] :narrator[Special Operative] :color[#fff] <p>Don't dwell on it. It's hard to find work these days.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two more streets. As the Commander approaches an intersection, they suddenly stop and duck behind a column.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Still no trace of whoever hit the outpost up north?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two armed men walk past, deep in conversation, weapons bulging under their coats.</p>
+
+:sprites[/0/] :remote[] :narrator[Gangster] :color[#fff] <p>Nope. Heard it was some operative. (Spits) If that bastard dares show their face in Marulos, we'll get 'em sooner or later.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After the men disappear down the road, the Commander slips out from behind the column and heads quickly toward a nondescript building at the end of the street.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/202410_warehouse.png
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is an old warehouse that has been unused for some time. The lights are off, so it's impossible to see what's inside.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>This is the right address... Hm?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander pauses, spotting a large cardboard box to the left.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. A warm light flickers on above, casting a soft glow—and a round little shadow—by the box.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Uh...</p>
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A girl with her hair in high buns stands up behind it, backpack slung over her shoulders, looking annoyed.</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[???] :color[#fff] <p>This place is terrible for hiding!</p>
+
+:sprites[NPC-P90_AB/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Come on out.</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[???] :color[#fff] <p>What?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>From the top of a nearby shelf, a black-clad girl flips down lightly, landing without a sound.</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[???] :color[#fff] <p>How did you spot me?</p>
+
+:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position] :remote[] :narrator[???] :color[#fff] <p>There's another one?!</p>
+
+:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position] :remote[] :narrator[???] :color[#fff] <p>I saw you come in.</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[???] :color[#fff] <p>You really thought a bag that big would be hidden behind a box? I've got the footage~</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She smugly waggles a camera in her hand.</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[???] :color[#fff] <p>You! ...I was hidden just fine until they suddenly flipped on the lights... Who are you people?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The dusty warehouse falls into tense silence as the three size each other up.</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>I'm Kuro. From your look, you're both operatives too?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The girl with the high buns nods.</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Mityl.</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>An anonymous client contacted me two days ago and told me to be here today to take a job.</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Same here.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Me too. But I wasn't told there'd be others—</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">You're all here. Allow me to introduce myself—I'm the contractor for this mission.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A radio sitting on a cloth-draped box blinks red, active with the woman's voice.</p>
+
+:sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">I need the three of you to work as a team. Your task is to deliver the cargo to Northridge.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her sudden voice echoes sharply through the cramped space. The three gather around the box, eyes wary and uncertain.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kuro steps up and grabs the radio.</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>You didn't say there'd be other people.</p>
+
+:sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">The cargo is... a bit unusual. Look under the cloth, just below the radio.</span></p>
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kuro pulls off the white dust cover, revealing a large rectangular container.</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>This big?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The box is over a meter long, and nearly half as wide and tall. Definitely not something one person can handle alone.</p>
+
+:sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">As you can see, transport is best done with three. This is based on our risk assessment.</span></p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>And the reward? We still split the same pay three ways?</p>
+
+:sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">Your individual reward stays the same. As promised.</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander, who has been silent until now, inspects the box closely. Titanium alloy shell. Two advanced biometric fingerprint locks.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What's inside?</p>
+
+:sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">That's not information you need.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The woman's voice is striking—devoid of emotion, as though trained to suppress it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It echoes coldly from the radio, with an air of superiority.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kuro stops peeking through the air vents and grabs the radio from the Commander.</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Hey! If you want us to work for you, try showing a little sincerity.</p>
+
+:sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">I assumed generous compensation already showed my sincerity.</span></p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Still doesn't seem fair. We don't know who you are, or what's in the box.</p>
+
+:sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">Do you really want to know?</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The three lapse into silence.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Knowing more often means greater risk.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The heavy locks are there to protect not only the cargo, but also the ones carrying it.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No need.</p>
+
+:sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">Depart from this warehouse at 1900 hrs tonight. Deliver the box to the Northridge Hotel within 24 hours. Ensure the cargo remains undamaged—no gunfire, no heavy impact.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">Think of the cargo as... a piece of fine porcelain.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Female Voice] :color[#fff] <p><span style="color: #00CCFF">Good luck.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Why exactly do we have to wait until 1900 hrs?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The radio stays silent.</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Hey! ...Hello?</p>
+
+:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kuro, frustrated, hurls the radio to the ground.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>If I find out who she is, I'll stink up her name across the whole damn Dark Zone.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander lifts the box slightly.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>About 60 kilos... We'll need transport.</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Not a problem. I'll grab a vehicle. Stick to the main road and we'll make it by morning. We won't even need 24 hours.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I doubt it'll be that simple...</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Do either of you know who she is?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Silence. No answer.</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander brushes the dust from their hands and heads for the door.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We've got some time, we should go get ready. See you at sundown.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Let's... try our best to work together.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_study.png
+
+:audio[] /audio/bgm/BGM_TK_face.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In a shabby little clinic in Marulos.</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[???] :color[#fff] <p>It's been a while.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The room isn't large, but it's stocked with various medical supplies. Behind the table, a short-haired woman props up her chin and greets the Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It's been a while, Evita.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander takes off their backpack and dumps its contents onto the table—weapons, ammo, gun accessories... all strewn messily across the surface.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>This is all I brought back from the last job. How much can I get for it?</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>Let me see... 23k Koens.</p>
+
+:sprites[NPC-Evita_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>That's it? ...Oh, and this.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander pulls a droplet-shaped gold pendant from their pocket and hands it over.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Didn't make much on this one. The client was just an ordinary woman who heard that she could hire a special operative with money, so she came to me. Pity though...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Oh, and the one who told her that was a doctor. From Marulos, apparently. Do you know them?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Evita takes the pendant and gives her price without inspecting it closely.</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>30k.</p>
+
+:sprites[NPC-Evita_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>You're not even going to check the weight?</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>No need.</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>I heard you got on the Sewer Rats' bad side because of this job. They're hunting you all across the city.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yep, almost ran into them.</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Evita starts packing up the items on the table, then hauls out a crate from the shelf behind her.</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>Same as always? Five E3 military medkits, three Liquid Painkillers, three standard surgical packs... That leaves you with 13,600 Koens.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As she speaks, she pulls out the supplies smoothly and efficiently.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then, after a brief moment of hesitation, she grabs a white pill bottle from the shelf.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I can't afford that.</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>It's on the house.</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>You should skip town for a while. Best take an assignment that gets you out of here.</p>
+
+:se[] /audio/se/AVG_21Winter_Medicine_Bottle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander raises an eyebrow at that, tossing the pill bottle gently and catching it again.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Who's backing the Sewer Rats? What have I done to earn a free bottle of EX Painkillers?</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>It's Doss.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander's hand freezes mid-air. The bottle slips, rolls across the table, and is caught by Evita.</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>Doss Anthony.</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>You know how the Antonio family has run things for generations in the Dark Zone. They're vengeful as hell, and you've crossed them... Best to prepare for the worst.</p>
+
+:sprites[NPC-Evita_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Take two of the medkits off the order.</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>Hm?</p>
+
+:sprites[NPC-Evita_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I'm running low on funds.</p>
+
+:sprites[NPC-Evita_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>And you're absolutely right. At this rate, I should be spending more on ammo instead.</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Evita doesn't take back the medkits. Instead, she pushes the whole pile toward the Commander.</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>Forget it. I don't mind giving you two extra kits. Consider it a thank-you for completing all my past jobs so perfectly.</p>
+
+:sprites[NPC-Evita_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Thanks.</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>So what's your plan now?</p>
+
+:sprites[NPC-Evita_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>There just so happens to be a mission coming up that'll take me out of town.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I was still debating it, but I guess my options are pretty limited now...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander takes the supplies and the remaining Koens, but doesn't head for the door.</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>Hm?</p>
+
+:sprites[NPC-Evita_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>You never answered my earlier question.</p>
+
+:sprites[NPC-Evita_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>The doctor who helped that woman back in the northern town—do you know them?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Evita freezes for just a moment. Then a smile spreads across her face. She opens a drawer, pulls out a velvet box, and places the pendant inside. A perfect fit.</p>
+
+:sprites[NPC-Evita_AB/0/] :remote[] :narrator[Evita] :color[#fff] <p>I knew I couldn't hide it from you.</p>
+
+:sprites[NPC-Evita_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Next time you've got a job, just come to me directly.</p>
+
+:sprites[NPC-Evita_AB/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>After all, I need all the money I can get to evade Doss' manhunt.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Waving a casual goodbye, the Commander turns and walks out.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Behind them, Evita stands silently at the table, her gaze unreadable under her long lashes.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/大桥.png
+
+:se[] /audio/se/AVG_amb_wilderness.m4a
+
+:classes[!blank night fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>So what are we doing here?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>1915 hrs, at the canal port in Marulos.</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The warehouse is behind them now. The trio are carrying the large box, preparing to board the boat.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Departure was set for exactly 1900 hrs... It just feels so fishy.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We're posing as smugglers hitching a ride north. Should be less trouble along the way.</p>
+
+:sprites[NPC-P90_AB/0/position,shake] :remote[] :narrator[Mityl] :color[#fff] <p>Smart. No one would expect us to take the water route.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mityl's eyes sparkle with barely-contained excitement. Her oversized backpack bounces with every step.</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>...You just think it sounds fun, don't you?</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Hmm... Well, their plan does sound more reliable.</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The three approach the freighter docked at the embankment. It is the only boat still lit at the port.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Remember, we're merchants. That box is "cargo". Don't let anything slip.</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>Relax and leave it to me—I'm great at this!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[Man] :color[#fff] <p>There they are!</p>
+
+:audio[] /audio/bgm/m_19summer_mainenemy_h.m4a
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A shout rings out behind them, followed by the pounding of feet on pavement.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! The first shot hits a shipping container nearby.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[Kuro] :color[#fff] <p>Trouble already?</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kuro drops the box and quickly loads her weapon. She fires two shots in the direction that the bullet came from.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[Mityl] :color[#fff] <p>We just left! Wasn't the water route supposed to be safer?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The port is mostly empty, with just a few containers piled about. The freighter is a few hundred meters away—far too close for a firefight to go unnoticed.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We don't know who they are yet. Don't expose your identity.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Move! Into the warehouse!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

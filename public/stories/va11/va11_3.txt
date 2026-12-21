@@ -1,0 +1,488 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Dana\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/dana/pic_Dana.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Dorothy\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/dorothy/pic_Dorothy_Smile.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/dorothy/pic_Dorothy_Sad.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/dorothy/pic_Dorothy.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/dorothy/pic_Dorothy_Shy.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/dorothy/pic_Dorothy_Fear.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/dorothy/pic_Dorothy_Cry.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"OC44\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/oc44/pic_OC44.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/m_va_reminiscence.m4a\", \"/images/background/black.png\", \"/images/background/va11_bar.png\", \"/audio/bgm/m_va_every_day_is_night.m4a\", \"/audio/bgm/m_va_glitch_city.m4a\", \"/audio/bgm/m_va_welcome_to_va11_hall_a.m4a\", \"/audio/bgm/m_va_hopes_and_dreams.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/va11_bar.png
+
+:audio[] /audio/bgm/m_va_hopes_and_dreams.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Phew... Good evening, Boss.</p>
+
+:classes[!fade-in] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Good evening, Jill. </p>
+
+:classes[!fade-in] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Have you gotten used to the Griffin Dolls on the streets?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Not yet, they're always up to new antics every day. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>They don't look like they're on patrol, more like they're here to have fun. On the way here, I even saw a couple of them betting on who could hold a one-legged crane stance in the cold wind longer.</p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Haha, I've seen more interesting ones. I'm guessing this is part of their testing duties.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>These androids look just like ordinary girls. When our White Knight friends were on duty, they had to dress like robots from head to toe. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Something must've gone wrong in our era...</p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Who knows, this might have been the future some human mind dreamt up 50 years ago. </p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Alright, time to get to work.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Right, right, leave it to me.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(What should I play?) </p>
+
+- <p>Glitch City</p>
+
+  `branch = 1`
+
+- <p>Welcome To Va-11 Hall-A</p>
+
+  `branch = 2`
+
+- <p>Reminiscence</p>
+
+  `branch = 3`
+
+:audio[] /audio/bgm/m_va_glitch_city.m4a
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/m_va_welcome_to_va11_hall_a.m4a
+
+`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/m_va_reminiscence.m4a
+
+`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/va11_bar.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Time to mix drinks and change lives. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Welcome to Valhalla.</p>
+
+:classes[!fade-in] :sprites[Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>DOROTHY HAZE HAS RETURNED TO VALHALLA—!</p>
+
+:sprites[Dorothy/4/] :remote[] :narrator[Dorothy] :color[#fff] <p>What kind of reaction is that...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Just like before, the same reaction to the exaggerated antics of an actor in a lame comedy.</p>
+
+:sprites[Dorothy/4/] :remote[] :narrator[Dorothy] :color[#fff] <p>It's not the same thing! I can tell, Jill!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>My first customer of the day for the past few days have been Griffin Dolls. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Now that a wild Lilim has suddenly appeared, it's actually kind of refreshing.</p>
+
+:sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>I get it, I get it. </p>
+
+:sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>This bar doesn't get too many customers, so for the past few days, your only visitors have come from word-of-mouth through Griffin. </p>
+
+:sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>After all, your work is the same as mine — it depends on repeat customers.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I'd prefer to say...I don't think I've seen you in a very long time.</p>
+
+:sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Well, about that...yeah, that actually is the case. </p>
+
+:sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Jill, would you mind if I brought another customer over?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>You've never brought friends over.</p>
+
+:sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Because YOU'RE my friend. </p>
+
+:sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>This one's just someone I met on the way here...another one from Griffin. </p>
+
+:sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Come on in, Miss O44!</p>
+
+:sprites[OC44/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Ah, good evening!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Hello, er...</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>OTs-44, but you can just call her O44. </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>I met her on the way here, and she seemed to be bothered by something. </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>I wanted to tell her that I'm still on my shift, but then I remembered that the city has a law that prohibits me from casually soliciting outside tourists...so I brought her here. </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>O44, this is Jill, the best bartender in town and my best friend!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>That's right, I occupy the same place as a vending machine in Dorothy's heart.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Hey! Don't talk about my vending machine that way!</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>In any case, I'm very happy to meet you, Miss Jill! </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>But this place is sure secluded, I'm actually kind of worried that I won't be able to find my way back.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Hang on...Miss O44....</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>So you followed a Lilim that you just met on the street into the depths of this dark, cramped pauper's district?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Hey! Don't make me sound like some sort of kidnapper!</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>It's fine, I heard M870 talk about this bar, so I wasn't worried.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>But Dorothy might not have brought you to Valhalla. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Yes, we're all decent, law-abiding citizens here in Glitch City, but there's still an element of danger.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>I have to admit, a decent "citizen of Glitch City" is an extreme rarity, so you were very lucky to have met everybody's favorite Dorothy!</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>That's right, I believe in Dorothy! </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Look at her eyes, see how innocent and kind they are! I knew she would never deceive me!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Yet the single biggest thing I gained from meeting Dorothy was learning how "innocent" and "kind" can be completely unrelated terms...) </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>In that case, what exactly is bothering you, Miss O44?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Maybe you should order something and we can take our time discussing it over a drink.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I would like...um... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>A Blue Fairy, is that alright?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Of course it's fine. One moment, please.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(This artificial pixie ordered a Blue Fairy. It feels weird, like Dorothy and I are secretly in league to fleece her of her drink money.) </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p></p>
+
+- <p>调制 Blue Fairy</p>
+
+  `branch = 1`
+
+`branch == 0 or branch == 1` :sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Ah... So sweet! </p>
+
+`branch == 0 or branch == 1` :sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I like it! Thank you, Miss Jill!</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Alright, let's talk, Miss O44.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Actually, it's like this... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I...I think I'm in love.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>...♪ (Whistles)</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>That should be a good thing, right?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Mm... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>It's just that I'm in love with... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>A telephone pole.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p> Griffin Dolls really do have different views on love compared to human beings. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>But that's fine, a certain Lilim's best friend is a vending machine, after all.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Jill!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I'll apologize to him on my way back from work.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>No no, what I want to say is... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>The truth is, I know that my love for that telephone pole isn't sincere... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I feel that this city...has a strange effect on Dolls.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I met someone like that yesterday too. Looks like this city's special characteristics don't quite seem to agree with you girls.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>I once heard a Doll say that nanomachines and too many electrical currents would affect the functions of a Griffin Doll's modules.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Maybe that's the reason for it. While it doesn't affect me too badly, it still...</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Made you fall in love with a telephone pole? </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>How exactly does this feeling manifest? Do you want to kiss it?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>It's kind of embarrassing... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I just...keep thinking about it...all the time. I can't stop those thoughts... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I want to touch it, climb onto it, let its electrical currents flow through me, scorch me, and then—</p>
+
+:sprites[Dorothy/5/] :remote[] :narrator[Dorothy] :color[#fff] <p>Uuuuwaaaaahhhh— Stop! Stop right there! I-I-I-I need to cool off! </p>
+
+:sprites[Dorothy/5/] :remote[] :narrator[Dorothy] :color[#fff] <p>Jill, hurry and give me a glass of the usual!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Ah? O-Ohhh...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Alright, let's make a glass of Dorothy's "usual", a Piano Woman...)</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p></p>
+
+- <p>调制 Piano Woman</p>
+
+  `branch = 1`
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Catch, Piano Girl!</p>
+
+`branch == 0 or branch == 1` :sprites[Dorothy/5/] :remote[] :narrator[Dorothy] :color[#fff] <p>Hah! Thanks, Jill! You always know me best!</p>
+
+:sprites[OC44/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I'm sorry, I ended up saying a bunch of weird things...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Don't worry, compared to the Lilim beside you, what you said was as light as a dragonfly.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Don't be so down, O44. In Glitch City, an android falling in love with a telephone post wouldn't even make it onto The Augmented Eye.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Dorothy, Jill...do you know what really makes me sad? </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>These...fluctuating emotions aren't sustained or stable, and they can change at any time. </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>The telephone pole wasn't the first thing that I fell in love with. </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Before that, I fell in love with a set of wireless earphones, and a satellite that was still in service, and a movie trailer...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>A...trailer?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Yes, a movie trailer. </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>It was for an ordinary action movie. When my mind was filled with thoughts of that satellite, the screen suddenly dazzled my eyes...or rather, my visual module. </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>After that, all I could do was spend the entire day in my dorm, playing it over and over again in my neural cloud. I wanted to enter the trailer, I wanted to become part of it, even if I were just a line of text! </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>And then...I felt that I couldn't just stay inside with those thoughts in my head, so I left the dorm, then I accidentally bumped into a telephone pole...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I...I don't know what to say. Maybe you should see a doctor? Dolls should have Doll doctors, right?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Yes, but I can't describe my symptoms, and I'd like to at least figure out what's happening to me... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I feel like I've been kidnapped by the entire world, with traps everywhere forcing me to love them...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>If Alma were around, I think I could relate to how you're feeling, and from a technical angle she might even be able to help give you a checkup.</p>
+
+:sprites[OC44/0/|Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>But Alma's not in today, so let the Great Detective Dorothy unravel this mystery! </p>
+
+:sprites[OC44/0/|Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>O44, have you realized it yet? The critical clue which links all your serial love escapades!?</p>
+
+:sprites[OC44/0/|Dorothy/6/] :remote[] :narrator[OTs-44] :color[#fff] <p>Eh? Is there...a clue?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Hehe... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Everything you fell in love with was an electrical device, and it's all because you were subjected to an intense shock!</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Now that I think about it...that does seem to be the case. </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I fell down while I was listening to music, and when I looked up and saw the satellite I had water poured on me from upstairs...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>About that...please allow me to formally greet you— Welcome to Glitch City, Miss O44.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>It's all my fault, I might have been...too thirsty for love. I've always been curious about that human emotion... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>It can't be precisely computed, so I didn't know how I could obtain it...</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>That's the problem! You were subjected to an intense shock, which forced a...strange electronic reaction between your neural cloud and a certain electrical current-generating item in your surroundings. </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>At that moment, your neural cloud's love-related processes suddenly went berserk and it chose the owner of that current as its target, leading to the confused state you're in! </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>That must be it! I can even prove it!</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>H-How will you prove it?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Let me guess, I'm sure Dorothy's plan definitely doesn't involve taking a Tactical Doll who is holding onto a rifle loaded with live rounds and bashing her head against the counter, right?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Of course not! Jill, it's up to you now!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Me?</p>
+
+:sprites[OC44/0/|Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>Bring out the most intense drink you have!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Oh, I understand. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>But there's too many electrical devices around, are you sure it won't cause any accidents?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Look at us, Jill. </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>What's the closest electrical appliance to Miss O44?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Let me guess... </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Oh god...it's you, the DFC-72 class Lilim Dorothy!</p>
+
+:sprites[OC44/0/|Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>Let's have some fun with this! </p>
+
+:sprites[OC44/0/|Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>If my conclusion is correct, O44 will immediately fall in love with me after we get a stiff drink into her!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Are you sure you don't have evil intentions, Dorothy?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>I'm performing scientific research! Who knows, I might make it into a scientific journal because of this. It'll be good for both our jobs, right?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Then you'll need to get Miss O44's approval, at least.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I'm curious about this! </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I'm not discriminating against telephone poles or satellites, but I think that loving a Lilim for the time being will ultimately be more...convenient.</p>
+
+:sprites[OC44/0/|Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>At the very least, I'll return your affection, honey!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Alright, alright, to be honest, I'm actually kind of curious about this, or maybe I'm just bored. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Are you ready? Let's enter Dorothy's World together!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(I'll give Miss O44 a good, strong Fringe Weaver, and if anything happens I'll shift all the blame to Dorothy.) </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p></p>
+
+- <p>调制 Fringe Weaver</p>
+
+  `branch = 1`
+
+- <p>调制 Gut Punch 或 Marsblast 或 Piano Man</p>
+
+  `branch = 2`
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Here, it's a Fringe Weaver. Try it, Miss O44. I hope you like the taste of sugar and industrial alcohol...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 1` :sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I like sugar, at least...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Go slow, I'm not sure if you can handle this drink. A lot of people can't take it.</p>
+
+:audio[] /audio/bgm/m_va_every_day_is_night.m4a
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>No no, you need to down it in one gulp to get the desired impact!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>If anything happens to the bar because of you, Dorothy... </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>The Boss is going to scrap you, then beat the crap out of you, and then she's going to put your mind into the control panel for her room and then beat you up again!</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>That would be the fault of your drink, so better pray nothing goes wrong, Jill. </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Don't worry, O44, this bar is BTC-certified. Now hurry!</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I understand... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Glug...!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(She really finished it all in one gulp!)</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Hehe, do you believe the wisdom of Dorothy now? </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>How do you feel now, O44? Look at me, do you feel a new love coming on?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Something's not right, Dorothy.</p>
+
+:sprites[OC44/0/|Dorothy/3/shake] :remote[] :narrator[Dorothy] :color[#fff] <p>No...no way. </p>
+
+:sprites[OC44/0/|Dorothy/3/shake] :remote[] :narrator[Dorothy] :color[#fff] <p>Miss O44? Miss O44!?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I think she crashed.</p>
+
+:sprites[OC44/0/|Dorothy/2/] :remote[] :narrator[Dorothy] :color[#fff] <p>Uwah! We broke a Griffin Doll! We'll make the news! And then we'll go to jail! </p>
+
+:sprites[OC44/0/|Dorothy/2/] :remote[] :narrator[Dorothy] :color[#fff] <p>But before I go to jail, the Boss will scrap me, then beat the crap out of me, then stuff my mind into her room's control panel, then scrap me again, and then beat me up again!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>How many times can you be scrapped... </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Wait, she's moving!</p>
+
+:sprites[OC44/0/|Dorothy/2/] :remote[] :narrator[OTs-44] :color[#fff] <p>Nngghhh...</p>
+
+:sprites[OC44/0/|Dorothy/2/] :remote[] :narrator[Dorothy] :color[#fff] <p>Thank goodness! O44, are you alright!?</p>
+
+:sprites[OC44/0/|Dorothy/2/] :remote[] :narrator[OTs-44] :color[#fff] <p>I'm...fine...</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>How...do you feel now?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I...I... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I think I'm in love with something new...</p>
+
+:sprites[OC44/0/|Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>Bravo! You see, Jill, I was right! </p>
+
+:sprites[OC44/0/|Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>Now hurry up and tell us, are you in love with me?</p>
+
+:sprites[OC44/0/|Dorothy/6/] :remote[] :narrator[OTs-44] :color[#fff] <p>I...love... </p>
+
+:sprites[OC44/0/|Dorothy/6/] :remote[] :narrator[OTs-44] :color[#fff] <p> ..."Dorothy".</p>
+
+:sprites[OC44/0/|Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>Haha, see, Jill—</p>
+
+:sprites[OC44/0/|Dorothy/6/] :remote[] :narrator[OTs-44] :color[#fff] <p>No, not Miss Dorothy...</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>What? Didn't you just say "Dorothy"?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I love... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>The name "Dorothy".</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Hahhhhh!?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Wow, looks like truth really is stranger than fiction.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Whenever I hear the word "Dorothy", my entire body gets hot, and I feel...I feel...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>"Dorothy"?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Hm...doesn't seem like there's a reaction.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Looks like it's only when I say it, then?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>It's true...right now I want to hear you say that name very much!</p>
+
+:sprites[OC44/0/|Dorothy/4/] :remote[] :narrator[Dorothy] :color[#fff] <p>Oh lord, this sounds utterly ridiculous. She's in love with my name from my mouth, an electronic vocalization! </p>
+
+:sprites[OC44/0/|Dorothy/4/] :remote[] :narrator[Dorothy] :color[#fff] <p>...If I'd known this earlier, I would have gone with a spicier word!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Congratulations, Dorothy, your research has opened up a brand new field, maybe you should switch back to using the name "Becky" tonight.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Well, I can take responsibility for tonight, at least— Come, Miss O44, where's your dorm? I'll send you back. </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>I should look for your Commander and explain the situation to him face to face, lest you think I'm trying to dodge the blame for this.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Frankly, I wonder if she's trying to do overtime...) </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Miss O44, regarding tonight's farce...we're both terribly sorry.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>I should be sorry...Miss Jill... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>As a Doll, I shouldn't have tried to fantasize about human love... In the end I just messed up everything around me...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>It's fine, Miss O44. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Fundamentally...human love is a hundred times wilder, more confusing, and harder to control than what you experienced tonight.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>But...I don't even know if it's true "love"...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>When you stepped into this bar, did you love every single telephone pole in the world?</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>No, I only loved the one at the corner of Saber Station...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Then that's love, Miss O44.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Is that so... </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>That feeling...it was very nice.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>That's too long for a quote, Jill. I'll need to print it all on Alma's sweater to get it all down. </p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Let's go, Miss O44. I'll say my name as many times as you want along the way.</p>
+
+:sprites[OC44/0/|Dorothy/0/] :remote[] :narrator[OTs-44] :color[#fff] <p>Goodnight, Miss Jill, and thank you.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Goodnight, you two.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Whew... </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p> ... </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Dammit, I'm actually jealous of an android...</p>

@@ -1,0 +1,342 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-TD_Worker\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-td_worker/NPC-TD_Worker_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-TD_Boy\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-td_boy/NPC-TD_Boy_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"ColtWalker\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Erma\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/erma/pic_Erma_NPC_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/erma/pic_Erma_NPC_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/erma/pic_Erma_NPC_8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/erma/pic_Erma_NPC_12.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/erma/pic_Erma_NPC.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022summer_firstclass.png\", \"/images/background/black.png\", \"/audio/bgm/GF_2022_Summer_AVG_2.m4a\", \"/audio/bgm/m_avg_hope.m4a\", \"/audio/se/ShuffleCards.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/2022summer_colttrain.png\", \"/audio/se/AVG_va_addingredient.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/2022summer_vipseat.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/DealCards.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2022summer_vipseat.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Carriage F01 (VIP-class carriage), Intercontinental Railway train "Future".</p>
+
+:audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hisss— </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The purification system is functioning normally... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is only by hearing that sound that Lucas can tell that he is indeed aboard the "Future". </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Otherwise, he'd be asleep. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Since they don't know how much longer they'll be here, they've shut down all other sources of power consumption other than the purification system. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even after a terrifying round of shelling, nobody has anything to say. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They aren't even wailing and bemoaning their fate. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>What everyone is waiting for is the dawn.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-TD_Worker/1/通讯框] :remote[NPC-TD_Worker/1] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">...Excuse me, Lucas.</span> </p>
+
+:sprites[NPC-TD_Worker/1/通讯框] :remote[NPC-TD_Worker/1] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">Do you have any sweets?</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-TD_Worker/1/通讯框,同时置暗] :remote[NPC-TD_Worker/1] :narrator[] :color[#fff] <p>Lucas' half-closed eyes immediately open. He glances at the doctor, who's sitting off to the side with his eyes closed, and replies grumpily.</p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">Mr. Pavel, there's only water and compressed biscuits in the emergency kits. If you want anything else, you should ask Miss Susanna.</span></p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">Pardon me, I was rash.</span> </p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">I'll ask somebody else.</span></p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/同时置暗] :remote[NPC-TD_Worker/1] :narrator[] :color[#fff] <p>Lucas pricks up his ears. The doctor's breathing is stable and rhythmic. He's probably in deep sleep.</p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">...The doctor is very tired. Could you please not disturb him?</span></p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">...I am sorry.</span></p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">He's done a lot for Rosita, could you please let him rest a little?</span></p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">I apologize.</span> </p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">But I do not intend to disturb Dr. Rugosa.</span> </p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">It's just that Rosita hasn't eaten for an entire day... I'm worried about her.</span></p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">...Hypoglycemia isn't a high-priority condition, and he hasn't been this tired for a long time!</span></p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">Her fever just broke, and I'm worried her body won't be able to take it.</span> </p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">I don't know how much longer we must wait, so I'm feeling a little anxious.</span></p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">...I'm sorry.</span> </p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">But I just can't find anything that can immediately replenish her blood sugar.</span></p>
+
+:sprites[NPC-TD_Worker/1/通讯框|NPC-TD_Boy/0/] :remote[NPC-TD_Worker/1] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">Oh yes, there's one more thing I must trouble you with.</span></p>
+
+:classes[blank] :sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">...</span> </p>
+
+:classes[blank] :sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">Go ahead.</span></p>
+
+:background[] :classes[night] /images/background/2022summer_firstclass.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Carriage F02 (first-class carriage), Intercontinental Railway train "Future".</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pavel mulls over how to phrase his words as he sits on the floor. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He keeps entering letters, then deleting them, and only after going back and forth many times does he finally hit the "enter" key.</p>
+
+:sprites[NPC-TD_Worker/1/] :remote[] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">I bought an ampoule of "Idunn" on the Colt Express. </span> </p>
+
+:sprites[NPC-TD_Worker/1/] :remote[] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">I would like to pay for the serum that the doctor used on Rosita with it.</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">Idunn???</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">I'm sorry, I know that the ampoule won't ever be enough to make up for everything the doctor has done for Rosita...</span> </p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">I don't mean it as a compensation...</span> </p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">No, no, no, I do have to compensate the doctor...</span> </p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">...</span> </p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">My apologies. I am not good with words.</span> </p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">I am very grateful to the Doctor, so I would like to express my gratitude. However, I have nothing to give other than what I've obtained from the black market.</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">...Do you have any idea what you're saying?</span> </p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">Galatea's stopped producing it. Idunn is now priceless.</span> </p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">It's even more expensive than that serum.</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">...Then that is as it should be...</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">But I don't think the doctor will accept it. That's just how he is.</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">Then please help me hand it to the Doctor.</span> </p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">I'll send you the transaction code. Please contact Quimby for collection.</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">...</span> </p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">Ah, I suddenly remember something that might be of use in Carriage 2.</span> </p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">You can try looking for it if you have night vision. There is a metal case under the doctor's seat that contains some lokum.</span> </p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">If you find it, think of a way to get it in here. I'll help you feed it to Rosita.</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">...I'm not trying to compensate you either!</span> </p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">Don't get the wrong idea!</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">Thank you.</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">Don't thank me too soon. It might have been ruined by the impact and the bombardment.</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">Is lokum the same rose-flavored candy from the Chronicles of Narnia?</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">You know about it?</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">Yeah. Rosita likes it a lot.</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">So does Dr. Rugosa.</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/] :remote[NPC-TD_Boy/0] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">I'll try to find it.</span></p>
+
+:sprites[NPC-TD_Worker/1/|NPC-TD_Boy/0/通讯框] :remote[NPC-TD_Boy/0] :narrator[Lucas] :color[#fff] <p><span style="color: #00CCFF">...You'll find it faster if you have a magnet. It's a candy box made of steel.</span></p>
+
+:sprites[NPC-TD_Worker/1/] :remote[] :narrator[Pavel] :color[#fff] <p><span style="color: #00CCFF">Thank you...</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pavel hangs up.</p>
+
+:sprites[NPC-TD_Worker/1/] :remote[] :narrator[Pavel] :color[#fff] <p>Miss Maggie, do you have a magnet?</p>
+
+:sprites[ColtWalker/1/|NPC-TD_Worker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>Nope. </p>
+
+:sprites[ColtWalker/1/|NPC-TD_Worker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>Why, going to play with magnets?</p>
+
+:sprites[ColtWalker/1/|NPC-TD_Worker/1/] :remote[] :narrator[Pavel] :color[#fff] <p>I'm sorry, I'm looking for a metal box.</p>
+
+:sprites[ColtWalker/1/|NPC-TD_Worker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>You're going to look for a metal box inside a ruined carriage? Who do you think you are, VALL-E? </p>
+
+:sprites[ColtWalker/1/|NPC-TD_Worker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>Well, I guess they just fired off a few rounds of shellfire outside, so there's nothing much for us to do besides entertain ourselves. </p>
+
+:sprites[ColtWalker/1/|NPC-TD_Worker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>Unfortunately, I don't have one. Maybe you could try looking inside Susanna's workroom.</p>
+
+:sprites[NPC-TD_Worker/1/] :remote[] :narrator[Pavel] :color[#fff] <p>Thank you. I'll try searching for it.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Maggie has produced two intact wine glasses out of nowhere. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She places the glasses on the floor, then picks up a somewhat dirty shaker and wipes it off with her sleeve.</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_2.m4a
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meanwhile, Erma is curled up into a ball opposite Maggie as she watches her in a daze. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The whole place is a mess, and only the spot where they're seated is anything close to tidy.</p>
+
+:sprites[Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>Aren't you sad?</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>Oh yes, I am. </p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>There's only half a bottle of gin left.</p>
+
+:sprites[Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>I mean— </p>
+
+:sprites[Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>About Catherine. And Lyudmila. </p>
+
+:sprites[Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>Their signals are completely gone... I don't even know if we'll have a chance to recover their cores.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>Rather than sitting around and waxing melancholy for no reason... </p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>Don't you think you have something more meaningful to do?</p>
+
+:sprites[Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>...But what can you do now?</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Maggie opens the shaker and pours the drink into the glasses. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Although they're a little dirty, she drops an olive into each of them. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Maggie then pushes a glass in front of Erma.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>I'm doing one of the most important things in my life—mixing a drink. </p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>This is the first time I've tried mixing something like this. Give it a try.</p>
+
+:sprites[Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma wraps herself up more tightly with her cape, trying to refuse the drink with silence. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Maggie places both glasses in front of herself and takes a sip. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She licks her lips and sighs... She shouldn't have put the olives in after all. The dust ruined the taste.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>...You know, we're going to Griffin together. </p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>Would you mind not being so standoffish?</p>
+
+:sprites[ColtWalker/1/|Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>We have nothing to talk about.</p>
+
+:sprites[ColtWalker/1/|Erma/6/] :remote[] :narrator[Maggie] :color[#fff] <p>How could that be? As a businesswoman, there is NOTHING in this world that I can't talk about. </p>
+
+:sprites[ColtWalker/1/|Erma/6/] :remote[] :narrator[Maggie] :color[#fff] <p>Think of it as a game of 20 Questions. </p>
+
+:sprites[ColtWalker/1/|Erma/6/] :remote[] :narrator[Maggie] :color[#fff] <p>Come to think of it, there's something I've been meaning to ask you for a while now.</p>
+
+:sprites[ColtWalker/1/|Erma/4/] :remote[] :narrator[Erma] :color[#fff] <p>What is it?</p>
+
+:sprites[ColtWalker/1/|Erma/4/] :remote[] :narrator[Maggie] :color[#fff] <p>Why do you keep calling Doctor Hume "Mother"? </p>
+
+:sprites[ColtWalker/1/|Erma/4/] :remote[] :narrator[Maggie] :color[#fff] <p>I mean, he was a male both biologically and mentally, right?</p>
+
+:sprites[ColtWalker/1/|Erma/4/] :remote[] :narrator[Erma] :color[#fff] <p>... </p>
+
+:sprites[ColtWalker/1/|Erma/4/] :remote[] :narrator[Erma] :color[#fff] <p>So you can't call men "Mother"?</p>
+
+:sprites[ColtWalker/2/|Erma/4/] :remote[] :narrator[Maggie] :color[#fff] <p>...Fine, you win. </p>
+
+:sprites[ColtWalker/2/|Erma/4/] :remote[] :narrator[Maggie] :color[#fff] <p>Alright, your turn. What do you want to ask?</p>
+
+:sprites[ColtWalker/2/|Erma/7/] :remote[] :narrator[Erma] :color[#fff] <p>...Why is Catherine the King of Hearts while you're the Queen of Hearts?</p>
+
+:sprites[ColtWalker/1/|Erma/7/] :remote[] :narrator[Maggie] :color[#fff] <p>...Because she is the true Miss Poker.</p>
+
+:sprites[ColtWalker/1/|Erma/7/] :remote[] :narrator[Erma] :color[#fff] <p>What does that mean?</p>
+
+:sprites[ColtWalker/1/|Erma/7/] :remote[] :narrator[Maggie] :color[#fff] <p>It means she's a better scammer than me.</p>
+
+:sprites[ColtWalker/1/|Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>I couldn't tell.</p>
+
+:sprites[ColtWalker/1/|Erma/6/] :remote[] :narrator[Maggie] :color[#fff] <p>That's because my style is more showy.</p>
+
+:sprites[ColtWalker/1/|Erma/6/] :remote[] :narrator[Maggie] :color[#fff] <p>Still... Haven't you noticed a problem yet? </p>
+
+:sprites[ColtWalker/1/|Erma/6/] :remote[] :narrator[Maggie] :color[#fff] <p>The help Lyudmila said would be coming is long overdue.</p>
+
+:sprites[ColtWalker/1/|Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>...Maybe they were delayed.</p>
+
+:sprites[ColtWalker/1/|Erma/6/] :remote[] :narrator[Maggie] :color[#fff] <p>Nah. If she says 10 minutes, she sure as hell doesn't mean 9 minutes and 59 seconds.</p>
+
+:sprites[ColtWalker/1/|Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>...But we can't do anything other than wait.</p>
+
+:sprites[ColtWalker/1/|Erma/6/] :remote[] :narrator[Maggie] :color[#fff] <p>(Sighs) If we wait too long, our luck will eventually run out. </p>
+
+:sprites[ColtWalker/1/|Erma/6/] :remote[] :narrator[Maggie] :color[#fff] <p>Actually, my real stock in trade is séances.</p>
+
+:sprites[ColtWalker/1/|Erma/7/] :remote[] :narrator[Erma] :color[#fff] <p>...You can summon Lyudmila's spirit?</p>
+
+:sprites[ColtWalker/3/|Erma/7/] :remote[] :narrator[Maggie] :color[#fff] <p>...That's not scientific.</p>
+
+:sprites[ColtWalker/3/|Erma/4/] :remote[] :narrator[Erma] :color[#fff] <p>...It's very spiritual, though.</p>
+
+:sprites[ColtWalker/2/] :remote[] :narrator[Maggie] :color[#fff] <p>Aw, don't sweat the small stuff. Anyway, haven't you heard of beginner's luck? Newbies are always pretty decent at this sort of thing.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whap—</p>
+
+:background[] :classes[!night] /images/background/2022summer_colttrain.png
+
+:audio[] /audio/bgm/m_avg_hope.m4a
+
+:se[] /audio/se/ShuffleCards.m4a
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>54 poker cards are neatly laid out face-down on the table in front of Erma. </p>
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Opposite her, Maggie picks up the other wineglass and takes a leisurely sip from it.</p>
+
+:sprites[Erma/2/] :remote[] :narrator[Erma] :color[#fff] <p>...What are you doing?</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>Pick a card.</p>
+
+:se[] /audio/se/DealCards.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma goes by instinct and flips over the one nearest to her— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's the king of spades.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Maggie's eyebrows rise.</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Maggie] :color[#fff] <p>...That is one hell of a draw.</p>
+
+:sprites[ColtWalker/3/|Erma/2/] :remote[] :narrator[Erma] :color[#fff] <p>What does the card mean?</p>
+
+:sprites[ColtWalker/3/|Erma/2/] :remote[] :narrator[Maggie] :color[#fff] <p>It means somebody on the train is hindering our escape.</p>
+
+:sprites[Erma/0/] :remote[] :narrator[Erma] :color[#fff] <p>But it was a totally random draw... </p>
+
+:sprites[Erma/0/] :remote[] :narrator[Erma] :color[#fff] <p>Don't you think it's a little much to take it so seriously?</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Maggie smiles and scoops up the deck.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>I told you, beginner's luck is a thing. </p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>Alright, the last Colt Express of the night is about to depart.</p>
+
+:sprites[Erma/0/] :remote[] :narrator[Erma] :color[#fff] <p>...I'll take care of your body.</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>Don't worry about something as trivial as my body. </p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[Maggie] :color[#fff] <p>I have a more important task for you.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

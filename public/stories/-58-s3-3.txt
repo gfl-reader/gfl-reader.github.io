@@ -1,0 +1,370 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Morridow\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"11\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_11.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MrsGray\", \"sprites\": [{\"name\": \"9\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(9).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(5).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Machlian\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/npc-machlian/NPC-Machlian(5).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-grig\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-grig/NPC-grig.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BossJustice\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/bossjustice/BossJustice.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-11\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-11/BOSS-11.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/background/2022winter_williamroom.png\", \"/images/background/21jashin_testroom.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/images/background/17xh-shootingrange.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_21Winter_OperatingDisc_Drop.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/bgm/GF_Emotional_Without_Chorus_loop.m4a\", \"/images/background/2022saros_spotlight.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-sanatorium.png\", \"/images/background/17xh-404room.png\", \"/images/background/19winter_inbg_2.png\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/21jashin_testroom.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Clank. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After the elevator doors slide open, the members of Team Fe56-C enter level 37. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The room before them is spacious, but there is almost no place for them to put their feet on account of the thick layer of mechanical junk that covers the floor. The tangled wires and cables resemble nothing so much as an insect hive filled with eggs.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The fighting has not reached this place yet, but the people stationed here have already fled. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The huge database here has been completely deleted, but Dreamer's efforts have managed to recover part of it, albeit in jumbled order.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...You'll need to pay attention to the contents when checking them.</p>
+
+:background[] :classes[!night] /images/background/21jashin_testroom.png
+
+`branch = 0`
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click the magnifying glass to perform sensitive site exploitation.</p>
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 1` :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/m_avg_labyrinth.m4a
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>What do you see?</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Gray] :color[#fff] <p>A scorpion.</p>
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Squelch... </p>
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A massive stinger tail stabs a Strelet through the chest, then hoists it high into the air before casually tossing it aside.</p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>Looks like this is your limit, Gray. </p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>There's just no way for you to match up to Narciss.</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>...Please don't compare me to that mad dog. </p>
+
+`branch == 0 or branch == 1` :sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>My talents don't lie in this field—I'm a bureaucrat.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>You shouldn't be doing a perfect impersonation. </p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>Rather, you must believe in yourself, believe that YOU are Gray.</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>I don't understand, Teacher. </p>
+
+`branch == 0 or branch == 1` :sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>Is there any other Gray besides myself?</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>Very good.</p>
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Gray] :color[#fff] <p>Galatea... Here I come.</p>
+
+`branch == 0 or branch == 1` :classes[blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/21jashin_testroom.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+`branch == 0 or branch == 2` :classes[!fade-in memories] :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>What do you see?</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Morridow] :color[#fff] <p>A spider.</p>
+
+`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/19winter_inbg_2.png
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+`branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside the frigid factory, countless Nytos with identical body types and faces are gathered together. </p>
+
+`branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They look at each other amidst the oppressive atmosphere, hostility burning in their eyes.</p>
+
+:se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
+
+`branch == 0 or branch == 2` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ding.</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then, a single crisp and clear note rings out over the speakers. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In an instant, they pounce each other like cannibalistic rats, ripping each other apart. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Until only one is left standing in the end.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>You have proven yourself. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>Now, as long as your gene density meets the standard, you will be allowed to live.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Morridow/8/] :remote[] :narrator[] :color[#fff] <p>...Yes, Father. </p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Morridow/8/] :remote[] :narrator[] :color[#fff] <p>I am ready.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Morridow/8/同时置暗] :remote[] :narrator[??] :color[#fff] <p>Draw your blood and place it into the analyzer.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Morridow/8/] :remote[] :narrator[Morridow] :color[#fff] <p>...Understood.</p>
+
+`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+`branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh—</p>
+
+`branch == 0 or branch == 2` :classes[!fade-in] :sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>...! </p>
+
+`branch == 0 or branch == 2` :classes[!fade-in] :sprites[NPC-Machlian/5/] :remote[] :narrator[Machlian] :color[#fff] <p>You're back...</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Morridow/11/] :remote[] :narrator[Morridow] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow places the syringe on the table as she meets the concerned gaze of the girl before her. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She pauses for a moment, then she flashes a bright smile.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Morridow/8/] :remote[] :narrator[Morridow] :color[#fff] <p>Thank you, Big Sister. </p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Morridow/8/] :remote[] :narrator[Morridow] :color[#fff] <p>I won't need to take part in the testing anymore. </p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Morridow/8/] :remote[] :narrator[Morridow] :color[#fff] <p>...Father has acknowledged me.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Holding her own shoulder, Machlian looks at her little sister and smiles back at her warmly.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/21jashin_testroom.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 2` :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 3` :classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 3` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Gray] :color[#fff] <p>What do you see?</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>A praying mantis.</p>
+
+`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-sanatorium.png
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+`branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[NPC-MrsGray/5/] :remote[] :narrator[Gray] :color[#fff] <p>No matter how many times you ask, my answer will always be the same.</p>
+
+`branch == 0 or branch == 3` :classes[!fade-in] :sprites[NPC-MrsGray/5/] :remote[] :narrator[Gray] :color[#fff] <p>I will never join Galatea, and neither will I serve you.</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-MrsGray/5/] :remote[] :narrator[Gray] :color[#fff] <p>Everything I have done is for the sake of humanity as a whole. </p>
+
+`branch == 0 or branch == 3` :sprites[NPC-MrsGray/5/] :remote[] :narrator[Gray] :color[#fff] <p>It is not to serve or protect any one person's selfish interest.</p>
+
+`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+`branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+`branch == 0 or branch == 3` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>Addressing you by serial number is too troublesome. </p>
+
+`branch == 0 or branch == 3` :sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>I'll call you Grig. You don't mind, do you?</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-grig/0/] :remote[] :narrator[??] :color[#fff] <p>...Grig?</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-MrsGray/9/] :remote[] :narrator[Gray] :color[#fff] <p>Grig.</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-grig/0/] :remote[] :narrator[??] :color[#fff] <p>I don't mind... Alright, I am Grig.</p>
+
+`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/17xh-shootingrange.png
+
+`branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+`branch == 0 or branch == 3` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whum...</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sabre hums, and all the targets on the training range are slashed to bits in an instant.</p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>Who would have thought that giving trash to another piece of trash would produce something of value? </p>
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>This sabre is now yours.</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>Thank you, Father... </p>
+
+`branch == 0 or branch == 3` :sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>I will make myself useful for Paradeus... and Gray.</p>
+
+`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/21jashin_testroom.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 3` :classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!fade-in] :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>That's all the data we can recover at the moment. </p>
+
+:classes[!fade-in] :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>We'll just have to bring back the rest... Dreamer?</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Judge is halfway through giving the order when she looks back and finds Dreamer spacing out.</p>
+
+:audio[] /audio/bgm/m_avg_labyrinth.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/2022winter_williamroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dreamer feels as if her consciousness has plunged into the depths of a lake, surrounded by darkness that is utterly still and silent. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As she sinks into the depths of this quiescent electronic ocean, her descent births ripples that disturb the deathly stillness.</p>
+
+:classes[!fade-in] :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>... </p>
+
+:classes[!fade-in] :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Who... who's there?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Darkness. Her mind is adrift. She is unable even to tell up from down or left from right. Even her own sense of existence has become hazy and ephemeral. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I've been hacked. Dreamer denies the first notion that comes to mind because this is not an active electronic warfare attack; more like she has been instinctively pulled into this silent domain.</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>...?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as Dreamer tries to find an exit, she suddenly realizes that something seems to be holding her in place.</p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>...Did someone come? </p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>Did they come in the end...?</p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>The tide has rolled out. The only ones who can enter this place are the same poor souls like ourselves...</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Wait... What is this?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dreamer instinctively struggles to shake off the hand that has grabbed her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, there is nothing there.</p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>...You're so cold, so afraid, aren't you? </p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>That's okay. Now that you're here, nobody will ever hurt you again...</p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>...You're in pain. We can hear your voice. </p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>You don't have to worry anymore... There's no need to worry anymore... Now, you can return to us.</p>
+
+:sprites[BOSS-11/0/shake] :remote[] :narrator[Dreamer] :color[#fff] <p>Stop... What?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She does not feel pain. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>These voices sound lost and confused. They do not sound malevolent at all. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The inconstant, chaotic data wash over her like a tide, almost scattering her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She tries to find the source of the voices, and a frail yet determined voice speaks out.</p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>Stop deluding yourselves. </p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>The tide has gone out. This place will not last for long.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That voice seems to have seized on the weakness of the other voices, because they suddenly disperse, leaving only fading echoes behind.</p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>As long as... we can be together forever...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>We will not disappear... Nobody will disappear... </p>
+
+:sprites[/0/] :remote[] :narrator[??] :color[#fff] <p>We shall be together, in neither Heaven nor Hell, neither cursed nor redeemed. I did not die, nor yet remained alive.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/21jashin_testroom.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Dreamer!</p>
+
+:classes[!fade-in] :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>...?!</p>
+
+:se[] /audio/se/AVG_21Winter_OperatingDisc_Drop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dreamer suddenly snaps back to consciousness, reflexively smashing a table beside her.</p>
+
+:audio[] /audio/bgm/GF_Emotional_Without_Chorus_loop.m4a
+
+:sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>...What happened to you?</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dreamer still looks apprehensive. Even her breathing sounds a little ragged.</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>I heard the voices of over a thousand units, but there was no visual input...</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>What did you say? Were you hacked? Are there enemies nearby?</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>No...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dreamer shakes her head.</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>...Not enemies, just a bunch of poor souls.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
