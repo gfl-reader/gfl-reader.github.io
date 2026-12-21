@@ -182,4 +182,19 @@ describe('in-script route choice mapping', () => {
     const second = interpreter.next(3);
     assert.ok(second && 'text' in second && second.text.includes('Sangvis command post'));
   });
+
+  test('branch labels nest contextually and expose route lengths', () => {
+    const root = navigation.branchChoicesFor('-31-0-1.txt');
+    if (!root) throw new Error('missing Isomer root split');
+    assert.deepEqual(root.options.map((option) => option.label), [
+      'Branch A', 'Branch B', 'Branch C',
+    ]);
+    assert.ok(root.options[0].length <= root.options[1].length);
+    assert.ok(root.options[0].length <= root.options[2].length);
+    const nested = navigation.branchChoicesFor('-31-1a1-1.txt');
+    if (!nested) throw new Error('missing nested Isomer split');
+    assert.deepEqual(nested.options.map((option) => option.label), [
+      'Branch A1', 'Branch A2',
+    ]);
+  });
 });
