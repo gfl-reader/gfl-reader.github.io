@@ -337,32 +337,60 @@ const MIRROR_TITLES: Record<string, string> = {
   '-59-c-1-point2.txt': 'The Unremarkable Ones',
   '-59-m-point2.txt': 'Alongside AR Team',
   '-59-m-point3.txt': 'No Extra Pay',
-  // Event: Uncategorized. 13_* and 66_* are two comedic Dragon Boat
-  // Festival arcs; the literal in-script headings are kept where present.
-  '13_1.txt': "Type 92's Zongzi Scheme",
-  '13_2.txt': 'The Empty Pressure Cooker',
-  '13_3.txt': 'Type 92 vs Type 56-1 Great Revenge Operation',
-  '13_4.txt': 'Type 92 vs Type 56-1 Great Revenge Operation - The Final Battle',
-  '66_1.txt': 'The Peppercorn Gift',
-  '66_2.txt': 'A Dream of Zongzi',
-  '66_3.txt': 'Secret of Zongzi: Inferno Training Camp - Rounds 18, 37, and 60',
-  '66_4.txt': 'Secret of Zongzi - Inferno Training Camp - Final Chapter',
+  // Event: The Photo Studio Mystery. The upstream English catalog had every
+  // Episode I-VII title shifted onto the following file, contradicting both
+  // the interpreter episode names and Elmo Library. These are Elmo's official
+  // English titles restored to the matching files.
+  '-37-1-1.txt': 'Rumors of the Haunted Mansion',
+  '-37-2-1.txt': 'The Empty House',
+  '-37-3-1first.txt': 'The Griffin Builder',
+  '-37-4-1.txt': 'The Missing MDR',
+  '-37-5-1first.txt': 'The Crooked Man',
+  '-37-6-1.txt': 'The Seven Tangerine Pips',
+  '-37-7-1first.txt': 'The Second Neural Cloud',
+  '-37-8-1.txt': 'Lee Enfield\'s Last Bow I',
+  '-37-9-1.txt': 'Lee Enfield\'s Last Bow II',
+  // Event: The Waves Wrangler. Elmo and the interpreter both title -47-1-1
+  // "Tidal Bore"; the upstream catalog's "Tidal Surge" was not official.
+  '-47-1-1.txt': 'Tidal Bore',
+  // Neural Upgrade memoirs: Elmo Library's official English chapter labels.
+  // memoir/13_* and memoir/66_* were also mirrored as byte-identical root
+  // copies 13_* and 66_* in the old Uncategorized bucket; those duplicates are
+  // removed and only the canonical memoir files remain.
+  'memoir/13_1.txt': 'Type 92 · 1',
+  'memoir/13_2.txt': 'Type 92 · 2',
+  'memoir/13_3.txt': 'Type 92 · 3',
+  'memoir/13_4.txt': 'Type 92 · 4',
+  'memoir/66_1.txt': 'Type 56-1 A · 1',
+  'memoir/66_2.txt': 'Type 56-1 A · 2',
+  'memoir/66_3.txt': 'Type 56-1 A · 3',
+  'memoir/66_4.txt': 'Type 56-1 A · 4',
   // Tokarev's memoir: Elmo Library's official English chapter labels. The CN
   // catalog's literal "阶段 1..4" is not used where an English title exists.
   'memoir/6_1.txt': 'TT33 · 1',
   'memoir/6_2.txt': 'TT33 · 2',
   'memoir/6_3.txt': 'TT33 · 3',
   'memoir/6_4.txt': 'TT33 · 4',
+  // Gray Zone Exploration (permanent mode added in 2023). Elmo only lists raw
+  // DailyEventStep names; these descriptive titles come from their content.
   'dailyeventstep2-02.txt': 'A Bountiful Discovery',
   'dailyeventstep3-01.txt': "M240L's Warning",
+  // Returning Commander (Elmo side book): Elmo lists chapters only as 1..5.
   'returnplayer/1.txt': 'Rendezvous Point A',
   'returnplayer/2.txt': 'Safe House 3',
   'returnplayer/4.txt': "Agent's Ambush",
+  // Theater (Elmo side book lists only the raw TheaterGuide label).
   'theater/theaterguide.txt': 'Theater Briefing',
+  // Protocol Assimilation tutorials: not indexed by Elmo or the interpreter;
+  // titles are descriptive of the in-script dialogue.
   'tutorials/step1-02.txt': 'The New Mission',
   'tutorials/step2-01.txt': 'The Capture Operation',
   'tutorials/step3-01.txt': 'Svarog Heavy Industries',
   'battleavg/-suke-rogue.txt': 'One-Sided Recollection',
+  // Battle voice fragments preserved as one archival node. Cheerleader
+  // Fairy's cheer is in-character flavour (the fairy was a Mirror Stage
+  // ranking reward); the Lunasia cues are the EP. 15.9 final-battle voices.
+  'battleavg/-suke-huanhu.txt': 'Battle Voice Extras',
   // Colab: My Devil's Frontline shaved-ice side scenes (interpreter calls
   // them "Idk" and "Idk 2"; titles below describe the actual scenes).
   '-46-2-ws-1.txt': 'The Last Shaved Ice',
@@ -374,6 +402,73 @@ const MIRROR_TITLES: Record<string, string> = {
 // each edit here is idempotent.
 const SANDTABLE_EVENT = 'Silent Sandtable';
 const SANDTABLE_FILES = ['-77-1-1.txt', '-77-a-50.txt'];
+const UNCATEGORIZED_EVENT = 'Uncategorized';
+
+// Official English event order (Elmo Library event archive, cross-checked with
+// the Chinese campaign catalog). Feature/side-story books that used to live in
+// the Uncategorized dump follow the named events in their own archival order.
+const EVENT_ORDER = [
+  'Freaky Pandemic',
+  'A Snowy Night Capriccio',
+  'The Photo Studio Mystery',
+  'Far Side of the Sea',
+  'Butterfly in a Cocoon',
+  'One Coin Short',
+  'The Waves Wrangler',
+  'Love Bakery',
+  'Lycan Sanctuary',
+  'Lost in Thoughts',
+  'Permitted! Reloading...',
+  'Maze Guess',
+  'Silent Sandtable',
+  'Gray Zone Exploration',
+  'Returning Commander',
+  'Theater',
+  'Protocol Assimilation',
+  'Battle Voice Extras',
+];
+
+const TOKAREV_MEMOIR_FILES = [
+  'memoir/6_1.txt', 'memoir/6_2.txt', 'memoir/6_3.txt', 'memoir/6_4.txt',
+];
+const ZONGZI_DUPLICATE_ROOTS = new Set([
+  '13_1.txt', '13_2.txt', '13_3.txt', '13_4.txt',
+  '66_1.txt', '66_2.txt', '66_3.txt', '66_4.txt',
+]);
+// Battle voice fragments that the upstream mirror dumped into the bucket.
+// Only one line/sequence each; they have no branch or narrative edges.
+// Order here is editorial (Past -> Now -> Future, then the "Last" cues);
+// the whole set is kept as one archival multi-file node.
+const BATTLE_VOICE_FILES = [
+  'battleavg/-suke-huanhu.txt',
+  'battleavg/-lunasia-past.txt',
+  'battleavg/-lunasia-now.txt',
+  'battleavg/-lunasia-future.txt',
+  'battleavg/-lunasia-lastbegin.txt',
+  'battleavg/-lunasia-lastbattle.txt',
+  'battleavg/-lunasia-lastace.txt',
+  'battleavg/-lunasia-lastgain.txt',
+  'battleavg/-lunasia-last.txt',
+];
+// Love Bakery: the upstream catalog packed every "-50-3-*" White Day
+// "Giving Chocolates" vignette into the White Celebration story. The
+// interpreter pairs each vignette with the matching Doll's side episode
+// (EP1..EP10), and keeps Persica's 30-paragraph coffee visit as its own final
+// episode (EP11). -50-3-1 ("Wrong chocolate") genuinely belongs to White
+// Celebration and stays there.
+const CHOCOLATE_PAIRS: Record<string, string> = {
+  '-50-3-2.txt': '-50-2-1.txt',
+  '-50-3-3.txt': '-50-2-2.txt',
+  '-50-3-4.txt': '-50-2-3.txt',
+  '-50-3-5.txt': '-50-2-4.txt',
+  '-50-3-6.txt': '-50-2-5.txt',
+  '-50-3-7.txt': '-50-2-6.txt',
+  '-50-3-8.txt': '-50-2-7.txt',
+  '-50-3-9.txt': '-50-2-8.txt',
+  '-50-3-10.txt': '-50-2-9.txt',
+  '-50-3-11.txt': '-50-2-10.txt',
+};
+const PERSICA_CHOCOLATE_FILE = '-50-3-12.txt';
 const DREAM_FILES = [
   '-77-a-34.txt', '-77-a-36.txt', '-77-a-38.txt', '-77-a-40.txt', '-77-a-42.txt',
 ];
@@ -406,17 +501,24 @@ const EXTRA_PLACEMENTS: Record<string, Record<string, ExtraPlacement>> = {
   },
 };
 
-// Chapters without an interpreter group whose catalog order is only a bucket
-// listing. Each lane below is a self-contained sequence.
+// Catalog-only side/feature books. Each lane is one self-contained sequence;
+// the membership lists stay in primary-file space because short scenes have
+// already been folded into their host by the time lanes are built.
 const CATALOG_LANES: Record<string, string[][]> = {
-  'event::Uncategorized': [
-    ['13_1.txt', '13_2.txt', '13_3.txt', '13_4.txt'],
-    ['66_1.txt', '66_2.txt', '66_3.txt', '66_4.txt'],
+  'event::Gray Zone Exploration': [
     ['dailyeventstep2-02.txt', 'dailyeventstep3-01.txt'],
-    ['memoir/6_1.txt', 'memoir/6_2.txt', 'memoir/6_3.txt', 'memoir/6_4.txt'],
+  ],
+  'event::Returning Commander': [
     ['returnplayer/1.txt', 'returnplayer/2.txt', 'returnplayer/4.txt'],
+  ],
+  'event::Theater': [
     ['theater/theaterguide.txt'],
+  ],
+  'event::Protocol Assimilation': [
     ['tutorials/step1-02.txt', 'tutorials/step2-01.txt', 'tutorials/step3-01.txt'],
+  ],
+  'event::Battle Voice Extras': [
+    [BATTLE_VOICE_FILES[0]],
   ],
 };
 
@@ -554,7 +656,186 @@ function main() {
     }
   }
 
+  // One-time, idempotent migration of the old upstream "Uncategorized"
+  // bucket plus the event display-name cleanup. Running it again on the
+  // generated catalog is a no-op apart from the stable archive ordering.
+  function applyEventCatalogStructure(): void {
+    chapters.event.forEach((chapter) => {
+      const target = chapter;
+      // CN's archive prefixes seasonal campaigns with a calendar grouping
+      // ("C.E. 2019/2020/2021 ..."), including at least one wrong year for the
+      // EN release. Elmo/IOP display the plain campaign title.
+      target.name = target.name.replace(/^C\.E\.\s+\d{4}\s+/, '').trim();
+    });
+
+    const bucketIndex = chapters.event.findIndex((chapter) => (
+      chapter.name === UNCATEGORIZED_EVENT
+    ));
+    if (bucketIndex >= 0) {
+      const bucket = chapters.event[bucketIndex];
+      const remaining = [...bucket.stories];
+      const takeByPrimary = (file: string): Story => {
+        const index = remaining.findIndex((story) => primaryFile(story) === file);
+        if (index < 0) {
+          throw new Error(`Uncategorized migration: missing story ${file}`);
+        }
+        const [story] = remaining.splice(index, 1);
+        return story;
+      };
+
+      // Earlier short-scene collapse had appended these tiny battle scenes
+      // to whichever story preceded them in the flat directory listing
+      // (66_4, the last zongzi duplicate). Detach them first.
+      const battleVoiceFound = new Set<string>();
+      remaining.forEach((story) => {
+        const target = story;
+        target.files = target.files.filter((file) => {
+          const key = typeof file === 'string' ? file : file[0];
+          if (!BATTLE_VOICE_FILES.includes(key)) {
+            return true;
+          }
+          battleVoiceFound.add(key);
+          return false;
+        });
+      });
+
+      const tokarevStories = TOKAREV_MEMOIR_FILES.map((file) => {
+        const story = takeByPrimary(file);
+        if (!story.description) {
+          story.description = 'Tokarev Neural Upgrade';
+        }
+        return story;
+      });
+      const dailyStories = [
+        takeByPrimary('dailyeventstep2-02.txt'),
+        takeByPrimary('dailyeventstep3-01.txt'),
+      ];
+      const returningStories = [
+        takeByPrimary('returnplayer/1.txt'),
+        takeByPrimary('returnplayer/2.txt'),
+        takeByPrimary('returnplayer/4.txt'),
+      ];
+      const theaterStories = [takeByPrimary('theater/theaterguide.txt')];
+      const tutorialStories = [
+        takeByPrimary('tutorials/step1-02.txt'),
+        takeByPrimary('tutorials/step2-01.txt'),
+        takeByPrimary('tutorials/step3-01.txt'),
+      ];
+
+      const missingBattleVoices = BATTLE_VOICE_FILES.filter((file) => (
+        !battleVoiceFound.has(file)
+      ));
+      if (missingBattleVoices.length > 0) {
+        throw new Error(
+          `Uncategorized migration: missing battle voice files ${missingBattleVoices.join(', ')}`,
+        );
+      }
+
+      // Everything left must be one of the byte-identical root copies of a
+      // Neural Upgrade memoir already owned by memoir/13_* or memoir/66_*.
+      const unexpected = remaining.filter((story) => (
+        !ZONGZI_DUPLICATE_ROOTS.has(primaryFile(story)) || filesOf(story).length !== 1
+      ));
+      if (unexpected.length > 0) {
+        throw new Error(
+          `Uncategorized migration: unhandled stories ${unexpected
+            .map((story) => primaryFile(story)).join(', ')}`,
+        );
+      }
+      bucket.stories = [];
+
+      const addEventChapter = (name: string, stories: Story[]) => {
+        if (chapters.event.some((chapter) => chapter.name === name)) {
+          throw new Error(`Event migration: chapter already exists: ${name}`);
+        }
+        chapters.event.push({ name, description: '', stories });
+      };
+
+      if (chapters.upgrading.some((chapter) => chapter.name === 'Tokarev')) {
+        throw new Error('Event migration: upgrading Tokarev already exists');
+      }
+      const tokarev: Chapter = { name: 'Tokarev', description: '', stories: tokarevStories };
+      // Official memoir order follows the interpreter's MOD 3 episode order:
+      // Tokarev sits between M1895 and Stechkin.
+      let insertAt = chapters.upgrading.findIndex((chapter) => chapter.name === 'Stechkin');
+      if (insertAt < 0) {
+        insertAt = chapters.upgrading.length;
+      }
+      chapters.upgrading.splice(insertAt, 0, tokarev);
+
+      addEventChapter('Gray Zone Exploration', dailyStories);
+      addEventChapter('Returning Commander', returningStories);
+      addEventChapter('Theater', theaterStories);
+      addEventChapter('Protocol Assimilation', tutorialStories);
+      addEventChapter('Battle Voice Extras', [{
+        name: 'Battle Voice Extras',
+        description: 'In-character battle voice fragments kept together without a narrative reading order.',
+        files: [...BATTLE_VOICE_FILES],
+      }]);
+      chapters.event.splice(bucketIndex, 1);
+    }
+
+    const rank = new Map(EVENT_ORDER.map((name, index) => [name, index]));
+    chapters.event = chapters.event
+      .map((chapter, index) => ({ chapter, index }))
+      .sort((left, right) => (
+        (rank.get(left.chapter.name) ?? EVENT_ORDER.length)
+        - (rank.get(right.chapter.name) ?? EVENT_ORDER.length)
+        || left.index - right.index
+      ))
+      .map(({ chapter }) => chapter);
+  }
+
+  // Rehome Love Bakery's paired White Day vignettes (idempotent: after the
+  // first rebuild White Celebration no longer carries them).
+  function applyLoveBakeryStructure(): void {
+    const loveBakery = chapters.event.find((chapter) => chapter.name === 'Love Bakery');
+    if (!loveBakery) return;
+    const whiteCelebration = loveBakery.stories.find((story) => (
+      primaryFile(story) === '-50-1-4.txt'
+    ));
+    if (!whiteCelebration) return;
+    const moveTo: { target: Story; file: string | string[] }[] = [];
+    let persica: string | string[] | undefined;
+    const targetStory = whiteCelebration;
+    targetStory.files = targetStory.files.filter((file) => {
+      const key = typeof file === 'string' ? file : file[0];
+      const pairedPrimary = CHOCOLATE_PAIRS[key];
+      if (pairedPrimary) {
+        const target = loveBakery.stories.find((story) => (
+          primaryFile(story) === pairedPrimary
+        ));
+        if (!target) {
+          throw new Error(`Love Bakery vignette ${key} has no host ${pairedPrimary}`);
+        }
+        moveTo.push({ target, file });
+        return false;
+      }
+      if (key === PERSICA_CHOCOLATE_FILE) {
+        persica = file;
+        return false;
+      }
+      return true;
+    });
+    moveTo.forEach(({ target, file }) => {
+      const key = typeof file === 'string' ? file : file[0];
+      if (!filesOf(target).includes(key)) {
+        target.files.push(file);
+      }
+    });
+    if (persica !== undefined
+      && !loveBakery.stories.some((story) => primaryFile(story) === PERSICA_CHOCOLATE_FILE)) {
+      loveBakery.stories.push({
+        name: 'Persica',
+        description: '',
+        files: [persica],
+      });
+    }
+  }
+
   applyCatalogStructure();
+  applyEventCatalogStructure();
+  applyLoveBakeryStructure();
 
   let mirrorTitlesApplied = 0;
   let ordinalTitlesChanged = 0;
