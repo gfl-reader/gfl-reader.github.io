@@ -112,6 +112,140 @@ const RENAMED_CHAPTERS: Record<string, {
   },
 };
 
+// Audited gameplay-only stages: rules, ranking/score explanations, combat
+// tutorials without a story scene, resource notifications and stage-clear
+// reward messages. Anything with character dialogue or narrative flavour is
+// kept (see docs/storyline-map-audit.md for the full audit record).
+const REMOVED_STORIES = new Set([
+  // EP. 11.75 Shattered Connexion (combat warnings/tutorials without story)
+  '-33-51-4-point13117.txt', '-33-52-4-point13142.txt', '-33-62-4-point13467.txt',
+  '-33-x1-4-point.txt', '-33-x2-4-point.txt', '-33-x3-4-point.txt',
+  'battleavg/-33-44-1first.txt',
+  // EP. 12.5 Polarized Light (scoring/ranking tips and HOC warnings)
+  '-36-3-12-point90429.txt', '-36-3-14-point90521.txt', '-36-3-16-point90564.txt',
+  '-36-3-38-point90883.txt', '-36-3-30-point90663.txt', '-36-ext-point70301.txt',
+  '-36-ext-point90935.txt',
+  // EP. 13.25 Dual Randomness: 41 Specoalbattletips is kept (J/Angelia/Morridow scene).
+  // EP. 13.5 Mirror Stage
+  '-44-ext-01.txt', '-44-ext-02.txt', // ranking-map scoring rules
+  '-44-ext-03.txt', '-44-ext-04.txt', // Operation Mistbuster zone instructions
+  '-44-l-c-1-3h.txt', '-44-l-c-4-4_w.txt', // map hint / failure message
+  '-44-l-c-1-4.txt', // map marker secret popup, no story
+  '-44-l-c-d24-3-1.txt', '-44-l-c-d24-3-2.txt', '-44-l-c-di4-3.txt', // decryption progress popups
+  '-44-t1-2-ex.txt', '-44-t2-1-ex.txt', '-44-t4-1-ex.txt', '-44-t4-2-ex.txt',
+  '-44-t4-3-ex.txt', '-44-t4-4-ex.txt', '-44-t4-5-ex.txt', '-44-t2-3-ex .txt',
+  // EP. 13.75 Poincaré Recurrence
+  '-48-ext-01.txt', '-48-ext-4-1.txt', '-48-ext-4-3.txt', '-48-ext-4-4.txt',
+  '-48-ext-5-2-2.txt', '-48-ext-5-2-3.txt', '-48-ext-5-2-4.txt', '-48-ext-5-2.txt',
+  '-48-ext-5-3-2.txt', '-48-ext-5-3.txt', '-48-ext-5-4.txt', '-48-ext-6-1-2.txt',
+  '-48-ext-6-1.txt', '-48-ext-6-2.txt', '-48-ext-6-3-2.txt', '-48-ext-6-3.txt',
+  '-48-ext-6-4-2.txt', '-48-ext-6-4.txt', '-48-fixguide.txt',
+  // EP. 13.8 Fixed Point
+  '-51-ext-1-2.txt', '-51-ext-2-1.txt', '-51-ext-2-2-2.txt', '-51-ext-2-2.txt',
+  '-51-ext-2-3.txt', '-51-ext-3-1.txt', '-51-ext-3-2.txt', '-51-ext-3-3.txt',
+  '-51-ext-3-3-2.txt', '-51-ext-3-4.txt', '-51-rabbit-tip1.txt',
+  'battleavg/-51-4-1-spetip.txt',
+  '-51-4-1-env.txt', '-51-4-1-success.txt', '-51-4-3-env.txt', '-51-4-3-epup.txt',
+  '-51-4-5-env1.txt', '-51-4-5-env2.txt', '-51-4-5-env3.txt', '-51-4-5-env4.txt',
+  '-51-4-5-env5.txt', '-51-4-5-env6.txt', '-51-4-5-env7.txt',
+  '-51-4-5-2env1.txt', '-51-4-5-2env2.txt', '-51-4-5-2env3.txt', '-51-4-5-2env4.txt',
+  '-51-4-5-2env5.txt', '-51-4-5-2env6.txt', '-51-4-5-2env7.txt', '-51-4-5-2env8.txt',
+  '-51-4-5-2env9.txt', '-51-5-1.txt', '-51-5-2.txt',
+  // EP. 13.9 Longitudinal Strain
+  '-54-0-1.txt', '-54-0-2.txt', '-54-ext-a3-3.txt', '-54-ext-a4.txt',
+  '-54-ext-b1.txt', '-54-ext-c5.txt', '-54-alltip_ar18_2.txt',
+  '-54-ext-b3-1.txt', '-54-ext-b3-2.txt', '-54-ext-b3-3.txt', '-54-ext-b3-4.txt',
+  // EP. 14 Slow Shock
+  '-58-ex-final.txt', '-58-ux-final.txt', '-58-bmp-guide.txt',
+  '-58-ext-09-1.txt', '-58-ext-09-2.txt', '-58-ext-09-3.txt', '-58-ext-11-1.txt',
+  '-58-ext-34-1.txt', '-58-ext-38-1.txt', '-58-ext-38-2.txt', '-58-ext-40-1.txt',
+  '-58-ext-42-1.txt', '-58-ext-47-1.txt', '-58-ext-48-1.txt', '-58-f7-ext1.txt',
+  // EP. 13.95 Eclipses & Saros
+  '-56-l3t-1.txt', '-56-l3t-2.txt', '-56-l4s-1.txt', '-56-l4s-2.txt',
+  '-56-l4s-3.txt', '-56-l4t-1.txt',
+  // EP. 15.1 / 15.3 / 15.4 / 15.5 / 15.6 / 15.7 / 15.8 / 15.9
+  '-68-ext-1.txt', '-70-ext-2-1.txt', '-70-ext-4-1.txt', '-70-ext-5-1.txt',
+  '-71-15-ext.txt', '-71-22-ext-1.txt', '-71-22-ext-2.txt', '-71-22-ext-3.txt',
+  '-72-ext-1-1.txt', '-74-ext-01.txt', '-74-ext-2-1.txt', '-74-ext-2-2.txt',
+  '-74-ext-2-3.txt', '-74-ext-2-4.txt', '-75-ext-01.txt', '-75-ext-03.txt',
+  '-76-ext-01.txt', '-76-ext-03.txt', '-76-ext-05.txt', '-77-ext-01.txt',
+  // Event: Uncategorized gameplay/tutorial/status files
+  'battleavg/-scar-tips.txt', 'battleavg/-slg-specialbattletips.txt',
+  'battleavg/-slg-specialbattletips1-2.txt', 'battleavg/-slg-specialbattletips1.txt',
+  'battleavg/-slg-specialbattletips2.txt', 'battleavg/-slg-specialbattletips3.txt',
+  'battleavg/-y-px4boss.txt', 'battleavg/-yurine-boss.txt',
+  'battleavg/vehicle_tank_tip1.txt', 'battleavg/vehicle_tank_tip2.txt',
+  'battleavg/vehicle_warjack_tip1.txt',
+  'daily_bonus_tips1.txt', 'daily_bonus_tips2.txt', 'daily_bonus_tips3.txt',
+  'dailybonusguide-01.txt', 'dailybonusguide-02.txt', 'depguide-01.txt',
+  'zlsr_leveltip1.txt', 'zlsr_leveltip2.txt', 'zlsr_leveltip3.txt',
+  // Event: Lost in Thoughts blending tutorial/messages
+  '-61-ext-1.txt', '-61-ext-11444.txt', '-61-ext-2.txt', '-61-ext-a1.txt',
+  '-61-ext-a2.txt', '-61-ext-a2h.txt', '-61-ext-a3.txt', '-61-ext-b1.txt',
+  '-61-ext-b1h.txt', '-61-ext-b2.txt', '-61-ext-b3.txt', '-61-ext-c1.txt',
+  '-61-ext-guide.txt',
+  // Colab: minigame instructions without a story scene
+  'battleavg/-43-specialbattletips.txt', '-43-t0-ex.txt', '-43-t2-ex.txt',
+  '-46-mn-t1.txt', '-46-mn-t2.txt', '-46-mn-t3.txt',
+  'battleavg/-46-mn-t1.txt', 'battleavg/-46-mn-t2.txt', 'battleavg/-46-mn-t3.txt',
+  '-73-ext-1.txt', '-73-guide-special1.txt', '-73-guide-special2.txt',
+  '-73-guide-special3.txt', '-73-guide-special4.txt',
+]);
+// Kept intentionally even though the filename looks like a tip/tutorial:
+// -41-specoalbattletips has a J/Angelia/Morridow scene; -36-5-ex plus
+// battleavg/-36-specialbattletips has M4A1's speech; -31/-32 specialbattletips
+// have character dialogue; -51-4-2-tip/-51-4-5-tip1 are story scenes.
+
+// Pure gameplay hint/status files bundled inside otherwise narrative stories.
+// They are pruned from the story's files array, leaving the story intact.
+const REMOVED_FILES = new Set([
+  '9-2-4n-point12571.txt',
+  '12-1-4-point90005.txt', '12-1-4-point90009.txt', '12-2-4-point90087.txt',
+  '12-1-1e-point90271.txt', '12-1-1e-point90278.txt',
+  '13-ext13-1-point91126.txt', '13-ext13-3e-point91432.txt',
+  '13-ext13-3-point91264.txt', '13-ext13-5-point91320.txt',
+  '13-ext13-6-point91347.txt', '13-ext13-1e-point91358.txt',
+  '-41-3-4-ex99point92495.txt',
+  '-44-l-c-1-1.txt',
+  '-32-ext-2-1-point94524.txt', '-32-ext-4-1.txt', '-32-ext-6-1.txt',
+  'battleavg/-52-dxg.txt',
+]);
+
+// Chinese-only later chapters translated from the Chinese mirror catalog.
+// Files absent from the mirror (15.9 extras) keep their cleaned fallback.
+const MIRROR_TITLES: Record<string, string> = {
+  '-76-a-2.txt': 'Ashen Paradise',
+  '-76-a-4.txt': "The Devil's First Birth",
+  '-76-a-6.txt': 'Truth',
+  '-76-a-8.txt': 'Echo of the Goddess',
+  '-76-a-10.txt': 'Honors',
+  '-76-a-12.txt': 'Blood-Stained Venus',
+  '-76-a-14.txt': 'King vs. King',
+  '-76-a-16.txt': 'Reichenbach Symphony I',
+  '-76-a-18.txt': 'Reichenbach Symphony II',
+  '-76-a-20.txt': 'The Chess Player',
+  '-77-a-2.txt': 'The Lights in the Sky Are All Stars',
+  '-77-a-4.txt': 'New World',
+  '-77-a-6.txt': 'Beyond the Endless Dark',
+  '-77-a-8.txt': 'Prologue to the Beginning and the End',
+  '-77-a-10.txt': 'THE REAL FOLKBLUES (Part 1)',
+  '-77-a-12.txt': 'THE REAL FOLKBLUES (Part 2)',
+  '-77-a-14.txt': 'Phantoms of Youth',
+  '-77-a-16.txt': 'The Arrival of the Promised Day',
+  '-77-a-18.txt': 'My Best Friend',
+  '-77-a-20.txt': 'The Challengers',
+  '-77-a-22.txt': 'Eclipse',
+  '-77-a-24.txt': 'Hellfire',
+  '-77-a-26.txt': 'Awakening',
+  '-77-a-28.txt': 'Initialization',
+  '-77-a-30.txt': 'A Gentle Goodbye',
+  '-77-a-32.txt': 'From the New World',
+  '-77-a-34.txt': 'The End of the Dream',
+  '-77-a-44.txt': "Journey's End",
+  '-77-a-46.txt': 'A Perfect World',
+  '-77-a-48.txt': 'Re;',
+};
+
 const norm = (file: string) => file.replace(/\\/g, '/').toLowerCase();
 const chapterId = (type: ChapterType, name: string) => `${type}::${name}`;
 const filesOf = (story: Story) => story.files.map((file) => (
@@ -121,6 +255,64 @@ const filesOf = (story: Story) => story.files.map((file) => (
 function main() {
   const chapters = JSON.parse(fs.readFileSync(chapterPath, 'utf8')) as Chapters;
   const db = JSON.parse(fs.readFileSync(databasePath, 'utf8')) as InterpDb;
+  const originalFiles = new Set<string>();
+  chapterTypes.forEach((type) => {
+    (chapters[type] ?? []).forEach((chapter) => {
+      chapter.stories.forEach((story) => filesOf(story).forEach((file) => originalFiles.add(file)));
+    });
+  });
+
+  function stripOrdinalPrefix(title: string, type: ChapterType, chapterName: string): string {
+    let result = title
+      .replace(/^\s*\d+\s*[-–—]\s+/, '')
+      .replace(/^\s*\d+-(?:α|β|γ)\d+\s+/u, '')
+      .replace(/^\s*\d+-[A-Za-z]\d+\s+/, '');
+    if (type === 'main' && chapterName.includes('13.9')) {
+      const rest = result.replace(/^\s*\d+\s+/, '');
+      if (rest !== result && /^[A-Za-z0-9]/.test(rest) && !/^[A-Z]\s/.test(rest)) {
+        result = rest;
+      }
+    }
+    return result.trim() || title;
+  }
+
+  let mirrorTitlesApplied = 0;
+  let ordinalTitlesChanged = 0;
+  let storiesRemoved = 0;
+  let secondaryFilesRemoved = 0;
+  chapterTypes.forEach((type) => {
+    const list = chapters[type] ?? [];
+    list.forEach((chapter) => {
+      const targetChapter = chapter;
+      targetChapter.stories = targetChapter.stories.filter((story) => {
+        const files = filesOf(story);
+        if (files.length === 0 || REMOVED_STORIES.has(files[0])) {
+          storiesRemoved += 1;
+          return false;
+        }
+        return true;
+      });
+      targetChapter.stories.forEach((story) => {
+        const targetStory = story;
+        const before = targetStory.files.length;
+        targetStory.files = targetStory.files.filter((file) => {
+          const key = typeof file === 'string' ? file : file[0];
+          return !REMOVED_FILES.has(key);
+        });
+        secondaryFilesRemoved += before - targetStory.files.length;
+        const primary = filesOf(targetStory)[0];
+        if (MIRROR_TITLES[primary] && targetStory.name !== MIRROR_TITLES[primary]) {
+          targetStory.name = MIRROR_TITLES[primary];
+          mirrorTitlesApplied += 1;
+        }
+        const cleaned = stripOrdinalPrefix(targetStory.name, type, targetChapter.name);
+        if (cleaned !== targetStory.name) {
+          targetStory.name = cleaned;
+          ordinalTitlesChanged += 1;
+        }
+      });
+    });
+  });
 
   const occurrences = new Map<string, Occurrence[]>();
   Object.entries(db.story).forEach(([grp, groups]) => {
@@ -451,12 +643,46 @@ function main() {
           return entries.map((entry) => entry.key);
         });
       } else {
-        flows = [...flowByEpisode.entries()]
+        const orderedFlows = [...flowByEpisode.entries()]
           .sort((a, b) => a[0] - b[0])
-          .map(([, list]) => list
-            .sort((a, b) => a.sort - b.sort || a.index - b.index)
-            .map((entry) => entry.key))
-          .filter((flow) => flow.length > 0);
+          .map(([episodeIndex, list]) => ({
+            episodeIndex,
+            keys: list
+              .sort((a, b) => a.sort - b.sort || a.index - b.index)
+              .map((entry) => entry.key),
+          }))
+          .filter((flow) => flow.keys.length > 0);
+        // Persistent perspective markers in the interpreter's episode names:
+        // "C. Side I" / "A. Side I" (Dual Randomness) and "Episode 1A" /
+        // "Episode 1B" (Mirror Stage). Interpreter notes say these are
+        // concurrent perspectives, so keep each perspective as one lane
+        // instead of leaving every episode as its own isolated lane.
+        const sideKey = (name: string) => {
+          const side = /^([A-Z])\. Side\b/.exec(name);
+          if (side) return side[1];
+          const episode = /^Episode \d+([A-Z])\b/.exec(name);
+          return episode ? episode[1] : undefined;
+        };
+        const withSides = orderedFlows.map((flow) => ({
+          ...flow,
+          side: sideKey(primaryGroup!.episodes[flow.episodeIndex].name),
+        }));
+        const sideCount = new Set(withSides.map((flow) => flow.side).filter(Boolean)).size;
+        if (sideCount >= 2) {
+          const laneBySide = new Map<string, string[]>();
+          withSides.forEach((flow) => {
+            if (!flow.side) return;
+            const lane = laneBySide.get(flow.side) ?? [];
+            lane.push(...flow.keys);
+            laneBySide.set(flow.side, lane);
+          });
+          flows = [
+            ...laneBySide.values(),
+            ...withSides.filter((flow) => !flow.side).map((flow) => flow.keys),
+          ];
+        } else {
+          flows = orderedFlows.map((flow) => flow.keys);
+        }
       }
 
       // Merge singleton episode flows into a neighbouring flow so no chapter
@@ -515,6 +741,17 @@ function main() {
         edges.push({ source: flow[i], target: flow[i + 1] });
       }
     });
+    // Interpreter episodes are listed in curated reading order. Connect each
+    // generated lane to the next lane in that order so the map is a connected
+    // reading path rather than a stack of unrelated components. Hand-authored
+    // maps keep their original game-flow edges and are not changed here.
+    for (let i = 0; i + 1 < flows.length; i += 1) {
+      const bridgeSource = flows[i][flows[i].length - 1];
+      const target = flows[i + 1][0];
+      if (bridgeSource && target && bridgeSource !== target) {
+        edges.push({ source: bridgeSource, target });
+      }
+    }
     const groups = flows.map((flow) => [flow[0]]);
     return {
       map: {
@@ -582,6 +819,26 @@ function main() {
   fs.writeFileSync(chapterPath, serialized);
   fs.writeFileSync(publicChapterPath, serialized);
 
+  const referenced = new Set<string>();
+  chapterTypes.forEach((type) => {
+    (chapters[type] ?? []).forEach((chapter) => {
+      chapter.stories.forEach((story) => filesOf(story).forEach((file) => referenced.add(file)));
+    });
+  });
+  const storiesDir = path.join(root, 'public/stories');
+  let filesDeleted = 0;
+  originalFiles.forEach((file) => {
+    if (referenced.has(file)) return;
+    const target = path.resolve(storiesDir, file);
+    if (!target.startsWith(path.resolve(storiesDir) + path.sep)) {
+      throw new Error(`refusing to delete outside stories directory: ${file}`);
+    }
+    if (fs.existsSync(target)) {
+      fs.unlinkSync(target);
+      filesDeleted += 1;
+    }
+  });
+
   const generatedCount = Object.keys(generated).length;
   // eslint-disable-next-line no-console
   console.log(JSON.stringify({
@@ -591,6 +848,11 @@ function main() {
     byType: stats.byType,
     titleChanges: stats.titleChanges,
     rawRemainingBefore: stats.rawNames,
+    mirrorTitlesApplied,
+    ordinalTitlesChanged,
+    storiesRemoved,
+    secondaryFilesRemoved,
+    filesDeleted,
   }, null, 2));
 }
 
