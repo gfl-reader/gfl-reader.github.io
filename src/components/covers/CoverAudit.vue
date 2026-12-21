@@ -12,6 +12,7 @@ import {
   type CoverCrop,
 } from '../../story/covers';
 import { chapterCardKicker, chapterCardTitle } from '../../story/display';
+import CHAPTER_TYPE_LABELS from '../simulator/chapterLabels';
 
 interface Candidate {
   url: string;
@@ -168,7 +169,7 @@ function resetAll() {
 }
 
 function chapterTypeLabel(type: ChapterType) {
-  return type;
+  return CHAPTER_TYPE_LABELS[type];
 }
 
 const exportJson = computed(() => JSON.stringify({
