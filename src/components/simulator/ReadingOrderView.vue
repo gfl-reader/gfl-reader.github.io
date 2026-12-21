@@ -24,7 +24,6 @@ import type { StorySection } from './chapterLabels';
 const props = defineProps<{
   activeTab: StorySection,
 }>();
-const isDev = import.meta.env.DEV;
 const {
   canPrompt, ios, standalone, dismissed, installed, install, dismiss,
 } = useInstallPrompt();
@@ -319,7 +318,7 @@ function resume() {
               target="_blank" rel="noopener">Forum thread (CN)</a>
             <a href="https://nga.178.com/read.php?tid=37662006&rand=406"
               target="_blank" rel="noopener">NGA reading guide (CN)</a>
-            <a v-if="isDev" href="/covers.html" target="_blank" rel="noopener">Cover audit</a>
+            <a href="./covers.html" target="_blank" rel="noopener">Cover audit &amp; editor</a>
           </p>
         </section>
       </main>
