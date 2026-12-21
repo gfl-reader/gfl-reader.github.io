@@ -322,16 +322,18 @@ function resume() {
           </div>
         </div>
         <div class="topbar-actions">
-          <span class="home-store-label">Play the game on:</span>
-          <a class="home-data-button home-store-link"
-            href="https://store.steampowered.com/app/3887700/Girls_Frontline/"
-            target="_blank" rel="noopener" title="Girls' Frontline on Steam">Steam</a>
-          <a class="home-data-button home-store-link"
-            href="https://play.google.com/store/apps/details?id=com.sunborn.girlsfrontline.en"
-            target="_blank" rel="noopener" title="Girls' Frontline on Google Play">Google Play</a>
-          <a class="home-data-button home-store-link"
-            href="https://apps.apple.com/us/app/girls-frontline/id1313126006"
-            target="_blank" rel="noopener" title="Girls' Frontline on the App Store">App Store</a>
+          <div class="topbar-stores">
+            <span class="home-store-label">Play the game on:</span>
+            <a class="home-data-button home-store-link"
+              href="https://store.steampowered.com/app/3887700/Girls_Frontline/"
+              target="_blank" rel="noopener" title="Girls' Frontline on Steam">Steam</a>
+            <a class="home-data-button home-store-link"
+              href="https://play.google.com/store/apps/details?id=com.sunborn.girlsfrontline.en"
+              target="_blank" rel="noopener" title="Girls' Frontline on Google Play">Google Play</a>
+            <a class="home-data-button home-store-link"
+              href="https://apps.apple.com/us/app/girls-frontline/id1313126006"
+              target="_blank" rel="noopener" title="Girls' Frontline on the App Store">App Store</a>
+          </div>
           <button class="home-data-button" @click="exportData">Export data</button>
           <button class="home-data-button" @click="homeImportInput?.click()">Import data</button>
           <input ref="homeImportInput" class="home-file" type="file"
@@ -629,6 +631,14 @@ function resume() {
   gap: 0.6em;
   flex-wrap: wrap;
   justify-content: flex-end;
+}
+.topbar-stores {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-right: 1.1em;
 }
 .home-data-button {
   background: #ffffff0a;

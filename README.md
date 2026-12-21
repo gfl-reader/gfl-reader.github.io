@@ -1,6 +1,6 @@
 # GFL1 Reader
 
-A fan-made, installable Girls' Frontline story reader built on gfStory.
+A fan-made Girls' Frontline story reader built on [gfStory](https://github.com/gudzpoz/gfStory).
 
 ## How to build
 
@@ -142,68 +142,3 @@ The repository's Pages settings must use **GitHub Actions** as their source.
 The workflow needs no secrets: stories, images and audio are mirrored into
 `public/` (see [`ATTRIBUTION.md`](ATTRIBUTION.md) for where each part comes
 from), and the workflow verifies, builds and publishes `dist/`.
-
-## Reading experience
-
-- **Home page** (`index.html`) - a reading-order timeline for the four main
-  arcs (Sangvis Ferri, KCCO, Berlin, Frankfurt), followed by tabs for the main
-  story, minor events, collaborations, neural upgrades, Griffin memories,
-  anniversaries, letters and skin stories. It includes a `Last read` card and
-  a `Next chapter` shortcut, plus links to play the game on Steam, Google Play
-  and the App Store.
-- **Branch-aware reader** - Continuum Turbulence route choices follow the
-  branch graph; dead-end routes return to their choice, checkpoints preserve
-  the exact saved position, and the next-chapter prompt waits until every
-  branch in the chapter is complete.
-- **Reading progress** is stored on-device (IndexedDB with a synchronous
-  `localStorage` mirror and a persistent-storage request). Chapters show read
-  or in-progress markers and can be marked read/unread by hand. Reopening a
-  fully read chapter starts it fresh; reopening the last-read chapter resumes
-  from the saved line.
-- **Reader controls**: text speed, auto delay, master volume, English/Chinese
-  toggle, hide-text box, fullscreen, a resizable text box (drag the top or
-  right edge; double-click the top edge resets height), a compact chapter
-  timeline with read/unread previews, and a mobile landscape lock. Every
-  setting is saved locally and restored on reload.
-- **MOD and skin artwork** is aligned with per-sprite face anchors so every
-  character face sits consistently on its card; skin artwork is scaled from
-  its detected face size.
-- **Reading order and library** use consistent chapter/neural-upgrade labels,
-  show the franchise pairing on collaboration cards, and label Maze Guess and
-  Lost in Thoughts as `Minor Event - Backstory`.
-- **Backup and offline** - export/import JSON backups of progress and
-  settings, install as a PWA, and use previously opened stories and assets
-  offline.
-- **Share previews** - Open Graph and Twitter Card metadata plus a
-  `public/og-preview.png` social card are embedded in the home page head.
-
-## Continuous integration and tests
-
-- `pnpm type-check` - `vue-tsc`
-- `pnpm lint:check` - ESLint (use LF line endings)
-- `pnpm exec vitest run` - unit tests. Some suites (`gf-stories`, `gf-graph`)
-  need the full unpacked `public/stories` dataset, which is present in the
-  mirrored data.
-- `pnpm build-cover-candidates` - scans the mirrored stories and writes
-  `src/data/chapter-cover-candidates.json` (BG/CG candidates per chapter).
-- `pnpm build-mod-dolls` / `pnpm build-skin-covers` - regenerate sprite metrics
-  and skin cover data.
-
-## Choosing covers
-
-During development, open `/covers.html` (linked from the About section of the
-home page) to audit every chapter's cover. The page shows the current cover
-with X/Y/zoom crop sliders and all candidate images (CGs first, then the
-backgrounds most used by the chapter). For chapters without an official
-promotional cover, pick one of the candidates; for the rest adjust the crop.
-The page saves a draft in `localStorage` and exports JSON. Paste `choices`
-into `src/data/cover-choices.json` and `crops` into
-`src/data/cover-crops.json` to make them permanent. Promotional covers come
-from IOP Wiki (`src/data/iop-covers.json`, `public/covers/`).
-
-## Continuum Turbulence analysis
-
-`docs/continuum-turbulence-analysis.md` contains an evidence-backed audit of
-duplicated content in the English Continuum Turbulence scripts, route
-divergences, and recommendations for de-duplication and explicit choice boxes.
-
