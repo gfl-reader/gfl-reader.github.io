@@ -30,6 +30,10 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Generate cover data
+        run: |
+          pnpm build-covers
+          pnpm build-cover-candidates
       - name: Lint
         run: pnpm exec eslint . --ext .ts,.vue --ignore-path .gitignore
       - name: Type check
@@ -38,8 +42,6 @@ jobs:
         run: pnpm exec vitest run
       - name: Build site
         run: |
-          pnpm build-covers
-          pnpm build-cover-candidates
           pnpm build-index
           pnpm build
       - name: Upload Pages artifact
