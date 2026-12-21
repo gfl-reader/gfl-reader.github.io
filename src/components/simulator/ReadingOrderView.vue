@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  computed, nextTick, onMounted, onUnmounted, ref, watch,
+  computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch,
 } from 'vue';
 import { PlayCircleFilled } from '@vicons/material';
 
@@ -55,13 +55,21 @@ const TABS: { key: StorySection; label: string }[] = [
   { key: 'help', label: 'Letters' },
   { key: 'skin', label: 'Skins' },
 ];
-
 interface SkinsData { chapter: string; title: string; url: string }
 
 const activeTab = computed({
   get: () => props.activeTab,
   set: (tab: StorySection) => emit('update:activeTab', tab),
 });
+const COLLECTION_TABS: StorySection[] = [
+  'anniversary', 'anniversary3', 'anniversary4', 'anniversary5', 'help',
+];
+const expandedChapter = shallowRef<Chapter>();
+const isCollectionTab = computed(() => COLLECTION_TABS.includes(activeTab.value as StorySection));
+const expandedEntries = computed(() => (
+  expandedChapter.value ? navigation.entriesForChapter(expandedChapter.value) : []
+));
+watch(activeTab, () => { expandedChapter.value = undefined; });
 
 const skinCards = computed(() => {
   if (activeTab.value !== 'skin') {
@@ -219,6 +227,10 @@ function openEntry(entry: ResolvedReadingEntry) {
 }
 
 function openChapter(chapter: Chapter) {
+  if (isCollectionTab.value) {
+    expandedChapter.value = chapter;
+    return;
+  }
   if (resumeKey.value && resumeEntry.value?.chapter === chapter
     && resumeRecord.value?.status === 'reading') {
     emit('select', resumeKey.value);
@@ -534,6 +546,23 @@ function resume() {
           @toggle-read="toggleRead([skin.key])">
         </story-card>
       </div>
+      <div v-else-if="expandedChapter && isCollectionTab"
+        class="timeline side-timeline library-timeline">
+        <button class="collection-back" @click="expandedChapter = undefined">
+          &larr; {{ chapterCardTitle(expandedChapter, activeTab as ChapterType) }}
+        </button>
+        <story-card v-for="entry in expandedEntries" :key="entry.key"
+          variant="side"
+          :kicker="chapterCardTitle(expandedChapter, activeTab as ChapterType)"
+          :title="entry.story.name"
+          :percent="isStoryRead(entry.key) ? 100 : 0"
+          :read-count="isStoryRead(entry.key) ? 1 : 0"
+          :total="1"
+          :read="isStoryRead(entry.key)"
+          @open="emit('select', entry.key)"
+          @toggle-read="toggleRead([entry.key])">
+        </story-card>
+      </div>
       <div v-else class="timeline side-timeline library-timeline">
         <story-card v-for="chapter in libraryChapters" :key="chapter.name"
           :badge="chapterBadge(chapter)"
@@ -658,6 +687,23 @@ function resume() {
   color: #ffffff99;
   font-size: 0.76em;
   white-space: nowrap;
+}
+.collection-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin: 0 0 0.9em 0.2em;
+  padding: 0.35em 0.65em;
+  background: #ffffff0a;
+  color: #e8e8ea;
+  border: 1px solid #ffffff2a;
+  font-family: inherit;
+  font-size: 0.76em;
+  cursor: pointer;
+}
+.collection-back:hover {
+  border-color: #fdb300aa;
+  color: #fdb300;
 }
 .home-data-button:hover {
   border-color: #fdb300aa;
