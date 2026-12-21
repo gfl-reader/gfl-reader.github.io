@@ -204,7 +204,15 @@ export function markStoryFinished(key: string) {
 export function setStoriesRead(keys: string[], read: boolean) {
   keys.forEach((key) => {
     if (read) {
-      progress.stories[key] = { status: 'read', updatedAt: Date.now() };
+      const previous = progress.stories[key];
+      if (previous) {
+        // Marking a visited step read must not discard its saved position or
+        // choice checkpoint (route navigation does this for earlier steps).
+        previous.status = 'read';
+        previous.updatedAt = Date.now();
+      } else {
+        progress.stories[key] = { status: 'read', updatedAt: Date.now() };
+      }
     } else {
       delete progress.stories[key];
     }
@@ -270,7 +278,8 @@ export async function importProgress(json: string): Promise<boolean> {
       return false;
     }
     progress.stories = parsed.stories;
-    progress.lastStory = parsed.lastStory;
+    progress.lastStory = typeof parsed.lastStory === 'string' ? parsed.lastStory : undefined;
+    revision += 1;
     write();
     return true;
   } catch {

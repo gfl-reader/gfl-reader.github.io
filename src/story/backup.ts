@@ -1,5 +1,5 @@
 import { exportProgress, importProgress } from './progress';
-import { settings } from './settings';
+import { applyImportedSettings, settings } from './settings';
 
 /** Downloads a JSON backup containing reading progress and reader settings. */
 export function exportBackupData() {
@@ -30,21 +30,7 @@ export async function importBackupData(file: File): Promise<{ ok: boolean; messa
     if (!ok) {
       return { ok: false, message: 'That file is not a valid backup.' };
     }
-    if (data.settings && typeof data.settings === 'object') {
-      Object.assign(settings, data.settings);
-      if (!(settings.textSpeed >= 50 && settings.textSpeed <= 500)) {
-        settings.textSpeed = 100;
-      }
-      if (!(settings.autoDelay >= 0.2 && settings.autoDelay <= 4)) {
-        settings.autoDelay = 0.8;
-      }
-      if (!(settings.volume >= 0 && settings.volume <= 1)) {
-        settings.volume = 0.5;
-      }
-      if (settings.language !== 'en' && settings.language !== 'zh') {
-        settings.language = 'en';
-      }
-    }
+    applyImportedSettings(data.settings);
     return { ok: true, message: 'Data imported.' };
   } catch {
     return { ok: false, message: 'That file is not a valid backup.' };

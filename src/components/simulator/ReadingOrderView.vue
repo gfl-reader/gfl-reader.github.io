@@ -337,6 +337,16 @@ function resume() {
           </div>
         </div>
         <div class="topbar-actions">
+          <span class="home-store-label">Play the game on:</span>
+          <a class="home-data-button home-store-link"
+            href="https://store.steampowered.com/app/3887700/Girls_Frontline/"
+            target="_blank" rel="noopener" title="Girls' Frontline on Steam">Steam</a>
+          <a class="home-data-button home-store-link"
+            href="https://play.google.com/store/apps/details?id=com.sunborn.girlsfrontline.en"
+            target="_blank" rel="noopener" title="Girls' Frontline on Google Play">Google Play</a>
+          <a class="home-data-button home-store-link"
+            href="https://apps.apple.com/us/app/girls-frontline/id1313126006"
+            target="_blank" rel="noopener" title="Girls' Frontline on the App Store">App Store</a>
           <button class="home-data-button" @click="exportData">Export data</button>
           <button class="home-data-button" @click="homeImportInput?.click()">Import data</button>
           <input ref="homeImportInput" class="home-file" type="file"
@@ -643,6 +653,16 @@ function resume() {
   font-size: 0.76em;
   cursor: pointer;
 }
+.home-store-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.home-store-label {
+  color: #ffffff99;
+  font-size: 0.76em;
+  white-space: nowrap;
+}
 .home-data-button:hover {
   border-color: #fdb300aa;
   color: #fdb300;
@@ -860,7 +880,7 @@ function resume() {
   align-items: center;
   gap: 0.65rem;
   padding: 0.42rem 0.5rem 0.42rem 1rem;
-  border-radius: 999px;
+  border-radius: 0;
   border: 1px solid #fdb300b8;
   background: linear-gradient(135deg, #17140def, #0b0b0df2);
   color: #f4f4f5;
@@ -868,13 +888,12 @@ function resume() {
   font-size: 0.82rem;
   letter-spacing: 0.02em;
   cursor: pointer;
-  box-shadow: 0 6px 20px #000c, 0 0 0 1px #fdb30022 inset;
+  box-shadow: none;
   backdrop-filter: blur(6px);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 .next-unread-fab:hover {
   border-color: #fdb300;
-  box-shadow: 0 8px 24px #000e, 0 0 10px #fdb30033;
   transform: translateY(-2px);
 }
 .next-unread-arrow {
@@ -888,7 +907,7 @@ function resume() {
   color: #0b0b0d;
   font-size: 1rem;
   line-height: 1;
-  box-shadow: 0 2px 8px #fdb30055;
+  box-shadow: none;
 }
 .next-unread-arrow svg {
   width: 1em;
