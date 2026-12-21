@@ -197,7 +197,7 @@ window.exportChart = () => {
       <template #node-story="specialNodeProps">
         <story-node v-bind="specialNodeProps" />
       </template>
-      <mini-map zoomable pannable />
+      <mini-map zoomable pannable node-color="#fdb300" mask-color="#000000aa" />
     </vue-flow>
   </div>
 </template>
@@ -205,21 +205,35 @@ window.exportChart = () => {
 .story-chart {
   width: 100%;
   height: 70vh;
-
-  --vf-node-bg: none;
-  --vf-node-text: #fff;
+  background: #0b0b0d;
+  border: 1px solid #ffffff12;
+  --vf-node-bg: #101014;
+  --vf-node-text: #e8e8ea;
 }
-.story-chart:deep(.vue-flow__node-default) {
-  border: 3px solid white;
+.story-chart :deep(.vue-flow__edge-path) {
+  stroke: #fdb30088;
+  stroke-width: 1.5;
 }
-.story-chart:deep(.vue-flow__minimap) {
-  background-color: #999;
-  filter: invert(1);
+.story-chart :deep(.vue-flow__edge:hover .vue-flow__edge-path) {
+  stroke: #fdb300;
 }
-.story-chart:deep(.vue-flow__node.selectable) {
+.story-chart :deep(.vue-flow__node-default) {
+  border: 1px dashed #fdb30044;
+  background: #fdb30008;
+  border-radius: 3px;
+  color: #ffffff88;
+  font-size: 11px;
+}
+.story-chart :deep(.vue-flow__node.selectable) {
   cursor: pointer;
 }
-.story-chart:deep(svg rect[id^="group-"]) {
+.story-chart :deep(svg rect[id^="group-"]) {
   display: none;
+}
+.story-chart :deep(.vue-flow__minimap) {
+  background-color: #0b0b0d;
+}
+.story-chart :deep(.vue-flow__minimap-mask) {
+  fill: #fdb30011;
 }
 </style>

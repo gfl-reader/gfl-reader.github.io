@@ -28,11 +28,9 @@ const svg = computed(() => {
       return squareSvg;
   }
 });
-const color = computed(() => `#${(props.data.group ?? 0).toString(16).repeat(3)}`);
 </script>
 <template>
-  <div class="story-node" :class="`status-${data.status ?? 'unread'}`"
-    :style="{ backgroundColor: color }">
+  <div class="story-node" :class="`status-${data.status ?? 'unread'}`">
     <handle type="target" :position="Position.Left" />
     <n-icon size="20"><span v-html="svg"></span></n-icon>
     <span class="label">{{ data.label }}</span>
@@ -46,22 +44,42 @@ const color = computed(() => `#${(props.data.group ?? 0).toString(16).repeat(3)}
   display: flex;
   flex-direction: row;
   align-items: center;
+  gap: 6px;
+  min-width: 110px;
+  padding: 4px 8px;
+  background: #101014;
+  border: 1px solid #ffffff26;
+  border-radius: 2px;
+  color: #e8e8ea;
+  font-size: 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
-.story-node > * {
-  display: block;
-}
-.story-node > .label {
-  margin-left: 5px;
+.story-node:hover {
+  border-color: #fdb300;
+  box-shadow: 0 0 8px #fdb30033;
 }
 .story-node.status-read {
-  outline: 1px solid #63e2b7;
+  border-color: #63e2b766;
 }
 .story-node.status-reading {
-  outline: 1px solid #fdb300;
+  border-color: #fdb30099;
+}
+.story-node > .label {
+  margin-left: 2px;
+  white-space: nowrap;
 }
 .story-node > .status-mark {
-  margin-left: 4px;
-  font-size: 0.8em;
-  color: #111;
+  margin-left: auto;
+  color: #63e2b7;
+  font-size: 0.9em;
+}
+.story-node.status-reading > .status-mark {
+  color: #fdb300;
+}
+.story-node .vue-flow__handle {
+  width: 6px;
+  height: 6px;
+  background: #fdb300;
+  border: none;
 }
 </style>

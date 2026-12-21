@@ -230,6 +230,7 @@ watch(() => props.history, (history) => {
     </div>
     <div v-if="loading" class="loading-spinner" v-html="circleSvg" />
     <slot name="overlay"></slot>
+    <slot name="timeline"></slot>
   </div>
 </template>
 

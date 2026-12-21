@@ -17,6 +17,24 @@ const iopCovers = jsonIopCovers as Record<string, string>;
 export const savedCoverCrops = jsonCoverCrops as Record<string, CoverCrop>;
 export const savedCoverChoices = jsonCoverChoices as Record<string, string>;
 
+interface CoverDraft {
+  choices?: Record<string, string>;
+  crops?: Record<string, CoverCrop>;
+}
+
+/**
+ * Choices made on the cover audit page are kept in localStorage so they show
+ * up in the reader before they are exported and committed.
+ */
+function readAuditDraft(): CoverDraft {
+  try {
+    return JSON.parse(localStorage.getItem('cover-audit-draft') ?? '{}') as CoverDraft;
+  } catch {
+    return {};
+  }
+}
+const auditDraft = readAuditDraft();
+
 const coverModules = import.meta.glob('../assets/chapter-images.json', { eager: true });
 function readGeneratedCovers(): Record<string, string> {
   const first = Object.values(coverModules)[0] as
@@ -38,7 +56,8 @@ const generatedCovers = readGeneratedCovers();
  * otherwise the first background used by the chapter's stories.
  */
 export function coverForChapter(chapter: Chapter): string | undefined {
-  return savedCoverChoices[chapter.name]
+  return auditDraft.choices?.[chapter.name]
+    ?? savedCoverChoices[chapter.name]
     ?? iopCovers[chapter.name]
     ?? generatedCovers[chapter.name];
 }
@@ -48,7 +67,7 @@ export function coverForChapters(chapters: Chapter[]): string | undefined {
 }
 
 export function cropForChapter(chapter: Chapter): CoverCrop | undefined {
-  return savedCoverCrops[chapter.name];
+  return auditDraft.crops?.[chapter.name] ?? savedCoverCrops[chapter.name];
 }
 
 export function hasPromotionalCover(chapter: Chapter): boolean {

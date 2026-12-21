@@ -1,5 +1,7 @@
 import type { ChapterType } from '../../types/assets';
 
+export type StorySection = 'reading' | ChapterType;
+
 const CHAPTER_TYPE_LABELS: Record<ChapterType, string> = {
   main: 'Main Story',
   event: 'Minor Events',

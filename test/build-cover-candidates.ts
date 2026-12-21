@@ -11,7 +11,7 @@ import type { GfChaptersInfo } from '../src/types/assets';
 const STORIES_DIR = 'public/stories';
 const OUTPUT = 'src/data/chapter-cover-candidates.json';
 const MAX_FILES_PER_CHAPTER = 400;
-const MAX_CANDIDATES_PER_CHAPTER = 60;
+const MAX_CANDIDATES_PER_CHAPTER = 200;
 
 const chaptersPath = path.join(STORIES_DIR, 'chapters.json');
 if (!fs.existsSync(chaptersPath)) {

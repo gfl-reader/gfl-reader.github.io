@@ -68,8 +68,32 @@ watch([choices, crops], () => {
 }, { deep: true });
 
 const filter = ref('');
-const onlyMissing = ref(true);
+const onlyMissing = ref(false);
 const copied = ref(false);
+const remoteBase = ref(localStorage.getItem('cover-audit-remote-base') ?? '');
+watch(remoteBase, (value) => {
+  try {
+    localStorage.setItem('cover-audit-remote-base', value);
+  } catch {
+    // Convenience only.
+  }
+});
+
+/**
+ * Candidate paths are local ("/images/..."). During development the assets may
+ * live on a deployed site instead; the base is only used for display, the
+ * exported choice stays a local path.
+ */
+function displayUrl(url?: string): string | undefined {
+  if (!url) {
+    return undefined;
+  }
+  if (/^(https?:|blob:|data:)/i.test(url)) {
+    return url;
+  }
+  const base = remoteBase.value.trim().replace(/\/+$/, '');
+  return base === '' ? url : `${base}${url}`;
+}
 
 const allChapters = computed(() => CHAPTER_TYPE_ORDER.flatMap(
   (type) => (navigation.chapters[type] ?? []).map((chapter) => ({ type, chapter })),
@@ -173,6 +197,8 @@ function download() {
         <p>{{ rows.length }} chapters</p>
       </div>
       <input v-model="filter" class="audit-search" placeholder="Filter chapters" />
+      <input v-model="remoteBase" class="audit-search"
+        placeholder="Remote asset base (optional)" />
       <label class="audit-check">
         <input v-model="onlyMissing" type="checkbox" />
         Without promotional cover
@@ -212,10 +238,14 @@ function download() {
         <div class="audit-preview-wrap">
           <div class="audit-preview">
             <img v-if="effectiveCover(row.chapter)"
-              :src="effectiveCover(row.chapter)" :style="previewStyle(row.chapter)" />
+              :src="displayUrl(effectiveCover(row.chapter))"
+              :style="previewStyle(row.chapter)" />
             <div class="audit-preview-shade"></div>
             <div class="audit-preview-text">
-              <span>{{ chapterCardKicker(row.chapter, row.type) }}</span>
+              <span v-if="chapterCardKicker(row.chapter, row.type)
+                !== chapterCardTitle(row.chapter, row.type)">
+                {{ chapterCardKicker(row.chapter, row.type) }}
+              </span>
               <strong>{{ chapterCardTitle(row.chapter, row.type) }}</strong>
             </div>
           </div>
@@ -249,7 +279,7 @@ function download() {
             :key="candidate.url" class="audit-candidate"
             :class="{ selected: effectiveCover(row.chapter) === candidate.url }"
             :title="candidate.url" @click="selectCandidate(row.chapter, candidate.url)">
-            <img :src="candidate.url" loading="lazy" alt="" />
+            <img :src="displayUrl(candidate.url)" loading="lazy" alt="" />
             <span class="candidate-tag">
               {{ candidate.cg ? 'CG' : 'BG' }}
               <template v-if="candidate.count > 0">x{{ candidate.count }}</template>

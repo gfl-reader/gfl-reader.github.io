@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { PlayCircleFilled } from '@vicons/material';
 
 import type { Chapter, ChapterType } from '../../types/assets';
@@ -10,6 +10,7 @@ import {
 import {
   isStoryRead, progress, setStoriesRead, statsFor,
 } from '../../story/progress';
+import { settings } from '../../story/settings';
 import {
   chapterCardKicker, chapterCardTitle, readingEntryKicker, readingEntryTitle,
 } from '../../story/display';
@@ -17,17 +18,22 @@ import {
   coverForChapter, coverForChapters, cropForChapter,
 } from '../../story/covers';
 import StoryCard from './StoryCard.vue';
+import type { StorySection } from './chapterLabels';
+
+const props = defineProps<{
+  activeTab: StorySection,
+}>();
+const isDev = import.meta.env.DEV;
 
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{
   (event: 'select', key: string): void,
   (event: 'open-menu'): void,
   (event: 'open-map', ep: string): void,
+  (event: 'update:activeTab', tab: StorySection): void,
 }>();
 
-type Tab = 'reading' | ChapterType;
-
-const TABS: { key: Tab; label: string }[] = [
+const TABS: { key: StorySection; label: string }[] = [
   { key: 'reading', label: 'Reading order' },
   { key: 'main', label: 'Main story' },
   { key: 'event', label: 'Minor events' },
@@ -42,7 +48,10 @@ const TABS: { key: Tab; label: string }[] = [
   { key: 'skin', label: 'Skins' },
 ];
 
-const activeTab = ref<Tab>('reading');
+const activeTab = computed({
+  get: () => props.activeTab,
+  set: (tab: StorySection) => emit('update:activeTab', tab),
+});
 
 const sagas = computed(() => READING_ORDER_SAGAS.map((name) => ({
   name,
@@ -72,8 +81,9 @@ const resumeEntry = computed(() => (
   resumeKey.value ? navigation.getEntry(resumeKey.value) : undefined
 ));
 const canResume = computed(() => (
-  resumeRecord.value?.status === 'reading' && !!resumeRecord.value.save && !!resumeEntry.value
+  resumeRecord.value?.status === 'reading' && !!resumeRecord.value.save
 ));
+const resumeTitle = computed(() => resumeEntry.value?.title ?? resumeKey.value ?? '');
 
 function stripHtml(html: string) {
   const div = document.createElement('div');
@@ -171,7 +181,15 @@ function resume() {
             </p>
           </div>
         </div>
-        <button class="reading-library" @click="emit('open-menu')">Story library</button>
+        <div class="topbar-actions">
+          <div class="language-toggle compact">
+            <button :class="{ active: settings.language === 'en' }"
+              @click="settings.language = 'en'">EN</button>
+            <button :class="{ active: settings.language === 'zh' }"
+              @click="settings.language = 'zh'">中</button>
+          </div>
+          <button class="reading-library" @click="emit('open-menu')">Story library</button>
+        </div>
       </div>
       <nav class="topbar-tabs">
         <button v-for="tab in TABS" :key="tab.key" class="tab"
@@ -196,7 +214,7 @@ function resume() {
         <section v-if="canResume" id="reading-continue" class="reading-resume">
           <div class="resume-info">
             <span class="resume-label">Continue reading</span>
-            <h3>{{ resumeEntry?.title }}</h3>
+            <h3>{{ resumeTitle }}</h3>
             <p v-if="resumePreview" class="resume-text">{{ resumePreview }}</p>
           </div>
           <button class="primary" @click="resume">
@@ -230,6 +248,54 @@ function resume() {
               @toggle-read="toggleRead(entry.keys)">
             </story-card>
           </div>
+        </section>
+
+        <footer class="reading-next-game">
+          <div>
+            <span class="reading-next-kicker">Sequel</span>
+            <h2>Girls' Frontline 2: Exilium</h2>
+            <p>The story continues in Girls' Frontline 2.</p>
+          </div>
+          <a href="https://ogas.app/gf2/story/" target="_blank" rel="noopener">
+            Open the GFL2 reader
+          </a>
+        </footer>
+
+        <section class="reading-about">
+          <h2>About</h2>
+          <p>
+            A fan-made story reader for
+            <a href="https://gf.sunborngame.com/" target="_blank" rel="noopener">Girls' Frontline</a>
+            (also known as Dolls' Frontline), developed by MICA Team. It is not
+            affiliated with MICA Team or Sunborn.
+          </p>
+          <p>
+            The reader is built on
+            <a href="https://github.com/gudzpoz/gfStory" target="_blank" rel="noopener">gfStory</a>
+            by gudzpoz, with the English localization from
+            <a href="https://github.com/shiropantsu/gfStory-en" target="_blank" rel="noopener">shiropantsu's fork</a>.
+            This version also merges work from
+            <a href="https://github.com/yutsuku/gfStory-en" target="_blank" rel="noopener">moh's fork</a>
+            and
+            <a href="https://github.com/mnpqraven/gfStory-en" target="_blank" rel="noopener">mnpqraven's fork</a>,
+            and is maintained by the
+            <a href="https://github.com/gfl-reader" target="_blank" rel="noopener">gfl-reader</a>
+            project.
+          </p>
+          <p>
+            Story scripts, backgrounds and audio are unpacked from the game
+            client at build time. If something is missing it has probably not
+            been unpacked yet. The reading order is a community
+            recommendation, not an official one.
+          </p>
+          <p class="reading-about-links">
+            <a href="https://iopwiki.com/wiki" target="_blank" rel="noopener">IOP Wiki</a>
+            <a href="https://gf2-bbs.sunborngame.com/threadInfo?id=4511"
+              target="_blank" rel="noopener">Forum thread (CN)</a>
+            <a href="https://nga.178.com/read.php?tid=37662006&rand=406"
+              target="_blank" rel="noopener">NGA reading guide (CN)</a>
+            <a v-if="isDev" href="/covers.html" target="_blank" rel="noopener">Cover audit</a>
+          </p>
         </section>
       </main>
     </div>
@@ -324,6 +390,27 @@ function resume() {
 }
 .reading-library:hover {
   background: #fdb30022;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.language-toggle {
+  display: inline-flex;
+  border: 1px solid #ffffff26;
+}
+.language-toggle button {
+  background: none;
+  border: none;
+  color: #ffffff99;
+  padding: 0.25em 0.5em;
+  font-size: 0.8em;
+  cursor: pointer;
+}
+.language-toggle button.active {
+  background: #fdb300;
+  color: #111;
 }
 .topbar-tabs {
   display: flex;
@@ -444,6 +531,74 @@ function resume() {
   padding-top: 1em;
   border-top: 1px solid #ffffff22;
   scroll-margin-top: 130px;
+}
+.reading-next-game {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 3em;
+  padding: 1.2em 0 0;
+  border-top: 1px solid #ffffff22;
+}
+.reading-next-kicker {
+  color: #fdb300;
+  font-size: 0.7em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.reading-next-game h2 {
+  margin: 0.15em 0;
+  font-size: 1.2em;
+  font-weight: 600;
+}
+.reading-next-game p {
+  margin: 0;
+  color: #ffffff66;
+  font-size: 0.85em;
+}
+.reading-next-game a {
+  flex: none;
+  color: #fdb300;
+  border: 1px solid #fdb300c0;
+  padding: 0.5em 0.9em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.reading-next-game a:hover {
+  background: #fdb30022;
+}
+.reading-about {
+  margin-top: 2.5em;
+  padding-top: 1.2em;
+  border-top: 1px solid #ffffff14;
+  color: #ffffff99;
+  font-size: 0.88em;
+  max-width: 52em;
+}
+.reading-about h2 {
+  margin: 0 0 0.5em;
+  font-size: 0.85em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffffcc;
+}
+.reading-about p {
+  margin: 0 0 0.7em;
+  line-height: 1.6;
+}
+.reading-about a {
+  color: #63e2b7;
+  text-decoration: none;
+}
+.reading-about a:hover {
+  text-decoration: underline;
+}
+.reading-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
 }
 .reading-saga:first-of-type .saga-heading {
   margin-top: 0;

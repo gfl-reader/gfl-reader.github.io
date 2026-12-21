@@ -46,7 +46,7 @@ const coverStyle = computed(() => {
         loading="lazy" alt="" />
       <div class="card-shade"></div>
       <div class="card-content">
-        <span v-if="kicker" class="card-kicker">{{ kicker }}</span>
+        <span v-if="kicker && kicker !== title" class="card-kicker">{{ kicker }}</span>
         <h3 class="card-title">{{ title }}</h3>
         <p v-if="subtitle" class="card-meta">{{ subtitle }}</p>
       </div>
