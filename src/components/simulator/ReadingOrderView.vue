@@ -91,9 +91,6 @@ const mangaArcKeys = computed(() => (
     .filter((entry) => entry.chapterType !== 'upgrading')
     .flatMap((entry) => entry.keys) ?? []
 ));
-const mangaArcRead = computed(() => (
-  mangaArcKeys.value.length > 0 && mangaArcKeys.value.every((key) => isStoryRead(key))
-));
 function markMangaArcRead() {
   if (mangaArcKeys.value.length > 0) {
     setStoriesRead(mangaArcKeys.value, true);
@@ -483,9 +480,8 @@ function resume() {
                 <a class="manga-link"
                   href="https://mangadex.org/title/f677ba49-3348-4922-a772-f402a8aa0fb7/girls-frontline"
                   target="_blank" rel="noopener">Read on MangaDex</a>
-                <button class="manga-read-button" :disabled="mangaArcRead"
-                  @click="markMangaArcRead">
-                  {{ mangaArcRead ? 'Arc marked as read' : 'I read the manga' }}
+                <button class="manga-read-button" @click="markMangaArcRead">
+                  I read the manga
                 </button>
               </div>
             </div>
@@ -1083,14 +1079,8 @@ function resume() {
   cursor: pointer;
 }
 .manga-link:hover,
-.manga-read-button:hover:not(:disabled),
-.manga-read-button:disabled {
+.manga-read-button:hover {
   background: #fdb30022;
-}
-.manga-read-button:disabled {
-  cursor: default;
-  color: #fdb300cc;
-  border-color: #fdb30088;
 }
 .next-game-art {
   width: 148px;
