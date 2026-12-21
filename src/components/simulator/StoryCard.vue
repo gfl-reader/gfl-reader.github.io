@@ -6,6 +6,7 @@ import {
   backgroundDefaultCrop, defaultDollPlacement, dollFaceAnchorX, skinArtStyle,
   type CoverCrop, type ModDoll,
 } from '../../story/covers';
+import { resolveMediaUrl } from '../../story/remote';
 
 const props = defineProps<{
   kicker: string,
@@ -77,11 +78,13 @@ const artStyle = computed(() => skinArtStyle(props.art));
 <template>
   <article class="story-card" :class="[`variant-${variant}`, { read }]">
     <div class="card-inner">
-      <img v-if="cover" class="card-image" :src="cover" :style="coverStyle"
+      <img v-if="cover" class="card-image" :src="resolveMediaUrl(cover)" :style="coverStyle"
         loading="lazy" alt="" />
       <div class="card-shade"></div>
-      <img v-if="art" class="card-art" :src="art" :style="artStyle" alt="" loading="lazy" />
-      <img v-if="dollSrc" class="card-doll" :src="dollSrc" :style="dollStyle" alt="" />
+      <img v-if="art" class="card-art" :src="resolveMediaUrl(art)" :style="artStyle"
+        alt="" loading="lazy" />
+      <img v-if="dollSrc" class="card-doll" :src="resolveMediaUrl(dollSrc)" :style="dollStyle"
+        alt="" />
       <div class="card-content">
         <span v-if="badge" class="card-badge">{{ badge }}</span>
         <span v-if="kicker && kicker !== title" class="card-kicker">{{ kicker }}</span>

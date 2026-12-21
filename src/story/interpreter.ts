@@ -2,6 +2,7 @@ import { StoryRunner } from '@brocatel/mdc';
 
 import type { Character, CharacterSprite } from '../types/character';
 import { isAudioResource, preloadAudioResources } from './audio';
+import { resolveMediaUrl } from './remote';
 
 export type Tags = {
   classes?: string,
@@ -75,6 +76,7 @@ export class StoryInterpreter {
           c.sprites.forEach((sprite) => {
             const s = sprite;
             s.id = `${c.name}/${s.name}`;
+            s.url = resolveMediaUrl(s.url);
           });
         });
       },
@@ -95,8 +97,9 @@ export class StoryInterpreter {
     this.preloadedImages = {};
     // Audio used to be loaded as an Image, which wasted a request per file and
     // competed with the real playback. Warm the audio cache separately.
-    const audio = this.resources.filter(isAudioResource);
-    const pictures = this.resources.filter((s) => !isAudioResource(s));
+    const resolved = this.resources.map(resolveMediaUrl);
+    const audio = resolved.filter(isAudioResource);
+    const pictures = resolved.filter((s) => !isAudioResource(s));
     preloadAudioResources(audio);
     const images = this.characters.flatMap((c) => c.sprites.map(
       (s) => fetchSpriteImage(c.name, s),

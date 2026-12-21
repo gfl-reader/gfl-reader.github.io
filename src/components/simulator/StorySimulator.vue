@@ -34,6 +34,9 @@ import {
 } from '../../story/progress';
 import { exportBackupData, importBackupData } from '../../story/backup';
 import { loadSettings, settings } from '../../story/settings';
+import {
+  REMOTE_CHINESE_STORY_ORIGIN, REMOTE_MEDIA_ORIGIN, USE_REMOTE_MEDIA,
+} from '../../story/remote';
 import type { StorySection } from './chapterLabels';
 
 const chunk = ref('');
@@ -52,30 +55,53 @@ const autoResumeNext = ref(false);
 const resumeAtChoice = ref(false);
 const resumeAtBranchEnd = ref(false);
 const routeDecision = ref<RouteChoiceDecision>();
-const storyBase = computed(() => (
-  settings.language === 'zh' ? '/stories-cn/' : STORY_PATH_PREFIX
-));
 async function fetchStory(path: string): Promise<string | undefined> {
-  const res = await fetch(path);
-  return res.ok ? res.text() : undefined;
+  try {
+    const res = await fetch(path);
+    return res.ok ? await res.text() : undefined;
+  } catch {
+    return undefined;
+  }
 }
-async function switchStory(path: string) {
+function localStoryBase(language: 'en' | 'zh') {
+  return language === 'zh' ? '/stories-cn/' : STORY_PATH_PREFIX;
+}
+function remoteStoryBase(language: 'en' | 'zh') {
+  return language === 'zh'
+    ? `${REMOTE_CHINESE_STORY_ORIGIN}/stories/`
+    : `${REMOTE_MEDIA_ORIGIN}/stories/`;
+}
+async function fetchStoryForLanguage(key: string, language: 'en' | 'zh') {
+  // Keep local text overrides (and the development mirror) first. In remote
+  // deployments Chinese stories are not bundled, so go straight to upstream.
+  if (!(USE_REMOTE_MEDIA && language === 'zh')) {
+    const local = await fetchStory(`${localStoryBase(language)}${key}`);
+    if (local !== undefined) {
+      return local;
+    }
+  }
+  return fetchStory(`${remoteStoryBase(language)}${key}`);
+}
+async function switchStory() {
   loading.value = true;
   try {
-    let markdown = await fetchStory(path);
-    let usedBase = storyBase.value;
-    if (markdown === undefined) {
-      // Fall back to the other language when this story was not unpacked here.
-      const otherBase = storyBase.value === STORY_PATH_PREFIX ? '/stories-cn/' : STORY_PATH_PREFIX;
-      markdown = await fetchStory(`${otherBase}${value.value}`);
-      if (markdown !== undefined) {
-        usedBase = otherBase;
+    const key = value.value;
+    const languages: ('en' | 'zh')[] = settings.language === 'zh' ? ['zh', 'en'] : ['en', 'zh'];
+    let markdown: string | undefined;
+    let usedLanguage: 'en' | 'zh' = settings.language;
+    for (let i = 0; i < languages.length && markdown === undefined; i += 1) {
+      const language = languages[i];
+      // eslint-disable-next-line no-await-in-loop
+      const text = await fetchStoryForLanguage(key, language);
+      if (text !== undefined) {
+        markdown = text;
+        usedLanguage = language;
       }
     }
     if (markdown === undefined) {
-      throw new Error(`story not found: ${path}`);
+      throw new Error(`story not found: ${key}`);
     }
-    loadedLanguage.value = usedBase === '/stories-cn/' ? 'zh' : 'en';
+    loadedLanguage.value = usedLanguage;
     chunk.value = await compileMarkdown(markdown);
     html.value = micromark(markdown, {
       allowDangerousHtml: true,
@@ -118,7 +144,7 @@ watch(() => value.value, (file) => {
   showHome.value = false;
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   syncUrl(target);
-  switchStory(`${storyBase.value}${target}`);
+  switchStory();
 });
 
 function prepareStoryKey(key: string): string {
@@ -156,7 +182,7 @@ function syncUrl(key: string | null, replace = false) {
 
 watch(() => settings.language, () => {
   if (value.value !== '') {
-    switchStory(`${storyBase.value}${value.value}`);
+    switchStory();
   }
 });
 
@@ -171,7 +197,7 @@ function openStory(key: string, preserveRouteContext = false) {
   resumePromptAllowed.value = true;
   showHome.value = false;
   if (value.value === target) {
-    switchStory(`${storyBase.value}${target}`);
+    switchStory();
     syncUrl(target);
     return;
   }
@@ -651,7 +677,7 @@ function updateFromLocation() {
     resumePromptAllowed.value = false;
     showHome.value = false;
     if (value.value === route.key) {
-      switchStory(`${storyBase.value}${route.key}`);
+      switchStory();
     } else {
       value.value = route.key;
     }
