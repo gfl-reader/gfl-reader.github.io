@@ -6,7 +6,7 @@
  * read chapters remain available without a connection.
  */
 
-const VERSION = 'gfstory-v2';
+const VERSION = 'gfstory-v3';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 
