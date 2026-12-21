@@ -4,6 +4,7 @@ import jsonIopCovers from '../data/iop-covers.json';
 import jsonCoverCrops from '../data/cover-crops.json';
 import jsonCoverChoices from '../data/cover-choices.json';
 import jsonCoverCandidates from '../data/chapter-cover-candidates.json';
+import jsonModDolls from '../data/mod-dolls.json';
 
 export interface CoverCrop {
   /** Horizontal object position, 0-100. */
@@ -12,7 +13,20 @@ export interface CoverCrop {
   y: number;
   /** Scale above 1 zooms into the cover. */
   zoom: number;
+  /** Optional MOD doll overlay, positioned as bottom-centre anchor. */
+  dollX?: number;
+  dollY?: number;
+  dollScale?: number;
+  dollUrl?: string;
+  dollHidden?: boolean;
 }
+
+export interface ModDoll {
+  character: string;
+  sprites: { id: string; url: string }[];
+}
+
+const modDolls = jsonModDolls as Record<string, ModDoll>;
 
 const iopCovers = jsonIopCovers as Record<string, string>;
 export const savedCoverCrops = jsonCoverCrops as Record<string, CoverCrop>;
@@ -83,4 +97,8 @@ export function cropForChapter(chapter: Chapter): CoverCrop | undefined {
 
 export function hasPromotionalCover(chapter: Chapter): boolean {
   return iopCovers[chapter.name] !== undefined;
+}
+
+export function modDollForChapter(chapter: Chapter): ModDoll | undefined {
+  return modDolls[chapter.name];
 }

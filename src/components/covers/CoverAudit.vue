@@ -7,9 +7,9 @@ import { ContentCopyFilled, DeleteFilled, DownloadFilled } from '@vicons/materia
 import type { Chapter, ChapterType } from '../../types/assets';
 import { CHAPTER_TYPE_ORDER, navigation } from '../../story/navigation';
 import {
-  coverForChapter, hasPromotionalCover, promotionalCoverForChapter,
+  coverForChapter, hasPromotionalCover, modDollForChapter, promotionalCoverForChapter,
   savedCoverChoices, savedCoverCrops,
-  type CoverCrop,
+  type CoverCrop, type ModDoll,
 } from '../../story/covers';
 import { chapterCardKicker, chapterCardTitle } from '../../story/display';
 import CHAPTER_TYPE_LABELS from '../simulator/chapterLabels';
@@ -137,7 +137,7 @@ function getCrop(name: string): CoverCrop {
   return crops[name] ?? { x: 50, y: 50, zoom: 1 };
 }
 
-function setCrop(name: string, field: keyof CoverCrop, value: number) {
+function setCrop(name: string, field: keyof CoverCrop, value: number | string | boolean) {
   crops[name] = { ...getCrop(name), [field]: value };
 }
 
@@ -152,6 +152,51 @@ function previewStyle(chapter: Chapter) {
     transform: `scale(${crop.zoom})`,
     transformOrigin: `${crop.x}% ${crop.y}%`,
   };
+}
+
+function dollFor(chapter: Chapter): ModDoll | undefined {
+  return modDollForChapter(chapter);
+}
+
+function dollSrc(chapter: Chapter): string | undefined {
+  const doll = dollFor(chapter);
+  if (!doll || doll.sprites.length === 0 || getCrop(chapter.name).dollHidden) {
+    return undefined;
+  }
+  return getCrop(chapter.name).dollUrl ?? doll.sprites[0].url;
+}
+
+function dollStyle(chapter: Chapter) {
+  const crop = getCrop(chapter.name);
+  return {
+    left: `${crop.dollX ?? 78}%`,
+    top: `${crop.dollY ?? 0}%`,
+    height: `${crop.dollScale ?? 320}%`,
+  };
+}
+
+function toggleDoll(chapter: Chapter, event: Event) {
+  setCrop(chapter.name, 'dollHidden', !(event.target as HTMLInputElement).checked);
+}
+
+function startDollDrag(event: PointerEvent, chapter: Chapter) {
+  if (!dollFor(chapter)) {
+    return;
+  }
+  const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+  const move = (ev: PointerEvent) => {
+    const x = Math.min(100, Math.max(0, ((ev.clientX - rect.left) / rect.width) * 100));
+    const y = Math.min(100, Math.max(-400, ((ev.clientY - rect.top) / rect.height) * 100));
+    const current = getCrop(chapter.name);
+    crops[chapter.name] = { ...current, dollX: Math.round(x), dollY: Math.round(y) };
+  };
+  const up = () => {
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+  };
+  window.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+  event.preventDefault();
 }
 
 function selectCandidate(chapter: Chapter, url: string) {
@@ -245,11 +290,14 @@ function download() {
         </header>
 
         <div class="audit-preview-wrap">
-          <div class="audit-preview">
+          <div class="audit-preview" @pointerdown="startDollDrag($event, row.chapter)">
             <img v-if="effectiveCover(row.chapter)"
               :src="displayUrl(effectiveCover(row.chapter))"
               :style="previewStyle(row.chapter)" />
             <div class="audit-preview-shade"></div>
+            <img v-if="dollSrc(row.chapter)" class="audit-doll" alt=""
+              :src="displayUrl(dollSrc(row.chapter))" :style="dollStyle(row.chapter)"
+              draggable="false" />
             <div class="audit-preview-text">
               <span v-if="chapterCardKicker(row.chapter, row.type)
                 !== chapterCardTitle(row.chapter, row.type)">
@@ -280,6 +328,48 @@ function download() {
                 @input="onRange(row.chapter.name, 'zoom', $event)" />
               <span>{{ getCrop(row.chapter.name).zoom.toFixed(2) }}</span>
             </label>
+            <template v-if="dollFor(row.chapter)">
+              <label class="audit-doll-toggle">
+                <input type="checkbox" :checked="!getCrop(row.chapter.name).dollHidden"
+                  @change="toggleDoll(row.chapter, $event)" />
+                Show MOD doll ({{ dollFor(row.chapter)!.character }})
+              </label>
+              <template v-if="!getCrop(row.chapter.name).dollHidden">
+              <div class="audit-doll-pick">
+                <button v-for="sprite in dollFor(row.chapter)!.sprites" :key="sprite.url"
+                  class="audit-doll-choice"
+                  :class="{ selected: dollSrc(row.chapter) === sprite.url }"
+                  :title="sprite.id" @click="setCrop(row.chapter.name, 'dollUrl', sprite.url)">
+                  <img :src="displayUrl(sprite.url)" alt="" />
+                </button>
+              </div>
+              <label>
+                Doll X
+                <input type="range" min="0" max="100"
+                  :value="getCrop(row.chapter.name).dollX ?? 78"
+                  @input="onRange(row.chapter.name, 'dollX', $event)" />
+                <span>{{ Math.round(getCrop(row.chapter.name).dollX ?? 78) }}</span>
+              </label>
+              <label>
+                Doll Y
+                <input type="range" min="-400" max="100"
+                  :value="getCrop(row.chapter.name).dollY ?? 0"
+                  @input="onRange(row.chapter.name, 'dollY', $event)" />
+                <span class="doll-y-value">
+                  {{ Math.round(getCrop(row.chapter.name).dollY ?? 0) }}%
+                  <button class="doll-y-reset" title="Reset vertical position"
+                    @click="setCrop(row.chapter.name, 'dollY', 0)">Top</button>
+                </span>
+              </label>
+              <label>
+                Doll zoom
+                <input type="range" min="100" max="600" step="10"
+                  :value="getCrop(row.chapter.name).dollScale ?? 320"
+                  @input="onRange(row.chapter.name, 'dollScale', $event)" />
+                <span>{{ Math.round(getCrop(row.chapter.name).dollScale ?? 320) }}%</span>
+              </label>
+              </template>
+            </template>
           </div>
         </div>
 
@@ -428,6 +518,42 @@ function download() {
   inset: 0;
   background: linear-gradient(90deg, #0b0b0df2 0%, #0b0b0dcc 40%, #0b0b0d33 100%);
 }
+.audit-preview img.audit-doll {
+  position: absolute;
+  width: auto;
+  max-width: none;
+  z-index: 1;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 8px #000a);
+}
+.audit-doll-pick {
+  display: flex;
+  gap: 0.3em;
+  flex-wrap: wrap;
+}
+.audit-doll-toggle {
+  color: #fdb300 !important;
+}
+.audit-doll-choice {
+  width: 38px;
+  height: 38px;
+  padding: 1px;
+  background: #121216;
+  border: 1px solid #ffffff26;
+  cursor: pointer;
+  overflow: hidden;
+}
+.audit-doll-choice.selected {
+  border-color: #fdb300;
+}
+.audit-doll-choice img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+}
 .audit-preview-text {
   position: absolute;
   inset: 0;
@@ -469,6 +595,24 @@ function download() {
   width: 3em;
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+.audit-controls label > span.doll-y-value {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.doll-y-reset {
+  background: none;
+  border: 1px solid #ffffff33;
+  color: #ffffffaa;
+  font-size: 0.85em;
+  padding: 0.05em 0.35em;
+  cursor: pointer;
+}
+.doll-y-reset:hover {
+  border-color: #fdb300;
+  color: #fdb300;
 }
 .audit-candidates {
   display: flex;
