@@ -1,0 +1,156 @@
+import fs from 'node:fs';
+import { assert, describe, test } from 'vitest';
+
+import { navigation } from '../src/story/navigation';
+import {
+  hasMappedRouteChoice, resolveRouteChoice,
+} from '../src/story/routeChoices';
+import { compileMarkdown } from '../src/story/compiler';
+import { StoryInterpreter } from '../src/story/interpreter';
+
+describe('branch timeline routes', () => {
+  test('Continuum Turbulence canonical route avoids dead ends', () => {
+    const route = navigation.routeForEntry('-24-1-1.txt');
+    if (!route) throw new Error('missing canonical route');
+    assert.deepEqual(route.steps.map((step) => step.title), [
+      'Ground Zero', 'Waste', 'Safe House', 'Auxiliary Power', 'Reserve Outpost',
+      'The Last Day', 'Peaceful Negotiations', 'Fortunate?', 'Sangvis Elite Outpost',
+      'Neural Fragments', 'Darkest Desire', 'Final Destination',
+    ]);
+    assert.equal(route.deadEnd, false);
+    assert.equal(route.sectionEnd, true);
+    assert.equal(route.nextSectionRootKey, '-25-1-1.txt');
+    assert.equal(route.nextSectionTitle, 'Unknown Enemy');
+    assert.equal(route.steps[0].partKeys[0], '-24-1-1.txt');
+  });
+
+  test('choosing a dead-end branch switches the timeline to that branch', () => {
+    const nightfall = navigation.routeForEntry('-24-3-2first.txt');
+    if (!nightfall) throw new Error('missing Nightfall route');
+    assert.deepEqual(nightfall.steps.map((step) => step.title), [
+      'Ground Zero', 'Waste', 'Nightfall',
+    ]);
+    assert.equal(nightfall.deadEnd, true);
+    assert.equal(nightfall.splitNodeKey, '-24-2-1.txt');
+    assert.equal(nightfall.splitTargetKey, '-24-3-2first.txt');
+
+    const bloodless = navigation.routeForEntry('-24-9-2first.txt');
+    if (!bloodless) throw new Error('missing Bloodless Battlefield route');
+    assert.deepEqual(bloodless.steps.map((step) => step.title), [
+      'Ground Zero', 'Waste', 'Safe House', 'Auxiliary Power', 'Reserve Outpost',
+      'Farewell, Scarecrow', 'Bloodless Battlefield',
+    ]);
+    assert.equal(bloodless.deadEnd, true);
+    assert.equal(bloodless.splitNodeKey, '-24-6-1.txt');
+  });
+
+  test('a reconverging branch keeps going to the canonical ending', () => {
+    const redZone = navigation.routeForEntry('-26-3-1.txt');
+    if (!redZone) throw new Error('missing Red Zone route');
+    assert.deepEqual(redZone.steps.map((step) => step.title), [
+      'ELID-Infected', 'Signal Flare', 'Red Zone', 'Yellow Zone', 'Mark',
+      'A New Hope', 'Vile Rats', 'Bad News', 'IED', 'Stumbling Block', 'White Doll', 'Exile',
+    ]);
+    assert.equal(redZone.deadEnd, false);
+    assert.equal(redZone.sectionEnd, true);
+  });
+
+  test('a dead end picked after another branch returns to its latest split', () => {
+    const finalOrder = navigation.routeForEntry('-26-15-2first.txt');
+    if (!finalOrder) throw new Error('missing Final Order route');
+    assert.deepEqual(finalOrder.steps.map((step) => step.title), [
+      'ELID-Infected', 'Signal Flare', 'Red Zone', 'Final Order',
+    ]);
+    assert.equal(finalOrder.deadEnd, true);
+    assert.equal(finalOrder.splitNodeKey, '-26-3-1.txt');
+    assert.equal(finalOrder.splitTargetKey, '-26-15-2first.txt');
+
+    const luck = navigation.routeForEntry('-26-10-2first.txt');
+    if (!luck) throw new Error('missing Luck route');
+    assert.equal(luck.deadEnd, true);
+    assert.equal(luck.splitNodeKey, '-26-9-1.txt');
+  });
+
+  test('graph branches are offered at the split, including after deduplication', () => {
+    const waste = navigation.branchChoicesFor('-24-2-1.txt');
+    assert.deepEqual(waste?.options.map((option) => [
+      option.key, option.canonical, option.deadEnd,
+    ]), [
+      ['-24-3-2first.txt', false, true],
+      ['-24-4-1.txt', true, false],
+    ]);
+    const blackDoll = navigation.branchChoicesFor('-25-11-1.txt');
+    assert.deepEqual(blackDoll?.options.map((option) => [
+      option.key, option.canonical, option.deadEnd,
+    ]), [
+      ['-25-14-2first.txt', false, true],
+      ['-25-15-2first.txt', false, true],
+      ['-25-16-2first.txt', true, false],
+    ]);
+  });
+
+  test('removed duplicate sections are gone and cloned sections stay playable', () => {
+    assert.equal(navigation.getEntry('-24-10-2.txt'), undefined);
+    assert.equal(navigation.getEntry('-24-12-2first.txt'), undefined);
+    assert.equal(navigation.getEntry('-24-12-2.txt'), undefined);
+    assert.equal(navigation.getEntry('-24-15-2.txt'), undefined);
+    [
+      '-24-4-2first.txt', '-24-5-2first.txt', '-24-7-2first.txt',
+      '-24-8-2first.txt', '-25-10-2first.txt',
+    ].forEach((key) => {
+      assert.ok(navigation.getEntry(key), `${key} should still be listed`);
+      assert.ok(fs.readFileSync(`public/stories/${key}`, 'utf8').includes('extern.defineCharacters'));
+    });
+    const peaceful = navigation.getEntry('-24-10-1.txt')?.story.files.map((file) => (
+      typeof file === 'string' ? file : file[0]
+    ));
+    assert.deepEqual(peaceful, ['-24-10-1.txt', '-24-10-2first.txt']);
+  });
+});
+
+describe('in-script route choice mapping', () => {
+  test('maps every Continuum Turbulence route decision to a graph branch', () => {
+    assert.equal(resolveRouteChoice('-24-2-1.txt', 'Go to the helipad for repairs')?.targetKey, '-24-4-1.txt');
+    assert.equal(resolveRouteChoice('-24-2-1.txt', 'Fight your way to the Sangvis command post')?.targetKey, '-24-3-2first.txt');
+    assert.equal(resolveRouteChoice('-24-6-1.txt', 'Rescue the Griffin T-Dolls (eliminate all enemies to buy time)')?.targetKey, '-24-8-1.txt');
+    assert.equal(resolveRouteChoice('-24-6-1.txt', 'Capture the enemy command post (abandon the rescue)')?.targetKey, '-24-7-1.txt');
+    assert.equal(resolveRouteChoice('-25-4-1.txt', 'Occupy the enemy command post (forgo the rescue)')?.inlineDeadEnd, true);
+    assert.equal(resolveRouteChoice('-25-4-1.txt', 'Mount a rescue (escort the hostages to the helipad)')?.targetKey, '-25-5-1.txt');
+    assert.equal(resolveRouteChoice('-25-5-1.txt', 'Back to the choice: Mount a rescue (escort the hostages to the helipad)')?.targetKey, '-25-6-1.txt');
+    assert.equal(resolveRouteChoice('-25-7-1.txt', 'Forgo the rescue')?.inlineDeadEnd, true);
+    assert.equal(resolveRouteChoice('-25-11-1.txt', 'Radar: leave Squad 404 and join Griffin')?.targetKey, '-25-14-2first.txt');
+    assert.equal(resolveRouteChoice('-25-11-1.txt', 'Command post: stay behind for Griffin\'s special operation')?.targetKey, '-25-16-2first.txt');
+    assert.equal(resolveRouteChoice('-26-2-1.txt', 'Launch the signal flare over the Red Zone (shorter route, higher radiation)')?.targetKey, '-26-3-1.txt');
+    assert.equal(resolveRouteChoice('-26-9-1.txt', 'Everyone enters the building (AK-12 and AN-94 retreat from a friendly helipad)')?.targetKey, '-26-10-2first.txt');
+    assert.equal(hasMappedRouteChoice('-25-2-1.txt'), false);
+  });
+
+  test('interpreter state saved at a choice can restore and pick a branch', async () => {
+    const markdown = fs.readFileSync('public/stories/-24-2-1.txt', 'utf8');
+    const lua = await compileMarkdown(markdown);
+    const interpreter = new StoryInterpreter();
+    await interpreter.reload(lua, false);
+    let line = interpreter.next();
+    let save = '';
+    let optionKeys: number[] = [];
+    while (line) {
+      if (line && 'select' in line) {
+        optionKeys = line.select.map((option) => option.key);
+        if (line.select.some((option) => String(option.option?.text).includes('helipad'))) {
+          save = interpreter.saveState();
+          break;
+        }
+      }
+      line = interpreter.next();
+    }
+    assert.ok(save);
+    interpreter.loadState(save);
+    const helipadKey = optionKeys.find((key) => key === 2);
+    assert.ok(helipadKey);
+    const first = interpreter.next(2);
+    assert.ok(first && 'text' in first && first.text.includes('Safe House'));
+    interpreter.loadState(save);
+    const second = interpreter.next(3);
+    assert.ok(second && 'text' in second && second.text.includes('Nightfall'));
+  });
+});

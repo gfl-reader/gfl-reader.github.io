@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { CheckCircleFilled, CircleOutlined } from '@vicons/material';
 
 import {
-  backgroundDefaultCrop, defaultDollPlacement, visibleDensityCenterX,
+  backgroundDefaultCrop, defaultDollPlacement, dollFaceAnchorX,
   type CoverCrop, type ModDoll,
 } from '../../story/covers';
 
@@ -16,6 +16,7 @@ const props = defineProps<{
   doll?: ModDoll,
   /** Featured artwork for Skin Stories cards (transparent doll sprite). */
   art?: string,
+  badge?: string,
   percent: number,
   readCount: number,
   total: number,
@@ -57,7 +58,9 @@ const dollStyle = computed(() => {
   const fallback = props.doll ? defaultDollPlacement(props.doll) : { x: 50, y: 0, scale: 400 };
   const top = props.coverCrop?.dollY ?? fallback.y;
   const height = props.coverCrop?.dollScale ?? fallback.scale;
-  const offsetX = props.doll ? visibleDensityCenterX(props.doll, top, height) : 0.5;
+  // Anchor the sprite by the detected face (eye midpoint) so the face lands on
+  // `left` (dollX), regardless of how the sprite's hair, cape or weapon is drawn.
+  const offsetX = dollFaceAnchorX(props.doll, dollSrc.value, top, height);
   return {
     left: `${props.coverCrop?.dollX ?? fallback.x}%`,
     top: `${top}%`,
@@ -76,6 +79,7 @@ const dollStyle = computed(() => {
       <img v-if="art" class="card-art" :src="art" alt="" loading="lazy" />
       <img v-if="dollSrc" class="card-doll" :src="dollSrc" :style="dollStyle" alt="" />
       <div class="card-content">
+        <span v-if="badge" class="card-badge">{{ badge }}</span>
         <span v-if="kicker && kicker !== title" class="card-kicker">{{ kicker }}</span>
         <h3 class="card-title">{{ title }}</h3>
         <p v-if="subtitle" class="card-meta">{{ subtitle }}</p>
@@ -173,6 +177,17 @@ const dollStyle = computed(() => {
   color: #fdb300;
   font-size: 0.68em;
   letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.card-badge {
+  align-self: flex-start;
+  margin-bottom: 0.3em;
+  padding: 0.12em 0.5em;
+  border: 1px solid #fdb300aa;
+  border-radius: 999px;
+  color: #fdb300;
+  font-size: 0.62em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .variant-side .card-kicker {

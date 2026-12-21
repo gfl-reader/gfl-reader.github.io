@@ -41,6 +41,14 @@ export interface SavedHistoryLine {
   line: string;
 }
 
+/** Exact interpreter state captured while a choice was on screen. */
+export interface StoryCheckpoint {
+  save: string;
+  snapshot: StorySnapshot;
+  history: SavedHistoryLine[];
+  language?: string;
+}
+
 export interface StoryProgress {
   status: StoryStatus;
   /** Language of the saved interpreter state, so it is not resumed across languages. */
@@ -49,6 +57,8 @@ export interface StoryProgress {
   save?: string;
   snapshot?: StorySnapshot;
   history?: SavedHistoryLine[];
+  /** Last choice shown in this story, so "back to the choice" can restore it. */
+  checkpoint?: StoryCheckpoint;
   updatedAt: number;
 }
 
@@ -70,6 +80,8 @@ export const progressReady = ref(false);
 
 let loaded = false;
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
+let revision = 0;
+let loadPromise: Promise<void> | undefined;
 
 function write() {
   if (saveTimer) {
@@ -86,6 +98,7 @@ function write() {
 }
 
 function scheduleWrite() {
+  revision += 1;
   if (!loaded) {
     return;
   }
@@ -102,19 +115,27 @@ export function flushProgress() {
   }
 }
 
-export async function loadProgress() {
-  const cached = storage.getCached<ProgressState>(STORAGE_KEY);
-  if (cached?.version === 1) {
-    progress.stories = cached.stories ?? {};
-    progress.lastStory = cached.lastStory;
+export function loadProgress(): Promise<void> {
+  if (loadPromise) {
+    return loadPromise;
   }
-  const stored = await storage.get<ProgressState>(STORAGE_KEY);
-  if (stored?.version === 1) {
-    progress.stories = stored.stories ?? {};
-    progress.lastStory = stored.lastStory;
-  }
-  loaded = true;
-  progressReady.value = true;
+  loadPromise = (async () => {
+    const cached = storage.getCached<ProgressState>(STORAGE_KEY);
+    if (cached?.version === 1) {
+      progress.stories = cached.stories ?? {};
+      progress.lastStory = cached.lastStory;
+    }
+    loaded = true;
+    progressReady.value = true;
+    const startRevision = revision;
+    const stored = await storage.get<ProgressState>(STORAGE_KEY);
+    // Never overwrite changes the reader made while IndexedDB was opening.
+    if (stored?.version === 1 && revision === startRevision) {
+      progress.stories = stored.stories ?? {};
+      progress.lastStory = stored.lastStory;
+    }
+  })();
+  return loadPromise;
 }
 
 export function getStoryProgress(key: string): StoryProgress | undefined {
@@ -144,6 +165,7 @@ export function recordStoryState(
     snapshot: StorySnapshot;
     history: SavedHistoryLine[];
     language?: string;
+    checkpoint?: StoryCheckpoint;
   },
 ) {
   const previous = progress.stories[key];
@@ -153,6 +175,12 @@ export function recordStoryState(
     save: state.save,
     snapshot: state.snapshot,
     history: state.history.slice(-MAX_HISTORY),
+    checkpoint: state.checkpoint
+      ? {
+        ...state.checkpoint,
+        history: state.checkpoint.history.slice(-MAX_HISTORY),
+      }
+      : previous?.checkpoint,
     updatedAt: Date.now(),
   };
   progress.lastStory = key;
@@ -184,7 +212,10 @@ export function setStoriesRead(keys: string[], read: boolean) {
   if (progress.lastStory && keys.includes(progress.lastStory) && !read) {
     progress.lastStory = undefined;
   }
-  scheduleWrite();
+  revision += 1;
+  if (loaded) {
+    write();
+  }
 }
 
 export function clearStoryProgress(key: string) {
@@ -192,7 +223,10 @@ export function clearStoryProgress(key: string) {
   if (progress.lastStory === key) {
     progress.lastStory = undefined;
   }
-  scheduleWrite();
+  revision += 1;
+  if (loaded) {
+    write();
+  }
 }
 
 export interface ProgressStats {

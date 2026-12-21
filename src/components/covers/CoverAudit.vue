@@ -7,7 +7,7 @@ import { ContentCopyFilled, DeleteFilled, DownloadFilled } from '@vicons/materia
 import type { Chapter, ChapterType } from '../../types/assets';
 import { CHAPTER_TYPE_ORDER, navigation } from '../../story/navigation';
 import {
-  backgroundDefaultCrop, coverForChapter, defaultDollPlacement, visibleDensityCenterX,
+  backgroundDefaultCrop, coverForChapter, defaultDollPlacement, dollFaceAnchorX,
   hasPromotionalCover,
   modDollForChapter, promotionalCoverForChapter,
   savedCoverChoices, savedCoverCrops,
@@ -192,9 +192,7 @@ function dollSrc(chapter: Chapter): string | undefined {
 function dollStyle(chapter: Chapter) {
   const doll = dollFor(chapter);
   const placement = dollPlacement(chapter);
-  const offsetX = doll
-    ? visibleDensityCenterX(doll, placement.y, placement.scale)
-    : 0.5;
+  const offsetX = dollFaceAnchorX(doll, placement.url, placement.y, placement.scale);
   return {
     left: `${placement.x}%`,
     top: `${placement.y}%`,

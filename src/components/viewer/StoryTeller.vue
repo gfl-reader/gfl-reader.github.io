@@ -18,7 +18,7 @@ import { loadSettings, settings } from '../../story/settings';
 import { getPreloadedAudio } from '../../story/audio';
 import {
   flushProgress, getStoryProgress, loadProgress, progress,
-  recordStoryState, setLastStory,
+  recordStoryState, setLastStory, setStoriesRead,
   type StoryProgress, type StorySnapshot,
 } from '../../story/progress';
 
@@ -27,11 +27,23 @@ interface NextSuggestion {
   title: string;
   kind: 'continue' | 'chapter';
   sameChapter?: boolean;
+  /** The player already picked this branch through an in-script route choice. */
+  resolvedBranch?: boolean;
+  description?: string;
 }
 
 interface BranchChoice {
   key: string;
   title: string;
+  description?: string;
+  accent?: 'primary' | 'branch';
+}
+
+interface TimelinePart {
+  key: string;
+  title: string;
+  status: 'unread' | 'reading' | 'read';
+  current?: boolean;
 }
 
 const props = withDefaults(defineProps<{
@@ -45,12 +57,21 @@ const props = withDefaults(defineProps<{
   storyKey?: string,
   /** Human readable title, shown in the resume and end panels. */
   storyTitle?: string,
+  /** Short chapter label for the end panel, e.g. "Chapter 10.75 Continuum Turbulence". */
+  chapterLabel?: string,
+  /** Current section/story label for the end panel. */
+  sectionLabel?: string,
   nextSuggestion?: NextSuggestion,
   nextChapter?: NextSuggestion,
   nextUnreadChapter?: NextSuggestion,
   branchChoices?: BranchChoice[],
+  /** Offer to return to the branch split right at the story choice. */
+  backToChoice?: BranchChoice,
+  /** Offer to switch to the next storyline of the chapter. */
+  nextStoryline?: BranchChoice,
+  endTitleOverride?: string,
   chapterComplete?: boolean,
-  timeline?: { key: string; title: string; status: 'unread' | 'reading' | 'read' }[],
+  timeline?: TimelinePart[],
   /** Only show the GFL2 sequel link at the very end of the main story. */
   showNextGame?: boolean,
   /** Whether reopening a story may offer to resume the saved position. */
@@ -59,6 +80,12 @@ const props = withDefaults(defineProps<{
   storyLanguage?: 'en' | 'zh',
   /** Whether this chapter has a stage-selection branch map. */
   canOpenMap?: boolean,
+  resetKeys?: string[],
+  autoResume?: boolean,
+  /** Restore the saved interpreter state at the last displayed choice. */
+  resumeAtChoice?: boolean,
+  /** Reopen the branch split at its saved end state (branch chooser). */
+  resumeAtBranchEnd?: boolean,
 }>(), {
   allowResume: true,
 });
@@ -71,6 +98,9 @@ const emit = defineEmits<{
   (event: 'timeline-select', key: string): void,
   (event: 'open-map'): void,
   (event: 'resume-checked'): void,
+  (event: 'story-loaded'): void,
+  (event: 'option-selected', choice: { key: number; text: string }): void,
+  (event: 'back-to-choice', key: string): void,
 }>();
 
 const story = new StoryInterpreter();
@@ -120,6 +150,11 @@ function stripHtml(html: string) {
   const div = document.createElement('div');
   div.innerHTML = html;
   return div.textContent ?? '';
+}
+
+/** The Brocatel compiler escapes Markdown punctuation in its Lua output. */
+function cleanStoryText(html: string) {
+  return html.replace(/\\([\\`*_{}[\]()#+\-.!>~&|])/g, '$1');
 }
 
 const showingHistory = ref<HistoryLine[]>();
@@ -206,11 +241,12 @@ function updateLine(line: string, tags: Tags) {
   if (tags.remote !== undefined) {
     remote.value = new Set(tags.remote.split('|').map(toText));
   }
-  text.value = line;
+  const cleaned = cleanStoryText(line);
+  text.value = cleaned;
   history.push({
     narrator: narrator.value,
     narratorColor: color,
-    line,
+    line: cleaned,
   });
 }
 
@@ -243,11 +279,20 @@ function saveProgressNow() {
     return;
   }
   try {
+    const save = story.saveState();
+    const snapshot = makeSnapshot();
+    const savedHistory = history.map((line) => ({ ...line }));
     recordStoryState(loadedStoryKey.value, {
-      save: story.saveState(),
-      snapshot: makeSnapshot(),
-      history: history.map((line) => ({ ...line })),
+      save,
+      snapshot,
+      history: savedHistory,
       language: storyLanguage.value,
+      checkpoint: snapshot.options.length > 0 ? {
+        save,
+        snapshot,
+        history: savedHistory,
+        language: storyLanguage.value,
+      } : undefined,
     });
   } catch (e) {
     // eslint-disable-next-line no-console
@@ -292,7 +337,9 @@ function maybeAutoAdvance() {
   if (!props.navigationEnabled || !auto.value) {
     return;
   }
-  if (!props.nextSuggestion || (props.branchChoices?.length ?? 0) > 1) {
+  const resolvedBranch = props.nextSuggestion?.resolvedBranch === true;
+  if (!props.nextSuggestion
+    || ((props.branchChoices?.length ?? 0) > 1 && !resolvedBranch)) {
     auto.value = false;
     return;
   }
@@ -314,12 +361,24 @@ function nextLine(option?: number) {
   if (option === undefined && options.value.length > 0) {
     return;
   }
+  if (option !== undefined && options.value.length > 0) {
+    const chosen = options.value.find((entry) => entry.key === option);
+    if (chosen) {
+      emit('option-selected', {
+        key: chosen.key,
+        text: stripHtml(chosen.option?.text ?? ''),
+      });
+    }
+  }
 
   let l = story.next(option);
   while (l) {
     if ((l as SelectLine).select) {
       const line = l as SelectLine;
       options.value = line.select;
+      // Persist the exact interpreter state while the choice is on screen so
+      // "back to the choice" can restore it even after this file is finished.
+      saveProgressNow();
       afterAdvance();
       return;
     }
@@ -355,7 +414,8 @@ function nextLine(option?: number) {
   afterAdvance();
   const branches = props.branchChoices?.length ?? 0;
   if (props.navigationEnabled && !auto.value && props.nextSuggestion
-    && props.nextSuggestion.sameChapter && branches <= 1) {
+    && props.nextSuggestion.sameChapter
+    && (branches <= 1 || props.nextSuggestion.resolvedBranch === true)) {
     emit('navigate', props.nextSuggestion.key);
     return;
   }
@@ -391,7 +451,9 @@ async function updateStory(chunk?: string) {
   loadGeneration = generation;
   // Save where we left the previous story, unless it was deliberately marked
   // unread while jumping backwards (the record is gone in that case).
-  if (loadedStoryKey.value !== '' && progress.stories[loadedStoryKey.value] !== undefined) {
+  if (loadedStoryKey.value !== ''
+    && !(props.resetKeys ?? []).includes(loadedStoryKey.value)
+    && progress.stories[loadedStoryKey.value] !== undefined) {
     saveProgressNow();
     flushProgress();
   }
@@ -417,21 +479,57 @@ async function updateStory(chunk?: string) {
     return;
   }
   loadedStoryKey.value = storyKey.value;
+  if (props.resetKeys && props.resetKeys.length > 0) {
+    setStoriesRead(props.resetKeys.filter((key) => key !== loadedStoryKey.value), false);
+  }
   storyLoaded.value = true;
   preloading.value = false;
   nextLine();
 
   const record = getStoryProgress(loadedStoryKey.value);
-  if (props.allowResume && record?.status === 'reading' && record.save
+  const checkpoint = props.resumeAtChoice && record?.checkpoint
+    && (record.checkpoint.language ?? record.language ?? 'en') === storyLanguage.value
+    ? record.checkpoint
+    : undefined;
+  const branchRecord = !checkpoint && props.resumeAtBranchEnd
+    && record?.save && record.snapshot
+    && (record.language ?? 'en') === storyLanguage.value
+    ? record
+    : undefined;
+  if (checkpoint) {
+    resumeRecord.value = {
+      status: 'reading',
+      save: checkpoint.save,
+      snapshot: checkpoint.snapshot,
+      history: checkpoint.history,
+      language: checkpoint.language,
+      updatedAt: record?.updatedAt ?? Date.now(),
+    };
+    canPersist.value = true;
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    resumeStory();
+  } else if (branchRecord) {
+    resumeRecord.value = branchRecord;
+    canPersist.value = true;
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    resumeStory();
+  } else if (props.allowResume && record?.status === 'reading' && record.save
     && record.snapshot && !record.snapshot.ended
     && (record.language ?? 'en') === storyLanguage.value) {
     resumeRecord.value = record;
-    showResumePrompt.value = true;
+    if (props.autoResume) {
+      canPersist.value = true;
+      // eslint-disable-next-line @typescript-eslint/no-use-before-define
+      resumeStory();
+    } else {
+      showResumePrompt.value = true;
+    }
   } else {
     canPersist.value = true;
     setLastStory(loadedStoryKey.value);
   }
   emit('resume-checked');
+  emit('story-loaded');
 }
 updateStory(props.chunk);
 watch(() => props.chunk, updateStory);
@@ -452,8 +550,9 @@ function applySnapshot(snapshot: StorySnapshot) {
   });
   options.value = snapshot.options ?? [];
   ended.value = snapshot.ended;
-  text.value = snapshot.text;
-  scene.value?.showTextInstant(snapshot.text);
+  const restoredText = cleanStoryText(snapshot.text);
+  text.value = restoredText;
+  scene.value?.showTextInstant(restoredText);
 
   if (snapshot.bgm?.src) {
     backgroundMusic?.pause();
@@ -522,8 +621,12 @@ function scheduleAuto() {
 watch(auto, scheduleAuto);
 watch(() => settings.autoDelay, () => { if (auto.value) scheduleAuto(); });
 const autoContinues = computed(() => auto.value && !!props.nextSuggestion
-  && (props.branchChoices?.length ?? 0) <= 1);
+  && ((props.branchChoices?.length ?? 0) <= 1
+    || props.nextSuggestion.resolvedBranch === true));
 const endTitle = computed(() => {
+  if (props.endTitleOverride) {
+    return props.endTitleOverride;
+  }
   if (props.chapterComplete) {
     return 'Chapter complete';
   }
@@ -814,28 +917,75 @@ onUnmounted(() => {
         class="viewer-overlay" @click.stop @mousedown.stop>
         <div class="overlay-card end-card">
           <h3>{{ endTitle }}</h3>
-          <p class="overlay-subtitle">{{ currentTitle }}</p>
-          <div v-if="nextSuggestion" class="overlay-actions">
-            <button @click="navigateTo(nextSuggestion.key)">
-              {{ nextSuggestion.kind === 'chapter' ? 'Next chapter' : 'Continue' }}:
-              {{ nextSuggestion.title }}
+          <p v-if="chapterLabel" class="overlay-chapter">{{ chapterLabel }}</p>
+          <p class="overlay-subtitle">{{ sectionLabel || currentTitle }}</p>
+          <div v-if="nextStoryline" class="end-action end-action-primary">
+            <p class="end-action-label">Next storyline in this chapter</p>
+            <button class="btn-primary" @click="navigateTo(nextStoryline.key)">
+              <span class="btn-title">Switch to next storyline</span>
+              <span class="btn-sub">{{ nextStoryline.title }}</span>
             </button>
+            <p v-if="nextStoryline.description" class="end-action-desc">
+              {{ nextStoryline.description }}
+            </p>
           </div>
-          <div v-if="nextUnreadChapter || nextChapter" class="overlay-actions">
-            <button v-if="nextUnreadChapter" @click="navigateTo(nextUnreadChapter.key)">
-              Next unread chapter: {{ nextUnreadChapter.title }}
+          <div v-if="backToChoice" class="end-action end-action-branch">
+            <p class="end-action-label">Back to the branch split</p>
+            <button class="btn-accent" @click="emit('back-to-choice', backToChoice.key)">
+              <span class="btn-title">Back to the choice</span>
+              <span class="btn-sub">{{ backToChoice.title }}</span>
             </button>
-            <button v-if="nextChapter && nextChapter.key !== nextUnreadChapter?.key"
-              class="secondary" @click="navigateTo(nextChapter.key)">
-              Next chapter: {{ nextChapter.title }}
-            </button>
+            <p v-if="backToChoice.description" class="end-action-desc">
+              {{ backToChoice.description }}
+            </p>
           </div>
-          <div v-if="(branchChoices?.length ?? 0) > 0" class="overlay-branches">
-            <p class="overlay-subtitle">Unread branches</p>
-            <button v-for="branch in branchChoices ?? []" :key="branch.key"
-              class="secondary" @click="navigateTo(branch.key)">
-              {{ branch.title }}
+          <div v-if="nextSuggestion" class="end-action end-action-primary">
+            <p class="end-action-label">Continue reading</p>
+            <button class="btn-primary" @click="navigateTo(nextSuggestion.key)">
+              <span class="btn-title">
+                {{ nextSuggestion.kind === 'chapter'
+                  ? 'Next chapter' : 'Continue to next section' }}
+              </span>
+              <span class="btn-sub">{{ nextSuggestion.title }}</span>
             </button>
+            <p v-if="nextSuggestion.description" class="end-action-desc">
+              {{ nextSuggestion.description }}
+            </p>
+          </div>
+          <div v-if="nextUnreadChapter || nextChapter" class="end-action-group">
+            <div v-if="nextUnreadChapter" class="end-action end-action-primary">
+              <p class="end-action-label">Next unread chapter</p>
+              <button class="btn-primary" @click="navigateTo(nextUnreadChapter.key)">
+                <span class="btn-title">Next unread chapter</span>
+                <span class="btn-sub">{{ nextUnreadChapter.title }}</span>
+              </button>
+              <p v-if="nextUnreadChapter.description" class="end-action-desc">
+                {{ nextUnreadChapter.description }}
+              </p>
+            </div>
+            <div v-if="nextChapter && nextChapter.key !== nextUnreadChapter?.key"
+              class="end-action end-action-secondary">
+              <p class="end-action-label">Next chapter in reading order</p>
+              <button class="btn-muted" @click="navigateTo(nextChapter.key)">
+                <span class="btn-title">Next chapter</span>
+                <span class="btn-sub">{{ nextChapter.title }}</span>
+              </button>
+              <p v-if="nextChapter.description" class="end-action-desc">
+                {{ nextChapter.description }}
+              </p>
+            </div>
+          </div>
+          <div v-if="(branchChoices?.length ?? 0) > 0" class="end-action end-action-branch">
+            <p class="end-action-label">Choose a branch</p>
+            <p class="end-action-desc">Which branch do you want to read?</p>
+            <div class="branch-options">
+              <button v-for="branch in branchChoices ?? []" :key="branch.key"
+                :class="['btn-branch', branch.accent === 'primary' ? 'is-main' : 'is-alternate']"
+                @click="navigateTo(branch.key)">
+                <span class="btn-title">{{ branch.title }}</span>
+                <span v-if="branch.description" class="btn-sub">{{ branch.description }}</span>
+              </button>
+            </div>
           </div>
           <div v-if="showNextGame" class="overlay-next-game">
             <img class="overlay-next-game-art" src="/covers/gfl2-exilium.jpg"
@@ -847,15 +997,15 @@ onUnmounted(() => {
               Read Girls' Frontline 2 on ogas.app
             </a>
           </div>
-          <div class="overlay-actions">
-            <button v-if="navigationEnabled" class="secondary" @click="emit('home')">
+          <div class="overlay-actions end-footer-actions">
+            <button v-if="navigationEnabled" class="btn-muted" @click="emit('home')">
               Home
             </button>
-            <button v-if="navigationEnabled && canOpenMap" class="secondary"
+            <button v-if="navigationEnabled && canOpenMap" class="btn-muted"
               @click="emit('open-map')">
               Stage selection
             </button>
-            <button class="secondary" @click="endPanelDismissed = true">Stay here</button>
+            <button class="btn-muted" @click="endPanelDismissed = true">Stay here</button>
           </div>
         </div>
       </div>
@@ -874,7 +1024,7 @@ onUnmounted(() => {
           @pointercancel="onTimelineCancel">
           <span v-for="(part, i) in timeline" :key="part.key"
             class="timeline-part" :class="[part.status, {
-              current: part.key === storyKey,
+              current: part.current !== undefined ? part.current : part.key === storyKey,
               preview: timelineHoverIndex === i,
             }]">
           </span>
@@ -977,6 +1127,13 @@ onUnmounted(() => {
   opacity: 0.75;
   font-size: 0.9em;
 }
+.viewer-overlay .overlay-chapter {
+  margin: 0 0 0.15em 0;
+  color: #fdb300;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+}
 .viewer-overlay .resume-preview {
   margin: 0 0 1em 0;
   padding: 0.4em 0.6em;
@@ -1013,6 +1170,104 @@ onUnmounted(() => {
   flex-direction: column;
   gap: 0.35em;
   margin-top: 0.8em;
+}
+.viewer-overlay .end-action {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35em;
+  margin-top: 0.7em;
+  padding-top: 0.6em;
+  border-top: 1px solid #ffffff1a;
+}
+.viewer-overlay .end-action-group {
+  display: flex;
+  flex-direction: column;
+}
+.viewer-overlay .end-action-label {
+  margin: 0;
+  color: #ffffffaa;
+  font-size: 0.7em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.viewer-overlay .end-action-desc {
+  margin: 0;
+  color: #ffffff99;
+  font-size: 0.78em;
+  line-height: 1.4;
+}
+.viewer-overlay .branch-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+.viewer-overlay .end-card button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12em;
+  width: 100%;
+  padding: 0.55em 0.75em;
+  border: 1px solid #fdb300c0;
+  background: #0006;
+  color: #fff;
+  font: inherit;
+  font-size: 0.88em;
+  text-align: left;
+  cursor: pointer;
+}
+.viewer-overlay .end-card button:hover {
+  background: #000c;
+}
+.viewer-overlay .end-card button .btn-title {
+  font-weight: 600;
+}
+.viewer-overlay .end-card button .btn-sub {
+  font-size: 0.84em;
+  opacity: 0.8;
+}
+.viewer-overlay .end-card button.btn-primary {
+  border-color: #fdb300;
+  background: #fdb300;
+  color: #111;
+}
+.viewer-overlay .end-card button.btn-primary .btn-sub {
+  opacity: 0.75;
+}
+.viewer-overlay .end-card button.btn-primary:hover {
+  background: #ffd166;
+  color: #111;
+}
+.viewer-overlay .end-card button.btn-muted {
+  border-color: #fff6;
+  color: #ddd;
+}
+.viewer-overlay .end-card button.btn-muted:hover {
+  background: #000c;
+  color: #fff;
+}
+.viewer-overlay .end-card button.btn-branch {
+  border-color: #fff6;
+  color: #ddd;
+}
+.viewer-overlay .end-card button.btn-branch.is-main {
+  border-color: #fdb300c0;
+  color: #fff;
+}
+.viewer-overlay .end-card button.btn-branch.is-alternate {
+  border-color: #fff6;
+  color: #ddd;
+}
+.viewer-overlay .end-card .end-footer-actions {
+  margin-top: 1em;
+  padding-top: 0.65em;
+  border-top: 1px solid #ffffff1a;
+}
+.viewer-overlay .end-card .end-footer-actions button {
+  width: auto;
+  flex: 1 1 auto;
+  padding: 0.4em 0.7em;
+  font-size: 0.78em;
 }
 .viewer-overlay .overlay-next-game {
   margin-top: 1em;

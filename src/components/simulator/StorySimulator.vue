@@ -21,6 +21,14 @@ import {
   STORY_PATH_PREFIX,
 } from '../../types/assets';
 import { navigation } from '../../story/navigation';
+import type { RouteInfo } from '../../story/branches';
+import type { ResolvedReadingEntry } from '../../story/readingOrder';
+import {
+  chapterDisplayName, readingEntryKicker, readingEntryTitle,
+} from '../../story/display';
+import {
+  hasMappedRouteChoice, resolveRouteChoice, type RouteChoiceDecision,
+} from '../../story/routeChoices';
 import {
   isStoryRead, loadProgress, progress, setStoriesRead,
 } from '../../story/progress';
@@ -35,7 +43,11 @@ const showHome = ref(true);
 const loadedLanguage = ref<'en' | 'zh'>(settings.language);
 const resumePromptAllowed = ref(true);
 const value = ref('');
-const suppressReadReset = ref(false);
+const pendingReset = ref<string[]>([]);
+const autoResumeNext = ref(false);
+const resumeAtChoice = ref(false);
+const resumeAtBranchEnd = ref(false);
+const routeDecision = ref<RouteChoiceDecision>();
 const storyBase = computed(() => (
   settings.language === 'zh' ? '/stories-cn/' : STORY_PATH_PREFIX
 ));
@@ -91,6 +103,9 @@ watch(() => value.value, (file) => {
   if (file === '') {
     return;
   }
+  if (routeDecision.value && routeDecision.value.sourceKey !== file) {
+    routeDecision.value = undefined;
+  }
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   const target = prepareStoryKey(file);
   if (target !== file) {
@@ -113,6 +128,7 @@ function prepareStoryKey(key: string): string {
   const keys = navigation.chapterKeys(entry.chapter);
   if (keys.length > 0 && keys.every((part) => isStoryRead(part))) {
     setStoriesRead(keys, false);
+    pendingReset.value = keys;
     return navigation.flowOrderForChapter(entry.chapter)[0]?.key ?? keys[0];
   }
   return key;
@@ -147,6 +163,7 @@ function openStory(key: string) {
   if (key === '') {
     return;
   }
+  routeDecision.value = undefined;
   const target = prepareStoryKey(key);
   resumePromptAllowed.value = true;
   showHome.value = false;
@@ -157,6 +174,39 @@ function openStory(key: string) {
   }
   value.value = target;
   syncUrl(target);
+}
+
+function resumeStoryFromHome(key: string) {
+  autoResumeNext.value = true;
+  openStory(key);
+}
+
+function openAtChoice(key: string) {
+  if (key === '') {
+    return;
+  }
+  if (hasMappedRouteChoice(key)) {
+    resumeAtChoice.value = true;
+  } else {
+    resumeAtBranchEnd.value = true;
+  }
+  autoResumeNext.value = true;
+  routeDecision.value = undefined;
+  openStory(key);
+}
+
+function handleOptionSelected(choice: { key: number; text: string }) {
+  const decision = resolveRouteChoice(value.value, choice.text);
+  if (decision) {
+    routeDecision.value = decision;
+  }
+}
+
+function onStoryLoaded() {
+  pendingReset.value = [];
+  autoResumeNext.value = false;
+  resumeAtChoice.value = false;
+  resumeAtBranchEnd.value = false;
 }
 
 function openMapForEp(ep: string) {
@@ -181,23 +231,139 @@ const chapterComplete = computed(() => {
     ? navigation.unreadInChapter(entry.chapter, isStoryRead).length === 0
     : false;
 });
+const inlineDeadEnd = computed(() => (
+  routeDecision.value?.inlineDeadEnd === true
+  && routeDecision.value.sourceKey === value.value
+));
+function formatChapterLabel(name: string) {
+  return chapterDisplayName(name).replace(/ - /g, ' · ');
+}
+function formatSectionLabel(key: string, includePart = true) {
+  const target = navigation.getEntry(key);
+  if (!target) {
+    return key;
+  }
+  const chapter = formatChapterLabel(target.chapter.name);
+  const part = includePart && target.story.files.length > 1 && target.partLabel
+    ? ` · ${target.partLabel}`
+    : '';
+  return `${chapter} — ${target.story.name}${part}`;
+}
+function formatReadingLabel(reading: ResolvedReadingEntry) {
+  return [readingEntryKicker(reading), readingEntryTitle(reading)]
+    .filter(Boolean).join(' · ');
+}
+const currentChapterLabel = computed(() => {
+  const entry = currentEntry.value;
+  return entry ? formatChapterLabel(entry.chapter.name) : '';
+});
+const currentSectionLabel = computed(() => {
+  const entry = currentEntry.value;
+  if (!entry) {
+    return '';
+  }
+  const part = entry.partLabel ? ` · ${entry.partLabel}` : '';
+  return `${entry.story.name}${part}`;
+});
+const activeRoute = computed<RouteInfo | undefined>(() => {
+  const entry = currentEntry.value;
+  if (!entry) {
+    return undefined;
+  }
+  const route = navigation.routeForEntry(entry.key);
+  if (!route) {
+    return undefined;
+  }
+  const decision = routeDecision.value;
+  if (decision && decision.sourceKey === entry.key) {
+    if (decision.inlineDeadEnd) {
+      const index = route.steps.findIndex((step) => step.nodeKey === route.nodeKey);
+      const steps = route.steps.slice(0, index + 1);
+      return {
+        ...route,
+        steps,
+        currentStepIndex: steps.length - 1,
+        deadEnd: true,
+        splitNodeKey: route.nodeKey,
+        splitTargetKey: undefined,
+        sectionEnd: false,
+        terminal: false,
+        nextSectionIndex: undefined,
+        nextSectionRootKey: undefined,
+        nextSectionTitle: undefined,
+      };
+    }
+    if (decision.targetKey) {
+      const targetRoute = navigation.routeForEntry(decision.targetKey);
+      if (targetRoute) {
+        const index = targetRoute.steps.findIndex((step) => step.nodeKey === route.nodeKey);
+        return {
+          ...targetRoute,
+          currentStepIndex: index >= 0 ? index : targetRoute.currentStepIndex,
+        };
+      }
+    }
+  }
+  return route;
+});
 const nextSuggestion = computed(() => {
   const current = currentEntry.value;
-  if (!current) {
+  const route = activeRoute.value;
+  if (!current || !route) {
     return undefined;
   }
-  const flow = navigation.flowOrderForChapter(current.chapter);
-  const index = flow.findIndex((entry) => entry.key === current.key);
-  const next = index >= 0 ? flow[index + 1] : undefined;
-  if (!next) {
+  const decision = routeDecision.value?.sourceKey === current.key
+    ? routeDecision.value
+    : undefined;
+  if (decision) {
+    if (decision.inlineDeadEnd) {
+      return undefined;
+    }
+    if (decision.targetKey) {
+      const target = navigation.getEntry(decision.targetKey);
+      if (target) {
+        return {
+          key: target.key,
+          title: formatSectionLabel(target.key),
+          description: 'Branch you chose',
+          kind: 'continue' as const,
+          sameChapter: true,
+          resolvedBranch: true,
+        };
+      }
+    }
+  }
+  const parts = navigation.storyPartEntries(current.key);
+  const partIndex = parts.findIndex((part) => part.key === current.key);
+  if (partIndex >= 0 && partIndex < parts.length - 1) {
+    const nextPart = parts[partIndex + 1];
+    return {
+      key: nextPart.key,
+      title: formatSectionLabel(nextPart.key),
+      description: 'Next part of this section',
+      kind: 'continue' as const,
+      sameChapter: true,
+    };
+  }
+  const choices = navigation.branchChoicesFor(current.key);
+  if (choices && choices.options.length > 1) {
+    // At a real branch the reader picks a branch (or the script choice does).
     return undefined;
   }
-  return {
-    key: next.key,
-    title: next.title,
-    kind: 'continue' as const,
-    sameChapter: true,
-  };
+  const nextStep = route.steps[route.currentStepIndex + 1];
+  if (nextStep) {
+    const nextEntry = navigation.getEntry(nextStep.partKeys[0]);
+    if (nextEntry) {
+      return {
+        key: nextEntry.key,
+        title: formatSectionLabel(nextEntry.key),
+        description: 'Continue along this storyline',
+        kind: 'continue' as const,
+        sameChapter: true,
+      };
+    }
+  }
+  return undefined;
 });
 const currentReadingIndex = computed(() => {
   const current = currentEntry.value;
@@ -207,12 +373,6 @@ const currentReadingIndex = computed(() => {
   const reading = navigation.readingEntryForChapter(current.chapter);
   return reading ? navigation.readingOrder.indexOf(reading) : -1;
 });
-function suggestionFor(key: string, kind: 'continue' | 'chapter') {
-  const next = navigation.getEntry(key);
-  return next ? {
-    key, title: next.title, kind, sameChapter: false,
-  } : undefined;
-}
 const nextChapterSuggestion = computed(() => {
   const index = currentReadingIndex.value;
   if (index < 0 || index + 1 >= navigation.readingOrder.length) {
@@ -220,7 +380,13 @@ const nextChapterSuggestion = computed(() => {
   }
   const next = navigation.readingOrder[index + 1];
   const key = next.keys[0];
-  return key ? suggestionFor(key, 'chapter') : undefined;
+  return key ? {
+    key,
+    title: formatReadingLabel(next),
+    description: isStoryRead(key) ? 'Already read - open to reread' : 'Next in reading order',
+    kind: 'chapter' as const,
+    sameChapter: false,
+  } : undefined;
 });
 const nextUnreadSuggestion = computed(() => {
   const index = currentReadingIndex.value;
@@ -230,7 +396,13 @@ const nextUnreadSuggestion = computed(() => {
   for (let i = index + 1; i < navigation.readingOrder.length; i += 1) {
     const unread = navigation.readingOrder[i].keys.find((key) => !isStoryRead(key));
     if (unread) {
-      return suggestionFor(unread, 'chapter');
+      return {
+        key: unread,
+        title: formatReadingLabel(navigation.readingOrder[i]),
+        description: 'Next unread chapter in reading order',
+        kind: 'chapter' as const,
+        sameChapter: false,
+      };
     }
   }
   return undefined;
@@ -238,12 +410,76 @@ const nextUnreadSuggestion = computed(() => {
 const canOpenMap = computed(() => !!currentEntry.value
   && navigation.epForChapter(currentEntry.value.chapter) !== undefined);
 const branchChoices = computed(() => {
-  if (value.value === '') {
+  const current = currentEntry.value;
+  if (!current || inlineDeadEnd.value) {
     return [];
   }
-  return navigation.graphSuccessors(value.value)
-    .filter((entry) => !isStoryRead(entry.key))
-    .map((entry) => ({ key: entry.key, title: entry.title }));
+  const parts = navigation.storyPartEntries(current.key);
+  if (parts[parts.length - 1]?.key !== current.key) {
+    return [];
+  }
+  const decision = routeDecision.value;
+  if (decision && decision.sourceKey === current.key && decision.targetKey) {
+    return [];
+  }
+  const choices = navigation.branchChoicesFor(current.key);
+  if (!choices || choices.options.length < 2) {
+    return [];
+  }
+  return choices.options.map((option) => {
+    let description = 'Alternate branch - rejoins the main storyline later';
+    if (option.canonical) {
+      description = 'Main storyline';
+    } else if (option.deadEnd) {
+      description = 'Short branch - ends before the main ending';
+    }
+    return {
+      key: option.key,
+      title: formatSectionLabel(option.key, false),
+      description,
+      accent: option.canonical ? 'primary' as const : 'branch' as const,
+    };
+  });
+});
+const backToChoice = computed(() => {
+  const route = activeRoute.value;
+  if (!route?.deadEnd || !route.splitNodeKey) {
+    return undefined;
+  }
+  return {
+    key: route.splitNodeKey,
+    title: formatSectionLabel(route.splitNodeKey, false),
+    description: 'Return to the split point and pick a different branch.',
+  };
+});
+const nextStoryline = computed(() => {
+  const route = activeRoute.value;
+  if (!route?.sectionEnd || !route.terminal
+    || route.currentStepIndex !== route.steps.length - 1
+    || !route.nextSectionRootKey) {
+    return undefined;
+  }
+  return {
+    key: route.nextSectionRootKey,
+    title: formatSectionLabel(route.nextSectionRootKey, false),
+    description: 'Swap to the next storyline in this chapter.',
+  };
+});
+const endTitleOverride = computed(() => {
+  if (branchChoices.value.length > 0) {
+    return 'Branch point';
+  }
+  const route = activeRoute.value;
+  if (!route) {
+    return undefined;
+  }
+  if (route.deadEnd) {
+    return 'Branch complete';
+  }
+  if (route.sectionEnd) {
+    return 'Storyline complete';
+  }
+  return undefined;
 });
 const storyTitle = computed(() => currentEntry.value?.title ?? value.value);
 
@@ -256,26 +492,61 @@ const isFinalPart = computed(() => {
 function timelineSelect(key: string) {
   const current = value.value;
   const entry = navigation.getEntry(current);
-  const target = navigation.getEntry(key);
+  const targetKey = navigation.storyStartKey(key);
+  const target = navigation.getEntry(targetKey);
   if (entry && target && entry.chapter === target.chapter) {
-    const entries = navigation.flowOrderForChapter(entry.chapter);
-    const from = entries.findIndex((e) => e.key === current);
-    const to = entries.findIndex((e) => e.key === key);
-    if (to > from) {
-      setStoriesRead(entries.slice(0, to).map((e) => e.key), true);
-    } else if (to < from) {
-      setStoriesRead(entries.slice(to).map((e) => e.key), false);
+    const route = activeRoute.value;
+    if (route) {
+      const from = route.currentStepIndex;
+      const to = route.steps.findIndex((step) => step.partKeys[0] === targetKey);
+      if (to > from) {
+        setStoriesRead(
+          route.steps.slice(0, to).flatMap((step) => step.partKeys),
+          true,
+        );
+      } else if (to >= 0 && to < from) {
+        setStoriesRead(
+          route.steps.slice(to).flatMap((step) => step.partKeys),
+          false,
+        );
+      }
+    } else {
+      const entries = navigation.flowOrderForChapter(entry.chapter);
+      const from = entries.findIndex((e) => e.key === current);
+      const to = entries.findIndex((e) => e.key === targetKey);
+      if (to > from) {
+        setStoriesRead(entries.slice(0, to).map((e) => e.key), true);
+      } else if (to < from) {
+        setStoriesRead(entries.slice(to).map((e) => e.key), false);
+      }
     }
   }
-  suppressReadReset.value = true;
-  openStory(key);
-  suppressReadReset.value = false;
+  openStory(targetKey);
 }
 
 const chapterTimeline = computed(() => {
   const entry = currentEntry.value;
   if (!entry) {
     return [];
+  }
+  const route = activeRoute.value;
+  if (route && route.steps.length > 0) {
+    return route.steps.map((step, index) => {
+      const records = step.partKeys.map((key) => progress.stories[key]);
+      let status: 'unread' | 'reading' | 'read' = 'unread';
+      if (step.partKeys.length > 0
+        && records.every((record) => record?.status === 'read')) {
+        status = 'read';
+      } else if (records.some(Boolean)) {
+        status = 'reading';
+      }
+      return {
+        key: step.partKeys[0],
+        title: step.title,
+        status,
+        current: index === route.currentStepIndex,
+      };
+    });
   }
   return navigation.flowOrderForChapter(entry.chapter).map((part) => {
     const record = progress.stories[part.key];
@@ -285,7 +556,12 @@ const chapterTimeline = computed(() => {
     } else if (record) {
       status = 'reading';
     }
-    return { key: part.key, title: part.title, status };
+    return {
+      key: part.key,
+      title: part.title,
+      status,
+      current: part.key === entry.key,
+    };
   });
 });
 
@@ -399,22 +675,35 @@ async function importBackup(event: Event) {
       </n-drawer>
       <reading-order-view v-if="showHome"
         v-model:active-tab="homeTab"
-        @select="openStory" @open-menu="showMenu = true" @open-map="openMapForEp">
+        @select="openStory" @resume="resumeStoryFromHome"
+        @open-menu="showMenu = true" @open-map="openMapForEp">
       </reading-order-view>
       <story-teller v-else
         menu-button navigation-enabled
         :story-key="value"
         :story-title="storyTitle"
+        :chapter-label="currentChapterLabel"
+        :section-label="currentSectionLabel"
         :next-suggestion="nextSuggestion"
         :next-chapter="nextChapterSuggestion"
         :next-unread-chapter="nextUnreadSuggestion"
         :branch-choices="branchChoices"
+        :back-to-choice="backToChoice"
+        :next-storyline="nextStoryline"
+        :end-title-override="endTitleOverride"
         :chapter-complete="chapterComplete"
         :timeline="chapterTimeline"
         :allow-resume="resumePromptAllowed"
         :story-language="loadedLanguage"
         :show-next-game="isFinalPart"
         :can-open-map="canOpenMap"
+        :reset-keys="pendingReset"
+        :auto-resume="autoResumeNext"
+        :resume-at-choice="resumeAtChoice"
+        :resume-at-branch-end="resumeAtBranchEnd"
+        @story-loaded="onStoryLoaded"
+        @option-selected="handleOptionSelected"
+        @back-to-choice="openAtChoice"
         @resume-checked="resumePromptAllowed = false"
         @timeline-select="timelineSelect"
         @menu="showMenu = true" @home="goHome"
