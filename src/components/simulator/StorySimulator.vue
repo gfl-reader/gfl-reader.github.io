@@ -49,6 +49,70 @@ const volumePercent = computed({
   get: () => Math.round(settings.volume * 100),
   set: (value: number) => { settings.volume = Math.min(1, Math.max(0, value / 100)); },
 });
+const COMMON_READING_FONTS = [
+  'Georgia', 'Cambria', 'Palatino Linotype', 'Book Antiqua', 'Garamond',
+  'Times New Roman', 'Segoe UI', 'Arial', 'Verdana', 'Tahoma',
+  'Trebuchet MS', 'Consolas', 'Courier New', 'Comic Sans MS',
+  'Microsoft YaHei', 'SimSun', 'KaiTi', 'FangSong', 'DengXian',
+  'PingFang SC', 'Songti SC', 'Hiragino Sans GB', 'Noto Serif SC',
+];
+const fontOptions = ref<string[]>([]);
+const availableReadingFonts = computed(() => {
+  const families = new Set(fontOptions.value);
+  if (settings.readingFont) {
+    families.add(settings.readingFont);
+  }
+  return [...families].sort((a, b) => a.localeCompare(b));
+});
+let localFontsRequested = false;
+function detectCommonFonts() {
+  const probe = document.createElement('canvas').getContext('2d');
+  if (!probe) {
+    return;
+  }
+  const sample = 'mmmmmmmmmmlliWQ@#';
+  const baseline = ['monospace', 'serif', 'sans-serif'].map((fallback) => {
+    probe.font = `72px ${fallback}`;
+    return probe.measureText(sample).width;
+  });
+  const found = new Set(fontOptions.value);
+  COMMON_READING_FONTS.forEach((family) => {
+    const available = baseline.some((width, index) => {
+      probe.font = `72px "${family}", ${['monospace', 'serif', 'sans-serif'][index]}`;
+      return probe.measureText(sample).width !== width;
+    });
+    if (available) {
+      found.add(family);
+    }
+  });
+  fontOptions.value = [...found];
+}
+async function loadAvailableFonts() {
+  detectCommonFonts();
+  if (localFontsRequested) {
+    return;
+  }
+  localFontsRequested = true;
+  try {
+    const query = (window as Window & {
+      queryLocalFonts?: () => Promise<{ family: string }[]>;
+    }).queryLocalFonts;
+    if (query) {
+      const fonts = await query();
+      const found = new Set(fontOptions.value);
+      fonts.forEach((font) => found.add(font.family));
+      fontOptions.value = [...found];
+    }
+  } catch {
+    // Permission denied or unsupported: common installed fonts still work.
+  }
+}
+function resetAppearance() {
+  settings.textSize = 100;
+  settings.uiScale = 100;
+  settings.lineSpacing = 1.4;
+  settings.readingFont = '';
+}
 const value = ref('');
 const pendingReset = ref<string[]>([]);
 const autoResumeNext = ref(false);
@@ -700,6 +764,7 @@ const width = ref(window.innerWidth);
 onMounted(() => {
   loadProgress();
   loadSettings();
+  detectCommonFonts();
   updateFromLocation();
   window.addEventListener('popstate', () => {
     updateFromLocation();
@@ -765,6 +830,36 @@ async function importBackup(event: Event) {
             <input type="range" min="0" max="100" step="5" v-model.number="volumePercent" />
             <span class="drawer-setting-value">{{ volumePercent }}%</span>
           </div>
+          <div class="drawer-setting drawer-appearance-heading">Reading &amp; display</div>
+          <div class="drawer-setting">
+            <span>Text size</span>
+            <input type="range" min="80" max="180" step="5" v-model.number="settings.textSize" />
+            <span class="drawer-setting-value">{{ settings.textSize }}%</span>
+          </div>
+          <div class="drawer-setting">
+            <span>UI size</span>
+            <input type="range" min="80" max="140" step="5" v-model.number="settings.uiScale" />
+            <span class="drawer-setting-value">{{ settings.uiScale }}%</span>
+          </div>
+          <div class="drawer-setting">
+            <span>Line spacing</span>
+            <input type="range" min="1" max="2.2" step="0.05"
+              v-model.number="settings.lineSpacing" />
+            <span class="drawer-setting-value">{{ settings.lineSpacing.toFixed(2) }}×</span>
+          </div>
+          <div class="drawer-setting drawer-font-setting">
+            <span>Reading font</span>
+            <select v-model="settings.readingFont" aria-label="Reading font"
+              @focus="loadAvailableFonts" @mousedown="loadAvailableFonts">
+              <option value="">Default — Noto Sans SC</option>
+              <option v-for="font in availableReadingFonts" :key="font" :value="font">
+                {{ font }}
+              </option>
+            </select>
+          </div>
+          <button class="drawer-reset-appearance" @click="resetAppearance">
+            Reset reading &amp; display
+          </button>
           <div class="drawer-setting drawer-language">
             <span>Language</span>
             <div class="language-toggle">
@@ -928,6 +1023,41 @@ async function importBackup(event: Event) {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   color: #fdb300;
+}
+.drawer-appearance-heading {
+  margin-top: 1em;
+  padding-top: 0.7em;
+  border-top: 1px solid #ffffff22;
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fdb300;
+}
+.drawer-font-setting select {
+  flex: 1;
+  min-width: 0;
+  height: 2em;
+  padding: 0 0.4em;
+  background: #18181d;
+  color: #f0f0f2;
+  border: 1px solid #ffffff33;
+  font-family: inherit;
+  font-size: 1em;
+}
+.drawer-reset-appearance {
+  margin: -0.1em 0 0.9em;
+  padding: 0.28em 0.6em;
+  background: transparent;
+  color: #ffffff99;
+  border: 1px solid #ffffff33;
+  font-family: inherit;
+  font-size: 0.7em;
+  cursor: pointer;
+}
+.drawer-reset-appearance:hover {
+  color: #fdb300;
+  border-color: #fdb300aa;
 }
 .drawer-language .language-toggle {
   margin-left: auto;

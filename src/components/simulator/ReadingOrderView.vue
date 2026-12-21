@@ -24,7 +24,7 @@ import StoryCard from './StoryCard.vue';
 import type { StorySection } from './chapterLabels';
 import skinCoverData from '../../data/skin-covers.json';
 import { exportBackupData, importBackupData } from '../../story/backup';
-import { offlineChapters, preloadChapter } from '../../story/offline';
+import { offlineChapters, preloadChapter, preloadChapters } from '../../story/offline';
 
 const props = defineProps<{
   activeTab: StorySection,
@@ -85,6 +85,20 @@ const sagas = computed(() => READING_ORDER_SAGAS.map((name) => ({
   name,
   entries: navigation.readingOrder.filter((entry) => entry.saga === name),
 })).filter((saga) => saga.entries.length > 0));
+
+const mangaArcKeys = computed(() => (
+  sagas.value.find((saga) => saga.name === 'Sangvis Ferri Arc')?.entries
+    .filter((entry) => entry.chapterType !== 'upgrading')
+    .flatMap((entry) => entry.keys) ?? []
+));
+const mangaArcRead = computed(() => (
+  mangaArcKeys.value.length > 0 && mangaArcKeys.value.every((key) => isStoryRead(key))
+));
+function markMangaArcRead() {
+  if (mangaArcKeys.value.length > 0) {
+    setStoriesRead(mangaArcKeys.value, true);
+  }
+}
 
 const libraryChapters = computed(() => {
   if (activeTab.value === 'reading') {
@@ -265,6 +279,19 @@ function offlineProgress(chapter: Chapter) {
 function toggleOffline(chapter: Chapter) {
   preloadChapter(offlineSlot(chapter), chapter, navigation.chapterKeys(chapter));
 }
+function entryOfflineSlot(entry: ResolvedReadingEntry) {
+  return `reading:${entry.index}`;
+}
+function entryOfflineStatus(entry: ResolvedReadingEntry) {
+  return offlineChapters[entryOfflineSlot(entry)]?.status;
+}
+function entryOfflineProgress(entry: ResolvedReadingEntry) {
+  const state = offlineChapters[entryOfflineSlot(entry)];
+  return state ? `${state.done}/${state.total}` : undefined;
+}
+function toggleEntryOffline(entry: ResolvedReadingEntry) {
+  preloadChapters(entryOfflineSlot(entry), entry.chapters, entry.keys);
+}
 
 function coverOfChapters(chapters: Chapter[]) {
   return coverForChapters(chapters);
@@ -400,7 +427,7 @@ function resume() {
             <h3>Install GFL1 Reader on your device</h3>
             <p v-if="canPrompt">
               Add the reader to your home screen or desktop for a full-screen,
-              app-like experience that also works offline for chapters you have opened.
+              app-like experience that also works offline for chapters you have downloaded.
             </p>
             <p v-else>
               On iPhone or iPad, open this page in Safari, tap the Share button,
@@ -449,12 +476,18 @@ function resume() {
             <div class="manga-info">
               <h3>Sangvis Ferri Arc is available as an official manga</h3>
               <p>
-                You can read the official Girls' Frontline manga on MangaDex for a
-              better way to experience the Sangvis Ferri Arc.
+                You can read the official Girls' Frontline manga on MangaDex for an
+              alternative way to experience the Sangvis Ferri Arc.
               </p>
-              <a class="manga-link"
-                href="https://mangadex.org/title/f677ba49-3348-4922-a772-f402a8aa0fb7/girls-frontline"
-                target="_blank" rel="noopener">Read on MangaDex</a>
+              <div class="manga-actions">
+                <a class="manga-link"
+                  href="https://mangadex.org/title/f677ba49-3348-4922-a772-f402a8aa0fb7/girls-frontline"
+                  target="_blank" rel="noopener">Read on MangaDex</a>
+                <button class="manga-read-button" :disabled="mangaArcRead"
+                  @click="markMangaArcRead">
+                  {{ mangaArcRead ? 'Arc marked as read' : 'I read the manga' }}
+                </button>
+              </div>
             </div>
           </aside>
           <div class="timeline">
@@ -471,7 +504,11 @@ function resume() {
               :total="statsFor(entry.keys).total"
               :read="allRead(entry.keys)"
               :disabled="entry.chapters.length === 0"
+              :show-offline="entry.chapters.length > 0"
+              :offline-status="entryOfflineStatus(entry)"
+              :offline-progress="entryOfflineProgress(entry)"
               @open="openEntry(entry)"
+              @toggle-offline="toggleEntryOffline(entry)"
               @toggle-read="toggleRead(entry.keys)">
             </story-card>
           </div>
@@ -996,6 +1033,10 @@ function resume() {
   border: 1px solid #fdb30055;
   background: linear-gradient(100deg, #17130b, #121216 70%);
 }
+.manga-info {
+  flex: 1;
+  min-width: 0;
+}
 .manga-cover {
   width: 82px;
   height: 116px;
@@ -1021,16 +1062,35 @@ function resume() {
   color: #ffffffaa;
   line-height: 1.55;
 }
-.manga-link {
+.manga-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55em;
+}
+.manga-link,
+.manga-read-button {
   display: inline-block;
   color: #fdb300;
   border: 1px solid #fdb300aa;
   padding: 0.3em 0.75em;
+  background: transparent;
+  font-family: inherit;
   font-size: 0.78em;
+  line-height: 1.35;
+  text-align: center;
   text-decoration: none;
+  cursor: pointer;
 }
-.manga-link:hover {
+.manga-link:hover,
+.manga-read-button:hover:not(:disabled),
+.manga-read-button:disabled {
   background: #fdb30022;
+}
+.manga-read-button:disabled {
+  cursor: default;
+  color: #fdb300cc;
+  border-color: #fdb30088;
 }
 .next-game-art {
   width: 148px;
@@ -1318,6 +1378,7 @@ function resume() {
   .manga-notice {
     padding: 0.7em;
     gap: 0.6em;
+    flex-wrap: wrap;
   }
   .manga-notice img {
     width: 64px;

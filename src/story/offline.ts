@@ -81,21 +81,23 @@ async function fetchStoryText(key: string): Promise<string> {
 }
 
 /** Collect every URL needed to read a chapter offline (text, images, audio). */
-async function collectChapterUrls(chapter: Chapter, keys: string[]) {
+async function collectChapterUrls(chapters: Chapter[], keys: string[]) {
   const urls = new Set<string>();
   const storyUrls = keys.map((key) => storyUrl(key, settings.language));
   storyUrls.forEach((url) => urls.add(url));
-  const cover = coverForChapter(chapter);
-  if (cover) {
-    urls.add(resolveMediaUrl(cover));
-  }
-  const doll = modDollForChapter(chapter);
-  if (doll) {
-    const spriteUrl = cropForChapter(chapter)?.dollUrl ?? doll.sprites[0]?.url;
-    if (!cropForChapter(chapter)?.dollHidden && spriteUrl) {
-      urls.add(resolveMediaUrl(spriteUrl));
+  chapters.forEach((chapter) => {
+    const cover = coverForChapter(chapter);
+    if (cover) {
+      urls.add(resolveMediaUrl(cover));
     }
-  }
+    const doll = modDollForChapter(chapter);
+    if (doll) {
+      const spriteUrl = cropForChapter(chapter)?.dollUrl ?? doll.sprites[0]?.url;
+      if (!cropForChapter(chapter)?.dollHidden && spriteUrl) {
+        urls.add(resolveMediaUrl(spriteUrl));
+      }
+    }
+  });
   const texts = await Promise.all(keys.map(fetchStoryText));
   texts.forEach((text) => {
     const matches = text.match(MEDIA_PATTERN) ?? [];
@@ -113,7 +115,7 @@ async function cacheUrl(cache: Cache, url: string) {
 }
 
 /** Download and cache all assets of a chapter, reporting progress reactively. */
-export async function preloadChapter(slotKey: string, chapter: Chapter, keys: string[]) {
+export async function preloadChapters(slotKey: string, chapters: Chapter[], keys: string[]) {
   if (offlineChapters[slotKey]?.status === 'saving') {
     return;
   }
@@ -122,7 +124,7 @@ export async function preloadChapter(slotKey: string, chapter: Chapter, keys: st
     if (!('caches' in window)) {
       throw new Error('Cache API unavailable');
     }
-    const urls = await collectChapterUrls(chapter, keys);
+    const urls = await collectChapterUrls(chapters, keys);
     const cache = await caches.open(CACHE_NAME);
     offlineChapters[slotKey] = { status: 'saving', done: 0, total: urls.length };
     let next = 0;
@@ -144,4 +146,9 @@ export async function preloadChapter(slotKey: string, chapter: Chapter, keys: st
   } catch {
     offlineChapters[slotKey] = { status: 'error', done: 0, total: 0 };
   }
+}
+
+/** Download one library chapter, keyed independently from reading-order cards. */
+export function preloadChapter(slotKey: string, chapter: Chapter, keys: string[]) {
+  return preloadChapters(slotKey, [chapter], keys);
 }
