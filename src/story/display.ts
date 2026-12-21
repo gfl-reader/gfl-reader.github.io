@@ -60,7 +60,24 @@ export function readingEntryLabel(entry: ResolvedReadingEntry): string {
   return `${readingEntryKicker(entry)} - ${readingEntryTitle(entry)}`;
 }
 
+/** Franchise/game pairing shown above each collaboration's title. */
+const COLLAB_KICKERS: Record<string, string> = {
+  'Operation Rabbit Hunt': 'BlazBlue & Guilty Gear x Girls\' Frontline',
+  'Only Master': 'Houkai Gakuen 2 x Girls\' Frontline',
+  'Glory Day': 'DJMAX RESPECT x Girls\' Frontline',
+  Valhalla: 'VA-11 HALL-A x Girls\' Frontline',
+  'Dream Theater': 'Gunslinger Girl x Girls\' Frontline',
+  'Bounty Feast': 'The Division x Girls\' Frontline',
+  'My Devil\'s Frontline': 'Dropkick on My Devil! x Girls\' Frontline',
+  'The Glistening Bloom': 'Zombie Land Saga x Girls\' Frontline',
+  'Through the Looking-Glass': 'Ghost in the Shell x Girls\' Frontline',
+  'Lorenz Butterfly': 'Arena Breakout x Girls\' Frontline',
+};
+
 export function chapterCardKicker(chapter: Chapter, type: ChapterType): string {
+  if (type === 'colab') {
+    return COLLAB_KICKERS[chapter.name] ?? 'Collaboration';
+  }
   const number = chapterNumberOf(chapter.name);
   if (number) {
     return `Chapter ${number}`;

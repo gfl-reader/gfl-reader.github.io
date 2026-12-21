@@ -5,6 +5,7 @@ import jsonCoverCrops from '../data/cover-crops.json';
 import jsonCoverChoices from '../data/cover-choices.json';
 import jsonCoverCandidates from '../data/chapter-cover-candidates.json';
 import jsonModDolls from '../data/mod-dolls.json';
+import jsonSkinFaceAnchors from '../data/skin-face-anchors.json';
 
 export interface CoverCrop {
   /** Horizontal object position, 0-100. */
@@ -236,4 +237,63 @@ export function dollFaceAnchorX(
     return sprite.faceX;
   }
   return visibleDensityCenterX(doll, topPercent, heightPercent);
+}
+
+export interface SkinFaceAnchor {
+  /** Midpoint between the eyes, as a fraction of the sprite width. */
+  x: number;
+  /** Midpoint between the eyes, as a fraction of the sprite height. */
+  y: number;
+  /** Width of the detected face box, as a fraction of the sprite width. */
+  faceW: number;
+  source: string;
+  /** Visible opaque bounds [x0, y0, x1, y1] as fractions of the square canvas. */
+  figure: [number, number, number, number];
+}
+
+const skinFaceAnchors = jsonSkinFaceAnchors as unknown as Record<string, SkinFaceAnchor>;
+
+/** Face line for SKIN bust cards, as a percentage of card width (same as MOD). */
+export const SKIN_FACE_LINE = 68;
+/** Every skin face centre sits at this percentage of the card height. */
+const SKIN_FACE_HEIGHT = 40;
+/** On a 964px-wide card this makes the detected face box about 38px wide. */
+const SKIN_FACE_WIDTH_CQW = 3.94;
+/** Keep about 5px between the opaque art and the card's right edge. */
+const SKIN_RIGHT_MARGIN_CQW = 0.52;
+
+const roundCqw = (value: number) => Math.round(value * 100) / 100;
+
+/**
+ * Placement for a Skin Stories bust. Skin sprites are mostly full-body
+ * illustrations, so unlike the MOD sprites they are scaled per artwork: the
+ * square sprite is sized from its detected face width so every face is about
+ * the same size, while `left` + `translateX` put the eye midpoint on the face
+ * line (68% of card width) and `top` puts it at 40% of the card height. The
+ * bottom of the figure is cropped by the card as a bust; the opaque figure is
+ * never pushed past the right edge. Lengths use cqw (1% of the card width), so
+ * the artwork keeps its proportions and stays aligned in any card width.
+ */
+export function skinArtStyle(url?: string): Record<string, string> | undefined {
+  const anchor = url ? skinFaceAnchors[url] : undefined;
+  if (!anchor || anchor.faceW <= 0) {
+    return undefined;
+  }
+  const [, , x1] = anchor.figure;
+  // Square sprite side in cqw: face width on screen = faceW * size.
+  const idealSize = SKIN_FACE_WIDTH_CQW / anchor.faceW;
+  // Do not let any opaque pixel reach the right edge of the card.
+  const horizontalRoom = 100 - SKIN_FACE_LINE - SKIN_RIGHT_MARGIN_CQW;
+  const maxSize = horizontalRoom / Math.max(0.0001, x1 - anchor.x);
+  const size = Math.min(idealSize, maxSize);
+  // Move the sprite up so its eye midpoint lands at SKIN_FACE_HEIGHT.
+  const faceOffsetCqw = anchor.y * size;
+  return {
+    left: `${SKIN_FACE_LINE}%`,
+    right: 'auto',
+    top: `calc(${SKIN_FACE_HEIGHT}% - ${roundCqw(faceOffsetCqw)}cqw)`,
+    height: `${roundCqw(size)}cqw`,
+    width: 'auto',
+    transform: `translateX(-${Math.round(anchor.x * 1000) / 10}%)`,
+  };
 }
