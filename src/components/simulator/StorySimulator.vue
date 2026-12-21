@@ -42,9 +42,24 @@ const loading = ref(false);
 const showHome = ref(true);
 const loadedLanguage = ref<'en' | 'zh'>(settings.language);
 const resumePromptAllowed = ref(true);
+const volumePercent = computed({
+  get: () => Math.round(settings.volume * 100),
+  set: (value: number) => { settings.volume = Math.min(1, Math.max(0, value / 100)); },
+});
 const value = ref('');
 const pendingReset = ref<string[]>([]);
 const autoResumeNext = ref(false);
+const startHint = ref<string | undefined>(undefined);
+let startHintTimer: ReturnType<typeof setTimeout> | undefined;
+function showStartHint(hint?: string) {
+  if (startHintTimer) {
+    clearTimeout(startHintTimer);
+  }
+  startHint.value = hint;
+  if (hint) {
+    startHintTimer = setTimeout(() => { startHint.value = undefined; }, 4200);
+  }
+}
 const resumeAtChoice = ref(false);
 const resumeAtBranchEnd = ref(false);
 const routeDecision = ref<RouteChoiceDecision>();
@@ -159,10 +174,11 @@ watch(() => settings.language, () => {
   }
 });
 
-function openStory(key: string) {
+function openStory(key: string, hint?: string) {
   if (key === '') {
     return;
   }
+  showStartHint(typeof hint === 'string' ? hint : undefined);
   routeDecision.value = undefined;
   const target = prepareStoryKey(key);
   resumePromptAllowed.value = true;
@@ -249,6 +265,14 @@ function formatSectionLabel(key: string, includePart = true) {
     : '';
   return `${chapter} — ${target.story.name}${part}`;
 }
+function syncPageTitle() {
+  if (showHome.value || value.value === '') {
+    document.title = 'GFL1 Reader';
+    return;
+  }
+  document.title = formatSectionLabel(value.value);
+}
+watch([showHome, value], syncPageTitle, { immediate: true });
 function formatReadingLabel(reading: ResolvedReadingEntry) {
   return [readingEntryKicker(reading), readingEntryTitle(reading)]
     .filter(Boolean).join(' · ');
@@ -374,6 +398,9 @@ const currentReadingIndex = computed(() => {
   return reading ? navigation.readingOrder.indexOf(reading) : -1;
 });
 const nextChapterSuggestion = computed(() => {
+  if (!chapterComplete.value) {
+    return undefined;
+  }
   const index = currentReadingIndex.value;
   if (index < 0 || index + 1 >= navigation.readingOrder.length) {
     return undefined;
@@ -389,6 +416,9 @@ const nextChapterSuggestion = computed(() => {
   } : undefined;
 });
 const nextUnreadSuggestion = computed(() => {
+  if (!chapterComplete.value) {
+    return undefined;
+  }
   const index = currentReadingIndex.value;
   if (index < 0) {
     return undefined;
@@ -465,6 +495,26 @@ const nextStoryline = computed(() => {
     description: 'Swap to the next storyline in this chapter.',
   };
 });
+
+function handleNavigate(key: string) {
+  const current = currentEntry.value;
+  const targetEntry = navigation.getEntry(navigation.storyStartKey(key));
+  if (current && targetEntry && current.chapter === targetEntry.chapter) {
+    const route = activeRoute.value;
+    if (route) {
+      const target = route.steps.findIndex(
+        (step) => step.nodeKey === targetEntry.key || step.partKeys.includes(key),
+      );
+      if (target > route.currentStepIndex) {
+        setStoriesRead(
+          route.steps.slice(0, target).flatMap((step) => step.partKeys),
+          true,
+        );
+      }
+    }
+  }
+  openStory(key);
+}
 const endTitleOverride = computed(() => {
   if (branchChoices.value.length > 0) {
     return 'Branch point';
@@ -652,6 +702,11 @@ async function importBackup(event: Event) {
             <input type="range" min="0.2" max="4" step="0.1" v-model.number="settings.autoDelay" />
             <span class="drawer-setting-value">{{ settings.autoDelay.toFixed(1) }}s</span>
           </div>
+          <div class="drawer-setting">
+            <span>Volume</span>
+            <input type="range" min="0" max="100" step="5" v-model.number="volumePercent" />
+            <span class="drawer-setting-value">{{ volumePercent }}%</span>
+          </div>
           <div class="drawer-setting drawer-language">
             <span>Language</span>
             <div class="language-toggle">
@@ -691,6 +746,7 @@ async function importBackup(event: Event) {
         :back-to-choice="backToChoice"
         :next-storyline="nextStoryline"
         :end-title-override="endTitleOverride"
+        :start-hint="startHint"
         :chapter-complete="chapterComplete"
         :timeline="chapterTimeline"
         :allow-resume="resumePromptAllowed"
@@ -707,7 +763,7 @@ async function importBackup(event: Event) {
         @resume-checked="resumePromptAllowed = false"
         @timeline-select="timelineSelect"
         @menu="showMenu = true" @home="goHome"
-        @navigate="openStory" @open-map="openMap"
+        @navigate="handleNavigate" @open-map="openMap"
         :chunk="chunk"
         :loading="loading"
       >
