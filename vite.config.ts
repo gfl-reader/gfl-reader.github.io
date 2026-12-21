@@ -25,6 +25,7 @@ export default defineConfig(({ mode }) => {
         } : {
           editor: fileURLToPath(new URL('./index.html', import.meta.url)),
           simulator: fileURLToPath(new URL('./simulator.html', import.meta.url)),
+          covers: fileURLToPath(new URL('./covers.html', import.meta.url)),
         },
       },
     },
