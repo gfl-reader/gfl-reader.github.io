@@ -11,6 +11,7 @@ import {
   isStoryRead, progress, setStoriesRead, statsFor,
 } from '../../story/progress';
 import { settings } from '../../story/settings';
+import { useInstallPrompt } from '../../story/pwa';
 import {
   chapterCardKicker, chapterCardTitle, readingEntryKicker, readingEntryTitle,
 } from '../../story/display';
@@ -24,6 +25,9 @@ const props = defineProps<{
   activeTab: StorySection,
 }>();
 const isDev = import.meta.env.DEV;
+const {
+  canPrompt, ios, standalone, dismissed, installed, install, dismiss,
+} = useInstallPrompt();
 
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{
@@ -211,6 +215,26 @@ function resume() {
       </nav>
 
       <main class="reading-main">
+        <section v-if="!dismissed && !installed && !standalone && (canPrompt || ios)"
+          class="install-banner">
+          <div class="install-info">
+            <span class="install-kicker">Progressive web app</span>
+            <h3>Install gfStory on your device</h3>
+            <p v-if="canPrompt">
+              Add the reader to your home screen or desktop for a full-screen,
+              app-like experience that also works offline for chapters you have opened.
+            </p>
+            <p v-else>
+              On iPhone or iPad, open this page in Safari, tap the Share button,
+              then choose <strong>Add to Home Screen</strong>.
+            </p>
+          </div>
+          <div class="install-actions">
+            <button v-if="canPrompt" class="primary" @click="install">Install app</button>
+            <button class="secondary" @click="dismiss">Not now</button>
+          </div>
+        </section>
+
         <section v-if="canResume" id="reading-continue" class="reading-resume">
           <div class="resume-info">
             <span class="resume-label">Continue reading</span>
@@ -490,6 +514,55 @@ function resume() {
   margin-bottom: 2em;
   border: 1px solid #fdb30080;
   background: linear-gradient(90deg, #fdb30012, transparent 60%);
+}
+.install-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  flex-wrap: wrap;
+  margin-bottom: 1.2em;
+  padding: 0.9em 1.1em;
+  border: 1px solid #6fb3e066;
+  background: linear-gradient(90deg, #6fb3e014, transparent 65%);
+}
+.install-info h3 {
+  margin: 0.1em 0 0.2em;
+  font-size: 1em;
+  font-weight: 600;
+}
+.install-info p {
+  margin: 0;
+  color: #ffffff8c;
+  font-size: 0.82em;
+  line-height: 1.5;
+}
+.install-kicker {
+  color: #6fb3e0;
+  font-size: 0.68em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.install-actions {
+  display: flex;
+  gap: 0.5em;
+  flex: none;
+}
+.install-actions .primary {
+  background: #6fb3e0;
+  color: #0b0b0d;
+  border: none;
+  padding: 0.5em 0.9em;
+  font-size: 0.82em;
+  cursor: pointer;
+}
+.install-actions .secondary {
+  background: none;
+  border: 1px solid #ffffff33;
+  color: #ffffff99;
+  padding: 0.5em 0.9em;
+  font-size: 0.82em;
+  cursor: pointer;
 }
 .reading-resume h3 {
   margin: 0.1em 0 0.2em;

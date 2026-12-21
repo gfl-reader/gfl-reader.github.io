@@ -2,7 +2,7 @@ import type {
   Chapter, ChapterType, GfChaptersInfo, Story,
 } from '../types/assets';
 
-import chapterPresets from '../assets/chapters.json';
+import { chapters as chapterPresets } from './chapterData';
 import { CHAPTER_EDGES, MAPPED_CHAPTERS } from '../components/simulator/edges';
 import {
   additionalChapters,
@@ -299,4 +299,4 @@ export class Navigation {
   }
 }
 
-export const navigation = new Navigation(chapterPresets as GfChaptersInfo);
+export const navigation = new Navigation(chapterPresets);
