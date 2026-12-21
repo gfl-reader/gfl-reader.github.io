@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { CheckCircleFilled, CircleOutlined } from '@vicons/material';
 
-import type { CoverCrop } from '../../story/covers';
+import type { CoverCrop, ModDoll } from '../../story/covers';
 
 const props = defineProps<{
   kicker: string,
@@ -10,6 +10,7 @@ const props = defineProps<{
   subtitle?: string,
   cover?: string,
   coverCrop?: CoverCrop,
+  doll?: ModDoll,
   percent: number,
   readCount: number,
   total: number,
@@ -37,6 +38,20 @@ const coverStyle = computed(() => {
     transformOrigin: `${crop.x}% ${crop.y}%`,
   };
 });
+
+const dollSrc = computed(() => {
+  const { doll } = props;
+  if (!doll || doll.sprites.length === 0 || props.coverCrop?.dollHidden) {
+    return undefined;
+  }
+  return props.coverCrop?.dollUrl ?? doll.sprites[0].url;
+});
+
+const dollStyle = computed(() => ({
+  left: `${props.coverCrop?.dollX ?? 78}%`,
+  top: `${props.coverCrop?.dollY ?? 0}%`,
+  height: `${props.coverCrop?.dollScale ?? 320}%`,
+}));
 </script>
 
 <template>
@@ -45,6 +60,7 @@ const coverStyle = computed(() => {
       <img v-if="cover" class="card-image" :src="cover" :style="coverStyle"
         loading="lazy" alt="" />
       <div class="card-shade"></div>
+      <img v-if="dollSrc" class="card-doll" :src="dollSrc" :style="dollStyle" alt="" />
       <div class="card-content">
         <span v-if="kicker && kicker !== title" class="card-kicker">{{ kicker }}</span>
         <h3 class="card-title">{{ title }}</h3>
@@ -120,12 +136,23 @@ const coverStyle = computed(() => {
 }
 .card-content {
   position: relative;
+  z-index: 2;
   min-height: 118px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 1em 1.2em 2.6em;
   pointer-events: none;
+}
+.card-doll {
+  position: absolute;
+  z-index: 1;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 8px #000a);
 }
 .card-kicker {
   color: #fdb300;

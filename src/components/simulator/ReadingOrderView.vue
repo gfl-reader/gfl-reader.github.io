@@ -16,7 +16,7 @@ import {
   chapterCardKicker, chapterCardTitle, readingEntryKicker, readingEntryTitle,
 } from '../../story/display';
 import {
-  coverForChapter, coverForChapters, cropForChapter,
+  coverForChapter, coverForChapters, cropForChapter, modDollForChapter,
 } from '../../story/covers';
 import StoryCard from './StoryCard.vue';
 import type { StorySection } from './chapterLabels';
@@ -263,6 +263,7 @@ function resume() {
               :title="readingEntryTitle(entry)"
               :cover="coverOfChapters(entry.chapters)"
               :cover-crop="entry.chapters[0] ? cropForChapter(entry.chapters[0]) : undefined"
+              :doll="entry.chapters[0] ? modDollForChapter(entry.chapters[0]) : undefined"
               :percent="percent(entry.keys)"
               :read-count="statsFor(entry.keys).read"
               :total="statsFor(entry.keys).total"
@@ -338,6 +339,7 @@ function resume() {
           :subtitle="`${navigation.chapterKeys(chapter).length} scenes`"
           :cover="coverOfChapter(chapter)"
           :cover-crop="cropForChapter(chapter)"
+          :doll="modDollForChapter(chapter)"
           :percent="percent(navigation.chapterKeys(chapter))"
           :read-count="statsFor(navigation.chapterKeys(chapter)).read"
           :total="statsFor(navigation.chapterKeys(chapter)).total"

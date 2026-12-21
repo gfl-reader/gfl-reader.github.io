@@ -54,6 +54,7 @@ cd ..
 pnpm install
 pnpm build-covers
 pnpm build-cover-candidates
+pnpm build-mod-dolls
 pnpm build-index
 pnpm build
 
