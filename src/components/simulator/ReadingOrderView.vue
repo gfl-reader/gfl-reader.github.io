@@ -117,10 +117,32 @@ const resumeRecord = computed(() => (
 const resumeEntry = computed(() => (
   resumeKey.value ? navigation.getEntry(resumeKey.value) : undefined
 ));
-const canResume = computed(() => (
+const canResume = computed(() => !!resumeKey.value && !!resumeRecord.value && !!resumeEntry.value);
+const isCurrentlyReading = computed(() => (
   resumeRecord.value?.status === 'reading' && !!resumeRecord.value.save
 ));
 const resumeTitle = computed(() => resumeEntry.value?.title ?? resumeKey.value ?? '');
+
+const nextUnreadAfterLast = computed(() => {
+  const current = resumeEntry.value;
+  let start = 0;
+  if (current) {
+    const reading = navigation.readingEntryForChapter(current.chapter);
+    const index = reading ? navigation.readingOrder.indexOf(reading) : -1;
+    start = index + 1;
+  }
+  for (let i = start; i < navigation.readingOrder.length; i += 1) {
+    const unread = navigation.readingOrder[i].keys.find((key) => !isStoryRead(key));
+    if (unread) {
+      return {
+        key: unread,
+        title: navigation.getEntry(unread)?.title ?? unread,
+        index: navigation.readingOrder[i].index,
+      };
+    }
+  }
+  return undefined;
+});
 
 function stripHtml(html: string) {
   const div = document.createElement('div');
@@ -174,6 +196,11 @@ function openEntry(entry: ResolvedReadingEntry) {
 }
 
 function openChapter(chapter: Chapter) {
+  if (resumeKey.value && resumeEntry.value?.chapter === chapter
+    && resumeRecord.value?.status === 'reading') {
+    emit('select', resumeKey.value);
+    return;
+  }
   const ep = navigation.epForChapter(chapter);
   if (ep) {
     emit('open-map', ep);
@@ -199,6 +226,16 @@ function coverOfChapter(chapter: Chapter) {
 
 function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function scrollToNextUnread(index: number) {
+  const element = document.getElementById(`reading-entry-${index}`);
+  if (!element) {
+    return;
+  }
+  const header = document.querySelector('.reading-topbar')?.getBoundingClientRect().height ?? 0;
+  const top = element.getBoundingClientRect().top + window.scrollY - header - 150;
+  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
 }
 
 function resume() {
@@ -278,13 +315,15 @@ function resume() {
 
         <section v-if="canResume" id="reading-continue" class="reading-resume">
           <div class="resume-info">
-            <span class="resume-label">Continue reading</span>
+            <span class="resume-label">
+              {{ isCurrentlyReading ? 'Continue reading' : 'Last read' }}
+            </span>
             <h3>{{ resumeTitle }}</h3>
             <p v-if="resumePreview" class="resume-text">{{ resumePreview }}</p>
           </div>
           <button class="primary" @click="resume">
             <play-circle-filled class="resume-icon" />
-            Resume
+            {{ isCurrentlyReading ? 'Resume' : 'Read again' }}
           </button>
         </section>
 
@@ -314,6 +353,7 @@ function resume() {
           </aside>
           <div class="timeline">
             <story-card v-for="entry in saga.entries" :key="entry.index"
+              :id="`reading-entry-${entry.index}`"
               :kicker="entry.chapters.length > 0 ? readingEntryKicker(entry) : 'Not available yet'"
               :title="readingEntryTitle(entry)"
               :cover="coverOfChapters(entry.chapters)"
@@ -380,6 +420,13 @@ function resume() {
           </p>
         </section>
       </main>
+      <button v-if="nextUnreadAfterLast" class="next-unread-fab"
+        :title="`Next unread: ${nextUnreadAfterLast.title}`"
+        :aria-label="`Next unread: ${nextUnreadAfterLast.title}`"
+        @click="scrollToNextUnread(nextUnreadAfterLast.index)">
+        <span class="next-unread-label">Next chapter</span>
+        <span class="next-unread-arrow">&darr;</span>
+      </button>
     </div>
 
     <div v-else class="library-body">
@@ -704,6 +751,44 @@ function resume() {
   padding-top: 1em;
   border-top: 1px solid #ffffff22;
   scroll-margin-top: 130px;
+}
+.next-unread-fab {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.55rem 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #fdb300aa;
+  background: #0b0b0df0;
+  color: #f4f4f5;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 4px 16px #000c, 0 0 0 1px #fdb30022 inset;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+.next-unread-fab:hover {
+  background: #17140d;
+  border-color: #fdb300;
+  transform: translateY(-2px);
+}
+.next-unread-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  background: #fdb300;
+  color: #0b0b0d;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
 }
 .manga-notice {
   display: flex;

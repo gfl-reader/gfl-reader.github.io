@@ -88,11 +88,35 @@ const homeTab = ref<StorySection>('reading');
 const menu = ref<MenuInst>();
 const storyList = ref<InstanceType<typeof StoryList>>();
 watch(() => value.value, (file) => {
-  menu.value?.showOption(file);
+  if (file === '') {
+    return;
+  }
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  const target = prepareStoryKey(file);
+  if (target !== file) {
+    value.value = target;
+    return;
+  }
+  menu.value?.showOption(target);
   showMenu.value = false;
   showHome.value = false;
-  switchStory(`${storyBase.value}${file}`);
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  syncUrl(target);
+  switchStory(`${storyBase.value}${target}`);
 });
+
+function prepareStoryKey(key: string): string {
+  const entry = navigation.getEntry(key);
+  if (!entry) {
+    return key;
+  }
+  const keys = navigation.chapterKeys(entry.chapter);
+  if (keys.length > 0 && keys.every((part) => isStoryRead(part))) {
+    setStoriesRead(keys, false);
+    return navigation.flowOrderForChapter(entry.chapter)[0]?.key ?? keys[0];
+  }
+  return key;
+}
 
 function syncUrl(key: string | null, replace = false) {
   const url = new URL(window.location.href);
@@ -123,19 +147,16 @@ function openStory(key: string) {
   if (key === '') {
     return;
   }
-  resumePromptAllowed.value = false;
+  const target = prepareStoryKey(key);
+  resumePromptAllowed.value = true;
   showHome.value = false;
-  if (isStoryRead(key) && !suppressReadReset.value) {
-    const current = navigation.getEntry(key);
-    setStoriesRead(current ? navigation.chapterKeys(current.chapter) : [key], false);
-  }
-  if (value.value === key) {
-    switchStory(`${storyBase.value}${key}`);
-    syncUrl(key);
+  if (value.value === target) {
+    switchStory(`${storyBase.value}${target}`);
+    syncUrl(target);
     return;
   }
-  value.value = key;
-  syncUrl(key);
+  value.value = target;
+  syncUrl(target);
 }
 
 function openMapForEp(ep: string) {
@@ -161,19 +182,58 @@ const chapterComplete = computed(() => {
     : false;
 });
 const nextSuggestion = computed(() => {
-  if (value.value === '') {
+  const current = currentEntry.value;
+  if (!current) {
     return undefined;
   }
-  const next = navigation.findNextUnread(value.value, isStoryRead);
+  const flow = navigation.flowOrderForChapter(current.chapter);
+  const index = flow.findIndex((entry) => entry.key === current.key);
+  const next = index >= 0 ? flow[index + 1] : undefined;
   if (!next) {
     return undefined;
   }
   return {
     key: next.key,
     title: next.title,
-    kind: chapterComplete.value ? 'chapter' as const : 'continue' as const,
-    sameChapter: currentEntry.value !== undefined && next.chapter === currentEntry.value.chapter,
+    kind: 'continue' as const,
+    sameChapter: true,
   };
+});
+const currentReadingIndex = computed(() => {
+  const current = currentEntry.value;
+  if (!current) {
+    return -1;
+  }
+  const reading = navigation.readingEntryForChapter(current.chapter);
+  return reading ? navigation.readingOrder.indexOf(reading) : -1;
+});
+function suggestionFor(key: string, kind: 'continue' | 'chapter') {
+  const next = navigation.getEntry(key);
+  return next ? {
+    key, title: next.title, kind, sameChapter: false,
+  } : undefined;
+}
+const nextChapterSuggestion = computed(() => {
+  const index = currentReadingIndex.value;
+  if (index < 0 || index + 1 >= navigation.readingOrder.length) {
+    return undefined;
+  }
+  const next = navigation.readingOrder[index + 1];
+  const key = next.keys[0];
+  return key ? suggestionFor(key, 'chapter') : undefined;
+});
+const nextUnreadSuggestion = computed(() => {
+  const index = currentReadingIndex.value;
+  if (index < 0) {
+    return undefined;
+  }
+  for (let i = index + 1; i < navigation.readingOrder.length; i += 1) {
+    const unread = navigation.readingOrder[i].keys.find((key) => !isStoryRead(key));
+    if (unread) {
+      return suggestionFor(unread, 'chapter');
+    }
+  }
+  return undefined;
 });
 const canOpenMap = computed(() => !!currentEntry.value
   && navigation.epForChapter(currentEntry.value.chapter) !== undefined);
@@ -346,6 +406,8 @@ async function importBackup(event: Event) {
         :story-key="value"
         :story-title="storyTitle"
         :next-suggestion="nextSuggestion"
+        :next-chapter="nextChapterSuggestion"
+        :next-unread-chapter="nextUnreadSuggestion"
         :branch-choices="branchChoices"
         :chapter-complete="chapterComplete"
         :timeline="chapterTimeline"

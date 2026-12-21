@@ -268,7 +268,7 @@ export class Navigation {
     if (!entry) {
       return undefined;
     }
-    const chapterEntries = this.entriesForChapter(entry.chapter);
+    const chapterEntries = this.flowOrderForChapter(entry.chapter);
     const unreadIn = (list: StoryEntry[]) => list.find((e) => !isRead(e.key));
 
     const branch = unreadIn(this.graphSuccessors(key));
@@ -303,11 +303,6 @@ export class Navigation {
         }
       }
       frontier = nextFrontier;
-    }
-
-    const remaining = unreadIn(chapterEntries);
-    if (remaining) {
-      return remaining;
     }
 
     const readingIndex = this.readingIndexForChapter(entry.chapter);
