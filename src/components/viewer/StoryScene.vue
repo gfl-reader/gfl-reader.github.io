@@ -669,6 +669,9 @@ watch(() => props.history, (history) => {
 }
 
 @media (max-width: 700px), (pointer: coarse) {
+  .dialog {
+    margin-bottom: 0.65em;
+  }
   .story-background .button-slot {
     margin: 0.4em 0.65em;
     row-gap: 0.35em;
