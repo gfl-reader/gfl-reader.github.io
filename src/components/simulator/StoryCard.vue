@@ -312,19 +312,23 @@ const offlineTitle = computed(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 1.7em;
+  height: 1.7em;
   padding: 0;
   margin-right: 0.55em;
-  border: none;
-  background: none;
-  color: #ffffff99;
+  border: 1px solid #ffffff33;
+  border-radius: 50%;
+  background: #0b0b0daa;
+  color: #fdb300;
   cursor: pointer;
 }
 .offline-button svg {
-  width: 1.15em;
-  height: 1.15em;
+  width: 1em;
+  height: 1em;
 }
 .offline-button:hover {
-  color: #fdb300;
+  color: #ffd166;
+  border-color: #fdb300;
 }
 .offline-button.saved {
   color: #63e2b7;

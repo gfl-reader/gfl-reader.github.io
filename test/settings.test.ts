@@ -18,6 +18,10 @@ describe('reader settings normalization', () => {
       textSpeed: 180,
       autoDelay: 2.3,
       volume: 0.85,
+      textSize: 125,
+      uiScale: 115,
+      lineSpacing: 1.7,
+      readingFont: 'Georgia',
       language: 'zh',
       injected: 'ignored',
     })).toEqual({
@@ -28,6 +32,10 @@ describe('reader settings normalization', () => {
       textSpeed: 180,
       autoDelay: 2.3,
       volume: 0.85,
+      textSize: 125,
+      uiScale: 115,
+      lineSpacing: 1.7,
+      readingFont: 'Georgia',
       language: 'zh',
     });
   });
@@ -42,6 +50,10 @@ describe('reader settings normalization', () => {
       textboxHidden: 'yes',
       landscapeLock: 1,
       language: 'fr',
+      textSize: 500,
+      uiScale: 10,
+      lineSpacing: 9,
+      readingFont: 'Bad"font<>',
     })).toEqual({
       ...DEFAULT_SETTINGS,
       textHeight: 72,
@@ -49,6 +61,10 @@ describe('reader settings normalization', () => {
       textSpeed: 500,
       autoDelay: 0.2,
       volume: 1,
+      textSize: 180,
+      uiScale: 80,
+      lineSpacing: 2.2,
+      readingFont: 'Badfont',
     });
     expect(normalizeSettings({ textHeight: null, textWidth: null }))
       .toMatchObject({ textHeight: null, textWidth: null });

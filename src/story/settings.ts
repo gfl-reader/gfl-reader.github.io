@@ -20,6 +20,14 @@ export interface ViewerSettings {
   autoDelay: number;
   /** Master BGM/SFX volume, 0..1. */
   volume: number;
+  /** Dialogue text size multiplier, percentage of the base reading size. */
+  textSize: number;
+  /** Scale of the menus and home interface, percentage. */
+  uiScale: number;
+  /** Dialogue line-height multiplier. */
+  lineSpacing: number;
+  /** Installed font family used for dialogue; empty uses the default. */
+  readingFont: string;
   /** Language of the story text. */
   language: StoryLanguage;
 }
@@ -32,6 +40,10 @@ export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   textSpeed: 100,
   autoDelay: 0.8,
   volume: 0.5,
+  textSize: 100,
+  uiScale: 100,
+  lineSpacing: 1.4,
+  readingFont: '',
   language: 'en',
 });
 
@@ -77,8 +89,36 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
     textSpeed: finiteNumber(value.textSpeed, DEFAULT_SETTINGS.textSpeed, 50, 500),
     autoDelay: finiteNumber(value.autoDelay, DEFAULT_SETTINGS.autoDelay, 0.2, 4),
     volume: finiteNumber(value.volume, DEFAULT_SETTINGS.volume, 0, 1),
+    textSize: finiteNumber(value.textSize, DEFAULT_SETTINGS.textSize, 80, 180),
+    uiScale: finiteNumber(value.uiScale, DEFAULT_SETTINGS.uiScale, 80, 140),
+    lineSpacing: finiteNumber(value.lineSpacing, DEFAULT_SETTINGS.lineSpacing, 1, 2.2),
+    readingFont: typeof value.readingFont === 'string'
+      ? [...value.readingFont]
+        .filter((character) => character.charCodeAt(0) >= 32)
+        .join('')
+        .replace(/["'\\<>]/g, '')
+        .trim()
+        .slice(0, 80)
+      : DEFAULT_SETTINGS.readingFont,
     language: value.language === 'zh' ? 'zh' : 'en',
   };
+}
+
+/** Applies accessibility and reading typography settings to the live page. */
+export function applyAppearance() {
+  if (typeof document === 'undefined') {
+    return;
+  }
+  const root = document.documentElement;
+  root.style.fontSize = `${settings.uiScale}%`;
+  root.style.setProperty('--reader-text-scale', String(settings.textSize / 100));
+  root.style.setProperty('--reader-line-height', String(settings.lineSpacing));
+  root.style.setProperty(
+    '--reader-font',
+    settings.readingFont
+      ? `"${settings.readingFont}", 'Noto Sans SC', sans-serif`
+      : "'Noto Sans SC', sans-serif",
+  );
 }
 
 function writeNow() {
@@ -123,6 +163,7 @@ export function flushSettings() {
 }
 
 watch(settings, () => {
+  applyAppearance();
   if (applyingStored) {
     return;
   }
@@ -131,6 +172,8 @@ watch(settings, () => {
     scheduleSave();
   }
 }, { deep: true, flush: 'sync' });
+
+applyAppearance();
 
 if (typeof window !== 'undefined') {
   window.addEventListener('pagehide', flushSettings);

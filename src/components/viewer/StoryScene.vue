@@ -477,7 +477,9 @@ watch(() => props.history, (history) => {
 }
 
 .dialog .text {
-  font-size: 1.1em;
+  font-family: var(--reader-font, 'Noto Sans SC', sans-serif);
+  font-size: calc(1.1em * var(--reader-text-scale, 1));
+  line-height: var(--reader-line-height, 1.4);
   margin: 0.5em 1.2em 1.2em 1.2em;
   word-wrap: break-word;
   overflow-y: auto;
