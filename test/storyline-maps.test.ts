@@ -830,7 +830,7 @@ describe('event archive curation', () => {
       assert.equal(Object.prototype.hasOwnProperty.call(choices, oldName), false, oldName);
     });
     Object.entries(choices).forEach(([name, cover]) => {
-      assert.ok(fs.existsSync(`public${cover}`), `${name} has a missing cover ${cover}`);
+      assert.ok(hasCover(cover), `${name} has a missing cover ${cover}`);
     });
   });
 });
