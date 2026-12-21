@@ -218,6 +218,7 @@ const REMOVED_FILES = new Set([
 // Chinese-only later chapters translated from the Chinese mirror catalog.
 // Files absent from the mirror (15.9 extras) keep their cleaned fallback.
 const MIRROR_TITLES: Record<string, string> = {
+  '-77-1-1.txt': 'Countless Paths',
   '-76-a-2.txt': 'Ashen Paradise',
   '-76-a-4.txt': "The Devil's First Birth",
   '-76-a-6.txt': 'Truth',
@@ -738,6 +739,45 @@ function main() {
         seen.add(node.key);
       }
     });
+
+    // Tiny branchless interludes (fewer than 10 spoken/narrated paragraphs)
+    // are part of the previous scene, not a separate map node. Merge their
+    // files into the preceding story node so they still read in sequence.
+    const paragraphs = (file: string) => {
+      try {
+        const text = fs.readFileSync(path.join(root, 'public/stories', file), 'utf8');
+        return (text.match(/<p>(?!<\/p>).*?<\/p>/g) ?? []).length;
+      } catch {
+        return 99;
+      }
+    };
+    const storiesByKey = new Map(
+      chapter.stories.map((story) => [filesOf(story)[0], story]),
+    );
+    const shortKeys = new Set(
+      [...storiesByKey].filter(([key]) => paragraphs(key) < 10).map(([key]) => key),
+    );
+    if (['main', 'event', 'colab'].includes(type)) {
+      const sourceChapter = chapter;
+      flows = flows.map((flow) => {
+        const kept: string[] = [];
+        flow.forEach((key) => {
+          const previous = kept.length > 0 ? kept[kept.length - 1] : undefined;
+          if (previous && shortKeys.has(key)) {
+            const host = storiesByKey.get(previous);
+            const extra = storiesByKey.get(key);
+            if (host && extra) {
+              host.files.push(...extra.files);
+              storiesByKey.delete(key);
+              sourceChapter.stories = sourceChapter.stories.filter((story) => story !== extra);
+              return;
+            }
+          }
+          kept.push(key);
+        });
+        return kept;
+      }).filter((flow) => flow.length > 0);
+    }
 
     const edges: GeneratedEdge[] = [];
     flows.forEach((flow) => {
