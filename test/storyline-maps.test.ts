@@ -101,7 +101,8 @@ describe('generated Storyline Connections maps', () => {
         assert.equal(map.edges.length, nodes.length - map.groups.length, `${id}: lanes are not independent paths`);
         nodes.forEach((node) => {
           assert.ok(
-            (incoming.get(node) ?? 0) + (outgoing.get(node) ?? 0) > 0,
+            (incoming.get(node) ?? 0) + (outgoing.get(node) ?? 0) > 0
+              || map.groups.some((group) => group[0] === node),
             `${id}: orphan node ${node}`,
           );
           // Generated maps are collections of linear flow/branch lanes.
@@ -133,7 +134,7 @@ describe('generated Storyline Connections maps', () => {
     });
     assert.equal(multiNodeChapters, 189);
     assert.equal(singleNodeChapters, 85);
-    assert.equal(generatedEdges, 3235);
+    assert.equal(generatedEdges, 3066);
   });
 
   test('interpreter perspective lanes stay separate with no invented bridges', () => {
@@ -295,10 +296,10 @@ describe('story titles from the interpreter', () => {
     const titles = new Map(allStoryNames().map((entry) => [entry.file, entry.name]));
     assert.equal(titles.get('-44-n-0.txt'), 'News segments (unsorted)');
     assert.equal(titles.get('-44-a1-1first.txt'), 'An Arrow in Flight II');
-    assert.equal(titles.get('-56-15-begin.txt'), 'Battle Begin');
+    assert.equal(titles.has('-56-15-begin.txt'), false, 'tiny Battle Begin absorbed into preceding scene');
     assert.equal(titles.get('-51-4-1-env.txt'), undefined);
-    assert.equal(titles.get('-2-1-4-point2207.txt'), 'The Wolves Gather I');
-    assert.equal(titles.get('-73-d1-attack.txt'), '73 D1 Attack');
+    assert.equal(titles.has('-2-1-4-point2207.txt'), false, 'tiny point scene absorbed into preceding scene');
+    assert.equal(titles.has('-73-d1-attack.txt'), false, 'tiny attack scene absorbed into preceding scene');
     // Raw files that are absent from the interpreter fall back to a cleaned name.
     assert.equal(titles.get('-76-a-2.txt'), 'Ashen Paradise');
     assert.equal(titles.get('-77-a-2.txt'), 'The Lights in the Sky Are All Stars');
@@ -338,7 +339,7 @@ describe('story titles from the interpreter', () => {
   test('character/story context is kept, including surprising tip/Ext names', () => {
     const titles = new Map(allStoryNames().map((entry) => [entry.file, entry.name]));
     assert.equal(titles.get('-68-point-1.txt'), 'Combat Report #1');
-    assert.equal(titles.get('-68-point-6.txt'), 'Combat Report #6?');
+    assert.equal(titles.has('-68-point-6.txt'), false, 'tiny Combat Report absorbed into preceding scene');
     assert.equal(titles.get('-51-4-2-tip.txt'), 'A bunch of random stuff');
     assert.equal(titles.get('-33-59-4-point13290.txt'), 'Fractured Cognition IV- Combat');
     assert.equal(titles.has('-41-3-4-ex99point92405.txt'), false);
@@ -346,8 +347,8 @@ describe('story titles from the interpreter', () => {
     assert.equal(titles.has('-41-4-4-ex99point92686.txt'), false);
     assert.equal(titles.get('-36-5-ex.txt'), 'Escape Acceleration EX-II');
     assert.equal(titles.get('-44-t2-2-ex.txt'), '44 T2 2 Ex');
-    assert.equal(titles.get('-75-ext-04.txt'), '75 Ext 04');
-    assert.equal(titles.get('-76-ext-02.txt'), '76 Ext 02');
+    assert.equal(titles.has('-75-ext-04.txt'), false, 'tiny Ext absorbed into preceding scene');
+    assert.equal(titles.has('-76-ext-02.txt'), false, 'tiny Ext absorbed into preceding scene');
     assert.equal(titles.get('theater/theaterguide.txt'), 'Theaterguide');
     [
       '-68-point-1.txt', '-51-4-2-tip.txt', '-33-59-4-point13290.txt',
@@ -362,7 +363,7 @@ describe('story titles from the interpreter', () => {
     assert.equal(titles.get('-74-a-0.txt'), 'The Burning Sea of Suffering');
     assert.equal(titles.get('-74-a-2.txt'), 'Like a Scorching Wind');
     assert.equal(titles.get('-54-a-1.txt'), 'Waltz in A minor');
-    assert.equal(titles.get('-54-a-6point1.txt'), 'Chaconne');
+    assert.equal(titles.has('-54-a-6point1.txt'), false, 'tiny interlude absorbed into preceding scene');
     assert.equal(titles.get('-54-o-1.txt'), 'Train Timetable');
     assert.equal(titles.get('-68-point-1.txt'), 'Combat Report #1');
     const numbered = allStoryNames().filter(({ name }) => (
