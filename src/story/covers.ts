@@ -29,6 +29,18 @@ export interface ModDoll {
 
 const modDolls = jsonModDolls as Record<string, ModDoll>;
 
+/**
+ * Per-background default crops. Only listed backgrounds get a custom Y;
+ * every other uncropped cover centres at 50%.
+ */
+const BACKGROUND_CROP_DEFAULTS: Record<string, Partial<CoverCrop>> = {
+  '/images/background/bg_base.png': { y: 57 },
+};
+
+export function backgroundDefaultCrop(url?: string): Partial<CoverCrop> {
+  return (url ? BACKGROUND_CROP_DEFAULTS[url] : undefined) ?? {};
+}
+
 const iopCovers = jsonIopCovers as Record<string, string>;
 export const savedCoverCrops = jsonCoverCrops as Record<string, CoverCrop>;
 export const savedCoverChoices = jsonCoverChoices as Record<string, string>;

@@ -2,7 +2,9 @@
 import { computed } from 'vue';
 import { CheckCircleFilled, CircleOutlined } from '@vicons/material';
 
-import { defaultDollPlacement, type CoverCrop, type ModDoll } from '../../story/covers';
+import {
+  backgroundDefaultCrop, defaultDollPlacement, type CoverCrop, type ModDoll,
+} from '../../story/covers';
 
 const props = defineProps<{
   kicker: string,
@@ -29,9 +31,10 @@ const variant = props.variant ?? 'main';
 
 const coverStyle = computed(() => {
   const crop = props.coverCrop;
-  const x = crop?.x ?? 50;
-  const y = crop?.y ?? 57;
-  const zoom = crop?.zoom ?? 1;
+  const defaults = backgroundDefaultCrop(props.cover);
+  const x = crop?.x ?? defaults.x ?? 50;
+  const y = crop?.y ?? defaults.y ?? 50;
+  const zoom = crop?.zoom ?? defaults.zoom ?? 1;
   return {
     objectPosition: `${x}% ${y}%`,
     transform: `scale(${zoom})`,

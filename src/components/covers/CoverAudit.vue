@@ -7,7 +7,7 @@ import { ContentCopyFilled, DeleteFilled, DownloadFilled } from '@vicons/materia
 import type { Chapter, ChapterType } from '../../types/assets';
 import { CHAPTER_TYPE_ORDER, navigation } from '../../story/navigation';
 import {
-  coverForChapter, defaultDollPlacement, hasPromotionalCover,
+  backgroundDefaultCrop, coverForChapter, defaultDollPlacement, hasPromotionalCover,
   modDollForChapter, promotionalCoverForChapter,
   savedCoverChoices, savedCoverCrops,
   type CoverCrop, type ModDoll,
@@ -115,6 +115,10 @@ const rows = computed(() => allChapters.value.filter(({ chapter }) => {
   return search === '' || chapter.name.toLowerCase().includes(search);
 }));
 
+const chapterByName = new Map(
+  Object.values(navigation.chapters).flat().map((chapter) => [chapter.name, chapter]),
+);
+
 function effectiveCover(chapter: Chapter): string | undefined {
   return choices[chapter.name] ?? coverForChapter(chapter);
 }
@@ -135,7 +139,12 @@ function candidateList(chapter: Chapter): Candidate[] {
 }
 
 function getCrop(name: string): CoverCrop {
-  return crops[name] ?? { x: 50, y: 57, zoom: 1 };
+  if (crops[name]) {
+    return crops[name];
+  }
+  const chapter = chapterByName.get(name);
+  const defaults = backgroundDefaultCrop(chapter ? effectiveCover(chapter) : undefined);
+  return { x: defaults.x ?? 50, y: defaults.y ?? 50, zoom: defaults.zoom ?? 1 };
 }
 
 function setCrop(name: string, field: keyof CoverCrop, value: number | string | boolean) {
