@@ -4,7 +4,7 @@ import type {
 
 import { chapters as chapterPresets } from './chapterData';
 import {
-  CHAPTER_EDGES, CHAPTER_GROUPS, MAPPED_CHAPTERS,
+  CHAPTER_EDGES, CHAPTER_GROUPS, chapterGraphId,
 } from '../components/simulator/edges';
 import {
   buildChapterBranchGraph,
@@ -70,8 +70,15 @@ export class Navigation {
 
   private branchGraphByChapter = new Map<Chapter, ChapterBranchGraph | undefined>();
 
+  private graphIdByChapter = new WeakMap<Chapter, string>();
+
   constructor(chapters: GfChaptersInfo) {
     this.chapters = chapters;
+    (Object.keys(chapters) as ChapterType[]).forEach((type) => {
+      (chapters[type] ?? []).forEach((chapter) => {
+        this.graphIdByChapter.set(chapter, chapterGraphId(type, chapter.name));
+      });
+    });
     this.readingOrder = resolveReadingOrder(chapters);
     this.additional = additionalChapters(chapters, this.readingOrder);
     this.readingOrder.forEach((entry, index) => {
@@ -232,10 +239,10 @@ export class Navigation {
     return this.entriesForChapter(chapter).map((entry) => entry.key);
   }
 
-  /** The stage graph episode ("EP. 10.5") that contains this chapter, if mapped. */
-  // eslint-disable-next-line class-methods-use-this
+  /** The storyline map id ("main::EP. 10.5 Singularity") for this chapter. */
   epForChapter(chapter: Chapter): string | undefined {
-    return MAPPED_CHAPTERS.find((ep) => chapter.name.startsWith(`${ep} `));
+    const id = this.graphIdByChapter.get(chapter);
+    return id && Object.prototype.hasOwnProperty.call(CHAPTER_EDGES, id) ? id : undefined;
   }
 
   graphSuccessors(key: string): StoryEntry[] {

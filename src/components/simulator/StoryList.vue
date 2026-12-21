@@ -16,7 +16,7 @@ import jiebaUrl from '@/../node_modules/jieba-wasm/pkg/web/jieba_rs_wasm_bg.wasm
 import {
   type Chapter, type ChapterType,
 } from '../../types/assets';
-import { MAPPED_CHAPTERS } from './edges';
+import { chapterGraphId, MAPPED_CHAPTERS } from './edges';
 import StoryChart from './StoryChart.vue';
 import CHAPTER_TYPE_LABELS, { type StorySection } from './chapterLabels';
 import { navigation } from '../../story/navigation';
@@ -62,7 +62,7 @@ function generateLeafOption(
   };
 }
 
-function generateStoryOptions(chapter: Chapter) {
+function generateStoryOptions(chapter: Chapter, type: ChapterType) {
   const stories: StoryMenuOption[] = chapter.stories.map((story) => {
     const key = typeof story.files[0] === 'string' ? story.files[0] : story.files[0][0];
     const keys = story.files.map((file) => (typeof file === 'string' ? file : file[0]));
@@ -84,8 +84,8 @@ function generateStoryOptions(chapter: Chapter) {
       children: story.files.map((file, k) => generateLeafOption(file, k)),
     };
   });
-  const ep = MAPPED_CHAPTERS.find((s) => chapter.name.startsWith(`${s} `));
-  if (ep) {
+  const ep = chapterGraphId(type, chapter.name);
+  if (MAPPED_CHAPTERS.includes(ep)) {
     stories.unshift(generateLeafOption([`map|${ep}`, 'Stage selection interface'], 0));
   }
   return stories;
@@ -100,7 +100,7 @@ function generateChapterOption(label: ChapterType, name: string): StoryMenuOptio
       label: chapterLabel(chapter.name),
       description: chapter.description,
       progressKeys: navigation.chapterKeys(chapter),
-      children: generateStoryOptions(chapter),
+      children: generateStoryOptions(chapter, label),
     })),
   };
 }

@@ -1,15 +1,23 @@
 import { type Edge } from '@vue-flow/core';
 
-export const MAPPED_CHAPTERS = [
-  'EP. 10.5',
-  'EP. 10.75',
-  'EP. 11.5',
-  'EP. 11.75',
-  'EP. 12.5',
-  'EP. 13.25',
-  'EP. 13.5',
-  'EP. 13.75',
-];
+import generatedStorylineMaps from '../../data/storyline-maps.json';
+
+interface GeneratedChapterMap {
+  type: string;
+  name: string;
+  source: 'interpreter' | 'catalog';
+  sourceGroup?: string;
+  groups: string[][];
+  edges: { source: string; target: string }[];
+}
+
+const generatedChapters = (
+  generatedStorylineMaps as unknown as { chapters: Record<string, GeneratedChapterMap> }
+).chapters;
+
+export function chapterGraphId(type: string, chapterName: string): string {
+  return `${type}::${chapterName}`;
+}
 
 function genId(e: { source: string; target: string }) {
   return { ...e, id: `${e.source}_${e.target}` };
@@ -303,18 +311,38 @@ const EP_12_5_GROUPS: string[][] = [
   ['-36-5-1.txt', '-36-3-30-point90663.txt'],
 ];
 
+const generatedEdges: Record<string, Edge[]> = {};
+const generatedGroups: Record<string, string[][]> = {};
+Object.entries(generatedChapters).forEach(([id, map]) => {
+  generatedEdges[id] = map.edges.map(genId);
+  generatedGroups[id] = map.groups;
+});
+
+const HAND_EDGES: Record<string, Edge[]> = {
+  [chapterGraphId('main', 'EP. 10.5 Singularity')]: EP_10_5,
+  [chapterGraphId('main', 'EP. 10.75 Continuum Turbulence')]: EP_10_75,
+  [chapterGraphId('main', 'EP. 11.5 Isomer')]: EP_11_5,
+  [chapterGraphId('main', 'EP. 11.75 Shattered Connexion')]: EP_11_75,
+  [chapterGraphId('main', 'EP. 12.5 Polarized Light')]: EP_12_5,
+};
+
+const HAND_GROUPS: Record<string, string[][]> = {
+  [chapterGraphId('main', 'EP. 10.5 Singularity')]: EP_10_5_GROUPS,
+  [chapterGraphId('main', 'EP. 10.75 Continuum Turbulence')]: EP_10_75_GROUPS,
+  [chapterGraphId('main', 'EP. 11.5 Isomer')]: EP_11_5_GROUPS,
+  [chapterGraphId('main', 'EP. 11.75 Shattered Connexion')]: EP_11_75_GROUPS,
+  [chapterGraphId('main', 'EP. 12.5 Polarized Light')]: EP_12_5_GROUPS,
+};
+
+/** Hand-authored maps take precedence over generated data for the same id. */
 export const CHAPTER_EDGES: Record<string, Edge[]> = {
-  'EP. 10.5': EP_10_5,
-  'EP. 10.75': EP_10_75,
-  'EP. 11.5': EP_11_5,
-  'EP. 11.75': EP_11_75,
-  'EP. 12.5': EP_12_5,
+  ...generatedEdges,
+  ...HAND_EDGES,
 };
 
 export const CHAPTER_GROUPS: Record<string, string[][]> = {
-  'EP. 10.5': EP_10_5_GROUPS,
-  'EP. 10.75': EP_10_75_GROUPS,
-  'EP. 11.5': EP_11_5_GROUPS,
-  'EP. 11.75': EP_11_75_GROUPS,
-  'EP. 12.5': EP_12_5_GROUPS,
+  ...generatedGroups,
+  ...HAND_GROUPS,
 };
+
+export const MAPPED_CHAPTERS = Object.keys(CHAPTER_EDGES);

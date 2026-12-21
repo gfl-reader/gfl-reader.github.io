@@ -14,16 +14,20 @@ import '@vue-flow/core/dist/style.css';
 import '@vue-flow/core/dist/theme-default.css';
 import '@vue-flow/minimap/dist/style.css';
 
-import {
-  type GfChaptersInfo,
-} from '../../types/assets';
 import { CHAPTER_EDGES, CHAPTER_GROUPS } from './edges';
 import StoryNode from './StoryNode.vue';
 import { getStoryProgress } from '../../story/progress';
+import { chapters as chapterPresets } from '../../story/chapterData';
 
-import jsonChapterPresets from '../../assets/chapters.json';
-
-const chapterPresets: GfChaptersInfo = jsonChapterPresets;
+function chapterForGraph(id: string) {
+  const separator = id.indexOf('::');
+  if (separator < 0) {
+    return undefined;
+  }
+  const type = id.slice(0, separator) as keyof typeof chapterPresets;
+  const name = id.slice(separator + 2);
+  return chapterPresets[type]?.find((chapter) => chapter.name === name);
+}
 
 const props = defineProps<{
   epName: string;
@@ -50,6 +54,7 @@ function readStatus(key: string): NodeData['status'] {
 
 const nodes = ref<Node<NodeData>[]>([]);
 const edges = ref<Edge[]>([]);
+const emptyMessage = ref('');
 const {
   addEdges, updateNodeInternals, fitView,
   onConnect, onNodeClick, toObject,
@@ -75,7 +80,7 @@ function newGraph() {
 
 function layout(chapter: string) {
   const connectivity = newGraph();
-  const stories = chapterPresets.main.find((c) => c.name.startsWith(`${chapter} `))?.stories;
+  const stories = chapterForGraph(chapter)?.stories;
   stories?.forEach((story) => {
     const id = typeof story.files[0] === 'string' ? story.files[0] : story.files[0][0];
     const label = story.name;
@@ -87,6 +92,9 @@ function layout(chapter: string) {
     });
   });
   const chapterEdges = CHAPTER_EDGES[chapter] ?? [];
+  if (!stories || stories.length === 0) {
+    return { nodes: [], edges: [] };
+  }
   chapterEdges.forEach((edge) => connectivity.setEdge(edge.source, edge.target));
   let groupMinY: number[][] = [];
   if (CHAPTER_GROUPS[chapter]) {
@@ -160,13 +168,17 @@ function layout(chapter: string) {
 }
 
 function updateChart(chapter: string) {
+  if (!chapterForGraph(chapter)
+    || !Object.prototype.hasOwnProperty.call(CHAPTER_EDGES, chapter)
+    || !Object.prototype.hasOwnProperty.call(CHAPTER_GROUPS, chapter)) {
+    nodes.value = [];
+    edges.value = [];
+    emptyMessage.value = 'No storyline map is available for this chapter yet.';
+    return;
+  }
+  emptyMessage.value = '';
   const layoutResult = layout(chapter);
   nodes.value = layoutResult.nodes;
-  if (layoutResult.edges.length === 0) {
-    // eslint-disable-next-line no-alert
-    alert(`本章节的选关界面还未录入……欢迎催更或是帮忙录入！
-（帮忙录入的方法是连好线之后到浏览器 F12 控制台里输入 exportChart() 然后把输入发给我。）`);
-  }
   edges.value = layoutResult.edges;
   const handle = setInterval(updateNodeInternals, 100);
   setTimeout(() => clearInterval(handle), 1000);
@@ -204,7 +216,8 @@ window.exportChart = () => {
 </script>
 <template>
   <div class="story-chart">
-    <vue-flow :nodes="nodes" :edges="edges"
+    <div v-if="emptyMessage" class="story-chart-empty">{{ emptyMessage }}</div>
+    <vue-flow v-else :nodes="nodes" :edges="edges"
       :connection-mode="ConnectionMode.Strict"
       :connection-line-type="ConnectionLineType.SimpleBezier"
       :nodes-draggable="false"
@@ -224,6 +237,14 @@ window.exportChart = () => {
   border: 1px solid #ffffff12;
   --vf-node-bg: #101014;
   --vf-node-text: #e8e8ea;
+}
+.story-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #ffffff88;
+  font-size: 14px;
 }
 .story-chart :deep(.vue-flow__edge-path) {
   stroke: #fdb30088;
