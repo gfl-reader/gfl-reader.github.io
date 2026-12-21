@@ -24,6 +24,7 @@ export interface CoverCrop {
 export interface ModDoll {
   character: string;
   sprites: { id: string; url: string }[];
+  metrics?: { width: number; height: number; bbox: number[] };
 }
 
 const modDolls = jsonModDolls as Record<string, ModDoll>;
@@ -101,4 +102,22 @@ export function hasPromotionalCover(chapter: Chapter): boolean {
 
 export function modDollForChapter(chapter: Chapter): ModDoll | undefined {
   return modDolls[chapter.name];
+}
+
+/**
+ * Default placement of the MOD doll on a cover, relative to how much of the
+ * sprite image the character actually occupies: the top 30% of the visible
+ * sprite fills the cover height. X=50 puts the sprite on the right half.
+ */
+export function defaultDollPlacement(doll: ModDoll): { x: number; y: number; scale: number } {
+  const { metrics } = doll;
+  if (!metrics || metrics.height <= 0) {
+    return { x: 50, y: 0, scale: 400 };
+  }
+  const [, top, , bottom] = metrics.bbox;
+  const visible = Math.max(1, (bottom - top) / metrics.height);
+  const rawScale = 100 / (0.3 * visible);
+  const scale = Math.min(900, Math.max(100, Math.round(rawScale)));
+  const y = Math.round(-((top / metrics.height) * scale) - 2);
+  return { x: 50, y, scale };
 }
