@@ -4,6 +4,8 @@ import { storage } from '../db/storage';
 
 const STORAGE_KEY = 'viewer-settings';
 
+export type StoryLanguage = 'en' | 'zh';
+
 export interface ViewerSettings {
   /** Explicit text box height in pixels; null means the responsive default. */
   textHeight: number | null;
@@ -11,6 +13,8 @@ export interface ViewerSettings {
   /** Force a landscape layout on phones, for browsers without orientation lock. */
   landscapeLock: boolean;
   autoSpeed: number;
+  /** Language of the story text. */
+  language: StoryLanguage;
 }
 
 export const settings = reactive<ViewerSettings>({
@@ -18,6 +22,7 @@ export const settings = reactive<ViewerSettings>({
   textboxHidden: false,
   landscapeLock: false,
   autoSpeed: 1,
+  language: 'en',
 });
 
 let loaded = false;
@@ -48,6 +53,9 @@ export async function loadSettings() {
   const stored = await storage.get<Partial<ViewerSettings>>(STORAGE_KEY);
   if (stored) {
     Object.assign(settings, stored);
+  }
+  if (settings.language !== 'en' && settings.language !== 'zh') {
+    settings.language = 'en';
   }
   loaded = true;
 }

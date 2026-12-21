@@ -4,7 +4,8 @@ import {
   computed, onMounted, onUnmounted, ref, watch,
 } from 'vue';
 import {
-  HistoryFilled, HomeFilled, MenuFilled, PlayArrowFilled,
+  FullscreenExitFilled, FullscreenFilled,
+  HistoryFilled, MenuFilled, PlayArrowFilled,
   ScreenLockLandscapeFilled,
   VisibilityFilled, VisibilityOffFilled,
 } from '@vicons/material';
@@ -25,6 +26,7 @@ interface NextSuggestion {
   key: string;
   title: string;
   kind: 'continue' | 'chapter';
+  sameChapter?: boolean;
 }
 
 interface BranchChoice {
@@ -32,12 +34,11 @@ interface BranchChoice {
   title: string;
 }
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   chunk?: string,
 
   loading?: boolean,
   menuButton?: boolean,
-  homeButton?: boolean,
   /** Enables chapter/branch continuation and reading progress for this key. */
   navigationEnabled?: boolean,
   /** Stable key used to store progress. */
@@ -47,14 +48,25 @@ const props = defineProps<{
   nextSuggestion?: NextSuggestion,
   branchChoices?: BranchChoice[],
   chapterComplete?: boolean,
-}>();
+  timeline?: { key: string; title: string; status: 'unread' | 'reading' | 'read' }[],
+  /** Only show the GFL2 sequel link at the very end of the main story. */
+  showNextGame?: boolean,
+  /** Whether reopening a story may offer to resume the saved position. */
+  allowResume?: boolean,
+  /** Language of the loaded story text. Defaults to the global setting. */
+  storyLanguage?: 'en' | 'zh',
+}>(), {
+  allowResume: true,
+});
 
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{
   (event: 'menu'): void,
   (event: 'home'): void,
   (event: 'navigate', key: string): void,
+  (event: 'timeline-select', key: string): void,
   (event: 'open-map'): void,
+  (event: 'resume-checked'): void,
 }>();
 
 const story = new StoryInterpreter();
@@ -75,7 +87,17 @@ const history: HistoryLine[] = [];
 let startTime = 0;
 let lastBGM = '';
 
-const storyKey = computed(() => props.storyKey ?? '@viewer');
+function hashString(value: string) {
+  let hash = 5381;
+  for (let i = 0; i < value.length; i += 1) {
+    hash = ((hash << 5) + hash + value.charCodeAt(i)) | 0;
+  }
+  return (hash >>> 0).toString(36);
+}
+
+const viewerKey = ref('@viewer');
+const storyKey = computed(() => props.storyKey ?? viewerKey.value);
+const storyLanguage = computed(() => props.storyLanguage ?? settings.language);
 const loadedStoryKey = ref('');
 const storyLoaded = ref(false);
 const canPersist = ref(false);
@@ -221,6 +243,7 @@ function saveProgressNow() {
       save: story.saveState(),
       snapshot: makeSnapshot(),
       history: history.map((line) => ({ ...line })),
+      language: storyLanguage.value,
     });
   } catch (e) {
     // eslint-disable-next-line no-console
@@ -251,6 +274,18 @@ function afterAdvance() {
   if (canPersist.value) {
     scheduleProgressSave();
   }
+}
+
+function maybeAutoAdvance() {
+  if (!props.navigationEnabled || !props.nextSuggestion) {
+    return;
+  }
+  // Only swap to the next section automatically when the path is linear; when
+  // the story branches, let the reader pick.
+  if (!props.nextSuggestion.sameChapter || (props.branchChoices?.length ?? 0) > 1) {
+    return;
+  }
+  emit('navigate', props.nextSuggestion.key);
 }
 
 function nextLine(option?: number) {
@@ -296,7 +331,11 @@ function nextLine(option?: number) {
   options.value = [];
   text.value = '<i>End of story</i>';
   ended.value = true;
+  if (canPersist.value) {
+    saveProgressNow();
+  }
   afterAdvance();
+  maybeAutoAdvance();
 }
 
 async function getGlobalStory() {
@@ -334,6 +373,9 @@ async function updateStory(chunk?: string) {
   if (s.trim() === '') {
     return;
   }
+  if (!props.storyKey) {
+    viewerKey.value = `@viewer-${hashString(s)}`;
+  }
   await ready;
   if (generation !== loadGeneration) {
     return;
@@ -356,13 +398,16 @@ async function updateStory(chunk?: string) {
   nextLine();
 
   const record = getStoryProgress(loadedStoryKey.value);
-  if (record?.status === 'reading' && record.save && record.snapshot && !record.snapshot.ended) {
+  if (props.allowResume && record?.status === 'reading' && record.save
+    && record.snapshot && !record.snapshot.ended
+    && (record.language ?? 'en') === storyLanguage.value) {
     resumeRecord.value = record;
     showResumePrompt.value = true;
   } else {
     canPersist.value = true;
     setLastStory(loadedStoryKey.value);
   }
+  emit('resume-checked');
 }
 updateStory(props.chunk);
 watch(() => props.chunk, updateStory);
@@ -490,6 +535,86 @@ const landscape = computed({
 
 const touchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
+const timelineExpanded = ref(false);
+const timelineHoverIndex = ref<number | null>(null);
+const timelineElement = ref<HTMLDivElement>();
+
+function timelineSegment(event: PointerEvent): number | null {
+  const element = timelineElement.value;
+  const parts = props.timeline;
+  if (!element || !parts || parts.length === 0) {
+    return null;
+  }
+  const rect = element.getBoundingClientRect();
+  const x = Math.min(Math.max(event.clientX - rect.left, 0), rect.width - 1);
+  return Math.floor((x / rect.width) * parts.length);
+}
+
+function onTimelineDown(event: PointerEvent) {
+  timelineExpanded.value = true;
+  timelineHoverIndex.value = timelineSegment(event);
+  (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+}
+
+function onTimelineMove(event: PointerEvent) {
+  if (timelineExpanded.value || event.pointerType === 'mouse') {
+    timelineHoverIndex.value = timelineSegment(event);
+  }
+}
+
+function onTimelineLeave() {
+  if (!timelineExpanded.value) {
+    timelineHoverIndex.value = null;
+  }
+}
+
+function onTimelineUp(event: PointerEvent) {
+  const index = timelineSegment(event);
+  const parts = props.timeline;
+  if (index !== null && parts && parts[index]) {
+    emit('timeline-select', parts[index].key);
+  }
+  (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
+  timelineHoverIndex.value = null;
+  setTimeout(() => { timelineExpanded.value = false; }, 400);
+}
+
+const isFullscreen = ref(false);
+function refreshFullscreen() {
+  const doc = document as Document & { webkitFullscreenElement?: Element | null };
+  isFullscreen.value = !!(document.fullscreenElement ?? doc.webkitFullscreenElement);
+}
+async function toggleFullscreen() {
+  const doc = document as Document & {
+    webkitFullscreenElement?: Element | null;
+    webkitExitFullscreen?: () => void;
+  };
+  const current = document.fullscreenElement ?? doc.webkitFullscreenElement;
+  if (current) {
+    try {
+      if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      } else {
+        doc.webkitExitFullscreen?.();
+      }
+    } catch { /* ignore */ }
+    return;
+  }
+  const element = document.documentElement as HTMLElement & {
+    webkitRequestFullscreen?: () => void;
+  };
+  try {
+    if (element.requestFullscreen) {
+      await element.requestFullscreen({ navigationUI: 'hide' });
+    } else {
+      element.webkitRequestFullscreen?.();
+    }
+  } catch {
+    // iOS Safari does not expose the Fullscreen API for elements; installing
+    // the site to the home screen gives it a standalone window instead.
+  }
+}
+
 async function toggleLandscape() {
   landscape.value = !landscape.value;
   if (landscape.value) {
@@ -541,6 +666,8 @@ onMounted(() => {
   window.addEventListener('resize', updateViewport);
   window.addEventListener('pagehide', handlePageHide);
   document.addEventListener('visibilitychange', handleVisibilityChange);
+  document.addEventListener('fullscreenchange', refreshFullscreen);
+  document.addEventListener('webkitfullscreenchange', refreshFullscreen);
 });
 
 onUnmounted(() => {
@@ -548,6 +675,8 @@ onUnmounted(() => {
   window.removeEventListener('resize', updateViewport);
   window.removeEventListener('pagehide', handlePageHide);
   document.removeEventListener('visibilitychange', handleVisibilityChange);
+  document.removeEventListener('fullscreenchange', refreshFullscreen);
+  document.removeEventListener('webkitfullscreenchange', refreshFullscreen);
   backgroundMusic?.pause();
   backgroundMusic = null;
 });
@@ -579,9 +708,6 @@ onUnmounted(() => {
     <button v-if="menuButton" @click="emit('menu')">
       <menu-filled></menu-filled><span>Menu</span>
     </button>
-    <button v-if="homeButton" @click="emit('home')">
-      <home-filled></home-filled><span>Home</span>
-    </button>
     <button @click="showHistory">
       <history-filled></history-filled><span>Log</span>
     </button>
@@ -596,11 +722,11 @@ onUnmounted(() => {
     <button v-if="touchDevice" @click="toggleLandscape" :class="{ toggled: landscape }">
       <screen-lock-landscape-filled></screen-lock-landscape-filled><span>Landscape</span>
     </button>
-    <div class="auto-speed" :class="{ active: auto }" title="Auto-play speed">
-      <span>{{ autoSpeed }}x</span>
-      <input type="range" min="1" max="10" v-model="autoSpeed" />
-    </div>
-
+    <button @click="toggleFullscreen" :class="{ toggled: isFullscreen }">
+      <fullscreen-exit-filled v-if="isFullscreen"></fullscreen-exit-filled>
+      <fullscreen-filled v-else></fullscreen-filled>
+      <span>{{ isFullscreen ? 'Exit' : 'Full' }}</span>
+    </button>
     <template #overlay>
       <div v-if="showResumePrompt" class="viewer-overlay" @click.stop @mousedown.stop>
         <div class="overlay-card resume-card">
@@ -633,7 +759,7 @@ onUnmounted(() => {
               {{ branch.title }}
             </button>
           </div>
-          <div class="overlay-next-game">
+          <div v-if="showNextGame" class="overlay-next-game">
             <p class="overlay-subtitle">
               The story continues in Girls' Frontline 2: Exilium.
             </p>
@@ -653,32 +779,90 @@ onUnmounted(() => {
         </div>
       </div>
     </template>
+
+    <template #timeline>
+      <div v-if="timeline && timeline.length > 1" class="chapter-timeline">
+        <div v-if="timelineHoverIndex !== null && timeline[timelineHoverIndex]"
+          class="timeline-label">
+          {{ timeline[timelineHoverIndex].title }}
+        </div>
+        <div ref="timelineElement" class="timeline-parts"
+          :class="{ expanded: timelineExpanded }"
+          @pointerdown="onTimelineDown" @pointermove="onTimelineMove"
+          @pointerleave="onTimelineLeave" @pointerup="onTimelineUp"
+          @pointercancel="onTimelineUp">
+          <span v-for="(part, i) in timeline" :key="part.key"
+            class="timeline-part" :class="[part.status, {
+              current: part.key === storyKey,
+              preview: timelineHoverIndex === i,
+            }]">
+          </span>
+        </div>
+      </div>
+    </template>
   </story-scene>
 </template>
 
 <style>
-.auto-speed {
-  margin-left: 1em;
-  position: relative;
-  height: 45px;
-  width: 84px;
-  color: white;
+.chapter-timeline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: 0 1em 0.35em;
+  background: linear-gradient(0deg, #000a, transparent);
+  touch-action: none;
+}
+.chapter-timeline .timeline-parts {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  opacity: 0.7;
-  font-size: small;
+  gap: 2px;
+  height: 4px;
+  transition: height 0.15s ease;
 }
-.auto-speed.active {
-  opacity: 1;
+.chapter-timeline .timeline-parts:hover,
+.chapter-timeline .timeline-parts.expanded {
+  height: 16px;
 }
-.auto-speed>span {
-  line-height: 1;
-  margin-bottom: 2px;
+@media (pointer: coarse) {
+  .chapter-timeline .timeline-parts.expanded {
+    height: 22px;
+  }
 }
-.auto-speed>input {
-  margin: 0;
-  width: 100%;
+.chapter-timeline .timeline-part {
+  flex: 1;
+  min-width: 2px;
+  padding: 0;
+  border: none;
+  background: #ffffff26;
+  transition: background 0.12s;
+}
+.chapter-timeline .timeline-part.reading {
+  background: #fdb30066;
+}
+.chapter-timeline .timeline-part.read {
+  background: #fdb30099;
+}
+.chapter-timeline .timeline-part.current {
+  background: #fdb300;
+}
+.chapter-timeline .timeline-part.preview {
+  background: #ffd166;
+}
+.chapter-timeline .timeline-label {
+  position: absolute;
+  left: 1em;
+  right: 1em;
+  bottom: 100%;
+  margin-bottom: 4px;
+  text-align: center;
+  font-size: 0.75em;
+  color: #fff;
+  text-shadow: 0 1px 3px #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
 }
 
 .viewer-overlay {

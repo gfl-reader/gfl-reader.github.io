@@ -43,6 +43,8 @@ export interface SavedHistoryLine {
 
 export interface StoryProgress {
   status: StoryStatus;
+  /** Language of the saved interpreter state, so it is not resumed across languages. */
+  language?: string;
   /** Serialized interpreter state, produced by StoryRunner.save(). */
   save?: string;
   snapshot?: StorySnapshot;
@@ -141,11 +143,13 @@ export function recordStoryState(
     save: string;
     snapshot: StorySnapshot;
     history: SavedHistoryLine[];
+    language?: string;
   },
 ) {
   const previous = progress.stories[key];
   progress.stories[key] = {
     status: state.snapshot.ended || previous?.status === 'read' ? 'read' : 'reading',
+    language: state.language,
     save: state.save,
     snapshot: state.snapshot,
     history: state.history.slice(-MAX_HISTORY),

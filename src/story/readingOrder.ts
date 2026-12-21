@@ -25,10 +25,10 @@ type OrderEntry = Omit<ReadingOrderEntry, 'saga'>;
 export const READING_ORDER_TITLE = "Girls' Frontline 1";
 
 export const READING_ORDER_SAGAS = [
-  'Beginning',
-  'Singularity and Continuum Turbulence',
-  'Isomer and Shattered Connexion',
-  'Chapter 13 and beyond',
+  'Sangvis Ferri Arc',
+  'KCCO Arc',
+  'Berlin Arc',
+  'Frankfurt Arc',
 ] as const;
 
 function main(title: string, chapter: number, note?: string): OrderEntry {
@@ -56,18 +56,15 @@ const BEGINNING: OrderEntry[] = [
   main('Deep Dive', 8.5, '8.5'),
   main('Chapter 9', 9),
   main('Chapter 10', 10),
+  mod('ST AR-15 MOD', 'ST AR-15'),
 ];
 
 const SINGULARITY: OrderEntry[] = [
-  mod('ST AR-15 MOD', 'ST AR-15'),
   main('Singularity', 10.5, '10.5'),
   mod('M4A1 MOD', 'M4A1'),
   main('Continuum Turbulence', 10.75, '10.75'),
   mod('UMP45 MOD', 'UMP45'),
   mod('SOPMOD II MOD', 'M4 SOPMOD II', 'SOPMOD II'),
-];
-
-const ISOMER: OrderEntry[] = [
   main('Chapter 11', 11),
   main('Isomer', 11.5, '11.5'),
   mod('UMP9 MOD', 'UMP9'),
@@ -77,11 +74,11 @@ const ISOMER: OrderEntry[] = [
   main('Polarized Light', 12.5, '12.5'),
   mod('M950A MOD', 'M950A'),
   mod('M500 MOD', 'M500'),
+  main('Chapter 13', 13),
+  mod('RO635 MOD', 'RO635'),
 ];
 
 const LATER: OrderEntry[] = [
-  main('Chapter 13', 13),
-  mod('RO635 MOD', 'RO635'),
   main('Dual Randomness', 13.25, '13.25'),
   mod('G11 MOD', 'Gr G11', 'G11'),
   main('Mirror Stage', 13.5, '13.5'),
@@ -92,6 +89,9 @@ const LATER: OrderEntry[] = [
   main('Longitudinal Strain', 13.9, '13.9'),
   main('Eclipses & Saros', 13.95, '13.95'),
   main('Slow Shock', 14, '14'),
+];
+
+const FRANKFURT: OrderEntry[] = [
   main('The Summer Garden of Forking Paths', 15.1, '15.1'),
   main('Cartesian Theater', 15.2, '15.2'),
   main('Zero Charge', 15.3, '15.3'),
@@ -111,8 +111,8 @@ function withSaga(entries: OrderEntry[], saga: string): ReadingOrderEntry[] {
 export const READING_ORDER: ReadingOrderEntry[] = [
   ...withSaga(BEGINNING, READING_ORDER_SAGAS[0]),
   ...withSaga(SINGULARITY, READING_ORDER_SAGAS[1]),
-  ...withSaga(ISOMER, READING_ORDER_SAGAS[2]),
-  ...withSaga(LATER, READING_ORDER_SAGAS[3]),
+  ...withSaga(LATER, READING_ORDER_SAGAS[2]),
+  ...withSaga(FRANKFURT, READING_ORDER_SAGAS[3]),
 ];
 
 export function normalizeName(name: string): string {

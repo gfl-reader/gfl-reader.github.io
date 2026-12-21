@@ -18,7 +18,7 @@ import {
 } from '../../types/assets';
 import { MAPPED_CHAPTERS } from './edges';
 import StoryChart from './StoryChart.vue';
-import CHAPTER_TYPE_LABELS from './chapterLabels';
+import CHAPTER_TYPE_LABELS, { type StorySection } from './chapterLabels';
 import { navigation } from '../../story/navigation';
 import { READING_ORDER_SAGAS } from '../../story/readingOrder';
 import { isStoryRead, statsFor } from '../../story/progress';
@@ -36,6 +36,8 @@ type StoryMenuOption = MenuOption & TreeSelectOption & {
 const props = defineProps<{
   value: string,
   setTitleWhenSelected?: boolean,
+  /** Which section of the archive to show. Defaults to everything. */
+  section?: StorySection | 'all',
 }>();
 const emit = defineEmits<{
   'update:value': [value: string],
@@ -128,20 +130,29 @@ function generateReadingOrderOption(): StoryMenuOption {
   };
 }
 
-const rawData: StoryMenuOption[] = [
-  generateReadingOrderOption(),
-  {
-    type: 'group',
-    key: 'all-stories-group',
-    label: 'All Stories',
-    children: (
-      [
-        'main', 'event', 'colab', 'upgrading', 'bonding',
-        'anniversary', 'anniversary5', 'anniversary4', 'anniversary3', 'help', 'skin',
-      ] as ChapterType[]
-    ).map((type) => generateChapterOption(type, CHAPTER_TYPE_LABELS[type])),
-  },
-];
+const rawData = computed<StoryMenuOption[]>(() => {
+  const section = props.section ?? 'all';
+  if (section === 'reading') {
+    return [generateReadingOrderOption()];
+  }
+  if (section === 'all') {
+    return [
+      generateReadingOrderOption(),
+      {
+        type: 'group',
+        key: 'all-stories-group',
+        label: 'All Stories',
+        children: (
+          [
+            'main', 'event', 'colab', 'upgrading', 'bonding',
+            'anniversary', 'anniversary5', 'anniversary4', 'anniversary3', 'help', 'skin',
+          ] as ChapterType[]
+        ).map((type) => generateChapterOption(type, CHAPTER_TYPE_LABELS[type])),
+      },
+    ];
+  }
+  return [generateChapterOption(section, CHAPTER_TYPE_LABELS[section])];
+});
 function filterOptions(
   options: StoryMenuOption[],
 ): StoryMenuOption[] {
@@ -160,10 +171,56 @@ function filterOptions(
 }
 const data = computed(() => {
   if (filter.value === '') {
-    return rawData;
+    return rawData.value;
   }
-  return filterOptions(rawData);
+  return filterOptions(rawData.value);
 });
+
+const selectedKey = computed(() => {
+  if (props.value === '') {
+    return undefined;
+  }
+  if (props.section === 'reading') {
+    const entry = navigation.readingEntryForKey(props.value);
+    return entry ? `reading|${entry.index}` : undefined;
+  }
+  return props.value;
+});
+
+function findPath(
+  options: StoryMenuOption[],
+  key: string,
+  path: string[] = [],
+): string[] | undefined {
+  for (let i = 0; i < options.length; i += 1) {
+    const option = options[i];
+    const optionKey = String(option.key);
+    if (optionKey === key) {
+      return path;
+    }
+    if (option.children) {
+      const found = findPath(option.children, key, [...path, optionKey]);
+      if (found) {
+        return found;
+      }
+    }
+  }
+  return undefined;
+}
+
+const expandedOverride = ref<string[] | null>(null);
+watch(() => [props.value, props.section], () => {
+  expandedOverride.value = null;
+});
+
+const autoExpandedKeys = computed(() => (
+  selectedKey.value ? findPath(rawData.value, selectedKey.value) ?? [] : []
+));
+
+function updateExpandedKeys(keys: string[]) {
+  expandedOverride.value = keys;
+}
+
 function getKeys(options: StoryMenuOption[]): string[] {
   return options.flatMap((option) => {
     if (option.children) {
@@ -173,14 +230,11 @@ function getKeys(options: StoryMenuOption[]): string[] {
   });
 }
 const expandedKeys = computed(() => {
-  if (filter.value === '') {
-    return undefined;
+  if (filter.value !== '') {
+    const keys = getKeys(data.value);
+    return keys.length > 16 ? undefined : keys;
   }
-  const keys = getKeys(data.value);
-  if (keys.length > 16) {
-    return undefined;
-  }
-  return keys;
+  return expandedOverride.value ?? autoExpandedKeys.value;
 });
 
 function progressMarker(keys?: string[]) {
@@ -381,15 +435,16 @@ async function search() {
       <span>May take some time</span>
     </n-popover>
   </n-flex>
-  <n-modal v-model:show="showMap" preset="card" size="huge">
+  <n-modal v-model:show="showMap" preset="card" size="huge" class="story-map-modal">
     <template #header>
       <span>Storyline Connections</span>
     </template>
     <story-chart :ep-name="chapterEp" v-model:value="chartSelected" />
   </n-modal>
-  <n-menu ref="menu" :options="data" :value="value" @update-value="selectItem"
+  <n-menu ref="menu" :options="data" :value="selectedKey" @update-value="selectItem"
     :accordion="filter === '' || expandedKeys === undefined"
     :expanded-keys="expandedKeys" :root-indent="24"
+    @update:expanded-keys="updateExpandedKeys"
     :indent="12" :render-label="(v) => renderLabel(v as StoryMenuOption)">
   </n-menu>
   <n-modal v-model:show="showSearch" preset="card" size="huge"
@@ -461,5 +516,21 @@ async function search() {
 
 .search-results li p.excerpt mark {
   text-decoration: underline;
+}
+</style>
+
+<style>
+.story-map-modal.n-card {
+  background: #0b0b0d;
+  border: 1px solid #ffffff14;
+}
+.story-map-modal .n-card-header {
+  border-bottom: 1px solid #ffffff12;
+}
+.story-map-modal .n-card-header__main {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.9em;
+  color: #fdb300;
 }
 </style>

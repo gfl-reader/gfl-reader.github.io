@@ -37,7 +37,16 @@ export default defineConfig(({ mode }) => {
       watch: {
         // Atomic-save temp files and local scratch data are not source files
         // and can make the file watcher fail on Windows.
-        ignored: ['**/.scratch/**', '**/.*.tmpdir/**'],
+        ignored: [
+          '**/.scratch/**',
+          '**/.*.tmpdir/**',
+          '**/*.zip',
+          '**/public/stories/**',
+          '**/public/stories-cn/**',
+          '**/public/images/**',
+          '**/public/audio/**',
+          '**/public/covers/**',
+        ],
       },
     },
   };

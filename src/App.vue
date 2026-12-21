@@ -167,7 +167,7 @@ async function exportStory(format: string) {
             </line-list>
           </n-layout-content>
           <n-layout-sider show-trigger="arrow-circle" width="500px" bordered>
-            <story-teller :chunk="chunk"></story-teller>
+            <story-teller :chunk="chunk" :allow-resume="false"></story-teller>
           </n-layout-sider>
         </n-layout>
       </n-notification-provider>

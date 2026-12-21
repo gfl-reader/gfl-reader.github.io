@@ -139,5 +139,60 @@ The site is deployed to GitHub Pages by `.github/workflows/build.yml`:
   `gfl-reader/gfl-reader.github.io` repository.
 
 The repository's Pages settings must use **GitHub Actions** as their source.
-The workflow needs no secrets; game assets are downloaded from the public
-resource repositories during the build and cached between runs.
+The workflow needs no secrets: stories, images and audio are mirrored into
+`public/` (see [`ATTRIBUTION.md`](ATTRIBUTION.md) for where each part comes
+from), and the workflow verifies, builds and publishes `dist/`.
+
+## Reading experience
+
+- **Reading order home page** (`simulator.html`) - a chapter-card timeline
+  organised into four arcs (Sangvis Ferri, KCCO, Berlin, Frankfurt) with the
+  neural-upgrade stories in their recommended places. Story library tabs along
+  the top switch between the reading order and every other chapter category.
+  The order ends with a link to the GFL2 reader on ogas.app.
+- **Reading progress** is stored on-device (IndexedDB with a synchronous
+  `localStorage` mirror and a persistent-storage request). Chapters show read
+  or in-progress markers and can be marked read/unread by hand. Reopening the
+  site offers to resume the chapter you last had open.
+- **Reader controls**: a hide-text box button, a wider desktop text box that
+  can be resized by dragging its top edge (double-click resets), fullscreen,
+  a compact timeline for the current chapter (hover or drag on mobile to skim
+  sections, with read/unread tracking when jumping), and a mobile landscape
+  lock that falls back to a rotated layout on Safari.
+- **Automatic progression**: linear chapters advance to the next section
+  automatically; at a branch you are offered the unread branches, and after a
+  dead end the reader offers to go back to the choice.
+- **Bilingual stories**: switch between English and Chinese with the EN / 中
+  buttons on the home page or in the story library menu.
+- **Audio preloading**: every audio file referenced by the loaded story is
+  warmed in the background to avoid mobile stutter when music or sound effects
+  start.
+
+## Continuous integration and tests
+
+- `pnpm type-check` - `vue-tsc`
+- `pnpm lint:check` - ESLint (use LF line endings)
+- `pnpm exec vitest run` - unit tests. Some suites (`gf-stories`, `gf-graph`)
+  need the full unpacked `public/stories` dataset, which is present in the
+  mirrored data.
+- `pnpm build-cover-candidates` - scans the mirrored stories and writes
+  `src/data/chapter-cover-candidates.json` (BG/CG candidates per chapter).
+
+## Choosing covers
+
+During development, open `/covers.html` (linked from the About section of the
+home page) to audit every chapter's cover. The page shows the current cover
+with X/Y/zoom crop sliders and all candidate images (CGs first, then the
+backgrounds most used by the chapter). For chapters without an official
+promotional cover, pick one of the candidates; for the rest adjust the crop.
+The page saves a draft in `localStorage` and exports JSON. Paste `choices`
+into `src/data/cover-choices.json` and `crops` into
+`src/data/cover-crops.json` to make them permanent. Promotional covers come
+from IOP Wiki (`src/data/iop-covers.json`, `public/covers/`).
+
+## Continuum Turbulence analysis
+
+`docs/continuum-turbulence-analysis.md` contains an evidence-backed audit of
+duplicated content in the English Continuum Turbulence scripts, route
+divergences, and recommendations for de-duplication and explicit choice boxes.
+

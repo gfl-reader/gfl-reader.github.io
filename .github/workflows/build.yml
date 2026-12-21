@@ -1,4 +1,4 @@
-name: Build and deploy
+name: Build and deploy to GitHub Pages
 
 on:
   workflow_dispatch:
@@ -18,112 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: 'recursive'
-      - name: Log Disk Space
-        run: df -h
-      - name: Free Disk Space
-        uses: jlumbroso/free-disk-space@main
-        with:
-          tool-cache: false
-          large-packages: false
-          swap-storage: false
-      - uses: mfinelli/setup-imagemagick@v7
-      - name: Install Dependencies
-        run: |
-          sudo apt update
-          sudo apt install ffmpeg pngquant libfuse2
-          wget https://github.com/vgmstream/vgmstream-releases/releases/download/nightly/vgmstream-linux-cli.tar.gz
-          tar -zxf vgmstream-linux-cli.tar.gz
-          mkdir bin
-          mv vgmstream-cli bin
-          chmod a+x bin/*
-          echo "${PWD}/bin" >> $GITHUB_PATH
-      - name: Restore Cached Resources
-        id: restore-gf-downloader-resources
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            unpack/downloader/output
-          key: gf-downloader-resources
-      - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@v7
-        with:
-          python-version: 3.12
-      - name: Setup Python Environment
-        run: |
-          cd unpack
-          uv sync
-      - name: Download Resources
-        run: |
-          cd unpack
-          source .venv/bin/activate
-          mkdir -p downloader/resdata
-          cp gf-data-us/resdata_no_hash.json downloader/resdata/us_resdata.json
-          cd downloader
-          sed -i 's/"ch"/"us"/' config.json5
-          git apply ../downloader.patch
-          zip -j resdata.zip resdata/us_resdata.json
-          python downloader.py --downloadres 0 --abname
-      - name: Cache Downloaded Resources
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            unpack/downloader/output
-          key: ${{ steps.restore-gf-downloader-resources.outputs.cache-primary-key }}
-      - name: Restore Cached Resources (images)
-        id: restore-image-resources
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            unpack/images
-          key: gf-image-resources
-      - name: Unpack images
-        run: |
-          cd unpack
-          cp -r fixed-data/* gf-data-us
-          source .venv/bin/activate
-          python tests/test_backgrounds.py
-          python tests/test_characters.py
-      - name: Cache Resources (images)
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            unpack/images
-          key: ${{ steps.restore-image-resources.outputs.cache-primary-key }}
-      - name: Restore Cached Resources (audio)
-        id: restore-audio-resources
-        uses: actions/cache/restore@v4
-        with:
-          path: |
-            unpack/audio
-          key: gf-audio-resources
-      - name: Unpack audio
-        run: |
-          cd unpack
-          source .venv/bin/activate
-          python tests/test_audio.py
-      - name: Cache Resources (audio)
-        uses: actions/cache/save@v4
-        with:
-          path: |
-            unpack/audio
-          key: ${{ steps.restore-audio-resources.outputs.cache-primary-key }}
-      - name: Unpack resources
-        run: |
-          cd unpack
-          source .venv/bin/activate
-          python -m gfunpack downloader/output -o .
-      - name: Log Disk Space
-        run: df -h
-      - name: Move Resources
-        run: |
-          cd unpack
-          cp audio/audio.json images/backgrounds.json images/characters.json stories/stories.json stories/chapters.json ../src/assets
-          mv audio ../public
-          mv images ../public
-          mv stories ../public
-      - name: Setup PNPM
+      - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
           version: 10
@@ -133,15 +28,15 @@ jobs:
         with:
           node-version: 20
           cache: pnpm
-      - name: Setup PNPM Workspace
+      - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Lint
-        run: pnpm lint:check
+        run: pnpm exec eslint . --ext .ts,.vue --ignore-path .gitignore
       - name: Type check
         run: pnpm type-check
       - name: Unit tests
         run: pnpm exec vitest run
-      - name: Build Site
+      - name: Build site
         run: |
           pnpm build-covers
           pnpm build-cover-candidates
@@ -158,7 +53,6 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
       pages: write
       id-token: write
     environment:

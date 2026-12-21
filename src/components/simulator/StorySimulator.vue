@@ -20,16 +20,40 @@ import {
   STORY_PATH_PREFIX,
 } from '../../types/assets';
 import { navigation } from '../../story/navigation';
-import { isStoryRead } from '../../story/progress';
+import { isStoryRead, progress, setStoriesRead } from '../../story/progress';
+import { settings } from '../../story/settings';
+import type { StorySection } from './chapterLabels';
 
 const chunk = ref('');
 const html = ref('');
 const loading = ref(false);
 const showHome = ref(true);
+const loadedLanguage = ref<'en' | 'zh'>(settings.language);
+const resumePromptAllowed = ref(true);
+const storyBase = computed(() => (
+  settings.language === 'zh' ? '/stories-cn/' : STORY_PATH_PREFIX
+));
+async function fetchStory(path: string): Promise<string | undefined> {
+  const res = await fetch(path);
+  return res.ok ? res.text() : undefined;
+}
 async function switchStory(path: string) {
   loading.value = true;
   try {
-    const markdown = await fetch(path).then((res) => res.text());
+    let markdown = await fetchStory(path);
+    let usedBase = storyBase.value;
+    if (markdown === undefined) {
+      // Fall back to the other language when this story was not unpacked here.
+      const otherBase = storyBase.value === STORY_PATH_PREFIX ? '/stories-cn/' : STORY_PATH_PREFIX;
+      markdown = await fetchStory(`${otherBase}${value.value}`);
+      if (markdown !== undefined) {
+        usedBase = otherBase;
+      }
+    }
+    if (markdown === undefined) {
+      throw new Error(`story not found: ${path}`);
+    }
+    loadedLanguage.value = usedBase === '/stories-cn/' ? 'zh' : 'en';
     chunk.value = await compileMarkdown(markdown);
     html.value = micromark(markdown, {
       allowDangerousHtml: true,
@@ -66,16 +90,23 @@ watch(() => value.value, (file) => {
   }
   showMenu.value = false;
   showHome.value = false;
-  switchStory(`${STORY_PATH_PREFIX}${file}`);
+  switchStory(`${storyBase.value}${file}`);
+});
+
+watch(() => settings.language, () => {
+  if (value.value !== '') {
+    switchStory(`${storyBase.value}${value.value}`);
+  }
 });
 
 function openStory(key: string) {
   if (key === '') {
     return;
   }
+  resumePromptAllowed.value = false;
   showHome.value = false;
   if (value.value === key) {
-    switchStory(`${STORY_PATH_PREFIX}${key}`);
+    switchStory(`${storyBase.value}${key}`);
     return;
   }
   value.value = key;
@@ -115,6 +146,7 @@ const nextSuggestion = computed(() => {
     key: next.key,
     title: next.title,
     kind: chapterComplete.value ? 'chapter' as const : 'continue' as const,
+    sameChapter: currentEntry.value !== undefined && next.chapter === currentEntry.value.chapter,
   };
 });
 const branchChoices = computed(() => {
@@ -126,6 +158,46 @@ const branchChoices = computed(() => {
     .map((entry) => ({ key: entry.key, title: entry.title }));
 });
 const storyTitle = computed(() => currentEntry.value?.title ?? value.value);
+
+const isFinalPart = computed(() => {
+  const last = navigation.readingOrder[navigation.readingOrder.length - 1];
+  return last !== undefined && value.value !== ''
+    && last.keys[last.keys.length - 1] === value.value;
+});
+
+function timelineSelect(key: string) {
+  const current = value.value;
+  const entry = navigation.getEntry(current);
+  const target = navigation.getEntry(key);
+  if (entry && target && entry.chapter === target.chapter) {
+    const entries = navigation.entriesForChapter(entry.chapter);
+    const from = entries.findIndex((e) => e.key === current);
+    const to = entries.findIndex((e) => e.key === key);
+    if (to > from) {
+      setStoriesRead(entries.slice(0, to).map((e) => e.key), true);
+    } else if (to < from) {
+      setStoriesRead(entries.slice(to).map((e) => e.key), false);
+    }
+  }
+  openStory(key);
+}
+
+const chapterTimeline = computed(() => {
+  const entry = currentEntry.value;
+  if (!entry) {
+    return [];
+  }
+  return navigation.entriesForChapter(entry.chapter).map((part) => {
+    const record = progress.stories[part.key];
+    let status: 'unread' | 'reading' | 'read' = 'unread';
+    if (record?.status === 'read') {
+      status = 'read';
+    } else if (record) {
+      status = 'reading';
+    }
+    return { key: part.key, title: part.title, status };
+  });
+});
 
 function updateFromLocation() {
   const search = new URLSearchParams(window.location.search);
@@ -149,6 +221,13 @@ onMounted(() => {
 });
 
 const showText = ref(false);
+const homeTab = ref<StorySection>('reading');
+
+function goHome() {
+  showMenu.value = false;
+  showHome.value = true;
+  homeTab.value = 'reading';
+}
 </script>
 
 <template>
@@ -159,49 +238,43 @@ const showText = ref(false);
         placement="left" display-directive="show"
       >
         <n-drawer-content title="Story Selection" :native-scrollbar="false">
-          <story-list ref="storyList" v-model:value="value" set-title-when-selected />
+          <button class="drawer-home" @click="goHome">Home / Reading order</button>
+          <div class="drawer-setting">
+            <span>Auto speed</span>
+            <input type="range" min="1" max="10" v-model.number="settings.autoSpeed" />
+            <span class="drawer-setting-value">{{ settings.autoSpeed }}x</span>
+          </div>
+          <div class="drawer-setting">
+            <span>Language</span>
+            <div class="language-toggle">
+              <button :class="{ active: settings.language === 'en' }"
+                @click="settings.language = 'en'">English</button>
+              <button :class="{ active: settings.language === 'zh' }"
+                @click="settings.language = 'zh'">中文</button>
+            </div>
+          </div>
+          <story-list ref="storyList" v-model:value="value" set-title-when-selected
+            :section="homeTab" />
           <button class="script-button" @click="showText = true">View script</button>
-          <slot name="footer" id="footer">
-            <p>
-              Welcome to the story reader for a video game <a href="https://gf.sunborngame.com/" target="_blank">Girls' Frontline</a> (referred as Dolls' Frontline in some regions) developed by MICA Team. This is fanmade project, and is in no way affiliated with MICA Team.
-            </p>
-            <p>
-              The project was started by <a href="https://github.com/gudzpoz/gfStory" target="_blank">gudzpoz</a>, then later modified and translated to English by <a href="https://github.com/shiropantsu/gfStory-en" target="_blank">shiropantsu</a> as a separate project. Current fork (based off shiropantsu's work) is mantained by <a href="https://github.com/yutsuku/gfStory-en" target="_blank">moh</a>
-            </p>
-            <p></p>
-            <p>
-              补剧情的顺序可以参考
-              <a href="https://nga.178.com/read.php?tid=37662006&rand=406" target="_blank">
-                [剧情] [整理] 少女前线云玩家补剧情指北
-              </a>。
-              剧情模拟器的代码可以在
-              <a href="https://github.com/gudzpoz/gfStory" target="_blank">GitHub</a>
-              上找到。
-              如果遇到了什么问题，欢迎到 GitHub 上提问题或者直接到论坛里的
-              <a href="https://gf2-bbs.sunborngame.com/threadInfo?id=4511" target="_blank">
-                少女前线一代剧情模拟器发布！（再次）
-              </a>
-              这个发布贴里面评论提。
-            </p>
-            <p>
-              目前还有部分剧情没有标好对应的标题（主要是一些局内的点位剧情），
-              这个我正在慢慢对照着录屏视频以及常驻活动来手动汇总标注，但是进展速度有限……
-              （我也会尽量删掉一些只是游玩提示的无剧情内容的点位事件。）
-              如果有人知道某些未标注事件的具体关卡和位点，欢迎直接告诉我！
-            </p>
-          </slot>
         </n-drawer-content>
       </n-drawer>
       <reading-order-view v-if="showHome"
+        v-model:active-tab="homeTab"
         @select="openStory" @open-menu="showMenu = true" @open-map="openMapForEp">
       </reading-order-view>
       <story-teller v-else
-        menu-button home-button navigation-enabled
+        menu-button navigation-enabled
         :story-key="value"
         :story-title="storyTitle"
         :next-suggestion="nextSuggestion"
         :branch-choices="branchChoices"
         :chapter-complete="chapterComplete"
+        :timeline="chapterTimeline"
+        :allow-resume="resumePromptAllowed"
+        :story-language="loadedLanguage"
+        :show-next-game="isFinalPart"
+        @resume-checked="resumePromptAllowed = false"
+        @timeline-select="timelineSelect"
         @menu="showMenu = true" @home="showHome = true"
         @navigate="openStory" @open-map="openMap"
         :chunk="chunk"
@@ -225,6 +298,11 @@ const showText = ref(false);
 }
 
 .n-drawer {
+  background-color: #0b0b0d !important;
+}
+
+.n-drawer .n-drawer-content,
+.n-drawer .n-drawer-body-content-wrapper {
   background-color: #0b0b0d !important;
 }
 
@@ -265,6 +343,63 @@ const showText = ref(false);
 .script-button:hover {
   border-color: #63e2b7;
   color: #63e2b7;
+}
+
+.drawer-home {
+  width: 100%;
+  margin-bottom: 0.8em;
+  padding: 0.5em 0.7em;
+  text-align: left;
+  background: none;
+  border: 1px solid #fdb30066;
+  color: #fdb300;
+  font-size: 0.85em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.drawer-home:hover {
+  background: #fdb3001a;
+}
+
+.drawer-setting {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-bottom: 0.8em;
+  font-size: 0.78em;
+  color: #ffffffaa;
+}
+
+.drawer-setting input {
+  flex: 1;
+  accent-color: #fdb300;
+}
+
+.drawer-setting-value {
+  width: 2em;
+  text-align: right;
+  color: #fdb300;
+}
+
+.language-toggle {
+  display: inline-flex;
+  border: 1px solid #ffffff26;
+}
+
+.language-toggle button {
+  background: none;
+  border: none;
+  color: #ffffff99;
+  padding: 0.25em 0.6em;
+  font-size: 0.9em;
+  cursor: pointer;
+}
+
+.language-toggle button.active {
+  background: #fdb300;
+  color: #111;
 }
 
 .plain-text .directive.audio::before {
