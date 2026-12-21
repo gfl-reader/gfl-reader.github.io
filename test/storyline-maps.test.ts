@@ -39,7 +39,7 @@ describe('generated Storyline Connections maps', () => {
     const all = types.flatMap((type) => rawChapters[type].map((chapter) => (
       chapterGraphId(type, chapter.name)
     )));
-    assert.equal(all.length, 280);
+    assert.equal(all.length, 285);
     all.forEach((id) => {
       assert.ok(Object.prototype.hasOwnProperty.call(CHAPTER_EDGES, id), `${id} has no edges entry`);
       assert.ok(Object.prototype.hasOwnProperty.call(CHAPTER_GROUPS, id), `${id} has no groups entry`);
@@ -58,7 +58,7 @@ describe('generated Storyline Connections maps', () => {
         ))).filter((id) => !HAND_AUTHORED.includes(id)).sort()
       ),
     );
-    assert.equal(Object.keys(generatedMaps.chapters).length, 275);
+    assert.equal(Object.keys(generatedMaps.chapters).length, 280);
     HAND_AUTHORED.forEach((id) => {
       assert.equal(Object.prototype.hasOwnProperty.call(generatedMaps.chapters, id), false);
       assert.ok((CHAPTER_EDGES[id] ?? []).length > 0, `${id} hand-authored edges missing`);
@@ -132,9 +132,9 @@ describe('generated Storyline Connections maps', () => {
       assert.ok(map.groups.length >= 1);
       assert.ok(['interpreter', 'catalog'].includes(map.source));
     });
-    assert.equal(multiNodeChapters, 189);
-    assert.equal(singleNodeChapters, 86);
-    assert.equal(generatedEdges, 3055);
+    assert.equal(multiNodeChapters, 192);
+    assert.equal(singleNodeChapters, 88);
+    assert.equal(generatedEdges, 3050);
   });
 
   test('interpreter perspective lanes stay separate with no invented bridges', () => {
@@ -156,7 +156,7 @@ describe('generated Storyline Connections maps', () => {
       'main::EP. 13.5 Mirror Stage',
       'main::EP. 14 Slow Shock',
       'main::EP. 15.9 Quantum Fluctuation',
-      'event::C.E. 2020 Freaky Pandemic',
+      'event::Freaky Pandemic',
       'event::Love Bakery',
       'colab::Valhalla',
       'colab::Lorenz Butterfly',
@@ -312,7 +312,8 @@ describe('story titles from the interpreter', () => {
     assert.equal(titles.get('-76-a-18.txt'), "Reichenbach's Symphony Ⅱ");
     assert.equal(titles.get('-76-a-20.txt'), 'Player');
     assert.equal(titles.get('-77-a-2.txt'), 'All the Lights in the Sky Are Stars');
-    assert.equal(titles.get('13_1.txt'), "Type 92's Zongzi Scheme");
+    assert.equal(titles.get('memoir/13_1.txt'), 'Type 92 · 1');
+    assert.equal(titles.get('memoir/66_4.txt'), 'Type 56-1 A · 4');
     assert.equal(titles.get('returnplayer/1.txt'), 'Rendezvous Point A');
     assert.equal(titles.get('-48-5-1.txt'), '1');
     assert.equal(titles.get('memoir/6_1.txt'), 'TT33 · 1');
@@ -380,10 +381,11 @@ describe('story titles from the interpreter', () => {
   test('remaining raw/temp titles are replaced by real or content-derived titles', () => {
     const titles = new Map(allStoryNames().map((entry) => [entry.file, entry.name]));
     const expected: Record<string, string> = {
-      '13_1.txt': "Type 92's Zongzi Scheme",
-      '13_3.txt': 'Type 92 vs Type 56-1 Great Revenge Operation',
-      '13_4.txt': 'Type 92 vs Type 56-1 Great Revenge Operation - The Final Battle',
-      '66_4.txt': 'Secret of Zongzi - Inferno Training Camp - Final Chapter',
+      'memoir/13_1.txt': 'Type 92 · 1',
+      'memoir/13_3.txt': 'Type 92 · 3',
+      'memoir/13_4.txt': 'Type 92 · 4',
+      'memoir/66_1.txt': 'Type 56-1 A · 1',
+      'memoir/66_4.txt': 'Type 56-1 A · 4',
       'memoir/6_1.txt': 'TT33 · 1',
       'memoir/6_4.txt': 'TT33 · 4',
       'dailyeventstep2-02.txt': 'A Bountiful Discovery',
@@ -465,14 +467,35 @@ describe('story titles from the interpreter', () => {
       e.source === 'battleavg/-38-specialbattletips.txt' || e.target === 'battleavg/-38-specialbattletips.txt'
     )), false);
 
-    const uncategorized = generatedMaps.chapters['event::Uncategorized'];
-    assert.equal(uncategorized.groups.length, 7);
-    assert.equal(uncategorized.edges.length, 14);
-    const uncatEdges = uncategorized.edges.map((e) => `${e.source}->${e.target}`);
-    assert.equal(uncatEdges.includes('13_4.txt->66_1.txt'), false);
-    assert.equal(uncatEdges.includes('66_4.txt->dailyeventstep2-02.txt'), false);
-    assert.ok(uncatEdges.includes('memoir/6_1.txt->memoir/6_2.txt'));
-    assert.ok(uncatEdges.includes('returnplayer/2.txt->returnplayer/4.txt'));
+    const grayZone = generatedMaps.chapters['event::Gray Zone Exploration'];
+    assert.equal(grayZone.source, 'catalog');
+    assert.deepEqual(grayZone.groups, [['dailyeventstep2-02.txt']]);
+    assert.deepEqual(grayZone.edges, [
+      { source: 'dailyeventstep2-02.txt', target: 'dailyeventstep3-01.txt' },
+    ]);
+
+    const returning = generatedMaps.chapters['event::Returning Commander'];
+    assert.equal(returning.source, 'catalog');
+    assert.deepEqual(returning.groups, [['returnplayer/1.txt']]);
+    assert.deepEqual(returning.edges, [
+      { source: 'returnplayer/1.txt', target: 'returnplayer/2.txt' },
+      { source: 'returnplayer/2.txt', target: 'returnplayer/4.txt' },
+    ]);
+
+    const theaterOnly = generatedMaps.chapters['event::Theater'];
+    assert.deepEqual(theaterOnly.groups, [['theater/theaterguide.txt']]);
+    assert.deepEqual(theaterOnly.edges, []);
+
+    const assimilation = generatedMaps.chapters['event::Protocol Assimilation'];
+    assert.deepEqual(assimilation.groups, [['tutorials/step1-02.txt']]);
+    assert.deepEqual(assimilation.edges, [
+      { source: 'tutorials/step1-02.txt', target: 'tutorials/step2-01.txt' },
+      { source: 'tutorials/step2-01.txt', target: 'tutorials/step3-01.txt' },
+    ]);
+
+    const battleExtras = generatedMaps.chapters['event::Battle Voice Extras'];
+    assert.deepEqual(battleExtras.groups, [['battleavg/-suke-huanhu.txt']]);
+    assert.deepEqual(battleExtras.edges, []);
 
     // Normal/Emergency/Midnight are alternative modes, never one long chain.
     [1, 2, 3].forEach((chapterNumber) => {
@@ -604,5 +627,202 @@ describe('story titles from the interpreter', () => {
     const asset = fs.readFileSync('src/assets/chapters.json', 'utf8').trim();
     const pub = fs.readFileSync('public/stories/chapters.json', 'utf8').trim();
     assert.equal(asset, pub);
+  });
+});
+
+describe('event archive curation', () => {
+  test('Uncategorized and the C.E. calendar prefixes are gone; official order is kept', () => {
+    assert.deepEqual(rawChapters.event.map((chapter) => chapter.name), [
+      'Freaky Pandemic',
+      'A Snowy Night Capriccio',
+      'The Photo Studio Mystery',
+      'Far Side of the Sea',
+      'Butterfly in a Cocoon',
+      'One Coin Short',
+      'The Waves Wrangler',
+      'Love Bakery',
+      'Lycan Sanctuary',
+      'Lost in Thoughts',
+      'Permitted! Reloading...',
+      'Maze Guess',
+      'Silent Sandtable',
+      'Gray Zone Exploration',
+      'Returning Commander',
+      'Theater',
+      'Protocol Assimilation',
+      'Battle Voice Extras',
+    ]);
+    assert.equal(rawChapters.event.some((chapter) => (
+      chapter.name === 'Uncategorized' || /^C\.E\.\s+\d{4}/.test(chapter.name)
+    )), false);
+    assert.equal(
+      (generatedMaps.chapters as Record<string, unknown>)['event::Uncategorized'],
+      undefined,
+    );
+  });
+
+  test('Photo Studio Mystery and Waves Wrangler titles match Elmo and the interpreter', () => {
+    const photo = rawChapters.event.find((chapter) => (
+      chapter.name === 'The Photo Studio Mystery'
+    ));
+    assert.deepEqual(photo?.stories.map((story) => [firstKey(story), story.name]), [
+      ['-37-1-1.txt', 'Rumors of the Haunted Mansion'],
+      ['-37-2-1.txt', 'The Empty House'],
+      ['-37-3-1first.txt', 'The Griffin Builder'],
+      ['-37-4-1.txt', 'The Missing MDR'],
+      ['-37-5-1first.txt', 'The Crooked Man'],
+      ['-37-6-1.txt', 'The Seven Tangerine Pips'],
+      ['-37-7-1first.txt', 'The Second Neural Cloud'],
+      ['-37-8-1.txt', "Lee Enfield's Last Bow I"],
+      ['-37-9-1.txt', "Lee Enfield's Last Bow II"],
+    ]);
+    // Each story keeps the full multi-file membership Elmo lists for that chapter.
+    assert.deepEqual(photo?.stories[2].files, [
+      '-37-3-1first.txt', '-37-3-4-point70626.txt', '-37-3-4-point70633.txt',
+      '-37-3-2end.txt',
+    ]);
+    assert.deepEqual(photo?.stories[5].files, [
+      '-37-6-1.txt', '-37-6-4-point70901.txt', '-37-6-4-point70905.txt',
+      '-37-6-4-point70906.txt', '-37-6-4-point70912.txt', '-37-6-4-point70918.txt',
+      '-37-6-4-point70919.txt', '-37-6-4-point70923.txt',
+    ]);
+    assert.deepEqual(
+      rawChapters.event.find((chapter) => chapter.name === 'The Waves Wrangler')
+        ?.stories.map((story) => story.name),
+      ['Tidal Bore', 'Undercurrent', 'Pursuit', 'Zero-Sum'],
+    );
+  });
+
+  test('Love Bakery Giving Chocolates vignettes follow their interpreter pairs', () => {
+    const love = rawChapters.event.find((chapter) => chapter.name === 'Love Bakery');
+    const filesFor = (name: string) => love?.stories.find((story) => story.name === name)
+      ?.files.map((file) => (typeof file === 'string' ? file : file[0]));
+    assert.deepEqual(filesFor('White Celebration'), [
+      '-50-1-4.txt', '-50-ext-1-4-1.txt', '-50-ext-1-4-2.txt', '-50-ext-1-4-3.txt',
+      '-50-ext-1-4-4.txt', '-50-ext-1-4-5.txt', '-50-ext-1-4-6.txt', '-50-3-1.txt',
+    ]);
+    assert.deepEqual(filesFor('Innovative Items'), ['-50-2-1.txt', '-50-3-2.txt']);
+    assert.deepEqual(filesFor('Song of Home'), ['-50-2-2.txt', '-50-3-3.txt']);
+    assert.deepEqual(filesFor('Knew You My Heart More'), ['-50-2-10.txt', '-50-3-11.txt']);
+    assert.deepEqual(filesFor('Persica'), ['-50-3-12.txt']);
+    assert.equal(love?.stories.length, 15);
+    const map = generatedMaps.chapters['event::Love Bakery'];
+    assert.equal(map.source, 'interpreter');
+    assert.deepEqual(map.groups, [['-50-1-1.txt']]);
+    assert.equal(map.edges.length, 14);
+    assert.deepEqual(map.edges[map.edges.length - 1], {
+      source: '-50-2-10.txt',
+      target: '-50-3-12.txt',
+    });
+  });
+
+  test('zongzi mirror duplicates are removed and canonical memoirs stay under upgrading', () => {
+    const listed = new Set(allStoryNames().map((entry) => entry.file));
+    [
+      '13_1.txt', '13_2.txt', '13_3.txt', '13_4.txt',
+      '66_1.txt', '66_2.txt', '66_3.txt', '66_4.txt',
+    ].forEach((file) => {
+      assert.equal(listed.has(file), false, `${file} duplicate must leave the catalog`);
+      assert.equal(fs.existsSync(`public/stories/${file}`), false, `${file} duplicate removed from disk`);
+    });
+    assert.equal(rawChapters.event.some((chapter) => chapter.stories.some((story) => (
+      story.files.some((file) => /^(?:13|66)_[1-4]\.txt$/.test(String(file)))
+    ))), false);
+
+    const memoirNames = (chapterName: string) => rawChapters.upgrading
+      .find((chapter) => chapter.name === chapterName)?.stories;
+    assert.deepEqual(memoirNames('Type92')?.map((story) => [firstKey(story), story.name]), [
+      ['memoir/13_1.txt', 'Type 92 · 1'],
+      ['memoir/13_2.txt', 'Type 92 · 2'],
+      ['memoir/13_3.txt', 'Type 92 · 3'],
+      ['memoir/13_4.txt', 'Type 92 · 4'],
+    ]);
+    assert.deepEqual(memoirNames('Type56-1')?.map((story) => [firstKey(story), story.name]), [
+      ['memoir/66_1.txt', 'Type 56-1 A · 1'],
+      ['memoir/66_2.txt', 'Type 56-1 A · 2'],
+      ['memoir/66_3.txt', 'Type 56-1 A · 3'],
+      ['memoir/66_4.txt', 'Type 56-1 A · 4'],
+    ]);
+    assert.deepEqual(memoirNames('Type56-1')?.map((story) => story.files), [
+      ['memoir/66_1.txt'], ['memoir/66_2.txt'], ['memoir/66_3.txt'], ['memoir/66_4.txt'],
+    ]);
+    const canon = memoirNames('Type56-1')?.[3];
+    assert.equal(canon?.files.some((file) => /battleavg\//.test(String(file))), false);
+    ['memoir/13_1.txt', 'memoir/13_4.txt', 'memoir/66_1.txt', 'memoir/66_4.txt']
+      .forEach((file) => assert.ok(fs.existsSync(`public/stories/${file}`), `${file} kept`));
+
+    const tokarevIndex = rawChapters.upgrading.findIndex((chapter) => (
+      chapter.name === 'Tokarev'
+    ));
+    const order = rawChapters.upgrading.map((chapter) => chapter.name);
+    assert.equal(tokarevIndex, order.indexOf('M1895') + 1);
+    assert.equal(order[tokarevIndex + 1], 'Stechkin');
+    const tokarev = rawChapters.upgrading[tokarevIndex];
+    assert.deepEqual(tokarev.stories.map((story) => [firstKey(story), story.name]), [
+      ['memoir/6_1.txt', 'TT33 · 1'],
+      ['memoir/6_2.txt', 'TT33 · 2'],
+      ['memoir/6_3.txt', 'TT33 · 3'],
+      ['memoir/6_4.txt', 'TT33 · 4'],
+    ]);
+    assert.ok(tokarev.stories.every((story) => story.description === 'Tokarev Neural Upgrade'));
+    const tokarevMap = generatedMaps.chapters['upgrading::Tokarev'];
+    assert.equal(tokarevMap.source, 'interpreter');
+    assert.equal(tokarevMap.sourceGroup, 'MOD 3 Stories');
+    assert.deepEqual(tokarevMap.groups, [['memoir/6_1.txt']]);
+    assert.deepEqual(tokarevMap.edges, [
+      { source: 'memoir/6_1.txt', target: 'memoir/6_2.txt' },
+      { source: 'memoir/6_2.txt', target: 'memoir/6_3.txt' },
+      { source: 'memoir/6_3.txt', target: 'memoir/6_4.txt' },
+    ]);
+  });
+
+  test('battle voice fragments form one clearly named extras node', () => {
+    const extras = rawChapters.event.find((chapter) => chapter.name === 'Battle Voice Extras');
+    assert.equal(extras?.stories.length, 1);
+    assert.equal(extras?.stories[0].name, 'Battle Voice Extras');
+    assert.deepEqual(extras?.stories[0].files, [
+      'battleavg/-suke-huanhu.txt',
+      'battleavg/-lunasia-past.txt',
+      'battleavg/-lunasia-now.txt',
+      'battleavg/-lunasia-future.txt',
+      'battleavg/-lunasia-lastbegin.txt',
+      'battleavg/-lunasia-lastbattle.txt',
+      'battleavg/-lunasia-lastace.txt',
+      'battleavg/-lunasia-lastgain.txt',
+      'battleavg/-lunasia-last.txt',
+    ]);
+    assert.match(extras?.stories[0].description ?? '', /battle voice fragments/i);
+    // The nine fragments appear in one story only, never under the memoirs.
+    const owners = types.flatMap((type) => rawChapters[type].flatMap((chapter) => (
+      chapter.stories.flatMap((story) => story.files
+        .filter((file) => /battleavg\/-(?:lunasia-|suke-huanhu)/.test(String(file)))
+        .map((file) => `${chapter.name}::${story.name}::${String(file)}`))
+    )));
+    assert.equal(owners.length, 9);
+    assert.ok(owners.every((entry) => entry.startsWith('Battle Voice Extras::Battle Voice Extras::')));
+    assert.ok(!allStoryNames().some(({ file }) => file === '66_4.txt'));
+  });
+
+  test('every event chapter and the new Tokarev memoir has an explicit valid cover', () => {
+    const choices = JSON.parse(
+      fs.readFileSync('src/data/cover-choices.json', 'utf8'),
+    ) as Record<string, string>;
+    rawChapters.event.forEach((chapter) => {
+      const cover = choices[chapter.name];
+      assert.equal(typeof cover, 'string', `${chapter.name} has no explicit cover`);
+      assert.ok(fs.existsSync(`public${cover}`), `${chapter.name} cover missing: ${cover}`);
+    });
+    assert.equal(typeof choices.Tokarev, 'string');
+    assert.ok(fs.existsSync(`public${choices.Tokarev}`));
+    [
+      'C.E. 2020 Freaky Pandemic', 'C.E. 2020 A Snowy Night Capriccio',
+      'C.E. 2020 The Photo Studio Mystery', 'C.E. 2020 Far Side of the Sea',
+      'C.E. 2021 One Coin Short', 'C.E. 2021 The Waves Wrangler', 'Uncategorized',
+    ].forEach((oldName) => {
+      assert.equal(Object.prototype.hasOwnProperty.call(choices, oldName), false, oldName);
+    });
+    Object.entries(choices).forEach(([name, cover]) => {
+      assert.ok(fs.existsSync(`public${cover}`), `${name} has a missing cover ${cover}`);
+    });
   });
 });

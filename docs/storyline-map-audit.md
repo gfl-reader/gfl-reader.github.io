@@ -14,8 +14,9 @@ character scene, no narrative beat and consisted only of rules, scoring,
 control instructions, resource notifications or completion popups. 183
 standalone entries were removed from the catalog, maps and `public/stories`,
 and 21 gameplay-only secondary files were pruned from otherwise narrative
-multi-file stories. Every remaining catalog file exists on disk; no script file
-is referenced twice.
+multi-file stories. The later event curation pass additionally removed the 8
+byte-identical root `13_*`/`66_*` mirror copies. Every remaining catalog file
+exists on disk; no script file is referenced twice.
 
 ### Removed (grouped by reason)
 
@@ -61,7 +62,7 @@ is referenced twice.
   `-70-ext-5-1`; `-71-15-ext`, `-71-22-ext-1/2/3`; `-72-ext-1-1`;
   `-74-ext-01`, `-74-ext-2-1/2/3/4`; `-75-ext-01`, `-75-ext-03`;
   `-76-ext-01`, `-76-ext-03`, `-76-ext-05`; `-77-ext-01`.
-- **Event: Uncategorized**: pure system tips/minigame rules
+- **Old Uncategorized / Festival & Lunasia extras bucket**: pure system tips/minigame rules
   `battleavg/-scar-tips`, `battleavg/-slg-specialbattletips*` (5 files),
   `battleavg/-y-px4boss`, `battleavg/-yurine-boss`,
   `battleavg/vehicle_tank_tip1/2`, `battleavg/vehicle_warjack_tip1`,
@@ -107,9 +108,11 @@ is referenced twice.
 - **`-48-ext-4-3-2` ("Theta")**, **`-51-ext-1-1` ("Pursuit II")**,
   **`-51-slg-mission-1..4` ("Deduction I–IV")**, **`-56-15-point1..3`** and
   **`-56-15-begin/finish`** are real character scenes.
-- **Uncategorized `13_1..66_4`**, `dailyeventstep2-02/3-01`, `memoir/6_*`,
-  `returnplayer/*`, `tutorials/*`, `theater/theaterguide`, Lunasia/Suke lines
-  remain: they are stories, character dialogue or in-character flavour.
+- **Old Uncategorized bucket**: `13_1..66_4`, `dailyeventstep2-02/3-01`,
+  `memoir/6_*`, `returnplayer/*`, `tutorials/*`, `theater/theaterguide`,
+  Lunasia/Suke lines remain: they are stories, character dialogue or
+  in-character flavour. The final event curation pass below re-homes them and
+  removes the byte-identical `13_*`/`66_*` root duplicates.
 - **Valhalla/Bounty Feast/Love Bakery point files** contain character scenes,
   dessert/recipe flavour or event narrative and were kept.
 
@@ -191,9 +194,9 @@ parts, not gameplay edges. Evidence used for edges:
 ### Generated maps
 
 Generated maps are collections of evidence-backed lanes rather than one forced chain.
-The current pass totals **275 generated maps** (plus 5 hand-authored), 190
-multi-node and 85 single-node generated chapters, **3,062 generated edges** and
-**405 lane roots**. A lane is an interpreter episode, consecutive episodes
+The final pass totals **280 generated maps** (plus 5 hand-authored), 192
+multi-node and 88 single-node generated chapters, **3,050 generated edges** and
+**404 lane roots**. A lane is an interpreter episode, consecutive episodes
 joined under the interpreter snapshot's ordering, or an explicit
 evidence-backed grouping. Distinct modes and perspectives stay separate; the
 follow-up section below has the full audit. The hand-authored
@@ -201,7 +204,7 @@ Isomer/Singularity/CT/etc. maps remain the detailed gameplay-flow references.
 
 ## Missing files / EP. 15.6 numbering
 
-- Current catalog references 4,422 files and every one exists in
+- Current catalog references 4,414 files and every one exists in
   `public/stories`; there are no duplicate references.
 - EP. 15.6's catalog has only the even narrative files `-74-a-0, -2, ... -38`
   (20 main-story nodes; the local odd files are absent). That is why the
@@ -305,10 +308,11 @@ Official Elmo titles now used:
 - **Event: Lost in Thoughts** ([Elmo book](https://elmolibrary.com/b/g1-ev--61-1-1)):
   `Double Insurance`, `Endgame Puzzle`, `Cognitive Dimension`,
   `Perfect Promotion`.
-- **Event: Uncategorized, Tokarev memoir** ([Elmo memoir book](https://elmolibrary.com/b/g1-side-memoir)):
+- **Upgrading: Tokarev memoir** ([Elmo memoir book](https://elmolibrary.com/b/g1-side-memoir)):
   `memoir/6_1..4` are `TT33 · 1`, `TT33 · 2`, `TT33 · 3`, `TT33 · 4`
   (Elmo's official English labels for the Tokarev memoir). These replace the
-  earlier CN-literal `Stage 1..4`.
+  earlier CN-literal `Stage 1..4`. The final pass moved them out of the old
+  Uncategorized bucket into `upgrading::Tokarev`.
 - **EP. 13.5 Mirror Stage** ([Elmo book](https://elmolibrary.com/b/g1-ep-13.5)):
   `An Arrow in Flight I` for `-44-a1-1-1.txt` (the catalog had duplicated
   `An Arrow in Flight II` there).
@@ -341,20 +345,31 @@ only raw file/stage IDs, not natural-language chapter titles:
   distinct content-derived titles (e.g. `Where Is Sis 16?`, `Operation Viper`,
   `Déjà Vu`, `Rest and Repairs`, `No Extra Pay`). Elmo lists only raw
   `59-a-1-point1`-style IDs for these.
-- **Event: Uncategorized**: `13_1..4` and `66_1..4` are two comedic Dragon Boat
-  Festival arcs; Elmo lists raw `13-1..4`, `66-1..4`. Titles are based on
-  their literal in-script headings or content: `Type 92's Zongzi Scheme`,
-  `The Empty Pressure Cooker`, `Type 92 vs Type 56-1 Great Revenge Operation`,
-  `Type 92 vs Type 56-1 Great Revenge Operation - The Final Battle`,
-  `The Peppercorn Gift`, `A Dream of Zongzi`,
-  `Secret of Zongzi: Inferno Training Camp - Rounds 18, 37, and 60`,
-  `Secret of Zongzi - Inferno Training Camp - Final Chapter`.
-  Other raw-ID side files: `A Bountiful Discovery` for
-  `dailyeventstep2-02`; `M240L's Warning` for `dailyeventstep3-01`;
-  `Rendezvous Point A`, `Safe House 3`, `Agent's Ambush` for the Returning
-  Commander files; `Theater Briefing` for `theater/theaterguide`;
-  `The New Mission`, `The Capture Operation`, `Svarog Heavy Industries` for
-  the three Protocol Control tutorials.
+- **Neural Upgrade memoirs**: in addition to Tokarev's `TT33 · 1..4`, the
+  final pass applies Elmo's official labels to the other two memoir sets that
+  the old bucket duplicated: `memoir/13_1..4` are `Type 92 · 1..4`, and
+  `memoir/66_1..4` are `Type 56-1 A · 1..4`. The old content-derived zongzi
+  titles (`Type 92's Zongzi Scheme`, `The Peppercorn Gift`, etc.) are retired
+  with the duplicate root files; the scenes themselves remain readable in
+  their canonical upgrading chapters.
+- **Event: Gray Zone Exploration**: Elmo lists only raw
+  `DailyEventStep2-02` / `DailyEventStep3-01` IDs. The descriptive titles
+  `A Bountiful Discovery` and `M240L's Warning` come from the content: Kalina's
+  briefing on the 6th Detachment's discovery, then M240L's warning about the
+  memory-distorting area.
+- **Event: Returning Commander** ([Elmo side book](https://elmolibrary.com/b/g1-side-returnplayer)):
+  Elmo titles the five chapters only `1`..`5`. The three surviving merged
+  nodes keep content-derived titles `Rendezvous Point A`, `Safe House 3`,
+  `Agent's Ambush`.
+- **Event: Theater** ([Elmo side book](https://elmolibrary.com/b/g1-side-theater)):
+  Elmo lists only `TheaterGuide`; `Theater Briefing` is the descriptive title.
+- **Event: Protocol Assimilation**: the three `tutorials/*` files are not in
+  Elmo or the interpreter. `The New Mission`, `The Capture Operation` and
+  `Svarog Heavy Industries` are descriptive titles for the Protocol Control
+  Center capture tutorial dialogues.
+- **Event: Battle Voice Extras**: editorial archival title for the nine tiny
+  in-character battle voice fragments that have no narrative scene of their
+  own (see the final pass).
 - **Colab: My Devil's Frontline** ([Elmo book](https://elmolibrary.com/b/g1-ev--46-0-1)):
   interpreter placeholder `Idk` / `Idk 2` became `The Last Shaved Ice` /
   `The Life-Size Dummy`; Elmo lists only raw `Stage 2 -WS-1/2`.
@@ -363,18 +378,21 @@ only raw file/stage IDs, not natural-language chapter titles:
   6 as `One-Sided Recollection`. It was moved to the main chapter between
   `Ariadne's Clew I` and `III` under that interpreter title. It is a
   tutorial-framed scene inside Machlian's virtual cognitive image and is kept,
-  not discarded; Elmo does not include it in the Mirror Stage book.
+  not discarded; Elmo does not include it in the Mirror Stage book. Its
+  one-line neighbour `battleavg/-suke-huanhu.txt` is a Cheerleader Fairy
+  battle cheer, not this narrative interlude; it is handled separately in
+  Battle Voice Extras.
 
 Remaining numeric/symbol labels are intentional artistic or official stage
 labels: Poincaré Recurrence's circled numbers, Roman numerals, Greek letters,
 names and binary chapter numbers; Only Master stage names; Glory Day minigame
 stage labels. Main-title prefixes such as `35-T1` are stripped by the
 generator's established stage-number normalization. Upgrading memoir chapters
-other than the Tokarev bucket keep their upstream catalog titles (`Part 1..4`)
-and were not introduced by the curated table; Elmo styles those as
-`<Doll> · 1..4`.
+other than Tokarev (`TT33 · 1..4`), Type 92 (`Type 92 · 1..4`) and Type 56-1 A
+(`Type 56-1 A · 1..4`) keep their upstream catalog titles (`Part 1..4`); Elmo
+styles all memoirs as `<Doll> · 1..4`.
 
-### Order and jump audit (275 generated maps)
+### Order and jump audit (280 generated maps)
 
 The generator was rebuilt from the catalog with the revised rules; a second
 run is hash-idempotent.
@@ -410,20 +428,18 @@ run is hash-idempotent.
     being appended to a play chapter's lane.
   - Lycan Sanctuary endings follow `Song of Medicines and Poisons` at the end
     of the one chapter lane, matching Elmo's order.
-- **Uncategorized** has no interpreter group. Its previous single chain
-  jumped between unrelated series. It is now seven lanes: Type 92 zongzi (4),
-  Type 56-1 zongzi (4), Daily Event reports (2), the four Tokarev memoir
-  stages (`TT33 · 1..4`), Returning Commander (3 nodes containing files
-  1/2/3/4/5), Theater briefing (1), and Protocol Control tutorials (3).
-  `Suke Rogue` moved out to Mirror Stage, so the bucket has 21 nodes, 14 edges
-  and 7 roots. This grouping is inferred from content and file families;
-  there is no official interpreter ordering for this catch-all bucket.
-- **Catalog-only coherent chapters** (`Permitted! Reloading...`, skins,
-  anniversary, bonding, upgrades) keep catalog order. Anniversary/skin/etc.
-  are intentionally anthologies, not plot sequences.
-- **Current totals**: 280 catalog chapters, 275 generated maps (plus 5 hand
-  maps), 189 multi-node and 86 single-node generated chapters, 3,055 generated
-  edges and 405 lane roots. Catalog: 3,696 stories referencing 4,422 unique
+- **Uncategorized was dissolved** in the final pass. Its 21 stories were
+  duplicate memories, mis-homed or feature/intro stories rather than one
+  event; see "Final event curation pass" below for the evidence and the
+  resulting six books. The chapter and its cover key no longer exist.
+- **Catalog-only coherent chapters** (`Permitted! Reloading...`, the side /
+  feature books Gray Zone Exploration, Returning Commander, Theater, Protocol
+  Assimilation and Battle Voice Extras, skins, anniversary, bonding, catalog
+  upgrades) keep catalog order. Anniversary/skin/etc. are intentionally
+  anthologies, not plot sequences.
+- **Current totals**: 285 catalog chapters, 280 generated maps (plus 5 hand
+  maps), 192 multi-node and 88 single-node generated chapters, 3,050 generated
+  edges and 404 lane roots. Catalog: 3,690 stories referencing 4,414 unique
   files, all present on disk; zero short nodes remain.
 - **Hand-authored maps** in `edges.ts` were not changed. A position check of
   their 254 edges against the interpreter found only these non-forward
@@ -435,3 +451,162 @@ run is hash-idempotent.
   `-36-5-3 -> -36-5-4` plus `-36-5-ex`/`-36-4-27` files absent from the
   interpreter. These are flagged for a future hand-map review; no hand edge
   was rewritten.
+
+## Final event curation pass (current state; supersedes earlier counts)
+
+This pass answered what Silent Sandtable and the old Uncategorized bucket
+actually contain, using Elmo Library, the local cutscene interpreter, the
+Chinese mirror and the public English game-data tables
+([randomqwerty/GFLData](https://github.com/randomqwerty/GFLData)) as independent
+evidence. The generator performs the migration idempotently; no story prose was
+invented and no missing script was fabricated.
+
+### Silent Sandtable
+
+- Elmo Library, [Silent Sandtable](https://elmolibrary.com/b/g1-ev--77-1-1),
+  lists **3 chapters, 22 lines**: `Silent Sandtable` (`-77-1-1`),
+  `77-A-50` (`-77-a-50`) and `77-EXT-01` (`-77-ext-01`). The first is the
+  underground-shelter simulation prologue (9 paragraphs), the second is the
+  AN-94/Grig exchange (6 paragraphs), and the third is only the ranking-map
+  Command Points/workbench rules popup.
+- GFLData's `en/stc/story_util.json` confirms the canonical ID: entry 1444,
+  mission 11946, campaign `-77`, title `Silent Sandtable`, story start
+  `-77-1-1`, background `202408_Warehouse`. It is not part of the EP. 15.9
+  campaign group. IOP Wiki's
+  [Quantum Fluctuation](https://iopwiki.com/wiki/Quantum_Fluctuation) page
+  identifies Silent Sandtable as the event's Ranking Map.
+- The interpreter's EP. 15.9 group lists `-77-a-50` as main part 25, but both
+  official script books put it with the ranking-map event: Elmo above, and the
+  CN catalog's `未知: 静默沙盘`. The reader follows the two script catalogs;
+  main EP. 15.9 keeps its 20 nodes / 19 edges and does not mention either file.
+- `-77-ext-01` does not exist in the EN mirror's `public/stories` (it is present
+  in `public/stories-cn` and visible on Elmo). It is pure rules text, already
+  excluded by the gameplay-only policy, so it was not invented or restored.
+  There is no missing narrative chapter: only the rules page is absent.
+- Reader placement: `event::Silent Sandtable`, one catalog lane/node with files
+  `['-77-1-1.txt', '-77-a-50.txt']` (15 paragraphs total, so the tiny
+  six-paragraph epilogue stays folded into its host rather than becoming a
+  stub). Title `Silent Sandtable` is Elmo's title for the first chapter; the
+  fallback title `A Question for Grig` is only used if a future source splits
+  the nodes. It sits after Maze Guess in event order; cover
+  `/images/background/202408_warehouse.png` is the prologue's actual
+  background.
+
+### What the 21 Uncategorized stories really were
+
+| Old entries | Evidence | Resolution |
+| --- | --- | --- |
+| `13_1..4` and `66_1..4` (8 stories) | Byte-identical SHA-256 copies of `memoir/13_1..4` and `memoir/66_1..4`; interpreter `side[11] MOD 3 Stories` episodes 74 (`Type 92`) and 70 (`Type 56-1`) map the memoir paths; CN upgrading already has both; Elmo [Neural Upgrade Memoirs](https://elmolibrary.com/b/g1-side-memoir) lists the same scripts as `Type 92 · 1..4` and `Type 56-1 A · 1..4` while also dumping the raw copies into its extras book | Remove the 8 duplicate root stories/files. Keep the canonical memoirs in `upgrading::Type92` and `upgrading::Type56-1`, now titled with Elmo's official labels. They were never separate Dragon Boat events. |
+| `memoir/6_1..4` (4) | Interpreter MOD 3 Stories episode 67 `Tokarev`; CN upgrading has `托卡列夫` between `纳甘左轮` and `斯捷奇金`; Elmo lists `TT33 · 1..4`; EN upgrading had 81 chapters and simply omitted it | Move to new `upgrading::Tokarev` at index 3 (after M1895, before Stechkin), stories `TT33 · 1..4`, descriptions `Tokarev Neural Upgrade`, interpreter lane with 3 edges. |
+| `dailyeventstep2-02`, `dailyeventstep3-01` (2) | IOP Wiki [Gray Zone Exploration](https://iopwiki.com/wiki/Gray_Zone_Exploration): permanent mode added in 2023, introduced by the 6th Detachment of the Border Surveillance Corps returning from a previously unexplored area; texts are Kalina's briefing and M240L's warning about the memory-affecting area | New catalog-only event-type feature book **Gray Zone Exploration**, two nodes / one edge, titles `A Bountiful Discovery` and `M240L's Warning`. Not a seasonal campaign. |
+| `returnplayer/1..5` (3 merged entries) | Elmo [Returning Commander](https://elmolibrary.com/b/g1-side-returnplayer) has exactly five chapters labelled `1..5`; chapters 3 and 5 are short | New event-type side book **Returning Commander**, three nodes: `returnplayer/1` -> `2` (files 2+3) -> `4` (files 4+5), 2 edges. Existing descriptive titles kept (`Rendezvous Point A`, `Safe House 3`, `Agent's Ambush`). |
+| `theater/theaterguide` (1) | Elmo [Theater](https://elmolibrary.com/b/g1-side-theater) has one chapter, raw label `TheaterGuide` | New single-node event-type book **Theater**, story title `Theater Briefing`, cover `作战室avg.png`. |
+| `tutorials/step1-02`, `step2-01`, `step3-01` (3) | Not in Elmo or the interpreter. Dialogue is the Protocol Control Center / Protocol Assimilation capture tutorial; IOP [Protocol Assimilation](https://iopwiki.com/wiki/Protocol_Assimilation) documents the feature. `step3-01` is an alternate Chinese draft of the same explanation with literal `hhhhhhhhhhhhh` placeholders, not an English final scene | New catalog-only event-type feature book **Protocol Assimilation**, three nodes / 2 edges, descriptive titles `The New Mission`, `The Capture Operation`, `Svarog Heavy Industries`. The rough draft is preserved rather than silently dropped; its canonical status is uncertain. |
+| `battleavg/-lunasia-*` (8) + `battleavg/-suke-huanhu` (1), then wrongly absorbed into `66_4` | GFLData commit history adds the Lunasia files on 2025-10-21 with the final chapter; content is AR Team / DEFY / 404 encouragement and five one-line final-battle voice cues. IOP [Lunasia?](https://iopwiki.com/wiki/Lunasia%3F) calls Lunasia? the final boss of the main story. `-suke-huanhu` is Cheerleader Fairy's cheer; IOP [Cheerleader Fairy](https://iopwiki.com/wiki/Cheerleader_Fairy) says the fairy was a Mirror Stage ranking EX reward. Neither Elmo nor the interpreter assigns them a narrative position; Elmo only lists raw names in its extras book | Detach all nine from `66_4` and preserve them as one clearly editorial event-type archival node **Battle Voice Extras** (9 files, 28 paragraphs total, one root, zero edges, one short-node-collapse-safe host). Order is editorial only: Cheerleader line, then Past -> Now -> Future, then LastBegin -> LastBattle -> LastAce -> LastGain -> Last. No narrative continuity is claimed; the Cheerleader line is not forced into a Mirror Stage scene. |
+
+`-suke-rogue` was already moved out earlier to `main::EP. 13.5 Mirror Stage`
+as `One-Sided Recollection` because the interpreter explicitly places it at
+`CH. 13.5: Mirror Stage` episode 4 `Episode 2B: The Imaginary` part 6. Elmo's
+extras listing does not override that direct interpreter evidence.
+
+### Other event audit findings and fixes
+
+- **The Photo Studio Mystery titles were systematically shifted.** The
+  upstream English catalog named `-37-1-1` "The Empty House", `-37-2-1` "The
+  Griffin Builder", etc., one episode ahead of the files. The interpreter
+  `side[2] White Day 2020: The Photo Studio Mystery` episode names and Elmo
+  [book g1-ev--37-1-1](https://elmolibrary.com/b/g1-ev--37-1-1) agree on the
+  real mapping. Restored Elmo's nine titles: `Rumors of the Haunted Mansion`
+  (`-37-1-1`), `The Empty House` (`-37-2-1`), `The Griffin Builder`
+  (`-37-3-1first`), `The Missing MDR` (`-37-4-1`), `The Crooked Man`
+  (`-37-5-1first`), `The Seven Tangerine Pips` (`-37-6-1`), `The Second Neural
+  Cloud` (`-37-7-1first`), `Lee Enfield's Last Bow I` (`-37-8-1`) and
+  `Lee Enfield's Last Bow II` (`-37-9-1`). File membership/order was already
+  correct and is unchanged.
+- **The Waves Wrangler**: `-47-1-1` was titled `Tidal Surge`; Elmo
+  [g1-ev--47-1-1](https://elmolibrary.com/b/g1-ev--47-1-1) and the interpreter
+  both say `Tidal Bore`. Corrected.
+- **Love Bakery**: the upstream/Elmo grouping put every `-50-3-*` "White
+  Celebration · Stage 3-X" file under White Celebration, but the interpreter's
+  episodes 1–10 pair each `Giving Chocolates` vignette with one Doll's side
+  story (`-50-3-2` -> `-50-2-1` Lewis, `-50-3-3` -> `-50-2-2` Falcon, ...,
+  `-50-3-11` -> `-50-2-10` T77). Those ten vignettes now live as secondary
+  files on their paired stories. `-50-3-1` (`Wrong chocolate`) genuinely stays
+  on White Celebration. The 30-paragraph Persica coffee visit `-50-3-12`,
+  which the interpreter keeps as its own episode 11 `Persica`, now surfaces as
+  a real fifteenth story/node at the end instead of being hidden inside White
+  Celebration. Love Bakery is one interpreter lane: 15 nodes, 14 edges.
+- **Event display names**: removed the CN archive's `C.E. <year>` prefix from
+  all six EN chapters that carried it. This is a calendar/archive year bucket
+  (the CN catalog even says C.E. 2019 for Freaky Pandemic while EN said C.E.
+  2020), not part of any campaign's title. Official plain titles are
+  `Freaky Pandemic`, `A Snowy Night Capriccio`, `The Photo Studio Mystery`,
+  `Far Side of the Sea`, `One Coin Short` and `The Waves Wrangler` (Elmo omits
+  the leading "The" for Waves Wrangler; the existing EN title is kept minus
+  the year prefix). `cover-choices.json` and `cover-crops.json` keys were
+  renamed with them; no year metadata is displayed.
+- **Event order**: `event` chapters now follow Elmo's archive order for the
+  existing named events (`Freaky Pandemic` through `Silent Sandtable`, with
+  `Lost in Thoughts` before `Permitted! Reloading...`, `Maze Guess` after
+  Permitted and Silent Sandtable last), followed by the new side/feature books
+  in archival order: `Gray Zone Exploration`, `Returning Commander`, `Theater`,
+  `Protocol Assimilation`, `Battle Voice Extras`. Other checked events
+  (Snowy Night, Far Side, Butterfly, One Coin Short, Lycan Sanctuary, Lost in
+  Thoughts, Permitted! Reloading...) already matched Elmo's story titles.
+
+### Covers
+
+- Renamed events keep their existing covers under the new keys: Freaky
+  Pandemic -> `2019halloween_2.png`, A Snowy Night Capriccio ->
+  `19christmas_1.png`, The Photo Studio Mystery -> `pk.png`, Far Side of the
+  Sea -> `seapartycg1.png`, One Coin Short -> `2021_christmas.png`, The Waves
+  Wrangler -> `lewis2021.png`.
+- New explicit covers: Silent Sandtable -> `202408_warehouse.png` (its prologue
+  warehouse); Gray Zone Exploration -> `desert.png` (wasteland exploration);
+  Returning Commander -> `雪地.png` (its snow-map opening); Theater and
+  Protocol Assimilation -> `作战室avg.png` (their command-room art); Battle
+  Voice Extras -> `202509_Lunasia2.png` (final-battle art); new upgrading
+  Tokarev -> `202407_passageway_c.png` (first non-black memoir background).
+  The parent-owned `Permitted! Reloading...` -> `rednet.png` key was left
+  untouched. `Uncategorized` and all six old `C.E.` keys were removed.
+- `test/build-covers.ts` was re-run for the fallback map
+  (`src/assets/chapter-images.json`, 227 generated covers). Every one of the
+  18 event chapters plus `Tokarev` has an explicit valid `cover-choices.json`
+  entry, and every one of the 88 explicit entries resolves to an existing file
+  under `public/`.
+
+### Verification and remaining limits
+
+- Generator migration is idempotent: a rebuild from the old catalog performed
+  the migration and deleted the 8 duplicate root scripts; two subsequent runs
+  produced byte-identical `src/assets/chapters.json`,
+  `public/stories/chapters.json` and `src/data/storyline-maps.json`.
+- Final data: 285 chapters (40 main, 18 event, 10 colab, 4 bonding, 82
+  upgrading, 3 anniversary, 2 anniversary3, 2 anniversary4, 3 anniversary5,
+  3 help, 118 skin); 3,690 stories referencing 4,414 unique files, all present
+  and referenced exactly once; 280 generated maps + 5 hand maps; 192
+  multi-node / 88 single-node generated chapters; 3,050 generated edges and
+  404 lane roots.
+- Commands run: `pnpm build-storyline-maps` (multiple runs; last two
+  hash-identical), `pnpm build-covers`, targeted `vitest run
+  test/storyline-maps.test.ts test/branch-timeline.test.ts
+  test/reading-order.test.ts --exclude .scratch/**` (46 tests passed), full
+  `vitest run test --exclude .scratch/**` (8 files, 4,470 tests passed),
+  `pnpm type-check` (exit 0), `pnpm lint:check` (exit 0) and
+  `pnpm build-only` (exit 0).
+- Limits: the three Protocol Assimilation tutorials are absent from Elmo and
+  the interpreter, and `tutorials/step3-01.txt` is a rough Chinese draft with
+  placeholder `h` text; its placement under Protocol Assimilation is inferred
+  from content, not an official catalog position. The nine Battle Voice
+  Extras are isolated in-character lines, not a continuous story; their
+  ordering and Elmo's raw listing give no narrative sequence. The Cheerleader
+  Fairy line is connected to Mirror Stage only through IOP's note that the
+  fairy was that ranking map's reward; no direct script reference was found.
+  Other Elmo-visible event extras are absent from this EN/CN mirror entirely
+  (for example `-47-2-Skill-1..3`, `-49-3-1-Point94780`, `-49-EXT-1-1/4-1`,
+  `-50-EXT-0`, `-50-EXT-1-4-0`), so they could not be restored or evaluated
+  file-by-file. Maze Guess still keeps some upstream point-scene bundling and
+  its catalog display order (A/B/C/M) differs from the interpreter episode
+  order (A/C/B/M) used by its generated map; it was not restructured in this
+  pass. Newer Elmo-only books not present in the local narrative mirror were
+  not fabricated.
