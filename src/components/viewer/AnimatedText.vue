@@ -31,6 +31,8 @@ function extractAllTexts(div: HTMLElement) {
 let timer: ReturnType<typeof setTimeout> | undefined;
 let currentTexts: ReturnType<typeof extractAllTexts> = [];
 let instantHtml: string | undefined;
+let active = false;
+let generation = 0;
 function startAnimation() {
   if (timer) {
     clearTimeout(timer);
@@ -39,9 +41,13 @@ function startAnimation() {
   if (instantHtml !== undefined && instantHtml === props.html) {
     // showInstant already rendered this exact HTML.
     instantHtml = undefined;
+    active = false;
     return;
   }
   instantHtml = undefined;
+  active = true;
+  generation += 1;
+  const myGeneration = generation;
   const div = textBox.value;
   if (!div) {
     emit('update:animating', false);
@@ -53,8 +59,12 @@ function startAnimation() {
   const texts = extractAllTexts(div);
   currentTexts = texts;
   function popChar(i: number, n: number) {
+    if (!active || myGeneration !== generation) {
+      return;
+    }
     if (i >= texts.length) {
       timer = undefined;
+      active = false;
       emit('update:animating', false);
       return;
     }
@@ -79,6 +89,8 @@ function startAnimation() {
  * restoring a saved position, where the text was already read.
  */
 function showInstant(html: string) {
+  generation += 1;
+  active = false;
   if (timer) {
     clearTimeout(timer);
     timer = undefined;
@@ -91,7 +103,32 @@ function showInstant(html: string) {
   }
   emit('update:animating', false);
 }
-defineExpose({ showInstant });
+/** Completes the currently playing animation; false when nothing is animating. */
+function skip(): boolean {
+  if (!active) {
+    return false;
+  }
+  generation += 1;
+  active = false;
+  if (timer) {
+    clearTimeout(timer);
+    timer = undefined;
+  }
+  const div = textBox.value;
+  if (div) {
+    div.style.display = '';
+    if (currentTexts.length > 0) {
+      // eslint-disable-next-line no-param-reassign
+      currentTexts.forEach(([text, s]) => { text.nodeValue = s; });
+    } else {
+      div.innerHTML = props.html;
+    }
+  }
+  currentTexts = [];
+  emit('update:animating', false);
+  return true;
+}
+defineExpose({ showInstant, skip });
 
 startAnimation();
 watch(() => props.html, startAnimation);
@@ -99,11 +136,15 @@ watch(() => props.animating, (animating) => {
   if (animating) {
     return;
   }
-  if (timer !== undefined) {
+  if (timer !== undefined || active) {
     clearTimeout(timer);
     timer = undefined;
-    // eslint-disable-next-line no-param-reassign
-    currentTexts.forEach(([text, s]) => { text.nodeValue = s; });
+    if (active) {
+      active = false;
+      generation += 1;
+      // eslint-disable-next-line no-param-reassign
+      currentTexts.forEach(([text, s]) => { text.nodeValue = s; });
+    }
   }
 });
 </script>

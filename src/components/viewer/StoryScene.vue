@@ -90,11 +90,10 @@ function preventSelectionOutsideText(event: Event) {
   event.preventDefault();
 }
 function next() {
-  if (textAnimating.value) {
-    textAnimating.value = false;
-  } else {
-    emit('click');
+  if (animatedText.value?.skip()) {
+    return;
   }
+  emit('click');
 }
 function emitClick(event: MouseEvent) {
   if ((event.target as HTMLElement).nodeName === 'BUTTON') {

@@ -46,6 +46,8 @@ const props = withDefaults(defineProps<{
   /** Human readable title, shown in the resume and end panels. */
   storyTitle?: string,
   nextSuggestion?: NextSuggestion,
+  nextChapter?: NextSuggestion,
+  nextUnreadChapter?: NextSuggestion,
   branchChoices?: BranchChoice[],
   chapterComplete?: boolean,
   timeline?: { key: string; title: string; status: 'unread' | 'reading' | 'read' }[],
@@ -817,6 +819,15 @@ onUnmounted(() => {
             <button @click="navigateTo(nextSuggestion.key)">
               {{ nextSuggestion.kind === 'chapter' ? 'Next chapter' : 'Continue' }}:
               {{ nextSuggestion.title }}
+            </button>
+          </div>
+          <div v-if="nextUnreadChapter || nextChapter" class="overlay-actions">
+            <button v-if="nextUnreadChapter" @click="navigateTo(nextUnreadChapter.key)">
+              Next unread chapter: {{ nextUnreadChapter.title }}
+            </button>
+            <button v-if="nextChapter && nextChapter.key !== nextUnreadChapter?.key"
+              class="secondary" @click="navigateTo(nextChapter.key)">
+              Next chapter: {{ nextChapter.title }}
             </button>
           </div>
           <div v-if="(branchChoices?.length ?? 0) > 0" class="overlay-branches">
