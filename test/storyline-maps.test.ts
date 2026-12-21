@@ -132,9 +132,9 @@ describe('generated Storyline Connections maps', () => {
       assert.ok(map.groups.length >= 1);
       assert.ok(['interpreter', 'catalog'].includes(map.source));
     });
-    assert.equal(multiNodeChapters, 190);
-    assert.equal(singleNodeChapters, 85);
-    assert.equal(generatedEdges, 3062);
+    assert.equal(multiNodeChapters, 189);
+    assert.equal(singleNodeChapters, 86);
+    assert.equal(generatedEdges, 3055);
   });
 
   test('interpreter perspective lanes stay separate with no invented bridges', () => {
@@ -301,11 +301,22 @@ describe('story titles from the interpreter', () => {
     assert.equal(titles.has('-2-1-4-point2207.txt'), false, 'tiny point scene absorbed into preceding scene');
     assert.equal(titles.has('-73-d1-attack.txt'), false, 'tiny attack scene absorbed into preceding scene');
     // Raw files absent from the English interpreter use curated real titles.
-    assert.equal(titles.get('-76-a-2.txt'), 'Ashen Paradise');
-    assert.equal(titles.get('-77-a-2.txt'), 'The Lights in the Sky Are All Stars');
+    // Official Elmo Library English titles win over CN-literal/LLM wording.
+    assert.equal(titles.get('-76-a-2.txt'), 'Ashen Heaven');
+    assert.equal(titles.get('-76-a-4.txt'), 'Birth of the Devil');
+    assert.equal(titles.get('-76-a-8.txt'), "Goddess' Reply");
+    assert.equal(titles.get('-76-a-10.txt'), 'Accolade');
+    assert.equal(titles.get('-76-a-12.txt'), 'Bloodstained Venus');
+    assert.equal(titles.get('-76-a-14.txt'), 'King vs King');
+    assert.equal(titles.get('-76-a-16.txt'), "Reichenbach's Symphony Ⅰ");
+    assert.equal(titles.get('-76-a-18.txt'), "Reichenbach's Symphony Ⅱ");
+    assert.equal(titles.get('-76-a-20.txt'), 'Player');
+    assert.equal(titles.get('-77-a-2.txt'), 'All the Lights in the Sky Are Stars');
     assert.equal(titles.get('13_1.txt'), "Type 92's Zongzi Scheme");
     assert.equal(titles.get('returnplayer/1.txt'), 'Rendezvous Point A');
     assert.equal(titles.get('-48-5-1.txt'), '1');
+    assert.equal(titles.get('memoir/6_1.txt'), 'TT33 · 1');
+    assert.equal(titles.get('memoir/6_4.txt'), 'TT33 · 4');
   });
 
   test('EP. 15.9 follows interpreter and official order with no temp titles', () => {
@@ -317,29 +328,30 @@ describe('story titles from the interpreter', () => {
       '-77-a-18.txt', '-77-a-20.txt', '-77-a-22.txt', '-77-a-24.txt',
       '-77-a-26.txt', '-77-a-28.txt', '-77-a-30.txt', '-77-a-32.txt',
       '-77-a-34.txt', '-77-a-44.txt', '-77-a-46.txt', '-77-a-48.txt',
-      '-78-8-0.txt', '-78-8-1.txt', '-78-8-2.txt', '-78-8-3.txt',
     ];
     assert.deepEqual(finalChapter.stories.map(firstKey), expectedFiles);
+    assert.deepEqual(finalChapter.stories.map((s) => s.name), [
+      'All the Lights in the Sky Are Stars', 'New World', 'Past the Infinite Darkness',
+      'Achievement Point', 'The Real Folk Blues, Part I', 'The Real Folk Blues, Part II',
+      'The Vision of Youth', 'Coming of the Promised Day', 'My Very Best Friend',
+      'The Challengers', 'Eclipse', 'Hellfire', 'Awakening', 'Initialize',
+      'Farewell to Tenderness', 'From the New World',
+      'Seeing a Dream Through to the End', "Journey's End", 'Perfect World', 'Re;',
+    ]);
     const dream = finalChapter.stories.find((s) => firstKey(s) === '-77-a-34.txt');
-    assert.equal(dream?.name, 'The End of the Dream');
+    assert.equal(dream?.name, 'Seeing a Dream Through to the End');
     assert.deepEqual(dream?.files, [
       '-77-a-34.txt', '-77-a-36.txt', '-77-a-38.txt', '-77-a-40.txt', '-77-a-42.txt',
     ]);
     assert.equal(finalChapter.stories.find((s) => firstKey(s) === '-77-a-48.txt')?.name, 'Re;');
     assert.deepEqual(
       finalChapter.stories.find((s) => firstKey(s) === '-77-a-48.txt')?.files,
-      ['-77-a-48.txt'],
+      ['-77-a-48.txt', '-78-8-0.txt', '-78-8-1.txt', '-78-8-2.txt', '-78-8-3.txt'],
     );
     ['-77-a-36.txt', '-77-a-38.txt', '-77-a-40.txt', '-77-a-42.txt', '-77-a-50.txt',
       '-77-1-1.txt', '-78-8-0.txt', '-78-8-1.txt', '-78-8-2.txt', '-78-8-3.txt']
       .forEach((file) => assert.ok(fs.existsSync(`public/stories/${file}`), `${file} kept on disk`));
-    assert.deepEqual(
-      finalChapter.stories.slice(-4).map((s) => [firstKey(s), s.name]),
-      [
-        ['-78-8-0.txt', 'Stage 8-0'], ['-78-8-1.txt', 'Stage 8-1'],
-        ['-78-8-2.txt', 'Stage 8-2'], ['-78-8-3.txt', 'Stage 8-3'],
-      ],
-    );
+    assert.equal(finalChapter.stories.some((s) => /^Stage 8-/.test(s.name)), false);
     assert.equal(finalChapter.stories.some((s) => (
       ['Countless Paths', '77 A 36', '77 A 38', '77 A 40', '77 A 42'].includes(s.name)
     )), false);
@@ -358,11 +370,11 @@ describe('story titles from the interpreter', () => {
     if (!sandtable) throw new Error('missing Silent Sandtable event chapter');
     assert.deepEqual(sandtable.stories.map((s) => [firstKey(s), s.name]), [
       ['-77-1-1.txt', 'Silent Sandtable'],
-      ['-77-a-50.txt', 'A Question for Grig'],
     ]);
+    assert.deepEqual(sandtable.stories[0].files, ['-77-1-1.txt', '-77-a-50.txt']);
     const sandtableMap = generatedMaps.chapters['event::Silent Sandtable'];
     assert.deepEqual(sandtableMap.groups, [['-77-1-1.txt']]);
-    assert.deepEqual(sandtableMap.edges, [{ source: '-77-1-1.txt', target: '-77-a-50.txt' }]);
+    assert.deepEqual(sandtableMap.edges, []);
   });
 
   test('remaining raw/temp titles are replaced by real or content-derived titles', () => {
@@ -372,8 +384,8 @@ describe('story titles from the interpreter', () => {
       '13_3.txt': 'Type 92 vs Type 56-1 Great Revenge Operation',
       '13_4.txt': 'Type 92 vs Type 56-1 Great Revenge Operation - The Final Battle',
       '66_4.txt': 'Secret of Zongzi - Inferno Training Camp - Final Chapter',
-      'memoir/6_1.txt': 'Stage 1',
-      'memoir/6_4.txt': 'Stage 4',
+      'memoir/6_1.txt': 'TT33 · 1',
+      'memoir/6_4.txt': 'TT33 · 4',
       'dailyeventstep2-02.txt': 'A Bountiful Discovery',
       'dailyeventstep3-01.txt': "M240L's Warning",
       'returnplayer/1.txt': 'Rendezvous Point A',
@@ -401,20 +413,21 @@ describe('story titles from the interpreter', () => {
       '-51-4-4-ponit3.txt': 'A Little Red',
       '-54-c-15point2.txt': 'The Antique Wristwatch',
       '-54-t-1.txt': 'Étude No. 2',
-      '-75-a-14.txt': 'White Zone',
+      '-75-a-14.txt': 'White Zone -',
       '-46-2-ws-1.txt': 'The Last Shaved Ice',
       '-46-2-ws-2.txt': 'The Life-Size Dummy',
     };
     Object.entries(expected).forEach(([file, title]) => {
       assert.equal(titles.get(file), title, `${file} title`);
     });
-    const tempLike = allStoryNames().filter(({ type, name }) => (
+    const tempLike = allStoryNames().filter(({ type, name, file }) => (
       ['main', 'event', 'colab'].includes(type) && (
         /news segments \(unsorted\)|seems to be out of place|intermission\?|random stuff|^idk\b/i.test(name)
         || /^(?:Memoir|Returnplayer|Theaterguide|Suke Rogue|Dailyeventstep|Step\d)/i.test(name)
         || /^\d+ [A-Za-z]?\d+/.test(name)
         || /^\d+ [A-Za-z] \d+$/.test(name)
-        || /\s-$/.test(name)
+        // "White Zone -" is the verbatim official Elmo Library title.
+        || (/\s-$/.test(name) && file !== '-75-a-14.txt')
       )
     ));
     assert.deepEqual(tempLike, []);

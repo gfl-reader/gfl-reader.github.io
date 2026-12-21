@@ -109,7 +109,6 @@ async function loadAvailableFonts() {
 }
 function resetAppearance() {
   settings.textSize = 100;
-  settings.uiScale = 100;
   settings.lineSpacing = 1.4;
   settings.readingFont = '';
 }
@@ -835,11 +834,6 @@ async function importBackup(event: Event) {
             <span>Text size</span>
             <input type="range" min="80" max="180" step="5" v-model.number="settings.textSize" />
             <span class="drawer-setting-value">{{ settings.textSize }}%</span>
-          </div>
-          <div class="drawer-setting">
-            <span>UI size</span>
-            <input type="range" min="80" max="140" step="5" v-model.number="settings.uiScale" />
-            <span class="drawer-setting-value">{{ settings.uiScale }}%</span>
           </div>
           <div class="drawer-setting">
             <span>Line spacing</span>

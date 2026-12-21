@@ -22,8 +22,6 @@ export interface ViewerSettings {
   volume: number;
   /** Dialogue text size multiplier, percentage of the base reading size. */
   textSize: number;
-  /** Scale of the menus and home interface, percentage. */
-  uiScale: number;
   /** Dialogue line-height multiplier. */
   lineSpacing: number;
   /** Installed font family used for dialogue; empty uses the default. */
@@ -41,7 +39,6 @@ export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   autoDelay: 0.8,
   volume: 0.5,
   textSize: 100,
-  uiScale: 100,
   lineSpacing: 1.4,
   readingFont: '',
   language: 'en',
@@ -90,7 +87,6 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
     autoDelay: finiteNumber(value.autoDelay, DEFAULT_SETTINGS.autoDelay, 0.2, 4),
     volume: finiteNumber(value.volume, DEFAULT_SETTINGS.volume, 0, 1),
     textSize: finiteNumber(value.textSize, DEFAULT_SETTINGS.textSize, 80, 180),
-    uiScale: finiteNumber(value.uiScale, DEFAULT_SETTINGS.uiScale, 80, 140),
     lineSpacing: finiteNumber(value.lineSpacing, DEFAULT_SETTINGS.lineSpacing, 1, 2.2),
     readingFont: typeof value.readingFont === 'string'
       ? [...value.readingFont]
@@ -110,7 +106,6 @@ export function applyAppearance() {
     return;
   }
   const root = document.documentElement;
-  root.style.fontSize = `${settings.uiScale}%`;
   root.style.setProperty('--reader-text-scale', String(settings.textSize / 100));
   root.style.setProperty('--reader-line-height', String(settings.lineSpacing));
   root.style.setProperty(

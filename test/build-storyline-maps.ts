@@ -215,41 +215,44 @@ const REMOVED_FILES = new Set([
   'battleavg/-52-dxg.txt',
 ]);
 
-// Curated display titles. The first entries are the Chinese-only later
-// chapters translated from the Chinese mirror catalog. The remaining entries
-// replace raw upstream names, developer labels and filenames with real titles
-// (or, for untitled script-archive extras, descriptive titles derived from the
-// actual scene). Keep this table keyed by the story's primary file.
+// Curated display titles for chapters/extras whose raw names are not usable.
+// Source priority: (1) official English archive titles from Elmo Library
+// (book table of contents / chapter pages), including its normalized
+// punctuation and capitalization; (2) the English interpreter's own meaningful
+// names; (3) ONLY when both catalogs give nothing but a raw ID, a descriptive
+// English title derived from the actual scene. Keep this table keyed by the
+// story's primary file.
 const MIRROR_TITLES: Record<string, string> = {
-  '-76-a-2.txt': 'Ashen Paradise',
-  '-76-a-4.txt': "The Devil's First Birth",
+  // EP. 15.8 Virtual Pair: official Elmo Library English chapter titles.
+  '-76-a-2.txt': 'Ashen Heaven',
+  '-76-a-4.txt': 'Birth of the Devil',
   '-76-a-6.txt': 'Truth',
-  '-76-a-8.txt': 'Echo of the Goddess',
-  '-76-a-10.txt': 'Honors',
-  '-76-a-12.txt': 'Blood-Stained Venus',
-  '-76-a-14.txt': 'King vs. King',
-  '-76-a-16.txt': 'Reichenbach Symphony I',
-  '-76-a-18.txt': 'Reichenbach Symphony II',
-  '-76-a-20.txt': 'The Chess Player',
-  '-77-a-2.txt': 'The Lights in the Sky Are All Stars',
+  '-76-a-8.txt': "Goddess' Reply",
+  '-76-a-10.txt': 'Accolade',
+  '-76-a-12.txt': 'Bloodstained Venus',
+  '-76-a-14.txt': 'King vs King',
+  '-76-a-16.txt': "Reichenbach's Symphony Ⅰ",
+  '-76-a-18.txt': "Reichenbach's Symphony Ⅱ",
+  '-76-a-20.txt': 'Player',
+  '-77-a-2.txt': 'All the Lights in the Sky Are Stars',
   '-77-a-4.txt': 'New World',
-  '-77-a-6.txt': 'Beyond the Endless Dark',
-  '-77-a-8.txt': 'Prologue to the Beginning and the End',
-  '-77-a-10.txt': 'THE REAL FOLKBLUES (Part 1)',
-  '-77-a-12.txt': 'THE REAL FOLKBLUES (Part 2)',
-  '-77-a-14.txt': 'Phantoms of Youth',
-  '-77-a-16.txt': 'The Arrival of the Promised Day',
-  '-77-a-18.txt': 'My Best Friend',
+  '-77-a-6.txt': 'Past the Infinite Darkness',
+  '-77-a-8.txt': 'Achievement Point',
+  '-77-a-10.txt': 'The Real Folk Blues, Part I',
+  '-77-a-12.txt': 'The Real Folk Blues, Part II',
+  '-77-a-14.txt': 'The Vision of Youth',
+  '-77-a-16.txt': 'Coming of the Promised Day',
+  '-77-a-18.txt': 'My Very Best Friend',
   '-77-a-20.txt': 'The Challengers',
   '-77-a-22.txt': 'Eclipse',
   '-77-a-24.txt': 'Hellfire',
   '-77-a-26.txt': 'Awakening',
-  '-77-a-28.txt': 'Initialization',
-  '-77-a-30.txt': 'A Gentle Goodbye',
+  '-77-a-28.txt': 'Initialize',
+  '-77-a-30.txt': 'Farewell to Tenderness',
   '-77-a-32.txt': 'From the New World',
-  '-77-a-34.txt': 'The End of the Dream',
+  '-77-a-34.txt': 'Seeing a Dream Through to the End',
   '-77-a-44.txt': "Journey's End",
-  '-77-a-46.txt': 'A Perfect World',
+  '-77-a-46.txt': 'Perfect World',
   '-77-a-48.txt': 'Re;',
   // EP. 15.9: stage quotes that official catalogs list after Re;.
   '-78-8-0.txt': 'Stage 8-0',
@@ -306,9 +309,10 @@ const MIRROR_TITLES: Record<string, string> = {
   '-54-b-6point3.txt': 'The Perfect Alibi',
   '-54-c-15point2.txt': 'The Antique Wristwatch',
   '-54-t-1.txt': 'Étude No. 2',
-  // EP. 15.7: CN title is simply "White Zone"; drop the truncated dash.
-  '-75-a-14.txt': 'White Zone',
-  // Event: Lycan Sanctuary endings (CN titles translated using Elmo Library).
+  // EP. 15.7: Elmo Library's official English title ends in a dash; use it
+  // verbatim rather than the shorter CN-literal "White Zone".
+  '-75-a-14.txt': 'White Zone -',
+  // Event: Lycan Sanctuary endings: official Elmo Library English titles.
   '-52-e-1.txt': 'Song of Medicines and Poisons',
   '-52-e-2.txt': 'Waiting Through the Night',
   '-52-e-3.txt': 'Sweet Soiree',
@@ -343,10 +347,12 @@ const MIRROR_TITLES: Record<string, string> = {
   '66_2.txt': 'A Dream of Zongzi',
   '66_3.txt': 'Secret of Zongzi: Inferno Training Camp - Rounds 18, 37, and 60',
   '66_4.txt': 'Secret of Zongzi - Inferno Training Camp - Final Chapter',
-  'memoir/6_1.txt': 'Stage 1',
-  'memoir/6_2.txt': 'Stage 2',
-  'memoir/6_3.txt': 'Stage 3',
-  'memoir/6_4.txt': 'Stage 4',
+  // Tokarev's memoir: Elmo Library's official English chapter labels. The CN
+  // catalog's literal "阶段 1..4" is not used where an English title exists.
+  'memoir/6_1.txt': 'TT33 · 1',
+  'memoir/6_2.txt': 'TT33 · 2',
+  'memoir/6_3.txt': 'TT33 · 3',
+  'memoir/6_4.txt': 'TT33 · 4',
   'dailyeventstep2-02.txt': 'A Bountiful Discovery',
   'dailyeventstep3-01.txt': "M240L's Warning",
   'returnplayer/1.txt': 'Rendezvous Point A',
@@ -377,13 +383,6 @@ const STAGE_QUOTES = [
   ['-78-8-2.txt', 'Stage 8-2'],
   ['-78-8-3.txt', 'Stage 8-3'],
 ] as const;
-
-// Short scenes that must remain their own map nodes even though they fall
-// below the usual "tiny interlude" paragraph threshold.
-const KEEP_SEPARATE = new Set([
-  ...SANDTABLE_FILES,
-  ...STAGE_QUOTES.map(([file]) => file),
-]);
 
 // Interpreter episodes whose flows are alternative game modes, not one
 // continuous story. They must never be glued together by the singleton rule.
@@ -493,7 +492,7 @@ function main() {
       });
       finalChapter.stories = finalChapter.stories.filter((story) => story.files.length > 0);
       STAGE_QUOTES.forEach(([file, title]) => {
-        if (!finalChapter.stories.some((story) => primaryFile(story) === file)) {
+        if (!finalChapter.stories.some((story) => filesOf(story).includes(file))) {
           finalChapter.stories.push({ name: title, description: '', files: [file] });
         }
       });
@@ -516,10 +515,19 @@ function main() {
       });
       targetChapter.stories = targetChapter.stories.filter((story) => story.files.length > 0);
     });
-    sandtable.stories = SANDTABLE_FILES.map((file) => (
-      sandtable!.stories.find((story) => primaryFile(story) === file)
-      ?? { name: '', description: '', files: [file] }
+    const mergedSandtable = sandtable.stories.find((story) => (
+      SANDTABLE_FILES.every((file) => filesOf(story).includes(file))
     ));
+    if (mergedSandtable) {
+      // The tiny epilogue has already been folded into the opening scene.
+      sandtable.stories = [mergedSandtable];
+      mergedSandtable.files = [...new Set(filesOf(mergedSandtable))];
+    } else {
+      sandtable.stories = SANDTABLE_FILES.map((file) => (
+        sandtable!.stories.find((story) => filesOf(story).includes(file))
+        ?? { name: '', description: '', files: [file] }
+      ));
+    }
 
     const suke = 'battleavg/-suke-rogue.txt';
     const mirror = chapters.main.find((chapter) => chapter.name === 'EP. 13.5 Mirror Stage');
@@ -1048,9 +1056,9 @@ function main() {
       }
     });
 
-    // Tiny branchless interludes (fewer than 10 spoken/narrated paragraphs)
-    // are part of the previous scene, not a separate map node. Merge their
-    // files into the preceding story node so they still read in sequence.
+    // Tiny branchless interludes (fewer than 10 spoken/narrated paragraphs in
+    // total) are part of a neighbouring scene, never a separate map node.
+    // Count the whole story so merges are idempotent on rebuilds.
     const paragraphs = (file: string) => {
       try {
         const text = fs.readFileSync(path.join(root, 'public/stories', file), 'utf8');
@@ -1063,15 +1071,21 @@ function main() {
       chapter.stories.map((story) => [filesOf(story)[0], story]),
     );
     const shortKeys = new Set(
-      [...storiesByKey].filter(([key]) => paragraphs(key) < 10).map(([key]) => key),
+      [...storiesByKey].filter(([, story]) => (
+        filesOf(story).reduce((sum, file) => sum + paragraphs(file), 0) < 10
+      )).map(([key]) => key),
     );
     if (['main', 'event', 'colab'].includes(type)) {
       const sourceChapter = chapter;
       flows = flows.map((flow) => {
         const kept: string[] = [];
-        flow.forEach((key) => {
+        const absorbed = new Set<string>();
+        flow.forEach((key, index) => {
+          if (absorbed.has(key) || !storiesByKey.has(key)) {
+            return;
+          }
           const previous = kept.length > 0 ? kept[kept.length - 1] : undefined;
-          if (previous && shortKeys.has(key) && !KEEP_SEPARATE.has(key)) {
+          if (previous && shortKeys.has(key)) {
             const host = storiesByKey.get(previous);
             const extra = storiesByKey.get(key);
             if (host && extra) {
@@ -1079,6 +1093,24 @@ function main() {
               storiesByKey.delete(key);
               sourceChapter.stories = sourceChapter.stories.filter((story) => story !== extra);
               return;
+            }
+          }
+          if (!previous && shortKeys.has(key)) {
+            // A tiny opening has nothing before it: absorb the following scene
+            // onto it, keeping the first node's key/edge so the map stays valid.
+            const nextKey = flow[index + 1];
+            const host = storiesByKey.get(key);
+            const nextStory = nextKey ? storiesByKey.get(nextKey) : undefined;
+            if (host && nextStory) {
+              host.name = nextStory.name;
+              if (nextStory.description) {
+                host.description = nextStory.description;
+              }
+              host.files.push(...nextStory.files);
+              storiesByKey.delete(nextKey);
+              absorbed.add(nextKey);
+              sourceChapter.stories = sourceChapter.stories
+                .filter((story) => story !== nextStory);
             }
           }
           kept.push(key);
