@@ -1,0 +1,272 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-EM2\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-em2/NPC_EM2MOD_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"em2\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/em2/pic_EM2_5706.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"P90\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/p90/pic_P90_5701.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/images/background/black.png\", \"/images/background/作战室avg.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-dorm.png\", \"/audio/bgm/GF_Swim_Marnie.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Door_Hit.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格里芬 指挥官办公室</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官沉吟了一番，手指轻轻叩击着桌面，半晌才缓缓抬头。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我捋一捋。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你和P90找到了59式，发现她昨晚找过FAL。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>但你们检查监控的时候却没发现相关镜头，所以你们通过59式的证言，锁定了犯案的时间？</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>是的。</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>——虽然我是事后才知道的，但将监控处理掉的人就是我自己。</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>作为安全管理部的成员，我的密钥仅次于您和赫丽安小姐，所以无法追踪。</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>至于还原数据，也做不到，毕竟，程序被篡改后，当夜的监控数据从一开始就没有进入过数据库。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>EM-2缓缓地说。</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>监控出问题的时间，是前一天的下午5点到案发当天，我和P90去调取监控的早上9点，中间没有任何人发现问题。</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>这个时间跨度太长，我们无法锁定案发时间——现场的处理，凶手……也就是我，做得非常完美，我们几乎无法检索任何痕迹。</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>但，通过59式的帮助，我们确定了案件至少是在12点之后发生的。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……然后呢？</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>我们基地的人形，在休眠时都会连接基地的主能源系统。</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>只要找到在那段时间内，没有进入休眠的人形，就可以缩小嫌疑人范围。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>为什么不一开始就这么做？</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>如果是从下午5点算起，在不同时间段，都有不同的大量人形处于外出状态。</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>不能确定案发时间，调查了也没有意义，如果我直接锁定12点之后深夜出行的人形。</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>却事后发现案发时间在12点之前，岂不是白用工？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>原来如此。</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>……当然，这实际上也只是一个思路。</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>真正让我发现事情不对劲的，是我调查的时候，发现自己竟然在名单上。</p>
+
+:sprites[NPC-EM2/0/] :remote[] :narrator[EM-2] :color[#fff] <p>可是，我明明记得，那天晚上，我早早地就进入了休眠状态。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:background[] :classes[!night] /images/background/bg-dorm.png
+
+:audio[] /audio/bgm/GF_Swim_Marnie.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>案发后六小时，格里芬，EM-2的宿舍内。</p>
+
+:classes[!fade-in] :sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第三次自检心智，EM-2依然没有找到任何异常。</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>一个小时……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她看着记录上，自己的休眠时间中出现的整整一个小时的空白，陷入了深深的不安之中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她完全没有这一个小时的记忆，也根本不知道自己那时候做了什么。</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>我的心智没出问题……那就是有人篡改了我的休眠记录？</p>
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>可是，为什么呢？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>EM-2感觉到自己的胸腔内，仿佛有一颗心脏在剧烈地跳动。</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>EM-2打开了自己的武器柜，从里面拿出了自己的武器。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两柄长枪，三把手枪，军刀，手雷——以及形式不一的各类子弹。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>EM-2将这些东西一字排开放在桌面上，心惊胆战地开始了她的检查。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她相信自己，她也清楚自己做了什么，没做什么……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>可，如果她其实不清楚呢？</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>……！</p>
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚咚。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>子弹……少了两发。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+
+:sprites[P90/5/position] :remote[] :narrator[P90] :color[#fff] <p>哟！EM-2！别偷懒啦！</p>
+
+:sprites[P90/5/position] :remote[] :narrator[P90] :color[#fff] <p>快点跟我去调查……你在干什么？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>毫不客气地推门而入的P90，一眼便看到了手忙脚乱，用自己的身体挡住桌面的EM-2。</p>
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>我在……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>话刚出口，EM-2便卡住了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她该说些什么？告诉P90，她现在怀疑自己才是真凶？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……太蠢了，别说P90，连EM-2自己都不会相信自己的鬼话。</p>
+
+:sprites[P90/5/position] :remote[] :narrator[P90] :color[#fff] <p>你把家伙都拿出来干什么？</p>
+
+:sprites[P90/5/position] :remote[] :narrator[P90] :color[#fff] <p>准备找人火拼啊？凶手还没找着呢。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在P90看不到的死角，EM-2的左手紧紧捏着手枪。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一把上膛的手枪。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>EM-2的呼吸都变得急促。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……被发现了，她会怀疑自己吗？如果她向指挥官举报……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那一瞬间，EM-2动摇的心智竟产生了对P90扣动扳机的念头。</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>EM-2猛地直起身来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一种畏惧油然而生——她怎么会产生这种念头？</p>
+
+:sprites[P90/5/position] :remote[] :narrator[P90] :color[#fff] <p>呜哇！？你干什么啊？吓我一跳！</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>我……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>坦白的话语卡在喉咙里，她睁大了眼睛，发现自己的嘴已经不受控制。</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>……我做一下日常清点。</p>
+
+:sprites[P90/5/position] :remote[] :narrator[P90] :color[#fff] <p>喔……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>似乎也注意到了EM-2的异常，P90也收起了玩闹的颜色。</p>
+
+:sprites[P90/5/position] :remote[] :narrator[P90] :color[#fff] <p>你不是去情报中心调名单了吗？</p>
+
+:sprites[P90/5/position] :remote[] :narrator[P90] :color[#fff] <p>结果如何？</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>……在这里。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>EM-2的眼眸一亮，面无表情地将数据传输给眼前的P90。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>自然，那份名单中没有她自己的名字。</p>
+
+:sprites[P90/5/position] :remote[] :narrator[P90] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>P90的眼眸也跟着一闪，已然将名单阅览完毕。</p>
+
+:sprites[P90/5/position] :remote[] :narrator[P90] :color[#fff] <p>那我再去跟指挥官报告一次……你先歇会？</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>嗯。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>见EM-2的状态不对，P90也不疑有他，只是识趣地退了出去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而在P90离开之后，EM-2看了看桌面上摆放的武器，又一次朝向了镜子。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>光滑的镜面倒映出她的脸，麻木，僵硬，冷漠，时不时勾起的嘴角故作出僵硬的笑容。</p>
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:sprites[em2/4/同时置暗] :remote[] :narrator[EM-2] :color[#fff] <p><span style="color: #FF0000">真好啊……</span></p>
+
+:sprites[em2/4/同时置暗] :remote[] :narrator[EM-2] :color[#fff] <p><span style="color: #FF0000">……衣食无忧的生活，彼此信赖的同伴。</span></p>
+
+:sprites[em2/4/同时置暗] :remote[] :narrator[EM-2] :color[#fff] <p><span style="color: #FF0000">什么也不必付出，什么也不用担心，只需要生活在这里，就可以拥有别人梦寐以求的一切。</span></p>
+
+:sprites[em2/4/同时置暗] :remote[] :narrator[EM-2] :color[#fff] <p><span style="color: #FF0000">——58次重生也换不来的一切！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>陡然间，不属于EM-2的凶狠浮现在她的脸上。</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>——！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>手掌忽而再次收紧，EM-2的表情也从凶狠变成了惊怒。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>事到如今，她怎么会不明白——直到刚才，那些令人畏惧的，残忍的念头，本就不属于她自己！</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>你……别以为侵占了我的素体……就可以为所欲为！</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>我绝对不允许你再继续伤害我的同僚！</p>
+
+:sprites[em2/4/同时置暗] :remote[] :narrator[EM-2] :color[#fff] <p><span style="color: #FF0000">——侵占！？</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>EM-2又变回了那充满愤怒的凶狠。</p>
+
+:sprites[em2/4/同时置暗] :remote[] :narrator[EM-2] :color[#fff] <p><span style="color: #FF0000">这本来就是我的身体！我才是真正的主人！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>怒火冲顶，她愤怒地掷出了紧握的手枪，尖锐的金属狠狠地砸在镜面上，犹如蛛网般的裂纹将EM-2的脸彻底切碎，被掩盖在不规则的碎片之下。</p>
+
+:sprites[em2/4/同时置暗] :remote[] :narrator[EM-2] :color[#fff] <p><span style="color: #FF0000">如果不是你非要多管闲事，我们本来可以相安无事……</span></p>
+
+:sprites[em2/4/同时置暗] :remote[] :narrator[EM-2] :color[#fff] <p><span style="color: #FF0000">……让我安安静静做完我的事，我自然会消失。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FAL……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>EM-2悲哀地意识到了真相，紧随而至的就是更加深邃的愤怒。</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>……做完你的事？你还想继续伤害格里芬的人？</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>不，我绝对不会让你这么做的……！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>心智无法自检，对方对素体的控制犹在自己之上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刚才她试图向P90求援，却连一个字都说不出口——这样下去，恐怕会酿成最糟糕的结果。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>所以……唯一的办法就是……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>激烈的争吵中，EM-2的躯体骤然扭曲，反身朝着桌面扑去。</p>
+
+:sprites[em2/4/同时置暗] :remote[] :narrator[EM-2] :color[#fff] <p><span style="color: #FF0000">——你想做什么！？</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>察觉到身体不受控制的动作，EM-2那张残忍的脸上也不禁出现惊怒的神情。</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>……虽然不知道为什么我抢不过你。</p>
+
+:sprites[em2/4/] :remote[] :narrator[EM-2] :color[#fff] <p>但这具身体——是我的！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>EM-2一把捏住了摆放在桌面上的手雷。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这一刻，始终在素体争夺中落于下风的EM-2，心智爆发出了最强劲的力量。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那此时占据了素体的神秘意识陡然不查，已被EM-2控制右手，拉开了手雷的扣环。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那张不属于EM-2的脸终于露出了一丝凝重，尽管她试图丢掉手雷，但EM-2残余的力量却紧紧将它握住。</p>
+
+:sprites[em2/4/同时置暗] :remote[] :narrator[EM-2] :color[#fff] <p><span style="color: #FF0000">……疯子！</span></p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——轰！！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

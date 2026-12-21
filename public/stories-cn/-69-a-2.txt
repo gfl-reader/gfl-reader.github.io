@@ -1,0 +1,526 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-DemonLaplace\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-demonlaplace/Pic_DemonLaplace_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tarot_Leangle\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-tarot_leangle/NPC-Tarot_Leangle.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tarot_Garren\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-tarot_garren/NPC-Tarot_Garren.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-tarot_garren/NPC-Tarot_Garren_8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tarot_Chalice\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-tarot_chalice/NPC-Tarot_Chalice.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tarot_Blade\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-tarot_blade/NPC-Tarot_Blade.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1BOSS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/m16a1boss/pic_M16A1_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/m4a1mod/M4A1Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m16a1tarot/Pic_M16A1Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/2022winter_nitrogenteam.png\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_MAP11_BGM.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/audio/bgm/BGM_DescartesInTheTheatre.m4a\", \"/audio/bgm/BGM_Hume_LibraryAdventure.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/images/background/202406_tarotworld.png\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Tinnitus.m4a\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/images/background/2022saros_spotlight.png\", \"/audio/bgm/BGM_AuguriesofInnocence.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_Cheerful.m4a\", \"/images/background/abyss_~1.png\", \"/audio/se/Gunfight.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+:audio[] /audio/bgm/BGM_DescartesInTheTheatre.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……呯呯呯。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>铁剑敲击在王座上的清脆响声。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[？？？] :color[#fff] <p>喂喂喂。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[？？？] :color[#fff] <p>都能听见我说话吧？</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>非常清晰，尊敬的拉普拉斯妖大人。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>现在汇报你们的任务进展吧，蠢蛋们。</p>
+
+:sprites[NPC-DemonLaplace/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>拉普拉斯妖大人，我已经物色到了一个非常不得了的目标！</p>
+
+:sprites[NPC-DemonLaplace/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>再培养培养，定能极大提升我们的业绩！</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>那个独眼的家伙？很好，你去盯紧了。</p>
+
+:sprites[NPC-DemonLaplace/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>我这边的进展非常顺利，重点目标很听话，一定能按照预期达成业绩。</p>
+
+:sprites[NPC-DemonLaplace/0/position,delay] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>下一个。</p>
+
+:sprites[NPC-DemonLaplace/0/position|NPC-Tarot_Chalice/0/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>英俊帅气潇洒的拉普拉斯妖大人……</p>
+
+:sprites[NPC-DemonLaplace/0/position|NPC-Tarot_Chalice/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>懂了，你业绩危险了。</p>
+
+:sprites[NPC-DemonLaplace/0/position|NPC-Tarot_Chalice/0/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>我还没物色到合适的目标，但我有种直觉——</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>哈哈，把它给我扔进碎纸机。</p>
+
+:se[] /audio/se/AVG_Thunder_Dry.m4a
+
+:sprites[NPC-Tarot_Chalice/0/position,shake] :remote[] :narrator[圣杯精灵] :color[#fff] <p>不要啊——大人！大人！再给我次——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哗啦啦——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>圣杯精灵的碎片漫天飞舞着。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>下一个。</p>
+
+:sprites[NPC-Tarot_Blade/0/position,shake] :remote[] :narrator[宝剑精灵] :color[#fff] <p>大、大人，我按照您的指示在继续推进计划，目前一切顺利。</p>
+
+:sprites[NPC-Tarot_Blade/0/position,shake] :remote[] :narrator[宝剑精灵] :color[#fff] <p>也许不能跟其他精灵比较，但至少，我一定不会垫底的！</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>哼。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉普拉斯妖冷哼一声，在场的精灵和圣杯精灵的碎片都噤声不语。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>如果能顺利完成，露尼西亚小姐就将迎来重生。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>我们的工作就真正圆满了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>幸福又缥缈的笑容出现在拉普拉斯妖的脸上，它挥了挥铁剑，地上的圣杯精灵的碎片重新聚拢在了一起。</p>
+
+:sprites[NPC-Tarot_Chalice/0/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>……呜呜，您的大恩大德，小的感激不尽……</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>好好去干。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>记住，这一切都是为了露尼西亚小姐。</p>
+
+:sprites[NPC-Tarot_Chalice/0/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>是，为了露尼西亚小姐。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/BGM_AuguriesofInnocence.m4a
+
+:classes[!fade-in] :sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>游戏就要开始了。</p>
+
+:classes[!fade-in] :sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>我亲爱的目标哟，你在哪里？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/abyss_~1.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>喔！记忆停留在这里，我找到你了……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>光球外已经充满海水，置身其中的空间仿佛是一座海底城堡。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4向M16点了点头，M16将已经失去意识的铁血们聚拢到了M4的身边，随着海星逐渐暗淡，蓝色光球的体积也越来越小。</p>
+
+:classes[!fade-in] :sprites[M16A1BOSS/0/] :remote[] :narrator[M16A1] :color[#fff] <p>你确定能做到吗？</p>
+
+:sprites[M4A1Mod/4/|M16A1BOSS/0/] :remote[] :narrator[M4A1] :color[#fff] <p>只要我们活下来，未来就有无限的可能性。</p>
+
+:sprites[M4A1Mod/4/|M16A1BOSS/0/] :remote[] :narrator[M4A1] :color[#fff] <p>即使素体不存在了，我们也会有再见面的一天。</p>
+
+:sprites[M4A1Mod/4/|M16A1BOSS/0/] :remote[] :narrator[M16A1] :color[#fff] <p>我们，真的可以再见面吗？</p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p>一定没问题的，约定可以跨越时间和空间，不管在哪个维度，我都会在另一边等着你。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>海星到了维持的极限，最终发生剧烈爆炸——</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在这一瞬间，光球迅速缩小，蓝色的泛光变得炫目而刺眼，光球外的海水也随之沸腾起来。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形们随着蓝色的光芒开始燃烧，而在光球消失的那一刻，她们也从空间中消失了……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4……</p>
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你还记得自己当时追寻着的，是怎样美好的希望吗？</p>
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>比起相信“奇迹”，那时的我，大概只是不忍心令你失望吧……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>如果我知道，仅仅是呼唤“希望”之名，将为我们招来怎样的残酷……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我一定，会阻止你。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不惜一切代价。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_nitrogenteam.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>终于……我终于找到你了……</p>
+
+:sprites[M16A1BOSS/0/] :remote[] :narrator[M16A1] :color[#fff] <p>……M4？</p>
+
+:sprites[NPC-Tarot_Leangle/0/position,gradientshow] :remote[] :narrator[权杖精灵] :color[#fff] <p>M16A1小姐您好，我是竭诚为您服务的权杖精灵。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一张纸牌悬浮在空中，谦卑地微微弯折，似乎是在行礼。</p>
+
+:sprites[M16A1BOSS/0/] :remote[] :narrator[M16A1] :color[#fff] <p>……权杖精灵？这是哪里？</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>这里是汇集了美好与希望、能够使用爱的力量实现虔诚之人心愿的世界！</p>
+
+:se[] /audio/se/AVG_Cheerful.m4a
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p><span style="font-size: 1.0em">“塔-罗-天-堂！”</span></p>
+
+:audio[] /audio/bgm/GF_22W_BGM_3.m4a
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>没有黑暗，没有不公，只要您足够努力，就能实现您的心愿。</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>包括见到您刚刚提起的M4A1小姐。</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……M4也在这里？</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>……也许吧。</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>这主要看您的努力程度。</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>我明明踏入的是海星……为什么会在这里？</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>小姐，这一切大概就是命运的安排。</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>没关系，我知道您还有很多疑问，但您可以先四处走走，亲眼看看这里。</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>嗯。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>在您开启这段美妙的旅程前，请接受我给予您的祝福。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>权杖精灵的中心，黑洞如漩涡般旋转、再旋转……</p>
+
+:se[] /audio/se/AVG_Tinnitus.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>陡然间，一道耀眼的星光从黑洞中心飘然而出，仿佛在虚空中撕开一道口子，黑洞奇异地拉长再拉长——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>直到变成一张薄薄的卡片，朝M16的额头飞去。</p>
+
+:sprites[M16A1BOSS/1/shake] :remote[] :narrator[M16A1] :color[#fff] <p>什——？！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>星光在M16眼前骤然闪烁，灼烈得令她睁不开眼。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>额头如同被针扎了一下后，星光倏忽消失了，一张彩色卡片轻巧地飞入她的眉心。</p>
+
+:sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着身体的异样，眼前的世界也开始扭曲……变化……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202406_tarotworld.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>直到定格在一种潮湿的油画般质感的奇异景象里。</p>
+
+:classes[!fade-in] :sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>您很幸运，获得了大阿尔卡纳的祝福，可以拥有新的能力。</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>这有什么用？</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>每一位进入这里的人都将获得独特的祝福。</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>大阿尔卡纳者，将拥有自己的权柄和对应的形象。</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>小阿尔卡纳者，就没有这样的幸运了。</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>她们只有光秃秃的数字符号，而且，跟我长得很像，非常容易混淆。</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>等您见到的时候就会知道，请一定要认准我，我可是没有数字的哟~</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16无所谓地点点头。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>按照你之前所说，我该怎样“努力”实现心愿？</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>非常简单~</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>您只需要“收集”卡牌，就像传说中的勇士收集宝物那样。</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>等全部收集完成，就可以获得神的眷顾了！</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>到那时候，无论什么愿望，神都会帮您实现的！</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>你的说明结束了？</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>是的，正如我所言，这是个简单、光明、美好——</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16已经转身离开。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Tarot_Leangle/0/position,shake] :remote[] :narrator[权杖精灵] :color[#fff] <p>哎，等等我啊，小姐，那边没什么人，请往这边走啊！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_MAP11_BGM.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Tarot_Chalice/0/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>没错，没错，就是这样。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>薄薄的牌卡在空中满意地摇晃着。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在它的面前，一张明显神智错乱的卡牌仍在挥舞着长刀。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>对着早已失去生息的同伴。</p>
+
+:sprites[NPC-Tarot_Garren/1/position,shake] :remote[] :narrator[星币八] :color[#fff] <p>哈……哈……</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>你看，这样你就获得了两张牌。</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[星币八] :color[#fff] <p>我……变强了……？</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>是的，你变得更强了。</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>这样你就离获得神的眷顾更近了，想好你的心愿了吗？</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[星币八] :color[#fff] <p>我、我想要……</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>等等，有人来了。</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>你先避一下。</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[星币八] :color[#fff] <p>有人来了……杀掉……新的……</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[星币八] :color[#fff] <p>哈哈哈哈哈哈哈哈……</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>喂，我叫你先躲起来！这个气息很不妙……</p>
+
+:sprites[NPC-Tarot_Garren/1/position,shake] :remote[] :narrator[星币八] :color[#fff] <p><span style="font-size: 1.0em">哈哈哈哈哈哈哈哈哈！</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>血迹斑斑的少女已经狂笑着冲了上去，手中的长刀反射着刺眼的寒光。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>小姐，这边就是——</p>
+
+:classes[!fade-in] :sprites[NPC-Tarot_Leangle/0/position,shake] :remote[] :narrator[权杖精灵] :color[#fff] <p>喂，这里禁止殴打精灵！</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>——！！！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哗！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一道银光愤然劈下！</p>
+
+:audio[] /audio/bgm/m_19summer_mainenemy_h.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16一翻身，刀尖堪堪落在背后，直刺入地面。</p>
+
+:sprites[NPC-Tarot_Garren/1/position] :remote[] :narrator[星币八] :color[#fff] <p>呼……呼……</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>别动！把手举起来！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>突击步枪稳稳地架在M16的臂弯中，警惕地扫视着数米外的少女——</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[NPC-Tarot_Garren/1/position,shake] :remote[] :narrator[星币八] :color[#fff] <p>哈哈哈哈哈——</p>
+
+:sprites[NPC-Tarot_Garren/1/position,shake] :remote[] :narrator[星币八] :color[#fff] <p><span style="font-size: 1.0em">去、死、吧——！</span></p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“叮”的一声，长刀呼啸着寒风，再度朝M16猛扑过来！</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>啧。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！砰！</p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两记精准的射击命中少女的膝盖。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>少女哀嚎着，鲜血汨汨地自伤口渗出。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16一脚踩住刀身，利落地踢开。漆黑的枪口对准少女的额头。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>回答我——</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>你是谁？为什么要杀我？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Tarot_Garren/1/position,shake] :remote[] :narrator[星币八] :color[#fff] <p>哈哈……哈哈哈……</p>
+
+:sprites[NPC-Tarot_Garren/1/position,shake] :remote[] :narrator[星币八] :color[#fff] <p><span style="font-size: 1.0em">杀了你！拿到你的牌！获得神的眷顾！</span></p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>权杖精灵，这就是你说的收集？</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>是的，小姐。</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>对您来说应该很简单吧。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>少女疯狂地笑着，死命抓住枪管，奋力一甩——</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>失控摔倒的瞬间，M16立刻反应过来，竭力夺回自己的枪。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！砰！</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>硝烟散去时，少女的嘴角依然灿烂地扬起，然而她的面颊却渐渐失去温度，连同沉重的身躯一起，跌落血泊。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16长舒了一口气，踉跄着站起身，一张【星币八】飞向了她的眉心。</p>
+
+:audio[] /audio/bgm/BGM_Hume_LibraryAdventure.m4a
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……疯子。</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p><span style="font-size: 1.0em">恭喜小姐！我就知道您一定能行！</span></p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知为何，少女疯狂的笑声仿佛再次在M16的耳边响起，震耳欲聋。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>这里根本不是什么天堂，不过是又一个逼迫囚徒们厮杀的地狱罢了。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16的枪口对准了权杖精灵。</p>
+
+:sprites[NPC-Tarot_Leangle/0/position,shake] :remote[] :narrator[权杖精灵] :color[#fff] <p><span style="font-size: 1.0em">等、等等！这里不可以对精灵动手的！</span></p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>动手了会怎样？</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>呃……你、你会失去一位忠心的向导啊……</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>真遗憾。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>脆弱的牌卡被打烂成了碎片。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>朝着未知的目的地，M16头也不回地离开了这里。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+:audio[] /audio/bgm/BGM_DescartesInTheTheatre.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[NPC-Tarot_Chalice/0/position,shake] :remote[] :narrator[圣杯精灵] :color[#fff] <p><span style="font-size: 1.0em">都怪你！都怪你啊！你给我去死吧！</span></p>
+
+:sprites[NPC-Tarot_Leangle/0/position,shake] :remote[] :narrator[权杖精灵] :color[#fff] <p>干什么？！你又不是没有搞砸过我的绩效！</p>
+
+:se[] /audio/se/AVG_Combat_Hits.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗的空间，两张牌卡扭打在一起。</p>
+
+:sprites[NPC-Tarot_Chalice/0/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>我好不容易才找到一个目标！搞到了一点点点可怜的业绩……</p>
+
+:sprites[NPC-Tarot_Chalice/0/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>你倒好，带着你的VIP一眨眼就给我全卷走了！</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>什么你的我的！你能不能有点大局观？</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>这点小虾米就该喂给大鱼，这样才有搞定总业绩的可能啊！</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>我不管！我要是再搞不到业绩，拉普拉斯妖大人就要拿我去糊墙了！</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>这就是你糊涂了，你根本没明白拉普拉斯妖大人的意思。</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>什么意思？</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>我们的目标是什么？</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>凑够业绩，让露尼西亚小姐重生？</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>对嘛，所以我们每个人有多少业绩根本不重要，重要的是——</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>凑够总业绩……</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>这就对了嘛！</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>那我也不能是零啊！</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>跟着我混，还能让你变零？</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[圣杯精灵] :color[#fff] <p>你有什么计划？</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>嘿嘿……</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[权杖精灵] :color[#fff] <p>我啊，这一次全部押在这位小姐身上了。</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>权杖精灵挥了挥手，凭空出现的屏幕上，M16正独自走在荒芜的小路上……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

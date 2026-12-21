@@ -1,0 +1,438 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nele\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-nele/NPC-Nele_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-nele/NPC-Nele_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-nele/NPC-Nele_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-nele/NPC-Nele_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Keven\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-keven/pic_NPC-Keven_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-keven/pic_NPC-Keven_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/npc-keven/pic_NPC-Keven_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"12\", \"url\": \"/images/npc-keven/pic_NPC-Keven_9.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"11\", \"url\": \"/images/npc-keven/pic_NPC-Keven_8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/npc-keven/pic_NPC-Keven_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1BOSS\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_2022Saros_SCARH1.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/audio/bgm/BGM_Hume_FourAdventures.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/202408_whitezone_street.png\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_2022Saros_SCARL1.m4a\", \"/audio/bgm/GF_EV5_BattleL2.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/bgm/BGM_23SF_zonghe_1.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/se/Gunfight.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_whitezone_street.png
+
+:audio[] /audio/bgm/BGM_Hume_FourAdventures.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福-白区。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在J的陪同下，奈乐专注地记忆着白区的情况。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>每一栋别墅都无一例外筑起高墙。即便是临街的一面，也窗面模糊，看不清内里的构造。</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p><span style="color: #A9A9A9">15分钟，110步每分，单步长0.72米……</span></p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p><span style="color: #A9A9A9">那么刚才走过的距离大概是1188米……</span></p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面向正午的阳光，奈乐确定了自己正一路从北向南前进。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>远处的人造山树木葱茏，只有山顶净化设施和军用雷达像一朵朵突兀的蘑菇，开在绿野中。</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>……原来你在法兰克福有亲戚啊……</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>找工作的话还是要去首都啊，特别是医生。</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>啊？什么？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐从思绪中浅浅回过神来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J皱了皱眉，盯着她看。</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>你是遇到什么麻烦了吗？</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>……嗯，啊？</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>迦拉提亚的事情，影响你的声誉了？</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>所以你才被迫从柏林来法兰克福吧……</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>我看过你的资料，以你海德堡大学的学历……只要有人背书，就算经历了迦拉提亚那事也没关系的。</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>我是不太方便了，但我有一个朋友……她在新闻行业是个厉害的人物，应该可以给你引荐。</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>……谢谢。</p>
+
+:sprites[NPC-Keven/10/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>为了衣食父母所以不得不来求助讨厌的亲戚是吧？</p>
+
+:sprites[NPC-Keven/10/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>我懂我懂。</p>
+
+:sprites[NPC-Keven/10/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>这年头大家为了生存，都很艰难。</p>
+
+:sprites[NPC-Keven/10/|NPC-Nele/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……没想到你居然人还挺好的。</p>
+
+:sprites[NPC-Keven/6/|NPC-Nele/0/] :remote[] :narrator[J] :color[#fff] <p>是吗？我也这么觉得。</p>
+
+:sprites[NPC-Keven/6/|NPC-Nele/0/] :remote[] :narrator[J] :color[#fff] <p>这年头像我这样的人可不多见了。</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:sprites[NPC-Keven/6/|NPC-Nele/1/] :remote[] :narrator[J] :color[#fff] <p>这是我的通讯信息，如果在法兰克福有遇到什么困难，可以找我。</p>
+
+:sprites[NPC-Keven/6/|NPC-Nele/1/] :remote[] :narrator[J] :color[#fff] <p>想要借钱的话，数额不大也不是不可以。</p>
+
+:sprites[NPC-Keven/6/|NPC-Nele/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……倒也没到这个地步。</p>
+
+:sprites[NPC-Keven/6/|NPC-Nele/0/] :remote[] :narrator[奈乐] :color[#fff] <p>以及，我已经有你的通讯了。</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/0/] :remote[] :narrator[J] :color[#fff] <p>哦那个是斯塔西专用的，有被盯梢，这个是私人的。</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>……你不是特工吗？特工怎么还会有私人通讯？</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>……你说得对，我们没有隐私。</p>
+
+:sprites[NPC-Keven/12/] :remote[] :narrator[J] :color[#fff] <p>但是！我必须公用一个私用一个！</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>……这种自欺欺人的意义到底在哪里啊……</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>对了，我倒是没注意，你为什么会在这里？</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>你不是特工吗？</p>
+
+:sprites[NPC-Keven/11/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>我也很想知道。</p>
+
+:sprites[NPC-Keven/11/|NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>……从柏林到法兰克福，你这应该算升职？</p>
+
+:sprites[NPC-Keven/10/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>没有加薪的升职都是一场骗局。</p>
+
+:sprites[NPC-Keven/10/|NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>……总归还是有些福利的吧？</p>
+
+:sprites[NPC-Keven/11/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>就是空气好一点。</p>
+
+:sprites[NPC-Keven/11/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>……考虑到现在的洁净空气算一件昂贵的奢侈品的话。</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>那……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默默记住路口的位置，奈乐开始了新一轮的距离和方向测算。</p>
+
+:sprites[NPC-Nele/0/] :remote[] :narrator[奈乐] :color[#fff] <p>你平常上班都是按照这个路线走吗？</p>
+
+:sprites[NPC-Nele/0/] :remote[] :narrator[奈乐] :color[#fff] <p>不会有什么变化，或者轮班换岗之类的？</p>
+
+:sprites[NPC-Keven/6/|NPC-Nele/0/] :remote[] :narrator[J] :color[#fff] <p>……什么意思？</p>
+
+:sprites[NPC-Keven/6/|NPC-Nele/0/] :remote[] :narrator[奈乐] :color[#fff] <p>我就是想问问，下次我再来看望外祖父的话，还能不能在这碰见你。</p>
+
+:sprites[NPC-Keven/6/|NPC-Nele/0/] :remote[] :narrator[奈乐] :color[#fff] <p>你陪我逛了这么久，至少请你喝杯咖啡吧。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Keven/7/|NPC-Nele/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Keven/7/|NPC-Nele/0/] :remote[] :narrator[J] :color[#fff] <p>奈乐……</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/0/] :remote[] :narrator[J] :color[#fff] <p>你刚刚是在套我信息？</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>啊？</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>……你有点可疑了，奈乐。</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>虽然我们关系不坏，但等下你还是跟我走一趟……</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>猝不及防的巨响。</p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>大地震颤，剧烈的爆炸后，四溅的碎石与烟尘滚滚而来！</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J一把拉过奈乐，扑倒在路面上。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_whitezone_street.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[NPC-Nele/3/shake] :remote[] :narrator[奈乐] :color[#fff] <p>咳咳……</p>
+
+:se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一瞬，警报四起。</p>
+
+:audio[] /audio/bgm/GF_EV5_BattleL2.m4a
+
+:se[] /audio/se/AVG_Rain_Heavy.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>花坛中的自动喷淋头仿佛被震坏了开关，朝四周降下满天大雨。</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>怎么回事？</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>不清楚，你别乱动，我问问情况。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J掏出通讯，正打算联络同僚。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白区的警报系统响起——</p>
+
+:se[] /audio/se/AVG_ElecSpace.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">各位公民请注意，有嫌疑人员私闯住宅区并试图抢劫，请所有公民留在室内不要擅自走动。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">卫戍团士兵已经出动，正在积极搜捕嫌疑人员，如果您有相关线索或者需要帮助，请求助经过认证的卫戍团士兵或者持有标识的工作人员。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">请所有正在执行外勤或处于休假期的工作人员立即响应警报……</span></p>
+
+:sprites[NPC-Nele/2/shake] :remote[] :narrator[奈乐] :color[#fff] <p>发生什么事了？</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/2/] :remote[] :narrator[J] :color[#fff] <p>不清楚，你先回你外祖父家避开风头，等警报解除再出来。</p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>那你呢？</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>我现在得去集合了，那边——</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一扇造型别致的花园木门被一脚踹开，出现在后面的是——</p>
+
+:sprites[NPC-Keven/9/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Keven/9/] :remote[] :narrator[J] :color[#fff] <p>指挥官？！你为什么在这里？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>指挥官！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在奈乐惊诧的视线中，被称作“指挥官”的人风尘仆仆地站在面前，怀里还抱着一个不明物体。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒——J拔出手枪，对准指挥官。</p>
+
+:sprites[NPC-Keven/9/] :remote[] :narrator[J] :color[#fff] <p>你不会就是警报中说的抢劫人员吧？</p>
+
+:sprites[NPC-Keven/9/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Keven/12/] :remote[] :narrator[J] :color[#fff] <p>把你抱着的东西放下，双手举起来，慢慢转向墙边蹲下！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官只能照做，慢慢将裹在毛毯下的露尼西亚放在地上，自己举起双手。</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J警惕地靠近露尼西亚，一边注意着指挥官的举动，一边掀开毛毯。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尽管已经有过心理预设，但是掀开毛毯的瞬间，J还是震惊在了原地——</p>
+
+:classes[!fade-in] :sprites[NPC-Keven/9/shake] :remote[] :narrator[J] :color[#fff] <p>她、她是——</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官抓住一瞬的机会反击，将J击晕在地，迅速抢过了J的配枪。</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>……指挥官你怎么在这里！</p>
+
+:sprites[NPC-Nele/2/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……你怎么在这里？</p>
+
+:audio[] /audio/bgm/BGM_23SF_zonghe_1.m4a
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>我之前给你发的信息你收到了吗？</p>
+
+:sprites[NPC-Nele/2/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>什么时候？你给我发了什么消息？</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p></p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>……教官小姐居然是个骗子吗？？？我兢兢业业帮她刺探白区的情报……</p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>还差点要被斯塔西带走……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>啊……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官意识到了什么，立刻改口。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我想起来了，教官是跟我说过这事，但我这段时间太忙了，没来得及回复你……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐怀疑的眼神在指挥官和被毛毯掩盖的露尼西亚身上徘徊着。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被J掀开的一角下，是一张年轻女人的面孔。</p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>你就是现在警报里通知的这个抢劫居民的人？</p>
+
+:sprites[NPC-Nele/3/shake] :remote[] :narrator[奈乐] :color[#fff] <p>指挥官……你……你怎么在干这种事……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……回头我再跟你解释。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>顾虑着白区的警卫，指挥官抱起露尼西亚，转身准备离开。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐一把拽住了指挥官。</p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>不行……我有事要找你！</p>
+
+:sprites[NPC-Nele/3/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……我在这里约了人，你先走，回头我再联系你。</p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>不行，你现在在我这里没有信誉了，我要跟着你。</p>
+
+:sprites[NPC-Nele/3/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你……</p>
+
+:se[] /audio/se/AVG_engine_speedup.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_brake.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘎吱——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一辆无标识的军队用车风驰电掣驶来，在一个漂亮的甩尾后，停在两人面前。</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>车门打开，露出HK416和M16的脸。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>抱歉来晚了，骇入这辆车费了点功夫。</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>指挥官，快上车。</p>
+
+:sprites[M16A1BOSS/2/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>16……这就是你说的再见？</p>
+
+:sprites[M16A1BOSS/2/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……你当时是怎么能预料到今天这一幕的。</p>
+
+:sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>就当是神的指示吧。</p>
+
+:sprites[M16A1BOSS/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>这种玩笑一点也不好笑。</p>
+
+:sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>那你就当是我从苏联安全局得到的情报吧。</p>
+
+:sprites[M16A1BOSS/5/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[M16A1BOSS/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你还是格里芬的M16吗？</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>如果你问我的立场的话。</p>
+
+:sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>指挥官……16永远站在你前面。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>密集的枪声。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>是白区的守卫部队赶来了。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>赶紧走！没时间了！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没等指挥官询问，奈乐已经跟着指挥官挤了上去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她回头看向倒在地上昏迷不醒的J。</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>那J怎么办？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>一起带走！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Close.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭。</p>
+
+:se[] /audio/se/AVG_engine_speedup.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>车门关闭，引擎发动的轰鸣响起。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>接下来请人类趴在座位下面。</p>
+
+:sprites[NPC-Nele/2/shake] :remote[] :narrator[奈乐] :color[#fff] <p>你们要和白区的守卫开战？！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>是的，回基地咯。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>各位，准备好了吗♪</p>
+
+:se[] /audio/se/AVG_2022Saros_SCARL1.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_2022Saros_SCARH1.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形们已经做好战斗的准备。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

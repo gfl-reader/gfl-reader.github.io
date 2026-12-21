@@ -1,0 +1,948 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-DemonLaplace\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-demonlaplace/Pic_DemonLaplace_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15tarot/pic_AR15Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m16a1tarot/Pic_M16A1Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4a1tarot/Pic_M4A1Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ro635tarot/Pic_RO635Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/m4a1mod/M4A1Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/m4a1mod/pic_M4A1Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/m4a1mod/M4A1Mod_悲伤.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-lnxy\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-lnxy/NPC_lnxy.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Narciss\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/narciss/Narciss(2).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Morridow\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ar15mod/AR15Mod_无奈.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ar15mod/AR15Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/ro635mod/pic_RO635Mod_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/2022winter_nitrogenteam.png\", \"/images/background/202406_darknessgarden.png\", \"/audio/se/AVG_Bell.m4a\", \"/audio/bgm/GF_21winter_song.m4a\", \"/images/background/202404_summergarden.png\", \"/images/background/2021white_galatea_old.png\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/cg10-1-2.png\", \"/images/background/6cg-ar15a.png\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/2021white_dandelion.png\", \"/audio/bgm/BGM_23S_Expedition_Story.m4a\", \"/images/background/2022winter_bridge.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/6cg-ar15b.png\", \"/audio/se/AVG_2022Saros_SCARL4.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_2022Saros_button.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Power_Down.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/bgm/BGM_TheUniverse-TheWheelofFortune.m4a\", \"/audio/se/AVG_Slap.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_AuguriesofInnocence.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/audio/se/AVG_Mechanical.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202406_darknessgarden.png
+
+:audio[] /audio/bgm/BGM_TheUniverse-TheWheelofFortune.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滋啦……滋啦……</p>
+
+:sprites[NPC-DemonLaplace/0/position,shake] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>我居然……失败了……</p>
+
+:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>包裹身体的球形屏障如透明泡泡般幻灭，只剩零星的小闪电在空中炸开。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉普拉斯妖的身体被拆解成一块一块，远远看去，像一堆玩具零件。</p>
+
+:sprites[NPC-DemonLaplace/0/position,shake] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p><span style="font-size: 1.0em">嘻嘻嘻嘻——哈哈哈哈哈——！</span></p>
+
+:sprites[NPC-DemonLaplace/0/position,shake] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p><span style="font-size: 1.0em">我失败啦！我失败啦！</span></p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>这家伙疯了吗？</p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>火热的枪管毫不留情地砸在拉普拉斯妖坚硬的脑袋上，留下一道难看的凹陷印记。</p>
+
+:sprites[NPC-DemonLaplace/0/position,shake] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>哈哈哈哈……露尼西亚小姐出现了！</p>
+
+:sprites[NPC-DemonLaplace/0/position,shake] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>她回来了，我亲眼见证了奇迹，我果然是无所不知无所不能的拉普拉斯妖！</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>M4，你说它不是神之仆从，它是冒牌货？</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>是的……有人在我心里对我这么说……</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>那就是露尼西亚小姐。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>我就勉为其难地承认吧，我确实是冒牌货。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>这里，你们想要看看真正的这里吗？</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一条细密的裂缝自它的掌心蔓延。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白色线团忽而滚落，在蜿蜒向上的台阶前画出一扇漂亮的门扉。</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>神之仆从是个贪玩的家伙，她从不执行自己的职责。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>但我不一样，我是一个干实事的家伙。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[M4A1Tarot/0/position,shake] :remote[] :narrator[M4A1] :color[#fff] <p>为什么……我，动不了。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[RO635Tarot/0/position,shake] :remote[] :narrator[RO635] :color[#fff] <p>我也是。</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>……</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>放轻松，我也动不了。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>……什么意思？</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>我呢，只是代管者，而你们，都是露尼西亚小姐降生的容器。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>只有完整的容器，才能真正容纳露尼西亚小姐哦。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>至于谁是露尼西亚小姐，M4A1，你不是很清楚吗？她就在你的心里呢。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>……你骗了我们！</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>我没有。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>我绝对不会欺骗你。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>露尼西亚小姐，请允许我为您的降生贡献自己的力量。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>嘻嘻……你们的时间，不多了呢……</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p>我很……期……待……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Power_Down.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>沙哑的机械声终于断绝，随拉普拉斯妖一起失去了生机。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_nitrogenteam.png
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>天边，一道光芒穿透云层，苍白地照射下来。</p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p></p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p>……你是谁？</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[？？？] :color[#fff] <p>你应该知道的。</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[？？？] :color[#fff] <p>我们都是露尼西亚。</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>这就是……我的宿命吗？</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>或许是，或许不是。</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>决定权在你的手里。</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>……</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我以为你会有很多问题想要问我。</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>在见到你之前，我也这么以为。</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>那么你愿意帮我吗？</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>帮你？</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>把一切都交给我，你的记忆、你的感情、所有的数据……</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>你的灵魂，和生命。</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>这样一来，我就什么都不剩下了，对吗？</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……是。</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>你将成为我的一部分，补上名为“露尼西亚”的存在的最后一块拼图……</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>……</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>时间在这里不再流动，你可以慢慢想。</p>
+
+:sprites[M4A1Mod/3/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>给我一个这么做的理由。</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>理由？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚摊开手掌，万千线索如密布的河网，在苍凉的大地上交织、前行……</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>这是——？！</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>这是世界芸芸众生的生命丝线。</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>它们交织在一起，纠缠、分离、断裂……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚捻起其中一条断开的丝线。</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我无法掌控丝线的去向，因为选择的权利并不在我的手中。</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>但我能做到的，是再给丝线一次向前奔涌的机会。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚将丝线的一头放入M4的掌心。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伸手抓住线索的刹那，冰凉而坚定的触感抚上她的手背。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尖端，最后的触觉忽而消亡。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>纯白而永恒的寂静。</p>
+
+:se[] /audio/se/AVG_Mechanical.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_galatea_old.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_EV6_90w_pt3.m4a
+
+:se[] /audio/se/Battlefield.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕拉蒂斯像潮汐一样拍打在AR小队脆弱的防御圈上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默莉朵就站在指挥官目所能及的地方，她的身侧，玛赫莲失去体温的躯体犹如破布一般倒在地上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的眼睛几乎要喷出火来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但却什么都做不了。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[Narciss/2/] :remote[] :narrator[娜希斯] :color[#fff] <p>居然敢让我受这么重的伤——！</p>
+
+:sprites[Narciss/2/] :remote[] :narrator[娜希斯] :color[#fff] <p>姐姐大人！可以全部杀掉吗？可以全部杀掉吧！</p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[默莉朵] :color[#fff] <p>可以哦。</p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[默莉朵] :color[#fff] <p>妮莫金要活的，其他的全都可以杀掉，想怎么做都可以。</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p>……真让人火大。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR15取出了自己的手枪，另一只手反握着匕首。</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[AR15] :color[#fff] <p>就算死我也要想办法让那家伙笑不出来。</p>
+
+:se[] /audio/se/Battlefield.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在AR小队顽强的抵抗之中，帕拉蒂斯的部队几乎要被消灭殆尽。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但是，娜希斯和默莉朵的存在依旧如同两座大山一样，让人无法逾越。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>三人的素体都已经到达了极限。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她们挡在指挥官和丹德莱的前面，浑身沾满了鲜血。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲呲……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯器内依然毫无回应。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……你们会不会后悔跟着我执行任务？</p>
+
+:sprites[RO635Mod/5/] :remote[] :narrator[RO635] :color[#fff] <p>能听命于你的指挥执行任务，是我一生的荣幸，指挥官。</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p>我倒是挺后悔的，没跟指挥官多喝几次酒。</p>
+
+:sprites[M4 SOPMOD IIMod/2/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>我……我好想再见见M4和M16啊！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官看向了黑压压的帕拉蒂斯部队，和它们中间的默莉朵和娜希斯。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>即便我们倒在这里。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你们也绝不会成功的。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>帕拉蒂斯的结局，不会有除毁灭以外的可能性。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……我会在地狱等你们。</p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[默莉朵] :color[#fff] <p>真会说话，果然是安洁小姐喜欢的类型。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默莉朵微笑着，露出轻蔑的神色。</p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[默莉朵] :color[#fff] <p>你们的尸体会被埋在这个地下，随着这里的一切，化作历史的尘埃，甚至不会有人记得你们。</p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[默莉朵] :color[#fff] <p>你们是被旧时代淘汰的垃圾，是被帕拉蒂斯的车轮碾碎的蝼蚁。</p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[默莉朵] :color[#fff] <p>……你们的牺牲毫无意义，就跟我愚蠢的姐姐一样。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Mechanical.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_nitrogenteam.png
+
+:audio[] /audio/bgm/BGM_AuguriesofInnocence.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>指挥官……和AR小队……</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>他们看起来受了很重的伤。</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>是的，指挥官的丝线在这之后将会断开。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚指了指M4掌心中的丝线。</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>做点什么！不要让它断开！</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>这就是我们能够做到的事。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚静静看着M4。</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>只有当我们成为露尼西亚，才能拥有重新连接丝线的能力。</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4的眼泪突然掉了下来。</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>不必如此悲伤，我可以给你一次尝试的机会。</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>……什么意思？</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我们可以试着……融合一下。</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>如果你不愿意，一段时间后我们会自动分开。</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>而我会在这里静静地等你，等待你的回答。</p>
+
+:sprites[M4A1Mod/3/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>你没有感情吗？</p>
+
+:sprites[M4A1Mod/3/|NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>那是很遥远的事情了。</p>
+
+:sprites[M4A1Mod/3/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>……</p>
+
+:sprites[M4A1Mod/3/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>所有人都觉得你是拯救世界的希望。</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我从来不是什么最后的希望。</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>你才是。</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>因为，我对这一切，都不在乎。</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>只有在乎的人，才会选择拯救世界。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4回握住露尼西亚的手。</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>我愿意尝试。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Mechanical.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bridge.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[默莉朵] :color[#fff] <p>你们所做的一切都毫无意义！</p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[默莉朵] :color[#fff] <p>就像玛赫莲的死一样！</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默莉朵一脚踩在了玛赫莲的脸上。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官握紧了拳头，再也压抑不住怒火。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>绝对不会——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>——绝对不会没有意义。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>铿锵有力的声音打断了默莉朵的嘲笑和指挥官的反驳。</p>
+
+:background[] :classes[!night] /images/background/2021white_dandelion.png
+
+:audio[] /audio/bgm/GF_21winter_song.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“丹德莱”抬起了头，熄灭的眼睛里又燃起了不一样的色彩。</p>
+
+:sprites[/0/] :remote[] :narrator[“丹德莱”] :color[#fff] <p>没有任何人的牺牲会是毫无价值。</p>
+
+:sprites[/0/] :remote[] :narrator[“丹德莱”] :color[#fff] <p>因为生者，将会从他们的牺牲中得到更加宝贵的东西。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>丹德……莱？</p>
+
+:sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>都什么时候了！你还玩这套！</p>
+
+:sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>我才不管你有多少豁免——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR15愤怒地回过头，却在与那双眼睛视线交汇的一瞬，将所有的咒骂噎回了喉咙。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她看着那双熟悉的眼睛，音调开始逐渐颤抖。</p>
+
+:sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>M……M4。</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>什么？！</p>
+
+:sprites[/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>丹德莱……M4……？</p>
+
+:sprites[/0/] :remote[] :narrator[娜希斯] :color[#fff] <p>装神弄鬼！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>娜希斯看着忽然挺身而出的“丹德莱”，暴怒之中，挥手将周身所有的浮游刃全部立直，锋刃纷纷对准了指挥官。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻——</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……！</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[“丹德莱”] :color[#fff] <p>……别担心，指挥官。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着“丹德莱”恬淡的声音，一瞬间，周围的时间仿佛静止了一般。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>无数飞刃悬停在空中，像是被人切断了卡带的录影，稳稳地定在了原地。</p>
+
+:sprites[/0/] :remote[] :narrator[娜希斯] :color[#fff] <p>什——什么！？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>是你吗……M4？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>我回来了。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_nitrogenteam.png
+
+:se[] /audio/se/AVG_Mechanical.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>时间不停地流动，直到M4又回到了这里。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她如梦初醒般看着露尼西亚手中的丝线，它只是稍微延续了一点点，甚至马上就要走到尽头……</p>
+
+:sprites[M4A1Mod/3/] :remote[] :narrator[M4A1] :color[#fff] <p>……我的改变毫无意义？</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我说了这只是一次尝试。</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>而抵达你想要的结果需要无数次的尝试。</p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p></p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p>……好的，我愿意进行这次尝试，我愿意同你融合。</p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p>将我的记忆、我的感情、所有的数据……</p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p>我的灵魂，和生命。</p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p>全部交给你。</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>好的，那该你动手了。</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_23S_Expedition_Story.m4a
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>……为什么，会回到这里？</p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……我想，我明白了。</p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>我也是。</p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>我也是。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>什么意思？你们明白了什么？</p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>你和露尼西亚的对话，我们全部看见了。</p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>因此，我们才彻底地明白了事情的全部，明白了雷纳德·卡加要我们做的事情。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>……她在说什么？什么“雷纳德·卡加”？</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16的目光轻轻朝一旁斜了斜，M4注意到RO和AR15异样的神情。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>RO，15……</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>你们有什么事瞒着我，是吗？</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR15对上了M4的视线。</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>M4，你还记得吗？</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>在你的记忆里，进入潜艇基地底层的海星的，应该只有你、16，还有伊莱莎……</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>……</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>那你们是怎么进来的？</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>——在那个被我们抛弃了的世界里，“露尼西亚”死了，AR小队只剩下了她们三个，对吧？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR15沉默着偏过头，有些痛苦地闭上双眼。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>什么……你们是……</p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>RO，AR15，还有SOP2，她们是另一个世界线上的AR小队。</p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>为了拯救我们和指挥官，进入了这里。</p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>……</p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>在她们的世界线，我死在了帕尔迪斯基潜艇基地，你从海星里回来，和指挥官一起走进了法兰克福的战场。</p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>我们失败了……</p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>对不起，没能救下你，也没能救下指挥官。</p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>进入这里已经是我们最后的机会。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>万千情绪哽咽在喉头，快要喘不过气。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>你们明明知道我不是你们认识的那个M4，为什么还要这么拼命救我？</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>……</p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>你也许不是那个M4，但你仍然是拯救我们的希望。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO轻轻握住M4的手，就像过去一样，擦掉M4的眼泪。</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>我们的世界或许已经没有被救赎的可能，但如果能让另一个世界的AR小队背负着希望继续前进……</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>让指挥官能够活着走下去，让M4不会死在战场上，那么……</p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>我们所做的一切就有意义。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>该做出决定了，M4。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>……我们好不容易才又走到一起……</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>……我们一起死在这里吧？</p>
+
+:se[] /audio/se/AVG_Slap.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>清脆的耳光。</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_2.m4a
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>16……</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>谁都可以说这么自私的话，但你不行，你背负着所有人的希望。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>你必须坚强，必须不断往前走，走到我们谁都无法抵达的终点。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_2022Saros_SCARL4.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16将枪放到M4的手中。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>我们跨越了时间，跨越了路上的重重阻碍，来到你的身边。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>你要记住我们的心愿。</p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>可是这样的话，你们就都不存在了……</p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>只有我在的世界，又有什么意义？！</p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>这样的话，会有一个世界，越过了其他世界毁灭的结局，迎来新生。</p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>在那里，SOP2还在活蹦乱跳地拆家，指挥官还在基地里忙忙碌碌……</p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>而我们也都还和平时一样。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>……</p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>也许已经有无数个世界走入死局，但只要有一个世界将希望延续下去，我们就没有输。</p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>这也是我们来到这里的理由。</p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>AR小队不管在哪里都是AR小队。</p>
+
+:sprites[M4A1Tarot/0/position,shake] :remote[] :narrator[M4A1] :color[#fff] <p>为什么啊……为什么要由我来承受这一切的痛苦……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被眼泪淹没，M4抬起了枪。</p>
+
+:audio[] /audio/bgm/BGM_23S_Expedition_Story.m4a
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>我知道啊……我知道该怎么做才是最理性最正确的……</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>可是我不要啊……我不要失去你们……不要一个人……</p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>我们从来没有离开过你，M4，我们一直在你身边。</p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>15……</p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>……开枪吧。</p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>为了你珍视的一切。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/6cg-ar15b.png
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>你……是谁？</p>
+
+:sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>我……？</p>
+
+:sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>我是来迎接你的人。</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>迎接我？……做什么？</p>
+
+:sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>真是个麻烦的家伙……</p>
+
+:sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>带你去和大家见面。</p>
+
+:sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>你的朋友，她们在等着你。</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>朋友？</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>记忆模块中，没有符合【朋友】定义的人选。</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>我是不是……还没有朋友？</p>
+
+:sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>这么说来，我就是你的第一个朋友了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>15……</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>……</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>如果你下不去手的话，我可要自己来了。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>不……我会自己做出决定……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/6cg-ar15a.png
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>M4A1……我欠你的东西，现在终于还清了吧？</p>
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>这是我最后的愿望，这样一来，我不欠这个世界任何东西了吧。</p>
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>不过一想到你看到我的时候，一定又在没骨气地大哭不止……</p>
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>……一直以来，我都是接受这样软弱的家伙指挥呢，你到底拖了我多少后腿呢？</p>
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[AR15] :color[#fff] <p>果然，我还是应该讨厌你才对吧……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>紧紧抿着的嘴唇微微颤抖，压抑的情绪近乎决堤。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4垂下枪，不敢再望向子弹落下的方向。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>够了……这样的痛苦……我还要承受多少？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16无声地站在M4身边。</p>
+
+:se[] /audio/se/AVG_2022Saros_button.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒——</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO给自己的手枪打开了保险，她对准了自己的心智核心。</p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>M4，虽然我也更希望你来亲自了断，但如果你已经无法做到……</p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>我不介意自己给出一个结局。</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>RO！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO安静地看着M4。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即便清楚地知道自己认识的RO仍然在现实世界中战斗，M4仍然从她的眼中感到了深深的信赖感和熟悉感。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/cg10-1-2.png
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>RO……？</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>RO你在这里吗！</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>我说了，我会回来的。</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>你看不到我，但是我知道你在这里！</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>为什么……为什么还不离开这里，我已经……已经变成这个样子……</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>不管你是什么，M4A1，这是我的任务。</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>可是……我和你才认识了几个小时……</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>但是这就是我被制造出来的目的！</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>为了……在这个时候拯救你！</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>这不应该是你存在的目的……</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>你的价值甚至都不出于你的意志！</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>那又怎么样呢？</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>至少在这一刻，我很开心，我很开心能遇到你，还有这个AR小队。</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>你知道这都是设计好的吗？所有的人形都是这样。</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>那就这样好了！真的假的又有什么关系呢！</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>至少……至少我是为了我认为美好的东西在付出……</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>也许我被赋予的情感是假的，但我的笑容是真的！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>……！</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>AR15希望我拯救你，M16希望我拯救你，SOP2希望我拯救你，指挥官也希望我拯救你！</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>M4A1……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>就算我没有自己的意志，但我也被大家寄托了希望。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>就算你不敢相信我，也请相信着支持着你的同伴。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>来吧，抓住我的手，我们一起回去吧……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4抓住了RO的手，从她的手中拿走了枪。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO露出了释然的笑容，她平静地闭上了双眼——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>RO……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>抱歉，是我忘了……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>我说过的，我们不会再分开了。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>无论胜利还是失败，我们要一起承受。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4跪倒在地上，痛苦无声地压倒了她。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16依然站在她的身边。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>为什么……为什么是我……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>为什么你们总是留下我一个人……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>因为你是特殊的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>因为AR小队的所有人，一切的一切，都是为了你而存在……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16将残忍的回答深深地埋在心底，无声地苦笑着。</p>
+
+:audio[] /audio/bgm/GF_21winter_song.m4a
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>我还在。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>M4，我一直都在。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>淅淅沥沥。倒悬着的金色小山即将从缝隙中流逝殆尽。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>别走，M16！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4脆弱地揪住M16的衣摆。</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>明明我想要拯救大家，可是你们却一个个离开了……</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>我们从来没有离开。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>她们跨越了时间，跨越了地点，跨越了世界，来到你的身边。</p>
+
+:sprites[M16A1Tarot/0/position,同时置暗] :remote[] :narrator[M4A1] :color[#fff] <p>我知道……所以我才……害怕……</p>
+
+:sprites[M16A1Tarot/0/position,同时置暗] :remote[] :narrator[M4A1] :color[#fff] <p>害怕我辜负所有人的努力……</p>
+
+:sprites[M16A1Tarot/0/position,同时置暗] :remote[] :narrator[M4A1] :color[#fff] <p>我不确定自己能不能做到，16姐，我已经迷失过一次了……</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>站起来。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16将已然崩溃的M4拎了起来。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>别害怕，你大胆向前走。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>不管结局如何，我都会来找你的。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>也许这个世界的我已经无法再次进入这里，但另一个世界的我也一定会为你而来。</p>
+
+:sprites[M16A1Tarot/0/position,同时置暗] :remote[] :narrator[M4A1] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>M4A1……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>等我回来，无论那时我变成了什么……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>你真的很残忍，M16A1……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>每一次，都是这样……</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>那就尽情恨我吧。</p>
+
+:sprites[M16A1Tarot/0/position,同时置暗] :remote[] :narrator[M4A1] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_Bell.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>花园的钟声蓦然响起。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>快点，指挥官要没时间了。</p>
+
+:sprites[M16A1Tarot/0/position,同时置暗] :remote[] :narrator[M4A1] :color[#fff] <p>嗯……</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4抬起了手中的枪，枪口抵在了M16的心智核心上。</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>你要记住你的誓言，我会一直等你的。</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>好，等我。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16轻轻笑了笑。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

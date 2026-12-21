@@ -12,7 +12,10 @@ export interface ViewerSettings {
   textboxHidden: boolean;
   /** Force a landscape layout on phones, for browsers without orientation lock. */
   landscapeLock: boolean;
-  autoSpeed: number;
+  /** Typewriter/text reveal speed, 50% (slow) to 300% (fast); 100% is normal. */
+  textSpeed: number;
+  /** Base pause after a line finishes before Auto advances, in seconds. */
+  autoDelay: number;
   /** Language of the story text. */
   language: StoryLanguage;
 }
@@ -21,7 +24,8 @@ export const settings = reactive<ViewerSettings>({
   textHeight: null,
   textboxHidden: false,
   landscapeLock: false,
-  autoSpeed: 1,
+  textSpeed: 100,
+  autoDelay: 0.8,
   language: 'en',
 });
 
@@ -56,6 +60,9 @@ export async function loadSettings() {
   }
   if (settings.language !== 'en' && settings.language !== 'zh') {
     settings.language = 'en';
+  }
+  if (!(settings.textSpeed >= 50 && settings.textSpeed <= 300)) {
+    settings.textSpeed = 100;
   }
   loaded = true;
 }

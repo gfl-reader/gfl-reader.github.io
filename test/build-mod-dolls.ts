@@ -17,7 +17,17 @@ const OUTPUT = 'src/data/mod-dolls.json';
 interface RawSprite { name: string; url: string }
 interface RawCharacter { name: string; sprites: RawSprite[] }
 export interface ModDollSprite { id: string; url: string }
-export interface ModDollMetrics { width: number; height: number; bbox: number[] }
+export interface ModDollMetrics {
+  width: number;
+  height: number;
+  bbox: number[];
+  /** Alpha-density centroid (fraction of image width/height) of the upper body. */
+  centroid?: [number, number] | undefined;
+  /** Per-row-band [visible pixel count, sum of x] for visible-frame alignment. */
+  rows?: number[][];
+  /** Same as rows, limited to skin-tone pixels (used to locate the face). */
+  skinRows?: number[][];
+}
 export interface ModDoll {
   character: string;
   sprites: ModDollSprite[];
@@ -39,6 +49,7 @@ function pngMetrics(file: string): ModDollMetrics | undefined {
     let bitDepth = 8;
     let interlace = 0;
     let trns: Buffer = Buffer.alloc(0);
+    let palette: Buffer = Buffer.alloc(0);
     const idat: Buffer[] = [];
     while (pos < b.length) {
       const len = b.readUInt32BE(pos);
@@ -52,6 +63,8 @@ function pngMetrics(file: string): ModDollMetrics | undefined {
         interlace = data[12]; // eslint-disable-line prefer-destructuring
       } else if (type === 'tRNS') {
         trns = data;
+      } else if (type === 'PLTE') {
+        palette = data;
       } else if (type === 'IDAT') {
         idat.push(data);
       }
@@ -68,6 +81,8 @@ function pngMetrics(file: string): ModDollMetrics | undefined {
     let x1 = 0;
     let y1 = 0;
     let any = false;
+    const visible = new Uint8Array(w * h);
+    const skin = new Uint8Array(w * h);
     for (let y = 0; y < h; y += 1) {
       const filter = raw[y * stride];
       const row = Buffer.from(raw.subarray(y * stride + 1, (y + 1) * stride));
@@ -98,6 +113,17 @@ function pngMetrics(file: string): ModDollMetrics | undefined {
         row[x] = v;
         const alpha = v < trns.length ? trns[v] : 255;
         if (alpha > 16) {
+          visible[y * w + x] = 1;
+          if (palette.length >= (v + 1) * 3) {
+            const red = palette[v * 3];
+            const green = palette[v * 3 + 1];
+            const blue = palette[v * 3 + 2];
+            // Anime-style skin tones: warm, light, red > green > blue.
+            if (red > 120 && green > 70 && blue > 50 && red > green + 10
+              && green >= blue - 6 && red - blue > 24 && red < 253) {
+              skin[y * w + x] = 1;
+            }
+          }
           if (x < x0) x0 = x;
           if (x > x1) x1 = x;
           if (y < y0) y0 = y;
@@ -107,9 +133,63 @@ function pngMetrics(file: string): ModDollMetrics | undefined {
       }
       prev = row;
     }
-    return any
-      ? { width: w, height: h, bbox: [x0, y0, x1 + 1, y1 + 1] }
-      : { width: w, height: h, bbox: [0, 0, w, h] };
+    if (!any) {
+      return { width: w, height: h, bbox: [0, 0, w, h] };
+    }
+    const bbox = [x0, y0, x1 + 1, y1 + 1];
+    // Density centre of the upper body (head + shoulders) weighted by the
+    // number of visible pixels in each column/row.
+    const bandBottom = y0 + Math.max(1, Math.round((y1 + 1 - y0) * 0.42));
+    let sumX = 0;
+    let sumY = 0;
+    let samples = 0;
+    for (let y = y0; y < bandBottom; y += 1) {
+      for (let x = x0; x < x1 + 1; x += 1) {
+        if (visible[y * w + x] !== 0) {
+          sumX += x + 0.5;
+          sumY += y + 0.5;
+          samples += 1;
+        }
+      }
+    }
+    const centroid: [number, number] | undefined = samples > 0
+      ? [sumX / samples / w, sumY / samples / h]
+      : undefined;
+    const bandCount = 256;
+    const rows: number[][] = Array.from({ length: bandCount }, () => [0, 0]);
+    for (let y = y0; y < y1 + 1; y += 1) {
+      const band = Math.min(bandCount - 1, Math.floor((y / h) * bandCount));
+      for (let x = x0; x < x1 + 1; x += 1) {
+        if (visible[y * w + x] !== 0) {
+          rows[band][0] += 1;
+          rows[band][1] += x + 0.5;
+        }
+      }
+    }
+    const roundedRows = rows.map((row) => [row[0], Math.round(row[1] * 10) / 10]);
+    const skinRows: number[][] = Array.from({ length: bandCount }, () => [0, 0]);
+    if (palette.length > 0) {
+      for (let y = y0; y < y1 + 1; y += 1) {
+        const band = Math.min(bandCount - 1, Math.floor((y / h) * bandCount));
+        for (let x = x0; x < x1 + 1; x += 1) {
+          if (skin[y * w + x] !== 0) {
+            skinRows[band][0] += 1;
+            skinRows[band][1] += x + 0.5;
+          }
+        }
+      }
+    }
+    const roundedSkinRows = skinRows.map((row) => [
+      row[0], Math.round(row[1] * 10) / 10,
+    ]);
+    return {
+      width: w,
+      height: h,
+      bbox,
+      centroid,
+      rows: roundedRows,
+      skinRows: roundedSkinRows,
+    };
   } catch {
     return undefined;
   }

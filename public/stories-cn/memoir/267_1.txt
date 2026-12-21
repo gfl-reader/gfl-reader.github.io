@@ -1,0 +1,674 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MP41\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mp41/pic_MP41.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"g43\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/g43/pic_G43.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"98KMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/98kmod/pic_98KMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"STG44Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/stg44mod/pic_STG44Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Scalper\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-scalper/NPC-Scalper_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-scalper/NPC-Scalper_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Quimby\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-quimby/NPC-Quimby.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"ColtWalker\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/images/background/bg-wildbattle.png\", \"/audio/se/ShuffleCards.m4a\", \"/images/background/2024ab_room.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_1.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/bgm/BGM_Hume_FourAdventures.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/工厂背景avg.png\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_21Winter_Error.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Door_Open.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_4.m4a\", \"/images/background/black.png\", \"/images/background/202407_elevator_b.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/17xh-networld.png\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/se/AVG_Zipper.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/bgm/GF_EV6_G&K_pt2.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Battlefield.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……轰隆。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>远处的爆破声在沉闷的大地深处回响。</p>
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt2.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[MP41/0/shake] :remote[] :narrator[MP41] :color[#fff] <p><span style="font-size: 1.0em">什么？！敌人已经全被你们击毙了？</span></p>
+
+:sprites[MP41/0/shake] :remote[] :narrator[MP41] :color[#fff] <p>一点没剩给我吗？那我……岂不是毫无功劳！</p>
+
+:sprites[MP41/0/|g43/0/通讯框] :remote[g43/0] :narrator[G43] :color[#fff] <p><span style="color: #00CCFF">我们本来分工就是这样嘛……</span></p>
+
+:sprites[MP41/0/|g43/0/] :remote[g43/0] :narrator[MP41] :color[#fff] <p>太狡猾了啊，枉我还以为你是个单纯好骗的家伙，没想到竟然抢走了我的功劳！</p>
+
+:sprites[MP41/0/|g43/0/] :remote[g43/0] :narrator[MP41] :color[#fff] <p>这样让我怎么跟指挥官大人交待啊！</p>
+
+:sprites[MP41/0/|g43/0/] :remote[g43/0] :narrator[MP41] :color[#fff] <p>我还想成为指挥官大人回来的时候，第一个荣耀登场的人形诶！</p>
+
+:sprites[MP41/0/|g43/0/通讯框] :remote[g43/0] :narrator[G43] :color[#fff] <p><span style="color: #00CCFF">喂，都什么跟什么啊！</span></p>
+
+:sprites[MP41/0/|98KMod/0/scale,position,通讯框] :remote[98KMod/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">MP41，立刻回来，我们要撤退了。</span></p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不甘心地咬了咬嘴唇，MP41望向前方还未探明的区域。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这次的任务除了击毙一小支帕拉蒂斯分队，她们毫无收获，本来不应该是这样的……</p>
+
+:sprites[STG44Mod/0/通讯框] :remote[STG44Mod/0] :narrator[StG44] :color[#fff] <p><span style="color: #00CCFF">我劝你不要再莽撞了，这次行动的情报很少，我们对敌人的地盘知道不多。</span></p>
+
+:sprites[MP41/0/|STG44Mod/0/] :remote[STG44Mod/0] :narrator[MP41] :color[#fff] <p>这不就是我们来的目的？</p>
+
+:sprites[MP41/0/|98KMod/0/scale,position,通讯框] :remote[98KMod/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">立刻撤退，MP41，这是命令。</span></p>
+
+:sprites[MP41/0/|98KMod/0/scale,position] :remote[98KMod/0] :narrator[MP41] :color[#fff] <p>卡尔前辈……</p>
+
+:sprites[MP41/0/|98KMod/0/scale,position] :remote[98KMod/0] :narrator[MP41] :color[#fff] <p>你说，那一支帕拉蒂斯的小分队明明很清楚无法击败我们，为什么还要留下抵抗？</p>
+
+:sprites[MP41/0/|98KMod/0/scale,position] :remote[98KMod/0] :narrator[MP41] :color[#fff] <p>明明它们有很多次机会可以撤退。</p>
+
+:sprites[MP41/0/|98KMod/0/scale,position,通讯框] :remote[98KMod/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">你想说什么？</span></p>
+
+:sprites[MP41/0/|98KMod/0/scale,position] :remote[98KMod/0] :narrator[MP41] :color[#fff] <p>它们一定是为了守卫某种重要的东西，才会留下来负隅抵抗！</p>
+
+:sprites[MP41/0/|98KMod/0/scale,position,通讯框] :remote[98KMod/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">……所以？</span></p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>距离我两百米不到的地方，有一间被遗弃的小屋。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>算算它们的路线，如果要撤退或者掩护什么人行动的话，这里是必经之地。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>里面一定有什么重要的情报！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP41听见卡尔叹了口气。</p>
+
+:sprites[98KMod/0/通讯框] :remote[98KMod/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">你已经决定了。</span></p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>抱歉了，卡尔前辈，这个功劳非我莫属了。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘴角咧开灿烂的笑容，MP41已经看见回归基地的指挥官激动地为自己颁奖的画面了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2024ab_room.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Door_Open.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉满警惕，MP41谨慎地潜入了废弃小屋。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看上去，这间小屋之前是为护林员准备的歇脚处，只有一些简单的生活用具的残骸。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>经历几番战火的洗礼加上岁月的荒废，现在小屋里已经不剩什么了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP41愁眉苦脸地打量着小屋，这里显然没有帕拉蒂斯的重要情报。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>……</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>不可能啊……</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>除了这里，方圆十里内都没有建筑了！</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>难道是在地底……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在她的心智飞速运转的同时，她突然瞥见，在倒塌的墙角处，有什么东西在反射自己手电筒的光。</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP41将它抽出来，是一块保存完好的硬盘，封面写着——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“凯瑟琳068”。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>……凯瑟琳？</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>好土的名字，应该是那些帕拉蒂斯中某人的代号。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>掂了掂硬盘的重量，MP41满意地笑了。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>很好！这下我有能交差的东西了！</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>这里面肯定记载了帕拉蒂斯的内部机密……</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>能不能获得指挥官大人的褒奖，凯瑟琳，就靠你了！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘀。紧急通讯频道响起。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>卡尔前辈！我告诉你个好消息，我找到了——</p>
+
+:sprites[MP41/0/|98KMod/0/scale,position,通讯框] :remote[98KMod/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">MP41！立刻撤退！立刻撤退！</span></p>
+
+:sprites[MP41/0/|98KMod/0/scale,position] :remote[98KMod/0] :narrator[MP41] :color[#fff] <p>怎么了？</p>
+
+:sprites[MP41/0/|98KMod/0/scale,position,通讯框] :remote[98KMod/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">帕拉蒂斯的援军到了，正在火力覆盖我们所在的区域！</span></p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_Jet_Passby.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>死亡的呼啸从天空传来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP41呆呆地看向窗外机体掠过时投下的阴影，甚至没来得及发表感想——</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格里芬基地。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP41懵然从修理槽中坐起。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:sprites[98KMod/0/scale,position] :remote[] :narrator[Kar98k] :color[#fff] <p>醒了？</p>
+
+:sprites[MP41/0/|98KMod/0/scale,position] :remote[] :narrator[MP41] :color[#fff] <p>卡尔前辈……</p>
+
+:sprites[MP41/0/|98KMod/0/scale,position] :remote[] :narrator[Kar98k] :color[#fff] <p>你被近距离的爆炸波及，素体被炸飞了，但幸好心智核心没有大碍。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>哦……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>怅然若失地捡起身边的装备，MP41猛地想起——</p>
+
+:sprites[MP41/0/shake] :remote[] :narrator[MP41] :color[#fff] <p>等下，那个硬盘呢？！</p>
+
+:sprites[MP41/0/|98KMod/0/scale,position] :remote[] :narrator[Kar98k] :color[#fff] <p>技术部检验过了。</p>
+
+:sprites[MP41/0/|98KMod/0/scale,position] :remote[] :narrator[MP41] :color[#fff] <p>结果怎么样？我的颁奖典礼是不是能上升到最高规格？</p>
+
+:sprites[98KMod/0/scale,position] :remote[] :narrator[Kar98k] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_Zipper.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>卡尔将硬盘从包中取出，还给MP41。</p>
+
+:sprites[98KMod/0/scale,position] :remote[] :narrator[Kar98k] :color[#fff] <p>这是名叫“凯瑟琳”的人形的心智备份。</p>
+
+:sprites[98KMod/0/scale,position] :remote[] :narrator[Kar98k] :color[#fff] <p>技术部大概筛过了一遍具体内容，没有和帕拉蒂斯有关的部分。</p>
+
+:sprites[MP41/0/|98KMod/0/scale,position] :remote[] :narrator[MP41] :color[#fff] <p>什么？！只是一个……普通人形的心智备份？</p>
+
+:sprites[MP41/0/|98KMod/0/scale,position] :remote[] :narrator[Kar98k] :color[#fff] <p>嗯，你抽空还回去吧，万一别人还有用。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安慰地拍拍失魂落魄的MP41，卡尔走出了修理室。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……走在路上，MP41仍然不敢相信自己的决策出了问题。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>不管怎么算，那个位置都很关键啊……</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>怎么可能出现一个毫不相关的人形啊……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>掂量着手里的硬盘，MP41想起了早前在格里芬匿名版流传的帖子。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“帕拉蒂斯拥有易容的能力”，“帕拉蒂斯会在神不知鬼不觉的时候替换掉你身边的人”，“MDR有没有可能是帕拉蒂斯”，“KH2002是帕拉蒂斯的可能性更高”……</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哒。MP41停下了脚步。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>对哦，如果帕拉蒂斯易容成人类的样子正常生活，只要不露出破绽，就不会被发现。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>也就是说——</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP41双眼发光地看向手里的硬盘。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>哼哼，你仍然可能是帕拉蒂斯的关键角色！</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>如果我从中发现了情报，那么我将是功臣中的功臣！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>兴奋到几乎颤抖，MP41读取了硬盘的内容。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……MP41的心智空间。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>安全等级竟然这么高？</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>普通人形需要这么高级的防火墙吗？</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>果然有问题……</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP41沉浸地破解着秘钥，丝毫没有察觉有人闯入了她的心智空间。</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_4.m4a
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>你是这具素体的主人？</p>
+
+:sprites[MP41/0/shake] :remote[] :narrator[MP41] :color[#fff] <p>哇啊！你是谁？！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>惊慌地四处寻找声音的来源，但心智空间中只有自己。</p>
+
+:sprites[/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>我叫凯瑟琳，是你刚刚安装的心智备份的主人。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>安装？我明明只是读取了一下，连秘钥都还没破解完啊……</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>哦，这个秘钥界面只是装饰，在你专心破解的时候后台会悄悄执行安装进程。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>这不就是流氓软件？</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>怎么能这样称呼淑女的心智备份？</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>启动，杀毒。</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>没用的，系统已经把我识别为你的心智数据了。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>怎么可能？！</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>因为我们俩的素体型号一样哦~这就是缘分。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>你生前也是用的这个素体型号？</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>亲爱的，我还没死。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>那你怎么沦落到现在这个境地的？</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>我也不知道，因为这只是我的备份之一。</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>看了眼你的时间显示，我最后的记忆已经是几个月前的事了。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>看来你被抛弃了。</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>哈哈，唯独这一点绝无可能。</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>你对我凯瑟琳毫无了解，想当年，我和玛姬联手可是把金融市场搅得昏天黑地！</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>这是什么夸奖词吗？</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>你不懂，你只需要知道。</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>只要开出合适的价，凯瑟琳就能实现你的心愿。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>这么快就到诈骗环节了？你等一下，我回基地找专家把你灭了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP41开始执行登出二级平层的指令，一只手按住了她。</p>
+
+:sprites[/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>你想要获得那位“指挥官大人”的夸奖，却一直没有机遇。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>……</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>你还想在你崇拜的“卡尔前辈”面前好好表现一把，让她承认你才是真正的精英人形。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>……</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>你其实具备一切条件，你聪明、机敏、坚韧、善于抓住破绽……</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>没错！没想到你还挺懂的。</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>而你所缺的只是一个——</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>时机。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>……你到底是什么人？</p>
+
+:sprites[/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>我？</p>
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>噔。一束光打下。</p>
+
+:sprites[/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>福克斯姐妹会创始人之一。</p>
+
+:sprites[/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>华沙金融控股集团董事会成员。</p>
+
+:sprites[/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>英格斯首席执行官。</p>
+
+:sprites[/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>北方联邦大学社会学院院士。</p>
+
+:sprites[/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>著名社会工程学专家。</p>
+
+:sprites[/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="font-size: 1.0em">凯瑟琳•庞兹！</span></p>
+
+:se[] /audio/se/ShuffleCards.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一张接着一张的名片犹如扑克牌把戏般华丽地飞到MP41的手上，让后者惊讶到合不拢嘴。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在收下最后一张名片后，MP41五体投地。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>大师，有何指点？</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>我可以让你的心愿成真，要和我做一笔交易吗？</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p><span style="font-size: 1.0em">开价！</span></p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>你是一个可造之材，加上我们很有缘分，第一次交易就给你个友情价吧。</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>把这具素体的使用权限开放给我就行了。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>……不对，你想夺走我的素体？</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>只是和你共享使用权，你要是不高兴，随时可以拿回去。</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凯瑟琳凯瑟琳发送来一份协议，MP41狐疑地阅读起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>前几页确实没有什么猫腻，只是一份可以随时终止的共享素体使用权限的协议而已。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>那……这么做对你有什么好处？</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>也没什么好隐瞒的，我还有个忠诚的仆人叫做玛姬。</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>在完成你的委托后，我会找到她，搞清楚现在的情况，要是我的本体还存在，我就可以直接和本体兼容了。</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>要是我的本体不在，我也可以通过她给我安排的素体，离开你的素体。</p>
+
+:sprites[MP41/0/] :remote[] :narrator[MP41] :color[#fff] <p>不管哪种情况，你都会离开，对吧？</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>嗯哼，我早就用腻了这型号的素体，想换个新的了。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP41翻着手中的协议思考起来，就在她即将翻到最后一页的时候——</p>
+
+:sprites[MP41/0/同时置暗] :remote[] :narrator[凯瑟琳] :color[#fff] <p>不同意的话就算了，记住，机会总是稍纵即逝的。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>紧攥住协议，对抗试图拿走的凯瑟琳。</p>
+
+:sprites[MP41/0/shake] :remote[] :narrator[MP41] :color[#fff] <p><span style="font-size: 1.0em">我接受！我接受！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP41慌不择路地接受了协议。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>活动了下熟悉的素体，凯瑟琳看着眼前的一派萧条之景露出了笑容。</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_1.m4a
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>我凯瑟琳回来了！</p>
+
+:sprites[NPC-Scalper/0/同时置暗] :remote[] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">你还没跟我说你的计划，你打算怎么做让我实现心愿？</span></p>
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>别着急，让我先找几个帮手来。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>敷衍着MP41，凯瑟琳拨通了玛姬的通讯。</p>
+
+:se[] /audio/se/AVG_21Winter_Error.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>空号。</p>
+
+:se[] /audio/se/AVG_21Winter_Error.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>空号。</p>
+
+:se[] /audio/se/AVG_21Winter_Error.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>还是空号。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她记忆中玛姬所有的通讯方式都失效了。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="color: #A9A9A9">这女人不会是卷钱跑路了吧……</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凯瑟琳只好联络起了另一个合伙人。</p>
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>小昆比？</p>
+
+:sprites[NPC-Scalper/0/|NPC-Quimby/0/position,通讯框] :remote[NPC-Quimby/0] :narrator[小昆比] :color[#fff] <p><span style="color: #00CCFF">……嗯？凯瑟琳，你居然还活着！</span></p>
+
+:sprites[NPC-Scalper/0/|NPC-Quimby/0/position] :remote[NPC-Quimby/0] :narrator[凯瑟琳] :color[#fff] <p>惊喜吧！</p>
+
+:sprites[NPC-Scalper/0/|NPC-Quimby/0/position] :remote[NPC-Quimby/0] :narrator[凯瑟琳] :color[#fff] <p>你现在在哪？玛姬去哪了？</p>
+
+:sprites[NPC-Scalper/0/|NPC-Quimby/0/position,通讯框] :remote[NPC-Quimby/0] :narrator[小昆比] :color[#fff] <p><span style="color: #00CCFF">玛姬？我怎么知道！</span></p>
+
+:sprites[NPC-Scalper/0/|NPC-Quimby/0/position,通讯框] :remote[NPC-Quimby/0] :narrator[小昆比] :color[#fff] <p><span style="color: #00CCFF">自从你们俩踏上那趟列车后就杳无音讯了，我到处打听，又是律贼又是叛军，还有些白色的家伙在里面搅合……</span></p>
+
+:sprites[NPC-Scalper/0/|NPC-Quimby/0/position,通讯框] :remote[NPC-Quimby/0] :narrator[小昆比] :color[#fff] <p><span style="color: #00CCFF">逼得我只能金盆洗手了。</span></p>
+
+:sprites[NPC-Scalper/3/|NPC-Quimby/0/position] :remote[NPC-Quimby/0] :narrator[凯瑟琳] :color[#fff] <p>列车？看来是我备份之后的事……你还知道什么？</p>
+
+:sprites[NPC-Scalper/3/|NPC-Quimby/0/position] :remote[NPC-Quimby/0] :narrator[凯瑟琳] :color[#fff] <p>玛姬的下落有吗？</p>
+
+:sprites[NPC-Scalper/3/|NPC-Quimby/0/position,通讯框] :remote[NPC-Quimby/0] :narrator[小昆比] :color[#fff] <p><span style="color: #00CCFF">我不知道，但她应该还活着，因为在列车那件事后，她处理干净了我们之前的所有交易痕迹。</span></p>
+
+:sprites[NPC-Scalper/3/|NPC-Quimby/0/position] :remote[NPC-Quimby/0] :narrator[凯瑟琳] :color[#fff] <p>……</p>
+
+:sprites[NPC-Scalper/3/|NPC-Quimby/0/position] :remote[NPC-Quimby/0] :narrator[凯瑟琳] :color[#fff] <p>小昆比，你在哪？我先和你汇合。</p>
+
+:sprites[NPC-Scalper/3/|NPC-Quimby/0/position,通讯框] :remote[NPC-Quimby/0] :narrator[小昆比] :color[#fff] <p><span style="color: #00CCFF">凯瑟琳，我已经找到了一份正经安全的工作，朝九晚五，收入稳定。</span></p>
+
+:sprites[NPC-Scalper/3/|NPC-Quimby/0/position,通讯框] :remote[NPC-Quimby/0] :narrator[小昆比] :color[#fff] <p><span style="color: #00CCFF">我不会再回去过刀尖舔血的日子了！</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Scalper/3/shake|NPC-Quimby/0/position] :remote[NPC-Quimby/0] :narrator[凯瑟琳] :color[#fff] <p>你要散伙？！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Quimby/0/position,通讯框] :remote[NPC-Quimby/0] :narrator[小昆比] :color[#fff] <p><span style="color: #00CCFF">以前我没有选择，现在我只想做个好妖精。</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘀。通讯挂断。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凯瑟琳呆呆地握着通讯器，无法回过神来。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘀嘀。通讯器响起，凯瑟琳立刻接起。</p>
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>你改变主意了！</p>
+
+:sprites[98KMod/0/通讯框] :remote[98KMod/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">是我，MP41，那个心智备份硬盘你还回去了吗？</span></p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>哦……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凯瑟琳模仿起MP41的口吻。</p>
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>卡尔前辈，我已经还回去了。</p>
+
+:sprites[98KMod/0/通讯框] :remote[98KMod/0] :narrator[Kar98k] :color[#fff] <p><span style="color: #00CCFF">好，那就快点回来，今晚有任务。</span></p>
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>嗯。</p>
+
+:audio[] /audio/bgm/BGM_Hume_FourAdventures.m4a
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘀。放下通讯器。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凯瑟琳第一次觉得这个世界如此陌生，像空旷的荒野，没有自己熟悉的气息。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但路不会就此停下，她不能驻足不前。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_elevator_b.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……格里芬基地。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在MP41的引领下，凯瑟琳来到了指定的集合地点。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>整洁干净的建筑内，来来往往的人形从她身边走过。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="color: #A9A9A9">……格里芬基地？我记得是个规模挺大的安全承包商。</span></p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="color: #A9A9A9">不知道能不能在这里找到个合适的素体先承载下……</span></p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="color: #A9A9A9">可是，现在的我能去哪里？小昆比金盆洗手，玛姬消失不见，我……</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凯瑟琳忍不住幽幽地叹了口气，心智里，MP41还在兴奋地絮絮叨叨。</p>
+
+:sprites[/0/] :remote[] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">凯瑟琳大师！</span></p>
+
+:sprites[/0/] :remote[] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">你真是我的福星，一来就有这么大的任务要出动！我等了好久了！</span></p>
+
+:sprites[/0/] :remote[] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">大师，请一定要指导我在这次任务里功成名就啊！</span></p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……放心吧。</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">我简直迫不及待进去领这个任务！</span></p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">你不知道，这些年我过得有多么委屈，空有一身才华，却不能为指挥官大人效劳！</span></p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>和MP41的热情洋溢形成鲜明的对比，如同一具行尸走肉，凯瑟琳双眼空洞地站在指挥室的门外。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[MP41] :color[#fff] <p><span style="color: #00CCFF">大师，这一出是……为了表示我们的沉着稳定，即便接到了重要任务也不慌乱吗？</span></p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>嗯，你很有悟性。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随口敷衍着，凯瑟琳缓缓抬手准备拉开门，迎接——</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒。门开了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个带着淡淡酒香的女人走了出来。</p>
+
+:sprites[ColtWalker/1/gradientshow] :remote[] :narrator[？？？] :color[#fff] <p>MP41？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面前的女人被自动识别为“柯尔特沃克”。</p>
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……</p>
+
+:sprites[ColtWalker/2/] :remote[] :narrator[柯尔特沃克] :color[#fff] <p>快进去吧，你们队长正在找你。</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>女人笑了笑，大步从身边走过，留下的香气还在空气中浮沉。</p>
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凯瑟琳站在原地呆滞，那个人分明是——</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="color: #A9A9A9">……玛姬？</span></p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="color: #A9A9A9">玛姬！</span></p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p><span style="color: #A9A9A9">玛姬！！！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>如被闪电击中，凯瑟琳浑身一颤，转身想要追上那个熟悉的背影。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔。手臂被紧紧抓住。</p>
+
+:sprites[98KMod/0/scale,position] :remote[] :narrator[Kar98k] :color[#fff] <p>MP41，你站在门口发什么呆？快进来。</p>
+
+:sprites[NPC-Scalper/3/shake] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……啊，我！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不容凯瑟琳解释，卡尔拽着她走进了指挥室。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凯瑟琳只能眼睁睁看着那道身影消失在了门后……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

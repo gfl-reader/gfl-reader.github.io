@@ -13,6 +13,19 @@ export function chapterShortTitle(name: string): string {
   return stripped === '' ? name : stripped;
 }
 
+/** "EP. 10.5 Singularity" -> "Chapter 10.5 Singularity" */
+export function chapterDisplayName(name: string): string {
+  const match = /^EP\.\s*(\d+(?:\.\d+)?)(?:\s+(.*))?$/i.exec(name.trim());
+  if (!match) {
+    return name;
+  }
+  const rest = (match[2] ?? '').trim();
+  if (rest === '' || rest.toLowerCase() === `chapter ${match[1]}`.toLowerCase()) {
+    return `Chapter ${match[1]}`;
+  }
+  return `Chapter ${match[1]} - ${rest}`;
+}
+
 /** "EP. 10.5 Singularity" -> "Chapter 10.5 - Singularity" */
 export function chapterLabel(name: string): string {
   const number = chapterNumberOf(name);

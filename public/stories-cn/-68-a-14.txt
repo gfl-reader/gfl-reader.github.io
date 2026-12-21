@@ -1,0 +1,486 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Erma\", \"sprites\": [{\"name\": \"17\", \"url\": \"/images/erma/pic_Erma_NPC_18.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/erma/pic_Erma_NPC_14.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"24\", \"url\": \"/images/erma/pic_Erma_NPC_25.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"20\", \"url\": \"/images/erma/pic_Erma_NPC_21.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"19\", \"url\": \"/images/erma/pic_Erma_NPC_20.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"15\", \"url\": \"/images/erma/pic_Erma_NPC_16.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"16\", \"url\": \"/images/erma/pic_Erma_NPC_17.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"28\", \"url\": \"/images/erma/pic_Erma_NPC_29.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"25\", \"url\": \"/images/erma/pic_Erma_NPC_26.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Stevens520\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Stevens620\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc_stevens620/pic_NPC_Stevens620_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc_stevens620/pic_NPC_Stevens620_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_ErmaAngel\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc_ermaangel/pic_Erma_NPC_34.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc_ermaangel/pic_Erma_10201.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Hume_TheCircularRuins.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2022summer_garden.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/202404_summergarden.png\", \"/audio/bgm/GF_2022_Summer_AVG_2.m4a\", \"/images/background/2022saros_seasurface_b.png\", \"/audio/se/AMB_Fountain_Loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_fall_into_water.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_splash_water.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Hume_ImFutue_Main.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2022summer_garden.png
+
+:audio[] /audio/bgm/BGM_Hume_TheCircularRuins.m4a
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……从迷雾中走出，夜色已经黑压压地落下。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几盏路灯昏沉沉地睁眼，勉强给脚下的路显出了轮廓。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛和蕾妮特沿着在黑暗中显得模糊不清的路走着。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>天怎么突然黑了？我以为夏园永远是白天。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[蕾妮特] :color[#fff] <p>为什么这么问？</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>我只是觉得，这里的东西，好像没有什么逻辑。</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/13/] :remote[] :narrator[蕾妮特] :color[#fff] <p>……因为是你在做夏园的管理，所以才会这样。</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/13/] :remote[] :narrator[蕾妮特] :color[#fff] <p>你从来是一个不会整理内存的人形！也不会在意调控夏园的气候、光线！</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/24/] :remote[] :narrator[艾尔玛] :color[#fff] <p>原来是我干的，这样就合理了很多。</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/24/] :remote[] :narrator[蕾妮特] :color[#fff] <p>……</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/20/] :remote[] :narrator[艾尔玛] :color[#fff] <p>别生气了，我送你个礼物吧。</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/20/] :remote[] :narrator[艾尔玛] :color[#fff] <p>你看——是夏园的灯光管理权限哦，这样以后你就可以自己开灯了！</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/20/] :remote[] :narrator[蕾妮特] :color[#fff] <p>你为什么不直接把时间调成白天？</p>
+
+:sprites[Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>我忘了该怎么操作了。</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_Camera_Focus.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在蕾妮特汹涌澎湃的沉默中，她将灯光调亮了。</p>
+
+:classes[!fade-in] :sprites[Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>你觉得国王陛下是谁？</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/13/] :remote[] :narrator[蕾妮特] :color[#fff] <p>不知道，在我离开前，夏园根本没有这些东西。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>会不会是米拉贝搞出来的假人？为了打击报复我们。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[蕾妮特] :color[#fff] <p>……我觉得不像，她会做出报复我们的行为，但她从来不会违背规则。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>那这个国王陛下会是妈妈的遗产吗？</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>在妈妈还活着的时候，从来没有这样的东西存在。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[蕾妮特] :color[#fff] <p>我也不知道，只有见到了国王陛下，才能知道真相。</p>
+
+:sprites[Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>嗯……</p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两人沉默地走着，蕾妮特看也不用看就能猜出艾尔玛的心思。</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>你有什么想问的直接问就好。</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>反正你问出来的白痴问题已经够出版三册十万个为什么了。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>是谁害得我们变成今天这样的？</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>我们明明可以一直开开心心地生活在夏园……</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[蕾妮特] :color[#fff] <p>事情发生得太突然了，在我离开夏园时，博士还在继续他的研究。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[蕾妮特] :color[#fff] <p>等我回来的时候，一切都消失了，只剩下奈德丽。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>奈德丽……</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[蕾妮特] :color[#fff] <p>奈德丽是一直照顾我们的人，也是博士最信任的人。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[蕾妮特] :color[#fff] <p>我从军方退役的时候，第一个联系我的就是她。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[蕾妮特] :color[#fff] <p>也是她让我找你来继承博士的遗产。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/13/] :remote[] :narrator[蕾妮特] :color[#fff] <p>当时她很着急，不论是博士的死亡，还是你的失踪，都让她感到了强烈的不安和危险。</p>
+
+:sprites[Erma/15/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……是帕拉蒂斯动的手。</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>嗯。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/15/] :remote[] :narrator[艾尔玛] :color[#fff] <p>她们想要一些东西，但是妈妈没有给。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/15/] :remote[] :narrator[蕾妮特] :color[#fff] <p>博士不是那种会拒绝别人的类型。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>确实，他连姐妹会都加入了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC_Stevens520/0/position|Erma/13/] :remote[] :narrator[蕾妮特] :color[#fff] <p>……我的意思是博士是一个很自我的人，除非是他特别在意的东西，其他都无所谓。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/13/] :remote[] :narrator[蕾妮特] :color[#fff] <p>但是以我们目前所知的情况，即便是他特别在意的东西，也不是很介意被分享。</p>
+
+:sprites[Erma/15/] :remote[] :narrator[艾尔玛] :color[#fff] <p>好矛盾。</p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>所以这件事有点奇怪。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>那你觉得他真的可以复活吗？</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[蕾妮特] :color[#fff] <p>……不知道。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/20/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……为一种不知道的东西而努力，我看你也不是很聪明嘛。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>你是不是以为在夏园我就不会打你？</p>
+
+:sprites[Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……哦。</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>但是我的情报是……有人成功了。</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>而且，你们的指挥官见到了这个人。</p>
+
+:sprites[NPC_Stevens520/0/position|Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>啊？那这个人复活后感觉怎么样？</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/17/] :remote[] :narrator[蕾妮特] :color[#fff] <p>……这种白痴问题留给你的指挥官好吗？</p>
+
+:sprites[Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>哦……</p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>如果妈妈能复活的话，你想对他说什么？</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>把0号换成我的序号。</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……你就这么讨厌我吗？</p>
+
+:classes[blank] :sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>哼。</p>
+
+:classes[blank] :sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>别废话了，这条路怎么越来越黑了？我明明把灯光调到最亮了。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>蕾妮特疑惑地看着几乎被夜色淹没的路灯，光亮奄奄一息。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!fade-in] :sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……你听见了吗？</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>听见什么？</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>泉水的声音。</p>
+
+:se[] /audio/se/AMB_Fountain_Loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在昏暗小路的尽头，正在汨汨喷涌的喷泉的轮廓显现了出来。</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>走错了吗？这里没别的路了。</p>
+
+:sprites[Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>我总觉得我们没错……</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>原路返回吧，可能是刚才灯线昏暗的时候没有看见岔路。</p>
+
+:se[] /audio/se/AVG_splash_water.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>蕾妮特转身朝着来时的路走去，身后却传来扑通一声——</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>……</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>艾尔玛？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>水花四溅开的声音渐渐消失在了身后。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>蕾妮特扭过头去，喷泉依然在不知疲倦地奔涌，艾尔玛却不见了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC_Stevens520/2/position] :remote[] :narrator[蕾妮特] :color[#fff] <p><span style="font-size: 1.0em">艾尔玛！</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p><span style="color: #66CDAA">这里。</span></p>
+
+:sprites[NPC_Stevens520/2/position] :remote[] :narrator[蕾妮特] :color[#fff] <p><span style="color: #66CDAA">你去哪里了？</span></p>
+
+:sprites[/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p><span style="color: #66CDAA">下面，我进入了喷泉，路就在这里面。</span></p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p><span style="color: #66CDAA">我知道了。</span></p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[NPC_Stevens520/1/position,scale] :remote[] :narrator[蕾妮特] :color[#fff] <p><span style="color: #66CDAA"><span style="font-size: 1.0em">下次别玩这种突然消失的把戏了！</span></span></p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>蕾妮特骂骂咧咧了几句，跟着跳入了喷泉之中。</p>
+
+:audio[] /audio/bgm/BGM_Hume_ImFutue_Main.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_fall_into_water.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2022saros_seasurface_b.png
+
+:classes[fade-in night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>确认如艾尔玛所说，喷泉的下面连接着另一个世界……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/202404_summergarden.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>喷泉通道的尽头，也是一个花园。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被深夜浸泡的花园，幽静荒僻，像是睡在海底的沉船。</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>这是哪里？</p>
+
+:sprites[Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>我也不知道。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一小簇火苗燃起，照亮黑暗中少女的脸庞。</p>
+
+:sprites[NPC_Stevens620/0/position] :remote[] :narrator[米拉贝] :color[#fff] <p>如陛下所见，她们来了。</p>
+
+:sprites[NPC_ErmaAngel/1/position] :remote[] :narrator[？？？] :color[#fff] <p>我就知道，总有一天，你们会来到这里。</p>
+
+:sprites[Erma/17/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>为什么这么说？</p>
+
+:sprites[NPC_ErmaAngel/1/position] :remote[] :narrator[？？？] :color[#fff] <p>生于泉中，终于泉中，本就是我们的宿命。</p>
+
+:sprites[NPC_ErmaAngel/1/position] :remote[] :narrator[？？？] :color[#fff] <p>艾尔玛，我等你很久了。</p>
+
+:sprites[Erma/17/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>你是谁？</p>
+
+:sprites[NPC_ErmaAngel/1/position] :remote[] :narrator[？？？] :color[#fff] <p>我是你的过去。</p>
+
+:sprites[Erma/17/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>……啊？</p>
+
+:sprites[NPC_ErmaAngel/1/position] :remote[] :narrator[？？？] :color[#fff] <p>你不是很讨厌什么都记不起来的感觉吗？</p>
+
+:sprites[NPC_ErmaAngel/1/position] :remote[] :narrator[？？？] :color[#fff] <p>过来，我可以将你从这种痛苦里解放出来。</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>等等，这是怎么回事？</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_Stevens620/0/position] :remote[] :narrator[米拉贝] :color[#fff] <p>……这是艾尔玛的使命，成为夏园真正的主人。</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_Stevens620/0/position] :remote[] :narrator[米拉贝] :color[#fff] <p>因为她是休谟博士唯一的女儿。</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>唯一的？那我们是什么？</p>
+
+:sprites[NPC_Stevens620/1/position] :remote[] :narrator[米拉贝] :color[#fff] <p>我们是骑士，是公主，是侍女，也是军人。</p>
+
+:sprites[NPC_Stevens620/1/position] :remote[] :narrator[米拉贝] :color[#fff] <p>我们都是博士按照既定的图纸制作出来的人形。</p>
+
+:sprites[NPC_Stevens620/1/position] :remote[] :narrator[米拉贝] :color[#fff] <p>只有艾尔玛真正拥有博士给予的最高权限。</p>
+
+:sprites[NPC_Stevens620/1/position] :remote[] :narrator[米拉贝] :color[#fff] <p>正如他所说，只有艾尔玛是艺术品，而我们，不过是普通的商品罢了。</p>
+
+:sprites[Erma/17/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>……最高权限，那是什么？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC_ErmaAngel/1/position] :remote[] :narrator[？？？] :color[#fff] <p>过来吧，我们合二为一，你就会知道那是什么。</p>
+
+:sprites[Erma/13/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛迟疑着，不敢上前。</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p><span style="font-size: 0.5em">米拉贝，这到底是什么意思？</span></p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p><span style="font-size: 0.5em">我们三个人，明明经历过那么多……</span></p>
+
+:sprites[NPC_Stevens520/1/position|NPC_Stevens620/1/position] :remote[] :narrator[米拉贝] :color[#fff] <p>在国王陛下面前，讲悄悄话是没有意义的。</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_Stevens620/1/position] :remote[] :narrator[米拉贝] :color[#fff] <p>蕾妮特，我给你看到的，只是很小的一部分。</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_Stevens620/1/position] :remote[] :narrator[米拉贝] :color[#fff] <p>你算一下我们几个的序号，就应该知道夏园里曾经有过多少像我们这样的存在。</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_Stevens620/1/position] :remote[] :narrator[米拉贝] :color[#fff] <p>但是国王陛下只有一个，而艾尔玛，也只有一个。</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_Stevens620/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>……我不明白。</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_Stevens620/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>所以这一切都是被设计好的！</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_Stevens620/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>我也好，你也好，都是在博士死后，负责将艾尔玛送到这里来的人吗？</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_Stevens620/0/position] :remote[] :narrator[米拉贝] :color[#fff] <p>是的，只要我们还拥有特殊的联系频道，只要这条绿草如茵的通道还存在，只要这个汨汨流水的泉眼没有停歇。</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_Stevens620/0/position] :remote[] :narrator[米拉贝] :color[#fff] <p>我们一定一定会在这里重逢，也一定一定会将艾尔玛送到国王陛下面前。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>不对劲……艾尔玛你别过去。</p>
+
+:sprites[Erma/13/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>哦。</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p><span style="color: #A9A9A9">……我要看看这个国王到底是什么东西。</span></p>
+
+:se[] /audio/se/AVG_Camera_Focus.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>蕾妮特调出了艾尔玛给予的灯光权限，将国王陛下身边的灯光点亮。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但什么也没有发生。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在微风中摇曳的烛光仍然昏暗，照不亮站在灯下的人。</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p><span style="color: #A9A9A9">怎么回事？</span></p>
+
+:sprites[NPC_ErmaAngel/1/position] :remote[] :narrator[？？？] :color[#fff] <p>哦，你们已经忘记了我的样子。</p>
+
+:sprites[NPC_ErmaAngel/1/position] :remote[] :narrator[？？？] :color[#fff] <p>那么，就让你们再看一次吧。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>国王陛下抬起手，手中出现的提灯，照亮了她的面孔。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC_ErmaAngel/0/position,gradientshow] :remote[] :narrator[？国王陛下] :color[#fff] <p>……</p>
+
+:sprites[Erma/17/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>……</p>
+
+:sprites[NPC_Stevens520/2/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>……</p>
+
+:sprites[NPC_Stevens520/2/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>你，是艾尔玛。</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_2.m4a
+
+:sprites[NPC_ErmaAngel/0/position] :remote[] :narrator[？国王陛下] :color[#fff] <p>是的，我是过去的艾尔玛，也是艾尔玛的未来。</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>既然你是过去也是未来，那你为什么要与这个艾尔玛合二为一？</p>
+
+:sprites[NPC_ErmaAngel/0/position] :remote[] :narrator[？国王陛下] :color[#fff] <p>因为她是现在。</p>
+
+:sprites[NPC_ErmaAngel/0/position] :remote[] :narrator[？国王陛下] :color[#fff] <p>她拥有休谟大主教赐予她的唯一的祝福——遗忘。</p>
+
+:sprites[NPC_ErmaAngel/0/position] :remote[] :narrator[？国王陛下] :color[#fff] <p>而我，只要击碎这一点，她就会回到我的身体里，让我成为夏园真正的主人。</p>
+
+:sprites[NPC_ErmaAngel/0/position] :remote[] :narrator[？国王陛下] :color[#fff] <p>而我，也是你们真正的底层。</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>……这一切竟然都是休谟博士的设计……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛将外套仔细地翻了一下，递给大家看——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那件外套里有着一张纸条。</p>
+
+:sprites[Erma/13/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>这是妈妈的外套，他死了以后我就将它带在身边。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人们在分别后，总是回忆起那些美好的往事，而渐渐淡忘那些痛苦和悲伤的时刻。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是人类的一种自我保护机制，也反映出人类的渴望——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爱与快乐，这些都是难得的东西。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我们拼命记住它们，是因为我们需要以此维系生命。</p>
+
+:sprites[Erma/15/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>我一直不明白，妈妈让我不断遗忘的意义，但我总相信，他是为了我好。</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>……</p>
+
+:sprites[Erma/15/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>……其实这一路过来，我很害怕，也很恐惧。</p>
+
+:sprites[Erma/15/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>我的失忆，仿佛是一种罪过。</p>
+
+:sprites[Erma/15/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>我好像欠了所有人。</p>
+
+:sprites[Erma/15/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>我既不记得和大家在一起的日常生活，也不记得620一直在夏园等我。</p>
+
+:sprites[NPC_Stevens620/0/position] :remote[] :narrator[米拉贝] :color[#fff] <p>这并不是你的错。</p>
+
+:sprites[Erma/15/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>在我的记忆中，每次失忆都是妈妈向我开枪。</p>
+
+:sprites[Erma/16/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>是我做错了什么吗？</p>
+
+:sprites[Erma/16/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>为什么他要这么对我？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>外套从艾尔玛的手臂上滑落在地，像失去了生气的气球。</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>……</p>
+
+:sprites[Erma/16/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>我想要家人，想要姐妹，想要母亲，想要陪伴。</p>
+
+:sprites[Erma/16/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>因为我……害怕孤独。</p>
+
+:sprites[Erma/16/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>现在我有了妈妈，也有了姐妹。</p>
+
+:sprites[Erma/16/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>但你们都告诉我，你们讨厌我，你们不需要这样的我。</p>
+
+:sprites[Erma/16/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>你们喜欢的、想要的，都不是现在这个没有记忆的、毫无用处的我。</p>
+
+:sprites[Erma/16/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>而是那个拥有记忆的、能够改变一切的“我”。</p>
+
+:sprites[Erma/16/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>那个完美的“艺术品”。</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>……你在胡说些什么？我们没有说过这样的话。</p>
+
+:sprites[Erma/16/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>我努力地装作不在意，努力地想要找回属于过去的回忆。</p>
+
+:sprites[Erma/16/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>但是抱歉——</p>
+
+:sprites[Erma/16/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>那些回忆令我觉得无比的烦躁，与恶心。</p>
+
+:sprites[Erma/16/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>甚至让我误会是亚瑟•休谟留给我的最后的遗物——</p>
+
+:sprites[Erma/16/position,scale,bg_move] :remote[] :narrator[艾尔玛] :color[#fff] <p>这件外套，我也不想再要了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛的眼泪落在了地上的外套口袋里。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[Erma/28/position,scale] :remote[] :narrator[艾尔玛] :color[#fff] <p>……我一直在追逐着的东西，原来都不过是过去的残影。</p>
+
+:classes[fade-in !blank] :sprites[Erma/28/position,scale] :remote[] :narrator[艾尔玛] :color[#fff] <p>不属于我的过去，不属于我的未来。</p>
+
+:classes[fade-in !blank] :sprites[Erma/28/position,scale] :remote[] :narrator[艾尔玛] :color[#fff] <p>我已经不知道我应该要追求一些什么了。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>艾尔玛，你先冷静下来！</p>
+
+:classes[!fade-in] :sprites[Erma/25/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>我不冷静，我也不听话，我还很叛逆。</p>
+
+:classes[!fade-in] :sprites[Erma/25/position] :remote[] :narrator[艾尔玛] :color[#fff] <p>随便你们讨厌吧，我现在也很讨厌你们。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛奔跑着离开了这里。</p>
+
+:sprites[NPC_ErmaAngel/0/position] :remote[] :narrator[？国王陛下] :color[#fff] <p>她会回来的。</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>……</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[蕾妮特] :color[#fff] <p>艾尔玛！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>蕾妮特立刻追了出去。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

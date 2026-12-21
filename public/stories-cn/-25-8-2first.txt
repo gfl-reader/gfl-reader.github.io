@@ -1,0 +1,58 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Mk12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mk12/pic_Mk12.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK74U\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak74u/pic_AK74U.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416/pic_HK416.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/hk416/pic_HK416_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"A91\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/a91/pic_A91.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SOPIIDamage\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sopiidamage/M4 SOPMOD IIDamage.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/ro635/RO635Dinergate.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Cx4Storm\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/cx4storm/pic_Cx4Storm.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/Alarm.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-ruinedcity.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……行动结束。</p>
+
+:classes[!fade-in] :sprites[Mk12/0/] :remote[] :narrator[Mk12] :color[#fff] <p>真是无聊的战斗呢。</p>
+
+:sprites[Mk12/0/|AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>因为我们现在人手充裕吧。</p>
+
+:sprites[HK416/0/|AK74U/0/] :remote[] :narrator[HK416] :color[#fff] <p>这只是试探性的攻势，它们不会就此罢休的。</p>
+
+:sprites[HK416/0/|A91/0/] :remote[] :narrator[A91] :color[#fff] <p>她们在收集我们的资料，然后想一口气干掉我们。</p>
+
+:sprites[HK416/0/|A91/0/] :remote[] :narrator[A91] :color[#fff] <p>我猜啊，最终攻势马上就要来了哦。</p>
+
+:sprites[SOPIIDamage/0/|A91/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>敌人马上要发起总攻了，我们快点回去吧！出发出发！</p>
+
+:sprites[SOPIIDamage/0/|RO635/6/shake] :remote[] :narrator[RO635] :color[#fff] <p>啊！慢点，慢点啊SOP2！</p>
+
+:classes[blank] :sprites[Cx4Storm/0/|RO635/6/] :remote[] :narrator[Cx4Storm] :color[#fff] <p>SOP2！小心RO，要掉了！</p>
+
+:classes[fade-in !blank] :sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>416，我之前说的，你有认真考虑过吗？</p>
+
+:classes[!fade-in] :sprites[HK416/0/|AK74U/0/] :remote[] :narrator[HK416] :color[#fff] <p>我没时间，也许之后……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Alarm.m4a
+
+:sprites[HK416/0/] :remote[] :narrator[] :color[#fff] <p>……嗡——！</p>
+
+:sprites[HK416/0/] :remote[] :narrator[] :color[#fff] <p>……所有人的通讯器爆发出刺耳的警报。</p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:sprites[HK416/0/|NPC-Kalin/4/通讯框] :remote[NPC-Kalin/4] :narrator[格琳] :color[#fff] <p><span style="color: #00CCFF">各位！未知敌人对基地发动了猛烈袭击！</span></p>
+
+:sprites[HK416/0/|NPC-Kalin/4/通讯框] :remote[NPC-Kalin/4] :narrator[格琳] :color[#fff] <p><span style="color: #00CCFF">全体人员，尽快听从指挥官的安排，去各自的岗位准备作战！</span></p>
+
+:sprites[HK416/3/|NPC-Kalin/4/] :remote[NPC-Kalin/4] :narrator[HK416] :color[#fff] <p>有这么快吗！那群黑衣人形——</p>
+
+:sprites[HK416/3/|NPC-Kalin/4/] :remote[NPC-Kalin/4] :narrator[HK416] :color[#fff] <p>不过……这是最后的攻势吗……</p>
+
+:sprites[HK416/3/|NPC-Kalin/4/] :remote[NPC-Kalin/4] :narrator[HK416] :color[#fff] <p>之后，我就要离开了……</p>
+
+:sprites[HK416/3/|SOPIIDamage/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>416，你在干嘛，快一点啊！</p>
+
+:classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>还是说，我确实有选择呢……</p>

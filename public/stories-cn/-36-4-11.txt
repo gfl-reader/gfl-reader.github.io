@@ -1,0 +1,352 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Soldier\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-soldier/NPC-YegorArm3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SV98\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sv98/pic_SV98.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1918\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m1918/pic_M1918.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"m1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m1/pic_M1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"88typeMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/88typemod/pic_88typeMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1903\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m1903/pic_M1903.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Jason\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-jason/NPC-Jason_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/Battlefield.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_Battle.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/bg_inner.png\", \"/audio/se/AVG_tele_connect.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:audio[] /audio/bgm/BGM_Battle.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>战场上</p>
+
+:se[] /audio/se/Battlefield.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>入口外城区的混战已经持续了一刻钟。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>每个能够利用的建筑物，都被当作了掩体，人形们不断将房屋炸毁来试图阻挡道路。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一边在竭尽全力阻止对方前进，另一边则在寻找一切突破的机会。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>争夺的关键是入口处的轨道通道。然而军方部队两次的进攻都不顺利。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>防御的人形在之前的作战中迅速地学会了与军方交火的战术，而且人形并不会恐惧，也不会疲劳，任何模拟情绪以外的负面反应都不会出现，她们不管在什么情况下都能执行命令的长处开始显现出来。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而另外一边士兵的士气开始严重下滑，他们谁都没有想到面对这些承包商的民用人形会付出如此大的代价。</p>
+
+:sprites[/0/] :remote[] :narrator[装甲部队车长] :color[#fff] <p>入口前通道还没有拿下来吗？</p>
+
+:sprites[/0/] :remote[] :narrator[装甲部队军官] :color[#fff] <p>步兵单位减员太严重了，只靠自动化人形推进不进去。</p>
+
+:sprites[/0/] :remote[] :narrator[装甲部队军官] :color[#fff] <p>到处都是废墟，进攻部队的火力施展不开，载具也开不进去。</p>
+
+:sprites[/0/] :remote[] :narrator[装甲部队车长] :color[#fff] <p>该死，不能再用重炮轰击一轮么？</p>
+
+:sprites[/0/] :remote[] :narrator[装甲部队军官] :color[#fff] <p>离入口通道的距离太近了，如果射偏把入口击毁了就正中格里芬的下怀了。</p>
+
+:sprites[/0/] :remote[] :narrator[装甲部队军官] :color[#fff] <p>我们得尽快跟上叶戈尔上尉的位置，不能继续被堵在这里。</p>
+
+:sprites[/0/] :remote[] :narrator[装甲部队军官] :color[#fff] <p>再进行一次冲击吧。</p>
+
+:sprites[/0/] :remote[] :narrator[装甲部队军官] :color[#fff] <p>锆石呼叫赤铁矿，暂缓进攻右翼，保持正面压制。完毕。</p>
+
+:sprites[NPC-Soldier/0/通讯框] :remote[NPC-Soldier/0] :narrator[军方军官] :color[#fff] <p><span style="color: #00CCFF">赤铁矿收到。</span></p>
+
+:sprites[/0/] :remote[] :narrator[装甲部队车长] :color[#fff] <p>但是左翼的道路被封住了，要强行突破吗。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>军官没有回答，只是坐进了驾驶室里。</p>
+
+:sprites[/0/] :remote[] :narrator[装甲部队军官] :color[#fff] <p>二排跟上我车。其余全体准备从左翼突破。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[装甲部队车长] :color[#fff] <p>是！</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格里芬这侧。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>依托着一栋半塌的建筑封锁住了正面道路的是M1加兰德的小队，她们和仅存的重装小队一起死守最后的防线。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这支重装小队的装备早已被摧毁，她们使用着已经没有主人的轻武器和战术人形们一起作战。</p>
+
+:classes[!fade-in] :sprites[SV98/0/通讯框] :remote[SV98/0] :narrator[SV98] :color[#fff] <p><span style="color: #00CCFF">有6个步兵想借着掩体靠近我们，你们的位置可以射击他们！交给你们的小组了！</span></p>
+
+:sprites[M1918/0/] :remote[] :narrator[M1918] :color[#fff] <p>知道了！我们的队员已经开火了！</p>
+
+:sprites[M1918/0/] :remote[] :narrator[M1918] :color[#fff] <p>加兰德，敌人的提丰还没有动作，现在有机会再去设置一次炸药！</p>
+
+:sprites[m1/0/通讯框] :remote[m1/0] :narrator[M1加兰德] :color[#fff] <p><span style="color: #00CCFF">了解！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>远处响起了机枪的声音，随后便是杂乱的交火。加兰德的小队灵活地在掩体间穿插移动，试图重新在道路上设置简易爆炸装置。</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>真是群懦夫，连正面冲锋的勇气都已经没有了吗！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>加兰德朝外面看去，顺便还伸出了挑衅的手势。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当然子弹立即像暴雨般打向她的位置，她吓得一哆嗦赶紧缩回头去。</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>我就说说的，你们不要当真啊！</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>真是的，汉阳造，炸药布置怎么还没好？</p>
+
+:sprites[88typeMod/0/] :remote[] :narrator[汉阳造88式] :color[#fff] <p>好了，马上就快了！</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>再不设置好我们就只能在这里自爆了！</p>
+
+:sprites[88typeMod/0/] :remote[] :narrator[汉阳造88式] :color[#fff] <p>别再催了！</p>
+
+:sprites[88typeMod/0/] :remote[] :narrator[汉阳造88式] :color[#fff] <p>我的本职工作是扫地又不是设置烈性炸药的！</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>我的本职工作也不是用烧火棍和坦克对射啊！</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>别抱怨了，手动引信记得要双倍延时，我们要在他们车队开到一半的时候把他们炸上天！</p>
+
+:sprites[88typeMod/0/] :remote[] :narrator[汉阳造88式] :color[#fff] <p>放心，你都说了第三遍了！</p>
+
+:sprites[M1918/0/通讯框] :remote[M1918/0] :narrator[M1918] :color[#fff] <p><span style="color: #00CCFF">加兰德，敌人又开始朝你们靠近了，你们得赶快了！</span></p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>好，马上就走！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在这时，广场侧传来了一声爆炸声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>烟雾吞噬了远处厂房的入口。</p>
+
+:sprites[M1918/0/] :remote[] :narrator[M1918] :color[#fff] <p>右边又来了么！春田！怎么回事？情况如何？</p>
+
+:sprites[M1903/0/通讯框] :remote[M1903/0] :narrator[春田] :color[#fff] <p><span style="color: #00CCFF">敌人装甲借着残骸绕过来了，他们想强行从废墟上开过去进入入口！</span></p>
+
+:sprites[M1918/0/] :remote[] :narrator[M1918] :color[#fff] <p>还撑得住么？</p>
+
+:sprites[M1903/0/通讯框] :remote[M1903/0] :narrator[春田] :color[#fff] <p><span style="color: #00CCFF">敌人数量太多，可能会有单位冲破我们这边的火力封锁！</span></p>
+
+:sprites[M1918/0/] :remote[] :narrator[M1918] :color[#fff] <p>明白，加兰德的小队会来支援你们！</p>
+
+:sprites[M1918/0/] :remote[] :narrator[M1918] :color[#fff] <p>加兰德听到了么！</p>
+
+:sprites[M1918/0/] :remote[] :narrator[M1918] :color[#fff] <p>完成设置后赶紧往春田那边靠拢，她们快撑不住了！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[m1/0/通讯框] :remote[m1/0] :narrator[M1加兰德] :color[#fff] <p><span style="color: #00CCFF">知道了，知道了！我们马上过去！</span></p>
+
+:background[] :classes[!night] /images/background/bg_inner.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>与此同时</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格里芬临时指挥处。</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>指挥官，军方开始第四次冲击了，春田的小组已经快被打完了。</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>其他小队正在尽可能填补缺口，各小队报告她们还能坚持下去。</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>怎么办指挥官？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>嗯……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官此时也不知道该怎么回应，战况胶着到这种程度，从后方给予的战术和指挥已经没有任何用处了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即使人形殊死抵抗，军方还是在一步一步靠近过来，而指望的火力支援到现在都还消无声息。</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[] :color[#fff] <p>指挥官抬头望着K，K也回望着指挥官。</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[] :color[#fff] <p>什么都没有说。</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[] :color[#fff] <p>指挥官也明白，K除了等待信号旗发来联络外，其他也都无能为力。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>再让各梯队坚持5分钟。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>是！</p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:audio[] /audio/bgm/BGM_Battle.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>战场上。</p>
+
+:classes[!fade-in] :sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>我们来掩护，快点过来！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>子弹扫射在从正面尝试冲进人形们掩体内的军方人形身上。</p>
+
+:sprites[M1903/0/] :remote[] :narrator[春田] :color[#fff] <p>嗯！这是最后一个了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>春田架着受伤的李·恩菲尔德，快速地从开阔空间中往回跑去。</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>压制射击，掩护她们过来！</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>把迫击炮弹都扔出去！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>失去了迫击炮的重装人形们将炮弹像手雷一般抛出掩体，虽然破片造成的杀伤不足以击毁这些军方人形，但是爆炸的冲击将它们的突击队形打乱，随着人形们的压制射击进攻又被顶了回去。</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>该死，我子弹打完了，谁还有子弹么？</p>
+
+:sprites[88typeMod/0/] :remote[] :narrator[汉阳造88式] :color[#fff] <p>没有！我的也快打完了！</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>小心，敌人火炮！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就像是要证明加兰德的话一样，一发炮弹直击这栋建筑上，在墙壁上留下一个大洞。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然后是更多的子弹顺着空洞泼洒进来。</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>春田姐，你带着伤员先后撤，这里交给我们！</p>
+
+:sprites[M1903/0/] :remote[] :narrator[春田] :color[#fff] <p>可是你们的弹药……</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>等我们回去后还等着春田姐的咖啡喝呢，而且没有弹药我们还有刺刀在。</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>全员，上刺刀！</p>
+
+:sprites[88typeMod/0/] :remote[] :narrator[汉阳造88式] :color[#fff] <p>大刀也算吧？</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>用牙都行！只要能挡住他们，用什么都可以！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>汉阳造将大刀拿在了手里，背后的推进器也开始点燃起来。</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>你的样子看起来再来一个师都不成问题。</p>
+
+:sprites[88typeMod/0/] :remote[] :narrator[汉阳造88式] :color[#fff] <p>那当然！</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>好了，春田姐这里交给我们吧！</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>不然伤员留在这里也只会碍手碍脚的。</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>等下，紧急通讯？</p>
+
+:sprites[88typeMod/0/] :remote[] :narrator[汉阳造88式] :color[#fff] <p>指挥官的新命令么？</p>
+
+:sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>防御任务已经完成，指挥官要我们所有人立即向基地撤退！</p>
+
+:sprites[88typeMod/0/] :remote[] :narrator[汉阳造88式] :color[#fff] <p>支援终于要来了么！</p>
+
+:sprites[88typeMod/0/] :remote[] :narrator[汉阳造88式] :color[#fff] <p>真想亲眼看着这些混蛋被炸到天上去！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[m1/0/] :remote[] :narrator[M1加兰德] :color[#fff] <p>好了别废话，趁着你还没被打成废铁我们赶紧走吧！</p>
+
+:background[] :classes[!night] /images/background/bg_inner.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>基地内临时指挥部，几乎同时。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官紧张地看着各个人形的位置，维持着岌岌可危的防线最后的平衡。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜不断地帮助人形协调资源和调整通讯线路。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而这一切，被在K面前的电台的噪声打断了。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>瞬间所有人的动作都停了下来，视线都集中在K手上的通讯器上。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K立即接通了联系，屏住呼吸开始听着话筒里传来的声音。</p>
+
+:sprites[/0/] :remote[] :narrator[钴13] :color[#fff] <p><span style="color: #00CCFF">这里是钴13，呼叫瀑布。完毕。</span></p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>瀑布收到，请讲。</p>
+
+:sprites[/0/] :remote[] :narrator[钴13] :color[#fff] <p><span style="color: #00CCFF">莫斯科已下达空袭许可，轰炸机已在攻击位置就位，你有五分钟的火力窗口，请尽快指示坐标。完毕。</span></p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>瀑布收到，感谢，请稍等。完毕。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K深深地吐出了一口气，就像如释重负般的，他将目光转向指挥官。</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>告诉我攻击位置。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>183公路与火车站交界口，到基地入口200米宽度。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>毫无犹豫的答复。</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>太近了……你确定吗？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我们没有选择。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K点了点头，他明白这个决定是非常艰难的。</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>让你的人形立即撤退，我会尽力争取时间的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官点了点头，和格琳娜同时向梯队发出了命令。</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>这里是瀑布， 投弹位置，8472 6543 覆盖所有地面目标。完毕。</p>
+
+:sprites[/0/] :remote[] :narrator[钴13] :color[#fff] <p><span style="color: #00CCFF">这里是钴13，我们看到格里芬的部队所处位置在爆炸范围内，请确认。完毕。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜向指挥官点了点头，指挥官停顿了一下，向K伸出了两根手指。</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>瀑布明白，我方将会两分钟内撤离阵地，请求危险距离投弹。完毕。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[钴13] :color[#fff] <p><span style="color: #00CCFF">钴13明白，120秒后投弹，祝你们好运，通讯完毕。</span></p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:audio[] /audio/bgm/BGM_Battle.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>战场远处。</p>
+
+:classes[!fade-in] :sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗指挥官] :color[#fff] <p>真亏这些人形能够坚持到现在。</p>
+
+:classes[!fade-in] :sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗指挥官] :color[#fff] <p>真的不知道是要称赞人形的韧性，还是抱怨我军的战斗力已经差到这种地步了啊。</p>
+
+:classes[!fade-in] :sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗指挥官] :color[#fff] <p>连一堆玩具都战胜不了，还整天想着和西方博弈，难怪上面要放弃他们。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗政委] :color[#fff] <p>格里芬居然还在坚持吗，请给我看下。少校同志。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>信号旗的军官将望远镜转交给了他的政委。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在望远镜里，基地内已经遍地废墟，到处都在燃烧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格里芬的阵地上不断的响起连续的爆炸声，那些人形扔出的一堆烟雾弹几乎封锁了视野，但是可以确定的是他们正在全速往入口内撤去。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗指挥官] :color[#fff] <p>你怎么看，政委同志？</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗政委] :color[#fff] <p>令人钦佩，非常顽强，顽强到已经快影响到我们的任务了。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗政委] :color[#fff] <p>不过不管怎么说只是民间承包商，她们全军覆没也只是时间问题。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗指挥官] :color[#fff] <p>嗯，那就把所有摄像头都关了吧。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗政委] :color[#fff] <p>不是说不会提供任何支援么？</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗政委] :color[#fff] <p>局长改变主意了？</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗指挥官] :color[#fff] <p>莫斯科已经下达了空袭许可，目标是消灭所有的叛军地面部队。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗政委] :color[#fff] <p>就为了挽救一个承包商？</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗指挥官] :color[#fff] <p>我们的安全局似乎和德国方面有着什么约定，而且派进去的特工找到了大人物们关心的东西。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗政委] :color[#fff] <p>非常充分的政治理由。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗政委] :color[#fff] <p>但这样我们拍摄的证据不就有瑕疵了么？</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗指挥官] :color[#fff] <p>你得感谢那些人形的坚守，前面那些肢体横飞的画面已经够用了。剩下的事就让中央的大人物们去操心就可以了。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗政委] :color[#fff] <p>明白，已经命令小队将地面和无人机的摄像头全都关闭了。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两分钟后，一个光点急速降下，命中了军方最后一辆装甲列车，巨大的火球腾空而起，庞大的装甲列车此刻却像是一节玩具一样被火焰吞噬，无数的碎片随着爆炸飞到了空中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那是原本为掀开这个基地地下结构而准备的1500公斤的航弹在地面爆炸所特有的效果。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随后而来更多的光点在空中骤然分裂，然后在地面上形成了无数个小光点。连续的爆炸声不断地从基地里传来，爆炸扬起的灰尘把整个基地外围都笼罩了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>信号旗的军官放下了望远镜，塞进了自己的背包内。那些末敏弹爆炸的场景，自己已经不需要去确认了。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[信号旗指挥官] :color[#fff] <p>让我们的人做好准备，差不多该是收工的时候了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[信号旗政委] :color[#fff] <p>明白，少校同志。</p>

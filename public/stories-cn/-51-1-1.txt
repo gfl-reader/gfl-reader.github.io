@@ -1,0 +1,926 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Yegor\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-yegor/NPC-YegorArm3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-yegor/NPC-YegorArm4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nemhran\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-nemhran/NPC-Nemhran_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Jason\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-jason/NPC-Jason_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Morridow\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MrsGray\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(0).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(1).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(2).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(3).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(5).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-grig\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-grig/NPC-grig_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-grig/NPC-grig_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-wildbattle.png\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/images/background/2022winter_beeneedle_3.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20_Winter_TVnews_Start.m4a\", \"/images/background/2022winter_beeneedle_16.png\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/bgm/GF_21summer_intro_DemonVariation.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/images/background/2021white_institute.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_21Winter_Error.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tableware.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2021white_newstitle.png\", \"/audio/se/AVG_Bullet_Hit_Wall.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_21Winter_OperatingDisc_Drop.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/2021white_bar_griffin.png\", \"/audio/se/AVG_PPT_Switch.m4a\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/17xh-networld.png\", \"/images/background/2021white_bar.png\", \"/images/background/2022winter_beeneedle_1.png\", \"/audio/se/AVG_Shield_Startup.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_beeneedle_2.png\", \"/images/background/2021summer_securitybureau.png\", \"/images/background/19winter_inbg_2.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/GF_21summer_intro_DemonVariation.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕尔迪斯基潜艇基地事件一周后</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_beeneedle_1.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>■档案■NUSSRA920640605190087解码中……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:se[] /audio/se/AVG_PPT_Switch.m4a
+
+:classes[fade-in !blank] :sprites[NPC-Yegor/3/] :remote[] :narrator[军方军官] :color[#fff] <p>报告，格里芬还在抵抗。</p>
+
+:classes[!fade-in] :sprites[NPC-Yegor/4/|NPC-Yegor/3/] :remote[] :narrator[叶戈尔] :color[#fff] <p>别忘了我们的目的……那座基地才是最重要的。</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[NPC-Yegor/4/|NPC-Yegor/3/同时置暗] :remote[] :narrator[] :color[#fff] <p>播放中的屏幕被人按下了暂停键，监控室里原本端坐着记录的涅托惴惴不安地站了起来。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[NytoWhite/0/position] :remote[] :narrator[苏珊娜] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是一周一次的例行汇报，但压抑的气氛令在场众涅托都明白——绝不能出错。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>此时，一个温柔的女人声音从对面传来。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">……不是这一份，苏珊娜。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>越是温柔的话语，越是令人紧张。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>苏珊娜的手心几乎能冒汗……她强迫自己镇定下来。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[苏珊娜] :color[#fff] <p>……抱歉，请您稍等。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她立刻重新调取一份档案。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_beeneedle_2.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>■档案■ DDRA585246472307521解码中……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_inbg_2.png
+
+:se[] /audio/se/AVG_PPT_Switch.m4a
+
+:classes[fade-in !blank] :sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>我们就在这里告别吧。</p>
+
+:classes[!fade-in] :sprites[NPC-Jason/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>不带点什么回去吗？</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>所有的东西都由你带走，这是我收到的命令，记得好好地把那些孩子带给哈维尔先生。</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>然后，虽然很不愿意，我得去把安洁找回来了。</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>我原本的任务就是监视她，要是把自己的监视对象给搞丢可就不好了。</p>
+
+:sprites[NPC-Jason/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>了解……那祝你好运。</p>
+
+:sprites[NPC-Jason/1/] :remote[] :narrator[K] :color[#fff] <p>不用担心，我们很快会再见面的。</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[NPC-Jason/1/同时置暗] :remote[] :narrator[] :color[#fff] <p>声音又一次突然停下，无疑有人再次按下了暂停。</p>
+
+:sprites[NPC-Jason/1/同时置暗] :remote[] :narrator[] :color[#fff] <p>这次那个女人的声音似乎更加柔和。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">请——把时间再往前调一点。</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>连敬语都用上了，苏珊娜的身子克制不住地微微发抖。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而她的回答，将会令对面的女人更加愤怒。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[苏珊娜] :color[#fff] <p>……非常抱歉，尼梅兰姐姐。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[苏珊娜] :color[#fff] <p>因为海水倒灌，那个基地的情报已经完全无法回收……</p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这一次，尼梅兰已经拒绝回复。但苏珊娜不敢抬头看……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不能让时间停留在这一刻！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>苏珊娜焦急地检索着自己虚识图景里的信息。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两份个人档案，被迅速打开。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但愿这能将功折过！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>■档案■ UO83520530300147解码中……</p>
+
+:se[] /audio/se/AVG_21Winter_Error.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #DC143C">Error！！！</span></p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>■档案■ UO34678231305238解码中……</p>
+
+:se[] /audio/se/AVG_21Winter_Error.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #DC143C">Error！！！</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:se[] /audio/se/AVG_Shield_Startup.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“蜂针”系统链接中……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_Error.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>系统故障，无法链接。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>是否重启？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_securitybureau.png
+
+:audio[] /audio/bgm/GF_22W_BGM_1.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着加密平层故障提示，众涅托回到了真正的监控室。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一道通讯响了起来，苏珊娜几乎下意识就按下了接通。</p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">……只是系统故障，别紧张。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>温柔亲切的声音传入苏珊娜的耳朵里，如同撒旦的低语。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[苏珊娜] :color[#fff] <p>对……对不起，安洁莉娅的档案和海底基地的相关资料我将稍后整理给您。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">辛苦了。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[苏珊娜] :color[#fff] <p>应该……应该的。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">安洁莉娅的档案单独拿出来，加上忤逆小队的资料，一同转换成非加密文档，润色下用词然后发出去。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[苏珊娜] :color[#fff] <p>请问是发给“部长”还是发给阿佛——</p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">奥尔加。</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰轻轻喊了一个名字，房间内另一位涅托默默走出阴影。</p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Wall.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几乎不需要任何其他指令，她迅速上前熟练地扭断了苏珊娜的脖子。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>苏珊娜的声音被猛地掐断，被打断的方式十分简单而又粗暴。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只是毫无预兆地被人物理掐断了发声系统而已。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>整个过程，苏珊娜没有一丝一毫的反抗。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>或者说，她十分明白挣扎是没有意义的。</p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">不要提……那个地方。</span></p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>苏珊娜倒在地上，变成一具尸骸。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被称作“奥尔加”的涅托恭敬地接过了死去涅托的通讯器。</p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">……你叫什么？</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>我叫奥尔加，尼梅兰姐姐。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">我只是随口一说，那是俄国人的名字。</span></p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>尼梅兰姐姐，从这一刻起，我就叫奥尔加。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰笑了笑，似乎很欣赏对方的识时务。</p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">跟“北极熊”那边知会一声，我们需要安排安洁前往柏林。</span></p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>收到。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰挂断了通讯。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>房间里原本一共有四位涅托，如今只剩下三位。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>犹豫了半天后，其中一位还站立着的涅托转向奥尔加。</p>
+
+:sprites[/0/] :remote[] :narrator[白涅托] :color[#fff] <p>……之前一直都是苏珊娜在联络“北极熊”，我们去哪里找她负责的东西？</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>把她的记忆模块拆出来。</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>……要制造一个苏珊娜也很费劲的，不送回……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她顿了一下，话到嘴边又硬生生吞了回去。</p>
+
+:sprites[/0/] :remote[] :narrator[白涅托] :color[#fff] <p>不送回去吗？</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>……任务没结束的时候都别想着能回去。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>以你我的价值，送回去的风险可比就地掩埋大多了。</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>……那权限怎么办？苏珊娜的权限比我们都高。</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>蜂针系统的权限和规则只有尼梅兰姐姐可以修改。要不要发通讯过去问一下？</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>……</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>永远不要向她提问。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>解决完对应的任务，就自然会拥有相应的权限。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>没有提及的事情别瞎揣测。</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>可是……</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>你最好相信我。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一时之间室内恢复了沉默。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奥尔加熟练地处理完苏珊娜的尸体，监控室里干净得仿佛刚刚装修完。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这下苏珊娜再也没有存在过的痕迹了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_bar.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>新苏联 圣彼得堡 某酒吧</p>
+
+:audio[] /audio/bgm/GF_21winter_avg_nightbar.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一名喝得酩酊大醉的男子伏倒在酒吧一角，这对血液里流淌着伏特加的民族来说，是司空见惯的事情。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他敲了敲座位边上那枚坏掉的服务铃。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>有一下没一下地戏弄着那除了亮灯外几乎毫无用处的按钮，相比起其他醉汉，这一位甚至算得上是礼貌。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没过多久，酒保端着一杯特调拍了拍他的肩膀。</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[/0/] :remote[] :narrator[酒保] :color[#fff] <p>先生，有人为您点的德国玛丽。</p>
+
+:sprites[/0/] :remote[] :narrator[酒醉男子] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>男子睁开了布满血丝的眼睛，发出一声嗤笑。</p>
+
+:sprites[/0/] :remote[] :narrator[酒醉男子] :color[#fff] <p>柏林的玛丽还是不莱梅的玛丽啊？</p>
+
+:sprites[/0/] :remote[] :narrator[酒保] :color[#fff] <p>……这一杯是使用不莱梅进口的原装基酒特调而成。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这句话似乎唤醒了男子的某处神经，他酡红的双颊抖动着，一声粗口连酒吧里喧嚣的音乐声都盖不住。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[酒醉男子] :color[#fff] <p>老子只喝柏林的玛丽！你们这垃圾店，什么东西！</p>
+
+:se[] /audio/se/AVG_21Winter_OperatingDisc_Drop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他显得非常生气，直接把酒保手里的盘子往地上摔。</p>
+
+:sprites[/0/] :remote[] :narrator[酒醉男子] :color[#fff] <p>柏林的玛丽才是最正宗的玛丽！</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>酒保拼命压抑着怒气，但出于职业操守只能始终保持着微笑。</p>
+
+:sprites[/0/] :remote[] :narrator[酒保] :color[#fff] <p>先生，我们这里的基酒一直是不莱梅原瓶进口的，您可能是在别处喝到了其他的德国玛丽。</p>
+
+:sprites[/0/] :remote[] :narrator[酒保] :color[#fff] <p>要不要试试我们的本季新品呢？这是最近的招牌，很多客人点单的。</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>酒醉男子一把推开酒保，踉踉跄跄地往外头走。</p>
+
+:se[] /audio/se/AVG_tableware.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>酒保不敢说什么，蹲下身体开始清理破碎的玻璃。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>酒吧里迅速恢复了热闹，一位女士靠近默默收拾的酒保，几乎贴着他的耳朵说道。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[女士] :color[#fff] <p>他的账单我已经结了，祝你今晚好运。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_securitybureau.png
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个小时后，帕拉蒂斯莫斯科基地里掀起了一阵不小的动荡。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[白涅托] :color[#fff] <p>……糟了，安洁没有按照约定前往柏林……她去了不莱梅！</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>现在立刻准备加密通讯。</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>我们向她求助？可你不是说不要问尼梅兰姐姐任何问题？</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>这太意外了，为什么飞机安排的是不莱梅……</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>北极熊不可能搞错地点吧？这太低级了……</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>……意外不是最可怕的事情。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>失误才是。</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>但这种级别的犯错，绝对不会被原谅！</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>……你安静点！</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>这种突发情况今年没有一千也有八百。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>很多时候所谓的意外，其实是机会。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>我们不会因为这种事情被迁怒的。</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>那为什么苏珊娜只因为漏了一段情报就死了？她比我们犯的错还小！</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>我不认为是暴露……那里导致的。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>你错了。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>她影响了父亲大人的计划。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>凡是影响父亲大人计划的姐妹，都是有罪的。</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>……你听过那个传闻吗？</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>什么？</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>尼梅兰姐姐是被赶出来的……她不受父亲大人宠爱。</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>所以她不能失误，所以她要求我们也不能失误。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>……</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>如果我是你，就会闭紧自己的耳朵和嘴巴。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>好不至于犯下如此低级的错误。</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>什么意思？</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>你知道蜂针系统的含义是什么吗？</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>——无孔不入。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>它不仅针对别人，也针对我们自己。</p>
+
+:sprites[NytoWhite/0/同时置暗,position] :remote[] :narrator[白涅托] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这将是她听到的最后一句话。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>无孔不入的监视，当然包括涅托自己。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>多重加密的平层里，奥尔加时刻确认着信号的畅通。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是一场由她负责记录的三人会议，但她没有开口的资格。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>经过漫长的沉默，其中一位终于启动了话头。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[NPC-Morridow/4/通讯框] :remote[NPC-Morridow/4] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">是你在向我求助，尼梅兰姐姐。</span></p>
+
+:sprites[NPC-Morridow/4/通讯框|NPC-Nemhran/0/通讯框] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">请你理解一下父亲大人的安排，我只是在分派任务，10954号。</span></p>
+
+:sprites[NPC-Morridow/4/通讯框|NPC-Nemhran/0/通讯框] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">现在已经没有10954号了，只有默莉朵。</span></p>
+
+:sprites[NPC-Morridow/3/通讯框|NPC-Nemhran/0/通讯框] :remote[NPC-Morridow/3|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">哦对了，顺便提醒一下，10876号的逃离，你最好想一套合理的说辞给父亲大人。</span></p>
+
+:sprites[NPC-Morridow/3/|NPC-Nemhran/0/通讯框] :remote[NPC-Morridow/3|NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">……如果没有记错的话，她是在你的眼皮底下跑掉的。</span></p>
+
+:sprites[NPC-Morridow/4/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">你有证据吗？</span></p>
+
+:sprites[NPC-Morridow/4/|NPC-Nemhran/0/通讯框] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[NPC-Morridow/4/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">尼梅兰姐姐，你的“蜂针”系统该迭代了。</span></p>
+
+:sprites[NPC-Morridow/4/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">销毁那点资料也就花了不到十个小时。</span></p>
+
+:sprites[NPC-Morridow/4/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">也许在莫斯科你说了算，但柏林和不莱梅是我的地盘。</span></p>
+
+:sprites[NPC-Morridow/4/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">就算目的地没有变化，你的手也插不进来。</span></p>
+
+:sprites[NPC-Morridow/4/|NPC-Nemhran/0/通讯框] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">根据数据来看，她远比你完美。</span></p>
+
+:sprites[NPC-Morridow/4/|NPC-Nemhran/0/通讯框] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">我们沟通简单点，做个交易吧。</span></p>
+
+:sprites[NPC-Morridow/3/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/3|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">说说看。</span></p>
+
+:sprites[NPC-Morridow/3/|NPC-Nemhran/0/通讯框] :remote[NPC-Morridow/3|NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">任务本来就该如期完成，这是父亲大人的期许。</span></p>
+
+:sprites[NPC-Morridow/3/|NPC-Nemhran/0/通讯框] :remote[NPC-Morridow/3|NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">你坐在这里无非是想要讨价还价，如果你的用词能更加稳妥一点的话，我想你的要求会更容易达成。</span></p>
+
+:sprites[NPC-Morridow/3/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/3|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">我要的东西，你不是已经很清楚了吗？</span></p>
+
+:sprites[NPC-Morridow/3/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/3|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">她的下落，换安洁的任务。</span></p>
+
+:sprites[NPC-Morridow/3/|NPC-Nemhran/0/通讯框] :remote[NPC-Morridow/3|NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">还有伊阿索之匣。</span></p>
+
+:sprites[NPC-Morridow/3/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/3|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">她值得吗？</span></p>
+
+:sprites[NPC-Morridow/3/|NPC-Nemhran/0/通讯框] :remote[NPC-Morridow/3|NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">这个问题不该问我，应该问你。</span></p>
+
+:sprites[NPC-Morridow/4/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[NPC-Morridow/4/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">玛赫莲姐姐要是知道她在我心里的地位，应该会很开心的。</span></p>
+
+:sprites[NPC-Morridow/4/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">恭喜，这笔交易你更划算。</span></p>
+
+:sprites[NPC-Morridow/4/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">那么作为前辈，在结束这场会议之前的最后一句忠告，会是什么呢？</span></p>
+
+:sprites[NPC-Morridow/4/|NPC-Nemhran/0/通讯框] :remote[NPC-Morridow/4|NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">只要你还用这张脸，就别说这张脸不该说的话。</span></p>
+
+:sprites[NPC-Morridow/3/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/3|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">放心，我这是出于对你的信任，才敢稍微展示一点真实哦。</span></p>
+
+:sprites[NPC-Morridow/3/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/3|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">而且保密和泄密，不都是你的擅长？</span></p>
+
+:sprites[NPC-Morridow/3/通讯框|NPC-Nemhran/0/] :remote[NPC-Morridow/3|NPC-Nemhran/0] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">为了跟你联系，我甚至需要提前做整整一周的准备。</span></p>
+
+:sprites[NPC-Morridow/4/通讯框] :remote[NPC-Morridow/4] :narrator[默莉朵] :color[#fff] <p><span style="color: #00CCFF">这样备受父亲大人“信任”的你怎么会让人失望呢？</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着那甜美如砂糖的笑声结束，默莉朵的通讯总算从这个加密平层消失了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_securitybureau.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奥尔加做完数据记录，在封装之前小心翼翼地看了眼尼梅兰的眼色。</p>
+
+:classes[!fade-in] :sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>■档案■ ASD698746327127648……</p>
+
+:classes[!fade-in] :sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>■档案■ PACC67592352129875……</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>■档案■ ROTT46532528123234等三份关联文档已经整理完毕发送给您。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>底层备份也一直保留着。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>刚才的记录我已经拆成了两份，默莉朵姐姐的部分收录在她的档案里。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>不必。你见到什么，都要如实保留——全部保留。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>无论是哪次对话，无论我在不在场。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>我的任何一句话，也都需要被记录。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>……对不起，我自作聪明了。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>如果她像你一样能意识到这点，那么就没有这些事情了。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>10876的失踪，除了她根本无人在意。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>……是，尽管10876已经很接近，但您才是最完美的。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>我当然不是完美的那一个。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>没有人会是完美的那一个。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_institute.png
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>与此同时，格雷生物科技研究所里，躺在休息舱中的女人睁开眼睛。</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一旁的格雷将休息舱外面的透明罩打开。</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[格雷] :color[#fff] <p>老师。</p>
+
+:sprites[NPC-MrsGray/0/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>跟我预想的完全一样，那女人同意了。</p>
+
+:sprites[NPC-MrsGray/0/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>现在父亲大人最看重的任务，都在我们手里。</p>
+
+:sprites[NPC-MrsGray/0/|NPC-Morridow/4/position] :remote[] :narrator[默莉朵] :color[#fff] <p>格雷，这是一次很好的机会，不管是对我，还是对你。</p>
+
+:sprites[NPC-MrsGray/0/|NPC-Morridow/4/position] :remote[] :narrator[格雷] :color[#fff] <p>所有的前期工作都已经准备完毕。</p>
+
+:sprites[NPC-MrsGray/0/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>你是最让我放心的人，所以她的联络方法，我也只交给你。</p>
+
+:sprites[NPC-MrsGray/0/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>假如有万一，这边的事情就必须由你临时负起责任。</p>
+
+:sprites[NPC-MrsGray/1/|NPC-Morridow/3/position] :remote[] :narrator[格雷] :color[#fff] <p>希望永远不必由我联络她。</p>
+
+:sprites[NPC-MrsGray/1/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>联络她是一柄双刃剑，这是万不得已的时候才能启动的方案。</p>
+
+:sprites[NPC-MrsGray/1/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>几乎没有人敢讨论她，也没有人了解她。</p>
+
+:sprites[NPC-MrsGray/2/|NPC-Morridow/3/position] :remote[] :narrator[格雷] :color[#fff] <p>她在父亲心中地位竟然如此之高……</p>
+
+:sprites[NPC-MrsGray/2/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>并不，父亲大人很讨厌她。</p>
+
+:sprites[NPC-MrsGray/2/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>这一点我十分确定，正如传闻中那样，她的确是被放逐到莫斯科的。</p>
+
+:sprites[NPC-MrsGray/2/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>虽然有任务的安排，但也有父亲大人本人的意愿。</p>
+
+:sprites[NPC-MrsGray/3/|NPC-Morridow/3/position] :remote[] :narrator[格雷] :color[#fff] <p>可她握有我们都必须依赖的东西——蜂针系统。</p>
+
+:sprites[NPC-MrsGray/3/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>这就是最反常的一点。</p>
+
+:sprites[NPC-MrsGray/3/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>每位姐妹都有自己的个性，当然就有自己的优点和缺点。</p>
+
+:sprites[NPC-MrsGray/3/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>但你很难察觉她的性格，她有情绪，但没有……欲望。</p>
+
+:sprites[NPC-MrsGray/2/|NPC-Morridow/3/position] :remote[] :narrator[格雷] :color[#fff] <p>您的意思是——比起涅托，她更像一个工具？</p>
+
+:sprites[NPC-MrsGray/2/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>……你的形容很贴切。</p>
+
+:sprites[NPC-MrsGray/2/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>但这就是她不可能被重视的原因。</p>
+
+:sprites[NPC-MrsGray/2/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>我们需要聪慧、勇气、忠诚和奉献的心。</p>
+
+:sprites[NPC-MrsGray/2/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>唯独不需要的，就是理智。</p>
+
+:sprites[NPC-MrsGray/1/|NPC-Morridow/3/position] :remote[] :narrator[格雷] :color[#fff] <p>她是异类。</p>
+
+:sprites[NPC-MrsGray/1/|NPC-Morridow/3/position] :remote[] :narrator[默莉朵] :color[#fff] <p>应该这么说——她是唯一被允许存在的，异类。</p>
+
+:sprites[NPC-MrsGray/1/|NPC-Morridow/3/position] :remote[] :narrator[格雷] :color[#fff] <p>……我明白了。</p>
+
+:sprites[NPC-Morridow/4/position] :remote[] :narrator[默莉朵] :color[#fff] <p>打点起精神吧，我要去不莱梅迎接我们的礼物了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威尔赫河道坠机事件 一周后</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_newstitle.png
+
+:se[] /audio/se/AVG_20_Winter_TVnews_Start.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>民主德国广播电视台本周回顾——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不莱梅市内一架型号为JU-094的容克运输机脱离了预定航道，于一周前在威尔赫河道下游坠毁，无民众受伤……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>其他具体信息等待官方进一步通报。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_beeneedle_3.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>■档案■ PACC76589264100147解码中……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_beeneedle_16.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>■档案■ PACC35426159108760解码中……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_bar.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:se[] /audio/se/AVG_PPT_Switch.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>监控器里，渐渐传来清晰的画面——嘈杂的背景中，一个女人被推进了某间酒吧。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而这个酒吧里，没有一个是真正的客人。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>区别只在于是斯塔西、私人武装亦或是其他势力。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_bar_griffin.png
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[爵士] :color[#fff] <p>我们不是敌人，安洁莉娅。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[爵士] :color[#fff] <p>正相反……我们是最紧密的战友。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>跟你？呵……这倒是未必吧。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>一个手比我还脏的人，也能跟我大谈特谈“世界的美好”了？</p>
+
+:sprites[/0/] :remote[] :narrator[爵士] :color[#fff] <p>我们有一个共同的目标，安洁。</p>
+
+:sprites[/0/] :remote[] :narrator[爵士] :color[#fff] <p>我知道你不会反对这一点……也许我们的方式会有些出入。</p>
+
+:sprites[/0/] :remote[] :narrator[爵士] :color[#fff] <p>但我们的理想是一致的——为了罗克萨特。</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>命运共同体……这套说辞我都听厌了。</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>去糊弄你家的小辈还可以，对我？省省吧。</p>
+
+:sprites[/0/] :remote[] :narrator[爵士] :color[#fff] <p>你就从来没想过，泽林斯基和米哈伊尔为什么让你来德国吗？</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:classes[fade-in !blank] :sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>数据确认无误。</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奥尔加熟练地进行加密封存。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯对面的人似乎等了很久，几乎产生了一丝不耐烦。</p>
+
+:sprites[NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">我的耐心很好，但再好也有限度。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[奥尔加] :color[#fff] <p>十分抱歉，这边已经在整理您要的资料。</p>
+
+:sprites[NytoWhite/0/position|NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[奥尔加] :color[#fff] <p>我对您是很尊敬的。只是这边的信息有很严格的保密流程，解压还需要一点时间，抱歉让您久等了。</p>
+
+:sprites[NytoWhite/0/position|NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">我不是来替之前的失误为老师辩白的，而是为了任务。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">安洁莉娅的任务我们虽然经历了一点曲折，但并未失败。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">只是老师已经失联，于情于理，我认为尼梅兰姐姐应该见我。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">而你，没资格跟我对话。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[奥尔加] :color[#fff] <p>格雷姐姐，以我的身份无法回应您的期待，真是十分抱歉。</p>
+
+:sprites[NytoWhite/0/position|NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[奥尔加] :color[#fff] <p>但我想解释的是——每个使用蜂针系统的人都会被记录，您在这里吩咐我的事情，稍后一点尼梅兰姐姐也是会了解到的。</p>
+
+:sprites[NytoWhite/0/position|NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[NytoWhite/0/position|NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">联络父亲大人，对我们来说是一件很简单的事情。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[奥尔加] :color[#fff] <p>格雷姐姐……虽然我没资格跟您提建议。</p>
+
+:sprites[NytoWhite/0/position|NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[奥尔加] :color[#fff] <p>但如果您打算那样做，就不会愿意在这里浪费等待的时间。</p>
+
+:sprites[NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">你最好不会因此而感到后悔。</span></p>
+
+:sprites[NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">上面的动荡已经辐射到底下了，事情正在往不可控的方向发展。</span></p>
+
+:sprites[NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">尼梅兰姐姐，我们需要支援。</span></p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奥尔加没有出声，报之以回应的是无情的机器转动声响。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这不是她可以回答的问题，她没有资格回复。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷继续开口。</p>
+
+:sprites[NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">“烟花”尚未绽放，但我们的牌快要出完。</span></p>
+
+:sprites[NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">如果在那之前暴露了不该暴露的，这个结果不仅仅是我们，应该说没有人可以承担的了。</span></p>
+
+:sprites[NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">我们已经回收了安洁，伊阿索之匣也如期进行。</span></p>
+
+:sprites[NPC-MrsGray/3/通讯框] :remote[NPC-MrsGray/3] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">但约定好的合作很多出现了问题，有人的立场出现了变数。</span></p>
+
+:sprites[NPC-MrsGray/5/通讯框] :remote[NPC-MrsGray/5] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">这些东西不是我的权限可以做主的。</span></p>
+
+:sprites[NPC-MrsGray/5/通讯框] :remote[NPC-MrsGray/5] :narrator[格雷] :color[#fff] <p><span style="color: #00CCFF">我要说的话到此为止。</span></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>话音刚落，通讯立刻被挂断。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷用这种方式强烈地表达着她的不满。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_institute.png
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷从休眠舱里出来，脸色十分难看。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一旁守候的缇忍不住扶了扶她的肩膀。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[NPC-grig/2/] :remote[] :narrator[缇] :color[#fff] <p>需要一杯咖啡吗？</p>
+
+:sprites[NPC-grig/2/|NPC-MrsGray/3/] :remote[] :narrator[格雷] :color[#fff] <p>我们可能需要开始考虑善后的事情了。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/3/] :remote[] :narrator[缇] :color[#fff] <p>为什么？我们并未失败。</p>
+
+:sprites[NPC-grig/2/|NPC-MrsGray/3/] :remote[] :narrator[格雷] :color[#fff] <p>后续计划必须提前，而在那之前，我们最好能救回老师。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/3/] :remote[] :narrator[缇] :color[#fff] <p>……我不理解。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>你是不是认为我很天真？</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>看起来我的生存之道似乎不在父亲，而在老师。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[缇] :color[#fff] <p>你总有你的道理，但是这一次，你明明可以替代她。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>不是的，缇，我不可能替代她。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>单论数据，你、我或者布拉梅德，甚至娜希斯的数据都在她之上。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>但她才是柏林行动的总指挥。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[缇] :color[#fff] <p>她只会使用无聊的手段。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>你看问题太片面了，我们都是各自批号里数值最高的异构体，但老师不是。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>她那条批次里最完美的一个，已经被她解决掉了。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[缇] :color[#fff] <p>……“玛赫莲”？</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>能在父亲眼皮底下动手的涅托，你觉得她会没有能力？</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[缇] :color[#fff] <p>这不过是证明父亲宠她。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>不，是证明她有能力让父亲大人纵容她。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>而我们这次任务其实失败了，因为我们的任务是妮莫金。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>现在如果她不在，我们回去很难有好下场。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>这件事我们无法解决，但她或许可以。</p>
+
+:sprites[NPC-grig/1/|NPC-MrsGray/1/] :remote[] :narrator[缇] :color[#fff] <p>……就算很不情愿，我也会接受你的想法。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>……抱歉，希望我不会让你失望。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>只要我活着，我会保证你活着。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>加密平层里，奥尔加将格雷提交的数据分门别类整理好，并提交给通讯对面的人。</p>
+
+:audio[] /audio/bgm/GF_21summer_intro_DemonVariation.m4a
+
+:classes[!fade-in] :sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰蹙着眉，漫不经心地浏览了一遍，随即轻轻地开口。</p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">我希望某些人已经理解我的意思了。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>……是的，尼梅兰姐姐。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>您的意思，我已经准确无误地传达给了格雷姐姐。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>自以为是的特工会将错误的信息传达给那个苏联人。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>他们最终会朝着监狱的方向前进……如果那个苏联人没有那么蠢的话。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">我需要这位新人蠢得恰到好处，而不是彻底的白痴……人类总是会盲信自己推理的结果。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">而非别人摆在他们面前的答案……如果真正的生产线暴露，你们就都不用回来了。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>是……另外，潘多拉的数据和妮莫金新的数据都已经全部完成回传。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>潘多拉的底层加密等级很高，依然无法拆开解读……我不明白为什么要留下她。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">她的真实来意，“父亲”非常清楚……但这正中父亲下怀。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">现在正是要跟“那一边”沟通的时机，而潘多拉——或是她背后的人，都已经表达了足够的“诚意”。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">为了与父亲谈话，她的背景呈上了足够的代价。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>是……我明白了。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">做到这地步就已经足够了。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">接下来，可以返程了。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>是。</p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰顿了顿，忽然语调变得比原本还要更轻了许多。</p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">奥尔加，你觉得默莉朵还会回来吗？</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>……对不起，尼梅兰姐姐。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>但我无法揣测默莉朵姐姐的想法。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>……她的任务失败是既定的事实，但我并不清楚，您，还有……父亲大人会如何看待。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">我喜欢聪明人，但也不讨厌蠢货。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">唯独喜欢装作聪明的蠢货，叫人觉得反胃又作呕。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>……</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">你觉得默莉朵是哪一种？奥尔加？</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>对不起，尼梅兰姐姐。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">……说出来，不用害怕。</span></p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>……我不敢议论姐姐们是否聪明，但我可以确信，尼梅兰姐姐是独一无二的。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>默莉朵姐姐，布拉梅德姐姐，她们所做的一切都是为了得到父亲大人的关注。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>而您是父亲大人的臂膀。</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/] :remote[NPC-Nemhran/0] :narrator[奥尔加] :color[#fff] <p>人类可以更替宠物，但左膀右臂皆是唯一。</p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">……臂膀……有点意思的比喻。</span></p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">不过奥尔加，你说错了。</span></p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">人类断了臂膀，也可以替换义肢，这种东西早就束缚不了他们。</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯断开。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

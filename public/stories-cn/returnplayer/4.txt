@@ -1,0 +1,58 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"M4A1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4a1/pic_M4A1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/m4a1/M4A1_T.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Persica\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-persica/pic_NPC-Persica.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-persica/pic_NPC-Persica_J.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15/pic_AR15.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ar15/AR15_T.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SOPII\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sopii/pic_M4 SOPMOD II.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/sopii/SOPII_T.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-8\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-8/BOSS-8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m16/M16A1_T.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/作战室avg.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/bgm/BGM_Boss.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>呼叫帕斯卡，行动顺利，AR小组已抵达3号安全屋。</p>
+
+:sprites[NPC-Persica/0/通讯框|M4A1/0/] :remote[NPC-Persica/0] :narrator[帕斯卡] :color[#fff] <p>呜喔！莱柯的东西，能查到吗？</p>
+
+:sprites[NPC-Persica/0/|M4A1/0/] :remote[NPC-Persica/0] :narrator[M4A1] :color[#fff] <p>已经用探针启动了接口，但是这个操作系统太陈旧……</p>
+
+:sprites[NPC-Persica/0/|M4A1/0/] :remote[NPC-Persica/0] :narrator[M4A1] :color[#fff] <p>验证结构无法破解，需要密码才能尽快启动。</p>
+
+:sprites[NPC-Persica/0/|M4A1/0/] :remote[NPC-Persica/0] :narrator[帕斯卡] :color[#fff] <p>唔……“90WISHROCK”，再加个“X”，全大写，试试这个。</p>
+
+:sprites[NPC-Persica/0/|M4A1/0/] :remote[NPC-Persica/0] :narrator[M4A1] :color[#fff] <p>……验证成功，正在浏览数据库。</p>
+
+:sprites[NPC-Persica/2/|M4A1/0/] :remote[NPC-Persica/2] :narrator[帕斯卡] :color[#fff] <p>好！里面的东西，都拷贝到记忆体，带回来。</p>
+
+:classes[blank] :sprites[NPC-Persica/2/|M4A1/0/] :remote[NPC-Persica/2] :narrator[M4A1] :color[#fff] <p>了解，开始拷贝数据，暂时关闭通讯。</p>
+
+:classes[fade-in !blank] :sprites[AR15/0/] :remote[] :narrator[AR15] :color[#fff] <p>……于是，我们在铁血地盘用铁血的数据库，找一些铁血都不知道的情报？</p>
+
+:classes[!fade-in] :sprites[SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>哈哈♪不觉得很有趣吗？</p>
+
+:classes[!fade-in] :sprites[SOPII/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>感觉就像在寻宝一样！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>是啊，多谢你们，宝藏终于得手了。</p>
+
+:audio[] /audio/bgm/BGM_Boss.m4a
+
+:sprites[BOSS-8/0/通讯框] :remote[BOSS-8/0] :narrator[代理人] :color[#fff] <p>铁血工造，“代理人”，恭候你们的到来。</p>
+
+:sprites[M16/3/|BOSS-8/0/] :remote[BOSS-8/0] :narrator[M16A1] :color[#fff] <p>……代理人？！</p>
+
+:sprites[M16/3/|BOSS-8/0/] :remote[BOSS-8/0] :narrator[M16A1] :color[#fff] <p>铁血的高层人形……怎么会出现在这里！</p>
+
+:sprites[M16/3/|BOSS-8/0/] :remote[BOSS-8/0] :narrator[代理人] :color[#fff] <p>这个安全屋里，有“主人”想要的东西。</p>
+
+:sprites[M16/3/|BOSS-8/0/] :remote[BOSS-8/0] :narrator[代理人] :color[#fff] <p>可惜因为是旧时代的系统，我们也无法破解。</p>
+
+:sprites[SOPII/3/|BOSS-8/0/] :remote[BOSS-8/0] :narrator[M4 SOPMOD II] :color[#fff] <p>所以……我们正好帮了大忙，是吗？</p>
+
+:sprites[BOSS-8/0/通讯框] :remote[BOSS-8/0] :narrator[代理人] :color[#fff] <p>主人说你们会出现，她说过你们一定会来到这里。</p>
+
+:sprites[BOSS-8/0/通讯框] :remote[BOSS-8/0] :narrator[代理人] :color[#fff] <p>只要抓到你们、肢解你们、抽出你们的记忆体，主脑就会得到“答案”。</p>
+
+:sprites[AR15/2/] :remote[] :narrator[AR15] :color[#fff] <p>侦测到大量铁血信号，这家伙……它要来真的了！</p>
+
+:sprites[M4A1/3/] :remote[] :narrator[M4A1] :color[#fff] <p>拷贝还在进行中，只能坚持到它完成了。</p>
+
+:sprites[M4A1/3/] :remote[] :narrator[M4A1] :color[#fff] <p>各位，准备防御作战！</p>

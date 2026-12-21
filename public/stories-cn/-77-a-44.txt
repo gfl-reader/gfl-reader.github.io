@@ -1,0 +1,476 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-William\", \"sprites\": [{\"name\": \"18\", \"url\": \"/images/npc-william/NPC-William_19.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"15\", \"url\": \"/images/npc-william/NPC-William_16.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"17\", \"url\": \"/images/npc-william/NPC-William_18.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"19\", \"url\": \"/images/npc-william/NPC-William_20.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"20\", \"url\": \"/images/npc-william/NPC-William_21.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-kalin/版娘.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-kalin/版娘-1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4a1mod/pic_M4A1Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/ro635mod/pic_RO635Mod_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1BOSS\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-ange/NPC-Ange.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kyruger\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-kyruger/pic_NPC-Kyruger.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Griffin\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-griffin/NPC-Griffin(1).png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/202509_lunasia.png\", \"/images/background/202509_inside_a.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/202509_lunasia2.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_ev2408_DanceWithDeath.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/images/background/cg.2-6.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Lunasia_Born.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Dismember.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202509_inside_a.png
+
+:se[] /audio/se/AVG_Lunasia_Born.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>光芒收束，那些飞舞的蓝色蝴蝶尽数敛入全新的躯体。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“露尼西亚”静静地阖上双眼，而她身周，所有白涅托都已回归沉寂。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[NPC-William/18/] :remote[] :narrator[威廉] :color[#fff] <p>不……不可能……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他脸上的狂热与嘲弄凝固成了纯粹的错愕，他踉跄地后退，撞在了身后的主控台上。</p>
+
+:sprites[NPC-William/18/] :remote[] :narrator[威廉] :color[#fff] <p>姐姐……我的姐姐……</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官迈开沉重的步伐，军靴踏在地板上的声音，每一下都像是敲在威廉崩溃的神经上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他的脸上没有任何表情，那是一种比愤怒更可怕的平静。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-William/15/] :remote[] :narrator[威廉] :color[#fff] <p><span style="font-size: 1.0em">站住！你这只臭虫……别过来！</span></p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉歇斯底里地尖叫着，用他仅剩的手臂抄起一截断裂的金属管，毫无章法地挥了过来。</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官甚至没有闪避，任由管道砸在肩上，纹丝不动。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下一秒，指挥官反手便用枪托狠狠砸在威廉的手腕上。</p>
+
+:audio[] /audio/bgm/BGM_ev2408_DanceWithDeath.m4a
+
+:se[] /audio/se/AVG_Dismember.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔嚓！</p>
+
+:sprites[NPC-William/18/shake] :remote[] :narrator[威廉] :color[#fff] <p><span style="font-size: 1.0em">呃啊！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>骨骼碎裂的脆响中，威廉发出一声悲鸣，金属管道脱手飞出。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官顺势丢开手枪，抓住威廉的衣领，一记凶狠的右勾拳结结实实地打了上去。</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官没有停手，揪着威廉的头发，把他的脸狠狠地撞向一旁的显示屏幕。</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>屏幕应声碎裂，玻璃碴混着血迹四处飞溅。</p>
+
+:sprites[NPC-William/18/shake] :remote[] :narrator[威廉] :color[#fff] <p>为什么……咳……</p>
+
+:sprites[NPC-William/18/shake] :remote[] :narrator[威廉] :color[#fff] <p>为什么……你这样的人……</p>
+
+:sprites[NPC-William/18/shake] :remote[] :narrator[威廉] :color[#fff] <p>能做到这种地步……！</p>
+
+:sprites[NPC-William/18/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官没有做出任何回答，反扭威廉的手臂将他压倒在地，然后挥起了拳头。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>因为那些被你利用和抛弃的人。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>因为那些被玷污的理想和被践踏的心血。</p>
+
+:se[] /audio/se/AVG_Combat_Hits.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>血肉模糊的闷响在空旷的实验室里不断回荡，威廉的咒骂逐渐变成了微弱的哀嚎。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官大口地喘着粗气，胸口剧烈地起伏，缓缓站起身，捡起了地上的手枪。</p>
+
+:sprites[NPC-William/18/shake] :remote[] :narrator[威廉] :color[#fff] <p>咕……咳……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在指挥官的面前，威廉艰难地站起，他的牙齿被鲜血染红，看向指挥官的眼中充满了憎恨与怨愤。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……这次，你逃不掉了。</p>
+
+:sprites[NPC-William/17/] :remote[] :narrator[威廉] :color[#fff] <p>呵……呵呵呵……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉啐了一口，脸上是张狂的笑意。</p>
+
+:sprites[NPC-William/17/] :remote[] :narrator[威廉] :color[#fff] <p>逃？</p>
+
+:sprites[NPC-William/17/] :remote[] :narrator[威廉] :color[#fff] <p>哪有落幕的时候，主角不在舞台上的戏剧？</p>
+
+:sprites[NPC-William/17/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>清脆的机簧声响起，子弹上膛。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉残破的喉咙里发出“嗬嗬”的声音，眼中倒映出指挥官黑洞洞的枪口。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——面对空洞，黑暗，深邃的枪口，以及指挥官那决然的面孔，巴拉德真正意识到了。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他就要死了。</p>
+
+:classes[!fade-in] :sprites[NPC-William/19/shake] :remote[] :narrator[威廉] :color[#fff] <p>……混账，混账，混账……</p>
+
+:classes[!fade-in] :sprites[NPC-William/19/shake] :remote[] :narrator[威廉] :color[#fff] <p>为什么我……为什么我会……</p>
+
+:classes[!fade-in] :sprites[NPC-William/19/shake] :remote[] :narrator[威廉] :color[#fff] <p>会被你这种小人物！虫子！垃圾！逼到这种地步啊！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——嗅着火油，鲜血，硝烟的气味，看着巴拉德那因痛苦而扭曲的面孔，指挥官想起了很多事情。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>都要结束了。</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>指挥官！</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>指挥官。</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[AR15] :color[#fff] <p>指挥官。</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMODII] :color[#fff] <p>指挥官~！！</p>
+
+:sprites[RO635Mod/5/] :remote[] :narrator[RO635] :color[#fff] <p>……指挥官。</p>
+
+:sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>干得不赖，指挥官。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……做得好。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恍惚中，指挥官的视觉又一次回到了眼前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>持枪的手不知何时，手心已浸透了汗水，然而，却从未如此之稳。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[NPC-William/20/] :remote[] :narrator[威廉] :color[#fff] <p>混……混账……住……住手……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>您只需要清理小范围的铁血就好了哦！</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>……我们的目标，是更新世界的锋芒。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>…………</p>
+
+:sprites[NPC-Griffin/1/] :remote[] :narrator[爵士] :color[#fff] <p>狐狸和刺猬，你想做哪一个？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>………………</p>
+
+:sprites[/0/] :remote[] :narrator[？？？？] :color[#fff] <p>……往前走，别回头。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>………………………………………………………………</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[NPC-William/20/shake] :remote[] :narrator[威廉] :color[#fff] <p>……我…………怎么…………会…………</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……再见了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>“威廉”</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202509_inside_a.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>最后一发枪声炸响，子弹贯穿了威廉的额头，将他最后残存的意识彻底抹除。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官缓步上前，蹲下身，确认倒在地上的尸体已经彻底失去了呼吸。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉，死了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202509_inside_a.png
+
+:audio[] /audio/bgm/BGM_ev2412_tranquility.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>满足了吗？指挥官。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>清冷而熟悉的声音在身后响起，新生的丹德莱正静静地看着他。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202509_lunasia.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……我追求的，从来不是杀死某一个人的快感。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我杀他并不是为了泄愤，而是为了……更正确的目标。</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>是吗。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官转身看向了“丹德莱”。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在刚刚进入这房间的时候，眼前这个人，还是挡在自己和威廉之间最后的障碍。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而现在，不需要任何确认，指挥官轻易便能看出，她已经成为了自己的同伴。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>甚至于……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/cg.2-6.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>是你吗？指挥官？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202509_lunasia.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>或许是一切尘埃落定的实感令自己的身心都放松了下来，那一瞬间，在那张熟悉的脸上，指挥官仿佛看到了过去的影子与现实的重叠。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下意识地，指挥官抬起了没有握枪的那只手，摸了摸自己没有压住的嘴角。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>真怀念啊。</p>
+
+:se[] /audio/se/AVG_Lunasia_Born.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202509_lunasia2.png
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而就在这一瞬间，在指挥官的眼前，那“影子”骤然出现了某种“变化”。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“她”身上的装具，外衣，乃至妆容都如同流沙一般开始流动，只在转瞬之间，她的面貌便产生了翻天覆地的变化，变成了指挥官更熟悉的，属于“丹德莱”的样子。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……！？</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>看呆了吗？指挥官？</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>可惜，还是这幅样子更适合我。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你……你是怎么……</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>“她”的装备都是纳米无人机构成的，不然你以为，那些蓝色的蝴蝶都是什么？</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>露尼西亚的幽灵吗？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>重叠的幻影在轻佻的声音中轻易破碎，指挥官揉了揉眼，思绪又回到现实。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你……不。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你们究竟是怎么做到的？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这些事……还有之前发生的一切……所有的事都像M4说的一样发生。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这就是希岸空间的力量？……M4说的，我要付出的代价，又是什么？</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丹德莱微微颔首，并没有立即做出回答。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她脸上轻佻的神色也缓缓褪去，取而代之的，是自眼底溢出的肃穆。</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>指挥官……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……什么？</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>在回答你的问题之前。</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>我也有三个问题，如果你能够给予回答。</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>我就告诉你，这一切是怎么发生的，而真正的代价又究竟是什么。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你问吧。</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>第一……</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>——“女神”是否只有一个？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>第二，“女神”是否全知全能？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>…………</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>第三……</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>被“女神”改变过的世界，是否还曾经存在过？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>………………………………………………</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官无法回答任何一个问题。</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>看来您明白了。</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>那么，请答应我一件事，指挥官。</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>永远不要去探求关于“希岸空间”的任何事。</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>不要去触碰，不要去理解，更不要去尝试。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……我答应你。</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>很好。</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>那么……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丹德莱向着指挥官行了一个标准的贵族礼，随即，一只手划向一侧，指引向不远处沉默的主控台。</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>敬请踏上下一条道路吧。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202509_inside_a.png
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哔——哔——哔——</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刺耳的通讯请求声毫无征兆地响彻整个实验室，来源正是那台染血的主控台。</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官短暂地沉默，随即迈步上前，接通了通讯。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……是我。</p>
+
+:sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">……祝贺你，指挥官。</span></p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……我完成了承诺，米哈伊尔先生。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>感谢您的帮助和支持……从今以后，不会再有帕拉蒂斯了。</p>
+
+:sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">我知道，也许我比你还更早知道这个结果。</span></p>
+
+:sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">所以我决定亲自向你表达感谢，指挥官，“盗火者”不会遗忘你的付出。</span></p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……我不需要回报。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我已经得到了回报。</p>
+
+:sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">别着急，指挥官，也许我们中的一些人做了令你失望的事。</span></p>
+
+:sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">但每个人都会犯下错误，重要的是，将来。</span></p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">我们讨论过了，你需要冷静和休息。</span></p>
+
+:sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">我们给你的车装上了足够的物资，你可以开着它，离开这里。</span></p>
+
+:sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">永远不要再回来。</span></p>
+
+:sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">除此之外，你的其他要求，我们也可以尽量满足。</span></p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……我的确还有个要求。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>关于我的……下属们。</p>
+
+:sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听完指挥官的话，老者沉默了一会。</p>
+
+:sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">……这样的事情，还未曾有过前例。</span></p>
+
+:sprites[/0/] :remote[] :narrator[老者的声音] :color[#fff] <p><span style="color: #00CCFF">不过，没问题，我答应你。</span></p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……谢谢。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官深吸了一口气。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……再见。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -22,7 +22,7 @@ export interface ReadingOrderEntry {
 
 type OrderEntry = Omit<ReadingOrderEntry, 'saga'>;
 
-export const READING_ORDER_TITLE = "Girls' Frontline 1";
+export const READING_ORDER_TITLE = 'GFL1 Reader';
 
 export const READING_ORDER_SAGAS = [
   'Sangvis Ferri Arc',

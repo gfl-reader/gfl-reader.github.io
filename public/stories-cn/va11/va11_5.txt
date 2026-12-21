@@ -1,0 +1,506 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Dana\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/dana/pic_Dana.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G28\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/g28/pic_G28.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416/pic_HK416.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/m_va_snowfall.m4a\", \"/audio/bgm/m_va_youve_got_me.m4a\", \"/audio/bgm/m_va_hopes_and_dreams.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/m_va_welcome_to_va11_hall_a.m4a\", \"/images/background/va11_bar.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/va11_bar.png
+
+:audio[] /audio/bgm/m_va_hopes_and_dreams.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>晚上好，BOSS。</p>
+
+:classes[!fade-in] :sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>嗨，吉尔，你看到新闻了吗，关于格里芬的？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哪一条？这几天《大视界》里的新闻全是关于格里芬的。</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>再过一星期，格里芬人形就要离开这里了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我看到了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但是总理没表示过会不会把她们当作代替白骑士的选项之一。</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>没错，我猜多半是不可能了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格里芬人形在这里出了不少岔子，制造她们所运用的技术无法和这个城市的一切愉快相处。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>虽然我也听说了一些其它的阴谋论。</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>忘了那些阴谋论吧，那些政客又不是电视剧编剧。</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>不过我猜我应该会怀念她们的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我也是，至少她们的脸蛋容易让人亲近。</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>但是白骑士的头盔真的很酷。</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>好了，准备好开工了吗？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>交给我吧，BOSS。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>（让我决定一下今天的心情……）</p>
+
+- <p>You've Got Me</p>
+
+  `branch = 1`
+
+- <p>Hopes And Dreams</p>
+
+  `branch = 2`
+
+- <p>Welcome To Va-11 Hall-A</p>
+
+  `branch = 3`
+
+:audio[] /audio/bgm/m_va_youve_got_me.m4a
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/m_va_hopes_and_dreams.m4a
+
+`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/m_va_welcome_to_va11_hall_a.m4a
+
+`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/va11_bar.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>调制饮料，改变人生。</p>
+
+:classes[!fade-in] :sprites[G28/0/] :remote[] :narrator[？？？] :color[#fff] <p>晚上好，酒保小姐！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>晚上好，格里芬的人形。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>（哇哦，她的胸比阿尔玛还要大！）</p>
+
+:sprites[G28/0/] :remote[] :narrator[？？？] :color[#fff] <p>哇，你一眼就能认出我来吗？你就是那个吉尔小姐，对吧！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没错，我在这个星期估计接待了十个格里芬人形。</p>
+
+:sprites[G28/0/] :remote[] :narrator[？？？] :color[#fff] <p>哈哈！这个酒吧比看上去的要火嘛！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只是不知道为什么你的同事都喜欢往这里跑罢了——我该怎么称呼你？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>瞧，叫我G28吧！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>好的好的，不过你没必要晃手里的枪，在人类社会这是示威的意思。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>G28，想喝点什么吗？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>我想喝……这个！Frothy Water！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一杯Frothy Water，没问题。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>（给这位16比9版的阿尔玛来一杯Frothy Water，我以为她会要更刺激的东西）</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+- <p>调制 Frothy Water</p>
+
+  `branch = 1`
+
+- <p>调制 Bloom Light 或 Grizzly Temple 或 Zen Star</p>
+
+  `branch = 2`
+
+`branch == 0 or branch == 1` :sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>谢谢！</p>
+
+`branch == 0 or branch == 2` :sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>这杯是Frothy Water吗？看起来和我收集的情报不太一样……</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一样的清淡，但我觉得你更适合这个。</p>
+
+`branch == 0 or branch == 2` :sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>嗯！我查了一下，我的姐姐也喜欢这个，没问题！</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>什么？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>啊……这就是姐姐喜欢的味道吗？看来她的口味真的意外清淡呢。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你的姐姐？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>是的，我的姐姐，我听说她特别喜欢这种酒。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……抱歉，能满足下我的好奇心吗，我想知道格里芬人形的姐妹关系是如何建立的？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我知道Lilim在这个城市组建生活的方式，你们在格里芬会不会有所不同？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>唔……我们会……更加机械化一点。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>机械化？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>我听说，Lilim出厂后会在人类的社会学习，接受领养和教育，最终选择并确立她们的家庭关系，对吧？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>差不多是这样。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>而我和HK416的姐妹关系是从出厂就确立好的，这大概因为我们的烙印武器吧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>烙印武器？我只是听说过这个，但不明白。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>没错，格里芬人形的规格只能算是民用人形，这个你了解吧？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我知道，你们不能像军用人形那样一拳打穿钢板墙，或者100米开外丢飞镖正中靶心。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>是的，所以我们身上加载了【烙印】这种东西，简单说这是令我们使用特定武器时效率提高的模块。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>换句话说，我们是因为手中的这件武器，才被称为战术人形，这也决定了我们的一些出厂时的命运。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>所以……你的武器和你姐姐的武器在型号上有所关联？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>你很聪明呢，吉尔小姐！</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>没错！G28还有个名字是HK417，你明白这个意思吧！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>所以你来到酒吧里……品尝姐姐喜欢的饮料？为什么不直接带她一起来呢？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>很遗憾，我姐姐和我没那么亲昵……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我能理解，我有个好朋友，她和她的二姐也不对付。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>唔……可能不一样？我们的关系倒不算差啦。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>只是……我们性格不那么像……</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>你看我……应该算是活泼可爱的类型吧？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我确实这么觉得，虽然我很少看到有人这么评价自己。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>这是指挥官给我的评价上写的，我相信我的指挥官！</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>但是我的姐姐……她和我完全相反，她疏远格里芬的每个人。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>她的过去也是谜团，甚至很多年前失踪了一段时间，没人知道她做了什么。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>越神秘的女人越有魅力，这条对于人形也适用吗？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>我觉得不一定成立，至少在同事范畴内不行。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>大家虽然嘴上不说，但多少都会想躲着她一点……</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>但是……我是她的妹妹，对吧？我应该为她做点事情……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我觉得……在酒吧喝她喜欢喝的东西，并不一定能解决实际问题。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>我想不到别的办法了，我能再来一杯吗？我想喝杯啤酒……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这听起来不像你的姐姐会喜欢点的。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>没错，这是我喜欢的，我想想尝尝这里的啤酒（Beer）！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>首先我得说一句，这里的“啤酒”不是真正意义上的啤酒。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不过我保证这是这家店里的招牌之一。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>（给这位G28小姐上一杯Beer）</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+- <p>调制 Beer</p>
+
+  `branch = 1`
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>来，一杯“啤酒”。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>我尝尝看！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>（天啊，她一口气灌酒的时候胸都在抖。）</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>呼……这个啤酒很棒嘛！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>谢谢，这是连这个城市里最讨人嫌的杂志老板都赞不绝口的饮料。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>啤酒真的太棒了……</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>让我抛弃这个去强行喜欢我姐喜欢的佛系饮料，真的有点困难呢……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>G28，你喜欢你的姐姐吗？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>当然！她是我的姐姐，对吧？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>可是，没有规定要求姐姐和妹妹必须互相喜欢。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>唔……可是，不喜欢的话不是很奇怪吗？我们是出厂时就在一起的啊。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正因为是出厂时在一起的，这件事并没有征得你的同意，对吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你说人形的姐妹关系更加机械化，事实上，我觉得你们的家庭关系比Lilim可能更加接近于人类。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>抱歉，我不是在说你不该喜欢你姐姐。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只是……你没有义务去喜欢任何人或者任何事，对吧？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>唔……</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>那么吉尔小姐，自由地喜欢别人，感觉是什么样的？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>难道一定会比强制去喜欢更好受吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>吉尔小姐？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我不知道……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我抛却了所有我身上的义务，去做我想做的事……但这却没有让我觉得太好受。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>是嘛……</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>我还想从你身上学点经验呢。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我只是个酒保，你付钱，我和你聊聊天，这不算是什么人生之道，只是些廉价的经验罢了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但是我会说，这是我自己选的，我会承担这个后果……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……我不会再逃避和退缩了。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>被别人决定命运，不好吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没有，只是合不合适罢了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>也许你喜欢这样，是我多嘴了。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>吉尔小姐，我想我应该是发自内心地喜欢我的姐姐。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>虽然我知道这是在我心智云图里早就写好的，但看到她我还是会觉得快乐。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>但是我搞不清……我是不是该喜欢我的“这个”姐姐。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>什么意思？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>吉尔小姐，你知道吗？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>我的心智云图中关于我姐姐的记忆，曾经被删除过。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>什么？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>她负责的任务非常隐秘和危险，所以关于她的很多内容，包括她的存在本身，我都被上级要求，强制忘记了一段时间。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>几年前她回到格里芬，有些记忆被还回来了，但更多的记忆……我肯定已经找不回来了……</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>我甚至怀疑，她是不是我原本记忆中那个HK416……还是另一个拥有无害记忆的个体……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>对不起，我忘了人形和我们还是不太一样，我刚才的话毫无意义……</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>不，吉尔小姐，你的话让我安心很多……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>是吗？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>你说得对，我一直拿出厂设置去掩盖我的姐妹关系，这导致我忽略了一个问题。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>我喜欢的是那些叫HK416的人形，还是仅仅那一个HK416……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那你现在有答案了吗？</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>没有，但我会试试看！</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>我会试着发自内心地喜欢这个HK416！如果不行，那就等下一个！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>真羡慕你有大把的时间去尝试，但我觉得你这样是对的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而且，你不该只是靠偷偷品尝她喜欢的饮料然后在下一次聚会中假装惊喜地附和她。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>与此同时，你应该把你喜欢的东西也告诉她，让她了解你。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>……你说得对，吉尔小姐！</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>我应该告诉416，我喜欢啤酒，希望她也能尝尝！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>迈出这一步吧，你现在只欠她一个邀请了。</p>
+
+:sprites[G28/0/] :remote[] :narrator[G28] :color[#fff] <p>我现在就去找她，谢谢你，吉尔小姐，下次我会带她一起来的！</p>
+
+:sprites[/0/] :remote[] :narrator[吉尔] :color[#fff] <p>我等着。</p>
+
+:sprites[/0/] :remote[] :narrator[吉尔] :color[#fff] <p>呼……</p>
+
+:sprites[/0/] :remote[] :narrator[吉尔] :color[#fff] <p>真希望我自己也能听进去这些话。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[HK416/0/] :remote[] :narrator[？？？] :color[#fff] <p>她终于走了。</p>
+
+:audio[] /audio/bgm/m_va_snowfall.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你是……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哦……你一直在门口偷听，对吗？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[？？？] :color[#fff] <p>你看得出我是谁？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你的武器，和她有点像。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你就是她的姐姐HK416，对吧？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>如果我在执行任务，你就应该被灭口了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你刚才都听到了，我猜你应该不会喜欢那些话。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>G28确实很烦，她比她的外表看上去机灵得多。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>我当初就不该允许指挥官把部分关于我的记忆还给她。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>事已至此了，你不能接受她的好意吗？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>不用你多管闲事，酒保。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>聊天是我的工作内容之一。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>所以你是专程上门来威胁我的，还是我的顾客？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Guten Tag ？你要喝点什么吗？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="font-size: 0.4em">一杯啤酒。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>什么？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>不，我要一杯Cobalt Velvet。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你刚才好像是说啤酒。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="font-size: 1.2em">我说一杯啤酒！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>好好，不用那么大声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>（她说要一杯Beer，然后改口称了Cobalt Velvet，哈哈！）</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+- <p>调制 Beer</p>
+
+  `branch = 1`
+
+- <p>调制 Cobalt Velvet</p>
+
+  `branch = 2`
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>来，亲爱的，一杯你的妹妹喜欢的啤酒。</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你要的Cobalt Velvet，抱歉，你可能会后悔不去点你妹妹喜欢的啤酒。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>她不是我的妹妹，没有法律这么规定过。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这个世上除了法律还有很多屁事来控制我们。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>谁来当你的妹妹可不是由你来决定的，就像G28没法决定她的姐姐一样。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>我没那么要求过她，是她自己一厢情愿的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那你为什么要点啤酒？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>我……</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>我只是……观察……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>好，就当做个实验，如果你的观察有什么发现，随时告诉我。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>让我静一会儿好吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没问题。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>…………</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>……酒保。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗯？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>人类的家庭也这么麻烦吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在我看来，比你们还要麻烦得多。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我们会变，变得非常非常多，有的可能一年换一个样子，有的可能几十年如一日，然后在某一天突然变成另外一个人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人类的一切关系都是不牢靠的，我们比起从讨厌变成喜欢，从喜欢变成讨厌要容易得多。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>我也很想讨厌她们。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>不仅是我的妹妹，还有很多麻烦的同事。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看来你确实很喜欢她们。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>我只是无处可去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那你应该好好享受。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>趁她们还在你身边，别为了一时的自私和软弱，做出让自己后悔的决定。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>说得你好像有很多经验一样。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那我说对了吗？你是在退缩，对吧？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>你只是一个住在乌托邦里的小酒保……</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>你知道我这十几年消灭过多少机械怪物，完成了多少残酷的任务吗？我从未退缩过。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我确实不知道，你为什么不证明一下呢？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>怎么证明？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>喝掉这杯酒。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>……你认真的？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你不敢？你的妹妹说过你只能喝酸甜味饮料。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>我……我只是更注重健康，我从事的工作可不是她们那些过家家的巡逻。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但你现在也没别的事可做，对吧？就当做个实验，怎么样？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>（为什么她的眼神突然变了。）</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>酒保，你不会真的以为我不敢喝酒精吧？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>什么？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>我只是没尝试过而已。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>或者说……这段记忆被删掉了。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>我的指挥官和同事们都不希望我想起来，所以我确实不知道我沾上酒精会变成什么。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>等等……</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>你这么一说，我突然有点好奇了，酒保。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>比起在自己的妹妹面前出糗，我不如先在这里做个实验。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我觉得你至少得等我叫BOSS……</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>是时候迈出这一步了——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>（她一口闷下去了！）</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……怎么样，HK416小姐？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>（我不太喜欢这个表情。）</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416小姐，你……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>…………扑通！</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>

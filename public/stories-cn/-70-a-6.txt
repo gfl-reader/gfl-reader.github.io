@@ -1,0 +1,792 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15mod/AK15MOD_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ak15mod/AK15MOD_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/ak15mod/AK15MOD_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ak15mod/AK15MOD_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ak15mod/AK15MOD_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Embla_RPK\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc_embla_rpk/NPC_Embla_RPK_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc_embla_rpk/NPC_Embla_RPK_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94mod/pic_AN94Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/an94mod/AN94MOD_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/an94mod/AN94MOD_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AK12Mod\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_11.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-maya\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-maya/NPC-Maya_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-maya/NPC-Maya_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-maya/NPC-Maya_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Dupieux\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-dupieux/NPC-Dupieux_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Helian\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-helian/pic_NPC-Helian.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kyruger\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-kyruger/pic_NPC-Kyruger.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Griffin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-griffin/NPC-Griffin(0).png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/202407_dark02.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_21summer_avg_SecretAgent.m4a\", \"/images/background/202407_dark03.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/202407_dark01.png\", \"/audio/se/AVG_20Winter_Prison_Door.m4a\", \"/audio/se/AVG_Alarm_Distance.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/images/background/202407_dark04.png\", \"/images/background/bg-interrogationroom.png\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/images/background/2021white_safehouse.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Pharos.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2022winter_bedroom.png\", \"/images/background/black.png\", \"/images/background/202407_dark05.png\", \"/audio/se/AVG_ElecSpace.m4a\", \"/images/background/202407_bridge_near_b.png\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/2022_white_valentine_BGM2.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_bridge_near_b.png
+
+:audio[] /audio/bgm/BGM_Pharos.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福 法兰克福区 老铁桥</p>
+
+:background[] :classes[!night] /images/background/202407_dark01.png
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>枪声所向，桥上一盏昏黄的路灯炸裂，在这个阴沉的夜晚，为数不多的光亮又被漆黑吞没一点。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>高大的人形侧立在坚硬的铁桥上，几乎与夜色融为一体。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>RPK-16，回答我一个问题。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>寂静的夜中，河水徐徐流淌。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一向沉默的巨人手持武器瞄准了对方，那里曾经是心智核心所在的位置。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是威胁，也是昔日同僚之情的最后一次呈现。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而对面的女人却露出微笑，一如既往的恶劣模样。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>……换个称呼吧，15，别再叫我RPK-16。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>现在的我已经拥有一具人类的身体，理应也拥有一位人类的名字。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>不是编号，不是代称，而是由姓氏与名字组成。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>在古代贵族社会，一说出名字就能知晓这个人的来历，她隶属于哪个家族，隶属于何种身份，隶属于谁的历史。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>因此，我给自己也按照这种模式取了一个名字。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>恩布拉•彼得罗夫斯卡娅。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>怎么样，是不是跟安娜•维克多洛夫纳•崔一模一样了？</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>作为回应，AK-15的枪口瞄准了人类的致命位置——心脏。</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>RPK-16永远是RPK-16。</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>……不论你变成什么样。</p>
+
+:sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>回答我——</p>
+
+:sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>为什么要做这一切？</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>太过漫长的解释不适合你，15。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>忤逆的“头狼”回来了，你不是应该聆听她的指引，遵循她的意志吗？</p>
+
+:sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>我要你自己回答！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉笑了笑，那笑容如此熟悉，又如此碍眼。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——！！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夜幕之中，金属与弹头撞击的声音清脆而犀利，犹如交响声部的合奏。</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_dark02.png
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉手中MP443射出的子弹在铁桥上横扫，有三盏路灯尽数熄灭。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15看见了那把手枪，她的瞳孔里满是愤怒。</p>
+
+:sprites[AK15MOD/6/] :remote[] :narrator[AK-15] :color[#fff] <p>那是安洁的枪！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15猩红的眼眸在漆黑中犹如一缕火焰。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她再度瞄准恩布拉。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉毫不迟疑，双手抓住桥边缘的扶手，身体猛地旋转，直接翻身纵越跳下铁桥。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_dark04.png
+
+:se[] /audio/se/Rope.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>桥梁下，仅凭三根手指便牢牢地攀在铁桥边缘，恩布拉在风中摇晃，另一只手握着手枪。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>或者说，她故意拿手枪瞄准AK-15。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这样的距离当然对恩布拉没有优势。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她这么做的理由显而易见。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>因此，AK-15越是愤怒，她的笑容越是开心。</p>
+
+:classes[!fade-in] :sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>RPK！回答我！</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>你打算怎么做呢？像之前说的那样，把我抓回去吗？</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>可是，现在的我已经无法被读取或者删除记忆了。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>AK-15，现在的我，是人类。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>是像安洁，像肖那样的人类。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_dark05.png
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯！呯！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两声枪响同时响起，恩布拉的目标依旧是脆弱的路灯，而AK15则将子弹射向了她。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗吞噬了光，AK-15的眼眸却并不受到影响。尽管铁桥上陷入了一片昏黑，但倘若RPK翻身上桥，她依然能够看见。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刹那间，AK-15如一道闪电划过铁桥，向恩布拉的位置逼近！</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉脚下发力，轻盈向左翻越，但人类的速度怎么比得过AK-15，几乎一眨眼的功夫，白獒已扑向猎物，獠牙毕露。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉双臂回护，试图荡开抓来的手，却仿佛被一辆坦克撞上，整个身体飞了出去！</p>
+
+:sprites[NPC_Embla_RPK/0/shake] :remote[] :narrator[恩布拉] :color[#fff] <p>嘶——！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>双臂传来巨痛，下一刻AK-15已掐向她的脖子！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉眼睛一眯，扬手撒出什么东西。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一股黑烟弥散炸开！</p>
+
+:se[] /audio/se/AVG_ElecSpace.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘟嘟嘟嘟嘟嘟嘟嘟嘟——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>迅速触发了警报器！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_dark03.png
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[AK15MOD/6/] :remote[] :narrator[AK-15] :color[#fff] <p>……！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑烟消散，恩布拉已经不在原地。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>此时南岸的警察终于发现铁桥上的打斗，立刻举起对讲机呼叫支援，碎步小跑着移动过来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15不得不离开。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我的名字，就是答案。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是她留下的最后一句话。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_dark05.png
+
+:audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
+
+:se[] /audio/se/AVG_Alarm_Distance.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[AK15MOD/3/] :remote[] :narrator[AK-15] :color[#fff] <p>……这里是AK-15。</p>
+
+:classes[!fade-in] :sprites[AK15MOD/3/] :remote[] :narrator[AK-15] :color[#fff] <p>我在美因河畔的铁桥上发现了RPK-16。</p>
+
+:classes[!fade-in] :sprites[AK15MOD/3/] :remote[] :narrator[AK-15] :color[#fff] <p>让她逃了。</p>
+
+:sprites[AK15MOD/3/|AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">这里是AN-94。</span></p>
+
+:sprites[AK15MOD/3/|AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">请说明遭遇目标后的情况。</span></p>
+
+:sprites[AK15MOD/0/|AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:sprites[AK15MOD/0/|AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AK-15] :color[#fff] <p>目标被发现后，我们迅速交手。</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>被她抓住了漏洞，逃入了人群密集区，那里到处是监控和警用人形。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15紧紧攥住手中半个巴掌大的墨绿色布片。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那是黑雾炸开时，她从那个女人身上割下来的唯一收获。</p>
+
+:sprites[AN94MOD/4/通讯框] :remote[AN94MOD/4] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">按照计划，你应该在发现她的第一时间通知我。</span></p>
+
+:sprites[AK15MOD/5/|AN94MOD/4/通讯框] :remote[AN94MOD/4] :narrator[AK-15] :color[#fff] <p>……抱歉。</p>
+
+:sprites[AK15MOD/5/|AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">你没受伤吧？</span></p>
+
+:sprites[AK15MOD/0/|AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AK-15] :color[#fff] <p>没有。</p>
+
+:sprites[AK15MOD/0/|AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">先撤回来吧，如果继续交手，一定会惊动警方。</span></p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>嗯。</p>
+
+:sprites[AK15MOD/3/] :remote[] :narrator[AK-15] :color[#fff] <p></p>
+
+:sprites[AK15MOD/5/] :remote[] :narrator[AK-15] :color[#fff] <p>她变了很多。</p>
+
+:sprites[AK15MOD/5/|AN94MOD/3/通讯框] :remote[AN94MOD/3] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">……15，她已经不再是……原来的RPK-16了。</span></p>
+
+:sprites[AK15MOD/0/|AN94MOD/3/通讯框] :remote[AN94MOD/3] :narrator[AK-15] :color[#fff] <p>94，RPK-16说恩布拉•彼得罗夫斯卡娅是她的回答。</p>
+
+:sprites[AK15MOD/0/|AN94MOD/3/通讯框] :remote[AN94MOD/3] :narrator[AK-15] :color[#fff] <p>这是什么意思？</p>
+
+:sprites[AK15MOD/0/|AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">彼得罗夫斯卡娅……是肖的姓氏。</span></p>
+
+:sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">萨曼莎•肖只是一个代号，她的原名是叶卡捷琳娜•瓦西列夫娜•彼得罗夫斯卡娅。</span></p>
+
+:sprites[AK15MOD/5/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2021white_safehouse.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福郊区 安全屋</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夜色已深，室内并没有亮灯，AN-94坐在桌前调试零件，听着通讯中AK-15罕见的有些情绪的声音。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[AK15MOD/0/通讯框] :remote[AK15MOD/0] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[AK15MOD/0/通讯框] :remote[AK15MOD/0] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">肖的事情……12没有说。</span></p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>从阿佛那斯回来之后，她也变了很多。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/4/通讯框] :remote[AK15MOD/4] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">……为什么不告诉我？</span></p>
+
+:sprites[AN94MOD/3/|AK15MOD/4/] :remote[AK15MOD/4] :narrator[AN-94] :color[#fff] <p>15，我觉得她只是无法接受……安洁的死。</p>
+
+:sprites[AN94MOD/3/|AK15MOD/5/通讯框] :remote[AK15MOD/5] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[AN94MOD/3/|AK15MOD/5/] :remote[AK15MOD/5] :narrator[AN-94] :color[#fff] <p>以及RPK-16的背叛。</p>
+
+:sprites[AN94MOD/3/|AK15MOD/5/] :remote[AK15MOD/5] :narrator[AN-94] :color[#fff] <p>她一直为此深深自责……</p>
+
+:sprites[AN94MOD/3/|AK15MOD/5/] :remote[AK15MOD/5] :narrator[AN-94] :color[#fff] <p>假如她没有把队长权限转给16，而是换给你或者我。</p>
+
+:sprites[AN94MOD/3/|AK15MOD/5/] :remote[AK15MOD/5] :narrator[AN-94] :color[#fff] <p>也许事情会完全不同。</p>
+
+:sprites[AN94MOD/3/|AK15MOD/5/通讯框] :remote[AK15MOD/5] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">……不会。</span></p>
+
+:sprites[AN94MOD/3/|AK15MOD/0/通讯框] :remote[AK15MOD/0] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">只要我们还信任她，就没有任何变化。</span></p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[AK15MOD/0] :narrator[AN-94] :color[#fff] <p>是的。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[AK15MOD/0] :narrator[AN-94] :color[#fff] <p>但这并不能抵消她的自责。</p>
+
+:sprites[AK15MOD/3/通讯框] :remote[AK15MOD/3] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>因为她是我们的“头狼”。</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>给她一点时间吧，15。</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>总有一天，她会亲自向我们解释发生的一切。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/4/通讯框] :remote[AK15MOD/4] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">什么时候？</span></p>
+
+:sprites[AN94MOD/0/|AK15MOD/4/通讯框] :remote[AK15MOD/4] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">安洁死的时候她明明就在身边！</span></p>
+
+:sprites[AN94MOD/0/|AK15MOD/4/通讯框] :remote[AK15MOD/4] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">如果是我……</span></p>
+
+:sprites[AN94MOD/3/|AK15MOD/4/] :remote[AK15MOD/4] :narrator[AN-94] :color[#fff] <p>……15。</p>
+
+:sprites[AN94MOD/3/|AK15MOD/5/通讯框] :remote[AK15MOD/5] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">我不要新的指挥官。</span></p>
+
+:sprites[AN94MOD/0/|AK15MOD/5/] :remote[AK15MOD/5] :narrator[AN-94] :color[#fff] <p>……</p>
+
+:sprites[AN94MOD/0/|AK15MOD/3/通讯框] :remote[AK15MOD/3] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">也不要新的队友。</span></p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>……巧的是，我们都一样。</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>今天我去新苏联大使馆见了安全局的人，他们让我们尽量低调。</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>希望我们在这里原地待命，等待安全局的下一步指示。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/通讯框] :remote[AK15MOD/0] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/通讯框] :remote[AK15MOD/0] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">我们是忤逆。</span></p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[AK15MOD/0] :narrator[AN-94] :color[#fff] <p>是啊，12也是这么说。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/通讯框] :remote[AK15MOD/0] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">……肖的身上到底发生了什么？</span></p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>肖已经失踪两年了……</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>按12的说法，她死了。</p>
+
+:sprites[AK15MOD/3/通讯框] :remote[AK15MOD/3] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘀——通讯结束。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94转头看着安全屋里藏身于阴影处的人。</p>
+
+:audio[] /audio/bgm/2022_white_valentine_BGM2.m4a
+
+:sprites[AN94MOD/3/] :remote[] :narrator[AN-94] :color[#fff] <p>……你为什么不亲自跟她说。</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>12。</p>
+
+:sprites[NPC-AK12Mod/11/gradientshow] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>总有一天，你会适应这具素体。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>12，你现在是在赌气吗？</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[AN94MOD/4/] :remote[] :narrator[AN-94] :color[#fff] <p>你是队长，忤逆的“头狼”，是绝对不会迷茫的存在。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>我并不迷茫，我比任何时候都清醒。</p>
+
+:sprites[AN94MOD/4/|NPC-AK12Mod/11/] :remote[] :narrator[AN-94] :color[#fff] <p>这样说可能会有些冒犯……但你在逃避，12。</p>
+
+:sprites[AN94MOD/4/|NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[AN94MOD/4/|NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>94，如果魔鬼能满足你所有的欲望，你愿意出卖灵魂吗？</p>
+
+:sprites[AN94MOD/3/|NPC-AK12Mod/11/] :remote[] :narrator[AN-94] :color[#fff] <p>……如果能让安洁回来，能让忤逆恢复到以前。</p>
+
+:sprites[AN94MOD/3/|NPC-AK12Mod/11/] :remote[] :narrator[AN-94] :color[#fff] <p>我会这么做的。</p>
+
+:sprites[AN94MOD/3/|NPC-AK12Mod/11/] :remote[] :narrator[AN-94] :color[#fff] <p>我愿意这么做。</p>
+
+:sprites[AN94MOD/4/|NPC-AK12Mod/11/] :remote[] :narrator[AN-94] :color[#fff] <p>如果现在这是我能为忤逆做的唯一一件事。</p>
+
+:sprites[AN94MOD/4/|NPC-AK12Mod/11/] :remote[] :narrator[AN-94] :color[#fff] <p>12，我会愿意这么做的。</p>
+
+:sprites[AN94MOD/4/|NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>94，你还记得那个万圣节吗？</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>我们一起玩过的游戏……</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>那个进行到一半的游戏？</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>怎么了？</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>当时你拿到的是什么？</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>是“安洁”。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗中再没有声音。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福 斯塔西总部 4号审讯室</p>
+
+:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>幽深的审讯室内，低沉的喘息声时有时无，束缚双手的镣铐不断发出金属碰撞的响声。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/bg-interrogationroom.png
+
+:classes[!blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>金发男子睁开眼，发现自己仍旧被拷在连着地板的金属座椅上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>长时间仰着头昏睡，让他的脖子完全僵住了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>此时身体一动，酸胀刺痛得让人恨不得脚趾抓地大叫几声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗里，筋疲力尽的杜皮约似乎在等待着什么。</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_SecretAgent.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪。</p>
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刺目的白光瞬间将房间充满，杜皮约眯起了眼睛，双眼被刺激得渗出了泪水。</p>
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>模糊的视野中，他依稀看到对面的位置上坐了一个人。</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>现在感觉怎么样？</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>……新苏联卢比杨卡大厦前第一总局局长，未来的委员会主席团副主席，杜皮约上校。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>嘶……</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>你在讽刺我吗？</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>我只是单纯地好奇，即将高升的杜皮约上校为什么要着急逃离圣彼得堡呢？</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>……你明知道那是找个借口让我去莫斯科送死。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>我的身份已经暴露，我是你们斯塔西安插在新苏联的间谍。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>其余的事情，想知道就叫你们老大来。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>你这种普通特工，没有资格。</p>
+
+:sprites[NPC-maya/1/] :remote[] :narrator[Q] :color[#fff] <p>……抱歉，如果你这么喜欢这里的话，那可以等到她有空。</p>
+
+:sprites[NPC-maya/1/] :remote[] :narrator[Q] :color[#fff] <p>唔，也不是太久，大概半年左右吧，你能接受吗？</p>
+
+:sprites[NPC-Dupieux/1/shake] :remote[] :narrator[杜皮约] :color[#fff] <p>你！！！</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>“太阳黑子”事件因为某位前辈的叛逃导致斯塔西的情报对新苏联来说是透明的。</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>就是在那个时间之后，“传道者”奉命前去策反你，对吧？</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>……我在莫斯科的暴露，难道仅仅是因为你们斯塔西的内斗？</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>这么多年了，斯塔西的办事水平还是令人作呕。</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>说起整顿职场，上校你才是更专业的那一个。</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>明明你的兄长也是一位克格勃，他甚至拿了荣誉勋章，而你是因为他殉职才能进入卢比杨卡。</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>我很好奇，你为什么要加入我们？</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>也许斯塔西是一种可以选择的职业。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>但克格勃不是。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>只要卢比杨卡选择了你，你就是克格勃。</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>所以说强迫干活没有好下场。</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>所有的纷争最后都是合同问题。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>你到底想要知道什么。</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p> “传道者”失约了，但我们不会。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>“传道者”会失约，跟你们逃不开关系。</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>你有没有想过，向卢比杨卡出卖你的，可能是你以为永远不会出卖你的……那些“非人”的生物？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Q用手指在桌面上画了两个小小的叉，杜皮约眼皮跳了一下。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>……你知道尼梅兰。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/1/] :remote[] :narrator[Q] :color[#fff] <p>当然，这是斯塔西安排给你的下线之一。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/1/] :remote[] :narrator[Q] :color[#fff] <p>也是“蜂针”的管理者之一。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/1/] :remote[] :narrator[Q] :color[#fff] <p>在你出事的时候，她同样离开了新苏联，现在回到了她真正的主人身边。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>……她的主人不是斯塔西？</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>……你们到底在干什么，派这样一个人给我？？？</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>注意注意，这是“传道者”的过错。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[杜皮约] :color[#fff] <p>……你想从我这里交换什么？</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[杜皮约] :color[#fff] <p>如果你已经知道蜂针，那抓住我也没有什么意义。</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>这份档案，是你提供的吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Q将一份资料展开，信息页是清晰的照片。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>档案的主人名叫叶卡捷琳娜•瓦西列夫娜•彼得罗夫斯卡娅。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>是的。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>肖失踪了？</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[杜皮约] :color[#fff] <p>是的。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>据我所知，她死了。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[杜皮约] :color[#fff] <p>……你一直在试探我。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>只是测试杜皮约上校的合作态度。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>毕竟你曾经也是王牌特工。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[杜皮约] :color[#fff] <p>……这份档案是安全局伪造的。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>啧啧，那如果我想要得到真相，该去哪里找呢？</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[杜皮约] :color[#fff] <p>……没有人知道。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>哦？</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[杜皮约] :color[#fff] <p>当年处理这件事的人……</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>全部失踪了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Q又拿出了一份新的报告。</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>你们的情报归二局管，这份调查报告是他们出的吗？</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>这份调查报告……来自蜂针系统？</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>……你们已经接过了“传道者”的权限。</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>你猜。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>……看来你们的内斗结束了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>杜皮约叹了口气。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>借助于这个东西，现在的新苏联，对你们已经完全透明了。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>不过别得意。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>……你们以为泽林斯基没有察觉吗？</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>我暴露了，这个系统也就暴露了。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>而在我暴露之前，卢比杨卡就已经在“清理”内部了。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>嗯，这是当然。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>不过在你岔开话题前，能否正面回答我的问题呢？</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[杜皮约] :color[#fff] <p>萨曼莎•肖的报告？</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/2/] :remote[] :narrator[杜皮约] :color[#fff] <p>那个报告确实是出自二局。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>当时专门有人负责监视她。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>不过，你知道我们的监视不仅是监视，也包括在极限条件下除掉她。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>但那是万不得已的情况下。</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>那些监视的人也消失了？</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[杜皮约] :color[#fff] <p>是的。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[杜皮约] :color[#fff] <p>当时二局负责检查尸体的人回来说，应该不是安全局的人干的。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[杜皮约] :color[#fff] <p>但是后来，那人也不见了。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[杜皮约] :color[#fff] <p>再后来，这件事情就被彻底封存了。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>肖博士，跟遗迹署的人有接触过吗？</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>我没看到过相关档案。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[杜皮约] :color[#fff] <p>……我接触到的时候，档案就已经是你看见的样式了。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[杜皮约] :color[#fff] <p>跟遗迹署相关的信息，我只知道她有一个姐姐索菲娅，加入了一个非法民间组织。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>1992年袭击莫斯科和纽约的反遗迹组织“潘多拉”。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[杜皮约] :color[#fff] <p>……是这个组织。</p>
+
+:sprites[NPC-Dupieux/1/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>感谢你的合作。</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>接下来我会将你转移出审讯室，给你配备斯塔西线人应有的待遇。</p>
+
+:se[] /audio/se/AVG_20Winter_Prison_Door.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Q将杜皮约的束缚全部解除。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>……你们现在的部长是谁？</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>罗密•蕾芬斯塔尔。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>……我记得她以前是财政部部长，拥有军方背景的财政部部长而已。</p>
+
+:sprites[NPC-Dupieux/1/] :remote[] :narrator[杜皮约] :color[#fff] <p>是我小看了她。</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>愿杜皮约上校在我们民主德国，拥有全新的未来。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bedroom.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>来自未知的通讯请求。</p>
+
+:classes[!fade-in] :sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>克鲁格先生，要接听吗？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克鲁格摇了摇头，手指轻轻挥了挥，示意赫丽安注意房间中密布的摄像头。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不做丝毫掩饰，赤裸外露的监控摄像头。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>赫丽安轻轻叹了口气，将通讯挂断。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>万一是指挥官的消息……</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>我理解你的心情，此时此刻，我也很想知道指挥官的情况。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>帮我接通爵士。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘀。通讯很快被接起。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>是我。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">我的老友，需要我为你做些什么？</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>我什么都不需要，只是想知道一些我应该知道的消息。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">又在担心你一手培养的那位年轻人了？</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>以前，我可以清晰地知道指挥官的动向。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>在指挥官迷惘的时候尽力开解，或者是在喜悦的时候分享快乐。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>……但现在的我呆在这里，仿佛变成了瞎子和聋子。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">我的老友，你需要休息。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>我最不需要的就是休息。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>我已经休息得足够多了。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">好吧，或许下午我可以为你安排一些——</span></p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>关于指挥官的事情，你似乎一直在逃避。</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">指挥官目前还未回到安全地带。</span></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">所以更详细的情况，我也不清楚。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>我只是有一点担心。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">指挥官能从塔林和帕尔迪斯基潜艇基地全身而退，还能接着在“黑区”取得成果。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">我不认为有什么好担心的。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>……</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>指挥官心怀热忱，只是偶尔会有些冲动。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>对于年轻人，我希望你可以给予一些容错空间。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">我已经很有耐心了。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">为了这家PMC的未来，我在继续忍耐。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>你在等待些什么？</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">你应该很清楚，我在等待罗联的成立。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>当年的罗联成立是有意义的。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>现在的罗联成立……也不过是换一种说法。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>这些事，你浸淫多年应该很清楚。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">克鲁格，有些事一开始只是名义上存在。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">比如官员的选拔，所谓的选拔一开始只是个流程，位置依旧牢牢地把握在贵族手里。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">但是等这个流程正式敲定，有识之士也能被真正推荐上来。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">我们要相信历史的进程始终在朝前走。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>我们不能把年轻人压死在历史的车轮下。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">如果年轻人愿意接受车上的座位，那么就会自然而然地成为英雄。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>……</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Griffin/0/] :remote[NPC-Griffin/0] :narrator[克鲁格] :color[#fff] <p>我知道了。</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">愿你身体健康，我的老友。</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爵士切断了通话。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>放下通讯器，克鲁格颓然落坐，双手支在腿上撑住额头。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……克鲁格先生，您要相信指挥官。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>……我主要是深深地察觉到自己的无能。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>过去我能够将指挥官从燃火的废墟中拉出来。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>而现在的我却什么也做不了。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>您已经将全部都交给了指挥官。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>我们都相信着指挥官，请您也坚守这份信任。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>……</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>还没到最后一刻。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克鲁格终于抬起头，环顾奢华装潢的酒店套房，莹光点点的天鹅绒窗帘，像两扇柔软的牢门。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>事到如今，我们还能为指挥官做什么呢？</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>我相信指挥官不会放弃，无论何种境遇，无论多么艰辛。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>活下去，就像过去的每一次那样。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>但愿……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柏林的天亮了，但没有明亮的感觉，只有一片灰蒙蒙的雾气。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

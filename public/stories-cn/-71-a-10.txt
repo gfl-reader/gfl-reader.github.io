@@ -1,0 +1,484 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"APC556\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/apc556/pic_APC556_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/apc556/pic_APC556_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/apc556/pic_APC556_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR18\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/ar18/AR18_N_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ar18/AR18_N_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nele\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-nele/NPC-Nele_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-nele/NPC-Nele_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-nele/NPC-Nele_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump9mod/pic_UMP9Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ump9mod/pic_UMP9Mod_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ump9mod/pic_UMP9Mod_helpness.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G11Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/g11mod/pic_G11Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-M400\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-m400/NPC-M400_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Stevens520\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_Shadow.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1BOSS\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AK12Mod\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_11.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94mod/pic_AN94Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15MOD\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/ak15mod/AK15MOD_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_ev2408_StungtotheMorrow.m4a\", \"/images/background/2023slow_recordstore.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/bgm/BGM_Hume_FourAdventures.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_Moto_Start.m4a\", \"/audio/se/AVG_Rocket_Gun_Truck.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/m_19summer_zombie_n.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/images/background/2022winter_bedroom.png\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_TurnOverCard.m4a\", \"/images/background/black.png\", \"/images/background/bg_street.png\", \"/images/background/202408_highway_c.png\", \"/images/background/2022saros_cybercitystreet.png\", \"/audio/se/AVG_va_addingredient.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_highway_c.png
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福-法兰克福区。</p>
+
+:se[] /audio/se/AVG_engine_speedup.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凌晨1点30分，一辆面包车自昏暗的匝道缓缓汇入A66公路西段。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>笨拙的车身一挣脱老城区杂乱拥堵的交通网，便止不住在空旷平坦的主城区公路上狂飙。</p>
+
+:sprites[APC556/2/] :remote[] :narrator[米娅] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>明亮的路灯搭配测速拍照装置，自车顶一阵阵呼啸而过。</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米娅打开车窗，任由洁净的冷风灌满车内——甚至能闻到清甜的草木香气。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我们已经脱离监控路段，现在我们的通讯不受监听和干扰影响了。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>米娅，可以和奈乐小姐联系了。</p>
+
+:sprites[APC556/2/] :remote[] :narrator[米娅] :color[#fff] <p>嗯。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[APC556/2/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[APC556/3/] :remote[] :narrator[米娅] :color[#fff] <p>奈乐，你在听吗？</p>
+
+:sprites[NPC-Nele/2/通讯框|APC556/3/] :remote[NPC-Nele/2] :narrator[奈乐] :color[#fff] <p><span style="color: #00CCFF">我在，你们顺利进城了吗？</span></p>
+
+:sprites[NPC-Nele/2/|APC556/3/] :remote[NPC-Nele/2] :narrator[米娅] :color[#fff] <p>顺利通过检查了，没有引起怀疑。</p>
+
+:sprites[NPC-Nele/2/|APC556/3/] :remote[NPC-Nele/2] :narrator[米娅] :color[#fff] <p>现在正在去目的地的路上。</p>
+
+:sprites[NPC-Nele/1/通讯框|APC556/3/] :remote[NPC-Nele/1] :narrator[奈乐] :color[#fff] <p><span style="color: #00CCFF">明白，一切顺利就好。</span></p>
+
+:sprites[NPC-Nele/1/通讯框] :remote[NPC-Nele/1] :narrator[奈乐] :color[#fff] <p><span style="color: #00CCFF">教官小姐，你们的问题我已经解决了，我什么时候才能和指挥官见面？</span></p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>我向您保证，指挥官一定会在这次事件结束后的第一时间安排和您的会面。</p>
+
+:sprites[NPC-Nele/1/通讯框] :remote[NPC-Nele/1] :narrator[奈乐] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[APC556/3/] :remote[] :narrator[米娅] :color[#fff] <p>奈乐，早点休息吧，已经凌晨了。</p>
+
+:sprites[APC556/3/] :remote[] :narrator[米娅] :color[#fff] <p>今天下午你还要去见外祖父。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bedroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-Nele/1/] :remote[] :narrator[奈乐] :color[#fff] <p>嗯，我知道……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>酒店房间内，奈乐支着脑袋坐在写字台前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>身后的床上摊着几件表姐送来的为明天准备的衣服，但她连试穿的心情都没有。</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[奈乐] :color[#fff] <p>为什么指挥官不愿意见我……</p>
+
+:sprites[NPC-Nele/2/|APC556/2/通讯框] :remote[APC556/2] :narrator[米娅] :color[#fff] <p><span style="color: #00CCFF">别多想，格里芬面对的问题很复杂棘手，教官不告诉你也是不想把你牵连进去。</span></p>
+
+:sprites[NPC-Nele/1/|APC556/2/] :remote[APC556/2] :narrator[奈乐] :color[#fff] <p>……好吧，我不问了。</p>
+
+:sprites[NPC-Nele/1/|APC556/2/通讯框] :remote[APC556/2] :narrator[米娅] :color[#fff] <p><span style="color: #00CCFF">下午的行程都安排好了吗？赫柏小姐那边也确认好了？</span></p>
+
+:sprites[NPC-Nele/0/|APC556/2/] :remote[APC556/2] :narrator[奈乐] :color[#fff] <p>都搞定了。</p>
+
+:sprites[NPC-Nele/0/|APC556/2/] :remote[APC556/2] :narrator[奈乐] :color[#fff] <p>早上八点，我会先去见赫柏小姐，和她一起吃个早午餐，然后她会给我一些造型上的建议。</p>
+
+:sprites[NPC-Nele/0/|APC556/2/] :remote[APC556/2] :narrator[奈乐] :color[#fff] <p>下午两点，外祖父的司机会来赫柏小姐这里接我。</p>
+
+:sprites[NPC-Nele/0/|APC556/2/通讯框] :remote[APC556/2] :narrator[米娅] :color[#fff] <p><span style="color: #00CCFF">你和赫柏小姐接触下来感觉怎么样？她是个什么样的人？</span></p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[奈乐] :color[#fff] <p>嗯……</p>
+
+:se[] /audio/se/AVG_TurnOverCard.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐取出了夹在记事本中的名片——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是一张少见的德莱克米色名片，边缘包裹着一圈低调的金边，名片上用压花的工艺留下了赫柏的签名和一张美丽面孔的速写。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而名片的内容只有“赫柏”和一个助理的联系方式。</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[奈乐] :color[#fff] <p>我还没有和本人接触过，不过表姐说，赫柏小姐是个非常有魅力的复古美人……</p>
+
+:sprites[NPC-Nele/1/|APC556/2/通讯框] :remote[APC556/2] :narrator[米娅] :color[#fff] <p><span style="color: #00CCFF">据我所知，赫柏小姐在圈内的风评还不错，即便婚后退圈也依旧和以前的朋友有往来。</span></p>
+
+:sprites[NPC-Nele/1/|APC556/2/通讯框] :remote[APC556/2] :narrator[米娅] :color[#fff] <p><span style="color: #00CCFF">但我还是第一次见和高级官员成婚后，仍然以自己的名字在外活动，还不会招惹来非议的女人。</span></p>
+
+:sprites[NPC-Nele/1/|APC556/2/通讯框] :remote[APC556/2] :narrator[米娅] :color[#fff] <p><span style="color: #00CCFF">你明白我的意思吧？一般女人成婚后，都会改称为某某夫人，但她仍然以“赫柏小姐”的名义活动。</span></p>
+
+:sprites[NPC-Nele/1/|APC556/2/] :remote[APC556/2] :narrator[奈乐] :color[#fff] <p>……所以呢？</p>
+
+:sprites[NPC-Nele/1/|APC556/2/通讯框] :remote[APC556/2] :narrator[米娅] :color[#fff] <p><span style="color: #00CCFF">对于女明星来说，这非常少见，除了她以外，我没有见过第二例。</span></p>
+
+:sprites[NPC-Nele/1/|APC556/2/通讯框] :remote[APC556/2] :narrator[米娅] :color[#fff] <p><span style="color: #00CCFF">你要当心了，这说明这个女人绝对不简单。</span></p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[奈乐] :color[#fff] <p>嗯，我会谨慎的。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_highway_c.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>见米娅挂断了通讯，HK416重新断开了车上的网络。</p>
+
+:audio[] /audio/bgm/m_19summer_zombie_n.m4a
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>虽然已经脱离了监控路段，但是保险起见，在抵达目标地点之前，我们还是保持断网状态吧。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>同意。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>米娅小姐，请从下一个下匝道拐出去。</p>
+
+:sprites[APC556/2/] :remote[] :narrator[米娅] :color[#fff] <p>嗯？这么早就下高速？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>是的，我们需要确定有没有人在追踪我们。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>虽然目前通过多方手段检测，没有人在注意我们。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>但因为不确定这边的手段究竟能做到哪一步，所以还请配合我们。</p>
+
+:sprites[APC556/5/] :remote[] :narrator[米娅] :color[#fff] <p>……我知道了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米娅按照HK416的指示，从下匝道驶出了高速路口。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/bg_street.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凌晨2点15分，法兰克福-法兰克福区，公墓附近的停车场。</p>
+
+:classes[!fade-in] :sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>确定了，没有人在追踪我们的动向！</p>
+
+:sprites[APC556/2/] :remote[] :narrator[米娅] :color[#fff] <p>可以按照导航继续开了吗？</p>
+
+:sprites[HK416Mod/0/|APC556/2/] :remote[] :narrator[HK416] :color[#fff] <p>不，全体下车。</p>
+
+:sprites[HK416Mod/0/|APC556/5/] :remote[] :narrator[米娅] :color[#fff] <p>……什么？</p>
+
+:sprites[HK416Mod/0/|APC556/5/] :remote[] :narrator[HK416] :color[#fff] <p>换一台车，再继续行驶，备用车在A052车位。</p>
+
+:sprites[AR18/3/position|APC556/5/] :remote[] :narrator[AR-18] :color[#fff] <p>所有人，收拾干净车里的痕迹，下车。</p>
+
+:sprites[APC556/5/] :remote[] :narrator[米娅] :color[#fff] <p>你们竟然做到了这个份上……</p>
+
+:sprites[APC556/5/] :remote[] :narrator[米娅] :color[#fff] <p>连法兰克福都进不了，是怎么安排好车辆停在这里的？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>我们有自己的渠道♪</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>这方面就尽情信赖她们吧，甩掉追踪没有比404更专业的了。</p>
+
+:sprites[APC556/5/] :remote[] :narrator[米娅] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米娅心情复杂地下了车。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_cybercitystreet.png
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凌晨2点15分，法兰克福-法兰克福区。</p>
+
+:se[] /audio/se/AVG_Rocket_Gun_Truck.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>其貌不扬的货车熟练地绕开监控密集的主路段，确认未被跟踪后，车辆结束绕圈，钻入一条隐蔽的混乱小巷。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>终于，稳稳停在一所看似废弃的下沉式音乐酒吧门前。</p>
+
+:sprites[APC556/2/] :remote[] :narrator[米娅] :color[#fff] <p>到了。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>下车了，G11。</p>
+
+:sprites[G11Mod/0/shake] :remote[] :narrator[G11] :color[#fff] <p>呜……</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形们从车辆中钻出，AR-18确定无遗漏后，走到司机位置的窗边。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>辛苦你了，米娅小姐。</p>
+
+:sprites[APC556/2/] :remote[] :narrator[米娅] :color[#fff] <p>只要你们别忘记和奈乐的约定，我做的都不算什么。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>明白。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Hume_FourAdventures.m4a
+
+:se[] /audio/se/AVG_Moto_Start.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>所有人形下车后，货车迅速驶离，消失在了夜色中。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形们走下台阶，来到已经关门的酒吧门前。</p>
+
+:sprites[NPC-M400/0/] :remote[] :narrator[赫莎] :color[#fff] <p>……怎么关门了？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>AR-18，你有和她们约定接头方式吗？</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>嗯。</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18走上前敲了敲门。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>喂，您是？</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>我想跟您谈谈。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>您是哪位？</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>我是红，天空的红。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>请换一种称呼。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>好，我是那条小溪。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>藏在草地里，携着煤的残渣。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>门内的声音沉寂了，片刻后，酒吧的大门开启，掀开了黑暗的幕布。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>请进。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>清冷的声音传来，找不到来源的位置。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18对身后的人形点点头，率先踏入了黑暗。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>吧嗒、吧嗒——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>踏在生锈阶梯上的凌乱脚步声，在宽敞的地下空间回荡。</p>
+
+:sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>哇，没想到这下面另有乾坤啊。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>这里的安全等级竟然如此高……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_recordstore.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[NPC_Stevens520/3/position] :remote[] :narrator[？？？] :color[#fff] <p>这里是休谟博士生前购置的私人房产。</p>
+
+:classes[!fade-in] :sprites[NPC_Stevens520/3/position] :remote[] :narrator[？？？] :color[#fff] <p>地下结构复杂，外界信号很难渗透，可以暂时保障你们的安全。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>感谢你的安排，史蒂文斯520小姐。</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[史蒂文斯520] :color[#fff] <p>总算是见到你们了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>少女抬起头来，她正坐在吧台优雅啜饮着和酒吧氛围格格不入的红茶。</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[史蒂文斯520] :color[#fff] <p>人已经来齐了，可以开始聊正事了。</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[史蒂文斯520] :color[#fff] <p>当然如果你们要进行一些无聊的寒暄的话，我也不介意多等五分钟，反正你们已经迟到两小时了。</p>
+
+:sprites[M16A1BOSS/3/] :remote[] :narrator[M16A1] :color[#fff] <p>我想在场的各位都没有这种需求，直接开始吧。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16喝光杯里的威士忌，站起来走近人群。</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>你们比计划多花费了近一倍的时间，路上发生什么情况了吗？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>没有特殊情况，只是出于安全考虑做了一些绕路。</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>必要的措施，没有引起注意就好。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45故作惊讶地发出啧舌声。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>真没想到有一天能看见你们俩正常地对话。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>既然大家都到齐了，那么会议就正式开始了。</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>欸，可是忤逆还没到啊？</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[史蒂文斯520] :color[#fff] <p>已经到了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>史蒂文斯520颇有些不悦地皱起了眉头。</p>
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[？？？] :color[#fff] <p>啊呀，我还以为你会帮我们保留这个惊喜呢。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK12关闭了隐身状态，房间中央的桌上显现出三个白色的身影。</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>忤逆已经到齐了。</p>
+
+:sprites[AK15MOD/3/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>各位晚上好。</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[史蒂文斯520] :color[#fff] <p>首先——</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[史蒂文斯520] :color[#fff] <p>你们给我从桌上下来，那是休谟博士收藏的古董餐桌，缅甸花梨独板老料。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>悉听尊便。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>忤逆也来到人群附近坐下，显然，这场会议的开启条件已经完成了。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>接下来开始讨论具体行动事宜。</p>
+
+:audio[] /audio/bgm/BGM_ev2408_StungtotheMorrow.m4a
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>距离指挥官失踪已经过去了整整8天，在此期间，我们通过各方面找到的情报显示指挥官的失踪和帕拉蒂斯有关。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>根据忤逆提供的情报，帕拉蒂斯的情报都会经过蜂针系统处理，如果能够骇入其中的话一定能找到指挥官的线索。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>是的，我们已经掌握了蜂针系统服务器所在地的大致坐标，就在美因河底。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>蜂针系统的攻克交给404来负责，克罗丝和赫莎为你们提供支援。</p>
+
+:sprites[AR18/3/position|UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>收到。</p>
+
+:sprites[AR18/3/position|NPC_Stevens520/0/position] :remote[] :narrator[史蒂文斯520] :color[#fff] <p>必要的话，我也可以提供援助。</p>
+
+:sprites[AR18/3/position|NPC_Stevens520/1/position] :remote[] :narrator[史蒂文斯520] :color[#fff] <p>毕竟我真的很想知道指挥官到底给那个笨蛋灌了什么迷魂汤……</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>那么克罗丝和赫莎就交给你了。</p>
+
+:sprites[AR18/3/position|NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>法兰克福交通管制后，帕拉蒂斯的行动变得更频繁了。</p>
+
+:sprites[AR18/3/position|NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>我怀疑它们有新的计划。</p>
+
+:sprites[AR18/3/position|NPC-AK12Mod/11/] :remote[] :narrator[AR-18] :color[#fff] <p>这就是我需要忤逆做的，查清楚帕拉蒂斯的行动目的。</p>
+
+:sprites[AR18/3/position|NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>只是查清楚？</p>
+
+:sprites[AR18/3/position|NPC-AK12Mod/11/] :remote[] :narrator[AR-18] :color[#fff] <p>以调查计划为目的，手段不做限制。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>正合我意。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>你们的行动也能为404分散帕拉蒂斯的注意力，但请注意分寸。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>窃窃私语的地下室内，M16细微的表情变化尽数落入HK416眼底。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>在座的各位似乎都分配到了工作，除了某位沉默者。</p>
+
+:sprites[M16A1BOSS/3/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>敏锐地捕捉到HK416言辞中的锋芒，包括AR-18在内，不少人同时将目光投向M16。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>这才是我想看到的嘛♪</p>
+
+:sprites[UMP9Mod/5/] :remote[] :narrator[UMP9] :color[#fff] <p>45姐，别拱火了……</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我没有针对M16的意思，我只是认为大家既然要合作救出指挥官，共享自己知道的情报是理所应当的。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>404拿出了全部的技术，忤逆也给出了这些天搜集到的所有情报，M16是否也该有所表示？</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哗啦——M16微笑着给酒杯倒上威士忌，不急不缓地抬眼对上HK416眼里的锋芒。</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>露尼西亚从艾莫号上带走了指挥官和威廉。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>……</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>问题是，他们现在的位置？</p>
+
+:sprites[M16A1BOSS/2/|HK416Mod/0/] :remote[] :narrator[M16A1] :color[#fff] <p>法兰克福，白区。</p>
+
+:sprites[M16A1BOSS/2/|HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>白区……？</p>
+
+:sprites[M16A1BOSS/2/|HK416Mod/0/] :remote[] :narrator[M16A1] :color[#fff] <p>法兰克福都市传闻常出现过的地方，绝对的干净无污染，只为那些权势之人准备。</p>
+
+:sprites[M16A1BOSS/2/|HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>你的情报来源？</p>
+
+:sprites[M16A1BOSS/2/|HK416Mod/0/] :remote[] :narrator[M16A1] :color[#fff] <p>关于“白区”和指挥官的下落，我能说的只有这么多。</p>
+
+:sprites[M16A1BOSS/2/|HK416Mod/0/] :remote[] :narrator[M16A1] :color[#fff] <p>我现在明面上的身份是国安局雇员，很多事不方便出面。</p>
+
+:sprites[M16A1BOSS/2/|HK416Mod/0/] :remote[] :narrator[M16A1] :color[#fff] <p>对于你们接下来的行动，我只有一个请求——找到指挥官在“白区”的准确坐标。</p>
+
+:sprites[M16A1BOSS/2/|HK416Mod/0/] :remote[] :narrator[M16A1] :color[#fff] <p>剩下的事，我可以想办法。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>了解。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>这也正是我们所期望的。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>话说回来，为什么不在割下蜂巢之前先取点蜜呢？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>等有了更趁手的利器，到时候再彻底清除蜂巢和蛀虫不就方便多了？</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>不错的提议。</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>诸位觉得呢？</p>
+
+:sprites[M16A1BOSS/3/] :remote[] :narrator[M16A1] :color[#fff] <p>我没什么意见。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>要是能从中找到帕拉蒂斯的残余基地，就再好不过了。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我们会尝试破解的。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>行动初步分工安排完毕，行动代号为“阿德剌斯忒亚”。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>没有异议的话，接下来进入下一议程——</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>“阿德剌斯忒亚”行动的具体分工。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

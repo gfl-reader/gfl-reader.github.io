@@ -1,0 +1,796 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nemhran\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-nemhran/NPC-Nemhran_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MorridowNew\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-morridownew/NPC-MorridowNew_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Embla_RPK\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc_embla_rpk/NPC_Embla_RPK_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc_embla_rpk/NPC_Embla_RPK_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc_embla_rpk/NPC_Embla_RPK_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Koleda\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-koleda/NPC-Koleda.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94mod/pic_AN94Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/an94mod/AN94MOD_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/an94mod/AN94MOD_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15mod/AK15MOD_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AK12Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/BGM_Scar_Morichongfeng.m4a\", \"/images/background/bg-theatre.png\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/bg-guildhall.png\", \"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Gatling_gun.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/bgm/GF_21winter_battle_3.m4a\", \"/audio/bgm/GF_21winter_avg_betray.m4a\", \"/audio/se/AVG_Walk.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_2022Saros_SCARL4.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/images/background/bg-warehouseon.png\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/GF_22W_BGM_4.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/AVG_Applause.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/images/background/202407_opera_a.png\", \"/audio/se/AVG_Shield_Startup.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_Dismember.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\", \"/images/background/19winter_inbg_2.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_inbg_2.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕拉蒂斯临时基地</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_3.m4a
+
+:se[] /audio/se/AVG_Shield_Startup.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——尼梅兰启动了久未开启的仪器，空置多日的基地开始重新运作。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>再一次确认后，尼梅兰冷淡地转向身后的人。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……识底深湖链接的通道已经被彻底关闭。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>在备用计划转正之前，你们都尽量不要战斗。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>恩布拉已经出去执行她的“万圣节之夜”了。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>容我提醒一句，她值得信任吗？</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>作为实验的对照组，她的任务已经完成，剩下的作用就是利用她的身份而已。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>啧啧，如果那位指挥官得知这个女人是他们幕后老板送来的。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>不知道会是什么样精彩的表情。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>……注意你的说辞。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>难道不对吗？</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>人类嘴上总是冠冕堂皇，行为却实在肮脏下贱。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>这一点你不是学会了吗？</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>哎呀，我还以为我那些小私心，尼梅兰姐姐已经放过了。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>……我只是觉得你的行为很多余。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>我们都是被挑选出来的执行人，国际象棋中的士兵而已。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>……尼梅兰姐姐没有追求，或者说欲望吗？</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>……你我的关系不足以谈论这些。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>也是。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>那换个问题吧。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>父亲大人为什么要舍弃阿佛那斯？</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>甚至以身犯险去见那位指挥官，你觉得到底是为什么？</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>他不是放弃阿佛那斯，而是让它平稳降落在法兰克福。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>从地下搬到地上，从黑区来到白区。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>作为涅托，我们出现在人类社会尚被认为是“异种”，父亲大人想要改变这样的局面。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>真可笑，明明我们也是“人类”呢。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>这正是父亲大人的意思。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>经过这一次筹划，我们会正式登上人类的舞台。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>成为“二等公民”？</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>不，也许是一等公民。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>你真有信心，那些精英阶层会认为他们跟我们是一样的东西？</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>他们从不自认为是公民。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>而是神。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>尼梅兰姐姐真是比我刻薄多了。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>人类对待同类的手段，比我们残忍得多。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>默莉朵，缇和格雷的事情，我不希望再次发生。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>现在我们无法生产出高级涅托，短期内的局势都会非常被动。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>一旦失去布拉梅德，我想你知道后果。</p>
+
+:sprites[NPC-Nemhran/0/position|NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>我不知道你在说什么。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>是吗？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰冷冷地瞥了一眼默莉朵，转身回到自己的工作。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默莉朵却没有走开，反而更近了一步。</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>“万圣节之夜”的内容，现在可以对我明说了吗？</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>恩布拉会现身人间。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>以普通人类“安洁”的身份死而复生。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>让所有人类见识到——永生真正存在。</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>永生……这对人类可真是永恒的诱惑。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>这就是父亲要我们做的事情。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>也是帕拉蒂斯技术的一次小小面世。</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>那么代价呢？人类会知道换取这样的永生，需要付出什么样的代价吗？</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>人类是短视的，总是为了眼前一点小小的利益而放弃长远的打算。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>他们无法理解父亲大人的计划，当然也不需要理解。</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>明白了。</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默莉朵慢慢退去，转身离开了大厅。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>……恩布拉，你真的会如她所愿吗？</p>
+
+:classes[!fade-in] :sprites[NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>会执行一个这么简单的任务吗？</p>
+
+:classes[!fade-in] :sprites[NPC-MorridowNew/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>让我拭目以待吧。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-guildhall.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福 法兰克福区 谢尔比乌斯和安德烈广场</p>
+
+:audio[] /audio/bgm/BGM_Scar_Morichongfeng.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉悠闲地绕着喷泉散步，不远处的老歌剧院外悬挂着巨幅《浮士德》海报。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>今天是老歌剧院的休息日，天气也有些寒冷，周边冷冷清清，只有她慢慢走近。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的手上提了一个纸袋，里面装满了刚出炉的魔鬼面包。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一点细细的雪落在眼前，恩布拉抬头看了看灯火通明的夜色。</p>
+
+:classes[!fade-in] :sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>这样美丽的万圣节，应当配上最有趣的游戏。</p>
+
+:classes[!fade-in] :sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>节目即将开演，不知道我的客人，能不能准时抵达呢？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她拿出一枚面包，轻轻地咬了一口，充斥着辛辣咸香的香气，作为庆典食物，它尝起来不算美味，但足够令人快乐。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴滴——</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>格拉芙，我们的玉米迷宫准备好了吗？</p>
+
+:sprites[NytoWhite/0/通讯框] :remote[NytoWhite/0] :narrator[格拉芙] :color[#fff] <p><span style="color: #00CCFF">当然，恩布拉姐姐，道具全部就位，演员也全部候场。</span></p>
+
+:sprites[NytoWhite/0/通讯框] :remote[NytoWhite/0] :narrator[格拉芙] :color[#fff] <p><span style="color: #00CCFF">只等姐姐的到来，我们就可以开启令人激动的“万圣节之夜”。</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉挂断通讯，她呼出一口白雾，细细端详着建筑顶上的飞马和墙体上的每一座女神雕塑。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她从老歌剧院的正门进入，缓缓徜徉在莫扎特门廊。</p>
+
+:classes[!fade-in] :sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>早在莎士比亚的时代，故事就已经全部写完。</p>
+
+:classes[!fade-in] :sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>而几百年前的浮士德，又如何在今天重新焕发光彩呢？</p>
+
+:classes[!fade-in] :sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>每一代人有每一代人的故事，每一代故事亦有每一代编剧的改编。</p>
+
+:classes[!fade-in] :sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>“人若追求梦想，就会沦为恶魔的奴隶。”</p>
+
+:classes[!fade-in] :sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>“人若得到满足，就会上升希望的天堂。”</p>
+
+:classes[!fade-in] :sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>各位来宾，欢迎收看我的浮士德新编——</p>
+
+:classes[!fade-in] :sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>万圣节之夜。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in memories !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只有飞蛾知道，火焰究竟有多迷人。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即便知晓最终的命运，也会义无反顾地扑向灭绝的死寂。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>死亡会是终点吗？</p>
+
+:sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p><span style="color: #A9A9A9">在每一次苏醒的时候……我都能嗅到不一样的空气。</span></p>
+
+:sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p><span style="color: #A9A9A9">没有哪一次不让我怀念曾经。</span></p>
+
+:sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p><span style="color: #A9A9A9">安洁……</span></p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>……你会在新世界为我留下位置吗？</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-theatre.png
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒。恩布拉按亮灯的开关，墙上蜡烛形的挂灯发出幽暗摇曳的光，忽明忽暗地。</p>
+
+:se[] /audio/se/AVG_Walk.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哒、哒哒……剧院深处传来怪异的声音。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>借着微弱的灯光，她踏上了楼梯，来到了二层深处的职员室门。</p>
+
+:classes[!fade-in] :sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-warehouseon.png
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>推开职员室门，声音似乎消失了。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉快速扫视，里面是一些道具杂物，还有订着一张演员出场安排的表。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>显然是在为那出备受期待的《浮士德》做准备。</p>
+
+:classes[!fade-in] :sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>啧啧，还有布拉梅德的版本啊。</p>
+
+:classes[!fade-in] :sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>她演海伦么……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉饶有兴致地凑近表格。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>布拉梅德似乎是主役角色，时间的安排几乎填满了“海伦”的格子。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但很可惜，现在这些格子边上都打上了取消的备注。</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>如果魔鬼能满足你所有的欲望，你愿意出卖灵魂吗？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>手指轻轻划过放在一边的台本，恩布拉小声哼唱起来。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘀嘀嘀。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而就在这时，恩布拉的通讯响了。</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>是谁呢？</p>
+
+:sprites[NytoWhite/0/通讯框] :remote[NytoWhite/0] :narrator[格拉芙] :color[#fff] <p><span style="color: #00CCFF">袭——</span></p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>嗯？</p>
+
+:sprites[NytoWhite/0/通讯框] :remote[NytoWhite/0] :narrator[格拉芙] :color[#fff] <p><span style="color: #00CCFF"><span style="font-size: 1.0em">……我们被袭击了！！</span></span></p>
+
+:sprites[NytoWhite/0/通讯框] :remote[NytoWhite/0] :narrator[格拉芙] :color[#fff] <p><span style="color: #00CCFF">是忤逆！</span></p>
+
+:sprites[NytoWhite/0/通讯框] :remote[NytoWhite/0] :narrator[格拉芙] :color[#fff] <p><span style="color: #00CCFF">恩布拉姐姐……老歌剧院里……</span></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯——！</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滋滋滋……</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯断开。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>啧啧。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>身后的异动使得恩布拉条件反射地转过了身。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但看清来人之后，她松了口气。</p>
+
+:sprites[NPC-Koleda/0/gradientshow] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一位黑涅托悠闲地走进了房间，随即转过了身，背对着恩布拉，准备关上门。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>你来了？那么所有人应该都到齐了。</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>RPK-16，你看到自己的结局了吗？</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_TalesofTheBlackFreighter.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哐。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>光源在瞬间被切断。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉听见了空气被撕裂的声音——</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>……下手真狠啊。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉在黑暗中翻滚开，避免了和瞄准她的装甲弹正面接触。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——没有给她多余的反应时间，一连串子弹已经追着她紧咬不放。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉在火力的逼迫下，跑上了毫无遮挡的舞台。</p>
+
+:se[] /audio/se/AVG_20Winter_Gate_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘎吱——剧院的大门被人关闭。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_opera_a.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉踏上舞台。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>头顶的射灯渴求地追踪着她的身影，连正中央的水晶吊灯也发出令人目眩的光芒。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>另一束追光打在了站在观众席中的黑涅托。</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>真是个适合作为你结局的地方。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>12，为什么不用你那具改造后的素体呢？</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>你对我的品味有这么厌恶吗？</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>忍一忍吧，那是阿佛那斯仅存的几具能够给人形使用的素体，还是实验室的最新版本。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>说不定比肖的技术更好。</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……不会有人比肖更好。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑涅托站在光柱里，犹如魅影般冷冷注视着沐浴在灯光下的恩布拉。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉露出女主角一般的优雅笑容。</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>所以，忤逆小队都到齐了吧？</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>能够坐在前排仔细欣赏你的死亡。</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>怎么会有人缺席？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉仔细打量着这间剧场，这是老歌剧院复原最完整，也最华丽的中心剧场。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>上下一共有三层看台，是和谐的“法国式”结构，能容纳两千多人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但这一次她的观众只有三位……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉向二层看台的位置望去，那里是AN-94最喜欢的协防位置。因为有AK-15在的时候，大家会默契的把大门的位置让给她。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>这位是AN-94，忤逆的“雪狼”。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>经过改造提升了近战能力和火力。</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉并不用刻意去锁定AK-15的位置，她一直都在最显眼的位置。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>大门口的那位是就是AK-15，忤逆的“白獒”。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>我们新苏联最强大的人形。</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>但是12，我并不喜欢你这个样子。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑涅托站在第一层正中间的观众席前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冷漠得如同一尊雕塑。</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>我还是更喜欢我帮你挑选的素体。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在绚丽的水晶吊灯下，时隔数日，忤逆再度相聚。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>请允许我，为你们献上万圣节的特别节目。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>由恩布拉女士改编并主演的《浮士德》，正式开场——</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>第一幕——寻找浮士德。</p>
+
+:se[] /audio/se/AVG_Applause.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉拍了拍手。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>出来吧，我的墨菲斯托们。</p>
+
+:se[] /audio/se/AVG_BaseDoor_Close.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-theatre.png
+
+:audio[] /audio/bgm/GF_21winter_avg_betray.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>台上垂挂的幕布一层层拉开，恩布拉的身后站满了全副武装的白教武装。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:se[] /audio/se/AVG_Gatling_gun.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>枪林弹雨朝着正前方扫去，观众席上的黑涅托瞬间倒在地上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-theatre.png
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>我的浮士德，你在哪里。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>我寻觅着你，奔赴向你。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>我向你允诺美好的未来。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>当最终的一切都被清算，你仍然还是你。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>但如果你愿意成为我的同伙，加入这场冒险。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>那我也心甘情愿为你奉上我的一切。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>枪声和碰撞声交织成激动人心的协奏曲，伴随着恩布拉的歌声谱奏出美丽的乐章。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>如潮水一般出现的白兵宛如墨菲斯托从地狱寻来的魔鬼，涌向孤零零的两位观众。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15和AN-94以无比的默契，枪火扫向快速袭来的白色威胁。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>改造后的素体，已经经历过太多次和帕拉蒂斯的对决。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>无论是作战方式还是作战强度，都不足为惧，更何况眼前的这些并不是高级单位。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唯一令人无法判断的，是舞台上的……熟悉而又陌生的人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的眼神无比疯狂，她的笑容无比沉醉。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_opera_a.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>如果这能满足你的欲望，那么我将是你的仆从、奴隶。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>你戴上数百万根发丝编就的假发。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>把几尺厚的靴子踩在脚下。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉笑眯眯地看着涅托们如潮水般围堵着现身的两人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15是绝对不会退后的，那么二层看台上的目标毫无意外将成为突破口。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94的位置遭到多名白涅托的冲击，在摇晃不定的光线下，涅托们穿梭在光明和阴影中，犹如魔鬼的爪牙般纠缠不放。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-theatre.png
+
+:se[] /audio/se/Select.m4a
+
+:classes[fade-in !blank] :sprites[AN94MOD/6/] :remote[] :narrator[AN-94] :color[#fff] <p>……我不会让你得逞的。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正如恩布拉了解忤逆，AN-94同样了解。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94知道恩布拉在想什么，她要找出隐藏行踪的AK-12，只要AK-12还藏在这里，就没有人敢轻举妄动。</p>
+
+:sprites[AN94MOD/4/] :remote[] :narrator[AN-94] :color[#fff] <p>……16，不要小看我。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94扯过眼前的白兵替自己挡住从舞台上远程攻击的弹道。</p>
+
+:se[] /audio/se/AVG_2022Saros_SCARL4.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她以相当快的速度完成换弹。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然后迅速地切换攻击模式。</p>
+
+:sprites[AN94MOD/6/] :remote[] :narrator[AN-94] :color[#fff] <p>……如果你觉得我是弱点和突破口。</p>
+
+:sprites[AN94MOD/6/] :remote[] :narrator[AN-94] :color[#fff] <p>那我会将这里变成埋葬你的墓地。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94轻巧地翻过二层看台，她知道恩布拉对这里的地形有详细的了解，但她同样如此。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在这种法国式结构里，想要从看台抵达舞台的最快方式——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>并不是后面的阶梯，也不是从眼前的涅托尸体上越过。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而是——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>天花板上的吊灯。</p>
+
+:sprites[AN94MOD/4/] :remote[] :narrator[AN-94] :color[#fff] <p>你不出手吗？RPK！</p>
+
+:sprites[AN94MOD/4/] :remote[] :narrator[AN-94] :color[#fff] <p>还是说你已经做好赎罪的准备了？</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94轻巧地跃上吊灯，像一发离开枪膛的子弹，射向舞台中心的女人。</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>变故突生！</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一柄巨大的镰刀斩向吊灯上的AN-94，因为在AN-94看不见的地方，灯架后侧的位置上，隐藏着一位白涅托。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[格拉芙] :color[#fff] <p>恩布拉姐姐算得真准。</p>
+
+:sprites[AN94MOD/4/] :remote[] :narrator[AN-94] :color[#fff] <p>！</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>藏在阴影中的格拉芙发出了猖狂的笑声，她趁着AN-94飞跃的瞬间，击中了她的胳膊。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>犹如折断羽翼的小鸟，犹如穿破大气层的流星，AN-94向着一层观众席坠落——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下面等待她的，是无数举着屠刀的白兵。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一串枪火射向AN-94身下的涅托。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>涅托倒地的反向，完美地呈现出击杀者的位置。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_opera_a.png
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>你会永远像现在这样。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>直到永远，你都会和现在一样。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉一曲唱毕，脸上露出满意的微笑。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>前辈，找到你了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-theatre.png
+
+:audio[] /audio/bgm/GF_22W_BGM_4.m4a
+
+:classes[fade-in !blank] :sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉打了个响指，头顶降下一排幕布。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一批新的白兵再度来到战场。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94终于击倒了最近的两个涅托，获得了短暂的空闲——</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>12，你就这么不想让我看见你吗？</p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>观众总是不会回应我们的问题，那么格拉芙你来回答吧。</p>
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>你们知道，对于狼群来说最可怕的是什么吗？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-theatre.png
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格拉芙从灯架上跃下。</p>
+
+:classes[!fade-in] :sprites[NytoWhite/0/] :remote[] :narrator[格拉芙] :color[#fff] <p>……请恩布拉姐姐示下。</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>是没有“头狼”。</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>所以，在对付忤逆的时候，一定要找到藏身在黑暗中的那个人。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[格拉芙] :color[#fff] <p>找到以后呢？</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>找到以后，应该让我们的优秀演员们去邀请她们共舞。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉微笑着看向一位白涅托，手指指向前方的观众席，耐心地为她解释道。</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>对付AN-94这匹雪狼，可以试试电子战，让最擅长电子战的“布拉梅德”去让她体验一下来自帕拉蒂斯的数据洪流。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[格拉芙] :color[#fff] <p>是。</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>而白獒，她就是为战斗而生的，请“默莉朵”前去邀请，让她见识一下陷阱的魅力。</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>而天花板上隐身的那位。</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>是我们的“头狼”——</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>AK-12，至于她擅长什么嘛——</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>她没有不擅长的。</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>因为她使用的素体，是目前帕拉蒂斯能达到的最尖端的机械产物。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[格拉芙] :color[#fff] <p>那……那该让谁去？</p>
+
+:sprites[NPC_Embla_RPK/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>当然是“尼梅兰”，头狼就该和头狼角逐。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[格拉芙] :color[#fff] <p>明白。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恩布拉抬头，将手伸向头顶绚烂的水晶灯。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>既然找到了浮士德，那么，让我们开始第二幕吧！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC_Embla_RPK/1/] :remote[] :narrator[恩布拉] :color[#fff] <p>第二幕——永不停歇的舞会。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/GF_21winter_battle_3.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>炫目的水晶灯，刺眼的射灯，和挂在墙上的晦暗灯光在这一瞬全都陨灭。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只剩下黑暗在徘徊。</p>
+
+:sprites[AN94MOD/6/] :remote[] :narrator[AN-94] :color[#fff] <p>……</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">停留在原地。</span></p>
+
+:se[] /audio/se/AVG_NightVision_Start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>忤逆没有轻举妄动，她们开启了雪狼之眼，同时仔细聆听着舞台上的每一点动静。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>窸窸窣窣——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在难捱的黑暗中，似乎有什么靠近了。</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>光芒在瞬间撕裂黑暗，照亮了华丽的舞台。</p>
+
+:se[] /audio/se/AVG_Dismember.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>最亮的光点处，向外疯狂延展而出的骨刺，和层叠的白色轮廓，绽开了无限的生机，将舞台中央的女主角恩布拉包裹。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>长裙的白照亮了整个舞台，尖刺反射状的展开，身处其中的少女向观众席微微伸手。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_opera_a.png
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[恩布拉] :color[#fff] <p></p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[恩布拉] :color[#fff] <p>久等了——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -1,0 +1,582 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"KP31\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/kp31/pic_KP31.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/kp31/pic_KP31_M_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Px4Storm\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/px4storm/pic_Px4Storm.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/px4storm/pic_Px4Storm_M_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/px4storm/pic_Px4Storm_M_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/px4storm/pic_Px4Storm_2801.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/px4storm/pic_Px4Storm_M_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"FP6\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/fp6/pic_FP6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"hkcaws\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hkcaws/pic_HKCAWS.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/hkcaws/pic_HKCAWS_4003.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/hkcaws/pic_HKCAWS_M_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RFB\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/rfb/pic_RFB_M_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"TMP\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/tmp/pic_TMP_2807.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Type100\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/type100/pic_Type100.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_HanabiYousei\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc_hanabiyousei/hanabi_b_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/m_19christmas_theme.m4a\", \"/audio/bgm/BGM_Brain.m4a\", \"/images/background/bg-corridor.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/雪地.png\", \"/audio/bgm/m_avg_tension.m4a\", \"/images/background/单挑.png\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/se/GF_Halloween_Wind_loop.m4a\", \"/audio/bgm/m_wv_scenario.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/bg-barxmas.png\", \"/audio/bgm/m_avg_hope.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/bg-warehouseoff.png\", \"/audio/se/AVG_AMB_Restaurant.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/雪地.png
+
+:audio[] /audio/bgm/GF_EV4_Map2.m4a
+
+:se[] /audio/se/GF_Halloween_Wind_loop.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>1个月前，距离格里芬基地约50公里的雪山地带，一支格里芬小队正在执行远征任务。</p>
+
+:se[] /audio/se/Select.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>索米的枪口正对着Px4风暴，脸上的肃杀之气在寒风中染上了冰霜。</p>
+
+:sprites[KP31/0/] :remote[] :narrator[索米] :color[#fff] <p>……Px4风暴，我最后一次警告你。</p>
+
+:sprites[KP31/0/] :remote[] :narrator[索米] :color[#fff] <p>不要用傀儡冒充本体，以便擅自脱离队伍搜集物资，你这样做不仅让自己的处境变得危险，也让我们为了找你不得不进入任务规划路线以外的危险区域。</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>我很抱歉，索米，现在可以把你的枪放下来了吗？</p>
+
+:sprites[FP6/0/] :remote[] :narrator[FP6] :color[#fff] <p>我知道你还接受了黑市的委托，寻找一些可以卖出高价的物资。</p>
+
+:sprites[FP6/0/] :remote[] :narrator[FP6] :color[#fff] <p>但你现在正和我们一起执行任务，请把我们的安危也放入你的考虑，否则你知道后果。</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>好的，好的，当然没问题♪</p>
+
+:sprites[FP6/0/] :remote[] :narrator[FP6] :color[#fff] <p>索米，把枪放下吧。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>索米放下了枪，CAWS注意到，Px4风暴自始至终都没有改变过她的表情。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>对一切都漫不经心的虚浮笑容。</p>
+
+:sprites[FP6/0/] :remote[] :narrator[FP6] :color[#fff] <p>我们现在得回到原来的规划路线了。</p>
+
+:sprites[FP6/0/] :remote[] :narrator[FP6] :color[#fff] <p>索米，麻烦你在前面探路，后面的跟上，别落后太远！</p>
+
+:sprites[KP31/0/] :remote[] :narrator[索米] :color[#fff] <p>收到。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>索米看着GPS走向了队伍的前方，担任队长的FP6尽职尽责地确认着队员们的位置和状态。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>似乎是注意到了CAWS好奇的凝视，Px4风暴主动走到CAWS的身边。</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>别紧张，新人，大家都是很好相处的。</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>对我这么凶，只是因为我违反了规则，但只要你做个遵守规则的乖孩子，就不会有事的。</p>
+
+:sprites[hkcaws/0/position|Px4Storm/0/] :remote[] :narrator[CAWS] :color[#fff] <p>我以为格里芬基地的人形都是优先队友派。</p>
+
+:sprites[hkcaws/0/position|Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>哈哈，所以我是个异类呀，跟我搭档的人形经常遭遇不幸喔。</p>
+
+:sprites[hkcaws/0/position|Px4Storm/4/] :remote[] :narrator[CAWS] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[FP6/0/|Px4Storm/4/] :remote[] :narrator[FP6] :color[#fff] <p>Px4风暴，你的位置在队伍的中间。</p>
+
+:sprites[FP6/0/|Px4Storm/4/同时置暗] :remote[] :narrator[] :color[#fff] <p>FP6冷冷地出现在Px4风暴的身边，隔开了她和CAWS。</p>
+
+:sprites[Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>了解，队长！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>确认Px4风暴归位后，FP6转向CAWS。</p>
+
+:sprites[FP6/0/] :remote[] :narrator[FP6] :color[#fff] <p>CAWS，你是第一次执行远征任务，我作为此次行动的队长有义务提醒你。</p>
+
+:sprites[FP6/0/] :remote[] :narrator[FP6] :color[#fff] <p>Px4风暴的作战能力没有问题，但她对金钱的热爱让她经常做出一些失去理智的行为，并间接地连累队友。</p>
+
+:sprites[FP6/0/] :remote[] :narrator[FP6] :color[#fff] <p>你不要被她友善的外表欺骗，掉以轻心。</p>
+
+:sprites[hkcaws/0/position] :remote[] :narrator[CAWS] :color[#fff] <p>嗯，明白。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FP6离开后，CAWS的目光再次转向Px4风暴，恰好对上她向后投来的微笑。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>依然是那样漫不经心的笑容。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就像此刻她应对狂怒的索米一样。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/单挑.png
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>12月24日下午4点45分，基地走廊，距离圣诞节还有1日。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>走廊回荡着索米的怒吼，CAWS望向Px4风暴，后者给了她一个示意安心的笑容。</p>
+
+:classes[!fade-in] :sprites[KP31/8/] :remote[] :narrator[索米] :color[#fff] <p><span style="font-size: 1.0em">你这个坏女人，为了利益真是不择手段啊！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对索米冲天的怒火，Px4风暴却意外得平静。</p>
+
+:sprites[Px4Storm/5/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>嗯……索米，我是真的不知道你在说什么。</p>
+
+:sprites[Px4Storm/5/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>邮件，相同的策略什么的，有更详细的说明吗？</p>
+
+:sprites[KP31/8/] :remote[] :narrator[索米] :color[#fff] <p>说明？你还需要什么说明？！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>意识到索米在盛怒之中，CAWS决定先让双方都冷静下来。</p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p>索米小姐，这中间可能真的有什么误会，不如我们坐下来……</p>
+
+:sprites[KP31/8/] :remote[] :narrator[索米] :color[#fff] <p>明明那次任务你也在，怎么还会被她骗了？！</p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>熟悉的警告让CAWS回想起了一个月前的任务。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那次任务最终以在规划路线上意外遭遇雪崩而草草结束，全员失去了雪崩发生至维修重启之间的记忆，除了Px4风暴。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但Px4风暴本人并没有告诉大家的意思。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>因此，各种“Px4风暴趁着大家宕机疯狂收集了材料后才请求支援”的猜测甚嚣尘上……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CAWS的眼神又一次落在Px4风暴的身上，她少见地收敛起了轻浮，露出了些许严肃认真。</p>
+
+:sprites[Px4Storm/5/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>索米，你能不能先冷静下来……</p>
+
+:sprites[KP31/8/] :remote[] :narrator[索米] :color[#fff] <p>冷静？！你要我怎么冷静，我和两个搭档努力了一天的成功就这么白费！</p>
+
+:sprites[Px4Storm/5/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>这个小型存储器真的是我第一次见，我检查了我的邮件，才看见了赫丽安小姐发的警告邮件。</p>
+
+:sprites[Px4Storm/5/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>可是这真的与我无关，今天我一直在和我的搭档发放礼物，很忙的呢……</p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p>这一点我可以证实。</p>
+
+:sprites[KP31/8/] :remote[] :narrator[索米] :color[#fff] <p>……</p>
+
+:sprites[RFB/6/] :remote[] :narrator[RFB] :color[#fff] <p>索米，也没有直接证据表明是她们做的……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>紧绷的气氛稍微松动了下来。</p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p>或许我们可以坐下来，好好——</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[FP6] :color[#fff] <p><span style="font-size: 1.0em">里面的人给我听着！把手举起来，你们被捕了！</span></p>
+
+:sprites[/0/] :remote[] :narrator[樱花] :color[#fff] <p><span style="font-size: 1.0em">你们被捕了！</span></p>
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从走廊两端的尽头传来了高音喇叭的呼喊，被包围在中间的人形们明显慌了起来。</p>
+
+:sprites[RFB/6/] :remote[] :narrator[RFB] :color[#fff] <p>诶？！我们是不是该跑了……</p>
+
+:sprites[TMP/2/] :remote[] :narrator[TMP] :color[#fff] <p>要被捕了吗！</p>
+
+:sprites[KP31/8/] :remote[] :narrator[索米] :color[#fff] <p>跑什么？我们什么也没有做错。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对突如其来的警告，索米显得无所畏惧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4风暴轻声在CAWS耳边提醒。</p>
+
+:sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>CAWS，做好准备。</p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p>准备？什么准备？</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FP6和樱花从走廊的两头包抄而来。</p>
+
+:sprites[RFB/6/] :remote[] :narrator[RFB] :color[#fff] <p>我们……什么也没做啊！</p>
+
+:sprites[FP6/0/] :remote[] :narrator[FP6] :color[#fff] <p>不是你们。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>FP6锐利的眼神从索米一行的身上扫过，扎在了Px4风暴的身上。</p>
+
+:sprites[FP6/0/] :remote[] :narrator[FP6] :color[#fff] <p>好久不见，Px4风暴。</p>
+
+:sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>已经有一个月没见了呢。</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>你们使用廉价劣质礼物恶意骗取人形们的圣诞币，已经违反活动规则第7条……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>就是现在。</p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p>嗯？</p>
+
+:audio[] /audio/bgm/m_avg_tension.m4a
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4风暴抢先开跑，从樱花的身边闯过。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CAWS虽然还没搞清楚情况，但本能已经促使她跟上了Px4风暴的脚步。</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p><span style="font-size: 1.0em">你们站住！</span></p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p>喂，一开始，你明明说的只是组队送礼而已！</p>
+
+:sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>生活就是这样嘛，总会朝着你想不到的方向发展！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在两人夺命狂奔的途中，Px4风暴还抽空回头对CAWS扮了个鬼脸。</p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p><span style="color: #A9A9A9">昨晚明明不是这样的计划！</span></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-barxmas.png
+
+:audio[] /audio/bgm/m_19christmas_theme.m4a
+
+:se[] /audio/se/AVG_AMB_Restaurant.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>12月23日晚上8点，热闹的咖啡厅，距离圣诞节还有2日。</p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一张张陌生的面孔和自己擦肩而过，确认没有相识的人形在附近，低头独行的CAWS没忍住浮现出了一个久违的笑容。</p>
+
+:classes[!fade-in] :sprites[hkcaws/4/] :remote[] :narrator[CAWS] :color[#fff] <p><span style="color: #A9A9A9">……只要能获得足够多的圣诞币，就能由指挥官实现一个愿望。</span></p>
+
+:classes[!fade-in] :sprites[hkcaws/4/] :remote[] :narrator[CAWS] :color[#fff] <p><span style="color: #A9A9A9">我今年的奖金终于可以翻倍了……哈哈……</span></p>
+
+:classes[!fade-in] :sprites[hkcaws/4/] :remote[] :narrator[CAWS] :color[#fff] <p><span style="color: #A9A9A9">翻倍会不会太便宜指挥官了？三倍、五倍……或许……</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一只手不识相地搭在了CAWS的肩上。</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>你好呀，我是Px4风暴。</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>好久不见，你还没有删掉关于我的记忆吧？</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[CAWS] :color[#fff] <p>……</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[CAWS] :color[#fff] <p>我记得你，我们之前一起执行过远征任务。</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>那太好了，这样就可以直接进入主题了。</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>亲爱的CAWS，请跟我一起组队吧。</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[CAWS] :color[#fff] <p>拒绝。</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>我都还没有说完组队的内容呢……</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[CAWS] :color[#fff] <p>根据我对你的了解，你制定的计划不会太靠谱，且往往从方向开始就很邪门。</p>
+
+:sprites[hkcaws/0/|Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>嘿诶……很了解我嘛……</p>
+
+:sprites[hkcaws/0/|Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>但如果我说，是一个能稳赢这场比赛的计划呢？</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CAWS的心咯噔了一下，这个危险的女人也想要赢得这场比赛。</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>为什么要找我组队？</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>因为在我认识的格里芬基地的众多天真人形里，似乎只有你和我是一丘之貉呢。</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>认清现实，放弃无聊的幻想，只想赚钱……</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>我确实是想赚钱，但并不想跟你联手，况且这次比赛并没有团体选项，抱歉了。</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>诶——别走啊！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CAWS在人群中熟练地穿梭起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但没想到的是，Px4风暴在黏人这方面也异常的熟练。</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>你听我说完计划嘛！</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>这次比赛的奖励这么诱人，肯定会有很多人形参与角逐的，单打独斗的话输面太大了。</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>嗯，你说得对。</p>
+
+:sprites[Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>我的计划呢，是通过礼物来换取圣诞币。</p>
+
+:sprites[Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>你想想，我们基地里有多少内向的孩子，平常不敢交际，到了圣诞节就只会窝在宿舍里。</p>
+
+:sprites[Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>多可怜呀，要是这时候出现两个圣诞老人上门送礼，那些孩子不得高兴坏了，主动送上圣诞币？</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>嗯，真是个好主意。</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>那你怎么还加快脚步了呢？</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>我这是为你感到高兴，这么棒的主意，一定可以让你稳赢。</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>没错，万事俱备，只差一个完美的搭档了。</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>你已经有这么完美的计划，想找到搭档还难吗？</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4风暴猛地一扑，钳住了CAWS的胳膊。</p>
+
+:sprites[hkcaws/0/shake] :remote[] :narrator[CAWS] :color[#fff] <p>你干什么？！</p>
+
+:audio[] /audio/bgm/GF_Memorial.m4a
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>对不起，CAWS，我说谎了。</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>其实我……只找得到你做搭档……</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>因为大家都很害怕我，不愿意搭理我，只有你……</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[CAWS] :color[#fff] <p>……</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>我们一起执行任务的那次，你不就能看出来，大家有多讨厌我了吗？</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>CAWS，只有你，愿意跟我说话……</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[CAWS] :color[#fff] <p>……</p>
+
+:sprites[Px4Storm/0/同时置暗] :remote[] :narrator[] :color[#fff] <p>此刻的CAWS还不知道，翌日的她将认识到，Px4风暴的演技有多么精湛，以及她的交际手段有多么厉害。</p>
+
+:sprites[Px4Storm/0/同时置暗] :remote[] :narrator[] :color[#fff] <p>而现在，CAWS的心智里只有一个月前执行任务的那场暴风雪。</p>
+
+:sprites[Px4Storm/0/同时置暗] :remote[] :narrator[] :color[#fff] <p>抢在CAWS开口前，Px4风暴握住她的手补充了自己的计划。</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>我需要一个人来帮我卸下大家的心防，这样才能让我们进屋发放礼物，进行下一步计划。</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>当然，准备礼物的事情，全部交给我来办就好。</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>你只需要，帮我敲开大家的门。</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[CAWS] :color[#fff] <p>……</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[CAWS] :color[#fff] <p>如果只是这样的话，可以。</p>
+
+:sprites[Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>真的吗！太好了，CAWS，我们一定会成为最默契的搭档的！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冥冥之中，CAWS的耳边回荡着索米和FP6的警告。</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>等下，那分成呢？</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>当然是五五分啦，我们一起合作直到24号结束。</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>然后25号一天我们各自作战，看谁拿到的圣诞币更多咯。</p>
+
+:sprites[hkcaws/0/|Px4Storm/0/] :remote[] :narrator[CAWS] :color[#fff] <p>听上去还算是公平的计划。</p>
+
+:sprites[Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>那么，合作愉快♪</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4风暴给了CAWS一个真诚的笑容。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就像她敲开每一扇天真孩子的门时一样的真诚。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/雪地.png
+
+:audio[] /audio/bgm/m_wv_scenario.m4a
+
+:se[] /audio/se/GF_Halloween_Wind_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>12月24日下午4点，基地附近，距离圣诞节还有1日。</p>
+
+:classes[!fade-in] :sprites[NPC_HanabiYousei/2/position] :remote[] :narrator[花火妖精] :color[#fff] <p>……我不明白，圣诞节是互相送礼的节日吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正在忙于布置圣诞烟火表演的花火妖精迷惘地抱着Px4风暴赠与的礼物。</p>
+
+:sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>不只是如此哦，据说，在圣诞节当天满足别人心愿的话，会在未来收到意想不到的惊喜。</p>
+
+:sprites[NPC_HanabiYousei/2/position] :remote[] :narrator[花火妖精] :color[#fff] <p>真的吗？那是什么样的惊喜？</p>
+
+:sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>惊喜之所以被称之为惊喜，正是因为它的不可知呀。</p>
+
+:sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>只要你心怀虔诚的信念，就一定会等到的。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4风暴蹲在花火妖精的面前，温柔地抚摸着她的头，俨然是——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>俨然是个专业的幼童看护人形，CAWS忍不住在心里猜测起来。</p>
+
+:sprites[NPC_HanabiYousei/2/position] :remote[] :narrator[花火妖精] :color[#fff] <p>我明白了，有机会的话，我也要去实现别人的心愿！</p>
+
+:sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>好哦，加油！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>收下花火妖精的圣诞币后，Px4风暴和CAWS走向基地。</p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p>你以前是做幼童看护的？</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>当然不是，我的经历复杂又神秘……</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[CAWS] :color[#fff] <p>可是你刚刚看上去，很擅长和孩子打交道。</p>
+
+:sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>想要解锁这段经历，那可是另外的价格。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4风暴神秘莫测地笑了笑，没有再继续这个话题。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-warehouseoff.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>12月24日下午5点，基地走廊，距离圣诞节还有1日。</p>
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CAWS和Px4风暴从维持秩序组和热心群众的围捕中，逃到了仓库中。</p>
+
+:classes[!fade-in] :sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p>刚刚她们说的什么用廉价礼物骗取圣诞币是怎么回事？</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>哦，我们的礼物是我低价从附近的批发市场买的破烂。</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[CAWS] :color[#fff] <p>……</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[CAWS] :color[#fff] <p><span style="font-size: 1.0em">这不是诈骗吗？！</span></p>
+
+:sprites[hkcaws/2/|Px4Storm/5/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>唔……骗圣诞币算吗……</p>
+
+:sprites[hkcaws/2/|Px4Storm/5/] :remote[] :narrator[CAWS] :color[#fff] <p>而且竟然瞒到现在才告诉我？！</p>
+
+:sprites[hkcaws/2/|Px4Storm/6/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>你也没问我啊……</p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p>你——</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4风暴捂住了CAWS正欲怒骂的嘴。</p>
+
+:sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>嘘……反正我们已经是一伙的了，你现在想下船也来不及了。</p>
+
+:sprites[hkcaws/2/shake|Px4Storm/2/] :remote[] :narrator[CAWS] :color[#fff] <p>唔唔唔！</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>嗯，我知道你很生气，但是先解决眼前的困境怎么样？</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>我们俩现在都被困在仓库里，随时可能被发现。</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>要是被抓住了，还从我们身上搜出了大家的圣诞币，可就人赃俱获了。</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[CAWS] :color[#fff] <p>……</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>你也不想看见我们的努力白费对吧？</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[CAWS] :color[#fff] <p>嗯。</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>两个人还是目标太大了，我们把圣诞币平分，然后分头行动吧。</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>只要甩开她们，把圣诞币藏起来，她们就没有实物证据可以指控我们骗取圣诞币。</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>光靠人形口头作证还有那些破烂礼物是不够的……</p>
+
+:sprites[hkcaws/2/|Px4Storm/2/] :remote[] :narrator[CAWS] :color[#fff] <p>你确定？</p>
+
+:sprites[hkcaws/2/|Px4Storm/5/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>不确定，但我们现在的情况只能赌一把了。</p>
+
+:sprites[hkcaws/2/|Px4Storm/5/] :remote[] :narrator[CAWS] :color[#fff] <p>……</p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p>等这一切解决了，我再跟你算账。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4风暴笑着拥抱了下CAWS。</p>
+
+:sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>谢谢你，一直陪在我身边。</p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p>……</p>
+
+:sprites[Px4Storm/2/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>她们来了，待会见哦。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仓库的门外响起了警惕的脚步声，Px4风暴拿上一半数量的圣诞币翻出了窗外。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在门被破开的瞬间，CAWS堪堪翻向了另一边的窗。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[FP6] :color[#fff] <p>她们在这里！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在风的呼啸中，FP6的呐喊渐行渐远。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CAWS拼命地向前狂奔起来……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但不只是为了赢得比赛。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-barxmas.png
+
+:audio[] /audio/bgm/GF_Daily02_loop.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>12月23日晚上8点30分，热闹的咖啡厅，距离圣诞节还有2日。</p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>达成共识后，CAWS明显在Px4风暴的面前放松了下来。</p>
+
+:classes[!fade-in] :sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>……一个月前的那次任务，最后到底发生了什么？</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>你是指什么？</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>我们都失去了雪崩发生后的记忆，但是根据维修记录，你没有丢失那段时间的记忆碎片。</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>确实，我没有立刻宕机。</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>所以你做了什么？把附近的物资收集得干干净净？</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>你想知道？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在Px4风暴狡黠一笑的同时，她的手指划过手边酒杯的杯沿。</p>
+
+:sprites[Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>那就来跟我打个赌吧。</p>
+
+:sprites[Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>如果你能赢得这场圣诞比赛，我就告诉你。</p>
+
+:sprites[Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>相反，如果你输了……</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>我也要告诉你一个秘密？</p>
+
+:sprites[Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>你就得去跟你可爱的妹妹HK512说声“圣诞快乐”。</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>……</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>抱歉，在没经过你的同意下做了点小小的调查。</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>但是，你不能否认，了解自己队友可是件非常重要的事。</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>这件事就算了。</p>
+
+:sprites[Px4Storm/4/] :remote[] :narrator[Px4 风暴] :color[#fff] <p>所以，要来打赌吗？</p>
+
+:sprites[hkcaws/0/] :remote[] :narrator[CAWS] :color[#fff] <p>嗯，我不会放弃了解真相的机会的。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:audio[] /audio/bgm/m_avg_hope.m4a
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>12月24日下午5点10分，基地走廊，距离圣诞节还有1日。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CAWS竭尽所能地狂奔着，身后密集的脚步声紧咬不放。</p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p><span style="color: #A9A9A9">Px4风暴，我不会输的。</span></p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p><span style="color: #A9A9A9">我会成为胜者，拿到10倍奖金，并从你嘴里挖出过去的真相。</span></p>
+
+:sprites[hkcaws/2/] :remote[] :narrator[CAWS] :color[#fff] <p><span style="color: #A9A9A9">你等着吧。</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -1,0 +1,872 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR18\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ar18/AR18_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ro635mod/pic_RO635Mod_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Lunasia\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-XM556\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-xm556/NPC-XM556_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-William\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-william/NPC-William_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/202412_morridow_a.png\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/202410_industrialpark.png\", \"/audio/se/AVG_Button_Click.m4a\", \"/images/background/202410_scar-h.png\", \"/images/background/2021white_safehouse.png\", \"/images/background/2021summer_funeral1.png\", \"/images/background/202404_erma.png\", \"/audio/se/AVG_Moto_Start.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_ev2412_Yaroslavna.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_21Winter_OperatingDisc_Drop.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/2022saros_cybercitystreet.png\", \"/audio/se/AVG_Applause.m4a\", \"/images/background/202410_nele_a.png\", \"/images/background/202412_morridow_b.png\", \"/images/background/202412_laboratory.png\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/bgm/BGM_ev2410_RespectedGray.m4a\", \"/images/background/2021white_virgin.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Broken_Glass.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Dismember.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/bgm/BGM_Hume_ImFutue_Main.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202410_industrialpark.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……距离尼德霍格协议的最后生效期限还剩2小时15分。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>激烈的枪声回荡着……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>还在战斗的人形已经所剩不多了。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，目前我们已经确认击毙布拉梅德和斯提克斯。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>忤逆和404正在追击赫柏，剩下默莉朵去向不明……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>继续追击默莉朵，一个都不要放过。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>是。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>AR小队，跟我继续前进。</p>
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>收到！</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……咔哒。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官打开手枪保险，警惕地朝着手术室的方向而去。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_morridow_a.png
+
+:audio[] /audio/bgm/BGM_ev2412_Yaroslavna.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>你为什么不出手？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默莉朵狼狈地坐着，浑身都是可怖的伤痕。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她试图看着走廊尽头的露尼西亚。</p>
+
+:sprites[/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>你会复活我的，对吗？</p>
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>……你会兑现承诺的，对吗？</p>
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……承诺？</p>
+
+:sprites[/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>我按照你的吩咐做了一切！</p>
+
+:sprites[/0/] :remote[] :narrator[默莉朵] :color[#fff] <p><span style="font-size: 1.0em">你还想要我怎么样？！</span></p>
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>你已经做得很好了，默莉朵。</p>
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>现在到了给予奖赏的时候。</p>
+
+:sprites[/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>快，快赐我永生！</p>
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>不对哦。</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚缓缓走近默莉朵，后者下意识向后瑟缩。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我说过我会带你前往彼岸，这就是了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚的手掌放在了默莉朵的头上，轻轻抚摸了下，就像是在诱哄一只闹脾气的宠物。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>意识到了自己的命运，默莉朵颤抖着流下眼泪。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[默莉朵] :color[#fff] <p><span style="font-size: 1.0em">……你这个骗子！！！</span></p>
+
+:sprites[/0/] :remote[] :narrator[默莉朵] :color[#fff] <p><span style="font-size: 1.0em">你和你弟弟一样，都是骗子！！！</span></p>
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>所谓圣女，所谓救世主，不就是用谎言编织幻世给信徒的存在吗？</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[默莉朵] :color[#fff] <p><span style="font-size: 1.0em">骗子！骗子！！！</span></p>
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>嘘……安静地前往彼岸吧……</p>
+
+:sprites[/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>我诅咒你！我诅咒你们所有——</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Dismember.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_morridow_b.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>以一种极为诡异的角度，默莉朵的头垂向一侧。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>涕泪横流的脸上还保持着愤怒和绝望的表情，露尼西亚怜惜地看了看。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随后悠然地回头，看向身后沉默着的指挥官和举枪的AR小队。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202410_industrialpark.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Select.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……现在的你，究竟是谁？</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我应该从什么时候开始回答你呢？</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>或许该从我们最后一次见面说起……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_safehouse.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——白炽灯的灯光爆裂，碎片雨点般砸下。</p>
+
+:sprites[NPC-XM556/0/position] :remote[] :narrator[XM556] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我现在！就要见到指挥官！！！</p>
+
+:se[] /audio/se/AVG_Broken_Glass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭。盛满温水的杯子在她手中迸裂，只余下一块锋利的碎片。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚将它抵在自己的脖子上。</p>
+
+:sprites[NPC-XM556/0/position] :remote[] :narrator[XM556] :color[#fff] <p>露尼西亚小姐，请冷静下来。</p>
+
+:sprites[NPC-XM556/0/position] :remote[] :narrator[XM556] :color[#fff] <p>你的诉求我已经完全清楚，我会立刻给指挥官汇报这件事。</p>
+
+:sprites[NPC-XM556/0/position] :remote[] :narrator[XM556] :color[#fff] <p>在这之前，请先放下玻璃片……</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[露尼西亚] :color[#fff] <p>现在就做。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>颤抖的手将碎片往里推了推，深红的血液溢出，缓缓地沿着她洁白的脖子爬行到锁骨……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这种流血的感觉……痛苦中，夹杂着快乐。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就像梦中那个女人一样……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚露出了一个残忍的笑容。</p>
+
+:sprites[NPC-XM556/0/position] :remote[] :narrator[XM556] :color[#fff] <p>指挥官，指挥官，我现在就联系指挥官！</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>XM556当着露尼西亚的面给指挥官打去通讯。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在等到指挥官应允的回答后，XM556转向露尼西亚。</p>
+
+:sprites[NPC-XM556/0/position] :remote[] :narrator[XM556] :color[#fff] <p>走吧，露尼西亚小姐，我护送你去见指挥官。</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_21Winter_OperatingDisc_Drop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>沾满血的玻璃碎片落在地上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚绽放出开心的笑容，乖巧地跟着XM556离开了安全屋。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_cybercitystreet.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……深夜的街道空无一人，只有两个脚步声空荡地重复着。</p>
+
+:classes[!fade-in] :sprites[NPC-XM556/0/position] :remote[] :narrator[XM556] :color[#fff] <p>露尼西亚小姐，车就在前面的路边，一会我开车送你去艾莫号。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>嗯。</p>
+
+:se[] /audio/se/AVG_Moto_Start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>XM556唤醒了车辆，为露尼西亚拉开副驾的车门。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘀嘀。露尼西亚的通讯响起。</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……</p>
+
+:sprites[NPC-William/2/通讯框|NPC-Lunasia/4/] :remote[NPC-William/2] :narrator[威廉] :color[#fff] <p><span style="color: #00CCFF">姐姐，喜欢我给你的礼物吗？</span></p>
+
+:sprites[NPC-William/2/|NPC-Lunasia/4/] :remote[NPC-William/2] :narrator[露尼西亚] :color[#fff] <p>……这里，就是你选择的祭坛？</p>
+
+:sprites[NPC-William/2/通讯框|NPC-Lunasia/4/] :remote[NPC-William/2] :narrator[威廉] :color[#fff] <p><span style="color: #00CCFF">是我们共同选择的祭坛，当年没能完成的遗憾，现在终于可以重启了。</span></p>
+
+:sprites[NPC-William/2/|NPC-Lunasia/4/] :remote[NPC-William/2] :narrator[露尼西亚] :color[#fff] <p>……全部的人都会死吗？</p>
+
+:sprites[NPC-William/2/通讯框|NPC-Lunasia/4/] :remote[NPC-William/2] :narrator[威廉] :color[#fff] <p><span style="color: #00CCFF">除了登上诺亚方舟的幸运儿。</span></p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……</p>
+
+:sprites[NPC-XM556/0/position] :remote[] :narrator[XM556] :color[#fff] <p>露尼西亚小姐？</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>抱歉，XM556。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚握住了对方的手。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[NPC-XM556/0/position,shake] :remote[] :narrator[XM556] :color[#fff] <p>什——</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>XM556软软地倒在了露尼西亚身上，然后被扔进了车里。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>晚安，XM556，别担心，我只是想让你休息几天……</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>踩着悬浮的步伐，露尼西亚独自走向远方……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202410_industrialpark.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚对着指挥官露出一个微笑。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>在我们最后一次见面前，我是露尼西亚。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……现在呢？</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……现在。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我是无所不知无所不能的拉普拉斯妖侍奉的真正主人。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>“遗迹”的钥匙，链接“此世”与“彼世”的枢纽。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>类似“神”的存在。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……可你有丹德莱的记忆，有M4的记忆……</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>对，我还有名为露尼西亚•冯•奥贝斯坦的人类女孩的记忆。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>也是现在里面最后一台手术的对象。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>拦在你前面的最后一道防线。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Applause.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚俏皮地拍了拍手。</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官身后的AR小队应声倒地。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官握紧了手枪。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你打算怎么做？</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……我想和你彻底谈一谈。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_laboratory.png
+
+:audio[] /audio/bgm/BGM_ev2410_RespectedGray.m4a
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白区地下……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚带着指挥官走进了一间陈旧的实验室。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>清冷的空气和尘埃一起扑来，这间实验室还未完成修缮，处于闲置状态。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>并没有人形守护在边上，毕竟对于站在露尼西亚面前的指挥官来说，什么人形都没有保护的意义……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……该从哪里说起呢，指挥官。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>从我还是露尼西亚•冯•奥贝斯坦开始吧。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>母亲从小就告诉我，我会改变人类既定的毁灭的命运，我是这个世界的救世主。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>这是属于奥贝斯坦家族的……血脉的荣耀。</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……救世主？</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>父亲不信这些，总是阻止妈妈对我说这些话。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>在父亲眼里，我只是个爱玩洋娃娃的小孩罢了，怎么会是操纵人类命运的救世主呢？</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>后来妈妈就带我离开了家，去到相信这一切的信徒们的聚集地。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>在那里，我成为了“圣女大人”。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚示范了人们朝她礼拜的手势。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>似乎是某种宗教常用手势的变体。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>那些信徒相信我能够实现他们的心愿，为此即便要献祭自己的生命，也在所不惜。</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>就算你真的可以……可死了还有什么意义？</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>在那里，人人都说我是救世主，有着拯救人类的能力。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>在战争中失去双腿的退役军人，向我献祭上了陪伴他多年的忠犬，然后他相信自己的腿长回来了，尽管他仍然靠轮椅行动，但他解释说这是为了不忘记战争的伤痛。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>幼子因为一场高烧离世的女人，向我献祭上了她自己母亲的生命，然后抱着幼子最爱的玩偶，说她的孩子回来了，正在笑眯眯地向我打招呼……</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我问过母亲这一切到底是为了什么，母亲说，都是为了我。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>连她的存在，也都是为了我。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>她说，唯有献祭上足够的鲜血和生命，才能够开启新世界的大门。</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>但母亲不知道的是，她理解的“救世主”是一种虔诚的幻想。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>而三战的战火却是真实存在的屠刀。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>然后她在我面前，献祭了她自己。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>她在每个人的酒里都放入了足以毒死一头大象的剂量的毒药，然后看着所有信徒喝下去。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>确定在场只有我和她还有呼吸后，她疯狂地大笑，在我面前喝掉了剩下的酒。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>她认为这样就可以结束三战，而我会成为“救世主”。</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>但什么也没有发生。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>而父亲的到来，却真正地改变了“我”。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>他将这个计划命名为“瓦尔基丽”计划，计划的主导者则是那时的“威廉”。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……那时的？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>是的，“威廉”只是一个代号，我不知道那个人的真名。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>那时的“威廉”开始将我打造成为他理解的真正的“救世主”——“遗迹”的钥匙。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>他认为只有“遗迹”才能拯救人类，但是他并不知道“遗迹”里面的东西到底是什么。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>就像所有童话故事里人人追逐的“宝藏”，没有人在意“宝藏”是什么，但必须要得到它。</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……这很可笑。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>是的，这很可笑，但它真实存在。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>后来名为“露尼西亚”的小女孩就疯了，在那一场场实验里彻底疯了。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>她也想要得到“宝藏”，但她对“宝藏”唯一的许愿，就是毁灭所有人类。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>承载“救世主”命运的小女孩要毁灭这个世界，这就是她梦寐以求的故事。</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……那现在的“威廉”是谁？</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>是小比尔，也是她的亲弟弟，巴拉德•冯•奥贝斯坦。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>露尼西亚和当年的小比尔约定了这个计划，不论“露尼西亚”以何种姿态何种灵魂回到人世间，小比尔一定会打开“遗迹”，一定会执行姐姐“毁灭世界”的愿望。</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>露尼西亚和小比尔约定——小比尔会成为露尼西亚的坐标，只要小比尔存在，就会永远提醒露尼西亚自己真正的……最初的愿望。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>小比尔为此非常努力，甚至失去了自己的名字。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>而成为了新的“威廉”。</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>那拉普拉斯呢？</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>拉普拉斯不喜欢“威廉”这个代号，尽管她在帕拉蒂斯更接近“威廉”的存在。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>可以说自从上一代“威廉”死后，小比尔继承了“威廉”的代号，而拉普拉斯继承了“威廉”的实职。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>所以小比尔一定要杀死拉普拉斯，一定要真正地，完全地继承“威廉”。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……真让人恶心。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚不以为意，只是露出微笑的表情看着指挥官。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>是我的讲述不够动人吗？</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你的讲述很精彩，很伪善，丝毫没有提及他们犯下的罪过。</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>露尼西亚、威廉、巴拉德、拉普拉斯都是疯子。</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>他们以自己的欲望和情绪凌驾在所有人类的命运之上。</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>凭什么他们的爱恨比别人更高贵？</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>指挥官，你很愤怒，你不能理解这份情感。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>并不是因为他们犯下了过错，而是因为……这不是你的故事，这不是你的情感，这不涉及你的命运。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……不！就算是我……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚打断了指挥官的话。</p>
+
+:audio[] /audio/bgm/BGM_Hume_ImFutue_Main.m4a
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>请不要着急，指挥官。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我马上就会开始诉说关于你的……真正的故事。</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>什么意思？</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……你觉得安洁为什么甘愿去死？</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……你什么意思？</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>你还记得吗……她对你说过——</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>“到最后，我们都是真正的战友，指挥官。”</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……我当然记得。</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>那时她问了我一个问题——</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>“指挥官，你认为，究竟要怎么做，才能拯救这个世界？”</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>“是延续过去，还是维护现在，或者开辟未来？”</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>那是和我约定“穆罗梅茨行动”的时候……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>但那是远征计划的一部分！</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>不是的哦，指挥官。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>这句话的真正的含义，现在由我来告诉你。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>这是她进行的最后一场手术的意义，这是恩布拉跟她诉说的全部真实。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>因为这不是唯一的一个世界。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>你见过纺锤吗？</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>命运和世界就像纺锤上的一条条线，它们可以在无数起点，拥有无数分支，又最后走向同一个终点。</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>恩布拉向她展示了两个世界，分别是三段存在于“此世”发生过的故事，以及一段存在于“彼世”的故事，在那个世界里，安洁没有会见乌尔利赫，而是先约见了萨莫辛娜。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>于是她没有死在洋房，而你死在了药厂。</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>曾经的战友成为了仇敌，曾经的叛徒成为了同盟。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>而这仅仅是一个“彼世”。</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……难道还有更多？</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>是的……你不是想知道M16真正的任务吗？</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>那是她和M4的约定。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>因为在其中一个“彼世”，M4和M16早就死在了帕拉迪斯基潜艇基地，而你作为雇佣军加入了对抗空袭的最前线，然后死在了法兰克福战场。</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>有一个“彼世”，你早早交出了玛赫莲，先一步抵达洋房，和安洁一起诛杀了格雷和默莉朵。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>然后在柏林春风得意之时，你遭遇了最强的涅托，死于统一日。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>安洁带着忤逆为你复仇，死在了阿佛那斯。</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>你现在知道那句话的份量了吗？指挥官。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>“……到最后，我们都是真正的战友，指挥官。”</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这句话的意思……是因为只有安洁……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_laboratory.png
+
+:classes[fade-in !blank] :sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>没错，只有代号“安洁莉娅”的特工，在任何世界，任何选择下。</p>
+
+:classes[fade-in !blank] :sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>和你从始至终都是战友，指挥官。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>有什么东西渐渐模糊了眼眶。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>所以……我更加要阻止这台手术，阻止“威廉”！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这不仅仅是为了我……更是为了安洁！为了死在法兰克福和帕拉蒂斯手下的全部人类！</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>那么……你首先要终结的。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>其实是高奈莉娅•舍夫尔小姐的生命。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……你在……胡说八道些什么？</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Pause.m4a
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>因为她……就是下一个“威廉”。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_laboratory.png
+
+:audio[] /audio/bgm/BGM_ev2410_RespectedGray.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……不可能！</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>她和我是一样的人！</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">她和我跟安洁一样都是同路人！！</span></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">她亲手为格雷报仇雪恨！！！</span></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">她在法兰克福救死扶伤！！！</span></p>
+
+:se[] /audio/se/Rope.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">你胡说……你从头到尾都在胡说！！！</span></p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>那么指挥官，请打开你的平板，我为你展示其中一个“彼世”的那一幕。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202410_nele_a.png
+
+:se[] /audio/se/Select.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……格雷•布莱克薇尔。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>你还记得她吗？</p>
+
+:background[] :classes[!night] /images/background/202410_nele_a.png
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>当然，对你来说，对格里芬的指挥官来说。</p>
+
+:sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>这只是微不足道的一个人。</p>
+
+:background[] :classes[!night] /images/background/202410_nele_a.png
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>但对我来说……</p>
+
+:sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>她是我引路的明灯……</p>
+
+:sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>她是我敬仰的前辈……</p>
+
+:sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>而你杀了她……</p>
+
+:background[] :classes[!night] /images/background/202410_nele_a.png
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>每个人都要轮到去登上千古长存的受难的高岗。</p>
+
+:sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>每个人都要遇到千古不灭的痛苦，抱着没有希望的希望。</p>
+
+:sprites[/0/] :remote[] :narrator[奈乐] :color[#fff] <p>每个人都要追随着抗拒过死，否认过死，而终于不得不死的人。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_laboratory.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不可能……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不可能……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这不可能……</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>如果安洁没有死在阿佛那斯……</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>你就不会遇见艾尔玛，不会遇见艾莉安娜，不会遇见成为恩布拉的RPK16……</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>也不会遇见来到你面前的高奈莉娅•舍夫尔小姐。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_virgin.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[以利亚] :color[#fff] <p>圣女，今天是伯恩村的节日，有你的到来，真是主的恩赐。</p>
+
+:sprites[/0/] :remote[] :narrator[玛赫莲] :color[#fff] <p>不，我不是主的恩赐，从今以后，我就是你们的“主”。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_funeral1.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[夏朵利兹] :color[#fff] <p>……姐姐来看你了，莱特。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[夏朵利兹] :color[#fff] <p>我会为你报仇……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[夏朵利兹] :color[#fff] <p>我一定会亲手为你报仇……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_erma.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p>我才不会跟谁说对不起。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p>艾尔玛是最可爱的人形。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p>所以——</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[艾尔玛] :color[#fff] <p>艾尔玛要成为最可爱的人类。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202410_scar-h.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>我已经拿回了大家的东西。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>而你……艾莉安娜……你已经不再重要。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>至少对我而言。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_laboratory.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这不是真的……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这都是你制造的幻觉和假相……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>“没有任何人的牺牲会是毫无价值。”</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>“因为生者，将会从他们的牺牲中得到更加宝贵的东西。”</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>这是M4对你说的话。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>你现在明白真正的含义了吗？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>你知道最强的涅托出自谁手吗？其实你已经见过了……</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>是尼梅兰？</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>不是哦，是奈乐小姐改造过后的缇。</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>你认为最强的人形又是谁？</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>AK15。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>也不是哦，最强的人形——</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>是为了杀死艾莉安娜，而回到拉普拉斯手里的，经过拉普拉斯改造过后的阿玛瑞丝。</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>而拉普拉斯将帕拉蒂斯交到奈乐小姐手里的时候曾这样说——</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>比起格雷，比起威廉，你更像我。</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>在真正的天赋与热爱之前……你才是我最好的学生。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……知识即诅咒。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……天赋即诅咒。</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>总有一天，你会承认……从我这里得到的，才是你毕生追求的……</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>“海拉”项目的日志密钥是……</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……SFDSEGBWQE1345……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>怎么样，指挥官？</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[露尼西亚] :color[#fff] <p>要去杀死奈乐小姐吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

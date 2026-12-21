@@ -1,0 +1,592 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-HK433\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-hk433/pic_HK443_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-hk433/pic_HK443_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-hk433/pic_HK443_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-hk433/pic_HK443_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-hk433/pic_HK443_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-BoysAntiTank\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Purin\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-purin/pic_Purin_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-purin/pic_Purin_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-purin/pic_Purin_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-QBU191\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-qbu191/pic_QBU191_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-qbu191/pic_QBU191_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-qbu191/pic_QBU191_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Batou\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-batou/pic_Batou_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-batou/pic_Batou_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Motoko\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-motoko/pic_Motoko_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-motoko/pic_Motoko_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/2022winter_chesskingteam.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_MAP10_BGM.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_2.m4a\", \"/images/background/2023sac_jailphoto.png\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/bgm/BGM_23S_Expedition_Story.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Error.m4a\", \"/images/background/作战室avg.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\", \"/images/background/metro.png\", \"/images/background/black.png\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2021white_jail.png\", \"/audio/se/AVG_The_Division_Camera.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_jail.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_EV6_90w_pt1.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……数小时前。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>2Z64区，仁爱部，审讯区。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鹮被封锁的记忆数据已经被复原，但仍然没有从昏迷中醒来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK433有些不安地看了看依然趴在地上没有动静的鹮，又看了看蹲在一边似乎在认真研究什么的普林。</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[HK433] :color[#fff] <p>她为什么还没有醒过来？</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>鹮不会有什么事吧？</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>目前看来她的心智状态是平稳的……</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>毕竟你们虽然系统差不多，但是心智底层和具体的数据都有极大的差异，恢复的时间也会有差别。</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[HK433] :color[#fff] <p>不知道她系统升级不合格的时候发生了什么……希望对她的心智没有太大伤害……</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>她一定会醒来的。</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>等她醒来之后，我们该怎么办？</p>
+
+:sprites[NPC-BoysAntiTank/1/] :remote[] :narrator[博斯] :color[#fff] <p>现在指挥官的计划已经失败了，刚刚那个女人说指挥官也已经被锁定……</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[HK433] :color[#fff] <p>指挥官现在身边不剩什么人形，水金铃鹿又那么强……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>光是想象了下指挥官目前的处境，HK433已经快要丧失理智了。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>先别这么沮丧，我觉得，他们不会伤害指挥官的。</p>
+
+:sprites[NPC-BoysAntiTank/0/|NPC-Purin/0/position] :remote[] :narrator[博斯] :color[#fff] <p>为什么？</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>最简单的推论就是，要是他们真的想要指挥官死，那么在入侵基地带走人形的时候就可以做到。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>就算是入侵基地的时候疏忽了，那么在指挥官的必经之地埋伏也是一个简单的方案。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>无论怎么想，都犯不着这么大费周章……</p>
+
+:sprites[NPC-HK433/3/position|NPC-Purin/0/position] :remote[] :narrator[HK433] :color[#fff] <p>可是他们想要指挥官做什么？</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>目前还不能肯定，但应该和人形们有关联……</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>总之，至少目前指挥官的安全是没问题的。</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>等下，鹮动了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK433的目光再次聚焦到鹮的身上——</p>
+
+:sprites[/0/] :remote[] :narrator[QBU191] :color[#fff] <p>……</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>鹮？</p>
+
+:sprites[/0/] :remote[] :narrator[QBU191] :color[#fff] <p>……</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[HK433] :color[#fff] <p>388号？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鹮睁开了双眼。</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>我是鹮。</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>抱歉，刚刚整理记忆数据花了点时间。</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>我大概明白现在的情况了。</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[HK433] :color[#fff] <p>报告一下你的身份和任务。</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>QBU191，代号鹮。</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>在我心智被入侵前，我的任务是和NTW商讨物流的优化方案……</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>根据之后的记忆数据，原来的任务只能暂时搁置，先解决当下的问题了。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鹮捋掉头发上的杂物，从地板上站起来。</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[HK433] :color[#fff] <p>看来你真的恢复了……</p>
+
+:sprites[NPC-BoysAntiTank/3/] :remote[] :narrator[博斯] :color[#fff] <p>太好了。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>鹮小姐，你还记得你为什么会在这里吗？还有水金铃鹿对我们的计划知道了多少？</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>我的心智被放置了虚假的记忆，让我以为我一直在仁爱部工作……</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>我会在这里，是因为接到了审讯嫌疑犯的任务，至于你们的计划——</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>是趁系统升级的时候通过强制链接将病毒发送到每个人形心智里，对吧？</p>
+
+:sprites[NPC-QBU191/1/position|NPC-HK433/4/position] :remote[] :narrator[HK433] :color[#fff] <p>既然你已经知道了，那说明……</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>是的，他们全都知道，从普林小姐骇入2Z64区开始。</p>
+
+:sprites[NPC-QBU191/1/position|NPC-Purin/2/position] :remote[] :narrator[江崎普林] :color[#fff] <p>诶？！等一下，那岂不是从一开始我们的行动就暴露在……</p>
+
+:sprites[NPC-QBU191/1/position|NPC-Purin/2/position] :remote[] :narrator[QBU191] :color[#fff] <p>嗯。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>普林咬着手指沉思起来，HK433隐约听见了大脑高速运转的声响。</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[HK433] :color[#fff] <p>既然一开始就知道，为什么要等到现在？</p>
+
+:sprites[NPC-BoysAntiTank/1/] :remote[] :narrator[博斯] :color[#fff] <p>恐怕是在等一个好时机吧。</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>我只接收到了指令，但我的猜测和博斯相同。</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>他们可能是在等待一个将我们和指挥官一网打尽的时机。</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>我现在登出去救指挥官。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>冷静一点！</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>普林按住了准备执行登出操作的博斯。</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>就算你现在登出，恐怕也已经晚了……</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[HK433] :color[#fff] <p>……</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>他们是从虚拟区和现实世界同时进攻的，在我们进入2Z64虚拟区的同时，他们也对正在进入S09区的指挥官发起了攻击。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>而我们的义体，多半也在他们手里了。</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>你很了解他们的风格。</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>据我所知，普林小姐的义体和博斯的素体确实已经被带走了。</p>
+
+:sprites[NPC-BoysAntiTank/0/shake] :remote[] :narrator[博斯] :color[#fff] <p>难道就这样等着？！</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[HK433] :color[#fff] <p>我们还能做点什么……？</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>焦灼感沉沉地压在每个人身上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>普林无奈地叹了口气。</p>
+
+:audio[] /audio/bgm/GF_MAP10_BGM.m4a
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>虽然很不想提起，但还有最后一个可用的情报——</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>隐藏BOSS房间。</p>
+
+:sprites[NPC-QBU191/1/position|NPC-Purin/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>隐藏BOSS房间？</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>也就是你曾经系统升级资格检查不合格被带去的老大哥的房间，你还有相关的记忆数据吗？</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>老大哥的房间……</p>
+
+:sprites[NPC-QBU191/1/position,同时置暗] :remote[] :narrator[] :color[#fff] <p>光是复述这几个字，鹮已经开始轻轻颤栗了。</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>那里太危险了，就靠我们几个是行不通的。</p>
+
+:sprites[NPC-QBU191/1/position|NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>那里有和广播室类似的，能链接上所有人形心智的设备吗？</p>
+
+:sprites[NPC-QBU191/1/position|NPC-Purin/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>有，我的记忆再度清洗就是通过那台设备，可是——</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>那就足够了。</p>
+
+:sprites[NPC-HK433/0/position|NPC-Purin/0/position] :remote[] :narrator[HK433] :color[#fff] <p>你有什么想法？</p>
+
+:sprites[NPC-HK433/0/position|NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>我们现在只剩下两个选择。</p>
+
+:sprites[NPC-HK433/0/position|NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>一个是坐在这里等水金铃鹿回来继续审讯我们。</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[HK433] :color[#fff] <p>别开玩笑了。</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>我们是不可能坐以待毙的。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>另一个就是继续指挥官的计划，不过将执行地点改为老大哥的房间。</p>
+
+:sprites[NPC-QBU191/1/shake,position] :remote[] :narrator[QBU191] :color[#fff] <p>你想通过老大哥的房间将病毒散布出去？！</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>这是我们仅剩的机会。</p>
+
+:sprites[NPC-QBU191/1/position|NPC-Purin/0/position] :remote[] :narrator[QBU191] :color[#fff] <p>……</p>
+
+:sprites[NPC-QBU191/1/position|NPC-Purin/0/position] :remote[] :narrator[QBU191] :color[#fff] <p>广播室是一个陷阱，老大哥的房间也可能是一个陷阱。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>是的，我甚至认为它有超过99.8%的可能性，是一个陷阱。</p>
+
+:sprites[NPC-HK433/3/position|NPC-Purin/1/position] :remote[] :narrator[HK433] :color[#fff] <p>……但我们已经别无选择了。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>别忘了，我说过有两个选择的。</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_2.m4a
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[NPC-BoysAntiTank/1/] :remote[] :narrator[博斯] :color[#fff] <p>眼睁睁看着指挥官陷入危机却什么也不做，还算什么骑士？</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>普林小姐也明白的吧，我们不可能做出另一个选择。</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[HK433] :color[#fff] <p>就算是死路一条，我们也不会放弃战斗的！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>普林叹了口气，一副意料之中的表情。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>我就知道你们会这样选择。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>或者该说，对你们而言根本就没有选择这一说法。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>从始至终只有一条路摆在你们眼前，指挥官也是一样……</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[HK433] :color[#fff] <p>普林，一路陪我们走到这里，已经足够了。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>你接下来该不会要说，后面的路没我也行吧？</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>你的目标只是抓捕岛村孝和水金铃鹿回去，救回人形不过是顺手而为，没必要搭上你。</p>
+
+:sprites[NPC-QBU191/2/position] :remote[] :narrator[QBU191] :color[#fff] <p>你制作的病毒我已经收下了，之后要是能用上的话我也可以搞定病毒散布的环节。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对人形们的簇拥，普林无声地笑了笑。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>你们真是天真啊……明明已经自身难保了，还在为我着想吗？</p>
+
+:sprites[NPC-HK433/2/position|NPC-Purin/0/position] :remote[] :narrator[HK433] :color[#fff] <p>别多想，这是指挥官教我们的。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>指挥官……我也答应了那个人，要帮忙到最后的。</p>
+
+:sprites[NPC-BoysAntiTank/1/|NPC-Purin/0/position] :remote[] :narrator[博斯] :color[#fff] <p>你应该也明白，在虚拟区死亡和在现实中死亡相差不大的。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>死亡的意义……我从小就知道了。</p>
+
+:sprites[NPC-QBU191/1/position|NPC-Purin/0/position] :remote[] :narrator[QBU191] :color[#fff] <p>普林小姐已经决定好了吗？</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>嗯，我知道深陷在黑暗中的滋味，也知道被人拉回光明的感觉……</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>所以我也想要去拯救那些陷在泥淖中的人……</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[HK433] :color[#fff] <p>……</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>时间不多，我们赶紧走吧。</p>
+
+:sprites[NPC-QBU191/0/position] :remote[] :narrator[QBU191] :color[#fff] <p>在开始行动之前，也许应该向指挥官汇报一下？</p>
+
+:sprites[NPC-QBU191/0/position] :remote[] :narrator[QBU191] :color[#fff] <p>我们这也算是擅自展开额外行动了。</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[HK433] :color[#fff] <p>可是现在无法和指挥官联系上……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>我有一个办法！</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>普林调出了自己的面板翻找起来。</p>
+
+:sprites[/0/] :remote[] :narrator[江崎普林] :color[#fff] <p>各位，看向我的镜头——</p>
+
+:background[] :classes[!night] /images/background/2023sac_jailphoto.png
+
+:classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_The_Division_Camera.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔擦——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>普林突如其来地对准大家按下了快门。</p>
+
+:audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
+
+:sprites[/0/] :remote[] :narrator[HK433] :color[#fff] <p>如果我没有理解错的话，你是在拍一张合照？</p>
+
+:sprites[/0/] :remote[] :narrator[江崎普林] :color[#fff] <p>我会将这张合照发送给指挥官的，现在发送不出去，等能链接上了，指挥官一定会收到。</p>
+
+:sprites[/0/] :remote[] :narrator[HK433] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[江崎普林] :color[#fff] <p>一定会的！</p>
+
+:sprites[/0/] :remote[] :narrator[江崎普林] :color[#fff] <p>我相信指挥官，也相信我们。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_jail.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK433从普林那里接过合照仔细端详起来。</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>为什么要拍照片发给指挥官？</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>指挥官现在的处境一定也很危险……</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>嗯，我们多少还有四个人一起面对老大哥的房间。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>指挥官却要独自面对困境，如果能收到的话，多少能感觉到安慰吧。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>就算要等很久以后才能收到，至少也能感受到我们此时的心情吧。</p>
+
+:sprites[NPC-BoysAntiTank/0/|NPC-Purin/0/position] :remote[] :narrator[博斯] :color[#fff] <p>……什么心情？</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>直到最后一刻，都在信任指挥官，这样的心情！</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>还有，我们相信就算失败了，指挥官也会回来救我们！</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[HK433] :color[#fff] <p>……</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[] :color[#fff] <p>HK433迷惑地看了看合照。</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[HK433] :color[#fff] <p>就算指挥官阅读理解能力再强，仅凭一张照片怎么理解出这么多信息？</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>哦忘了讲，我骇入HK433的时候已经看见你们为指挥官准备的惊喜了。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>反正按目前你们的计划进度，是赶不上在基地建成纪念日的时候给指挥官，不如——</p>
+
+:sprites[NPC-HK433/4/shake,position] :remote[] :narrator[HK433] :color[#fff] <p>等一下……你该不会……</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU191] :color[#fff] <p>你把它和照片一起寄给了指挥官？</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>对啊，这样不就能赶上纪念日让指挥官看见了嘛！</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>你……</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>不用多说，你们的感谢普林都明白的~</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[HK433] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK433深深地吸了一口气，目光重新落在普林拍的合影上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>虽然除了普林，大家的表情都不算太好，但至少所有人的脸上还洋溢着希望。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而这就是HK433记忆中的最后一帧清晰的画面。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/metro.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……2Z64区，未知区域。</p>
+
+:audio[] /audio/bgm/BGM_23S_Expedition_Story.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官翻出了自己的收件箱。</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Error.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不管怎么刷新检索，始终没有普林发来的那封邮件。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="color: #A9A9A9">没办法链接上服务器吗？</span></p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[巴特] :color[#fff] <p>普林这家伙……</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[巴特] :color[#fff] <p>明明知道不对劲，但还是一往无前啊……</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[草薙素子] :color[#fff] <p>见识过真正的深渊后，要不然对一切都麻痹不已，要不然成为燃尽黑暗的火。</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[巴特] :color[#fff] <p>我知道她总是选择更艰难的那条路，但……</p>
+
+:sprites[NPC-Batou/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>难道普林就是你提起过的……？</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[巴特] :color[#fff] <p>嗯，普林就是那个天才小孩。</p>
+
+:sprites[NPC-Batou/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[巴特] :color[#fff] <p>在她还年幼的时候，家人遭到了凶手的残忍虐杀。</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[巴特] :color[#fff] <p>她侥幸逃过一劫。</p>
+
+:sprites[NPC-Batou/0/|NPC-Motoko/0/position] :remote[] :narrator[草薙素子] :color[#fff] <p>巴特及时发现了她。</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[巴特] :color[#fff] <p>之后她改名换姓去了新的地方，我原以为她会就此安稳地长大，度过剩余的人生。</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[巴特] :color[#fff] <p>没想到她又回来了……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>普林……布丁……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>她之所以给自己选择这个名字，难道是因为……</p>
+
+:sprites[NPC-Motoko/1/position] :remote[] :narrator[草薙素子] :color[#fff] <p>巴特救出她之后，为了安抚她的情绪，特意送给了她一个布丁。</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[巴特] :color[#fff] <p>不知道有没有什么关联，总之是让她振作起来了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>回想起普林塞给自己的那个布丁，指挥官的心情有些复杂。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>原来是因为这样……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>她特意回到公安九课，也是为了向你报恩吗？</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[巴特] :color[#fff] <p>不止如此。</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[巴特] :color[#fff] <p>她想要将和曾经的自己一样沉沦在黑暗中的人拉回到光明中。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>难怪，明明和我初次见面，却帮了我这么多……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我还怀疑过她的动机……</p>
+
+:sprites[NPC-Motoko/1/position] :remote[] :narrator[草薙素子] :color[#fff] <p>道歉的话等找到她再说吧。</p>
+
+:se[] /audio/se/AVG_Camera_Focus.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>少校调试着HK433的记忆碎片，在合照之后，出现了大段损毁的记忆碎片。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>怎么回事？这之后的记忆受损了吗？</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[草薙素子] :color[#fff] <p>有一小段由于本体遭到了重创导致记忆混乱扭曲，无法播放。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[巴特] :color[#fff] <p>是前往老大哥的房间的过程遭到了重创吗？</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[草薙素子] :color[#fff] <p>恐怕是。</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[草薙素子] :color[#fff] <p>跳过损毁的一段，继续向后吧，指挥官。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>好……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>惴惴不安地深吸一口气后，指挥官继续了HK433的记忆。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_chesskingteam.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_2.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>视野被扭曲了，像是被从高空扔下的手机屏幕，出现了裂痕和黑斑。</p>
+
+:sprites[/0/] :remote[] :narrator[HK433] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>透过模糊的视野，HK433能辨认出倒在入口的鹮。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>水金铃鹿正在将什么装置戴在她的头上，是要进行二次记忆封锁了吗？</p>
+
+:sprites[/0/] :remote[] :narrator[HK433] :color[#fff] <p>鹮……</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>嘘！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>支离破碎的身体被拽到了倒塌的书柜后面，普林的脸凑了过来。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>听着，计划失败了，光靠我们根本无法使用鹮提到的设备。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>我们需要指挥官，只有指挥官才能在虚拟和现实的缝隙中解决这一切……</p>
+
+:sprites[NPC-Purin/1/position,同时置暗] :remote[] :narrator[HK433] :color[#fff] <p>……我们……失败了吗？</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>还没有，起码现在还有希望！</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>你相信你们的指挥官吗？</p>
+
+:sprites[NPC-Purin/1/position,同时置暗] :remote[] :narrator[HK433] :color[#fff] <p>嗯……</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>那就假装认输，自行封锁你的记忆。</p>
+
+:sprites[NPC-Purin/1/position,同时置暗] :remote[] :narrator[HK433] :color[#fff] <p>什么……？</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>给自己留一把解锁的钥匙，指挥官一定能找到的钥匙。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>当指挥官来到你的面前，能让你立刻回想起过去一切的密码。</p>
+
+:sprites[/0/] :remote[] :narrator[HK433] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-HK433/0/position] :remote[] :narrator[HK433] :color[#fff] <p>指挥官，为什么这么拼命工作？工作似乎并不能让您快乐。</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>工作的意义从来就不是让人快乐。</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[HK433] :color[#fff] <p>那是什么？</p>
+
+:sprites[NPC-HK433/4/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>这份工作能让我获得我想要的东西……</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[HK433] :color[#fff] <p>那您想要的是什么？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官只是神秘莫测地笑了笑。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你呢，HK433，你真正想要的东西是什么？</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[HK433] :color[#fff] <p>……</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[HK433] :color[#fff] <p>这个问题好难，等我想想。</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>好啊，你慢慢想想，等明天见面的时候我再问你。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_chesskingteam.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[HK433] :color[#fff] <p>……好。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>这样就够了，HK433，你可以暂时休息了。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>接下来就交给我吧。</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[HK433] :color[#fff] <p>普林……可是你也好不到哪去啊……</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>嗯，不过我已经有了新的计划……</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[HK433] :color[#fff] <p>……你要做什么？</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>相信我，我们还会再相遇的，然后我们会一起完成指挥官的计划。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>将所有人形救回格里芬基地，让一切回到最初的时候。</p>
+
+:sprites[/0/] :remote[] :narrator[HK433] :color[#fff] <p>好……</p>
+
+:sprites[/0/] :remote[] :narrator[HK433] :color[#fff] <p>我相信你。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>记忆数据封存中……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正在设置重启秘钥……</p>
+
+:sprites[/0/] :remote[] :narrator[HK433] :color[#fff] <p><span style="color: #A9A9A9">指挥官……</span></p>
+
+:sprites[/0/] :remote[] :narrator[HK433] :color[#fff] <p><span style="color: #A9A9A9">等您来到我的面前，希望您还记得我们过去经历的每一天……</span></p>
+
+:sprites[/0/] :remote[] :narrator[HK433] :color[#fff] <p><span style="color: #A9A9A9">还有那些我没能回答上的问题……</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/metro.png
+
+:classes[!blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……2Z64区，未知区域。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK433从漫长的梦境中醒来，她眨了眨眼，纤长的睫毛扫去了眼中的迷茫呆滞。</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[HK433] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[HK433] :color[#fff] <p>……指挥官！</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[HK433] :color[#fff] <p>对不起，任务失败了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着低垂着头丧气的HK433，指挥官轻轻摸了摸她的头。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>是我的计划太鲁莽，差点害你们全部都回不来了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>还好现在有挽救的机会。</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[HK433] :color[#fff] <p>不，是我——</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[巴特] :color[#fff] <p>停一下。</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[巴特] :color[#fff] <p>肉麻的话留到之后再说吧。</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[草薙素子] :color[#fff] <p>我们还要去救出江崎和剩下的人形们。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>嗯，任务还没有完成。</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[HK433] :color[#fff] <p>是！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -1,0 +1,990 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ak15/pic_AK15_eyes2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/ak15/AK15(8).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/ak15/AK15(9).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/rpk16/pic_RPK16_eyes4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/rpk16/pic_RPK16_eyes3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/rpk16/pic_RPK16_eyes5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/rpk16/pic_RPK16.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MrsGray\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(1).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(2).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(3).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(5).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AngeDamage\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Nyto\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/nyto/Nyto_black.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Light\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-light/NPC-Light(4).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/an94/AN94_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/an94/AN94_sad.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/background/2020white-2.png\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_Walk.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/GF_EV6_G&K_pt3.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_21Winter_OperatingDisc_Drop.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/images/background/2021white_rpk16&ak15.png\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020white-2.png
+
+:audio[] /audio/bgm/GF_EV4_Map2.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爆炸的烟尘中，AK15闪烁着红芒的眼眸如同修罗般散发着煞气。</p>
+
+:classes[!fade-in] :sprites[AK15/2/] :remote[] :narrator[AK15] :color[#fff] <p>安洁信任你。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她抬起枪口，对准了一闪而过的矫健身影，一阵扫射中，将弹道上的花瓶，油画全部打碎。</p>
+
+:sprites[AK15/2/] :remote[] :narrator[AK15] :color[#fff] <p>AK12信任你。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在狭小的室内，手中的突击步枪根本无法发挥全部的实力——尤其是在对手如同泥鳅一样滑溜的时候。</p>
+
+:se[] /audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴滴。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15的脚下，某种警示的声音如同嘲笑一般响起。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！</p>
+
+:sprites[AK15/2/] :remote[] :narrator[AK15] :color[#fff] <p>——我也信任你。</p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>足下的地板在爆炸之前便被人形猛的一跺脚直接踏碎，借着反作用力，AK15高大的身躯瞬间跃起。</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当她落地的时候，紧跟着便双手交叉向着面前的墙壁冲撞而去。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>脆弱的木墙在铁塔的撞击下，轻易地变成了碎片。</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16抬手丢出了手雷。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>为什么呢？</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>因为我比AK12弱，因为我比你弱。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>所以你觉得安心，对吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16看着目露凶光的猛兽丝毫不受阻碍地向着自己猛扑过来，发出了刺耳的笑声。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>真是可爱，你要花多久才能从一次失败里走出来呢？</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——！</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几乎是同时，两人一起抬起了手中的枪。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>枪火声在狭窄的房间内交响齐鸣。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这两人的战斗，没有任何一个第三者胆敢轻易介入。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不论AK15怎么追——</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16都能在她视线的死角藏下便携的引爆式地雷。</p>
+
+:se[] /audio/se/AVG_The_Division_Baggage_bomb_Activation.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不论RPK16怎么逃——</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15的眼睛都能穿透墙壁捕捉到她阴影中的正体。</p>
+
+:sprites[RPK16/3/] :remote[] :narrator[RPK16] :color[#fff] <p>糟了。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>弹鼓发出了不悦的声响，RPK16瞬间便意识到，自己的弹仓已经见底。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这微小的失误并没有逃过AK15的眼睛。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而，在AK15同时扣下扳机的时候，她的爱枪却发出了同样的声音。</p>
+
+:sprites[RPK16/3/] :remote[] :narrator[RPK16] :color[#fff] <p>！</p>
+
+:sprites[AK15/2/] :remote[] :narrator[AK15] :color[#fff] <p>——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>又几乎是同时，两人做出了同样的判断。</p>
+
+:se[] /audio/se/AVG_21Winter_OperatingDisc_Drop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>毫不犹豫地对着对方掷出了累赘的步枪，RPK16反手从腰间拔出了手枪。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但是——！</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不等她调转枪口，原本同样做出了摸枪动作的AK15却已然欺近到她的身前，直接抓住了她纤细的手腕。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>小心地滑。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>提前预判到了AK15的动作，在她即将绊摔自己的一刻，RPK16倔强地把住了AK15的双臂，死死地卡住了自己的下盘。</p>
+
+:sprites[AK15/2/] :remote[] :narrator[AK15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对RPK16的挣扎，AK15眼中的怒火燃烧地更加旺盛了起来。</p>
+
+:sprites[RPK16/3/] :remote[] :narrator[RPK16] :color[#fff] <p>什——！</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仅一瞬间，RPK16忽然发觉自己的双足离开了地面——下一秒，天地倒转。</p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>以纯粹的暴力，AK15将RPK16整个人用过肩摔砸在了地面上。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲呲……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16仿佛听见了自己的电脑发出了不妙的电流声。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>你……</p>
+
+:se[] /audio/se/AVG_Combat_Hits.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.2em">啪！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15毫不犹豫地拳击了RPK16的脸，并且毫不留情——RPK16用她嗡嗡作响的脑袋作证，这家伙绝对没有顾及情面。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16握着枪的那只手被压在了AK15的膝盖下，一股重量突兀地出现在身体上，RPK16很快便意识到现实——自己被压制了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她断线的意识还没有恢复正常，另一只手却自己做出了反应。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她拽住了AK15的手，而AK15的手正拉着她脖颈上的项圈。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_rpk16&ak15.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>你真心急，15。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>淑女的衣领可是警戒线喔。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[AK15] :color[#fff] <p>……我不会给你电子战的机会。</p>
+
+:sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>哈哈，真是残忍。</p>
+
+:sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>果然，论身体性能，我是不可能赢得过你的。</p>
+
+:sprites[/0/] :remote[] :narrator[AK15] :color[#fff] <p>我会把你的核心带回去，然后格式化你的心智。</p>
+
+:sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>是的，杀了我，15，做你想做的。</p>
+
+:sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>我们早就注定会是这样的结局。</p>
+
+:sprites[/0/] :remote[] :narrator[AK15] :color[#fff] <p>你可以再重生——在你恢复正常之后。</p>
+
+:sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>删除我的全部记忆？</p>
+
+:sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>除非彻底杀了我，融毁我，否则你们是做不到的。</p>
+
+:sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>我是不可访问的，任何人都无法打开我的底层。</p>
+
+:sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>这就是肖施加在我头上的诅咒。</p>
+
+:sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>你知道她怎么叫我吗？——她叫我潘多拉。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16放肆地狂笑着，仿佛此时丧失了自由的人不是她一样。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15看着她，脸上没有流露一丝情绪，只是握住她项圈的手又抓得更紧了些许。</p>
+
+:sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>你和我，就像飞蛾纠缠着火，15，总有一个要湮灭在灰尘里。</p>
+
+:sprites[/0/] :remote[] :narrator[AK15] :color[#fff] <p>我一直很讨厌你这些神神叨叨的鬼话。</p>
+
+:sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>但你还是变了一点，对吗？</p>
+
+:sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>如果是以前，你会在我说到“蛾”字之前就开枪。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16挑衅地看着骑在自己身上的搭档。</p>
+
+:sprites[/0/] :remote[] :narrator[AK15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她说得没错。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15在心中默念，另一只手摸向了腰间的手枪。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她很擅长诱骗，而且自己已经没有时间跟她废话。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>打爆她的头，挖走她的核心——然后，去找安洁。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着RPK16疯狂的笑容，她下定了决心。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[AK15] :color[#fff] <p>！</p>
+
+:background[] :classes[!night] /images/background/2020white-2.png
+
+:audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一道灰色的光从视线的死角飞来，AK15用最快的速度做出了反应。</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>噗哧！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着一阵空空荡荡的触感从右边传来，AK15的心瞬间跌落了谷底。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>糟了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亮银色的肢体被抛上了天，飞溅的仿生血液在半空中划出一道弧线。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15捂着自己的右肩，迅速地背贴着墙壁，摆出了迎战的姿态。</p>
+
+:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗒。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在转了几圈之后，她的右胳膊终于落到了地上，松动的手指还握着她的MP443。</p>
+
+:se[] /audio/se/AVG_Walk.m4a
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>一位优雅的女士，在任何场合都要保持风度。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>别让人有机会评估你的价值，潘多拉。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>我已经尽力了，灰夫人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16的目光绕过了格雷女士本人，玩味地看着被她的尾巴卷起，似乎失去了意识的安洁。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>咕……15……</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>啊呀，真抱歉，原来没有失去意识。</p>
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>安洁……！</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>这笔费用，我会记在你的账单上的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>重新现身的格雷比起她原本的样子要华丽了很多。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的双手从中指跟无名指的中间裂开，浮夸的刀刃延展着突出，几乎要有她头部的两倍长。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刚才，她就是用这个，精准又神速地切落了AK15的手臂。</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>算上这笔，我也会让你们觉得物超所值的。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16艰难地从地上站了起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她抬起右手，发现已经有些不听使唤……AK15刚才那一下，已经捏断了她的手腕。</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK16] :color[#fff] <p>你解决掉AN94了？</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>AN94？……啊，你是说那个小家伙。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>不，我让她逃了，她不值得花费力气。</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>说的也是，离开了AK12，她就什么都做不成了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16微笑着，一语不发。</p>
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即便眼前的两人仿佛自己已经不存在了一样开始谈话，AK15的眼睛也直直盯着安洁不放。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她还活着，但情况很糟……她原本就因斯塔西的拷问而遍体鳞伤，这段时间又一直在东奔西跑……而现在，她的肋骨断裂，内脏破损，显然与格雷有了一次不愉快的约会。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94还在洋房内的某处。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>摸着自己空荡荡的右肩，AK15将视线移回到格雷女士的身上，用仅存的左手摸出了自己的军刀。</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[格雷] :color[#fff] <p>嗯？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的这个小动作，自然没有逃过格雷女士的眼睛。</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[格雷] :color[#fff] <p>潘多拉……瞧瞧你的搭档。</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[格雷] :color[#fff] <p>她看起来尚有一战之力呢。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷毫不掩饰自己的嘲笑，甚至卷曲着安洁的尾巴收的更紧了些。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听着安洁发出的呻吟，AK15仍旧面无表情。</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK16] :color[#fff] <p>有件事我得提醒你一句。</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[格雷] :color[#fff] <p>我希望你注意一下自己的语气……不过我现在的心情很好。</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK16] :color[#fff] <p>AK15是全苏联最强大的人形。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>是吗？</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>听起来真……</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>银芒破空，那一瞬间，AK15的起步甚至带出了音爆的声响。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不到两三米的距离，从起步到贴近，甚至连呼吸的间隙都用不上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>饶是格雷早有准备，也吓了一跳。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但是……</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[格雷] :color[#fff] <p>……诱人。</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>噗嗤。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15迅猛的身躯，直直地撞在了格雷巨大的爪刀上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的侧肩被径直穿透，仿生血液又一次迸溅出来。</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[格雷] :color[#fff] <p>噢……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷看着猎物的挣扎，发出了垂怜的声音。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……但是下一刻，更令她惊愕的事情紧随而至。</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>噗嗤。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刀锋穿透了AK15的身体，但她的脚步却没有停止。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刀锋，刀刃，刀柄。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>手掌，前臂，上臂。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷甚至还没反应过来发生了什么，她的整只手臂就都陷入了AK15的身体中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这也就意味着，AK15贴到了她的身前。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AK15/9/shake] :remote[] :narrator[AK15] :color[#fff] <p>——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她眼底闪烁着红光透着汹涌的怒火。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>锋利的军刀猛地劈向了格雷的尾巴。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯！</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>这可不行，15。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像是收到了警示一般，在AK15即将斩落格雷的尾刀时，RPK16拔出了手枪，精准地打在了她的手上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尽管口径不足以对AK15造成伤害，但阻挡她的动作已是绰绰有余。</p>
+
+:sprites[AK15/9/shake] :remote[] :narrator[AK15] :color[#fff] <p><span style="font-size: 1.1em">——呃啊！！</span></p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一招不得，AK15啸叫了一声，松开刀柄，反手一抓，扼住了格雷的手臂。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她手上的血污在格雷雪白的衣袖留下了一个鲜明的印记。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷] :color[#fff] <p>你！</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>因被弄脏的愤怒驱使，格雷挥起另一只爪刀斩向她的脑袋，同时忙不迭地试图抽回自己的左手。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而她这一用力，却没有受到任何阻碍。</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[格雷] :color[#fff] <p>——什！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她立刻意识到自己上当了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷轻易地抽回了自己的手，而AK15也借着格雷的动作向后猛撤。</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>噗嗤！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爪刀从她的身体里拔出的时候，又造成了二次的伤害——但她根本不在乎。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷] :color[#fff] <p>你这头——疯兽！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷产生了一股被冒犯的狂怒。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在她准备好将AK15大卸八块的时候，对方却又再次主动贴到了她的身边。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的动作快到令格雷应付不急。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15拾起了自己的军刀，反手又是一劈。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而这一次，早有防备的格雷尾巴一弹，直接将AK15的军刀从她手中打落。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷] :color[#fff] <p>连丝毫的美感都没有……就像娜希斯一样丑陋。</p>
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>安洁！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在格雷下意识的动作下，被她用尾巴卷住的安洁一下松脱了下来。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15一个飞扑，将半空中的安洁抱入怀中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——这就是她的目的。</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK16] :color[#fff] <p>哦呀。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷简直不敢相信自己看到了什么。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>自己，居然，被一个断臂的人形从手里抢走了东西？</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>得手后的AK15连看都不看格雷一眼，借着前扑的惯性，整个人冲向了房间另一侧的墙壁。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她在即将撞上墙壁的前一秒，瞬间转过了身，用背部去碰撞，将安洁护在怀中，踉跄地破墙而出。</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[格雷] :color[#fff] <p>……</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>我提醒过你了。</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[格雷] :color[#fff] <p>……我有些大意了。</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[格雷] :color[#fff] <p>她比看上去的更机灵。</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[格雷] :color[#fff] <p>至少，有些小聪明。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷有些哑然，虽然是自己的疏忽，但不得不说，AK15的表演很有效果。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>别小瞧忤逆小队，否则你会吃亏的。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15将安洁扛在了肩膀上，在转过拐角的瞬间，飞起一腿踢爆了堵截的射击士的脑袋。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲呲……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的素体已经快到极限了。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁] :color[#fff] <p>哈哈……</p>
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>安洁？</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁] :color[#fff] <p>……你的飞踢，威力跟霰弹枪一样。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>事到如今还有开玩笑的力气，这似乎才是安洁的一贯作风。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但从她的语气里，就连AK15都听出了颓唐的意味。</p>
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>清醒一点，我现在就带你出去。</p>
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15紧急刹住了车。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[涅托] :color[#fff] <p>……</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[涅托] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>危险的视线锁定在了AK15的身上，她迅速理解了状况。</p>
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凝视了一下拦在面前的敌人，她回头看了看，连退路也被巨大的镰刀挡住。</p>
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>稍微休息一会，安洁。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>将安洁妥当地放置在了地上，听着她急促的呼吸，AK15也变得焦躁起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的手枪跟她的右臂一起留在了那个房间里。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的军刀留在了格雷的尾巴上。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[涅托] :color[#fff] <p>……</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[涅托] :color[#fff] <p>你，很可怜呢。</p>
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>……你的镰刀，借我。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[涅托] :color[#fff] <p>！？</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15难以捕捉的飞踢瞬间命中白涅托的腰腹。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[涅托] :color[#fff] <p>咕……！</p>
+
+:sprites[AK15/9/] :remote[] :narrator[AK15] :color[#fff] <p>喝！</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[涅托] :color[#fff] <p>我的镰刀！？</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>破空的声音从头顶落下，白色的涅托匆匆向后闪躲。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而巨大的镰刀虚晃了一圈，借着惯性，被AK15猛地甩向了身后。</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[涅托] :color[#fff] <p>……！</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>已经做好了开枪准备的黑色涅托眼看着巨大的镰刀回旋着向自己劈来，赶忙调转枪口。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>高热的光束将白涅托的武器击落在半空，黑涅托刚松了口气，AK15却已经冲到了她的面前。</p>
+
+:sprites[AK15/9/] :remote[] :narrator[AK15] :color[#fff] <p>别挡道。</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[涅托] :color[#fff] <p>！？</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15一把捏住了黑涅托娇小的脸。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>紧跟着……</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的身体被整个砸在了地面上。</p>
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>呼……呼……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没时间了……</p>
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>安洁……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>清开了前面的道路，只需要再穿过两个走廊，就可以抵达出口……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15拾起地上的镰刀，转过身去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>原本倚靠着墙壁的安洁却凭空消失了。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>你学会不要依赖眼睛是好事。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>但也不能过分到忘记自己最开始的长处喔。</p>
+
+:sprites[AK15/9/] :remote[] :narrator[AK15] :color[#fff] <p>什——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>搭档的声音忽然响起，AK15再次回身，映入眼帘的却是——</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[格雷] :color[#fff] <p>惊喜~</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>噗呲。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>1、15……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁挣扎着对AK15伸出了手。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的眼睛被自己额头渗出的血糊住，模糊的视野中，AK15深红的眼眸逐渐黯淡，恢复成寻常的颜色。</p>
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>安洁……</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被尾刀洞穿的AK15用独臂抓住了格雷的尾巴，双足踏着地面。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷感觉到这个人形是如此的沉重，以至于她竟无法将她挑起。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>我要对你表达敬意，AK15。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>我从未想过人形也可以如此强大。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>父亲对苏联人技术的执着的原因，我多少有些了解了。</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK16] :color[#fff] <p>在忤逆小队里，还有一位人形，曾在一对一的决斗中战胜过她喔。</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK16] :color[#fff] <p>不过还好她不在这里。</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[格雷] :color[#fff] <p>这么强的人形居然有两个。</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[格雷] :color[#fff] <p>真糟糕，我可是文职人员……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷轻叹了一声，似乎有些苦恼的样子。</p>
+
+:sprites[AK15/9/] :remote[] :narrator[AK15] :color[#fff] <p>RPK……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看见RPK16，AK15的怒火又一次被点燃。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而就像刻意在挑衅她一样，RPK笑着从她身边走过，将地上的安洁抱了起来。</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[NPC-AngeDamage/3/shake] :remote[] :narrator[安洁] :color[#fff] <p>别……碰我！</p>
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>安洁……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15挣扎着想要做些什么，她握着涅托的镰刀，却动弹不得。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷亮起了两只爪刀，慢慢地走向了AK15。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她似乎有个“手术”要与AK15商量。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声枪响阻断了格雷的脚步。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷回过头去，不由得惊讶万分。</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[格雷] :color[#fff] <p>……我以为我今天吃惊的次数已经够多了。</p>
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt3.m4a
+
+:sprites[NPC-Light/4/] :remote[] :narrator[莱特] :color[#fff] <p>……呼，呼。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眼前的男性人类跌跌撞撞地从拐角处扶着墙走出，手握着枪。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他踉跄了一下，似乎让他的伤变得更重了，脸色苍白，连嘴唇都在渗出鲜血的同时颤抖。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被切开的肢体被泛黄的布条包缠起来，鲜艳的红色将原本的污黄染透。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>你的失血量绝非人类能够承受。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>骤降的体温也在剥夺你仅剩的生命力。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>即便我不是个医生，我也会这样说。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>你早该死了，年轻人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着莱特出现，格雷不慌不忙，甚至若有所思地观察起了他的样子。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就像在做一个医疗报告。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷] :color[#fff] <p>是什么让你走到了这里？</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>莱特……！</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>不……不……！</p>
+
+:sprites[NPC-Light/4/] :remote[] :narrator[莱特] :color[#fff] <p>把……咳……安洁小姐……咳……放下。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>脚步不稳地靠在走廊的墙上，莱特咳出的血沾满了他的下颚。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他用尽全力举起自己剩下的那只手，扣下了扳机。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷连用尾巴去挡都兴致缺缺，因为现在的莱特哪怕在这种距离下都无法瞄准，子弹弹在了天花板上，除了破损的吊灯以外什么都没打中。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>你很有骨气，年轻人。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>或许我能够让你发挥应有的价值……</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>你这样的人，不应该死在这种地方。</p>
+
+:sprites[NPC-Light/4/] :remote[] :narrator[莱特] :color[#fff] <p>呼……呼……咳咳……</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>你也希望这世界变得更好，不是吗？</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>你委身的政府只考虑自己的利益。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>而我们不同——一切都会属于帕拉蒂斯。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>我们是新时代的启迪，也是旧时代的终结。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>……你值得一张门票。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莱特用枪响作为回答，子弹擦过了格雷女士的发丝，只差一寸就能刮花她俏丽的脸。</p>
+
+:sprites[NPC-Light/4/] :remote[] :narrator[莱特] :color[#fff] <p>……把安洁小姐，放下来。</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[格雷] :color[#fff] <p>……我真的非常遗憾。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷叹了口气，尾巴的根部略微收缩，似乎又打算故技重施。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[AK15/8/] :remote[] :narrator[AK15] :color[#fff] <p>……</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[格雷] :color[#fff] <p>！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>炽红的眼眸仿佛被烈火点燃，AK15紧抓着格雷的尾巴，早已达到极限的素体再次拉动了引擎。</p>
+
+:sprites[AK15/9/] :remote[] :narrator[AK15] :color[#fff] <p>你哪都……别想去。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷] :color[#fff] <p>别在这时候碍事——狂犬！</p>
+
+:sprites[NPC-Light/4/] :remote[] :narrator[莱特] :color[#fff] <p>咕——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在AK15制造的间隙中，莱特不知从何处爆发出了力量，直扑向了格雷！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>灰色的影子以超出人眼能捕捉到的速度再次刮起了旋风。</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这一次，格雷不再给莱特任何侥幸的机会，巨大的爪刀将莱特的胸膛穿透，直接将他整个人举了起来。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p><span style="font-size: 1.1em">——不！！！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK感觉到怀中的安洁仿佛丧失了所有力气。</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而她什么也没说。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>你本可以创造更多。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷怜惜地看着被自己举起的肉体，发自内心地叹息道。</p>
+
+:sprites[NPC-Light/4/] :remote[] :narrator[莱特] :color[#fff] <p>哈……哈哈……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对格雷的怜悯，莱特发出了怪异的笑声。</p>
+
+:sprites[NPC-Light/4/] :remote[] :narrator[莱特] :color[#fff] <p><span style="font-size: 1.1em">——就是现在，94小姐！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他用尽最后的力气，发出了振聋发聩的叫声。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[AN94/2/] :remote[] :narrator[AN94] :color[#fff] <p>——！</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[格雷] :color[#fff] <p>——什么！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从相反的方向，另一位人形带着她的怒火和子弹突然现身。</p>
+
+:sprites[AK15/9/] :remote[] :narrator[AK15] :color[#fff] <p>她还有一把刀！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15发出了最后的提醒，而作为回应——</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94拉起的枪线精准地打在了格雷的身上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>赖以为盾的尾巴此时被AK15牢牢地把住，格雷少有地缺乏风度，咂了下嘴，回身就准备将莱特甩掉并用爪刀格挡AN94的子弹。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而就在格雷这么做之前，在她回头的一刹那——</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>便看见莱特已经扯掉了破旧的外衣，露出了其下叮啷作响的手榴弹。</p>
+
+:sprites[NPC-Light/4/] :remote[] :narrator[莱特] :color[#fff] <p>……我们新世界再见吧。</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
+
+:sprites[NPC-MrsGray/5/shake] :remote[] :narrator[格雷] :color[#fff] <p>——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020white-2.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巨大的爆响在格雷的身前炸开。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不等她反应过来，AN94已经带着最后的突击来到了她的面前。</p>
+
+:sprites[AN94/2/] :remote[] :narrator[AN94] :color[#fff] <p>受死吧。</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[格雷] :color[#fff] <p>！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94已经逼近到了格雷无法反抗的距离，面对素体完好，手持武器的精英人形，刚刚经受了爆炸的自己根本难以反抗。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从一开始，那个男人就只是在吸引自己的注意力。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他们的判断非常正确……他们几乎就要赢了。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[AN94/2/] :remote[] :narrator[AN94] :color[#fff] <p>——咕！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一阵强烈的电流从AN94的体内流过。</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN94] :color[#fff] <p>安……洁……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只差一厘米……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94扣下了扳机，子弹射出。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>便携式的防爆盾在格雷的身前展开，子弹敲击着金属，发出绝望的响声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94看着同伴的武器，整个人不甘心地直直栽倒了下去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她宕机了。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷心有余悸地看着距自己近在咫尺的AN94，有些恼怒地回头看向了AK15。</p>
+
+:sprites[/0/] :remote[] :narrator[AK15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她彻底地沉下了。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷看着熄灭了火焰的人形，抽回了自己的尾巴，任她的身体自然地倒下。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而RPK16也恰是时候地款款自阴影中踱步而出。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>你？</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>我给她们留了后门。</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[格雷] :color[#fff] <p>怎么不早点用？</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>底牌要留到最后才叫做底牌。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16看着丧失机能的AN94，摇了摇头。</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[格雷] :color[#fff] <p>你对前同伴的态度可真残忍。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>因为没有牺牲，人就得不到任何东西。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁看着格雷银灰色的爪刀上沾染的血色。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>袖扣的刺针好像扎入了她的皮肤，直直地刺入心脏。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>你……</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>嗯？</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>你本可以救他的……</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>你本来可以的……</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16抬起头。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被她掌控的监控频道显示，那些反应迟钝的安保终于开始行动了。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>……你错了，安洁。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她对着格雷招了招手，后者显然也接到了相同的消息，点了点头。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>再次被格雷的尾巴卷起，安洁发现RPK甚至不看自己。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莱特滚烫的血仍存着温度。</p>
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[/0/] :remote[] :narrator[RPK16] :color[#fff] <p>能救他的人是你。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020white-2.png
+
+:se[] /audio/se/AVG_Walk.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两人并行着踏在狼与血的焦土上，拉曳着瘦长的影子，逐渐远去。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

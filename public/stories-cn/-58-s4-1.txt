@@ -1,0 +1,82 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BossJustice\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/bossjustice/BossJustice.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-11\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-11/BOSS-11.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-5\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-5/BOSS-6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-6\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-6/Destroyer.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/2023slow_towercorridor.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_towercorridor.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……呲。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>录影开始。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>Fe56  C组已经抵达阿佛那斯东塔第56层。</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>录影设备给我一个。</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>这里地方太大了，连走廊都看不到尽头，集中在一起行动效率太低了。</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>我也要一个，分三路行动吧。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>好吧，我们要尽快往高层移动，这样也好。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>但一定要注意安全，尚未探明本层是否还有残留敌方信号。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>记得定时联络。</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>放心吧，没问题。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+- <p>控制中心</p>
+
+  `branch = 1`
+
+- <p>模拟影像区</p>
+
+  `branch = 2`
+
+- <p>投射实验区</p>
+
+  `branch = 3`
+
+`branch = 0`
+
+`branch == 0 or branch == 1` :sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>既然要分开行动，那我就跟破坏者一起到走廊东侧去看看。</p>
+
+`branch == 0 or branch == 1` :sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>我来保护你！</p>
+
+`branch == 0 or branch == 2` :sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>我会按照原计划，向走廊西侧推进。</p>
+
+`branch == 0 or branch == 2` :sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>还不知道那边有什么，如果发现意外，我会及时联络你们。</p>
+
+`branch == 0 or branch == 2` :sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>根据曙光的情报，那边似乎有不少还在运作的模拟空间。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>了解，你们也注意安全。</p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>你们一个走东侧，一个走西侧……那我就折回去好了。</p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>我看到那边除了电梯，还有个独立的升降机。</p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>这里应该还有个二层建筑。</p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>上面有什么我们完全不知道。</p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>我骇入的线路没有一条通向上头的。</p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>小心有危险。</p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>我会见机行事，别担心。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>

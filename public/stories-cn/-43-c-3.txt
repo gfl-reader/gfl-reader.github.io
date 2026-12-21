@@ -1,0 +1,388 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Dima\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-dima/NPC-Dima(1).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MP7\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mp7/pic_MP7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"97type\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/97type/pic_97type.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/97type/pic_97type_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/97type/pic_97type_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AA12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/aa12/pic_AA12.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1903\", \"sprites\": [{\"name\": \"10\", \"url\": \"/images/m1903/pic_M1903_10.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"12\", \"url\": \"/images/m1903/pic_M1903_12.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/m1903/pic_M1903_13.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"11\", \"url\": \"/images/m1903/pic_M1903_11.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"A91\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/a91/pic_A91.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/a91/pic_A91_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/GF_xDivision_Scene2.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/images/background/black.png\", \"/images/background/2020tctdnight2.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2020tctdnight1.png\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_The_Division_Camera.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2020tctdnight.png\", \"/audio/bgm/BGM_Boss.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:background[] :classes[!night] /images/background/2020tctdnight1.png
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>0点19分 莱辛顿大道。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>此刻，春田小队对地标boss的狩猎已经到了尾声。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着闪着金光的高大人影轰然倒下，AA12收起枪，和97式一起靠近去收缴物资。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">很好，特工。</span></p>
+
+:classes[!fade-in] :sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">保持这个势头前进吧，充足的准备和慎重的态度，会让你们更接近成功。</span></p>
+
+:sprites[MP7/0/|NPC-Dima/1/] :remote[NPC-Dima/1] :narrator[MP7] :color[#fff] <p>春田说留下弹药，但是这些装备留下被别的玩家捡到的话，只会是我们的威胁。</p>
+
+:sprites[MP7/0/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p>那就都带上好啦，反正春田也不会来翻我们的背包。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[MP7/0/|AA12/0/通讯框] :remote[AA12/0] :narrator[AA12] :color[#fff] <p><span style="color: #00CCFF">我们这里的boss已经消灭了，你们那边状况如何？</span></p>
+
+:sprites[MP7/0/|AA12/0/] :remote[AA12/0] :narrator[MP7] :color[#fff] <p>我这边的敌人消灭了，按春田之前说的，装到背包快满出来为止。</p>
+
+:sprites[MP7/0/|AA12/0/] :remote[AA12/0] :narrator[MP7] :color[#fff] <p>那么约个地方，我们会面？</p>
+
+:sprites[MP7/0/|M1903/10/通讯框] :remote[M1903/10] :narrator[春田] :color[#fff] <p><span style="color: #00CCFF">呼……虽然还有一个地区boss没有找到，但是我们的确差不多该进去了。</span></p>
+
+:sprites[MP7/0/|M1903/10/通讯框] :remote[M1903/10] :narrator[春田] :color[#fff] <p><span style="color: #00CCFF">根据推测，最后一个boss附近刚好就能进入暗区。我把坐标发给你们，就在这个位置会合吧。</span></p>
+
+:classes[blank] :sprites[MP7/0/|M1903/10/] :remote[M1903/10] :narrator[MP7] :color[#fff] <p>收到，待会儿见。</p>
+
+:background[] :classes[!night] /images/background/2020tctdnight.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 几分钟后，春田小队的四人在约定的地点碰了面。</p>
+
+:audio[] /audio/bgm/GF_xDivision_Scene2.m4a
+
+:classes[!fade-in] :sprites[M1903/12/] :remote[] :narrator[春田] :color[#fff] <p>再等一分钟，如果boss还没有出现，我们就直接进暗区。已经不能再拖了。</p>
+
+:sprites[M1903/12/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p>那不如我们就用这一分钟在周围转转吧？</p>
+
+:sprites[M1903/12/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p>万一谁遇到了，就立刻开火吸引其他人过去。</p>
+
+:sprites[M1903/10/|97type/0/] :remote[] :narrator[春田] :color[#fff] <p>好主意。</p>
+
+:sprites[M1903/10/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p>那就待会儿见啦！</p>
+
+:sprites[M1903/10/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p>……诶，等等。大家先别走！</p>
+
+:sprites[M1903/10/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p>看看那边，那边那堆东西……我没看错吧？</p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[AA12] :color[#fff] <p>……虽然不敢置信，但你应该没看错呢。</p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[AA12] :color[#fff] <p>怎么会有这么多爆炸物放在这里？</p>
+
+:sprites[MP7/0/|97type/0/] :remote[] :narrator[MP7] :color[#fff] <p>要是炸开的话情况会很不妙啊。</p>
+
+:sprites[MP7/0/|97type/0/] :remote[] :narrator[MP7] :color[#fff] <p>就算是堆到最高级别的装等，也会在一秒内就登出游戏吧？</p>
+
+:sprites[M1903/12/|97type/0/] :remote[] :narrator[春田] :color[#fff] <p>太危险了。</p>
+
+:sprites[M1903/12/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p>确实太危险了……春田，你怎么还要去啊？</p>
+
+:sprites[M1903/12/|97type/0/] :remote[] :narrator[春田] :color[#fff] <p>这些东西放在这里可能会危害到其他人，我们得把这些都收好才行！</p>
+
+:sprites[MP7/0/|97type/0/] :remote[] :narrator[MP7] :color[#fff] <p>放在这里总归不好，能带走多少就带走多少吧。</p>
+
+:sprites[MP7/0/|97type/0/] :remote[] :narrator[MP7] :color[#fff] <p>万一有其他人在这附近，只要一枪就能把所有人都轰上天。</p>
+
+:sprites[M1903/12/|97type/0/] :remote[] :narrator[春田] :color[#fff] <p>你说得对，尽量都带上吧。</p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[AA12] :color[#fff] <p><span style="color: #A9A9A9">轻易地说服了春田啊，MP7。</span></p>
+
+:classes[blank] :sprites[AA12/0/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p>好耶！让我们来一场大扫荡……咳，大扫除吧！</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 达成了共识，大家迅速展开了整理和收纳的行动。</p>
+
+:classes[!fade-in] :sprites[97type/0/] :remote[] :narrator[97式] :color[#fff] <p>嗯……背包剩下的地方不多了啊。</p>
+
+:classes[!fade-in] :sprites[97type/0/] :remote[] :narrator[97式] :color[#fff] <p>就算挂在身上也拿不完……</p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[AA12] :color[#fff] <p>我把一部分燃烧弹放下了。</p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p>也是，这可比燃烧弹好使多了！那我也丢几个装备吧。</p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[] :color[#fff] <p>这里的地形并不平整，被97放在地上的燃烧弹咕噜噜滚了出去。</p>
+
+:sprites[AA12/0/|97type/0/同时置暗] :remote[] :narrator[？？？] :color[#fff] <p>什么动静……谁，谁在附近？</p>
+
+:sprites[AA12/0/|97type/0/同时置暗] :remote[] :narrator[？？？] :color[#fff] <p>是谁，报上名来！</p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p>诶，这儿还有别人？</p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[AA12] :color[#fff] <p>我们都是从东边过来的，西边墙后面要是有人的话，我们的确看不到。</p>
+
+:sprites[AA12/0/|97type/4/] :remote[] :narrator[97式] :color[#fff] <p>雪狼之眼也看不见吗？！</p>
+
+:classes[blank] :sprites[MP7/0/|97type/4/] :remote[] :narrator[MP7] :color[#fff] <p>墙隔得太厚了，看不见。</p>
+
+:classes[blank] :sprites[MP7/0/|97type/4/] :remote[] :narrator[MP7] :color[#fff] <p>不管怎么说，做好战斗准备吧。</p>
+
+:background[] :classes[!night] /images/background/2020tctdnight2.png
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 高跟鞋踩在地面的声音频繁而清脆，不过几秒钟，气势汹汹的金发人形就出现在春田小队的视野中。</p>
+
+:classes[!fade-in] :sprites[A91/0/] :remote[] :narrator[A91] :color[#fff] <p>你们……你们在干什么？！</p>
+
+:classes[!fade-in] :sprites[A91/0/] :remote[] :narrator[A91] :color[#fff] <p>这些是我的东西，给我放下！全部放下！</p>
+
+:sprites[A91/0/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p>你也太蛮横了吧，说是你的就是你的啊？</p>
+
+:sprites[A91/0/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p>我还说是我们先发现的呢，乱七八糟摊一地，和被人炸过似的。</p>
+
+:sprites[A91/0/|97type/0/] :remote[] :narrator[A91] :color[#fff] <p>哈？</p>
+
+:sprites[A91/0/|M1903/13/] :remote[] :narrator[春田] :color[#fff] <p>等等，这件事让我来处理吧。</p>
+
+:sprites[A91/0/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p><span style="font-size: 0.5em">一枪干掉不就好了……</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[A91/0/] :remote[] :narrator[] :color[#fff] <p>虽然嘟囔着，但97式仍然和另外两人一起退后几步，让春田来处理目前的事件。</p>
+
+:sprites[A91/0/] :remote[] :narrator[] :color[#fff] <p>看到春田出现，A91犹豫了一下，稍微松开了扣着扳机的手。</p>
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>请放松一点。这些爆炸物摆得太乱了，我们在帮忙整理，仅此而已。</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[A91] :color[#fff] <p>帮忙整理？你们是笨蛋，还是你们当我是笨蛋？</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>抱歉，但我们没有敌意。</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>不过，你的装备看起来不太好呢。这样的装备要进入暗区的话，反而会增加风险。</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[A91] :color[#fff] <p>你想说什么？</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>我们来做一次物资交易吧。我们这里有很充足的药品和食物，装备盈余也不少。</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>我想用这些能维系生命的物资和你换一些爆炸物，你觉得怎么样？</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[A91] :color[#fff] <p>我觉得不怎么样。这些都是我先发现的，凭什么给你们？</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[A91] :color[#fff] <p>而且，大家都是来杀人的，我凭什么相信你是互惠互利？</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>嗯……的确很难相信呢，我能理解你的想法。</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>但是，如果我们想要做的话，偷袭你不是更好的做法吗？</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[A91] :color[#fff] <p>那是因为我够警戒！</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>同时也是因为我们没有想过要蓄意袭击你。</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>真正的战斗在暗区里，如果在这里互相消耗的话，最重要的游戏内容就体验不到了。</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[A91] :color[#fff] <p>最重要的游戏内容……的确，要是不去暗区的话……</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>我们不是敌人，至少在这里不是。</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>求胜是最重要的，不是吗？现在还不到我们拼尽全力战斗的时候。活下去才是最重要的。</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[A91] :color[#fff] <p>……</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[A91] :color[#fff] <p>哼，就算这样……</p>
+
+:classes[blank] :sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>你可以考虑一下，但是时间已经不多了。</p>
+
+:classes[blank] :sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>如果不能尽快进入暗区的话，我们的发育速度都会被影响。再拖下去对我们都没有好处。</p>
+
+:background[] :classes[!night] /images/background/2020tctdnight.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 在春田与A91进行谈判时，另一边抱着物资呆站的三人也有点站不住了。</p>
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[!fade-in] :sprites[MP7/0/] :remote[] :narrator[MP7] :color[#fff] <p><span style="color: #00CCFF">这个距离下，一枪击杀她的可能性有多大？</span></p>
+
+:sprites[MP7/0/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p><span style="color: #00CCFF">很难，不开镜的话可能得一梭子才能干掉她。</span></p>
+
+:sprites[MP7/0/|97type/0/] :remote[] :narrator[MP7] :color[#fff] <p><span style="color: #00CCFF">那不是很好吗，你怎么不上去给她一梭子了？</span></p>
+
+:sprites[MP7/0/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p><span style="color: #00CCFF">我又不是傻。她身上有榴弹啊，这附近都是爆炸物，一发搞不定的话，我们跑不出去就全完了。</span></p>
+
+:sprites[MP7/0/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p><span style="color: #00CCFF">春田肯定是想到这个才去谈的。</span></p>
+
+:sprites[MP7/0/|97type/0/] :remote[] :narrator[MP7] :color[#fff] <p><span style="color: #00CCFF">难怪你能活到现在，低估你了。</span></p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[AA12] :color[#fff] <p><span style="color: #00CCFF">但是我觉得这个人不像是能听进去人话的样子……我决定了，谈不成我就立刻投降，东西还给她转头就走。</span></p>
+
+:sprites[AA12/0/|97type/0/shake] :remote[] :narrator[97式] :color[#fff] <p><span style="color: #00CCFF">那怎么行！</span></p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[AA12] :color[#fff] <p><span style="color: #00CCFF">我想先进暗区，不想在这里玩了。</span></p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p><span style="color: #00CCFF">确实有点晚了。不如这样，AA12，你过来一点，把我挡住。</span></p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[AA12] :color[#fff] <p><span style="color: #00CCFF">要做什么？</span></p>
+
+:sprites[AA12/0/|97type/4/] :remote[] :narrator[97式] :color[#fff] <p><span style="color: #00CCFF">趁着春田拖时间，我偷偷先带一点走。</span></p>
+
+:sprites[AA12/0/|97type/4/] :remote[] :narrator[97式] :color[#fff] <p><span style="color: #00CCFF">这样就算你们放弃物资，我们也还是赚的。</span></p>
+
+:sprites[MP7/0/|97type/4/] :remote[] :narrator[MP7] :color[#fff] <p><span style="color: #00CCFF">会被发现的吧，笨蛋。</span></p>
+
+:sprites[MP7/0/|97type/4/] :remote[] :narrator[97式] :color[#fff] <p><span style="color: #00CCFF">试试嘛！</span></p>
+
+:sprites[AA12/0/|97type/4/] :remote[] :narrator[AA12] :color[#fff] <p><span style="color: #00CCFF">好吧，我挡着你一点。</span></p>
+
+:sprites[97type/4/] :remote[] :narrator[97式] :color[#fff] <p><span style="color: #A9A9A9">好！拜托了，春田，再拖一会儿……</span></p>
+
+:sprites[97type/4/] :remote[] :narrator[] :color[#fff] <p>趁着A91被春田的话术牵制住，97式把怀里的爆炸物又抱紧了一些，转头轻手轻脚地往暗区方向撤离。</p>
+
+:sprites[97type/4/] :remote[] :narrator[] :color[#fff] <p>然而就在这时，她忽然觉得一道锐利的目光落在身上，A91的怒吼声随之响起。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[A91/0/] :remote[] :narrator[A91] :color[#fff] <p>那边那个双马尾的！把我的物资给我放下！</p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:sprites[97type/5/shake] :remote[] :narrator[97式] :color[#fff] <p>啊，被发现了！怎么会，我明明已经很小心了啊？</p>
+
+:sprites[A91/0/|97type/5/] :remote[] :narrator[A91] :color[#fff] <p>你以为我看起来醉醺醺的就发现不了你的小动作了吗？</p>
+
+:sprites[A91/0/|97type/5/] :remote[] :narrator[A91] :color[#fff] <p>这才是我正常的工作状态！越是沉迷于酒精，我的感知就越敏锐。</p>
+
+:sprites[97type/0/] :remote[] :narrator[97式] :color[#fff] <p>可你手里的明明就是水吧？</p>
+
+:sprites[MP7/0/] :remote[] :narrator[MP7] :color[#fff] <p>又不是摆出一副鬼鬼祟祟的样子就真的不会被人看到……唉。</p>
+
+:sprites[MP7/0/] :remote[] :narrator[MP7] :color[#fff] <p>我们有四个人，就算正面打起来也一定会赢。</p>
+
+:sprites[A91/0/] :remote[] :narrator[A91] :color[#fff] <p>放下我的东西滚远一点，我还可以放过你们。</p>
+
+:sprites[MP7/0/] :remote[] :narrator[MP7] :color[#fff] <p>且不说谁的物资问题，你在这里堆这么多爆炸物做什么？送自己上天？</p>
+
+:sprites[A91/0/] :remote[] :narrator[A91] :color[#fff] <p>杀人的时候不掏武器，难道你用背包杀人吗，笨蛋。</p>
+
+:sprites[MP7/0/] :remote[] :narrator[MP7] :color[#fff] <p>杀人？杀谁？</p>
+
+:sprites[A91/0/] :remote[] :narrator[A91] :color[#fff] <p>不是你，庆幸吧。</p>
+
+:sprites[M1903/12/] :remote[] :narrator[] :color[#fff] <p>春田皱起眉头，往前走了一步，眼神暗示MP7停下来。但MP7并没有接收到信号，只是盯着A91。</p>
+
+:sprites[MP7/0/] :remote[] :narrator[MP7] :color[#fff] <p>有想杀人的心，总也要有陷阱被拆掉的觉悟吧。</p>
+
+:sprites[A91/0/|MP7/0/] :remote[] :narrator[A91] :color[#fff] <p>轮得到你教育我吗？搞清楚，现在是谁在掌握主导权！</p>
+
+:sprites[A91/0/|MP7/0/] :remote[] :narrator[MP7] :color[#fff] <p>你是不是搞错了什么？</p>
+
+:sprites[A91/0/|MP7/0/] :remote[] :narrator[MP7] :color[#fff] <p>就算开战，你也一定会比我们先死。</p>
+
+:sprites[M1903/12/|MP7/0/] :remote[] :narrator[春田] :color[#fff] <p>MP7！不要刺激她。</p>
+
+:sprites[A91/0/|MP7/0/] :remote[] :narrator[A91] :color[#fff] <p>啊——？！你们觉得人多我就会怕了吗？</p>
+
+:sprites[A91/0/|MP7/0/] :remote[] :narrator[A91] :color[#fff] <p>没弄死那家伙之前，我是绝对不会走的！这是我绝地翻盘的资本，休想拿走一分。</p>
+
+:sprites[AA12/0/|MP7/0/] :remote[] :narrator[AA12] :color[#fff] <p>……麻烦了啊。</p>
+
+:sprites[M1903/12/|MP7/0/] :remote[] :narrator[春田] :color[#fff] <p>但我们又怎么能保证，如果我们放下这些物资，你就一定会放我们走呢？</p>
+
+:sprites[M1903/12/|MP7/0/] :remote[] :narrator[春田] :color[#fff] <p>就像你说的，我们天然在这个陷阱里，不是吗？</p>
+
+:sprites[A91/0/|MP7/0/] :remote[] :narrator[A91] :color[#fff] <p>所以你还想和我谈条件？我就是这里的主宰！</p>
+
+:sprites[A91/0/|MP7/0/] :remote[] :narrator[A91] :color[#fff] <p>我是绝对的伏特加之神！</p>
+
+:sprites[MP7/0/] :remote[] :narrator[MP7] :color[#fff] <p>AA12说对了，这个人像个醉鬼，根本不讲道理。</p>
+
+:sprites[97type/0/] :remote[] :narrator[97式] :color[#fff] <p>总觉得没法好好谈嘛，不然还是……</p>
+
+:sprites[97type/0/] :remote[] :narrator[97式] :color[#fff] <p>诶，你们看A91后面……雾里面的那个是什么？</p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[AA12] :color[#fff] <p>好像是我们之前没找到的那个地标boss……我现在去把它解决掉吧。</p>
+
+:sprites[A91/0/|97type/0/] :remote[] :narrator[A91] :color[#fff] <p>那个熬夜十天的，给我站住！你想带我的物资去哪儿？</p>
+
+:sprites[AA12/0/|97type/0/] :remote[] :narrator[AA12] :color[#fff] <p>后面有敌人啊，你喝水喝醉了吗？</p>
+
+:sprites[AA12/0/同时置暗] :remote[] :narrator[] :color[#fff] <p>眼看着敌人逐渐接近，春田也不得不严肃起来。</p>
+
+:sprites[M1903/12/] :remote[] :narrator[春田] :color[#fff] <p>A91，请听我说……这次我们都在你正面，没有人离开你的视野，对吗？</p>
+
+:sprites[M1903/12/] :remote[] :narrator[春田] :color[#fff] <p>现在boss过来了，我们先放下矛盾，杀掉这个boss，然后再来内部争论，好吗？</p>
+
+:sprites[A91/0/] :remote[] :narrator[A91] :color[#fff] <p>哈？你把我当笨蛋吗？谁知道你们队到底有多少人？</p>
+
+:sprites[A91/0/] :remote[] :narrator[A91] :color[#fff] <p>刚刚就用这种伎俩调开我，现在谁会相信你的鬼话！</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>但是他真的要走到你背后了，你听脚步声……</p>
+
+:sprites[A91/0/|M1903/10/] :remote[] :narrator[春田] :color[#fff] <p>他拿着燃烧弹，在这个地方很危险。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[A91/0/|97type/0/] :remote[] :narrator[97式] :color[#fff] <p>燃烧弹？按照情报，这附近的那个Boss没有配备燃烧弹啊。</p>
+
+:audio[] /audio/bgm/BGM_Boss.m4a
+
+:sprites[A91/0/|97type/5/] :remote[] :narrator[97式] :color[#fff] <p>……等等，是我刚才丢下的？！</p>
+
+:sprites[A91/0/|MP7/0/] :remote[] :narrator[MP7] :color[#fff] <p>这次出去我一定要揍你，97式，就算95来了也拦不住。</p>
+
+:sprites[A91/0/|MP7/0/] :remote[] :narrator[MP7] :color[#fff] <p>啧，准备战斗！</p>
+
+:sprites[A91/0/|MP7/0/] :remote[] :narrator[A91] :color[#fff] <p>粉头发的，你给我把枪放下！</p>
+
+:sprites[A91/0/|MP7/0/] :remote[] :narrator[A91] :color[#fff] <p>你敢再用枪对着我，我立刻就引爆这堆东西！</p>
+
+:sprites[AA12/0/|MP7/0/] :remote[] :narrator[AA12] :color[#fff] <p>糟糕了，前有狼，再前面有虎……</p>
+
+:sprites[AA12/0/|MP7/0/] :remote[] :narrator[AA12] :color[#fff] <p>能强攻吗？</p>
+
+:sprites[AA12/0/|97type/5/] :remote[] :narrator[97式] :color[#fff] <p>这个女人根本不可理喻，强攻的话她就立刻引爆……</p>
+
+:sprites[AA12/0/|97type/5/同时置暗] :remote[] :narrator[] :color[#fff] <p>在争论之间，敌人靠近了。沉重的脚步声回荡在街道上，敲击着每个人形的耳膜。</p>
+
+:sprites[AA12/0/|97type/5/同时置暗] :remote[] :narrator[] :color[#fff] <p>A91显然也察觉到了不对，但顾忌着面前的四个人，她不敢挪开目光。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[AA12/0/|MP7/0/] :remote[] :narrator[MP7] :color[#fff] <p>笨蛋，我警告你最后一遍。先休战，打完这东西再吵物资是谁的！</p>
+
+:sprites[A91/0/|MP7/0/] :remote[] :narrator[A91] :color[#fff] <p>你说谁是笨蛋？！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[A91/0/] :remote[] :narrator[] :color[#fff] <p>仿佛为了响应MP7的话语，红色的爆炸圈出现在A91脚下。尽管A91立刻往旁边躲去，她仍然被炸掉了大半条血。</p>
+
+:sprites[A91/0/] :remote[] :narrator[] :color[#fff] <p>看着骤跌的HP条，A91浸泡在酒精中的神经终于彻底断线。</p>
+
+:sprites[A91/1/] :remote[] :narrator[A91] :color[#fff] <p>AK47把我……嗝……丢在这里，那家伙还让我丢脸……你们拿低级的招数忽悠我，就连敌人也故意欺负我！</p>
+
+:sprites[A91/1/] :remote[] :narrator[A91] :color[#fff] <p>我没有游戏体验，你们也休想有！全给我上天吧！</p>
+
+:sprites[M1903/11/] :remote[] :narrator[春田] :color[#fff] <p>等等，我们可以分出补……</p>
+
+:sprites[A91/1/|M1903/11/] :remote[] :narrator[A91] :color[#fff] <p>闭嘴！老娘不玩了！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[A91/1/] :remote[] :narrator[] :color[#fff] <p>不等春田再说什么，A91悍然开火。春田匆忙闪避，子弹全数打在了她身后堆积着的爆炸物上。</p>
+
+:sprites[M1903/11/] :remote[] :narrator[春田] :color[#fff] <p>糟糕……</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>春田小队转头就跑，然而为时已晚。</p>
+
+:sprites[A91/1/] :remote[] :narrator[A91] :color[#fff] <p>全给我上天吧！！</p>
+
+:se[] /audio/se/AVG_The_Division_Camera.m4a
+
+:classes[blank] :sprites[AA12/0/] :remote[] :narrator[AA12] :color[#fff] <p>啊，算了，截个图留念吧。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p> x 蜂蜜松饼 死于爆炸</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>x 连环冲锋八十一 死于爆炸</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>x 闪耀驯鼠师 死于爆炸</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>x 糖果炮台 死于爆炸</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>x 绝对伏特加 死于爆炸</p>

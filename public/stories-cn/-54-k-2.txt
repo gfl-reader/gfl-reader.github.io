@@ -1,0 +1,714 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"ColtWalker\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Scalper\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-scalper/NPC-Scalper_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-scalper/NPC-Scalper_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-scalper/NPC-Scalper_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_MAP10_BGM.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/2022winter_redareab.png\", \"/images/background/2020white-2.png\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/images/background/2020summeroffice.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/DealCards.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_20Winter_Cheers.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_va_addingredient.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/bgm/BGM_Sneak.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2020white-2.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……通灵鬼屋。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>还没有到营业的时间，空荡荡的大厅中，烛火也寂寂熄灭着。</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐盘腿坐在地板上，摇晃着杯中的劣质酒精。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>……我刚刚跟你说的，都记住了吗？</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>嗯，需要再跟你确认一遍吗？</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>不必啦。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐闷了一口酒，辛辣的酒味肆意散开。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>鬼屋嘛，有点小意外，才更危险迷人……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>明白了，我会注意你的动向，做好配合的。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>好的，那就拜托你了，扑克小姐。</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐将酒杯藏好，摇摇晃晃地走向大门，顺手点亮了烛火。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>对了。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>还有什么需要注意的吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐回头俏皮地扮了个鬼脸。</p>
+
+:sprites[ColtWalker/2/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>可别把我喝酒的事告诉主人啊。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>明白。</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘎——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐去进行妆造了，扑克小姐走入黑暗中，将自己的身影隐匿起来，静静地等待着今天的客人。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>数分钟后，大门再一次被推开。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在鬼屋小姐的带领下，一位伤心的女士走进了烛光摇曳的大厅。</p>
+
+:classes[!fade-in] :sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>女士，请坐。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐给扑克小姐打了个眼色，示意她做好准备。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>这里……真的可以和死去的人对话吗？</p>
+
+:sprites[ColtWalker/2/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>千真万确。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>我该怎么做？</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>请将食指放在这块乩板上。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>女士顺从地将手指放在了泪珠状的乩板上，鬼屋小姐也将手指放在了上面。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐将乩板的位置调整到中间，露出了通灵板上的所有数字和字母。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>你准备好了吗？</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>开始吧……</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>现在，我要开始占卜了。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>徘徊在屋中的亡灵们，请聆听我的心声，接受我的召唤……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:se[] /audio/se/DealCards.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听见指示，扑克小姐将手中的牌发出——</p>
+
+:audio[] /audio/bgm/GF_MAP10_BGM.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻——摇曳的微弱烛火被熄灭了。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>啊！</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>别害怕，我需要你专心跟我一起祈求。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>只有虔诚地祈求，才能得到答案。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>我……知道了……</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>徘徊在屋中的亡灵们，这位女士的心爱之人失去了踪迹，请听一听她的问题……</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>请问吧，女士。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>请问，我的爱人，他究竟去了哪里？</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>吱——吱——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>乩板在通灵板上缓慢地移动起来，随着一个一个字母的组合，答案已经显而易见。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>“还没有走远”？</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>意思是您的爱人还在您的附近。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>那我怎么才能找到他？！</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>请您虔诚地向通灵板提问，注意，我的灵力最多只可以支撑您问三个问题。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>好……</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>请问，我该怎样才能找到我的爱人？</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>吱——吱——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>乩板再度在通灵板上缓慢地移动起来——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“等待”。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>我已经等得心灰意冷了……</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>他真的还会回来吗？</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>我甚至不知道他的心里还有没有我……</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>吱——吱——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>乩板在通灵板上缓慢地指向——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“是”。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>肯定的答复。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>是吗……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>虽然得到了肯定的回答，但这位女士并没有任何获得宽慰的表现，还是如进来时那样低沉失落。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐看向了扑克小姐的方向。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>女士，我感应到，这屋中的亡灵还有什么话想传达给你。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>……什么？</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>接到了指示，扑克小姐知道又到了自己出场的时候。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐将这个环节的决定权完全交给了自己，也就是说，由她来决定给出什么样的回复。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐盯着女士黯然垂泪的侧脸，目光又落到了手边的扑克牌……</p>
+
+:se[] /audio/se/DealCards.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻——</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>喔，亡灵们给出了最后一个指引。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一张扑克牌稳健地飞向空中，速度逐渐衰减，最后在女士的头顶上开始缓慢飘落。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>如一只翩跹的蝴蝶，落在了女士的面前。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>方块Q？</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>……</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>女士，您知道方块Q的故事吗？</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>我不知道，一张扑克牌有什么样的故事？</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>这张方块Q上的女性代表的是拉结，那是一位年轻勤劳的美丽女士。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>亡灵是想让我……像拉结一样？</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>请听我讲完。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>拉结有一位忠贞的恋人，但拉结的父亲要求她的恋人做工七年才能迎娶拉结。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>七年后，拉结的父亲再度反悔，说七日后可以迎娶拉结，但必须再为他做工七年。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>拉结的恋人答应了，迎娶拉结后，又为拉结的父亲做工七年。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>真幸福啊，这位拉结女士，可以遇上如此忠贞不渝的恋人。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>传说中，这位拉结的恋人始终如一，但我想实际上，也一定是有迷茫的时刻。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>拉结选择了信任她的恋人，等待他做出自己的决定。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>嗯……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>女士黯淡的眼眸中有了星星点点的光亮。</p>
+
+:sprites[/0/] :remote[] :narrator[伤心的女士] :color[#fff] <p>我知道了，我会再试着等等看，给他一些时间。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>好，那么我们一起来结束今天的占卜吧。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>感谢亡灵们为我们解答疑惑，请回到你们的世界吧……</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>吱——吱——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>乩板在通灵板上缓慢地移向了“再见”。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……数分钟后，鬼屋小姐送走了客人，回到鬼屋中休息。</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_1.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐也从黑暗中现身，学鬼屋小姐的样子坐在了冰冷的地板上。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>哎呀，又搞定了一单。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>你很有天赋嘛，刚刚做得很好，那位女士出去后很是爽快地消费了一通。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐取出自己藏好的酒杯，愉悦地闷上了一口。</p>
+
+:sprites[ColtWalker/2/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>啊——舒服！</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>……</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>你怎么不说话？</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>你刚刚，为什么不把拉结的故事讲完？</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>哈……没什么必要啊，人类嘛，只想听自己想听见的东西。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>毕竟是来这里消费的顾客，当然是要让他们高兴一下。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>明白了，我会记住这点。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐认真地做起了笔记。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>放轻松，没必要这么认真严肃的。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>关于这一点，我不明白。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>嗯哼？</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我们是主人的人形，随时面临着被淘汰的风险，鬼屋小姐不害怕吗？</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>没有人形会不害怕被抛弃喔。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>那为什么你还要……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐的目光落在了鬼屋小姐手中的酒杯。</p>
+
+:sprites[ColtWalker/2/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>喔，你说这个啊，想知道的话，不如先试着喝一口？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐的笑容映在劣质的酒精中，显得危险又迷人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼使神差地，扑克小姐的手伸向了酒杯……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:background[] :classes[night] /images/background/2022winter_redareab.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐再醒来的时候，已经是深夜了。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她躺在维修槽中，心智中像是有上百个大铁锤抡来抡去。</p>
+
+:classes[!fade-in] :sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>哟，你醒啦？</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我……休眠了多久？</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>也就五六七八个小时吧。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>安啦，鬼屋小姐跟主人报备过了，说是你为了完成任务不小心从楼梯上摔下去磕到头了。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>主人没有说什么吧？</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>对啊，不然你醒来已经被送去卖了吧。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正在卸妆的柏青哥小姐突然停下了手中的动作，然后坐到了扑克小姐的修理槽边上。</p>
+
+:sprites[/0/] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>嘿，看在我们室友这些天的情分上，给你一个温馨提示吧。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>怎么了？</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>不要太相信鬼屋小姐。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>为什么？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐有些无措地盯着柏青哥小姐卸到一半的眉毛。</p>
+
+:sprites[/0/] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>为什么？当然是因为那家伙不值得信任啊。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>从一起工作的经历来看，鬼屋小姐的能力还是值得信赖的。</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>那你怎么倒在这里的？</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>那是我自己……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐想起鬼屋小姐的叮嘱，刹住了话头。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柏青哥小姐四处看了看宿舍中的其他人形，悄悄附向扑克小姐的耳边。</p>
+
+:sprites[/0/] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>你知道……鬼屋小姐的秘密吗？</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>什么秘密？</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>你看看这个屋子，目前还在为主人服务的人形，基本都在这里了。</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>但是鬼屋小姐，从来没有出现在这里过。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>她似乎……住在通灵鬼屋那边，这样更方便工作吧。</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>你看导游小姐，每天要来回三小时呢，照样住在这里。</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>凭什么鬼屋小姐就可以独自住在距离这里十五分钟路程的鬼屋呢？</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>见扑克小姐不说话，柏青哥小姐扑闪着还挂在眼皮上的沉重假睫毛，压低了声音。</p>
+
+:sprites[/0/] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>你也知道，这个屋子里的人形经常更迭，我们随时面临着淘汰的风险……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我知道的。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p><span style="color: #A9A9A9">我再清楚不过了。</span></p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>可是鬼屋小姐完全没有这方面的担忧的样子，她相当受主人们的信任……</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>你仔细想想，她是靠什么赢得这样的重用的？</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>因为她给主人们带来了远超我们的收益？</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>噗嗤。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扬着卸了一半妆面的脸，柏青哥小姐夸张地笑了起来。</p>
+
+:sprites[/0/] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>你好天真啊，扑克小姐。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我……</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>这就是鬼屋小姐的秘密啊，隐藏在她的房间中。</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>她究竟是靠着什么来博得主人们的信任……从而获得如此特别的待遇呢？</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Scalper/3/同时置暗] :remote[] :narrator[柏青哥小姐] :color[#fff] <p>难道你不想知道吗？不被主人抛弃的秘诀……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我们是主人的人形，随时面临着被淘汰的风险，鬼屋小姐不害怕吗？</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>没有人形会不害怕被抛弃喔。</p>
+
+:sprites[/0/] :remote[] :narrator[扑克小姐] :color[#fff] <p>那为什么你还要……</p>
+
+:sprites[/0/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>喔，你说这个啊，想知道的话，不如先试着喝一口？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2022winter_redareab.png
+
+:classes[fade-in !blank night] :sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……我想知道。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>盯着柏青哥小姐斑驳不堪的妆面，扑克小姐小声地重复着。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我想知道……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我不想被抛弃……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2020white-2.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……几日后，通灵鬼屋。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>结束了今天的营业，鬼屋小姐和扑克小姐收拾完了大厅。</p>
+
+:classes[!fade-in] :sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>今天也辛苦了！</p>
+
+:classes[!fade-in] :sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>明天见，扑克小姐。</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐照例拉开了大门，送扑克小姐出去。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>好的，鬼屋小姐，明天见。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……片刻后，蹲伏在门外观察的扑克小姐从窗户翻了进来。</p>
+
+:classes[!fade-in] :sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p><span style="font-size: 0.5em">鬼屋小姐？</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>寂静的大厅没有一点声息。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>确认鬼屋小姐不在后，扑克小姐蹑手蹑脚地走上了扶梯，前往二楼的房间。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……鬼屋小姐的卧室。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2020summeroffice.png
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>门锁的安全等级很低，扑克小姐甚至只用了一张扑克牌就轻松撬开了。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>房屋内只有几件简单必要的家具，一张不大的床，一把木椅，一个小冰箱，一张矮桌。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>除此以外，就只剩下一地酒瓶……</p>
+
+:classes[!fade-in] :sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐望向鬼屋小姐，她正大大咧咧地仰躺在床上，似乎在休眠中。</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>思来想去，扑克小姐还是鼓起勇气推开了门，坐在了鬼屋小姐的床边。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>鬼屋小姐……很抱歉未经你同意，就闯进你的房间……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>但我实在有太多疑问想要问你，如果不解决的话，我担心会影响到我们的工作。</p>
+
+:sprites[/0/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐依然在平稳地休眠。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>鬼屋小姐？请醒一醒……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐拍了拍她的脸，还是没有任何反应。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐的反应一向非常灵敏，这样迟钝的鬼屋小姐让扑克小姐有了些不好的预感。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她试探着检测了对方的心智状态，发现鬼屋小姐竟然宕机了。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>怎么会这样……鬼屋小姐！振作一点！</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我这就带你去维修槽……</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐费力地将毫无反应的鬼屋小姐架上肩膀，艰难地朝着门外走去。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2020white-2.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……面对漫长的扶梯，扑克小姐有些头疼地掂量了下鬼屋小姐的重量。</p>
+
+:classes[!fade-in] :sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>抱歉了，鬼屋小姐，我实在是扛不住你……</p>
+
+:classes[!fade-in] :sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>想要把你带回维修槽，只能这样了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐小心地将鬼屋小姐放在楼梯上，然后护住对方的要害部位，缓缓地将鬼屋小姐沿着楼梯拉了下去……</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚、咚、咚——</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>每下一节台阶，鬼屋小姐的素体都会发出一声清脆的响声。</p>
+
+:sprites[/0/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>……</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>……唔？</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>你在干什么？！</p>
+
+:sprites[NPC-Scalper/2/] :remote[] :narrator[扑克小姐] :color[#fff] <p>你醒了！太好了，鬼屋小姐，我还担心你再也醒不过来了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐宽慰地松开了手，鬼屋小姐顺滑地从最后几节台阶滚到了一楼地板。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声巨响后，鬼屋小姐终于是刹住了。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>……</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>我看是你想让我再也醒不过来了吧……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>不是的！你刚刚心智宕机了……我以为你出了什么故障，想带你去维修槽……</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>那你是怎么发现我心智宕机的呢？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐就地盘起了腿，揉了揉还有些疼痛的后脑勺，饶有兴味地看向了慌张的扑克小姐。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我擅自进入了你的房间，抱歉。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>下班时间，你跑到我的房间来干什么？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐沉默地坐到了鬼屋小姐身边。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我有些问题想问你……</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>让我猜猜，你是不是听别人说了什么？</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……嗯。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>先帮我拿杯酒来吧，被你从楼梯上拽下来，浑身都疼。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐愧疚地跑去端了杯酒来。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>问吧，你想知道什么。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我之前也问过鬼屋小姐，不害怕被主人抛弃吗？</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我想知道，鬼屋小姐不被主人抛弃的秘密……</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>哈，那你已经见过了啊。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>什么时候？</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>刚刚啊，我不是心智宕机了吗？</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>那个时候我就是在处理主人的任务，因为需要的运算量太大，所以宕机了一会。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>如果你要问具体是什么任务，我只能无可奉告了。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我明白了……</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐一口闷掉了杯中的酒，随即爽快地呼出了一口气，空气中瞬间弥漫着辛辣的酒精味。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>这就是所谓的“我的秘密”。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>你是不是很失望？</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>鬼屋小姐。</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>嗯哼？</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>做个交易吧。</p>
+
+:sprites[ColtWalker/4/|NPC-Scalper/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>哈啊？你什么时候学会的这招？</p>
+
+:sprites[ColtWalker/4/|NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>观察对方，找到痛点，用性价比最高的方案击中对方。</p>
+
+:sprites[ColtWalker/4/|NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>这不是你教给我的吗？</p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>……你继续说。</p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>主人之所以愿意给你提供单独的宿舍，是为了保护你的素体吧。</p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>因为你执行任务的时候，无暇顾及素体……</p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>对啊。</p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>即便有单独的房间，如果遇上像我这样的家伙闯进你的房间，你依然会陷入非常危险的处境……</p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>所以？</p>
+
+:sprites[ColtWalker/3/|NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>所以……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>雇佣我来看守你的素体吧。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>摇晃着手里的空杯，鬼屋小姐露出了耐人寻味的笑容。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>我为什么要相信你？</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>也许你也是想来干掉我的呢？</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>因为我需要你，你不在的话，我会被主人淘汰。</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>我还以为你要说，是为了报答我救你的恩呢……</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我们和那位来寻求安慰的人类女士不同。</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>为了不被淘汰而苦苦挣扎的人形，是没办法相信那些充满美妙幻想的言语的，我们总会看穿那些隐藏在薄如蝉翼的美好背后的，丑陋扭曲的现实。</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>所以你直接扔掉了糖衣，赤裸裸地给我看你的炸弹？</p>
+
+:sprites[ColtWalker/1/|NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我认为这对鬼屋小姐来说，是非常划算的买卖。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>你只需要保持现状，不需要给我什么额外的支出，就能获得安全。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>确实如此呢。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鬼屋小姐笑着摸出酒瓶和另一只酒杯，然后给两只酒杯都满上。</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_2.m4a
+
+:sprites[ColtWalker/2/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>我很欣赏你，为了庆祝我们的交易达成，一起来喝一杯吧。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐将两杯酒一起端走，然后打开窗毫不留情地倒掉。</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>喂！你在干什么？！</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>我刚刚顺便检测了下，你的酒精耐受度很低，高频过度的饮酒对你的素体非常不利。</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>我……我是靠这个东西快速进入工作状态的啊！</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>嗯，我猜到了，所以之后只允许在完成任务的时候喝酒。</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>你是魔鬼吗？！</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐面无表情地倒上两杯姜汁汽水，并将其中一杯递给鬼屋小姐。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[扑克小姐] :color[#fff] <p>这个比你的酒好喝多了，用这个来庆祝吧。</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>……</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[鬼屋小姐] :color[#fff] <p>我现在想反悔我们之间的交易。</p>
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[扑克小姐] :color[#fff] <p>已经晚了。</p>
+
+:se[] /audio/se/AVG_20Winter_Cheers.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑克小姐碰了下鬼屋小姐的杯，一口闷掉了杯中的姜汁汽水。</p>
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[扑克小姐] :color[#fff] <p>啊——舒服！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -1,0 +1,424 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Soldier\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-soldier/NPC-YegorArm3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RMB93\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/rmb93/pic_RMB93_mamu.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/rmb93/pic_RMB93.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-kalin/版娘.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1887\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/m1887/pic_M1887_2503_NPC.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-PasserbyF\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-passerbyf/NPC-PasserbyF.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/bg-wildbattle.png\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/工厂背景avg.png\", \"/audio/bgm/BGM_Danger.m4a\", \"/images/background/black.png\", \"/images/background/作战室avg.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-sewer.png\", \"/images/background/bg-wall.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/17xh-404room.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/AVG_tele_connect.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>碎石嶙峋的山崖间布满着匆忙的足迹，硝烟像海底巨兽般翻滚缠绕……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>武装到牙齿的人们在迷雾和辐射中奔袭着，悄然无声，又陡然间在一位身披斗篷的神秘人前停住。</p>
+
+:classes[!fade-in] :sprites[NPC-Soldier/0/] :remote[] :narrator[武装者] :color[#fff] <p>一切都就绪了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[神秘杂讯] :color[#fff] <p><span style="color: #00CCFF">终于……</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[神秘杂讯] :color[#fff] <p><span style="color: #00CCFF">最后的挽留结束了……</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[神秘杂讯] :color[#fff] <p><span style="color: #00CCFF">敲响那些不忿的丧钟吧！</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[神秘杂讯] :color[#fff] <p><span style="color: #00CCFF">两把未来的钥匙，终将开启挺进绿区的征程，打断那些锁链。</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[神秘杂讯] :color[#fff] <p><span style="color: #00CCFF">无论开启哪一把，胜利必将属于挽钟！</span></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——隆——</p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 格里芬人形心智修复室。</p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>系统开机，逻辑模块响应情况分析……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[陌生的声音] :color[#fff] <p>请重复你的型号。</p>
+
+:sprites[RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p>RMB93……</p>
+
+:sprites[RMB93/7/同时置暗] :remote[] :narrator[陌生的声音] :color[#fff] <p>请跟我重复: “晨光天使”。</p>
+
+:sprites[RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p>晨光天使。</p>
+
+:sprites[RMB93/7/同时置暗] :remote[] :narrator[陌生的声音] :color[#fff] <p>知道你为什么在这里吗？</p>
+
+:sprites[RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p>知道……</p>
+
+:sprites[RMB93/7/同时置暗] :remote[] :narrator[陌生的声音] :color[#fff] <p>测试前进度完成。</p>
+
+:sprites[RMB93/7/同时置暗] :remote[] :narrator[陌生的声音] :color[#fff] <p>型号RMB93，在警察特别行动部门委托案件当中违抗命令，现在对你进行心智测试。</p>
+
+:sprites[RMB93/7/同时置暗] :remote[] :narrator[陌生的声音] :color[#fff] <p>充分理解以上，就可以开始了。</p>
+
+:classes[blank] :sprites[RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p>……明白。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[陌生的声音] :color[#fff] <p>测试1</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[陌生的声音] :color[#fff] <p>个人判断是否高于计划判断——</p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格里芬作战资料室。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[格里芬一周早报] :color[#fff] <p>近日，C3区盘踞已久的暴民组织“挽钟”活动频繁，绿区警察特别行动部门已经派出多股力量干预这股势力，但多数行动无功而返。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[格里芬一周早报] :color[#fff] <p>预计未来将会有高烈度对抗出现在该区域内，各指挥官敬请留意……</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p> 最近出现了名为“挽钟”的暴民组织，成员中有很多申请进入绿区却多次遭到拒绝的难民，有关这个组织的情况，刚刚的早报里已经说明了。</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>根据我们获得的情报，“挽钟”将在三个小时后爆破绿区的一处净化设施，并以此为突破口进入绿区，现在你们要做的就是阻止他们。</p>
+
+:sprites[RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p>那群暴徒应该明白自己的诉求是不会被满足的，所以才这样孤注一掷吧。</p>
+
+:sprites[RMB93/0/|NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>不出意外的话，特别行动部门也在想办法谈判了。</p>
+
+:sprites[RMB93/0/|NPC-Kalin/0/] :remote[] :narrator[RMB93] :color[#fff] <p>不出意外吗？那么出了意外……</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 出了意外就解决意外，93，现在什么情况？</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 啊，还真是习惯了突然出现的这套姿势呢。</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p>要是马卡洛夫在这里，肯定得说道一下你的。</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 你的反射弧真是媲美导弹抛物线了……</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p>所以这群恐怖分子，一定要这么彻底吗？</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 地点在绿区某处净化设施，TNT当量却够把10个房子炸上天。</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 看起来有点乐子。</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 但我很怀疑，如果他们想去绿区，为什么要炸掉那里唯一一个净化设施呢？同归于尽？</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 原因留到之后再调查吧，现在最重要的是阻止这场恐袭。</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 先不管这些，格琳娜，倒计时还有多久？</p>
+
+:sprites[RMB93/0/|NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>2小时49分59秒。</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 有把握吗？</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 你应该把时间倒回3小时，然后收回这个问句。</p>
+
+:sprites[RMB93/0/|NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p> 看来大家都很有信心呀。</p>
+
+:classes[blank] :sprites[NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p> 我会在这里给你们实时通报情况的，出发吧。</p>
+
+:background[] :classes[!night] /images/background/bg-wall.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离爆炸发生还有1小时47分。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RMB93和M1887赶到了指定净化设施外，进行了彻底的热量扫描，寻找“挽钟”组织的踪迹。</p>
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:classes[!fade-in] :sprites[RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 扫描完成，没有任何生命体。</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 奇怪……</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 你是好奇宝宝吗？这里马上就爆炸了，怎么还会有人。</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> ……被特别行动部门提前疏散走了吗？</p>
+
+:sprites[RMB93/0/同时置暗|M1887/2/] :remote[] :narrator[对接负责人] :color[#fff] <p> <span style="color: #00CCFF">格里芬的人形吗？这里是特别行动部门，你们……</span></p>
+
+:sprites[M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p>我们已经到了。</p>
+
+:sprites[M1887/2/] :remote[] :narrator[对接负责人] :color[#fff] <p> <span style="color: #00CCFF">知道了，话不多说，现在这里由我指挥，进去把炸弹拆了，你们就可以走了。</span></p>
+
+:classes[blank] :sprites[M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p>明白。</p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>净化设施内。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离爆炸发生还有57分钟……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>经过一番搜寻后，RMB93和M1887找到了安装好的炸弹，RMB93检查完毕后，脸色难看了起来。</p>
+
+:classes[!fade-in] :sprites[M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p>怎么了？</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> “摇篮”装置炸弹……</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[M1887] :color[#fff] <p> 那是什么？</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 简单来说，拆掉这颗。在信号范围内的炸弹就会爆炸。</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p>唔……这是模拟训练里拆过的炸弹，不会错的。</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[M1887] :color[#fff] <p> 这就麻烦了……</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 要加班吗？这样就可以要3倍工资了哎。</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[M1887] :color[#fff] <p> <span style="color: #A9A9A9">真要把账算到这种程度吗……</span></p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[M1887] :color[#fff] <p>那个，对接的负责人，我这里出了点情况。</p>
+
+:sprites[M1887/2/|RMB93/0/同时置暗] :remote[] :narrator[对接负责人] :color[#fff] <p> <span style="color: #00CCFF">别告诉我那里已经被炸平了。</span></p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 哈—— 您真是幽默，对我们这么没信心吗？被小看了呢……</p>
+
+:sprites[M1887/2/|RMB93/0/同时置暗] :remote[] :narrator[对接负责人] :color[#fff] <p> <span style="color: #00CCFF">什么事就快说，我赶着下班。</span></p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 嗯？你——</p>
+
+:sprites[M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 这个炸弹有无线“摇篮”装置。如果贸然拆除的话……</p>
+
+:sprites[M1887/2/同时置暗] :remote[] :narrator[对接负责人] :color[#fff] <p> <span style="color: #00CCFF">你的意思是，拆除了这颗，会直接引爆另外一颗？</span></p>
+
+:sprites[M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 现在看起来是这样，还有不到一小时。</p>
+
+:sprites[M1887/2/同时置暗] :remote[] :narrator[对接负责人] :color[#fff] <p> <span style="color: #00CCFF">另外一颗炸弹在哪里？</span></p>
+
+:sprites[M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 这个发射功率，应该不会太远。</p>
+
+:sprites[M1887/2/同时置暗] :remote[] :narrator[对接负责人] :color[#fff] <p> <span style="color: #00CCFF">立刻停止拆除，等待通报。对了，正好你们在那里，我要你们在三公里范围内建立防线。</span></p>
+
+:sprites[M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 防线？防谁？</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 当然是防止难民进入吧……哎，收了钱就要有被炸飞的觉悟呢。</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[M1887] :color[#fff] <p> 先停止拆除建立防线吗？如果这个净化设施被炸毁，绿区也就不复存在了，他们不会不知道这点吧。</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 联系一下格琳娜吧。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Kalin/0/通讯框|RMB93/0/] :remote[NPC-Kalin/0] :narrator[格琳娜] :color[#fff] <p> <span style="color: #00CCFF">你们那边怎么样？</span></p>
+
+:sprites[NPC-Kalin/0/通讯框|RMB93/0/] :remote[NPC-Kalin/0] :narrator[RMB93] :color[#fff] <p> 看起来，要加一会班。</p>
+
+:sprites[NPC-Kalin/0/通讯框|RMB93/0/] :remote[NPC-Kalin/0] :narrator[格琳娜] :color[#fff] <p> <span style="color: #00CCFF">收到资料了，唔……“摇篮”装置……特别行动部门也搞不清楚另外一颗炸弹在哪？</span></p>
+
+:sprites[NPC-Kalin/0/|RMB93/0/] :remote[NPC-Kalin/0] :narrator[RMB93] :color[#fff] <p> 我认为就在附近。</p>
+
+:sprites[NPC-Kalin/0/通讯框|RMB93/0/] :remote[NPC-Kalin/0] :narrator[格琳娜] :color[#fff] <p> <span style="color: #00CCFF">这些恐怖分子，看起来真的没有给自己留……后……</span></p>
+
+:sprites[NPC-Kalin/0/通讯框|RMB93/0/] :remote[NPC-Kalin/0] :narrator[格琳娜] :color[#fff] <p><span style="color: #00CCFF">路呀……</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 嗯？喂？……信号断了？</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[RMB93/0/同时置暗] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> <span style="color: #00CCFF">哎呀……这频段还真难搞……咳……嗯……格里芬的贵客们呀，别来无恙。</span></p>
+
+:sprites[RMB93/0/同时置暗] :remote[] :narrator[嘈杂的声音] :color[#fff] <p><span style="color: #00CCFF">相信绿区的制裁者们已经为我们杰出的作品忙到焦头烂额了吧。</span></p>
+
+:sprites[RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> ！</p>
+
+:sprites[RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p>这可是机密频道，你是谁？</p>
+
+:sprites[RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p>你们想要怎么样？</p>
+
+:sprites[RMB93/0/同时置暗] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> <span style="color: #00CCFF">果然是人形才能提出的问题，哈哈哈，机器也只会独善其身吧。</span></p>
+
+:sprites[RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 如果你们想进入绿区，就应该放弃这些阴谋。</p>
+
+:sprites[RMB93/0/同时置暗] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> <span style="color: #00CCFF">这么和你说吧，所有的黄区难民都信奉一点: 唯“挽钟”能治愈一切。</span></p>
+
+:sprites[RMB93/0/同时置暗] :remote[] :narrator[嘈杂的声音] :color[#fff] <p><span style="color: #00CCFF">与其在辐射当中渐渐凋零，像乞丐一样不被人接受，不如成为每个挽钟的音符……</span></p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 那么非常抱歉了，你这段废话这和我们预想的一样。</p>
+
+:sprites[RMB93/0/|M1887/2/同时置暗] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> <span style="color: #00CCFF">你缺失了一点，我们还没想好晚餐的主角……</span></p>
+
+:sprites[RMB93/0/|M1887/2/同时置暗] :remote[] :narrator[嘈杂的声音] :color[#fff] <p><span style="color: #00CCFF">或许应该让大家自己决定座位，但时间可能不允许太多选择了。</span></p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 听好了，特别行动部门可不会参加你们的宴席。</p>
+
+:sprites[RMB93/0/同时置暗] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> <span style="color: #00CCFF">不不不，我本来邀请了他们，但你们却成了替代者，这会让这场实验更有价值。</span></p>
+
+:sprites[RMB93/0/|M1887/2/同时点亮] :remote[] :narrator[] :color[#fff] <p> RMB93用眼神示意M1887，却看见她摇了摇头。</p>
+
+:sprites[RMB93/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 信号源分析错误，真狡猾啊这些人。</p>
+
+:sprites[RMB93/0/同时置暗|M1887/2/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> <span style="color: #00CCFF">你们面前的“摇篮”炸弹，只是道餐前甜点。真正的“主菜”，在东北边2点钟方向，特别行动部门的安全屋里。</span></p>
+
+:sprites[RMB93/0/同时置暗|M1887/2/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p><span style="color: #00CCFF">但请记住了，这本来是供他们品尝的滋味。</span></p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[NPC-Kalin/0/通讯框] :remote[NPC-Kalin/0] :narrator[格琳娜] :color[#fff] <p> <span style="color: #00CCFF">啊……</span></p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Kalin/0/通讯框] :remote[NPC-Kalin/0] :narrator[格琳娜] :color[#fff] <p><span style="color: #00CCFF">这是怎么回事？</span></p>
+
+:sprites[M1887/2/|NPC-Kalin/0/通讯框] :remote[NPC-Kalin/0] :narrator[M1887] :color[#fff] <p> 频段不安全，转到备用通道。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[M1887/2/|NPC-Kalin/0/通讯框] :remote[NPC-Kalin/0] :narrator[格琳娜] :color[#fff] <p><span style="color: #00CCFF">他们转接了任务频段？竟然有能力破解我们的通讯频段……</span></p>
+
+:sprites[M1887/2/|NPC-Kalin/0/通讯框] :remote[NPC-Kalin/0] :narrator[M1887] :color[#fff] <p> 声源资料已经发给你了，恐怕我们必须赶紧前往东北边那个安全屋了。</p>
+
+:sprites[M1887/2/|NPC-Kalin/0/通讯框] :remote[NPC-Kalin/0] :narrator[M1887] :color[#fff] <p>RMB93，准备好了吗？</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 我准备好了。欸？只有我去？</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[M1887] :color[#fff] <p> 按照刚刚那人的说法，里面有可能就是“摇篮”装置的而另一颗炸弹。</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[M1887] :color[#fff] <p>我们俩相比，你比我更擅长拆弹。</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[M1887] :color[#fff] <p>这边防线由我来建立吧，我会帮你注意附近的情况的。</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 好像还真是反驳不了的道理……</p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[] :narrator[M1887] :color[#fff] <p> 万事小心，我感觉这次任务越来越不普通了。</p>
+
+:classes[blank] :sprites[M1887/2/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 放心吧，我们也不是普通的人形。</p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 特别行动部门安全屋。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离爆炸发生还有28分钟。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RMB93站在安全屋的门前，仔细感受着屋内的动静。</p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:classes[!fade-in] :sprites[RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 呼叫M1887，我已经到了安全屋。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[M1887/2/通讯框|RMB93/0/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p> <span style="color: #00CCFF">收到，已经撤离安全区域，净化设施周围也封锁了，但特别行动部门那边还是没有动静。</span></p>
+
+:sprites[M1887/2/|RMB93/0/] :remote[M1887/2] :narrator[RMB93] :color[#fff] <p> 真是个麻烦的雇主……我准备进去了。</p>
+
+:sprites[M1887/2/通讯框|RMB93/0/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p> <span style="color: #00CCFF">随时通报情况。</span></p>
+
+:sprites[RMB93/0/] :remote[] :narrator[] :color[#fff] <p>RMB93警惕地突入安全屋，确认屋中情况。</p>
+
+:sprites[RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p>哎？怎么……</p>
+
+:sprites[NPC-PasserbyF/0/] :remote[] :narrator[] :color[#fff] <p>空荡荡的房间里，一个小姑娘坐在木质椅子上，身上缠绕着凌乱的电线。</p>
+
+:sprites[NPC-PasserbyF/0/] :remote[] :narrator[小女孩] :color[#fff] <p>啊……</p>
+
+:sprites[NPC-PasserbyF/0/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p>别紧张小乖乖，我是来救你的。</p>
+
+:sprites[NPC-PasserbyF/0/|RMB93/0/] :remote[] :narrator[小女孩] :color[#fff] <p>呜呜呜哇……</p>
+
+:sprites[NPC-PasserbyF/0/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p>先不要动，也不要挣扎，一会儿姐姐给你解开。</p>
+
+:sprites[NPC-PasserbyF/0/|RMB93/0/] :remote[] :narrator[小女孩] :color[#fff] <p>……欸？</p>
+
+:sprites[NPC-PasserbyF/0/|RMB93/0/] :remote[] :narrator[RMB93] :color[#fff] <p>你喜欢这个呀，来，给你。</p>
+
+:sprites[NPC-PasserbyF/0/|RMB93/0/] :remote[] :narrator[] :color[#fff] <p>RMB93没有犹豫，摘了自己的项链递给小女孩。</p>
+
+:sprites[NPC-PasserbyF/0/|RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p><span style="color: #A9A9A9">孩子是稳住了，但接下来得认真一点了。</span></p>
+
+:sprites[NPC-PasserbyF/0/|RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p>喜欢吗？</p>
+
+:sprites[NPC-PasserbyF/0/|RMB93/7/] :remote[] :narrator[小女孩] :color[#fff] <p>嗯。</p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p> <span style="color: #00CCFF">这就是“主菜”？</span></p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[RMB93] :color[#fff] <p> 同样的“摇篮”装置……</p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p> <span style="color: #00CCFF">什么！</span></p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[RMB93] :color[#fff] <p> 不会错的。</p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p> <span style="color: #00CCFF">我联系下特别行动部门，93你先不要乱来。</span></p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p><span style="color: #00CCFF">呼叫特别行动部门，格里芬小队已经找到了——装置的另一个炸弹安置点，请求下一步指示。</span></p>
+
+:sprites[M1887/2/通讯框|RMB93/7/同时置暗] :remote[M1887/2] :narrator[对接负责人] :color[#fff] <p> <span style="color: #00CCFF">格里芬……了……事情……处理……</span></p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p> 怎么回事？通讯被干扰了？</p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[RMB93] :color[#fff] <p> 你们到底怎么回事？还有几分钟了！</p>
+
+:sprites[M1887/2/通讯框|RMB93/7/同时置暗] :remote[M1887/2] :narrator[对接负责人] :color[#fff] <p> <span style="color: #00CCFF">需要我……说……你们……</span></p>
+
+:sprites[M1887/2/通讯框|RMB93/7/同时置暗] :remote[M1887/2] :narrator[] :color[#fff] <p> 断断续续的通讯终于彻底断开。RMB93能听见M1887反复重联通讯的声音。</p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[RMB93] :color[#fff] <p> M1887！没时间了！</p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p> <span style="color: #00CCFF">我联系不上那个负责人，指挥官和格琳娜也完全联系不上！</span></p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p><span style="color: #00CCFF">等一下！我看到……那是……特别行动部门的装甲车？他们派人过来处置炸弹了，我们可以……</span></p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[RMB93] :color[#fff] <p> 不管怎么样，我要完成任务！</p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p> <span style="color: #00CCFF">RMB93你听我说！我们的任务是停止拆除炸弹，优先建立防线！</span></p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p><span style="color: #00CCFF">找到——装置的另一个炸弹以及怎么处置是特别行动部门的事！</span></p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[RMB93] :color[#fff] <p> 我不会离开的！我不会丢下这个小女孩的！</p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p> <span style="color: #00CCFF">任务已经结束了，他们只是想借我们的手查清另一颗炸弹在哪里，选择权在他们手上。</span></p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[] :color[#fff] <p> 距离爆炸发生还有47秒。</p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p> <span style="color: #00CCFF">一旦他们开始动手拆除，你那里的炸弹会立刻引爆的。</span></p>
+
+:sprites[NPC-PasserbyF/0/|RMB93/7/] :remote[] :narrator[小女孩] :color[#fff] <p>姐姐……这些线好难受啊……</p>
+
+:sprites[NPC-PasserbyF/0/|RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p>别着急，姐姐马上就来……</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p> <span style="color: #00CCFF">快离开，这是命令！</span></p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[RMB93] :color[#fff] <p> 还有30秒，来不及转移到“摇篮”装置信号外了，只有这一个办法……</p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p> <span style="color: #00CCFF">RMB93，你干什么？</span></p>
+
+:sprites[NPC-PasserbyF/0/|RMB93/7/] :remote[] :narrator[小女孩] :color[#fff] <p>姐姐！</p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[RMB93] :color[#fff] <p> 特别行动部门的人，还没走近吧。</p>
+
+:sprites[M1887/2/通讯框|RMB93/7/] :remote[M1887/2] :narrator[M1887] :color[#fff] <p> <span style="color: #00CCFF">你！</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>时钟滴答着坠落时间，回响在所有人的频段当中。只有一个人露出了微笑。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>突然间，一切戛然而止……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> ……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>这就是你们的“选择”？</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>机器始终是机器，如果写了不能伤害人类的代码，就只能看清短浅的眼下吧。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>哈哈哈，这迷人的伪善。</p>

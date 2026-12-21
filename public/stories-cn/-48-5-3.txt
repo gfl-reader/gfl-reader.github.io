@@ -1,0 +1,668 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Arla\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-arla/NPC-Arla.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Rudolf\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-rudolf/NPC-Rudolf_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"gsh18\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/gsh18/pic_GSH18_523.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Helian\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-helian/pic_NPC-Helian.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"WelrodMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/welrodmod/pic_WelrodMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NTW20Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ntw20mod/pic_NTW20Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MAC10\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mac10/pic_MAC10.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/mac10/pic_MAC10_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Persica\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-persica/pic_NPC-Persica_C.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-persica/pic_NPC-Persica_T.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-persica/pic_NPC-Persica.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kyruger\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-kyruger/pic_NPC-Kyruger.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1928A1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m1928a1/pic_M1928A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"ColtDefender\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/coltdefender/pic_ColtDefender_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Liberator\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/liberator/pic_Liberator.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Webley\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/webley/pic_Webley.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"98k\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/98k/pic_98K.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"WA2000\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/wa2000/pic_WA2000.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/wa2000/pic_WA2000_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MLEMK1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mlemk1/pic_MLEMK1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Spitfire\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/spitfire/pic_Spitfire.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"TT33\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/tt33/pic_TT33.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PPK\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ppk/pic_PPK.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"mp443\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mp443/pic_MP443.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Ribeyrolles\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ribeyrolles/pic_Ribeyrolles.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2021summer_jiankong2.png\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/images/background/2021summer_jiankong1.png\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/bgm/GF_EV4_Map3.m4a\", \"/images/background/2021summer_jiankong3.png\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/2021summer_hq_broken.png\", \"/audio/bgm/GF_EV6_G&K_pt3.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Firework.m4a\", \"/images/background/bg7-3.png\", \"/audio/se/AVG_20Winter_Cheers_People.m4a\", \"/audio/se/AVG_Rain2.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/bg-warehouseon.png\", \"/audio/se/AVG_Saw_Door.m4a\", \"/images/background/black.png\", \"/images/background/bg-warehouseoff.png\", \"/audio/se/AVG_21Winter_Medicine_Bottle.m4a\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/images/background/bg-dinnernoman.png\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/images/background/2021summer_jiankong4.png\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-dinnernoman.png
+
+:se[] /audio/se/AVG_Firework.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……热情消退的宴会，奥贝斯坦独自站在窗边，看着烟花升上天空又燃烧为灰烬。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘀——是一条讯息，在烟花的绽放中悄然来到。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奥贝斯坦拿起通讯器看了一眼，脸上泛起了不易察觉的笑。</p>
+
+:sprites[NPC-Arla/0/] :remote[] :narrator[施魏因施泰格] :color[#fff] <p>各位，让我们一起再次举杯，为这次美妙的庆典划上一个圆满的句号吧。</p>
+
+:sprites[/0/] :remote[] :narrator[宾客] :color[#fff] <p>敬统一日！干杯！</p>
+
+:se[] /audio/se/AVG_20Winter_Cheers_People.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在觥筹交错声中，奥贝斯坦远远地和施魏因施泰格隔空碰杯。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[NPC-Rudolf/1/position] :remote[] :narrator[奥贝斯坦] :color[#fff] <p>今夜的烟花比往年的都要绚烂。</p>
+
+:background[] :classes[!night] /images/background/bg7-3.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……格里芬基地，地下三层，研究所。</p>
+
+:classes[!fade-in] :sprites[gsh18/2/通讯框] :remote[gsh18/2] :narrator[GSH18] :color[#fff] <p><span style="color: #00CCFF">我们正在转移受创人形，地点依然在集合大厅。</span></p>
+
+:sprites[NPC-Helian/0/|gsh18/2/通讯框] :remote[gsh18/2] :narrator[赫丽安] :color[#fff] <p>大晚上的，怎么这么多人形跑到集合大厅去？</p>
+
+:sprites[NPC-Helian/0/|gsh18/2/通讯框] :remote[gsh18/2] :narrator[GSH18] :color[#fff] <p><span style="color: #00CCFF">这个嘛……</span></p>
+
+:sprites[NPC-Helian/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[维尔德MkⅡ] :color[#fff] <p><span style="color: #00CCFF">赫丽安小姐，我们已经清理干净了武器库，正在清点仓库的重要物资。</span></p>
+
+:sprites[NPC-Helian/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[赫丽安] :color[#fff] <p>转移物资的进度加快，克鲁格先生和几支小队还在为你们吸引火力拖延时间。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>NTW20，汇报进度。</p>
+
+:sprites[NPC-Helian/0/|NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[NTW20] :color[#fff] <p><span style="color: #00CCFF">负责突破电子封锁的小队正在努力，但进度暂时难以预计。</span></p>
+
+:sprites[NPC-Helian/0/|NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[NTW20] :color[#fff] <p><span style="color: #00CCFF">尝试绕过敌后求援的小队已经集结完毕，刚刚出发。</span></p>
+
+:sprites[NPC-Helian/0/|NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[赫丽安] :color[#fff] <p>明白，注意安全。</p>
+
+:sprites[NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[NTW20] :color[#fff] <p><span style="color: #00CCFF">收到。</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>赫丽安紧急地处理完指挥平板上的信息，再度抬起头寻找帕斯卡的实验室。</p>
+
+:sprites[MAC10/0/] :remote[] :narrator[MAC10] :color[#fff] <p>赫丽安小姐，我们已经第三次经过这里了。</p>
+
+:sprites[NPC-Helian/0/|MAC10/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>奇怪了，帕斯卡的实验室明明就在这附近……</p>
+
+:sprites[NPC-Helian/0/|MAC10/0/] :remote[] :narrator[MAC10] :color[#fff] <p>刚刚的爆炸这么猛烈，帕斯卡小姐会不会先逃命了？</p>
+
+:sprites[NPC-Helian/0/|MAC10/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>不可能，让她什么都不带地踏出自己的研究室不如直接毙了她。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>我联系她试试，不过这个时间点，她可能不会接通讯……</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>赫丽安拨通了帕斯卡的通讯。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯音连续嘀了十几声后，一个不耐烦的女声响起。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[帕斯卡] :color[#fff] <p><span style="color: #00CCFF">来得正好！赫丽安，我要投诉你们深夜装修！</span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[赫丽安] :color[#fff] <p>……</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/通讯框] :remote[NPC-Persica/3] :narrator[帕斯卡] :color[#fff] <p><span style="color: #00CCFF">太过分了！你们在搞拆迁吗？！整出这么大的动静！</span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/通讯框] :remote[NPC-Persica/3] :narrator[帕斯卡] :color[#fff] <p><span style="color: #00CCFF">我的咖啡全洒地上了……</span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/] :remote[NPC-Persica/3] :narrator[赫丽安] :color[#fff] <p>我们近期没有装修计划。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/] :remote[NPC-Persica/3] :narrator[赫丽安] :color[#fff] <p>刚刚的动静是因为格里芬基地遭到了不明原因的火箭炮袭击，现在已经有一批敌人在基地外发起攻击了。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/通讯框] :remote[NPC-Persica/0] :narrator[帕斯卡] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[帕斯卡] :color[#fff] <p><span style="color: #00CCFF">我怎么这么倒霉啊？！刚搬过来就遇到袭击……</span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[赫丽安] :color[#fff] <p>别抱怨了，快起来把你的研究所门打开，我有事要找你。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/通讯框] :remote[NPC-Persica/0] :narrator[帕斯卡] :color[#fff] <p><span style="color: #00CCFF">我有种不好的预感，你先说什么事。</span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/通讯框] :remote[NPC-Persica/0] :narrator[赫丽安] :color[#fff] <p>这件事跟你的研究有关。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[帕斯卡] :color[#fff] <p><span style="color: #00CCFF">嗯？哪一项研究？我申请的新仪器到了吗？还是我采购的材料到货了？</span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[帕斯卡] :color[#fff] <p><span style="color: #00CCFF">等等，不会是谁抢先发表了跟我同样课题的论文吧？</span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[赫丽安] :color[#fff] <p>都不是，是关于心智服务器的事情。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>如果克鲁格先生那边的战局不利的话，我们要做好全面撤退的准备，到时候需要连带着心智服务器一起运走。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[NPC-Persica/1/通讯框] :remote[NPC-Persica/1] :narrator[帕斯卡] :color[#fff] <p><span style="color: #00CCFF">哈啊？！</span></p>
+
+:se[] /audio/se/AVG_21Winter_Medicine_Bottle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——墙上的小窗被拉开，露出帕斯卡愤怒的双眼。</p>
+
+:sprites[NPC-Persica/1/] :remote[] :narrator[帕斯卡] :color[#fff] <p>你当心智服务器是什么啊？！</p>
+
+:sprites[NPC-Persica/1/] :remote[] :narrator[帕斯卡] :color[#fff] <p><span style="font-size: 0.8em">外卖小蛋糕吗？！一个可爱的女仆人形就能轻松拎到你家？！</span></p>
+
+:sprites[NPC-Persica/1/] :remote[] :narrator[帕斯卡] :color[#fff] <p><span style="font-size: 1.0em">那可是心智服务器啊！你懂不懂啊？！</span></p>
+
+:sprites[NPC-Persica/1/] :remote[] :narrator[帕斯卡] :color[#fff] <p><span style="font-size: 1.0em">我不同意，这个方案我绝对不同意！！！</span></p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[] :narrator[赫丽安] :color[#fff] <p>你先开门，我们好好商量。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[] :narrator[帕斯卡] :color[#fff] <p>你知不知道毫无准备地移动心智服务器会有什么后果啊？！</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[] :narrator[帕斯卡] :color[#fff] <p>运气好一点就损失些数据，运气差一点直接数据全部无法使用啊！</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[] :narrator[帕斯卡] :color[#fff] <p>格里芬基地这些年来的所有积累都将付诸东流！</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/1/] :remote[] :narrator[赫丽安] :color[#fff] <p>……</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>我知道了，你先开门。</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>拒绝，上次听你的开门，你就派人形把我的咖啡杯全部刷了！</p>
+
+:sprites[MAC10/0/] :remote[] :narrator[MAC10] :color[#fff] <p>……听上去不像是什么坏事。</p>
+
+:sprites[NPC-Persica/1/] :remote[] :narrator[帕斯卡] :color[#fff] <p>我不会开门的！你死心吧！</p>
+
+:se[] /audio/se/AVG_21Winter_Medicine_Bottle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——小窗被帕斯卡关上。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>英格拉姆，刚刚让你拿上的东西呢？</p>
+
+:sprites[MAC10/0/] :remote[] :narrator[MAC10] :color[#fff] <p>在这里。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>看准刚刚的位置，给我把门锯开。</p>
+
+:sprites[MAC10/1/] :remote[] :narrator[MAC10] :color[#fff] <p>没问题，这个工作我很擅长。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Saw_Door.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MAC10狞笑着拉动了手中的特制电锯……</p>
+
+:background[] :classes[!night] /images/background/2021summer_jiankong1.png
+
+:audio[] /audio/bgm/GF_EV4_Map2.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……基地入口附近，因为火箭炮的轰炸，所有的防御系统失效，敌人得以长驱直入。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>率先赶到的霰弹小队和敌方的第一批小队进行了激烈的交火。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>后续赶来的几支小队在克鲁格的指挥下，也加入了压制敌人先遣小队的战斗。</p>
+
+:background[] :classes[!night] /images/background/2021summer_hq_broken.png
+
+:classes[fade-in] :sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>……稳住我们的防线！不要被敌方火力冲散！</p>
+
+:classes[fade-in] :sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>敌人已经突破了基地的外围防线，不能再让他们继续深入了。</p>
+
+:classes[fade-in] :sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>我们要在这里阻截所有企图突破的敌人！</p>
+
+:classes[!fade-in] :sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>明白！</p>
+
+:se[] /audio/se/AVG_Gunfire.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>身处火力交锋最猛烈处的霰弹小队却呈现出节节败退的颓势。</p>
+
+:sprites[ColtDefender/1/] :remote[] :narrator[防卫者] :color[#fff] <p>我要撕开你们的胸腔！将你们的肋骨全部折断！！！</p>
+
+:sprites[ColtDefender/1/] :remote[] :narrator[防卫者] :color[#fff] <p>放开我！放开我！我还能战斗！</p>
+
+:sprites[Liberator/0/] :remote[] :narrator[解放者] :color[#fff] <p>掩护我，防卫者失控了！我要带她紧急撤退！</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>霰弹A小队迅速撤退治疗，霰弹B小队顶上！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在克鲁格的指挥下，伤痕累累的人形小队勉力支撑着脆弱的防线。</p>
+
+:sprites[Webley/0/通讯框] :remote[Webley/0] :narrator[韦伯利] :color[#fff] <p><span style="color: #00CCFF">克鲁格先生，一点钟方向，敌人的援兵小队来了。</span></p>
+
+:sprites[Webley/0/通讯框] :remote[Webley/0] :narrator[韦伯利] :color[#fff] <p><span style="color: #00CCFF">大约有7个人，没有携带重武器。</span></p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>汤姆森，派一支小队去埋伏。</p>
+
+:sprites[98k/0/] :remote[] :narrator[Kar98k] :color[#fff] <p>我和李姐去吧。</p>
+
+:sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>收到！WA，跟我一起掩护李姐和卡尔。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰——</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>李恩菲尔德和Kar98k灵活地避开火力织成的密网，消失在克鲁格的视线。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>收回目光，克鲁格再次确认了此刻战场上的残余敌人。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>各位，消灭完这一批敌人，我们就可以喘口气了。</p>
+
+:sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>都听见了吗？掏出你们的压箱绝活吧！</p>
+
+:sprites[WA2000/0/] :remote[] :narrator[WA2000] :color[#fff] <p>明白！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听见胜利的召唤，疲惫的人形们发起了勇猛的冲锋，以惊天骇浪之势拍向剩下的敌人……</p>
+
+:sprites[Webley/0/通讯框] :remote[Webley/0] :narrator[韦伯利] :color[#fff] <p><span style="color: #00CCFF">报告，敌人的援兵小队被击毙了3人，小队撤退了。</span></p>
+
+:sprites[NPC-Kyruger/0/|Webley/0/通讯框] :remote[Webley/0] :narrator[克鲁格] :color[#fff] <p>很好，韦伯利，敌人还有后续部队吗？</p>
+
+:sprites[NPC-Kyruger/0/|Webley/0/通讯框] :remote[Webley/0] :narrator[韦伯利] :color[#fff] <p><span style="color: #00CCFF">根据目前的观测来看，没有。</span></p>
+
+:sprites[NPC-Kyruger/0/|Webley/0/通讯框] :remote[Webley/0] :narrator[克鲁格] :color[#fff] <p>各位，抓紧时间休整！</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>Kar98k和李恩菲尔德，撤退吧。</p>
+
+:sprites[MLEMK1/0/通讯框] :remote[MLEMK1/0] :narrator[李恩菲尔德] :color[#fff] <p><span style="color: #00CCFF">即刻归队。</span></p>
+
+:sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>干得漂亮，我的酒归你俩了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>站在烈火的废墟上，汤姆森扬起了自己珍藏的酒壶。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>压制住第一波敌人的攻击，克鲁格率领的小队赢得了短暂的喘息时间。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>NTW20，突围小队的情况怎么样？</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[NTW20] :color[#fff] <p><span style="color: #00CCFF">抱歉……克……失败……</span></p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>再重复一遍，我听不——</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>榴弹！趴下——</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:background[] :classes[!night] /images/background/2021summer_jiankong2.png
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>接到任务后，NTW20立刻组建起突围小队，奉命前去绕过敌后，强行突破封锁向外求援。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>根据侦测，突围小队选择了防守最为薄弱的D1口进行突袭。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耗尽大半弹药和傀儡之后，突围小队成功攻下了D1口。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>还没有来得及欢呼，敌方赶来支援的武装直升机就向着她们抬起了黑洞洞的机枪枪口……</p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:classes[fade-in night] :sprites[/0/] :remote[] :narrator[NTW20] :color[#fff] <p><span style="color: #00CCFF">突围小队！回应我！是否存在幸存者？</span></p>
+
+:classes[fade-in night] :sprites[/0/] :remote[] :narrator[NTW20] :color[#fff] <p><span style="color: #00CCFF">基地急需支援，重复一遍，基地急需支援！</span></p>
+
+:se[] /audio/se/AVG_Rain2.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>惨白的闪电划破夜空，紧接着是滚滚惊雷如猛烈的炮火般炸响。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>喷火将CZ75扶上后背，然后以还算完好的右脚为支撑点，将自己的整个身体连带着背上的CZ75一起挪向前方。</p>
+
+:se[] /audio/se/AVG_Rain_Heavy.m4a
+
+:sprites[/0/] :remote[] :narrator[CZ75] :color[#fff] <p>放我下来吧……喷火……</p>
+
+:sprites[/0/] :remote[] :narrator[CZ75] :color[#fff] <p>他们要追来了……</p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[喷火] :color[#fff] <p>别开玩笑了，75大姐头。</p>
+
+:se[] /audio/se/AVG_Explo_Distance.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>喷火小心地越过了队友的残骸，远处敌方扫射的流弹擦过了两人的身边。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>方才还并肩作战的小队，如今只剩下两个破碎的人形。</p>
+
+:sprites[/0/] :remote[] :narrator[CZ75] :color[#fff] <p>这样下去……我们俩都活不了……</p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[喷火] :color[#fff] <p>正好，可以去陪她们了。</p>
+
+:sprites[Spitfire/0/同时置暗] :remote[] :narrator[CZ75] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>为了掩蔽行踪，喷火钻进了更难行走的树林中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>大雨如注，喷火在软烂的泥泞路中艰难行走，每一步都伴随着尖锐的机械摩擦声。</p>
+
+:sprites[/0/] :remote[] :narrator[NTW20] :color[#fff] <p><span style="color: #00CCFF">突围小队！回应我！</span></p>
+
+:sprites[/0/] :remote[] :narrator[CZ75] :color[#fff] <p>你的素体还算完好，还能继续战斗，基地那边肯定需要你……</p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[喷火] :color[#fff] <p>别说了，GSH18的医疗小队就在前面。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CZ75回头望去，队友的残骸躺在泥泞上，像迷路的孩子一样，安静地接受着雨水的洗礼。</p>
+
+:sprites[/0/] :remote[] :narrator[CZ75] :color[#fff] <p>喷火……连带我们的份……</p>
+
+:sprites[/0/] :remote[] :narrator[CZ75] :color[#fff] <p>战斗下去……</p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从身后的树林隐约传来了枝叶摩挲的声音，喷火心下一紧，脚步也紧跟着错乱起来。</p>
+
+:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔嚓——紧急抢修的左腿又一次断裂开来，喷火和CZ75一起摔倒在地。</p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[喷火] :color[#fff] <p>你没事吧，75大姐头？</p>
+
+:sprites[Spitfire/0/同时置暗] :remote[] :narrator[CZ75] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>喷火迅速装回了左腿，准备再次将CZ75背负起来。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[Spitfire/0/] :remote[] :narrator[喷火] :color[#fff] <p>75大姐头？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CZ75不再有任何回应。</p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[喷火] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>喷火沉默地捡起了枪，走向基地。</p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[喷火] :color[#fff] <p>这里是突围小队的喷火。</p>
+
+:sprites[NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[NTW20] :color[#fff] <p><span style="color: #00CCFF">喷火！其他人呢？</span></p>
+
+:sprites[Spitfire/0/|NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[喷火] :color[#fff] <p>大家都牺牲了。</p>
+
+:sprites[Spitfire/0/|NTW20Mod/0/通讯框] :remote[NTW20Mod/0] :narrator[NTW20] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[Spitfire/0/] :remote[] :narrator[喷火] :color[#fff] <p>我现在就回来支援基地。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>喷火挂断了通讯。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没人能看见，眼泪混合着雨水从喷火的脸上滴落而下……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Water_Drip.m4a
+
+:classes[fade-in blank !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘀嗒——</p>
+
+:background[] :classes[!night] /images/background/2021summer_jiankong1.png
+
+:audio[] /audio/bgm/GF_EV4_Map3.m4a
+
+:se[] /audio/se/AVG_Gunfire.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……基地入口附近，克鲁格辛苦建立起来的防线在敌方轰炸下不堪一击。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>敌方派来的第二支小队成功突破了防线，进入基地。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在人形的保护下，克鲁格得以避开敌方小队的侦查。</p>
+
+:background[] :classes[!night] /images/background/2021summer_hq_broken.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>确认敌方已经离开后，克鲁格重新走出黑暗。</p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>视野中弥漫着灰尘和硝烟，克鲁格在通讯频道中呼叫着撤退，同时搜寻起了幸存人形。</p>
+
+:classes[!fade-in] :sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>所有人形，撤退！立刻撤退！</p>
+
+:classes[!fade-in] :sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>霰弹小队？是霰弹小队的吗？快掩护撤退！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克鲁格看见一面残破不堪的盾牌立在硝烟中，他摸索着走了过去。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>你还能行动吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>盾牌边上只有一只机械手臂。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>……</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>还有幸存者吗？回应我！</p>
+
+:sprites[/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>……我和WA在。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个人形的轮廓一瘸一拐地显现在了面前。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>集合幸存者，我们立刻撤退！</p>
+
+:sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>明白！</p>
+
+:sprites[WA2000/1/] :remote[] :narrator[WA2000] :color[#fff] <p>李姐！卡尔！说句话啊！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>汤姆森的身后，WA2000摇晃着李恩菲尔德和Kar98k的素体。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>……</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>WA2000，我们还没有输，还有更多的同志需要我们。</p>
+
+:sprites[WA2000/1/] :remote[] :narrator[WA2000] :color[#fff] <p>我、我明白……</p>
+
+:sprites[WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[维尔德MkⅡ] :color[#fff] <p><span style="color: #00CCFF">请求支援！物资迁移小队请求支援！</span></p>
+
+:sprites[WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[维尔德MkⅡ] :color[#fff] <p><span style="color: #00CCFF">敌人已经攻入仓库，我方无力还击！</span></p>
+
+:sprites[NPC-Kyruger/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[克鲁格] :color[#fff] <p>收到，援助马上来。</p>
+
+:sprites[NPC-Kyruger/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[维尔德MkⅡ] :color[#fff] <p><span style="color: #00CCFF">……克鲁格先生！能听见吗？</span></p>
+
+:sprites[NPC-Kyruger/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[维尔德MkⅡ] :color[#fff] <p><span style="color: #00CCFF">汤姆森！呼叫汤姆森！</span></p>
+
+:sprites[NPC-Kyruger/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[维尔德MkⅡ] :color[#fff] <p><span style="color: #00CCFF">请求支援！请求支援！我们被敌人困在仓库了！</span></p>
+
+:sprites[NPC-Kyruger/0/|WelrodMod/0/通讯框] :remote[WelrodMod/0] :narrator[克鲁格] :color[#fff] <p>听不见回复吗？该死的信号……</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>WA2000，你和——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克鲁格的视线在空旷的作战室中徘徊一圈，没能落在任何一个人形身上。</p>
+
+:sprites[WA2000/1/] :remote[] :narrator[WA2000] :color[#fff] <p>交给我吧，克鲁格先生。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>……</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>辛苦你了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>WA2000经过简单的修理后，就冲向了仓库……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚咚咚——</p>
+
+:background[] :classes[!night] /images/background/2021summer_jiankong3.png
+
+:audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……仓库，按照赫丽安的指令，维尔德在第一时间组织队伍前往仓库进行重要物资转移。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>物资转移进行到最后阶段时，大部分队员已经护送物资离开仓库，留下的队员所剩无几。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在维尔德准备带着最后的几名队员撤退时，敌人在连续轰炸的掩护下冲破了克鲁格小队的防线……</p>
+
+:background[] :classes[!night] /images/background/bg-warehouseon.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一滴血溅在了托卡列夫的脸上，铁腥味，来自人类的滚烫血液。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耗尽弹药的托卡列夫拔出铁铲，将抵在身上的叛军士兵的尸体推开。</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>до свидания。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>难以计数的人类尸体和人形残骸堆叠在一起，托卡列夫已然麻木了，只剩机械地挥舞着铁铲。</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>……克鲁格先生！能听见吗？</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>汤姆森！呼叫汤姆森！</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>请求支援！请求支援！我们被敌人困在仓库了！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>维尔德徒劳地对着没有回应的通讯频道大喊着。</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>老实说，维尔德，这个节目可比刚刚的刺激多了。</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>你别说话了！利贝罗勒，PPK需要紧急维修！</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>托卡列夫，顶替一下PPK的位置！</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>明白！</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——维尔德一边赶向PPK，一边帮助托卡列夫清理掉视线死角的敌人。</p>
+
+:sprites[M1928A1/0/通讯框] :remote[M1928A1/0] :narrator[汤姆森] :color[#fff] <p><span style="color: #00CCFF">这里是汤姆森，维尔德，你那边情况怎么样？</span></p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>汤姆森！大批敌人围攻了仓库，我们带着物资无法突围！</p>
+
+:sprites[M1928A1/0/通讯框] :remote[M1928A1/0] :narrator[汤姆森] :color[#fff] <p><span style="color: #00CCFF">WA已经赶去支援你们了，撑住。</span></p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>PPK，再坚持一下！援助马上就到了！</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>别管我们这几个问题人形了，趁着托卡列夫还没受创，快带着她突围去找克鲁格先生吧。</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>寄身于黑暗的我，唯一的光亮来自你们和指挥官。</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>不管这场黑夜多么永恒，我也绝不会放弃追逐光明。</p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——仓库的通风扇被踹落，WA2000扔下了一条逃生软梯。</p>
+
+:sprites[WA2000/0/] :remote[] :narrator[WA2000] :color[#fff] <p>维尔德！我掩护你们，快上来！</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>背上物资，撤退！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP443背着PPK率先爬上了软梯，托卡列夫扛上利贝罗勒跟在后面。</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——维尔德击退了疯狂冲上来的敌人。</p>
+
+:sprites[WA2000/0/] :remote[] :narrator[WA2000] :color[#fff] <p>维尔德，就差你了！</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>收到——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>维尔德爬上了软梯。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>炮弹在极近的距离下爆炸，维尔德的后背遭到了热流的侵袭。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在混乱中，她被热浪狠狠地砸在了墙上……</p>
+
+:background[] :classes[!night] /images/background/bg-warehouseoff.png
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>再次睁开眼时，手里只剩下半截软梯。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>维尔德对自己的素体情况进行评估，确认自己已经丧失了战斗能力。</p>
+
+:sprites[WA2000/0/通讯框] :remote[WA2000/0] :narrator[WA2000] :color[#fff] <p><span style="color: #00CCFF">维尔德！</span></p>
+
+:sprites[WA2000/0/通讯框] :remote[WA2000/0] :narrator[WA2000] :color[#fff] <p><span style="color: #00CCFF">你能听见吗？我们被轰下来了！</span></p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>……</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>你们快走吧，这里就交给我了。</p>
+
+:sprites[WA2000/0/通讯框] :remote[WA2000/0] :narrator[WA2000] :color[#fff] <p><span style="color: #00CCFF">你耍什么帅啊！</span></p>
+
+:sprites[TT33/0/通讯框] :remote[TT33/0] :narrator[托卡列夫] :color[#fff] <p><span style="color: #00CCFF">维尔德，快出来啊！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>维尔德苦笑着看了看自己残破的素体，眼前的警告提示闪烁不停。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>墙体结构也遭到了破坏，天花板危险地倾斜起来，粗粝的残渣淅淅沥沥地落下。</p>
+
+:sprites[WA2000/0/通讯框] :remote[WA2000/0] :narrator[WA2000] :color[#fff] <p><span style="color: #00CCFF">撑住，我找别的路来救你！</span></p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>放心吧，就这几个敌人，我完全没问题。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在她的不远处，伤亡同样惨重的敌人正在和赶来的援兵集结，寻找着她。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>维尔德计算着角度，爬到了仓库角落，她从怀中取出了最后一颗手榴弹。</p>
+
+:sprites[PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">你不会打算为了救我们而牺牲吧？</span></p>
+
+:sprites[Ribeyrolles/0/通讯框] :remote[Ribeyrolles/0] :narrator[利贝罗勒] :color[#fff] <p><span style="color: #00CCFF">我……没有价值……</span></p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>没有人，不值得被拯救。</p>
+
+:sprites[TT33/0/通讯框] :remote[TT33/0] :narrator[托卡列夫] :color[#fff] <p><span style="color: #00CCFF">维……动……！</span></p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯的杂音刺耳起来，维尔德关掉了断断续续的通讯，握紧了手榴弹。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>我只能为你们做这些了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>敌人窸窸窣窣的脚步近了，八个单位，根据脚步声判断共有六个军用人形和两个指挥人类。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仓库的墙壁传来了闷闷的拍击声，像是有谁在悲恸地捶墙。</p>
+
+:sprites[/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>维尔德不要……不要啊……</p>
+
+:sprites[/0/] :remote[] :narrator[WA2000] :color[#fff] <p>把通讯打开！等着我！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>维尔德忍不住笑了笑，却在笑起来的时刻有了想哭的冲动。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>注意到墙壁的动静，敌方小队警惕地走向了发出声音的方向。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>维尔德强撑着站起来，用最后的力气拍响了仓库的货架。</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>“不要温和地走进那个良夜。”</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>“白昼告终时老人该燃烧、该狂喊。”</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>敌方小队转而走向维尔德的方向……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>背靠货架躲在视线死角的维尔德静静数着敌方的脚步……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>近了，近了，死神的脚步越来越近……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>维尔德微笑着拉开了引信。</p>
+
+:classes[blank] :sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>“咆哮吧，对着光明的消泯咆哮吧。”</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:background[] :classes[!night] /images/background/2021summer_jiankong4.png
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt3.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……作战室，汤姆森集合了所有的幸存者，准备撤退。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克鲁格联系了各个小队，获得了最新的战斗进展和敌方渗透情况。</p>
+
+:background[] :classes[!night] /images/background/2021summer_hq_broken.png
+
+:classes[fade-in] :sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>赫丽安！我们失守了，现在开始执行撤退计划。</p>
+
+:classes[!fade-in] :sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[赫丽安] :color[#fff] <p><span style="color: #00CCFF">……收到。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[克鲁格] :color[#fff] <p>帕斯卡那边准备好转移心智服务器了吗？</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[赫丽安] :color[#fff] <p><span style="color: #00CCFF">正在准备。</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[赫丽安] :color[#fff] <p><span style="color: #00CCFF">不过真的要向地下转移吗，克鲁格先生？</span></p>
+
+:sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[克鲁格] :color[#fff] <p>地下遭受的损伤不大，原来的结构没有被破坏掉。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[克鲁格] :color[#fff] <p>别忘了，我们基地的设计原本就是易守难攻型的。</p>
+
+:sprites[NPC-Kyruger/0/|NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[赫丽安] :color[#fff] <p><span style="color: #00CCFF">……明白。</span></p>
+
+:sprites[NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[赫丽安] :color[#fff] <p><span style="color: #00CCFF">所有还在通讯频道的格里芬人形，立刻向地下三层撤退！</span></p>
+
+:sprites[NPC-Helian/0/通讯框] :remote[NPC-Helian/0] :narrator[赫丽安] :color[#fff] <p><span style="color: #00CCFF">重复一遍，立刻前往地下三层！不要恋战！</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通过通讯线路，赫丽安的声音传到了每一个格里芬人形的听力模块。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但她们中的大多数，都无法回应这份呼唤了。</p>

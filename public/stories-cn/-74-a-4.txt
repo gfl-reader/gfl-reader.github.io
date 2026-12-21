@@ -1,0 +1,662 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nele\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/npc-nele/NPC-Nele_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-nele/NPC-Nele_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-nele/NPC-Nele_8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-SCAR-H\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-scar-h/NPC-SCAR-H_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Keven\", \"sprites\": [{\"name\": \"12\", \"url\": \"/images/npc-keven/pic_NPC-Keven_9.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/npc-keven/pic_NPC-Keven_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-keven/pic_NPC-Keven_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-keven/pic_NPC-Keven_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-People_Female\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-people_female/NPC-People_Female_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/AVG_2023Slow_Keyboard_Input.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/images/background/202412_metro.png\", \"/audio/se/AVG_20Winter_People_Panic.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/2024ab_ware.png\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Car_Crash.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/m_19summer_zombie_n.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_Strike_Single_Loop.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_MAP13_1_BGM.m4a\", \"/audio/se/AVG_Car_Crash_1.m4a\", \"/audio/se/AVG_Strike_Loop.m4a\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/audio/se/AirRaidWarning.m4a\", \"/audio/se/AVG_Strike_Single.m4a\", \"/audio/se/AVG_Broken_Glass.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Heartbeat.m4a\", \"/images/background/202412_hand_b.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/GF_MAP13_1_BGM.m4a
+
+:se[] /audio/se/AVG_Strike_Loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……轰隆隆！</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>完全割裂于日常生活的声音响起，连绵的崩塌声，分不清是近处，还是远处。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>街道两边面目扭曲的行人发出难以想象的凄厉的叫声，像是落入陷阱的鼠群，惊慌失措地逃窜着。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐只感到世界正在迅速地分崩离析。</p>
+
+:se[] /audio/se/AVG_20Winter_People_Panic.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[行人] :color[#fff] <p><span style="font-size: 1.0em">啊啊啊啊啊啊——</span></p>
+
+:sprites[/0/] :remote[] :narrator[行人] :color[#fff] <p><span style="font-size: 1.0em">救命啊！是轰炸啊！！！</span></p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一种恍惚的不切实际感，奈乐呆愣愣地站在街边，被横冲直撞的人群碰撞着。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>数小时前，她才踏出那座荒废的古堡。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>身边的阿玛瑞丝正紧紧抓住她的手臂，甚至抓得有些疼痛。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>来不及进地下掩体了！我们必须找个地方躲起来，现在走在大街上太危险了！</p>
+
+:sprites[NPC-Nele/6/] :remote[] :narrator[奈乐] :color[#fff] <p>……好！</p>
+
+:se[] /audio/se/AVG_Strike_Single.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——轰隆——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爆炸的声响还在持续，阿玛瑞丝劈开人潮，径直冲向路边的一家商店——</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>快躲进去！快！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>视野剧烈摇晃着，如果不是被阿玛瑞丝拽着，奈乐几乎要被铺天盖地呼啸而来的声音冲撞得站立不稳。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>跌跌撞撞地闯入一扇门内，数张惊恐万分的扭曲面孔从视线中一扫而过。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝把奈乐塞进了一张厚重结实的木桌下面。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>在里面待着！护好头部！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>按照嘱咐，奈乐瑟缩在桌子下方，用双手护住了记载着灵魂和记忆的重要部分。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>深呼吸，她闭上了双眼……</p>
+
+:se[] /audio/se/AVG_Explo_Distance.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆……</p>
+
+:se[] /audio/se/AVG_tinnitus_0.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>隆……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仿佛过去了一个世纪，崩塌声渐渐沉寂，奈乐的心跳也跟着重归平静。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2024ab_ware.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从极具安全感的木桌下钻出，奈乐看见阿玛瑞丝正守在附近。</p>
+
+:classes[!fade-in] :sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>轰炸……停下了？</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>暂时是的。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>为什么会突然有轰炸……</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>指挥官同步了情报，法兰克福和莫斯科都遭到了新苏联叛军的突袭。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>奈乐，战争来了。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>战争，好像是很遥远的词汇。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但仔细想想，其实从未远离过。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐下意识看看周围，这才发现她们闯入的是一家面包店，店面不大，此刻围绕着面包柜挤满了避难的人群。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>店内已是一片狼藉，柔软洁净的面包被践踏得满地都是，面向街边的橱窗玻璃也撕开了数条触目惊心的裂痕。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一阵低低的啜泣声响起，面露不安的人们或是尝试建立通讯，或是和身边的人谈论着什么。</p>
+
+:sprites[/0/] :remote[] :narrator[路人1] :color[#fff] <p>……到底是怎么回事？这都是谁干的？</p>
+
+:sprites[/0/] :remote[] :narrator[路人2] :color[#fff] <p>不清楚，现在信号差死了，根本上不了网。</p>
+
+:sprites[/0/] :remote[] :narrator[路人3] :color[#fff] <p>呜呜……我想回家……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>受限于店内拥挤的人群，奈乐被挤得靠在阿玛瑞丝身边。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看了看无限逼近零格的信号，奈乐叹了口气，放弃了通讯的念头。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>阿玛瑞丝，政府有发布什么消息或者指南吗？</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>比如……我们现在应该怎么办？</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>只有一些例行公事的通知，让所有群众保持通讯畅通，前往地下防空设施。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>我们再观察看看情况，如果没有继续轰炸的迹象，我们就去最近的地下防空设施吧。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>现在任何地面的设施都不够安全。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>好，最近的地下防空设施……是地铁站吗？</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>是的，附近就是美因茨大学地铁站。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>跑起来的话，我们暴露在地面的时间不会超过五分钟。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Strike_Single.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>街道上传来一声剧烈的爆炸。</p>
+
+:se[] /audio/se/AVG_Car_Crash_1.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭嘭嘭！</p>
+
+:se[] /audio/se/AVG_brake.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>紧接着一辆失控的燃烧着的车直勾勾冲着面包店而来——</p>
+
+:se[] /audio/se/AVG_Car_Crash.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在人群的惊叫声中，失控的车辆在牢牢堵住了面包店的出口后终于停了下来。</p>
+
+:audio[] /audio/bgm/m_19summer_zombie_n.m4a
+
+:sprites[/0/] :remote[] :narrator[路人1] :color[#fff] <p>**！玻璃上都是血！感觉司机受伤很重！</p>
+
+:sprites[/0/] :remote[] :narrator[路人2] :color[#fff] <p>……你们通讯还有信号吗？联系下警局或者救护车？</p>
+
+:sprites[/0/] :remote[] :narrator[路人3] :color[#fff] <p>看下现在路况，就算能联系也开不进来……要是有医疗人形在，还能抢救一把……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐从木桌下钻出，快步走到堵住大门的车前，观察起了受伤司机的状况。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>司机惊恐地瞪大了双眼，奈乐朝他示意——</p>
+
+:sprites[NPC-Nele/6/] :remote[] :narrator[奈乐] :color[#fff] <p>您好，可以告诉我，您的名字吗？</p>
+
+:sprites[NPC-Nele/6/同时置暗] :remote[] :narrator[司机] :color[#fff] <p>啊……啊……</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p><span style="color: #A9A9A9">意识模糊，已经无法清晰地回答问题。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从奈乐的视角看，司机看起来没有明显外伤，但是脸色苍白异常。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p><span style="color: #A9A9A9">不排除有严重外伤的可能。</span></p>
+
+:sprites[NPC-Nele/7/] :remote[] :narrator[奈乐] :color[#fff] <p>阿玛瑞丝，我需要你把玻璃砸碎，我看看能不能对司机做些应急处理。</p>
+
+:sprites[NPC-Nele/7/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nele/7/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>直接敲烂玻璃把他拖出来吗？</p>
+
+:sprites[NPC-Nele/7/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>不行，得慢慢平移到地面。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>他的伤有这么重？我先进去看看。</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝率先爬上车，随后拉着奈乐一起。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看见司机胸前的斑斑血迹，奈乐倒吸一口冷气。</p>
+
+:sprites[NPC-Nele/7/] :remote[] :narrator[奈乐] :color[#fff] <p>他有明显的胸部创伤，可能还有肋骨骨折。</p>
+
+:sprites[NPC-Nele/7/] :remote[] :narrator[奈乐] :color[#fff] <p>移动必须特别小心，但时间很紧，如果不做紧急处理，就算有急救车也撑不到……</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>我知道了。</p>
+
+:se[] /audio/se/AVG_Broken_Glass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝小心地敲碎车窗玻璃，爬进副驾驶的位置，来到店面外。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐紧随其后，在阿玛瑞丝的配合下，将司机小心翼翼地抬出车外。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-ruinedcity.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>司机平躺在街道边，血迹和眼泪模糊了脸，看不清表情是痛苦还是宁静。</p>
+
+:sprites[/0/] :remote[] :narrator[司机] :color[#fff] <p>我……咕……</p>
+
+:sprites[NPC-Nele/7/] :remote[] :narrator[奈乐] :color[#fff] <p>你先别说话，我需要查看你的伤势。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐轻轻掀开司机的衣服，腹部和胸部都是一团血肉模糊，几根断裂肋骨的截面清晰可见。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐取出了身上的纱布，却不知道该先止住哪里的血。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>他没救了。</p>
+
+:sprites[NPC-Nele/7/] :remote[] :narrator[奈乐] :color[#fff] <p>一定还能做点什么……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐尽可能为司机做了一些急救措施，从司机身上溢出的血泊漫过了奈乐的脚边。</p>
+
+:sprites[/0/] :remote[] :narrator[司机] :color[#fff] <p>谢……呃……</p>
+
+:sprites[/0/] :remote[] :narrator[司机] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没能说清的语句断在了喉咙里。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>奈乐……</p>
+
+:sprites[NPC-Nele/7/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>司机的呼吸停止了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝不忍地为他合上了双眼。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>他的伤势太重了，不管你做什么，他的结局都是如此。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐的双手上染满司机的鲜血，她愣愣地看着自己的双手。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_hand_b.png
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>双手染上的血红像是有了呼吸，在眼里震颤着。</p>
+
+:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>医学生和连环变态杀手的区别是什么？</p>
+
+:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>小姑娘，答案是——没有区别。</p>
+
+:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>肾上腺素和内啡肽分泌给她们带来的快感毫无二致。</p>
+
+:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……知识即诅咒。</p>
+
+:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……天赋即诅咒。</p>
+
+:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>总有一天，你会承认……从我这里得到的，才是你毕生追求的……</p>
+
+:background[] :classes[!night] /images/background/bg-ruinedcity.png
+
+:sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>现在我们无法处理尸体，先找出他的身份信息，尝试从数据库中找出他的家人。</p>
+
+:sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>不过现在可能因为通讯问题联络不上，倒是可以先发个邮件。</p>
+
+:sprites[/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>奈乐？奈乐！</p>
+
+:audio[] /audio/bgm/BGM_ev2412_tranquility.m4a
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>你没事吧，奈乐？</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>奈乐？</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>……阿玛瑞丝……</p>
+
+:se[] /audio/se/AirRaidWarning.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——新一轮防空警报声响起。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝抬头看着惊飞的鸟群。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>我们先去地铁站。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拽着魂不守舍的奈乐，阿玛瑞丝朝着最近的地铁站快步走去。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_metro.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>走下混乱的楼梯，地铁站内的喧嚣和吵闹就像被解开封印的冤魂一样扑向两人。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而奈乐的心中……却根本听不见地铁站内的嘈杂。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[陌生的男人] :color[#fff] <p><span style="color: #00CCFF">恶心的女人，你怎么不去死！</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[陌生的女人] :color[#fff] <p><span style="color: #00CCFF">下地狱去吧害人精！都是因为你，难民才不相信政府！</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[陌生的男人] :color[#fff] <p><span style="color: #00CCFF">你是间谍吗？愚蠢的女人滚回你的老家！</span></p>
+
+:background[] :classes[!night] /images/background/202412_metro.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗的情绪爬上她的身躯，犹如爬山虎般紧紧攀附着。</p>
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐感觉自己就要融入这昏暗地铁站中的阴翳……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[童稚的哭声] :color[#fff] <p>哇啊啊啊——妈妈——</p>
+
+:sprites[/0/] :remote[] :narrator[愤怒的骂声] :color[#fff] <p><span style="font-size: 1.0em">别**挤了！给别人让让位置！</span></p>
+
+:sprites[/0/] :remote[] :narrator[无奈的抱怨] :color[#fff] <p>什么时候轰炸才结束啊？</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>奈乐！来这边。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝拉着奈乐挤开人群，来到一处稍显余裕的角落。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>在这里先待着，等有确切的情报再行动。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>奈乐，振作一点。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>……嗯，我没事。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即便挤在熙熙攘攘的人群中，奈乐手上和实验服上沾染的血迹还是有些显眼。</p>
+
+:se[] /audio/se/AVG_Explo_Distance.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>沉闷的爆炸声，在地铁的通道里回响着。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>犹如被困在比笼的蟋蟀，人们只能无助地在黑暗中被迫面对未知的敌人。</p>
+
+:sprites[/0/] :remote[] :narrator[童稚的哭声] :color[#fff] <p>呜呜……哇啊啊啊……</p>
+
+:se[] /audio/se/AVG_Strike_Single_Loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆！轰隆！</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在大地的震颤中，地铁站的照明系统摇曳着，人群惊恐的脸忽明忽暗……</p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪嗒——嘭——</p>
+
+:se[] /audio/se/AVG_20Winter_People_Panic.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>年久失修的石膏板天花板和玻璃碎裂开，砸向人群，惊起一片呼喊……</p>
+
+:sprites[/0/] :remote[] :narrator[慌乱的喊叫] :color[#fff] <p><span style="font-size: 1.0em">地铁站要塌了！！！快跑啊！！！！</span></p>
+
+:sprites[/0/] :remote[] :narrator[凄厉的惨叫] :color[#fff] <p><span style="font-size: 1.0em">啊啊啊啊——不要挤！不要挤啊！！！</span></p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>此起彼伏的喊叫构成了地狱中最为黑暗诡谲的一幕。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>戛然而止的声音，被淹没的叹息，激烈高昂的尖叫……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>无法逃避，只能任由这些绝望的声音钻入脑中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝尽可能护住奈乐躲过这场风波，并挡住了她的视线。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>待到轰炸的余波渐渐散去，人群的哭喊渐渐平息为啜泣，阿玛瑞丝才放松戒备。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>奈乐，短时间内……这场混乱恐怕不会停息。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>这场轰炸还要持续多久？</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>所有人都在问这个问题。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>就像三战的时候……</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>所有人都在询问“这场战争什么时候结束？”</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>我不想给你虚假的希望。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>所以……坚持、忍耐、为每一刻活着。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……可是我们什么都不知道……</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>也什么都做不了……</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……战争不因我们而开始，也不会因我们而结束。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>我们能够努力的……只有活到下一个黎明。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>仅此而已。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>我真的能坚持下去吗？</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……你可以的，奈乐。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>你是我见过最坚强的人类。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>你撒谎。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>好吧，再坚强的人类也是需要进食的，我需要给你找到些食物和水。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>你已经超过十二小时没有进食了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐这才意识到身体的疲乏与饥饿，阿玛瑞丝在一角让她坐下。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>你在这里等我，我很快就回来。</p>
+
+:sprites[NPC-Nele/7/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……你不能出事，现在没有任何维修点可以帮你修复身体。</p>
+
+:sprites[NPC-Nele/7/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>不要小看战术人形。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>嗯……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐不放心地看着阿玛瑞丝将物资留给自己。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>你千万小心。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>这话应该我对你说。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>奈乐，你听着——</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>不要和陌生人说话，就算别人请求你帮忙，也不可以回答。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>你就在这里坐着，哪里也不准去，直到我回来，听到了吗？</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[奈乐] :color[#fff] <p>……嗯。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>有什么事情，就用通讯器联系我。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>你的通讯器是格里芬特制，能够稳定地联络指挥官。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>我刚刚在里面加上了斯塔西专用频道。</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>不管哪边，都能确保你联络上我。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>嗯……</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝快步离开，去寻找一些应急物资。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>于是，奈乐有了充足的放空时间。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>现在，奈乐的面前是一双赤红的手，仿佛沾满洗刷不掉的血腥与罪恶。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那是干枯的血迹，不仅仅在手上，也在心里。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>一旦染上了血……就再也……洗不掉了……</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>这是罪恶的烙印……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……知识即诅咒。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……天赋即诅咒。</p>
+
+:classes[!fade-in] :sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>总有一天，你会承认……从我这里得到的，才是你毕生追求的……</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>这不是……我要的……</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘀。嘀嘀。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>急促的通讯声打断了奈乐的沉思。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_metro.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-Keven/12/通讯框] :remote[NPC-Keven/12] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">奈乐！</span></p>
+
+:classes[!fade-in] :sprites[NPC-Keven/12/通讯框] :remote[NPC-Keven/12] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">你和阿玛瑞丝在哪里？</span></p>
+
+:sprites[NPC-Keven/12/|NPC-Nele/6/] :remote[NPC-Keven/12] :narrator[奈乐] :color[#fff] <p>……我们在美因茨大学地铁站。</p>
+
+:sprites[NPC-Keven/10/通讯框|NPC-Nele/6/] :remote[NPC-Keven/10] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">哦，那就好。</span></p>
+
+:sprites[NPC-Keven/10/|NPC-Nele/6/] :remote[NPC-Keven/10] :narrator[奈乐] :color[#fff] <p>她帮我去找食物去了。</p>
+
+:sprites[NPC-Keven/6/通讯框|NPC-Nele/6/] :remote[NPC-Keven/6] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">行。</span></p>
+
+:sprites[NPC-Keven/6/通讯框|NPC-Nele/6/] :remote[NPC-Keven/6] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">……我本来是想找你说，格雷的事情，你以后都别插手了。</span></p>
+
+:sprites[NPC-Keven/6/通讯框|NPC-Nele/6/] :remote[NPC-Keven/6] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">你能为她做的，不能为她做的，都做了。</span></p>
+
+:sprites[NPC-Keven/6/通讯框|NPC-Nele/6/] :remote[NPC-Keven/6] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">以及你那把马卡洛夫，该还给指挥官。</span></p>
+
+:sprites[NPC-Keven/6/通讯框|NPC-Nele/6/] :remote[NPC-Keven/6] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">你是拿手术刀的人，不要拿枪。</span></p>
+
+:sprites[NPC-Keven/6/通讯框|NPC-Nele/6/] :remote[NPC-Keven/6] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">明白吗？</span></p>
+
+:sprites[NPC-Keven/6/|NPC-Nele/5/] :remote[NPC-Keven/6] :narrator[奈乐] :color[#fff] <p>但我手上已经沾满了鲜血。沾染血迹的双手，真的能洗干净吗？</p>
+
+:sprites[NPC-Keven/7/通讯框|NPC-Nele/5/] :remote[NPC-Keven/7] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">……你现在是找不到水源？找不到水就用酒精洗。</span></p>
+
+:sprites[NPC-Keven/7/通讯框|NPC-Nele/5/] :remote[NPC-Keven/7] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">不对，酒精在战时也算稀缺资源，你的个性肯定要留给别人用……我想想……</span></p>
+
+:sprites[NPC-Nele/6/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Input.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J拍了一张照片发给奈乐。</p>
+
+:sprites[NPC-Keven/7/通讯框] :remote[NPC-Keven/7] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">……用你最常用的一次性医疗手套吧！</span></p>
+
+:sprites[NPC-Keven/7/通讯框] :remote[NPC-Keven/7] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">你看，这不就干干净净的。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>照片上J的手上套着一双一次性医用橡胶手套。</p>
+
+:sprites[NPC-Keven/7/通讯框] :remote[NPC-Keven/7] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">你是医生，手上有血很正常啊。</span></p>
+
+:sprites[NPC-Keven/7/通讯框] :remote[NPC-Keven/7] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">所以嫌脏的话就戴个手套吧。</span></p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/6/] :remote[NPC-Keven/7] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:sprites[NPC-Keven/7/通讯框|NPC-Nele/6/] :remote[NPC-Keven/7] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">喂？奈乐？</span></p>
+
+:sprites[NPC-Keven/7/|NPC-Nele/5/] :remote[NPC-Keven/7] :narrator[奈乐] :color[#fff] <p>……我知道了。</p>
+
+:sprites[NPC-Keven/7/通讯框] :remote[NPC-Keven/7] :narrator[J] :color[#fff] <p><span style="color: #00CCFF">好，那先这样，一会再联系。</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J挂断了通讯。</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p><span style="color: #A9A9A9">戴上手套能解决问题吗……</span></p>
+
+:sprites[NPC-People_Female/0/gradientshow] :remote[] :narrator[？？？] :color[#fff] <p>您、您好……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声畏缩的问好再次打断了她。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>是一个陌生的灰扑扑的女人，她的怀中抱着一个沉睡着的小孩。</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[？？？] :color[#fff] <p>我看您穿着白大褂，请问您是医生吗？</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>我……</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[？？？] :color[#fff] <p>我的孩子一直在发烧，我本来打算今天带她去医院，但是路上碰到了这事……</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[？？？] :color[#fff] <p>她现在烧得昏睡不醒，我很担心，您能不能帮忙看看……</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[奈乐] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐的视线落在了她怀中的小孩，圆圆的小脸烧得通红，呼吸急促，甚至手脚开始出现轻微的抽搐。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>显然已经到了很危险的阶段。</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[？？？] :color[#fff] <p>……您好？</p>
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>掌心的红像是烙铁的印记，滚烫灼热，传来清晰深刻的痛苦。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐的耳畔回响着各种从记忆深渊呼啸而来的声音。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>挣扎着，犹豫着，苦痛着，恼怒着……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但是，她抬起头，给出了自己的回答——</p>
+
+:sprites[NPC-Nele/7/] :remote[] :narrator[奈乐] :color[#fff] <p>您好，我的手有点脏，能帮我从口袋里拿一双医用手套吗？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

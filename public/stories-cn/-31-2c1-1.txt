@@ -1,0 +1,348 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-PasserbyM\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-passerbym/NPC-PasserbyM.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-PasserbyF\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-passerbyf/NPC-PasserbyF.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AngeStreet\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-angestreet/NPC-AngeStreet.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1Mod\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m4a1mod/M4A1Mod_悲伤.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/m4a1mod/pic_M4A1Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ak12/AK12_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ak12/pic_AK12.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Jason\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-jason/NPC-Jason.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Alarm.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-wall.png\", \"/audio/bgm/BGM_Sad.m4a\", \"/images/background/bg-monument.png\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_Room.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wall.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:se[] /audio/se/Alarm.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>隔离墙下的街道，已经化为人间地狱。</p>
+
+:sprites[NPC-PasserbyM/0/] :remote[] :narrator[民众] :color[#fff] <p>哇啊啊啊啊啊啊！</p>
+
+:sprites[NPC-PasserbyF/0/] :remote[] :narrator[民众] :color[#fff] <p>不、不要过来！救命啊！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[守军] :color[#fff] <p>市民，快疏散到最近的避难所！安全警报没有结束前绝对不要开门！</p>
+
+:sprites[/0/] :remote[] :narrator[守军] :color[#fff] <p>东4门守备队呼叫守备司令部！ELID侵入了市区！目前交火中！请求支援！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[守军] :color[#fff] <p>请……这、这里也有吗！哇啊啊啊！！</p>
+
+:classes[fade-in !blank] :sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #A9A9A9">M4，AK12，汇报状况！回答我！</span></p>
+
+:classes[!fade-in] :sprites[M4A1Mod/3/] :remote[] :narrator[M4A1] :color[#fff] <p>这……</p>
+
+:sprites[AK12/2/] :remote[] :narrator[AK12] :color[#fff] <p>安洁，我们没能阻止叛军，他们引爆了炸弹。</p>
+
+:sprites[AK12/2/] :remote[] :narrator[AK12] :color[#fff] <p>爆炸的规模不是很大，只在隔离墙上炸开了一处缺口，但即使如此，缺口的尺寸也绝非能轻易堵上的。</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">……收到，我理解了。</span></p>
+
+:sprites[AK12/2/] :remote[] :narrator[AK12] :color[#fff] <p>你打算怎么做，安洁？</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">隔离墙被炸出缺口了。而且是在最糟糕的时候……</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">只靠忤逆小队，而且剩半个小队，恐怕对局势无能为力。这种时候……</span></p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p><span style="color: #00CCFF">这里是东区守备队代理指挥官德拉戈维奇少尉。</span></p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p><span style="color: #00CCFF">守备队各单位注意，据通报隔离墙不久前遭到了叛军破坏。</span></p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p><span style="color: #00CCFF">切勿惊慌，所有人听从我的指挥，坚守阵地！</span></p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p><span style="color: #A9A9A9">这个声音是……刚刚受伤的那个军官。</span></p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>安洁，我有个想法。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK12] :color[#fff] <p>又想做多余的事了吗？</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p>让她讲完吧。M4你想说什么？</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>我们在清理叛军时与当地守军的军官合作，取得了军方的识别信号跟通讯代码。</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>光凭我们无法阻止感染生物的入侵，但是如果能和那些士兵合作……</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p>原来如此，借用本地守军的力量也是种方法。</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p>把通讯代码发过来，我来跟这家伙好好聊聊。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>稍微调整了一下通讯器设定后，安洁莉亚的声音透过变声器进入了通讯频道。</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">你好像有麻烦了，德拉戈维奇少尉。</span></p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>你是谁？哪个单位的？为什么会知道这个频道？</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">我的部下之前与你打过照面，你应该还有印象。</span></p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>……原来如此。</p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>刚才如果不是你们，我们可能已经被那些混蛋直接击溃了。</p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>不管你是什么单位的，我都欠你一份情。</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">这种事以后再说，你跟我都时间不多。</span></p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">现在情况如何？可以坚持多久？后备部队什么时候来？</span></p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>太混乱了，我的部队正在死守城墙上部，但下部已经被ELID生物突破进城了……</p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>这里大部分的隔离墙士兵，包括我在内，都没有什么实战的经验，我们几个作战小队都被分割开了，很难建立防线。</p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>另外，我们也联系不上总部，通讯一直处于无人应答的状态，我想不会有什么援军了。</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">啧……最差的状态么……</span></p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">告诉你的部下们节约弹药，尽可能退入狭窄的通道或走廊中。</span></p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">集中火力重建防线，先确保你们不会被感染生物吞没。</span></p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>明白了……但是我们退回隔离墙内部的话，会有更多的感染生物冲进城内……</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">如果你们就在这里阵亡，那就更没有人可以阻止感染生物了。</span></p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>……明白了，我会在确保防线的情况下尽可能向感染生物开火。</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">只要能多支撑几分钟，多消灭几个ELID，就能让贝莱格莱德市民多一些得救的机会。</span></p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">守住阵地，保持联络，我们会想办法支援你们，完毕。</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">AK12、M4都听清楚了吧。</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">现在起，支援各处隔离墙守备队坚守阵地，并尽可能帮助孤立的部队回到阵地。</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">当下最重要的是尽量减少损失，不让ELID进入市区，支撑到援军抵达。</span></p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK12] :color[#fff] <p>老样子，你就是那种喜欢在暴风雨中出门冲浪的人。</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">我没有傻到那种地步，况且帮助这些驻军等于也是在帮我们。</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">等到这波风头过去再找机会脱身撤往安全区。</span></p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK12] :color[#fff] <p>不过城里已经有突破隔离墙的ELID了，而且净化塔被破坏后雷风暴带来的坍塌污染也开始渗进城内。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK12] :color[#fff] <p>如果你不想再晒幅射浴的话，我建议你待在室内指挥就好，前线交给我跟M4。</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">我知道，这种满地感染者的情况，象是无头苍蝇般跑出去才是自杀行为。</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">缺口只有一处的话，感染者会从哪里出现也很容易预测……</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">……一切顺利的话，有了守备部队配合你们，应该可以把损害控制在最低范围内。</span></p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>问题是，真的会这么顺利吗？</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">让平稳的水面掀起波滔，把不顺利的事变得顺利，这就是忤逆小队的使命啊。</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">好了，你们专心战斗。我这边还有些事情要处理。</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">……K，听得见吗？</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">为什么打破通讯静默？</span></p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[安洁] :color[#fff] <p>净化塔被破坏了。</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[安洁] :color[#fff] <p>——不过我想这件事你也不会在乎。</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">直接说你要说的事情。</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[安洁] :color[#fff] <p>感染者太多了，我的人手不够，而且风暴也要来了，时间紧迫，我我需要你派遣更多的人员在城外给我支援。</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">不行。</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[安洁] :color[#fff] <p>为什么？！</p>
+
+:sprites[NPC-AngeStreet/0/shake|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[安洁] :color[#fff] <p>咳……只不过是在城外对ELID进行阻击而已，这不算什么不合理的要求吧。</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[安洁] :color[#fff] <p>也许我该腾出一点时间好好思考你对待这次保护任务的重视程度了。</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">不要多想，执行就够了。</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[安洁] :color[#fff] <p>不想听听我对你的怀疑？</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">在这几秒里瞬间产生的怀疑吗？</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">我想我没有必要听，更没有必要向你解释些什么——</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[安洁] :color[#fff] <p>比如其实这次任务的目的另有深意？</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">你想太多了，女人，这对你的身心健康可不是什么好事。</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">作为安全局的特工，好好执行安排给你的任务，就是你唯一的价值。</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[安洁] :color[#fff] <p>哦？我还以为自己已经叛变了。</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">所以你才需要我。</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[安洁] :color[#fff] <p>……你这话——</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">我不想管你曾经做过什么，或者，你曾经是谁，那些东西对我来说没有任何意义。</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">你只是工具，而现在只有我可以判断你是否忠诚。</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[K] :color[#fff] <p><span style="color: #00CCFF">我希望你可以记住这一点，然后闭嘴。</span></p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/0/通讯框] :remote[NPC-AngeStreet/0|NPC-Jason/0] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[NPC-AngeStreet/0] :narrator[] :color[#fff] <p>滴。</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p>可恶，每次都这样。</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p>总说情况都在掌握之中，会提供一切可用支援，到头来出事时都是让我们自食其力。</p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK12] :color[#fff] <p><span style="color: #00CCFF">失望了吗？</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[安洁] :color[#fff] <p>本来就没有对援军这回事抱持过期待，自然也就不会有失望了。</p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK12] :color[#fff] <p><span style="color: #00CCFF">不过我得说句……K那家伙说的有道理，阻止ELID入城本来就不是我们的任务，要脱身现在还是办得到。</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK12] :color[#fff] <p><span style="color: #00CCFF">按照目前这个ELID涌入的速度来看，再过十分钟之后恐怕就很难说，你所在的地区也不会安全太久了。</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[安洁] :color[#fff] <p>……还不是时候。</p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[安洁] :color[#fff] <p>放弃城墙等于给我们接下来的行动增加更高的难度，至少坚持到AR15完成她们的任务为止。</p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK12] :color[#fff] <p><span style="color: #00CCFF">为她们争取时间么……</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[安洁] :color[#fff] <p>现在战况如何？</p>
+
+:sprites[NPC-AngeStreet/0/|M4A1Mod/0/通讯框] :remote[NPC-AngeStreet/0|M4A1Mod/0] :narrator[M4A1Mod] :color[#fff] <p><span style="color: #00CCFF">逐渐恢复了秩序，看起来局势仍不乐观。</span></p>
+
+:sprites[NPC-AngeStreet/0/|M4A1Mod/0/通讯框] :remote[NPC-AngeStreet/0|M4A1Mod/0] :narrator[M4A1Mod] :color[#fff] <p><span style="color: #00CCFF">几乎所有隔离墙驻军据点都在告急……</span></p>
+
+:sprites[NPC-AngeStreet/0/|M4A1Mod/0/通讯框] :remote[NPC-AngeStreet/0|M4A1Mod/0] :narrator[M4A1Mod] :color[#fff] <p><span style="color: #00CCFF">我看到的这些士兵几乎都在胡乱开火，命中率也非常的……</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK12] :color[#fff] <p><span style="color: #00CCFF">照他们这种训练水平来看，恐怕坚持不了多久。</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK12] :color[#fff] <p><span style="color: #00CCFF">而且我刚才稍微监听了一下本地驻军的通讯。</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK12] :color[#fff] <p><span style="color: #00CCFF">看起来，后备部队动员，跟市民疏散两方面都进行得不太顺利。</span></p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[安洁] :color[#fff] <p>几乎都是没经历过实战的年轻人，很难想象作战水平能有多高。再加上内部有叛徒渗透，这一切应该还在他们他们的计划之中。</p>
+
+:sprites[NPC-AngeStreet/0/|AK12/0/通讯框] :remote[NPC-AngeStreet/0|AK12/0] :narrator[AK12] :color[#fff] <p><span style="color: #00CCFF">其实会造成这样的局面，主要是叛军事先取得了所有无人重武器的系统控制权。</span></p>
+
+:sprites[NPC-AngeStreet/0/|M4A1Mod/0/通讯框] :remote[NPC-AngeStreet/0|M4A1Mod/0] :narrator[M4A1Mod] :color[#fff] <p><span style="color: #00CCFF">这些东西几乎都在刚才的战斗中被摧毁了……被我们亲手。</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-AngeStreet/0/] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p>还能有什么办法呢，刚才那种关头哪里还有余裕对机甲和坦克手下留情。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:classes[blank] :sprites[NPC-AngeStreet/0/] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p>而且只要还有子弹，感染者也只从一个方向来，局势就还称不上是无可挽……</p>
+
+:background[] :classes[!night] /images/background/bg-wall.png
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>绝望，往往与伸手可及的希望相距不远。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>隔离墙上的第二响爆炸声，彻底粉碎了我原本以为已经捉住的机会。</p>
+
+:classes[fade-in !blank] :sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">又有爆炸？！而且这种规模……</span></p>
+
+:classes[!fade-in] :sprites[AK12/2/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[AK12] :color[#fff] <p>我正在调查，但是……</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[M4A1Mod/0/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[M4A1] :color[#fff] <p>太多人在同时通信，加上电磁风暴，无线讯号太过混杂了！</p>
+
+:sprites[M4A1Mod/0/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">M4，你看得到爆炸点吗？能否直接目视？</span></p>
+
+:sprites[M4A1Mod/0/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[M4A1] :color[#fff] <p>墙……隔离墙被炸开了第二处缺口！</p>
+
+:sprites[M4A1Mod/0/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[M4A1] :color[#fff] <p>位置是……我将位置上传给你！</p>
+
+:sprites[M4A1Mod/0/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">怎么会……</span></p>
+
+:sprites[AK12/2/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[AK12] :color[#fff] <p>可能是延迟引信，这倒解释了第一发炸弹爆炸的规模远比预计要小的理由。</p>
+
+:sprites[AK12/2/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[AK12] :color[#fff] <p>叛军恐怕原本是想在救难人员与工兵队去设法处理第一个缺口时，引爆第二发。</p>
+
+:sprites[AK12/2/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">计较这个也已经没有意义了，更重要的是如果被前后夹击，那些守军……</span></p>
+
+:classes[blank] :sprites[AK12/2/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[AK12] :color[#fff] <p>现在这个情况，再固守已经没有意义了，我们得在腹背受敌前离开这里。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……隔离墙边。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">德拉戈维奇少尉，能听得到么！又有新炸弹引爆了！</span></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>我明白……感染生物已经开始从我们背后出现了，我们现在只能守住隔离墙顶层一小部分区域了……</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">如同你所见到的，退路岌岌可危，目前继续坚守隔离墙已经没有意义。</span></p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">为了保存实力，我建议你们立刻开始准备撤退。</span></p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">我的部下会掩护你们进行撤离，请保持有组织的行动，并按照我安排的计划……</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>……我们不会撤离。</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">没时间犹豫了，要全身而退只能趁现在，再拖下去的话…</span></p>
+
+:audio[] /audio/bgm/BGM_Sad.m4a
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>我可以看到其他小队也还在尽全力消灭感染生物，如果我们从这里离开，他们会失去火力支撑，所有的压力都会冲向他们，我不能抛下他们不管。</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">你想拖着部下跟你一起死吗？</span></p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>……你刚才说得没错，每多消灭一个变异生物，就能为城内的市民多争取时间。</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">我说的是能够活下来作为前提！</span></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>我们收到的命令就是防守这座隔离墙，这里就是我们的阵地。</p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>隔离墙后面就是我的故乡，墙的后方就是我的祖国跟人民。我必须保护它。</p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>我的部下们大多数……也是如此。大家的亲人都住在这里。</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>非常感谢各位协助，如果没有你们出手，恐怕我们是撑不到现在的。</p>
+
+:sprites[/0/] :remote[] :narrator[守军军官] :color[#fff] <p>我们会留下来拖延时间，请尽快撤退。</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">……收到。</span></p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">忤逆小队全体成员注意，我们要撤退了。</span></p>
+
+:sprites[M4A1Mod/0/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[M4A1] :color[#fff] <p>但是那些人……！</p>
+
+:sprites[AK12/2/|NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[AK12] :color[#fff] <p>没有但是，M4。这是作战行动。命令是绝对的。</p>
+
+:sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">集合地点在城内的补给安全屋，跟我会合，到时再安排下一步。</span></p>
+
+:classes[blank] :sprites[NPC-AngeStreet/0/通讯框] :remote[NPC-AngeStreet/0] :narrator[安洁] :color[#fff] <p><span style="color: #00CCFF">不必多想，专注执行我的命令。</span></p>
+
+:background[] :classes[!night] /images/background/bg-monument.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……滴。</p>
+
+:classes[!fade-in] :sprites[NPC-AngeStreet/0/] :remote[] :narrator[安洁] :color[#fff] <p>这些军人总是如此……叶戈尔也好，德拉戈维奇也好。</p>
+
+:classes[!fade-in] :sprites[NPC-AngeStreet/0/] :remote[] :narrator[安洁] :color[#fff] <p>被训练成这样到底是好事还是坏事呢。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

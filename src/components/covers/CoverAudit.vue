@@ -7,12 +7,13 @@ import { ContentCopyFilled, DeleteFilled, DownloadFilled } from '@vicons/materia
 import type { Chapter, ChapterType } from '../../types/assets';
 import { CHAPTER_TYPE_ORDER, navigation } from '../../story/navigation';
 import {
-  backgroundDefaultCrop, coverForChapter, defaultDollPlacement, hasPromotionalCover,
+  backgroundDefaultCrop, coverForChapter, defaultDollPlacement, visibleDensityCenterX,
+  hasPromotionalCover,
   modDollForChapter, promotionalCoverForChapter,
   savedCoverChoices, savedCoverCrops,
   type CoverCrop, type ModDoll,
 } from '../../story/covers';
-import { chapterCardKicker, chapterCardTitle } from '../../story/display';
+import { chapterCardKicker, chapterCardTitle, chapterDisplayName } from '../../story/display';
 import CHAPTER_TYPE_LABELS from '../simulator/chapterLabels';
 
 interface Candidate {
@@ -189,11 +190,28 @@ function dollSrc(chapter: Chapter): string | undefined {
 }
 
 function dollStyle(chapter: Chapter) {
+  const doll = dollFor(chapter);
   const placement = dollPlacement(chapter);
+  const offsetX = doll
+    ? visibleDensityCenterX(doll, placement.y, placement.scale)
+    : 0.5;
   return {
     left: `${placement.x}%`,
     top: `${placement.y}%`,
     height: `${placement.scale}%`,
+    transform: `translateX(-${Math.round(offsetX * 1000) / 10}%)`,
+  };
+}
+
+function resetDoll(chapter: Chapter) {
+  const doll = dollFor(chapter);
+  if (!doll) {
+    return;
+  }
+  const placement = defaultDollPlacement(doll);
+  crops[chapter.name] = {
+    ...getCrop(chapter.name),
+    dollX: placement.x,
   };
 }
 
@@ -214,7 +232,7 @@ function startDollDrag(event: PointerEvent, chapter: Chapter) {
     // instead of snapping its top-left corner to the pointer coordinates.
     const dx = ((ev.clientX - startClientX) / rect.width) * 100;
     const dy = ((ev.clientY - startClientY) / rect.height) * 100;
-    const x = Math.min(100, Math.max(0, placement.x + dx));
+    const x = Math.min(130, Math.max(-30, placement.x + dx));
     const y = Math.min(100, Math.max(-900, placement.y + dy));
     const current = getCrop(chapter.name);
     crops[chapter.name] = {
@@ -313,7 +331,7 @@ function download() {
             </span>
             <h2>{{ chapterCardTitle(row.chapter, row.type) }}</h2>
             <p>
-              {{ row.chapter.name }}
+          {{ chapterDisplayName(row.chapter.name) }}
               &middot; {{ candidates[row.chapter.name]?.length ?? 0 }} candidates
             </p>
           </div>
@@ -378,7 +396,7 @@ function download() {
               </div>
               <label>
                 Doll X
-                <input type="range" min="0" max="100"
+                <input type="range" min="-30" max="130"
                   :value="dollPlacement(row.chapter).x"
                   @input="onRange(row.chapter.name, 'dollX', $event)" />
                 <span>{{ Math.round(dollPlacement(row.chapter).x) }}</span>
@@ -390,9 +408,8 @@ function download() {
                   @input="onRange(row.chapter.name, 'dollY', $event)" />
                 <span class="doll-y-value">
                   {{ Math.round(dollPlacement(row.chapter).y) }}%
-                  <button class="doll-y-reset" title="Reset vertical position"
-                    @click="setCrop(row.chapter.name, 'dollY',
-                                    defaultDollPlacement(dollFor(row.chapter)!).y)">Auto</button>
+                  <button class="doll-y-reset" title="Reset doll alignment"
+                    @click="resetDoll(row.chapter)">Auto</button>
                 </span>
               </label>
               <label>

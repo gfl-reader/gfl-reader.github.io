@@ -1,0 +1,292 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Type100\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/type100/pic_Type100.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"FP6\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/fp6/pic_FP6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Maid\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-maid/NPC-Maid.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-kalin/版娘.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-kalin/版娘-2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-kalin/版娘-3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Type100Mod\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/type100mod/pic_Type100_2903_wunv.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_amb_wilderness.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/作战室avg.png\", \"/images/background/2020summerflowerfield.png\", \"/audio/bgm/event_summer_Title.m4a\", \"/audio/bgm/dorm.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_fall_into_water.m4a\", \"/images/background/desert.png\", \"/audio/se/AVG_Door_Hit.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[樱花] :color[#fff] <p>真实存在的、盛开的樱花树……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[樱花] :color[#fff] <p>那会是什么样子呢？</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/desert.png
+
+:audio[] /audio/bgm/dorm.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黄区边缘地带。</p>
+
+:se[] /audio/se/AVG_amb_wilderness.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>旷野，满目枯黄萎败。</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>对，我距离目标营地还有2.1公里，预计10……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>樱花抬头，不远处，阿芙拉正骂骂咧咧地涂抹着润滑剂，抱怨着民用人形的素体强度。</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>……预计30分钟后抵达。</p>
+
+:sprites[FP6/0/通讯框] :remote[FP6/0] :narrator[FP6] :color[#fff] <p><span style="color: #00CCFF">我说，目标位置也太偏远了吧，再走两公里，通讯信号都要断了。</span></p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>请不用担心，只是去确认一下樱花树的位置和存活状态，稍后就会返回。</p>
+
+:sprites[Type100/0/|FP6/0/通讯框] :remote[FP6/0] :narrator[FP6] :color[#fff] <p><span style="color: #00CCFF">啧，话是这么说，只是，你请的那位向导——</span></p>
+
+:sprites[Type100/0/|FP6/0/通讯框] :remote[FP6/0] :narrator[FP6] :color[#fff] <p><span style="color: #00CCFF">恰好在黑市上遇到你，恰好见过樱花树，恰好丢失了五年前的地图数据只能凭记忆亲自带路。</span></p>
+
+:sprites[Type100/0/|FP6/0/通讯框] :remote[FP6/0] :narrator[FP6] :color[#fff] <p><span style="color: #00CCFF">你确定，不需要我前来支援？</span></p>
+
+:sprites[Type100/0/|FP6/0/通讯框] :remote[FP6/0] :narrator[樱花] :color[#fff] <p>……我明白FP-6小姐的担心。</p>
+
+:sprites[Type100/0/|FP6/0/通讯框] :remote[FP6/0] :narrator[樱花] :color[#fff] <p>虽然我对阿芙拉小姐的说辞也有些疑虑，但是，阿芙拉小姐只是普通民用型号，考虑到双方的战力差距，安全方面应该没什么问题。</p>
+
+:sprites[Type100/0/|FP6/0/通讯框] :remote[FP6/0] :narrator[FP6] :color[#fff] <p><span style="color: #00CCFF">说到底，还是怕麻烦别人吧？</span></p>
+
+:sprites[Type100/0/|FP6/0/通讯框] :remote[FP6/0] :narrator[FP6] :color[#fff] <p><span style="color: #00CCFF">我可不是Px4风暴那家伙，不收你的信用点。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>樱花咬了咬嘴唇，有些不好意思。</p>
+
+:sprites[Type100/0/|FP6/0/通讯框] :remote[FP6/0] :narrator[樱花] :color[#fff] <p>不是那样的，FP-6小姐正在执行巡逻任务，是、是在维护辖区安全，非常重要！</p>
+
+:sprites[Type100/0/|FP6/0/通讯框] :remote[FP6/0] :narrator[樱花] :color[#fff] <p>而寻找樱花树，只是我自己的小小心愿，实在微不足道……</p>
+
+:sprites[Type100/0/|FP6/0/通讯框] :remote[FP6/0] :narrator[FP6] :color[#fff] <p><span style="color: #00CCFF">啧，感觉头顶的徽章都更闪亮了呢！</span></p>
+
+:sprites[Type100/0/|FP6/0/通讯框] :remote[FP6/0] :narrator[FP6] :color[#fff] <p><span style="color: #00CCFF">好吧，把我设为你的紧急求助人，随时保持联系，以及——</span></p>
+
+:sprites[FP6/0/通讯框] :remote[FP6/0] :narrator[FP6] :color[#fff] <p><span style="color: #00CCFF">祝你心愿成真。 </span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>结束了通讯，阿芙拉立刻一瘸一拐地凑过来。</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>温柔体贴的樱花小姐，能不能好人做到底……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿芙拉抖了抖腿，关节处发出叮铃咣啷的金属碰撞声。</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>给你贫穷的、可怜的、无法行走的向导提供一些通用零件——可以从我的报酬里扣。</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[樱花] :color[#fff] <p>啊？虽然这么说很不好意思，但是……</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[樱花] :color[#fff] <p>格里芬的特制零件，按照市价计算，你的报酬，可能，可能……</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>好了我懂了！可恶，战术人形了不起啊？</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[樱花] :color[#fff] <p>……</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>呜呜呜，战术人形就是了不起！拆掉你几个零件，就够买一个新的阿芙拉了！</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>可恶，为什么你这么好命，一出厂就是精英人形！</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>我……我……不是那样的……</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>噗哈哈哈，逗你的，我说你们战术人形，都这么……嗯……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看到樱花咬着嘴唇有些懊恼，阿芙拉咽下了不怎么恭敬的评语，强行转换话题。</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>呐，你也看到了，黄区这见鬼的环境。</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>虽然五年前我路过那个营地，见到过活着的樱花树，现在嘛……嗯，愿神保佑它。</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[樱花] :color[#fff] <p>……就算是枯树干，也没关系，我已经做好准备了。</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>说起来，网络上那么多图片、视频，随手一搜就好。</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>为什么樱花小姐非要亲自来找呢？</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>……</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p><span style="color: #A9A9A9">（从何时起，我有了这样的想法呢……）</span></p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p><span style="color: #A9A9A9">（这个念头如此强烈，就像……就像心智里某处缺失了一块……）</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一周前。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格里芬基地。</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>樱花小姐，给，你的心智升级检测评估报告。</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>啊，太好了，符合改造要求呢。</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>诶，这里，为什么标记了一个绿色问号？</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>还有备注……“不影响升级改造。”</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[Type100/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>我看看……哦，这个，是帕斯卡小姐标注的。</p>
+
+:sprites[Type100/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>她说具体的情况，会在改造开始前与你沟通。</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>这样啊……</p>
+
+:sprites[Type100/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>唔……别担心，应该不是什么大问题。</p>
+
+:sprites[NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>对了，在改造之前，你有什么想做的事，或者想完成的心愿吗？</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>这个……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>樱花红着脸低下头，不大好意思说出来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜一挑眉。</p>
+
+:sprites[NPC-Kalin/2/] :remote[] :narrator[格琳娜] :color[#fff] <p>不会是，“为指挥官准备洗澡水一百次”这种吧？</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>不是不是……我已经为指挥官准备过173次洗澡水——</p>
+
+:sprites[NPC-Kalin/3/] :remote[] :narrator[格琳娜] :color[#fff] <p>哦~~~~已经173次了吗？</p>
+
+:sprites[Type100/0/shake] :remote[] :narrator[樱花] :color[#fff] <p>啊，不是，我是说……心愿……</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>樱花越说越慌乱，索性跺跺脚跑了出去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>办公室里传出捶桌声和格琳娜的爆笑声。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:audio[] /audio/bgm/GF_Memorial.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>基地。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>角落里，樱花双手抱膝坐在地上，长长出了口气。</p>
+
+:classes[!fade-in] :sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>大家的心愿都很厉害呢，维护世界和平、保护格里芬……</p>
+
+:classes[!fade-in] :sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>“亲眼看看樱花树”这种小事，怎么也说不出口吧……</p>
+
+:classes[!fade-in] :sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>还有格琳小姐，什么“为指挥官准备一百次洗澡水”啊？</p>
+
+:sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>你要为我准备洗澡水？</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>诶？指指指、指挥官大人？！</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>您、您都听到了！您——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>樱花脸红得要烧起来。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>格琳娜告诉我，你不好意思说出心愿，所以让我来问问你。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>那么，樱花，你的心愿是“找到樱花树”，对吗？</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>……很抱歉，我不该把时间浪费在这种小事上，我——</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>诶？指挥官大人……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的手轻柔地落在樱花头顶。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>心愿是值得付出全部努力去实现的奇迹。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>樱花，作为你的指挥官，我完全支持你。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:background[] :classes[!night] /images/background/desert.png
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:classes[fade-in !blank] :sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>大概是，想要亲自见证属于我的“奇迹”吧……</p>
+
+:classes[!fade-in] :sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>你说什么？</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>没什么，阿芙拉小姐，你还能行动吗？</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>唉，关节磨损程度超过75%，再往前走，可怜的阿芙拉只能爬回去了。 </p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>这样，你自己过去，确认过樱花树的状态，再带上我返程，怎么样？</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>为了防止你逃单，我要求你先支付一半的报酬！</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>听起来很合理的方案呢。</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>只是，很抱歉，我想阿芙拉小姐也无法证明，目标营地一定存在樱花树吧？</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>人形不骗人形！我只是个最低端的民用型号，想赚一点辛苦费而已。</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>再说了，就算我骗了你，以你的速度，分分钟就能追上我吧？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>樱花考虑了一下，认可了阿芙拉的说法。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿芙拉双眼放光收下报酬，乖巧地挥挥手。</p>
+
+:sprites[NPC-Maid/0/] :remote[] :narrator[阿芙拉] :color[#fff] <p>樱花小姐，我等你回来支付尾款哦！</p>
+
+:se[] /audio/se/AVG_fall_into_water.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> </p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:background[] :classes[!night] /images/background/2020summerflowerfield.png
+
+:audio[] /audio/bgm/event_summer_Title.m4a
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>10分钟后。</p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>目标营地。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>穿过枝桠交叠的荒林，眼前豁然开朗。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>营地中人声鼎沸，到处是热情的欢笑声。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>男女老少们捧着一盘盘食物走到场地中央，将其堆放在枫木色长桌上。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>橡木桶堆叠得像小山，开封的酒桶倾泻出蜜色的美酒，被硕大的木杯接走。</p>
+
+:sprites[/0/] :remote[] :narrator[胖大叔] :color[#fff] <p>欢迎来到盖亚营地，请尽情享受欢乐的丰收节吧！</p>
+
+:sprites[/0/] :remote[] :narrator[黑发少女] :color[#fff] <p>今天，巫女大人将在樱花树下亲自主持祈福仪式，播散神明的光辉！</p>
+
+:sprites[/0/] :remote[] :narrator[众人] :color[#fff] <p>丰收节万岁！巫女大人万岁！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>樱花诧异地停住了脚步，她没想到，“废弃营地”会是这般景象。</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>请问……诶？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>樱花正要向黑发少女搭话，对方却忽然恭敬地躬身。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>樱花懵了，左右一瞧，营地众人都对着自己躬身迎候？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不，不是对自己——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>樱花转过身。</p>
+
+:sprites[Type100Mod/2/gradientshow] :remote[] :narrator[巫女] :color[#fff] <p>愿神明保佑祂的子民!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>红色裙摆随着主人行走，如水波般层层漾开。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>红裙白衣黑发的少女，优雅地走入营地。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她微笑柔和，眼神却坚定，整个人散发着圣洁的光辉。</p>
+
+:sprites[Type100Mod/2/] :remote[] :narrator[巫女] :color[#fff] <p>神明将恩赐我们远离怪物的侵扰，永享丰收之喜悦！</p>
+
+:sprites[Type100/0/] :remote[] :narrator[樱花] :color[#fff] <p>……！！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

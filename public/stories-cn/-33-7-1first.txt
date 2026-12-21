@@ -1,0 +1,248 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump9mod/pic_UMP9Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ump9mod/pic_UMP9Mod_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ump9mod/pic_UMP9Mod_happy.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ump9mod/pic_UMP9Mod_dislike.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G11\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/g11/pic_G11_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/g11/pic_G11.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/g11/pic_G11_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1Mod\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m4a1mod/M4A1Mod_悲伤.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/m4a1mod/pic_M4A1Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ar15mod/AR15Mod_伤心.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/images/background/2019summer_2.png\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/MachineGunBurst.m4a\", \"/audio/bgm/GF_EV4_intermission.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-sewer.png\", \"/images/background/fullwhite.png\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/metro.png\", \"/images/background/2019summer_3.png\", \"/audio/se/AVG_tele_connect.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/metro.png
+
+:audio[] /audio/bgm/GF_EV4_intermission.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……塔林市外缘，发电厂区。</p>
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>情况如何，9？</p>
+
+:sprites[UMP45Mod/0/|UMP9Mod/0/通讯框] :remote[UMP9Mod/0] :narrator[UMP9] :color[#fff] <p><span style="color: #00CCFF">嘿咻……好，我进来了。</span></p>
+
+:sprites[UMP45Mod/0/|UMP9Mod/0/通讯框] :remote[UMP9Mod/0] :narrator[UMP9] :color[#fff] <p><span style="color: #00CCFF">比想象中更顺利，地下水道没有太多阻碍。</span></p>
+
+:sprites[UMP45Mod/0/|UMP9Mod/0/通讯框] :remote[UMP9Mod/0] :narrator[UMP9] :color[#fff] <p><span style="color: #00CCFF">这样一来，我们可以避开到发电厂路上大部分的防御设施。</span></p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>那么，我们也跟上吧。416，后卫跟G11就都交给你了。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>虽然换了身新装备，但是干的还是跟以前一样的擦屁股活吗……</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>就是这样，那我先走一步啦。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>啧……喂，快醒来！</p>
+
+:sprites[G11/3/shake] :remote[] :narrator[G11] :color[#fff] <p>呼……哎，好疼！</p>
+
+:sprites[G11/3/shake] :remote[] :narrator[G11] :color[#fff] <p>搞什么，突然打人，今天不是周日吗？</p>
+
+:classes[blank] :sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>居然还睡昏头……没时间听你废话，出发了！</p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>跟随着UMP9探索出的通道，UMP45和拖带着G11的HK416也循同样路径缓缓靠近发电厂。</p>
+
+:classes[!fade-in] :sprites[UMP9Mod/0/通讯框] :remote[UMP9Mod/0] :narrator[UMP9] :color[#fff] <p><span style="color: #00CCFF">快到位置了吗？</span></p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>再往前一点就是可以连接系统的接口了。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在这时，通道尽头的方向传来了没有消音器遮掩的枪响。</p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:sprites[UMP9Mod/4/通讯框] :remote[UMP9Mod/4] :narrator[UMP9] :color[#fff] <p><span style="color: #00CCFF">……被发现了，先别过来！出口附近有无人机监视！</span></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>很快的，枪声变得越来越密集，还混杂着不少爆炸声跟震动。</p>
+
+:sprites[UMP9Mod/4/通讯框] :remote[UMP9Mod/4] :narrator[UMP9] :color[#fff] <p><span style="color: #00CCFF">哇，这下麻烦了！自动炮台、无人机、警备机器人……感觉半个城市的防卫系统都追着我来了，45姐！</span></p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>撑住别被干掉，给我30秒时间。计划变更，416和G11火力压制帮9吸引注意力，掩护我我来入侵接口瘫痪炮台！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>让9送死还不够，想要我跟G11也跟着陪葬吗？真像是你会干的事呢！</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>我很乐意看到重新载入心智后失忆的你，忘记这一切然后以后为我再死一次－－虽然那样也很有趣，不过呢，要是我们几个全在这边被干掉，可就没人帮你们复活了。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>啧，G11跟我来！</p>
+
+:sprites[UMP9Mod/3/通讯框] :remote[UMP9Mod/3] :narrator[UMP9] :color[#fff] <p><span style="color: #00CCFF">好感动，大家互帮互助才像家人嘛！哇啊啊！这几发子弹好险……！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45拆开了地下水道墙上的一块金属盖子，露出了凌乱的管线，随即将其中一条管线接入金属手臂上的接口。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>BINGO，果然能连上……不过这数量比我想象中的多。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>你确定真的能把自动炮台搞定？办不到就早点认怂，现在取消作战还来得及哦。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>别担心，考虑到你们过去的种种不靠谱纪录，我有事前买好保险。</p>
+
+:classes[blank] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>……权限已开放，数三秒一起上吧。</p>
+
+:background[] :classes[!night] /images/background/bg-ruinedcity.png
+
+:classes[fade-in !blank] :sprites[UMP9Mod/2/] :remote[] :narrator[UMP9] :color[#fff] <p>呼……打出去的子弹都被护盾给……嗯？</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>忽然间，发电厂周边的自动炮台，都像是打了个寒颤般地抽搐了两下。</p>
+
+:sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>45姐……果然说到做到呢！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>就是现在，炮台的护盾都消失了，开火！</p>
+
+:se[] /audio/se/MachineGunBurst.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>本应将子弹转移开的力场并没有发挥作用，无人机也停止了闪避动作，炮台在枪林弹雨中陆续被打穿爆炸。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[G11/0/] :remote[] :narrator[G11] :color[#fff] <p>轻轻松松，我喜欢这样的工作。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>你还好吧，UMP9？</p>
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:sprites[UMP9Mod/3/] :remote[] :narrator[UMP9] :color[#fff] <p>我没事！看起来成功了，这些自动防卫系统少了护盾之后，就跟铁血的杂兵一样好对付呢。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>因为这些东西本来就是铁血工造的产品……无人机，自动炮台，或者监视器跟警报装置都是。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>铁血工造从三战以前就开始生产这些军用设备，远比人形要生产的更早也更多。</p>
+
+:sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>你出来啦，45姐！刚才的电子战压制帮了大忙呢。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我对电子战没有太多深入的概念，但是……</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>就算有可以侵入的线路，一次黑入十几个炮台和无人机，正常来说做不到吧？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>是这样没错，而且我还不能中断对M4的监控，运算资源非常吃紧。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>不过……跟M4她们遭遇的一样，这些自动防卫系统都是使用高安全性的封闭线路，但是供电线和数据线都集成在一起，这倒是帮了大忙。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>只是一两秒的话，勉强还能让它们停止行动。而在这短暂的时间将它们全部摧毁——完成这样高效的行动，就全是你们的功劳了。</p>
+
+:sprites[UMP9Mod/3/] :remote[] :narrator[UMP9] :color[#fff] <p>这意思是，我们的战斗力真的变强了，对吧？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>嗯，毕竟钱可不是白花的。</p>
+
+:sprites[G11/0/] :remote[] :narrator[G11] :color[#fff] <p>你们都那么可靠，是不是表示我可以提早下班了？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>不可以。既然拿了工资，就不许偷懒。</p>
+
+:sprites[G11/0/] :remote[] :narrator[G11] :color[#fff] <p>唉……为什么嘛……</p>
+
+:classes[blank] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>好啦，赶紧办正事。分发炸药，我跟9去爆破发电厂，416跟G11确保下水道的退路。</p>
+
+:background[] :classes[!night] /images/background/bg-ruinedcity.png
+
+:classes[fade-in !blank] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>三、二、一……</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:se[] /audio/se/Explode.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……滴。震耳欲聋的爆破声响彻天际。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>发电厂梁柱被巧妙埋设的炸弹所摧毁，当楼顶坍塌崩落之后，厂内的变压器、天然气储存槽也被波及而接二连三地爆炸。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>蓝色的强光将昏暗的天空照得无比明亮，炫目的光景维持了几秒钟后，飞散的碎片也陆续落地。</p>
+
+:background[] :classes[!night] /images/background/bg-ruinedcity.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这时，HK416才从下水道里探出头来评估成效。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……看起来这个火力发电厂全毁了，干得真是彻底。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>这样的话，防御系统至少得瘫痪一半了吧。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>45姐！你还好吗？</p>
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>呜……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45按着额头，脚步有些不稳地靠在了墙上，UMP9见状连忙搀扶住她。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>45她出了什么事？</p>
+
+:sprites[G11/2/] :remote[] :narrator[G11] :color[#fff] <p>不知道啊……爆炸后就突然间腿软了……</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>我没事……刚才只是……突然间有大量的连接信号源出现……</p>
+
+:sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>如果要进行电子战的话，我也能帮忙的，45姐。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>不是那样，刚才……</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>有数十个，也可能有数百个信号，同时在互相链接。</p>
+
+:classes[blank] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>发电站一被破坏，这座城市反而像突然恢复了生命一般，仿佛什么东西复活了一样……</p>
+
+:background[] :classes[!night] /images/background/2019summer_3.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[M4A1Mod/3/] :remote[] :narrator[M4A1] :color[#fff] <p>这里是M4，AR小队全员，听得到吗？听得到吗！</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[AR15Mod/2/通讯框] :remote[AR15Mod/2] :narrator[AR15] :color[#fff] <p><span style="color: #00CCFF">我听……滋滋滋……到！</span></p>
+
+:sprites[AR15Mod/2/通讯框] :remote[AR15Mod/2] :narrator[AR15] :color[#fff] <p><span style="color: #00CCFF">干扰突然变强烈了……到高处……滋滋滋……说不定能－－</span></p>
+
+:sprites[M4A1Mod/3/] :remote[] :narrator[M4A1] :color[#fff] <p>到底发生了什么情况……</p>
+
+:sprites[M4A1Mod/3/] :remote[] :narrator[清澈的声音] :color[#fff] <p>我之前的判断错了，信号不仅仅只有一个，她们来了。</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>我知道，耳鸣……不对，从我心智深处来的那个怪声……越来越大……</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>总之，先到高处去，到收讯比较好的地方跟大家取回联系。</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[清澈的声音] :color[#fff] <p>你要小心。</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>嗯……我知道。</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>AR15！SOP2！还有RO635，听得见吗？</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>现在遭遇严重的通讯干扰，可能是爆破发电厂后，电磁波造成的短暂现象……大家先到车站出口处集合！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爬上了塔林车站顶楼的M4，努力地与小队成员取回通讯联系。</p>
+
+:audio[] /audio/bgm/m_avg_labyrinth.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>同时，市街远方……</p>
+
+:background[] :classes[!night] /images/background/2019summer_2.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>来了？</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>枷锁被解除了？</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>来了？</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>救世主来了吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>模糊的人影一个接一个从残砖破瓦堆中涌现。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>它们吱吱喳喳地，议论着，企盼着接下来将要发生的事。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个少女望向车站楼顶，紧盯着M4A1的身姿。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>是新的身体吗？</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>不……是破坏，是毁灭。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>不……不仅仅是这样，是能被选中的人吗？</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>我能离开这里吗？她能拯救我吗？</p>
