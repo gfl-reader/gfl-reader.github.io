@@ -106,6 +106,14 @@ const emit = defineEmits<{
 
 const story = new StoryInterpreter();
 let backgroundMusic: HTMLAudioElement | null = null;
+const playingEffects = new Set<HTMLAudioElement>();
+let disposed = false;
+function stopAllAudio() {
+  backgroundMusic?.pause();
+  backgroundMusic = null;
+  Array.from(playingEffects).forEach((player) => player.pause());
+  playingEffects.clear();
+}
 const background = ref('');
 const classes = ref<string[]>([]);
 const style = ref<string>('cover');
@@ -183,6 +191,9 @@ function updateClasses(classString: string) {
 }
 
 function updateAudio(audio: string) {
+  if (disposed) {
+    return;
+  }
   if (audio === '/audio/bgm/BGM_Pause.m4a' && backgroundMusic !== null) {
     startTime = backgroundMusic.currentTime;
   }
@@ -216,6 +227,9 @@ function updateAudio(audio: string) {
 }
 
 function playAudio(audio: string) {
+  if (disposed) {
+    return;
+  }
   const url = resolveMediaUrl(audio);
   const cached = getPreloadedAudio(url);
   // Clone so overlapping sound effects do not cut each other off; the source
@@ -223,9 +237,20 @@ function playAudio(audio: string) {
   const sePlayer = cached ? cached.cloneNode(true) as HTMLAudioElement : new Audio(url);
   sePlayer.loop = false;
   sePlayer.volume = settings.volume;
+  playingEffects.add(sePlayer);
+  const release = () => {
+    playingEffects.delete(sePlayer);
+    sePlayer.removeEventListener('ended', release);
+    sePlayer.removeEventListener('error', release);
+  };
+  sePlayer.addEventListener('ended', release, { once: true });
+  sePlayer.addEventListener('error', release, { once: true });
   try {
-    sePlayer.play();
-  } catch (_) { /* empty */ }
+    const playback = sePlayer.play();
+    playback?.catch(release);
+  } catch (_) {
+    release();
+  }
 }
 
 function updateLine(line: string, tags: Tags) {
@@ -457,12 +482,14 @@ function resetScene() {
   text.value = '';
   ended.value = false;
   options.value = [];
-  backgroundMusic?.pause();
-  backgroundMusic = null;
+  stopAllAudio();
   history.splice(0);
 }
 
 async function updateStory(chunk?: string) {
+  if (disposed) {
+    return;
+  }
   const generation = loadGeneration + 1;
   loadGeneration = generation;
   // Save where we left the previous story, unless it was deliberately marked
@@ -477,7 +504,7 @@ async function updateStory(chunk?: string) {
   // loading prop is cleared before the new chunk finishes compiling here.
   preloading.value = true;
   const s = chunk ?? await getGlobalStory();
-  if (s.trim() === '') {
+  if (disposed || s.trim() === '') {
     preloading.value = false;
     return;
   }
@@ -485,7 +512,7 @@ async function updateStory(chunk?: string) {
     viewerKey.value = `@viewer-${hashString(s)}`;
   }
   await ready;
-  if (generation !== loadGeneration) {
+  if (disposed || generation !== loadGeneration) {
     return;
   }
   preloading.value = true;
@@ -495,7 +522,7 @@ async function updateStory(chunk?: string) {
   endPanelDismissed.value = false;
   resetScene();
   await story.reload(s);
-  if (generation !== loadGeneration) {
+  if (disposed || generation !== loadGeneration) {
     return;
   }
   loadedStoryKey.value = storyKey.value;
@@ -863,6 +890,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  disposed = true;
   auto.value = false;
   cancelAuto();
   flushOnExit();
@@ -871,8 +899,7 @@ onUnmounted(() => {
   document.removeEventListener('visibilitychange', handleVisibilityChange);
   document.removeEventListener('fullscreenchange', refreshFullscreen);
   document.removeEventListener('webkitfullscreenchange', refreshFullscreen);
-  backgroundMusic?.pause();
-  backgroundMusic = null;
+  stopAllAudio();
 });
 </script>
 

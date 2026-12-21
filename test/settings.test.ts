@@ -19,7 +19,6 @@ describe('reader settings normalization', () => {
       autoDelay: 2.3,
       volume: 0.85,
       textSize: 125,
-      uiScale: 115,
       lineSpacing: 1.7,
       readingFont: 'Georgia',
       language: 'zh',
@@ -33,7 +32,6 @@ describe('reader settings normalization', () => {
       autoDelay: 2.3,
       volume: 0.85,
       textSize: 125,
-      uiScale: 115,
       lineSpacing: 1.7,
       readingFont: 'Georgia',
       language: 'zh',
@@ -51,7 +49,6 @@ describe('reader settings normalization', () => {
       landscapeLock: 1,
       language: 'fr',
       textSize: 500,
-      uiScale: 10,
       lineSpacing: 9,
       readingFont: 'Bad"font<>',
     })).toEqual({
@@ -62,7 +59,6 @@ describe('reader settings normalization', () => {
       autoDelay: 0.2,
       volume: 1,
       textSize: 180,
-      uiScale: 80,
       lineSpacing: 2.2,
       readingFont: 'Badfont',
     });
