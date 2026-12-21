@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { CheckCircleFilled, CircleOutlined } from '@vicons/material';
 
-import type { CoverCrop, ModDoll } from '../../story/covers';
+import { defaultDollPlacement, type CoverCrop, type ModDoll } from '../../story/covers';
 
 const props = defineProps<{
   kicker: string,
@@ -29,13 +29,13 @@ const variant = props.variant ?? 'main';
 
 const coverStyle = computed(() => {
   const crop = props.coverCrop;
-  if (!crop) {
-    return undefined;
-  }
+  const x = crop?.x ?? 50;
+  const y = crop?.y ?? 57;
+  const zoom = crop?.zoom ?? 1;
   return {
-    objectPosition: `${crop.x}% ${crop.y}%`,
-    transform: `scale(${crop.zoom})`,
-    transformOrigin: `${crop.x}% ${crop.y}%`,
+    objectPosition: `${x}% ${y}%`,
+    transform: `scale(${zoom})`,
+    transformOrigin: `${x}% ${y}%`,
   };
 });
 
@@ -47,11 +47,14 @@ const dollSrc = computed(() => {
   return props.coverCrop?.dollUrl ?? doll.sprites[0].url;
 });
 
-const dollStyle = computed(() => ({
-  left: `${props.coverCrop?.dollX ?? 78}%`,
-  top: `${props.coverCrop?.dollY ?? 0}%`,
-  height: `${props.coverCrop?.dollScale ?? 320}%`,
-}));
+const dollStyle = computed(() => {
+  const fallback = props.doll ? defaultDollPlacement(props.doll) : { x: 50, y: 0, scale: 400 };
+  return {
+    left: `${props.coverCrop?.dollX ?? fallback.x}%`,
+    top: `${props.coverCrop?.dollY ?? fallback.y}%`,
+    height: `${props.coverCrop?.dollScale ?? fallback.scale}%`,
+  };
+});
 </script>
 
 <template>

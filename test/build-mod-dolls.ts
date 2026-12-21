@@ -1,5 +1,7 @@
+/* eslint-disable no-bitwise */
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 
 import type { GfChaptersInfo } from '../src/types/assets';
 
@@ -15,7 +17,103 @@ const OUTPUT = 'src/data/mod-dolls.json';
 interface RawSprite { name: string; url: string }
 interface RawCharacter { name: string; sprites: RawSprite[] }
 export interface ModDollSprite { id: string; url: string }
-export interface ModDoll { character: string; sprites: ModDollSprite[] }
+export interface ModDollMetrics { width: number; height: number; bbox: number[] }
+export interface ModDoll {
+  character: string;
+  sprites: ModDollSprite[];
+  metrics?: ModDollMetrics;
+}
+
+/**
+ * Reads dimensions and the opaque content bounding box of an indexed PNG
+ * sprite (all MOD sprites are 8-bit palette PNGs), so the default cover crop
+ * can be relative to how much of the image the actual character occupies.
+ */
+function pngMetrics(file: string): ModDollMetrics | undefined {
+  try {
+    const b = fs.readFileSync(file);
+    let pos = 8;
+    let w = 0;
+    let h = 0;
+    let color = 0;
+    let bitDepth = 8;
+    let interlace = 0;
+    let trns: Buffer = Buffer.alloc(0);
+    const idat: Buffer[] = [];
+    while (pos < b.length) {
+      const len = b.readUInt32BE(pos);
+      const type = b.toString('ascii', pos + 4, pos + 8);
+      const data = b.subarray(pos + 8, pos + 8 + len);
+      if (type === 'IHDR') {
+        w = data.readUInt32BE(0);
+        h = data.readUInt32BE(4);
+        bitDepth = data[8]; // eslint-disable-line prefer-destructuring
+        color = data[9]; // eslint-disable-line prefer-destructuring
+        interlace = data[12]; // eslint-disable-line prefer-destructuring
+      } else if (type === 'tRNS') {
+        trns = data;
+      } else if (type === 'IDAT') {
+        idat.push(data);
+      }
+      pos += 12 + len;
+    }
+    if (color !== 3 || bitDepth !== 8 || interlace !== 0) {
+      return { width: w, height: h, bbox: [0, 0, w, h] };
+    }
+    const raw = zlib.inflateSync(Buffer.concat(idat));
+    const stride = w + 1;
+    let prev = Buffer.alloc(w);
+    let x0 = w;
+    let y0 = h;
+    let x1 = 0;
+    let y1 = 0;
+    let any = false;
+    for (let y = 0; y < h; y += 1) {
+      const filter = raw[y * stride];
+      const row = Buffer.from(raw.subarray(y * stride + 1, (y + 1) * stride));
+      for (let x = 0; x < w; x += 1) {
+        const a = x > 0 ? row[x - 1] : 0;
+        const up = prev[x];
+        const c = x > 0 ? prev[x - 1] : 0;
+        let v = row[x];
+        if (filter === 1) {
+          v = (v + a) & 255;
+        } else if (filter === 2) {
+          v = (v + up) & 255;
+        } else if (filter === 3) {
+          v = (v + Math.floor((a + up) / 2)) & 255;
+        } else if (filter === 4) {
+          const p = a + up - c;
+          const pa = Math.abs(p - a);
+          const pb = Math.abs(p - up);
+          const pc = Math.abs(p - c);
+          let pred = c;
+          if (pa <= pb && pa <= pc) {
+            pred = a;
+          } else if (pb <= pc) {
+            pred = up;
+          }
+          v = (v + pred) & 255;
+        }
+        row[x] = v;
+        const alpha = v < trns.length ? trns[v] : 255;
+        if (alpha > 16) {
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          if (y > y1) y1 = y;
+          any = true;
+        }
+      }
+      prev = row;
+    }
+    return any
+      ? { width: w, height: h, bbox: [x0, y0, x1 + 1, y1 + 1] }
+      : { width: w, height: h, bbox: [0, 0, w, h] };
+  } catch {
+    return undefined;
+  }
+}
 
 const chapters = JSON.parse(
   fs.readFileSync(path.join(STORIES_DIR, 'chapters.json'), 'utf-8'),
@@ -162,7 +260,8 @@ chapters.upgrading.forEach((chapter) => {
     const bBase = /pic_/i.test(b.url) ? 0 : 1;
     return aBase - bBase;
   });
-  result[chapter.name] = { character: chosen.character.name, sprites };
+  const metrics = sprites[0] ? pngMetrics(path.join('public', sprites[0].url)) : undefined;
+  result[chapter.name] = { character: chosen.character.name, sprites, metrics };
 });
 
 fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });

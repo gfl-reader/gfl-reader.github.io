@@ -7,7 +7,8 @@ import { ContentCopyFilled, DeleteFilled, DownloadFilled } from '@vicons/materia
 import type { Chapter, ChapterType } from '../../types/assets';
 import { CHAPTER_TYPE_ORDER, navigation } from '../../story/navigation';
 import {
-  coverForChapter, hasPromotionalCover, modDollForChapter, promotionalCoverForChapter,
+  coverForChapter, defaultDollPlacement, hasPromotionalCover,
+  modDollForChapter, promotionalCoverForChapter,
   savedCoverChoices, savedCoverCrops,
   type CoverCrop, type ModDoll,
 } from '../../story/covers';
@@ -134,7 +135,7 @@ function candidateList(chapter: Chapter): Candidate[] {
 }
 
 function getCrop(name: string): CoverCrop {
-  return crops[name] ?? { x: 50, y: 50, zoom: 1 };
+  return crops[name] ?? { x: 50, y: 57, zoom: 1 };
 }
 
 function setCrop(name: string, field: keyof CoverCrop, value: number | string | boolean) {
@@ -158,20 +159,32 @@ function dollFor(chapter: Chapter): ModDoll | undefined {
   return modDollForChapter(chapter);
 }
 
+function dollPlacement(chapter: Chapter) {
+  const doll = dollFor(chapter)!;
+  const crop = getCrop(chapter.name);
+  const fallback = defaultDollPlacement(doll);
+  return {
+    url: crop.dollUrl ?? doll.sprites[0].url,
+    x: crop.dollX ?? fallback.x,
+    y: crop.dollY ?? fallback.y,
+    scale: crop.dollScale ?? fallback.scale,
+  };
+}
+
 function dollSrc(chapter: Chapter): string | undefined {
   const doll = dollFor(chapter);
   if (!doll || doll.sprites.length === 0 || getCrop(chapter.name).dollHidden) {
     return undefined;
   }
-  return getCrop(chapter.name).dollUrl ?? doll.sprites[0].url;
+  return dollPlacement(chapter).url;
 }
 
 function dollStyle(chapter: Chapter) {
-  const crop = getCrop(chapter.name);
+  const placement = dollPlacement(chapter);
   return {
-    left: `${crop.dollX ?? 78}%`,
-    top: `${crop.dollY ?? 0}%`,
-    height: `${crop.dollScale ?? 320}%`,
+    left: `${placement.x}%`,
+    top: `${placement.y}%`,
+    height: `${placement.scale}%`,
   };
 }
 
@@ -184,11 +197,22 @@ function startDollDrag(event: PointerEvent, chapter: Chapter) {
     return;
   }
   const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+  const placement = dollPlacement(chapter);
+  const startClientX = event.clientX;
+  const startClientY = event.clientY;
   const move = (ev: PointerEvent) => {
-    const x = Math.min(100, Math.max(0, ((ev.clientX - rect.left) / rect.width) * 100));
-    const y = Math.min(100, Math.max(-400, ((ev.clientY - rect.top) / rect.height) * 100));
+    // Move relative to the grab point, keeping the doll under the pointer
+    // instead of snapping its top-left corner to the pointer coordinates.
+    const dx = ((ev.clientX - startClientX) / rect.width) * 100;
+    const dy = ((ev.clientY - startClientY) / rect.height) * 100;
+    const x = Math.min(100, Math.max(0, placement.x + dx));
+    const y = Math.min(100, Math.max(-900, placement.y + dy));
     const current = getCrop(chapter.name);
-    crops[chapter.name] = { ...current, dollX: Math.round(x), dollY: Math.round(y) };
+    crops[chapter.name] = {
+      ...current,
+      dollX: Math.round(x * 10) / 10,
+      dollY: Math.round(y * 10) / 10,
+    };
   };
   const up = () => {
     window.removeEventListener('pointermove', move);
@@ -346,27 +370,28 @@ function download() {
               <label>
                 Doll X
                 <input type="range" min="0" max="100"
-                  :value="getCrop(row.chapter.name).dollX ?? 78"
+                  :value="dollPlacement(row.chapter).x"
                   @input="onRange(row.chapter.name, 'dollX', $event)" />
-                <span>{{ Math.round(getCrop(row.chapter.name).dollX ?? 78) }}</span>
+                <span>{{ Math.round(dollPlacement(row.chapter).x) }}</span>
               </label>
               <label>
                 Doll Y
-                <input type="range" min="-400" max="100"
-                  :value="getCrop(row.chapter.name).dollY ?? 0"
+                <input type="range" min="-900" max="100"
+                  :value="dollPlacement(row.chapter).y"
                   @input="onRange(row.chapter.name, 'dollY', $event)" />
                 <span class="doll-y-value">
-                  {{ Math.round(getCrop(row.chapter.name).dollY ?? 0) }}%
+                  {{ Math.round(dollPlacement(row.chapter).y) }}%
                   <button class="doll-y-reset" title="Reset vertical position"
-                    @click="setCrop(row.chapter.name, 'dollY', 0)">Top</button>
+                    @click="setCrop(row.chapter.name, 'dollY',
+                                    defaultDollPlacement(dollFor(row.chapter)!).y)">Auto</button>
                 </span>
               </label>
               <label>
                 Doll zoom
-                <input type="range" min="100" max="600" step="10"
-                  :value="getCrop(row.chapter.name).dollScale ?? 320"
+                <input type="range" min="100" max="900" step="5"
+                  :value="dollPlacement(row.chapter).scale"
                   @input="onRange(row.chapter.name, 'dollScale', $event)" />
-                <span>{{ Math.round(getCrop(row.chapter.name).dollScale ?? 320) }}%</span>
+                <span>{{ Math.round(dollPlacement(row.chapter).scale) }}%</span>
               </label>
               </template>
             </template>
