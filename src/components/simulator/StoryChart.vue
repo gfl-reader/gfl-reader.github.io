@@ -7,7 +7,7 @@ import {
 } from '@vue-flow/core';
 import { MiniMap } from '@vue-flow/minimap';
 import {
-  ref, onMounted, watch,
+  ref, nextTick, onMounted, watch,
 } from 'vue';
 
 import '@vue-flow/core/dist/style.css';
@@ -27,6 +27,7 @@ const chapterPresets: GfChaptersInfo = jsonChapterPresets;
 
 const props = defineProps<{
   epName: string;
+  focusKey?: string;
 }>();
 const emit = defineEmits<{
   'update:value': [value: string],
@@ -50,7 +51,7 @@ function readStatus(key: string): NodeData['status'] {
 const nodes = ref<Node<NodeData>[]>([]);
 const edges = ref<Edge[]>([]);
 const {
-  addEdges, updateNodeInternals,
+  addEdges, updateNodeInternals, fitView,
   onConnect, onNodeClick, toObject,
 } = useVueFlow();
 onConnect((params) => {
@@ -169,6 +170,18 @@ function updateChart(chapter: string) {
   edges.value = layoutResult.edges;
   const handle = setInterval(updateNodeInternals, 100);
   setTimeout(() => clearInterval(handle), 1000);
+  nextTick(() => {
+    setTimeout(async () => {
+      const focus = props.focusKey;
+      if (focus && nodes.value.some((node) => node.id === focus)) {
+        await fitView({
+          nodes: [focus], padding: 0.55, maxZoom: 1.35, duration: 300,
+        });
+      } else {
+        await fitView({ padding: 0.12, duration: 300 });
+      }
+    }, 120);
+  });
 }
 
 onMounted(() => {
@@ -195,7 +208,6 @@ window.exportChart = () => {
       :connection-mode="ConnectionMode.Strict"
       :connection-line-type="ConnectionLineType.SimpleBezier"
       :nodes-draggable="false"
-      fit-view-on-init
     >
       <template #node-story="specialNodeProps">
         <story-node v-bind="specialNodeProps" />

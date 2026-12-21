@@ -260,11 +260,13 @@ function renderLabel(option: StoryMenuOption) {
 }
 
 const chapterEp = ref('');
+const chartFocusKey = ref('');
 const chartSelected = ref('');
 const showSearch = ref(false);
 
-function openMap(ep: string) {
+function openMap(ep: string, focusKey = props.value) {
   chapterEp.value = ep;
+  chartFocusKey.value = focusKey ? navigation.storyStartKey(focusKey) : '';
   showMap.value = true;
 }
 defineExpose({ openMap });
@@ -311,8 +313,7 @@ function selectItem(v: string) {
   }
   if (v.startsWith('map|')) {
     const chapter = v.split('|')[1];
-    showMap.value = true;
-    chapterEp.value = chapter;
+    openMap(chapter);
     return;
   }
   showSearch.value = false;
@@ -406,7 +407,8 @@ async function search() {
     <template #header>
       <span>Storyline Connections</span>
     </template>
-    <story-chart :ep-name="chapterEp" v-model:value="chartSelected" />
+      <story-chart v-if="showMap" :ep-name="chapterEp" :focus-key="chartFocusKey"
+        v-model:value="chartSelected" />
   </n-modal>
   <n-menu ref="menu" :options="data" :value="selectedKey" @update-value="selectItem"
     :accordion="filter === '' || expandedKeys === undefined"

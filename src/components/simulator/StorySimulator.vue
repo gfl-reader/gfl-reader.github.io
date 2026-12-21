@@ -212,11 +212,11 @@ function onStoryLoaded() {
   resumeAtBranchEnd.value = false;
 }
 
-function openMapForEp(ep: string) {
+function openMapForEp(ep: string, focusKey = '') {
   if (ep === '') {
     return;
   }
-  storyList.value?.openMap(ep);
+  storyList.value?.openMap(ep, focusKey || value.value);
 }
 
 function openMap() {
