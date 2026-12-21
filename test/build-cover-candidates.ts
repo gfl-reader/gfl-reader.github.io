@@ -41,6 +41,11 @@ function isCg(url: string): boolean {
   return /(^|[^a-z])cg([^a-z]|$)/i.test(name) || /\/cg\//i.test(url);
 }
 
+function isGeneric(url: string): boolean {
+  const name = url.substring(url.lastIndexOf('/') + 1).toLowerCase();
+  return name === 'black.png' || name === 'white.png' || name === 'transparent.png';
+}
+
 const output: Record<string, { url: string; count: number; cg: boolean }[]> = {};
 
 Object.values(chapters).flat().forEach((chapter) => {
@@ -61,6 +66,7 @@ Object.values(chapters).flat().forEach((chapter) => {
     return;
   }
   output[chapter.name] = [...counts.entries()]
+    .filter(([url]) => !isGeneric(url))
     .map(([url, count]) => ({ url, count, cg: isCg(url) }))
     .sort((a, b) => (Number(b.cg) - Number(a.cg)) || (b.count - a.count))
     .slice(0, MAX_CANDIDATES_PER_CHAPTER);

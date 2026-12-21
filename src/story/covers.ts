@@ -3,6 +3,7 @@ import type { Chapter } from '../types/assets';
 import jsonIopCovers from '../data/iop-covers.json';
 import jsonCoverCrops from '../data/cover-crops.json';
 import jsonCoverChoices from '../data/cover-choices.json';
+import jsonCoverCandidates from '../data/chapter-cover-candidates.json';
 
 export interface CoverCrop {
   /** Horizontal object position, 0-100. */
@@ -16,6 +17,7 @@ export interface CoverCrop {
 const iopCovers = jsonIopCovers as Record<string, string>;
 export const savedCoverCrops = jsonCoverCrops as Record<string, CoverCrop>;
 export const savedCoverChoices = jsonCoverChoices as Record<string, string>;
+const coverCandidates = jsonCoverCandidates as Record<string, { url: string }[]>;
 
 interface CoverDraft {
   choices?: Record<string, string>;
@@ -56,10 +58,14 @@ const generatedCovers = readGeneratedCovers();
  * otherwise the first background used by the chapter's stories.
  */
 export function coverForChapter(chapter: Chapter): string | undefined {
-  return auditDraft.choices?.[chapter.name]
+  const chosen = auditDraft.choices?.[chapter.name]
     ?? savedCoverChoices[chapter.name]
-    ?? iopCovers[chapter.name]
-    ?? generatedCovers[chapter.name];
+    ?? iopCovers[chapter.name];
+  if (chosen) {
+    return chosen;
+  }
+  const candidates = coverCandidates[chapter.name];
+  return candidates && candidates.length > 0 ? candidates[0].url : generatedCovers[chapter.name];
 }
 
 export function coverForChapters(chapters: Chapter[]): string | undefined {

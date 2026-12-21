@@ -17,7 +17,7 @@ import {
 import { loadSettings, settings } from '../../story/settings';
 import { getPreloadedAudio } from '../../story/audio';
 import {
-  flushProgress, getStoryProgress, loadProgress,
+  flushProgress, getStoryProgress, loadProgress, progress,
   recordStoryState, setLastStory,
   type StoryProgress, type StorySnapshot,
 } from '../../story/progress';
@@ -365,7 +365,9 @@ function resetScene() {
 async function updateStory(chunk?: string) {
   const generation = loadGeneration + 1;
   loadGeneration = generation;
-  if (loadedStoryKey.value !== '') {
+  // Save where we left the previous story, unless it was deliberately marked
+  // unread while jumping backwards (the record is gone in that case).
+  if (loadedStoryKey.value !== '' && progress.stories[loadedStoryKey.value] !== undefined) {
     saveProgressNow();
     flushProgress();
   }
