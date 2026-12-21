@@ -24,6 +24,7 @@ import StoryCard from './StoryCard.vue';
 import type { StorySection } from './chapterLabels';
 import skinCoverData from '../../data/skin-covers.json';
 import { exportBackupData, importBackupData } from '../../story/backup';
+import { offlineChapters, preloadChapter } from '../../story/offline';
 
 const props = defineProps<{
   activeTab: StorySection,
@@ -250,6 +251,19 @@ function chapterBadge(chapter: Chapter) {
   return resumeKey.value && navigation.chapterKeys(chapter).includes(resumeKey.value)
     ? 'Last read'
     : undefined;
+}
+function offlineSlot(chapter: Chapter) {
+  return `${activeTab.value}:${chapter.name}`;
+}
+function offlineStatus(chapter: Chapter) {
+  return offlineChapters[offlineSlot(chapter)]?.status;
+}
+function offlineProgress(chapter: Chapter) {
+  const state = offlineChapters[offlineSlot(chapter)];
+  return state ? `${state.done}/${state.total}` : undefined;
+}
+function toggleOffline(chapter: Chapter) {
+  preloadChapter(offlineSlot(chapter), chapter, navigation.chapterKeys(chapter));
 }
 
 function coverOfChapters(chapters: Chapter[]) {
@@ -576,7 +590,11 @@ function resume() {
           :read-count="statsFor(navigation.chapterKeys(chapter)).read"
           :total="statsFor(navigation.chapterKeys(chapter)).total"
           :read="allRead(navigation.chapterKeys(chapter))"
+          show-offline
+          :offline-status="offlineStatus(chapter)"
+          :offline-progress="offlineProgress(chapter)"
           @open="openChapter(chapter)"
+          @toggle-offline="toggleOffline(chapter)"
           @toggle-read="toggleRead(navigation.chapterKeys(chapter))">
         </story-card>
       </div>
