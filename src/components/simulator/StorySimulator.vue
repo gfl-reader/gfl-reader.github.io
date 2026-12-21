@@ -99,9 +99,9 @@ function detectCommonFonts() {
   });
   const found = new Set(fontOptions.value);
   COMMON_READING_FONTS.forEach((family) => {
-    const available = baseline.some((width, index) => {
+    const available = baseline.some((baselineWidth, index) => {
       probe.font = `72px "${family}", ${['monospace', 'serif', 'sans-serif'][index]}`;
-      return probe.measureText(sample).width !== width;
+      return probe.measureText(sample).width !== baselineWidth;
     });
     if (available) {
       found.add(family);
