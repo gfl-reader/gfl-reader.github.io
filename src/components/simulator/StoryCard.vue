@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import { CheckCircleFilled, CircleOutlined } from '@vicons/material';
 
 import {
-  backgroundDefaultCrop, defaultDollPlacement, dollFaceAnchorX,
+  backgroundDefaultCrop, defaultDollPlacement, dollFaceAnchorX, skinArtStyle,
   type CoverCrop, type ModDoll,
 } from '../../story/covers';
 
@@ -68,6 +68,10 @@ const dollStyle = computed(() => {
     transform: `translateX(-${Math.round(offsetX * 1000) / 10}%)`,
   };
 });
+
+// Skin Stories bust: scale from the detected face width and anchor the face
+// at the same line/height on every skin card.
+const artStyle = computed(() => skinArtStyle(props.art));
 </script>
 
 <template>
@@ -76,7 +80,7 @@ const dollStyle = computed(() => {
       <img v-if="cover" class="card-image" :src="cover" :style="coverStyle"
         loading="lazy" alt="" />
       <div class="card-shade"></div>
-      <img v-if="art" class="card-art" :src="art" alt="" loading="lazy" />
+      <img v-if="art" class="card-art" :src="art" :style="artStyle" alt="" loading="lazy" />
       <img v-if="dollSrc" class="card-doll" :src="dollSrc" :style="dollStyle" alt="" />
       <div class="card-content">
         <span v-if="badge" class="card-badge">{{ badge }}</span>
@@ -195,6 +199,8 @@ const dollStyle = computed(() => {
 }
 .variant-skin .card-inner {
   background: radial-gradient(circle at 78% 30%, #3a2c1b 0%, #19150f 45%, #121216 100%);
+  /* cqw units used by .card-art are relative to this card's width. */
+  container-type: inline-size;
 }
 .variant-skin .card-shade {
   z-index: 1;

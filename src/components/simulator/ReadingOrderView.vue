@@ -651,11 +651,12 @@ function resume() {
   border: 1px solid #ffffff2a;
   padding: 0.35em 0.65em;
   font-size: 0.76em;
+  font-family: inherit;
+  line-height: normal;
   cursor: pointer;
 }
 .home-store-link {
-  display: inline-flex;
-  align-items: center;
+  display: block;
   text-decoration: none;
 }
 .home-store-label {
