@@ -14,7 +14,7 @@ import {
 import jiebaUrl from '@/../node_modules/jieba-wasm/pkg/web/jieba_rs_wasm_bg.wasm?url';
 
 import {
-  type Chapter, type ChapterType, type GfChaptersInfo,
+  type Chapter, type ChapterType,
 } from '../../types/assets';
 import { MAPPED_CHAPTERS } from './edges';
 import StoryChart from './StoryChart.vue';

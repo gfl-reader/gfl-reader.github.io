@@ -22,5 +22,6 @@ module.exports = {
   ignorePatterns: [
     'vite.config.ts',
     '.eslintrc.cjs',
+    'public/sw.js',
   ],
 };

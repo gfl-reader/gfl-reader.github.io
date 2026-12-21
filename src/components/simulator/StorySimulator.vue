@@ -30,6 +30,7 @@ const loading = ref(false);
 const showHome = ref(true);
 const loadedLanguage = ref<'en' | 'zh'>(settings.language);
 const resumePromptAllowed = ref(true);
+const value = ref('');
 const storyBase = computed(() => (
   settings.language === 'zh' ? '/stories-cn/' : STORY_PATH_PREFIX
 ));
@@ -78,7 +79,6 @@ async function switchStory(path: string) {
 
 const showMenu = ref(false);
 
-const value = ref('');
 const menu = ref<MenuInst>();
 const storyList = ref<InstanceType<typeof StoryList>>();
 watch(() => value.value, (file) => {
