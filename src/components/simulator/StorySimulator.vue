@@ -50,27 +50,6 @@ const volumePercent = computed({
   set: (value: number) => { settings.volume = Math.min(1, Math.max(0, value / 100)); },
 });
 const width = ref(window.innerWidth);
-const viewportHeight = ref(window.innerHeight);
-const textboxHeight = computed({
-  get: () => settings.textHeight ?? (
-    width.value < 700
-      ? Math.round(Math.min(Math.max(viewportHeight.value * 0.12, 88), 130))
-      : Math.round(Math.min(Math.max(viewportHeight.value * 0.15, 112), 180))
-  ),
-  set: (value: number) => {
-    const max = Math.max(viewportHeight.value * 0.7, 120);
-    settings.textHeight = Math.round(Math.min(Math.max(value, 72), max));
-  },
-});
-const textboxHeightMax = computed(() => Math.max(120, Math.round(viewportHeight.value * 0.7)));
-const textboxWidth = computed({
-  get: () => settings.textWidth ?? Math.min(Math.max(width.value - 32, 280), 1024),
-  set: (value: number) => {
-    const max = Math.max(width.value - 16, 280);
-    settings.textWidth = Math.round(Math.min(Math.max(value, 280), max));
-  },
-});
-const textboxWidthMax = computed(() => Math.max(width.value - 16, 280));
 const COMMON_READING_FONTS = [
   'Georgia', 'Cambria', 'Palatino Linotype', 'Book Antiqua', 'Garamond',
   'Times New Roman', 'Segoe UI', 'Arial', 'Verdana', 'Tahoma',
@@ -133,8 +112,6 @@ function resetAppearance() {
   settings.textSize = 100;
   settings.lineSpacing = 1.4;
   settings.readingFont = '';
-  settings.textHeight = null;
-  settings.textWidth = null;
 }
 const value = ref('');
 const pendingReset = ref<string[]>([]);
@@ -797,9 +774,6 @@ onMounted(() => {
   window.addEventListener('resize', () => {
     width.value = window.innerWidth;
   });
-  window.addEventListener('resize', () => {
-    viewportHeight.value = window.innerHeight;
-  });
 });
 
 const showText = ref(false);
@@ -876,18 +850,6 @@ async function importBackup(event: Event) {
                 {{ font }}
               </option>
             </select>
-          </div>
-          <div class="drawer-setting">
-            <span>Textbox height</span>
-            <input type="range" min="72" :max="textboxHeightMax" step="1"
-              v-model.number="textboxHeight" />
-            <span class="drawer-setting-value">{{ textboxHeight }}px</span>
-          </div>
-          <div class="drawer-setting">
-            <span>Textbox width</span>
-            <input type="range" min="280" :max="textboxWidthMax" step="1"
-              v-model.number="textboxWidth" />
-            <span class="drawer-setting-value">{{ textboxWidth }}px</span>
           </div>
           <button class="drawer-reset-appearance" @click="resetAppearance">
             Reset reading &amp; display

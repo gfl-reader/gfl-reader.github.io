@@ -53,8 +53,8 @@ describe('reader settings normalization', () => {
       readingFont: 'Bad"font<>',
     })).toEqual({
       ...DEFAULT_SETTINGS,
-      textHeight: 72,
-      textWidth: 280,
+      textHeight: 36,
+      textWidth: 180,
       textSpeed: 500,
       autoDelay: 0.2,
       volume: 1,
