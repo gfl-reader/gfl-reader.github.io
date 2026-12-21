@@ -24,13 +24,17 @@ const chapters = JSON.parse(fs.readFileSync(chaptersPath, 'utf-8')) as GfChapter
 function backgroundsOf(content: string): string[] {
   const result: string[] = [];
   content.split('\n').forEach((raw) => {
-    const line = raw.trim();
-    if (line.startsWith(':background[')) {
-      const tokens = line.split(/\s+/);
-      const url = tokens[tokens.length - 1].replace(/\\/g, '');
-      if (url.startsWith('/') || url.startsWith('http')) {
-        result.push(url);
-      }
+    let line = raw.trim();
+    if (!line.startsWith(':background[')) {
+      return;
+    }
+    // Background file names may contain spaces; drop directive markers only.
+    while (/^:\w+\[[^\]]*\]\s*/.test(line)) {
+      line = line.replace(/^:\w+\[[^\]]*\]\s*/, '');
+    }
+    const url = line.replace(/\\/g, '').trim();
+    if (url.startsWith('/') || url.startsWith('http')) {
+      result.push(url);
     }
   });
   return result;
