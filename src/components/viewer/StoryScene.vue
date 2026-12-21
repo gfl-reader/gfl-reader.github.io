@@ -673,5 +673,17 @@ watch(() => props.history, (history) => {
     transform-origin: top left;
     overflow: hidden;
   }
+  /* The global #app/.story-background rule uses 100vh, which still resolves
+   * against the portrait viewport inside the rotated app and makes the scene
+   * taller than its landscape box. Pin the reader to the rotated box instead. */
+  html.force-landscape #app > .n-config-provider {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+  html.force-landscape .story-background {
+    width: 100%;
+    height: 100%;
+  }
 }
 </style>
