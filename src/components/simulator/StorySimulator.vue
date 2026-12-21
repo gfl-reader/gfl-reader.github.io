@@ -22,7 +22,7 @@ import {
 } from '../../types/assets';
 import { navigation } from '../../story/navigation';
 import {
-  clearStoryProgress, isStoryRead, loadProgress, progress, setStoriesRead,
+  isStoryRead, loadProgress, progress, setStoriesRead,
 } from '../../story/progress';
 import { exportBackupData, importBackupData } from '../../story/backup';
 import { loadSettings, settings } from '../../story/settings';
@@ -125,7 +125,8 @@ function openStory(key: string) {
   resumePromptAllowed.value = false;
   showHome.value = false;
   if (isStoryRead(key)) {
-    clearStoryProgress(key);
+    const current = navigation.getEntry(key);
+    setStoriesRead(current ? navigation.chapterKeys(current.chapter) : [key], false);
   }
   if (value.value === key) {
     switchStory(`${storyBase.value}${key}`);
@@ -304,7 +305,7 @@ async function importBackup(event: Event) {
           <button class="drawer-home" @click="goHome">Home / Reading order</button>
           <div class="drawer-setting">
             <span>Text speed</span>
-            <input type="range" min="50" max="300" step="10" v-model.number="settings.textSpeed" />
+            <input type="range" min="50" max="500" step="10" v-model.number="settings.textSpeed" />
             <span class="drawer-setting-value">{{ settings.textSpeed }}%</span>
           </div>
           <div class="drawer-setting">

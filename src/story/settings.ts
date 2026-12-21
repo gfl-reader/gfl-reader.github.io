@@ -9,6 +9,8 @@ export type StoryLanguage = 'en' | 'zh';
 export interface ViewerSettings {
   /** Explicit text box height in pixels; null means the responsive default. */
   textHeight: number | null;
+  /** Explicit dialog width in pixels; null means the responsive default. */
+  textWidth: number | null;
   textboxHidden: boolean;
   /** Force a landscape layout on phones, for browsers without orientation lock. */
   landscapeLock: boolean;
@@ -22,6 +24,7 @@ export interface ViewerSettings {
 
 export const settings = reactive<ViewerSettings>({
   textHeight: null,
+  textWidth: null,
   textboxHidden: false,
   landscapeLock: false,
   textSpeed: 100,
@@ -61,7 +64,7 @@ export async function loadSettings() {
   if (settings.language !== 'en' && settings.language !== 'zh') {
     settings.language = 'en';
   }
-  if (!(settings.textSpeed >= 50 && settings.textSpeed <= 300)) {
+  if (!(settings.textSpeed >= 50 && settings.textSpeed <= 500)) {
     settings.textSpeed = 100;
   }
   loaded = true;

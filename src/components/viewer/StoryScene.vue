@@ -31,6 +31,7 @@ const props = defineProps<{
   remote: Set<string>,
   textHtml: string,
   textHeight?: string,
+  textWidth?: number | null,
   popCharAnimationInterval?: number,
 
   loading?: boolean,
@@ -56,6 +57,8 @@ const emit = defineEmits<{
   (event: 'animation-finished'): void,
   (event: 'update:textHeight', value: number): void,
   (event: 'reset:textHeight'): void,
+  (event: 'update:textWidth', value: number): void,
+  (event: 'reset:textWidth'): void,
 }>();
 watch(() => textAnimating.value, (animating) => {
   if (!animating) {
@@ -139,6 +142,59 @@ function endResize(event: PointerEvent) {
   (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
 }
 
+const resizingWidth = ref(false);
+let widthStartX = 0;
+let widthStart = 0;
+function startWidthResize(event: PointerEvent) {
+  const dialog = textBox.value?.closest('.dialog') as HTMLElement | null;
+  if (!props.resizable || !dialog) {
+    return;
+  }
+  resizingWidth.value = true;
+  widthStartX = event.clientX;
+  widthStart = dialog.clientWidth;
+  (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+  event.preventDefault();
+}
+function moveWidthResize(event: PointerEvent) {
+  if (!resizingWidth.value) {
+    return;
+  }
+  const nextWidth = Math.min(
+    window.innerWidth - 16,
+    Math.max(280, widthStart + (event.clientX - widthStartX) * 2),
+  );
+  emit('update:textWidth', Math.round(nextWidth));
+}
+function endWidthResize(event: PointerEvent) {
+  if (!resizingWidth.value) {
+    return;
+  }
+  resizingWidth.value = false;
+  (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
+}
+
+const autoFitHeight = ref<number | null>(null);
+function fitTextHeight() {
+  const element = textBox.value;
+  if (!element || props.history) {
+    return;
+  }
+  if (element.scrollHeight > element.clientHeight + 1) {
+    autoFitHeight.value = Math.min(element.scrollHeight, Math.round(window.innerHeight * 0.75));
+  }
+}
+watch(() => props.textHtml, async () => {
+  autoFitHeight.value = null;
+  await nextTick();
+  fitTextHeight();
+});
+watch(textAnimating, (animating) => {
+  if (!animating) {
+    nextTick(fitTextHeight);
+  }
+});
+
 onMounted(() => {
   document.addEventListener('keypress', (e) => {
     if (props.options.length > 0) {
@@ -198,17 +254,27 @@ watch(() => props.history, (history) => {
         >
         </button>
       </div>
-      <div class="dialog" v-show="!hideText || history">
+      <div class="dialog" v-show="!hideText || history"
+        :style="{
+          width: textWidth ? `${textWidth}px` : undefined,
+          maxWidth: textWidth ? 'none' : undefined,
+        }">
         <div v-if="resizable && !history" class="resize-handle"
           @pointerdown="startResize" @pointermove="moveResize"
           @pointerup="endResize" @pointercancel="endResize"
           @dblclick="emit('reset:textHeight')">
         </div>
+        <div v-if="resizable && !history" class="resize-handle-side"
+          title="Drag to resize width" @pointerdown="startWidthResize"
+          @pointermove="moveWidthResize" @pointerup="endWidthResize"
+          @pointercancel="endWidthResize">
+        </div>
         <div class="narrator-box">
           <div class="narrator" v-html="history ? '' : narratorHtml"></div>
           <div class="narrator-corner"></div>
         </div>
-        <div ref="textBox" class="text" :class="{ resizing }" :style="{ height: textHeight }">
+        <div ref="textBox" class="text" :class="{ resizing }"
+          :style="{ height: autoFitHeight ? `${autoFitHeight}px` : textHeight }">
           <animated-text ref="animatedText" v-show="!history"
             :html="textHtml" :duration-ms="popCharAnimationInterval"
             v-model:animating="textAnimating">
@@ -439,6 +505,31 @@ watch(() => props.history, (history) => {
 }
 .dialog .resize-handle:hover::after,
 .dialog .resize-handle:active::after {
+  background: #fff9;
+}
+.dialog .resize-handle-side {
+  position: absolute;
+  top: 16px;
+  bottom: 0;
+  right: 0;
+  width: 14px;
+  z-index: 2;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.dialog .resize-handle-side::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 3px;
+  height: 36px;
+  margin-top: -18px;
+  border-radius: 2px;
+  background: #fff3;
+}
+.dialog .resize-handle-side:hover::after,
+.dialog .resize-handle-side:active::after {
   background: #fff9;
 }
 .dialog .text p {
