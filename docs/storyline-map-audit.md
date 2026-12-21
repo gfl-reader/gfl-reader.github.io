@@ -130,11 +130,10 @@ is referenced twice.
   `3 - Like a Scorching Wind` → `Like a Scorching Wind`, `3-α1 Waltz in A
   minor` → `Waltz in A minor`, `1 Train Timetable` → `Train Timetable`).
 - The English interpreter snapshot still has raw/`???` names for the final
-  chapters. The Chinese mirror catalog supplied 30 real titles: 10 for
-  EP. 15.8 and 20 for EP. 15.9, translated above in `MIRROR_TITLES` (MTL).
-  EP. 15.7 already had good English names. The five extra EP. 15.9 story files
-  absent from the Chinese mirror (`-77-a-36/38/40/42/50`) keep their cleaned
-  fallback names. No story prose or unavailable scripts were fabricated.
+  chapters. The Chinese mirror supplied real titles for EP. 15.8 and EP. 15.9;
+  EP. 15.7 already had English titles. The follow-up title pass below replaces
+  every remaining raw/fallback/developer label with a curated title. No story
+  prose or unavailable scripts were fabricated.
 
 ## Connectivity evidence and rework
 
@@ -191,16 +190,18 @@ parts, not gameplay edges. Evidence used for edges:
 
 ### Generated maps
 
-All 274 generated maps now contain exactly one connected tree per multi-node
-chapter: linear lanes derived from interpreter episodes plus 127 cross-flow
-reading-order bridges (`N` nodes → `N-1` edges). This removes isolated lanes;
-it does not invent branch splits that the interpreter does not encode. The
-hand-authored Isomer/Singularity/CT/etc. maps remain the detailed gameplay-flow
-references.
+Generated maps are collections of evidence-backed lanes rather than one forced chain.
+The current pass totals **275 generated maps** (plus 5 hand-authored), 190
+multi-node and 85 single-node generated chapters, **3,062 generated edges** and
+**405 lane roots**. A lane is an interpreter episode, consecutive episodes
+joined under the interpreter snapshot's ordering, or an explicit
+evidence-backed grouping. Distinct modes and perspectives stay separate; the
+follow-up section below has the full audit. The hand-authored
+Isomer/Singularity/CT/etc. maps remain the detailed gameplay-flow references.
 
 ## Missing files / EP. 15.6 numbering
 
-- Current catalog references 4,433 files and every one exists in
+- Current catalog references 4,422 files and every one exists in
   `public/stories`; there are no duplicate references.
 - EP. 15.6's catalog has only the even narrative files `-74-a-0, -2, ... -38`
   (20 main-story nodes; the local odd files are absent). That is why the
@@ -209,3 +210,178 @@ references.
   in another deployment, while the gfstory-o3o GET returned only the SPA HTML
   placeholder. They were not fabricated or added. Stripping the leading stage
   numbering makes the visible title gap disappear.
+
+## Follow-up: node order, `.txt` jumps and remaining temp titles
+
+This section supersedes the earlier generated-map counts above.
+
+### EP. 15.9 Quantum Fluctuation
+
+Evidence used:
+
+- Local cutscene-interpreter group `Ch. 15.9: Quantum Fluctuation` has one
+  episode whose parts are `-77-a-2,4,...,48,50` in that order (25 parts, no
+  `-77-1-1`).
+- Elmo Library, [EP 15.9 Quantum Fluctuations](https://elmolibrary.com/b/g1-ep-15.9),
+  lists 28 chapters: 24 story chapters, with `-77-A-34/36/38/40/42` as five
+  consecutive "Seeing A Dream Through to the End" chapters, followed by four
+  one-line stage quotes after `Re;`. It excludes `-77-1-1` and `-77-A-50`
+  from the main book and places them in
+  [Silent Sandtable](https://elmolibrary.com/b/g1-ev--77-1-1).
+- The Chinese campaign mirror lists the same four `-78-8-*` Stage 8 entries
+  after `Re;`, and groups `-77-1-1` and `-77-A-50` under event
+  `未知: 静默沙盘` (Silent Sandtable). IOP Wiki identifies Silent Sandtable as
+  the ranking map of the event: [Quantum Fluctuation](https://iopwiki.com/wiki/Quantum_Fluctuation).
+- Script text confirms `-77-a-34..42` is one continuous dream sequence,
+  `-77-a-48` ends with William's body twitching, and `-77-a-50` is a separate
+  four-line AN-94/Grig exchange. IOP Wiki's trivia notes that `-77-A-42` is an
+  unused extended ending of that sequence; it is retained in the merged node
+  rather than discarded, per the audit brief.
+
+Changes:
+
+- Main `EP. 15.9 Quantum Fluctuation` is now 24 nodes, in this order:
+  `-77-a-2` through `-77-a-32` as before; one **The End of the Dream** node
+  containing `-77-a-34,36,38,40,42` in interpreter order; `Journey's End`
+  (`-44`); `A Perfect World` (`-46`); `Re;` (`-48` only); then `Stage 8-0`,
+  `Stage 8-1`, `Stage 8-2`, `Stage 8-3` (`-78-8-0..3`). Its map is one
+  24-node lane with 23 edges.
+- Removed the invented `Countless Paths` title. `-77-1-1` is now the opening
+  of a new event chapter **Silent Sandtable**, titled `Silent Sandtable`.
+  `-77-a-50` is a separate second node there. Its archive titles are only raw
+  IDs, so its English title `A Question for Grig` is a descriptive title
+  derived from the exchange. The event is ordered `-77-1-1` then `-77-a-50`
+  per the Elmo book. The interpreter's placement of `-77-a-50` at the end of
+  main is the one deliberate divergence: both official script catalogs put
+  it with the ranking-map event, not the main campaign.
+- The four `-78-8-*` quotes are included as their own nodes (not merged by the
+  short-interlude rule). CN and Elmo agree on their titles and placement after
+  `Re;`; only the interpreter snapshot omits them. `-77-ext-01` remains
+  excluded as ranking-map rules text.
+
+### Title pass
+
+Titles are applied from the generator's curated table, and the generator now
+does not overwrite a curated numeric title with an interpreter fallback.
+
+- **EP. 13.5 Mirror Stage**: eight `News segments (unsorted)` nodes became
+  content-derived bilingual-broadcast titles (`Aktuelle Kamera: ...` /
+  `Breaking News: ...` / `Shadowless's Farewell Broadcast`); `44 T2 2 Ex`
+  became `No Goodbyes` (416's farewell); the duplicated `An Arrow in Flight II`
+  on `-44-a1-1-1.txt` was corrected to `An Arrow in Flight I` from the
+  interpreter part list and Elmo TOC.
+- **EP. 13.75 Poincaré Recurrence**: the seven nodes wrongly all named
+  `Episode 5: Darkest Decline` now carry the CN/Elmo binary labels `1`, `11`,
+  `101`, `110`, `111`, `1000`, `1010`. The GD/D interludes (raw developer notes
+  including "Seems to be out of place?" / "Intermission?" / `D1` / `D2`)
+  became descriptive titles based on their scripts: `No. 10876`, `Who Am I?`,
+  `Named Morridow`, `The Sister's Trap`, `The Only Morridow`,
+  `The Black Tile Legend`, `Bailey's Discovery`, `Beneath the Tiles`,
+  `The Order Manifest`. Neither CN nor Elmo titles these files.
+- **EP. 13.8 Fixed Point**: `A bunch of random stuff` and the repeated
+  `Chapter 4: Teichmuller Space` labels on hidden scene/tip nodes became
+  `Not on the List`, `The Flying Nyto`, `Come Closer, M16`, `A Little Red`,
+  `Until Next Time` from their actual Gray/Bramedb, Mona/No. 9/Nemhran,
+  M16/Nyto and AK-15/AN-94/Morridow scenes.
+- **EP. 13.9 Longitudinal Strain**: `Chapter 4A`, three `Chapter 2B` nodes and
+  `54 C 15point2` are now `Fire Mission`, `Maggie's Jammer`,
+  `The Unlocked Panel`, `The Perfect Alibi` and `The Antique Wristwatch`.
+  The stray leading quote on `-54-t-1.txt` is removed (`Étude No. 2`, matching
+  the other music titles).
+- **EP. 15.7 Roche Limit**: truncated `White Zone -` is `White Zone` (CN `白区`).
+- **Event: Lycan Sanctuary**: `Ending` and `52 E 2..5` are now
+  `Song of Medicines and Poisons`, `Waiting Through the Night`, `Sweet Soiree`,
+  `Nib of Innocence`, `Dreamcatcher` (CN + Elmo).
+- **Event: Lost in Thoughts**: `61 2 1`, `61 3 1..3` are now
+  `Double Insurance`, `Endgame Puzzle`, `Cognitive Dimension`,
+  `Perfect Promotion` (CN + Elmo).
+- **Event: Maze Guess**: 13 point scenes that all repeated the four main
+  chapter titles now have distinct content-derived titles (e.g. `Where Is
+  Sis 16?`, `Operation Viper`, `Déjà Vu`, `Rest and Repairs`, `No Extra Pay`).
+- **Event: Uncategorized**: `13_1..4` and `66_1..4` became real titles based
+  on their literal in-script headings or content: the Type 92 arc `Type 92's
+  Zongzi Scheme`, `The Empty Pressure Cooker`,
+  `Type 92 vs Type 56-1 Great Revenge Operation`,
+  `Type 92 vs Type 56-1 Great Revenge Operation - The Final Battle`; the
+  Type 56-1 arc `The Peppercorn Gift`, `A Dream of Zongzi`,
+  `Secret of Zongzi: Inferno Training Camp - Rounds 18, 37, and 60`,
+  `Secret of Zongzi - Inferno Training Camp - Final Chapter`.
+  `Memoir 6 1..4` are `Stage 1..4` (CN `阶段 1..4`).
+  `Dailyeventstep2 02` -> `A Bountiful Discovery`;
+  `Dailyeventstep3 01` -> `M240L's Warning`;
+  `Returnplayer 1/2/4` -> `Rendezvous Point A`, `Safe House 3`,
+  `Agent's Ambush`; `Theaterguide` -> `Theater Briefing`;
+  `Step1 02`, `Step2 01`, `Step3 01` -> `The New Mission`,
+  `The Capture Operation`, `Svarog Heavy Industries`.
+- **Colab: My Devil's Frontline**: interpreter placeholder `Idk` / `Idk 2`
+  became `The Last Shaved Ice` / `The Life-Size Dummy`.
+- **Mirror Stage interlude**: `battleavg/-suke-rogue.txt` was listed as event
+  `Suke Rogue` even though the interpreter places it in Mirror Stage episode
+  2B part 6 as `One-Sided Recollection`. It was moved to the main chapter
+  between `Ariadne's Clew I` and `III` under that real interpreter title. It
+  is a tutorial-framed scene inside Machlian's virtual cognitive image and is
+  kept, not discarded.
+
+Remaining numeric/symbol labels are intentional artistic or official stage
+labels: Poincaré Recurrence's circled numbers, Roman numerals, Greek letters,
+names and binary chapter numbers; EP. 15.9's `Stage 8-0..3`; Only Master stage
+names; Glory Day minigame stage labels. `memoir/6_*`'s `Stage 1..4` are the
+translated CN titles requested for that bucket.
+
+### Order and jump audit (275 generated maps)
+
+The generator was rerun from the original catalog with the revised rules; the
+resulting maps are idempotent on a second run.
+
+- Every node that the selected interpreter group maps is emitted in that
+  group's episode/part order. No generated lane contains a mapped node in
+  reverse interpreter order.
+- **Mode lanes restored**: the singleton-lane merge had glued Normal,
+  Emergency and Midnight into Normal -> Emergency -> Midnight for EP. 1-3.
+  Those are alternative modes (the generator's own mode split says so), so
+  the merge is now skipped for all-mode chapters. EP. 1, 2 and 3 again have
+  three independent lanes each. Other interpreter-adjacent singleton merges
+  (Poincaré's D1/D2, Slow Shock S4/S5/S6, Saros tail, My Devil's Frontline)
+  follow the interpreter episode order and remain.
+- **Explicit placements replace catalog-neighbour guesses** for narrative
+  extras the interpreter omits:
+  - Mirror Stage `No Goodbyes` (`-44-t2-2-ex.txt`, 416's EX epilogue) is its
+    own fourth lane instead of being interpolated inside the B lane or the
+    news lane.
+  - Longitudinal Strain `The Antique Wristwatch` (`-54-c-15point2.txt`) is
+    placed on the C route immediately after `-54-c-14 Zigeunerweisen` (whose
+    node already carries `-54-c-15point1`) and before `-54-c-16 Air on the G
+    String`, not inside chapter 2B. Its node remains the existing multi-file
+    node, which also carries the two short EX disguise tips as secondary
+    files; those tip files were not removed in this pass.
+  - Dream Theater `Agency Shooting Range` is its own lane instead of being
+    appended to a play chapter's lane.
+  - Lycan Sanctuary endings `Waiting Through the Night`..`Dreamcatcher`
+    follow `Song of Medicines and Poisons` at the end of the one chapter lane,
+    matching Elmo's order.
+  - EP. 15.9's four Stage quotes follow `Re;` in the main lane.
+- **Uncategorized** has no interpreter group. Its previous single 22-node
+  chain jumped between unrelated series. It is now seven lanes: Type 92
+  zongzi (4), Type 56-1 zongzi (4), Daily Event reports (2), the four Tokarev
+  memoir stages, Returning Commander (3 nodes containing files 1/2/3/4/5),
+  Theater briefing (1), and Protocol Control tutorials (3). `Suke Rogue`
+  moved out to Mirror Stage, so the bucket has 21 nodes, 14 edges and 7 roots.
+  This grouping is inferred from content and file families; there is no
+  official interpreter ordering for this catch-all bucket.
+- **Catalog-only coherent chapters** (`Permitted! Reloading...`, skins,
+  anniversary, bonding, upgrades) keep catalog order. Anniversary/skin/etc.
+  are intentionally anthologies, not plot sequences.
+- **Current totals**: 280 catalog chapters, 275 generated maps (plus 5 hand
+  maps), 190 multi-node and 85 single-node generated chapters, 3,062 generated
+  edges and 405 lane roots. Catalog: 3,703 stories referencing 4,422 unique
+  files, all present on disk.
+- **Hand-authored maps** in `edges.ts` were not changed. A position check of
+  their 254 edges against the interpreter found only these non-forward
+  interpreter positions: Singularity's `Endgame -> battleavg train Endgame`
+  (the train file is in an earlier interpreter episode; content continuity is
+  documented above), Shattered Connexion's explicit `-33-59` placement into
+  `-33-25`, CT's `Ground Zero` (`-24-1`) opening before the interpreter's
+  first `-24-2` episode and `-25-7 -> -25-6`, and Polarized Light's numeric
+  `-36-5-3 -> -36-5-4` plus `-36-5-ex`/`-36-4-27` files absent from the
+  interpreter. These are flagged for a future hand-map review; no hand edge
+  was rewritten.

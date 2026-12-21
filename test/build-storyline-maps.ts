@@ -215,10 +215,12 @@ const REMOVED_FILES = new Set([
   'battleavg/-52-dxg.txt',
 ]);
 
-// Chinese-only later chapters translated from the Chinese mirror catalog.
-// Files absent from the mirror (15.9 extras) keep their cleaned fallback.
+// Curated display titles. The first entries are the Chinese-only later
+// chapters translated from the Chinese mirror catalog. The remaining entries
+// replace raw upstream names, developer labels and filenames with real titles
+// (or, for untitled script-archive extras, descriptive titles derived from the
+// actual scene). Keep this table keyed by the story's primary file.
 const MIRROR_TITLES: Record<string, string> = {
-  '-77-1-1.txt': 'Countless Paths',
   '-76-a-2.txt': 'Ashen Paradise',
   '-76-a-4.txt': "The Devil's First Birth",
   '-76-a-6.txt': 'Truth',
@@ -249,6 +251,174 @@ const MIRROR_TITLES: Record<string, string> = {
   '-77-a-44.txt': "Journey's End",
   '-77-a-46.txt': 'A Perfect World',
   '-77-a-48.txt': 'Re;',
+  // EP. 15.9: stage quotes that official catalogs list after Re;.
+  '-78-8-0.txt': 'Stage 8-0',
+  '-78-8-1.txt': 'Stage 8-1',
+  '-78-8-2.txt': 'Stage 8-2',
+  '-78-8-3.txt': 'Stage 8-3',
+  // Silent Sandtable (the EP. 15.9 ranking-map story).
+  '-77-1-1.txt': 'Silent Sandtable',
+  // AN-94/Grig epilogue. Neither the CN catalog nor Elmo Library gives this
+  // scene a title, so this is descriptive (from its closing line).
+  '-77-a-50.txt': 'A Question for Grig',
+  // EP. 13.5 Mirror Stage: the unlabelled news broadcasts and 416's EX
+  // epilogue. Titles are descriptive, derived from each scene's content.
+  '-44-n-0.txt': 'Aktuelle Kamera: The Bremen Disappearance',
+  '-44-n-0-a.txt': 'Breaking News: The Green Zone Blackout',
+  '-44-n-1.txt': "Aktuelle Kamera: Galatea's Medical Station",
+  '-44-n-2-1.txt': "Aktuelle Kamera: Galatea's Centennial",
+  '-44-n-2-2.txt': 'Aktuelle Kamera: The Idunn Serum',
+  '-44-n-3-a.txt': 'Breaking News: The Gray Institute Explosion',
+  '-44-n-4-c.txt': 'Breaking News: The Mansion Shootout',
+  '-44-n-4-d.txt': "Shadowless's Farewell Broadcast",
+  '-44-t2-2-ex.txt': 'No Goodbyes',
+  '-44-a1-1-1.txt': 'An Arrow in Flight I',
+  // EP. 13.75: binary episode labels from CN/Elmo replace the repeated
+  // interpreter episode name; the GD/D interludes have no official titles.
+  '-48-5-1.txt': '1',
+  '-48-5-3.txt': '11',
+  '-48-5-5.txt': '101',
+  '-48-5-6.txt': '110',
+  '-48-5-7-point.txt': '111',
+  '-48-5-8.txt': '1000',
+  '-48-5-10.txt': '1010',
+  '-48-2-1-gd-1.txt': 'No. 10876',
+  '-48-2-1-gd-2.txt': 'Who Am I?',
+  '-48-2-1-gd-3.txt': 'Named Morridow',
+  '-48-2-1-gd-4.txt': "The Sister's Trap",
+  '-48-2-1-gd-5.txt': 'The Only Morridow',
+  '-48-d1-3-1-gd-2.txt': 'The Black Tile Legend',
+  '-48-d2-3-1-gd-1.txt': "Bailey's Discovery",
+  '-48-d2-3-1-gd-3.txt': 'Beneath the Tiles',
+  '-48-d2-3-1-gd-4.txt': 'The Order Manifest',
+  // EP. 13.8 Fixed Point: hidden narrative beats previously grouped under a
+  // stage code or the chapter title.
+  '-51-4-2-tip.txt': 'Not on the List',
+  '-51-4-3-ss.txt': 'The Flying Nyto',
+  '-51-4-4-ponit1.txt': 'Come Closer, M16',
+  '-51-4-4-ponit3.txt': 'A Little Red',
+  '-51-4-5-tip1.txt': 'Until Next Time',
+  // EP. 13.9 Longitudinal Strain: hidden C-route beats and the orphaned
+  // point file, plus the stray quote on the Étude title.
+  '-54-a-13point1.txt': 'Fire Mission',
+  '-54-b-6point1.txt': "Maggie's Jammer",
+  '-54-b-6point2.txt': 'The Unlocked Panel',
+  '-54-b-6point3.txt': 'The Perfect Alibi',
+  '-54-c-15point2.txt': 'The Antique Wristwatch',
+  '-54-t-1.txt': 'Étude No. 2',
+  // EP. 15.7: CN title is simply "White Zone"; drop the truncated dash.
+  '-75-a-14.txt': 'White Zone',
+  // Event: Lycan Sanctuary endings (CN titles translated using Elmo Library).
+  '-52-e-1.txt': 'Song of Medicines and Poisons',
+  '-52-e-2.txt': 'Waiting Through the Night',
+  '-52-e-3.txt': 'Sweet Soiree',
+  '-52-e-4.txt': 'Nib of Innocence',
+  '-52-e-5.txt': 'Dreamcatcher',
+  // Event: Lost in Thoughts.
+  '-61-2-1.txt': 'Double Insurance',
+  '-61-3-1.txt': 'Endgame Puzzle',
+  '-61-3-2.txt': 'Cognitive Dimension',
+  '-61-3-3.txt': 'Perfect Promotion',
+  // Event: Maze Guess point scenes (descriptive; neither catalog titles them).
+  '-59-a-1-point1.txt': 'Where Is Sis 16?',
+  '-59-a-1-point2.txt': 'A Copy of the Last Mission',
+  '-59-a-1-point3.txt': 'Déjà Vu',
+  '-59-a-2-point1.txt': 'Operation Viper',
+  '-59-a-2-point2.txt': "Operation Viper's Echoes",
+  '-59-a-3-point1.txt': 'Rest and Repairs',
+  '-59-a-3-point2.txt': "The Team's Resolve",
+  '-59-b-2-point1.txt': 'No Secrets in the Virtual World',
+  '-59-b-2-point2.txt': 'The Next Gamble',
+  '-59-c-1-point1.txt': 'Civilian Dolls Like Us',
+  '-59-c-1-point2.txt': 'The Unremarkable Ones',
+  '-59-m-point2.txt': 'Alongside AR Team',
+  '-59-m-point3.txt': 'No Extra Pay',
+  // Event: Uncategorized. 13_* and 66_* are two comedic Dragon Boat
+  // Festival arcs; the literal in-script headings are kept where present.
+  '13_1.txt': "Type 92's Zongzi Scheme",
+  '13_2.txt': 'The Empty Pressure Cooker',
+  '13_3.txt': 'Type 92 vs Type 56-1 Great Revenge Operation',
+  '13_4.txt': 'Type 92 vs Type 56-1 Great Revenge Operation - The Final Battle',
+  '66_1.txt': 'The Peppercorn Gift',
+  '66_2.txt': 'A Dream of Zongzi',
+  '66_3.txt': 'Secret of Zongzi: Inferno Training Camp - Rounds 18, 37, and 60',
+  '66_4.txt': 'Secret of Zongzi - Inferno Training Camp - Final Chapter',
+  'memoir/6_1.txt': 'Stage 1',
+  'memoir/6_2.txt': 'Stage 2',
+  'memoir/6_3.txt': 'Stage 3',
+  'memoir/6_4.txt': 'Stage 4',
+  'dailyeventstep2-02.txt': 'A Bountiful Discovery',
+  'dailyeventstep3-01.txt': "M240L's Warning",
+  'returnplayer/1.txt': 'Rendezvous Point A',
+  'returnplayer/2.txt': 'Safe House 3',
+  'returnplayer/4.txt': "Agent's Ambush",
+  'theater/theaterguide.txt': 'Theater Briefing',
+  'tutorials/step1-02.txt': 'The New Mission',
+  'tutorials/step2-01.txt': 'The Capture Operation',
+  'tutorials/step3-01.txt': 'Svarog Heavy Industries',
+  'battleavg/-suke-rogue.txt': 'One-Sided Recollection',
+  // Colab: My Devil's Frontline shaved-ice side scenes (interpreter calls
+  // them "Idk" and "Idk 2"; titles below describe the actual scenes).
+  '-46-2-ws-1.txt': 'The Last Shaved Ice',
+  '-46-2-ws-2.txt': 'The Life-Size Dummy',
+};
+
+// Official/curated grouping fixes that are applied to the generated catalogs
+// every time they are rebuilt. The catalogs are build inputs and outputs, so
+// each edit here is idempotent.
+const SANDTABLE_EVENT = 'Silent Sandtable';
+const SANDTABLE_FILES = ['-77-1-1.txt', '-77-a-50.txt'];
+const DREAM_FILES = [
+  '-77-a-34.txt', '-77-a-36.txt', '-77-a-38.txt', '-77-a-40.txt', '-77-a-42.txt',
+];
+const STAGE_QUOTES = [
+  ['-78-8-0.txt', 'Stage 8-0'],
+  ['-78-8-1.txt', 'Stage 8-1'],
+  ['-78-8-2.txt', 'Stage 8-2'],
+  ['-78-8-3.txt', 'Stage 8-3'],
+] as const;
+
+// Short scenes that must remain their own map nodes even though they fall
+// below the usual "tiny interlude" paragraph threshold.
+const KEEP_SEPARATE = new Set([
+  ...SANDTABLE_FILES,
+  ...STAGE_QUOTES.map(([file]) => file),
+]);
+
+// Interpreter episodes whose flows are alternative game modes, not one
+// continuous story. They must never be glued together by the singleton rule.
+
+// Narrative extras that the interpreter snapshot omits. Their placement is
+// recorded explicitly instead of guessing from catalog adjacency.
+type ExtraPlacement = { ownLane: true } | { after: string };
+const EXTRA_PLACEMENTS: Record<string, Record<string, ExtraPlacement>> = {
+  'main::EP. 13.5 Mirror Stage': {
+    // EX stage epilogue (416 leaves Squad 404). Independent of the main lanes.
+    '-44-t2-2-ex.txt': { ownLane: true },
+  },
+  'main::EP. 13.9 Longitudinal Strain': {
+    // Hidden C-route beat: -54-c-15point1 is already the tail of the c-14
+    // node, so point2 follows that node before c-16.
+    '-54-c-15point2.txt': { after: '-54-c-14.txt' },
+  },
+  'colab::Dream Theater': {
+    // Bonus shooting-range skit, separate from the play chapters.
+    'battleavg/-38-specialbattletips.txt': { ownLane: true },
+  },
+};
+
+// Chapters without an interpreter group whose catalog order is only a bucket
+// listing. Each lane below is a self-contained sequence.
+const CATALOG_LANES: Record<string, string[][]> = {
+  'event::Uncategorized': [
+    ['13_1.txt', '13_2.txt', '13_3.txt', '13_4.txt'],
+    ['66_1.txt', '66_2.txt', '66_3.txt', '66_4.txt'],
+    ['dailyeventstep2-02.txt', 'dailyeventstep3-01.txt'],
+    ['memoir/6_1.txt', 'memoir/6_2.txt', 'memoir/6_3.txt', 'memoir/6_4.txt'],
+    ['returnplayer/1.txt', 'returnplayer/2.txt', 'returnplayer/4.txt'],
+    ['theater/theaterguide.txt'],
+    ['tutorials/step1-02.txt', 'tutorials/step2-01.txt', 'tutorials/step3-01.txt'],
+  ],
 };
 
 const norm = (file: string) => file.replace(/\\/g, '/').toLowerCase();
@@ -280,6 +450,103 @@ function main() {
     }
     return result.trim() || title;
   }
+
+  function primaryFile(story: Story): string {
+    const first = story.files[0];
+    return Array.isArray(first) ? first[0] : first;
+  }
+
+  // Official EP. 15.9 structure (CN campaign catalog, Elmo Library):
+  // - main: -77-a-2..48 with the five "End of the Dream" pieces read in
+  //   interpreter order, then the four Stage 8 quotes after Re;;
+  // - the Silent Sandtable ranking-map event owns -77-1-1 and the -77-a-50
+  //   AN-94/Grig scene;
+  // - Suke Rogue is a Mirror Stage interlude ("One-Sided Recollection")
+  //   between Ariadne's Clew I and III.
+  function applyCatalogStructure(): void {
+    const finalChapter = chapters.main.find((chapter) => (
+      chapter.name === 'EP. 15.9 Quantum Fluctuation'
+    ));
+    if (finalChapter) {
+      const host = finalChapter.stories.find((story) => (
+        primaryFile(story) === DREAM_FILES[0]
+      ));
+      DREAM_FILES.slice(1).forEach((file) => {
+        const index = finalChapter.stories.findIndex((story) => primaryFile(story) === file);
+        if (index >= 0 && host) {
+          const [extra] = finalChapter.stories.splice(index, 1);
+          host.files.push(...filesOf(extra).filter((name) => !filesOf(host).includes(name)));
+        }
+      });
+      if (host) {
+        host.files.sort((a, b) => {
+          const key = (file: string | string[]) => (Array.isArray(file) ? file[0] : file);
+          return DREAM_FILES.indexOf(key(a)) - DREAM_FILES.indexOf(key(b));
+        });
+      }
+      finalChapter.stories.forEach((story) => {
+        const targetStory = story;
+        targetStory.files = targetStory.files.filter((file) => {
+          const key = typeof file === 'string' ? file : file[0];
+          return !SANDTABLE_FILES.includes(key);
+        });
+      });
+      finalChapter.stories = finalChapter.stories.filter((story) => story.files.length > 0);
+      STAGE_QUOTES.forEach(([file, title]) => {
+        if (!finalChapter.stories.some((story) => primaryFile(story) === file)) {
+          finalChapter.stories.push({ name: title, description: '', files: [file] });
+        }
+      });
+    }
+
+    let sandtable = chapters.event.find((chapter) => chapter.name === SANDTABLE_EVENT);
+    if (!sandtable) {
+      sandtable = { name: SANDTABLE_EVENT, description: '', stories: [] };
+      chapters.event.push(sandtable);
+    }
+    chapters.event.forEach((chapter) => {
+      if (chapter.name === SANDTABLE_EVENT) return;
+      const targetChapter = chapter;
+      targetChapter.stories.forEach((story) => {
+        const targetStory = story;
+        targetStory.files = targetStory.files.filter((file) => {
+          const key = typeof file === 'string' ? file : file[0];
+          return !SANDTABLE_FILES.includes(key);
+        });
+      });
+      targetChapter.stories = targetChapter.stories.filter((story) => story.files.length > 0);
+    });
+    sandtable.stories = SANDTABLE_FILES.map((file) => (
+      sandtable!.stories.find((story) => primaryFile(story) === file)
+      ?? { name: '', description: '', files: [file] }
+    ));
+
+    const suke = 'battleavg/-suke-rogue.txt';
+    const mirror = chapters.main.find((chapter) => chapter.name === 'EP. 13.5 Mirror Stage');
+    const uncategorized = chapters.event.find((chapter) => chapter.name === 'Uncategorized');
+    if (mirror && uncategorized) {
+      uncategorized.stories.forEach((story) => {
+        const targetStory = story;
+        targetStory.files = targetStory.files.filter((file) => (
+          (typeof file === 'string' ? file : file[0]) !== suke
+        ));
+      });
+      uncategorized.stories = uncategorized.stories.filter((story) => story.files.length > 0);
+      if (!mirror.stories.some((story) => filesOf(story).includes(suke))) {
+        const story: Story = { name: 'One-Sided Recollection', description: '', files: [suke] };
+        const afterIndex = mirror.stories.findIndex((item) => (
+          primaryFile(item) === '-44-b2-2-1.txt'
+        ));
+        if (afterIndex >= 0) {
+          mirror.stories.splice(afterIndex + 1, 0, story);
+        } else {
+          mirror.stories.push(story);
+        }
+      }
+    }
+  }
+
+  applyCatalogStructure();
 
   let mirrorTitlesApplied = 0;
   let ordinalTitlesChanged = 0;
@@ -509,6 +776,12 @@ function main() {
     const rawRemaining: string[] = [];
     if (primaryGroup) {
       nodes.forEach((node) => {
+        // Curated titles (including intentional numeric ones such as the
+        // binary EP. 13.75 episode labels) are final even when their node's
+        // file had a raw name upstream.
+        if (MIRROR_TITLES[node.key] === node.story.name) {
+          return;
+        }
         const kind = rawNameKind(node.story.name, node.story);
         if (!kind || (kind === 'numeric' && !['main', 'event', 'colab'].includes(type))) {
           return;
@@ -586,8 +859,13 @@ function main() {
       });
 
       // Unmatched local extras attach to the flow of the nearest mapped
-      // neighbour in catalog order, preserving their relative placement.
-      const unmatched = nodes.filter((node) => !nodePosition.has(node.key));
+      // neighbour in catalog order, unless an evidence-backed placement is
+      // recorded in EXTRA_PLACEMENTS.
+      const explicitPlacements = EXTRA_PLACEMENTS[id] ?? {};
+      const explicitKeys = new Set(Object.keys(explicitPlacements));
+      const unmatched = nodes.filter((node) => (
+        !nodePosition.has(node.key) && !explicitKeys.has(node.key)
+      ));
       unmatched.forEach((node) => {
         let previous: { index: number; position: FilePosition } | undefined;
         let next: { index: number; position: FilePosition } | undefined;
@@ -691,8 +969,11 @@ function main() {
       }
 
       // Merge singleton episode flows into a neighbouring flow so no chapter
-      // is rendered as a grid of edgeless orphan nodes.
-      if (flows.length > 1) {
+      // is rendered as a grid of edgeless orphan nodes. Alternative game-mode
+      // flows (Normal/Emergency/Midnight) are distinct reading lanes and must
+      // never be chained into one another.
+      const alternativeModes = type === 'main' && allModes && uniqueModes.size > 1;
+      if (flows.length > 1 && !alternativeModes) {
         const merged: string[][] = [];
         let pending: string[] = [];
         flows.forEach((flow) => {
@@ -712,11 +993,38 @@ function main() {
         }
         flows = merged;
       }
+
+      // Attach explicitly placed extras only after lane ordering/merging.
+      Object.entries(explicitPlacements).forEach(([key, placement]) => {
+        if (!nodeIndex.has(key)) return;
+        if ('ownLane' in placement) {
+          flows.push([key]);
+          return;
+        }
+        const laneIndex = flows.findIndex((flow) => flow.includes(placement.after));
+        if (laneIndex < 0) {
+          flows.push([key]);
+          return;
+        }
+        const anchor = flows[laneIndex].indexOf(placement.after);
+        flows[laneIndex].splice(anchor + 1, 0, key);
+      });
     }
 
     if (flows.length === 0) {
-      flows = [nodeKeys];
       source = 'catalog';
+      const lanes = CATALOG_LANES[id];
+      if (lanes) {
+        flows = lanes
+          .map((lane) => lane.filter((key) => nodeIndex.has(key)))
+          .filter((lane) => lane.length > 0);
+        const listed = new Set(flows.flat());
+        nodeKeys.forEach((key) => {
+          if (!listed.has(key)) flows.push([key]);
+        });
+      } else {
+        flows = [nodeKeys];
+      }
     }
 
     // Defensive: make sure every node is represented exactly once, even if
@@ -763,7 +1071,7 @@ function main() {
         const kept: string[] = [];
         flow.forEach((key) => {
           const previous = kept.length > 0 ? kept[kept.length - 1] : undefined;
-          if (previous && shortKeys.has(key)) {
+          if (previous && shortKeys.has(key) && !KEEP_SEPARATE.has(key)) {
             const host = storiesByKey.get(previous);
             const extra = storiesByKey.get(key);
             if (host && extra) {
