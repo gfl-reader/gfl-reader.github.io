@@ -35,6 +35,7 @@ const showHome = ref(true);
 const loadedLanguage = ref<'en' | 'zh'>(settings.language);
 const resumePromptAllowed = ref(true);
 const value = ref('');
+const suppressReadReset = ref(false);
 const storyBase = computed(() => (
   settings.language === 'zh' ? '/stories-cn/' : STORY_PATH_PREFIX
 ));
@@ -124,7 +125,7 @@ function openStory(key: string) {
   }
   resumePromptAllowed.value = false;
   showHome.value = false;
-  if (isStoryRead(key)) {
+  if (isStoryRead(key) && !suppressReadReset.value) {
     const current = navigation.getEntry(key);
     setStoriesRead(current ? navigation.chapterKeys(current.chapter) : [key], false);
   }
@@ -206,7 +207,9 @@ function timelineSelect(key: string) {
       setStoriesRead(entries.slice(to).map((e) => e.key), false);
     }
   }
+  suppressReadReset.value = true;
   openStory(key);
+  suppressReadReset.value = false;
 }
 
 const chapterTimeline = computed(() => {
