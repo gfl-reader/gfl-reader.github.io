@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import {
   CheckCircleFilled, CircleOutlined, CloudDoneOutlined, CloudSyncOutlined,
-  DownloadForOfflineOutlined, ErrorOutlineOutlined,
+  ArrowDownwardOutlined, ErrorOutlineOutlined,
 } from '@vicons/material';
 
 import {
@@ -121,7 +121,7 @@ const offlineTitle = computed(() => {
           <cloud-sync-outlined v-if="offlineStatus === 'saving'" class="offline-spin" />
           <cloud-done-outlined v-else-if="offlineStatus === 'saved'" />
           <error-outline-outlined v-else-if="offlineStatus === 'error'" />
-          <download-for-offline-outlined v-else />
+          <arrow-downward-outlined v-else />
         </button>
         <button v-if="total > 0" class="mark-button"
           :title="read ? 'Mark as unread' : 'Mark as read'"

@@ -91,6 +91,9 @@ const mangaArcKeys = computed(() => (
     .filter((entry) => entry.chapterType !== 'upgrading')
     .flatMap((entry) => entry.keys) ?? []
 ));
+const mangaArcRead = computed(() => (
+  mangaArcKeys.value.length > 0 && mangaArcKeys.value.every((key) => isStoryRead(key))
+));
 function markMangaArcRead() {
   if (mangaArcKeys.value.length > 0) {
     setStoriesRead(mangaArcKeys.value, true);
@@ -480,7 +483,7 @@ function resume() {
                 <a class="manga-link"
                   href="https://mangadex.org/title/f677ba49-3348-4922-a772-f402a8aa0fb7/girls-frontline"
                   target="_blank" rel="noopener">Read on MangaDex</a>
-                <button class="manga-read-button" @click="markMangaArcRead">
+                <button v-if="!mangaArcRead" class="manga-read-button" @click="markMangaArcRead">
                   I read the manga
                 </button>
               </div>
