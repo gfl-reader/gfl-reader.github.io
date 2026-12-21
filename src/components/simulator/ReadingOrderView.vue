@@ -154,6 +154,9 @@ function toggleRead(keys: string[]) {
 }
 
 function openKeys(keys: string[]) {
+  if (keys.length > 0 && allRead(keys)) {
+    setStoriesRead(keys, false);
+  }
   const key = keys.find((k) => !isStoryRead(k)) ?? keys[0];
   if (key) {
     emit('select', key);
@@ -177,6 +180,9 @@ function openChapter(chapter: Chapter) {
     return;
   }
   const entries = navigation.entriesForChapter(chapter);
+  if (entries.length > 0 && entries.every((e) => isStoryRead(e.key))) {
+    setStoriesRead(entries.map((e) => e.key), false);
+  }
   const entry = entries.find((e) => !isStoryRead(e.key)) ?? entries[0];
   if (entry) {
     emit('select', entry.key);

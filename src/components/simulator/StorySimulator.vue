@@ -21,9 +21,11 @@ import {
   STORY_PATH_PREFIX,
 } from '../../types/assets';
 import { navigation } from '../../story/navigation';
-import { isStoryRead, progress, setStoriesRead } from '../../story/progress';
+import {
+  clearStoryProgress, isStoryRead, loadProgress, progress, setStoriesRead,
+} from '../../story/progress';
 import { exportBackupData, importBackupData } from '../../story/backup';
-import { settings } from '../../story/settings';
+import { loadSettings, settings } from '../../story/settings';
 import type { StorySection } from './chapterLabels';
 
 const chunk = ref('');
@@ -122,6 +124,9 @@ function openStory(key: string) {
   }
   resumePromptAllowed.value = false;
   showHome.value = false;
+  if (isStoryRead(key)) {
+    clearStoryProgress(key);
+  }
   if (value.value === key) {
     switchStory(`${storyBase.value}${key}`);
     syncUrl(key);
@@ -245,6 +250,8 @@ function updateFromLocation() {
 // StorySimulator should never get unmounted, so not registering unmount hooks to remove listeners.
 const width = ref(window.innerWidth);
 onMounted(() => {
+  loadProgress();
+  loadSettings();
   updateFromLocation();
   window.addEventListener('popstate', () => {
     updateFromLocation();
