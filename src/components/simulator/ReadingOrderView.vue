@@ -34,7 +34,7 @@ const {
 
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{
-  (event: 'select', key: string): void,
+  (event: 'select', key: string, hint?: string): void,
   (event: 'resume', key: string): void,
   (event: 'open-menu'): void,
   (event: 'open-map', ep: string): void,
@@ -189,19 +189,47 @@ function openKeys(keys: string[]) {
   if (keys.length > 0 && allRead(keys)) {
     setStoriesRead(keys, false);
   }
-  const key = keys.find((k) => !isStoryRead(k)) ?? keys[0];
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  const key = recommendedStart(keys);
   if (key) {
-    emit('select', key);
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    emit('select', key, startHintForKey(key));
   }
 }
 
-function openEntry(entry: ResolvedReadingEntry) {
-  const chapter = entry.chapters[0];
-  const ep = chapter ? navigation.epForChapter(chapter) : undefined;
-  if (ep) {
-    emit('open-map', ep);
-    return;
+function startHintForKey(key: string): string | undefined {
+  const base = navigation.storyStartKey(key);
+  const route = navigation.routeForEntry(base);
+  if (!route || route.steps.length === 0) {
+    return undefined;
   }
+  const firstStep = route.steps[0];
+  const onFirstStep = base === firstStep.nodeKey
+    || firstStep.partKeys.includes(key);
+  return onFirstStep
+    ? 'Starting from the first section of the first storyline'
+    : 'Continuing at the next unread section on this storyline';
+}
+
+function recommendedStart(keys: string[]): string | undefined {
+  if (keys.length === 0) {
+    return undefined;
+  }
+  const base = navigation.storyStartKey(keys[0]);
+  const route = navigation.routeForEntry(base);
+  if (route && route.steps.length > 0) {
+    for (let i = 0; i < route.steps.length; i += 1) {
+      const unread = route.steps[i].partKeys.find((key) => !isStoryRead(key));
+      if (unread) {
+        return unread;
+      }
+    }
+    return route.steps[0].partKeys[0] ?? base;
+  }
+  return keys.find((key) => !isStoryRead(key)) ?? keys[0];
+}
+
+function openEntry(entry: ResolvedReadingEntry) {
   openKeys(entry.keys);
 }
 
@@ -211,18 +239,13 @@ function openChapter(chapter: Chapter) {
     emit('select', resumeKey.value);
     return;
   }
-  const ep = navigation.epForChapter(chapter);
-  if (ep) {
-    emit('open-map', ep);
-    return;
-  }
   const entries = navigation.entriesForChapter(chapter);
   if (entries.length > 0 && entries.every((e) => isStoryRead(e.key))) {
     setStoriesRead(entries.map((e) => e.key), false);
   }
-  const entry = entries.find((e) => !isStoryRead(e.key)) ?? entries[0];
-  if (entry) {
-    emit('select', entry.key);
+  const key = recommendedStart(entries.map((e) => e.key));
+  if (key) {
+    emit('select', key, startHintForKey(key));
   }
 }
 

@@ -38,6 +38,9 @@ export async function importBackupData(file: File): Promise<{ ok: boolean; messa
       if (!(settings.autoDelay >= 0.2 && settings.autoDelay <= 4)) {
         settings.autoDelay = 0.8;
       }
+      if (!(settings.volume >= 0 && settings.volume <= 1)) {
+        settings.volume = 0.5;
+      }
       if (settings.language !== 'en' && settings.language !== 'zh') {
         settings.language = 'en';
       }

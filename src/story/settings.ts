@@ -18,6 +18,8 @@ export interface ViewerSettings {
   textSpeed: number;
   /** Base pause after a line finishes before Auto advances, in seconds. */
   autoDelay: number;
+  /** Master BGM/SFX volume, 0..1. */
+  volume: number;
   /** Language of the story text. */
   language: StoryLanguage;
 }
@@ -29,6 +31,7 @@ export const settings = reactive<ViewerSettings>({
   landscapeLock: false,
   textSpeed: 100,
   autoDelay: 0.8,
+  volume: 0.5,
   language: 'en',
 });
 

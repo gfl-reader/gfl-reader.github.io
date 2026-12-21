@@ -82,6 +82,7 @@ const props = withDefaults(defineProps<{
   canOpenMap?: boolean,
   resetKeys?: string[],
   autoResume?: boolean,
+  startHint?: string,
   /** Restore the saved interpreter state at the last displayed choice. */
   resumeAtChoice?: boolean,
   /** Reopen the branch split at its saved end state (branch chooser). */
@@ -200,7 +201,7 @@ function updateAudio(audio: string) {
       } catch (_) { /* not loaded yet */ }
     }
     backgroundMusic.loop = true;
-    backgroundMusic.volume = 0.5;
+    backgroundMusic.volume = settings.volume;
     try {
       backgroundMusic.play();
     } catch (_) { /* empty */ }
@@ -213,7 +214,7 @@ function playAudio(audio: string) {
   // file is already in the browser cache.
   const sePlayer = cached ? cached.cloneNode(true) as HTMLAudioElement : new Audio(audio);
   sePlayer.loop = false;
-  sePlayer.volume = 0.5;
+  sePlayer.volume = settings.volume;
   try {
     sePlayer.play();
   } catch (_) { /* empty */ }
@@ -558,7 +559,7 @@ function applySnapshot(snapshot: StorySnapshot) {
     backgroundMusic?.pause();
     const audio = new Audio(snapshot.bgm.src);
     audio.loop = true;
-    audio.volume = 0.5;
+    audio.volume = settings.volume;
     lastBGM = snapshot.bgm.src;
     startTime = snapshot.bgm.time;
     audio.addEventListener('loadedmetadata', () => {
@@ -620,6 +621,11 @@ function scheduleAuto() {
 }
 watch(auto, scheduleAuto);
 watch(() => settings.autoDelay, () => { if (auto.value) scheduleAuto(); });
+watch(() => settings.volume, (volume) => {
+  if (backgroundMusic) {
+    backgroundMusic.volume = Math.min(1, Math.max(0, volume));
+  }
+});
 const autoContinues = computed(() => auto.value && !!props.nextSuggestion
   && ((props.branchChoices?.length ?? 0) <= 1
     || props.nextSuggestion.resolvedBranch === true));
@@ -900,7 +906,8 @@ onUnmounted(() => {
       <span>{{ isFullscreen ? 'Exit' : 'Full' }}</span>
     </button>
     <template #overlay>
-      <div v-if="showResumePrompt" class="viewer-overlay" @click.stop @mousedown.stop>
+      <div v-if="startHint" class="start-hint-toast">{{ startHint }}</div>
+      <div v-if="showResumePrompt && !loading" class="viewer-overlay" @click.stop @mousedown.stop>
         <div class="overlay-card resume-card">
           <h3>Continue reading?</h3>
           <p class="overlay-subtitle">{{ currentTitle }}</p>
@@ -913,7 +920,7 @@ onUnmounted(() => {
           </div>
         </div>
       </div>
-      <div v-else-if="ended && !endPanelDismissed && !autoContinues"
+      <div v-else-if="ended && !endPanelDismissed && !autoContinues && !loading"
         class="viewer-overlay" @click.stop @mousedown.stop>
         <div class="overlay-card end-card">
           <h3>{{ endTitle }}</h3>
@@ -1105,6 +1112,22 @@ onUnmounted(() => {
   justify-content: center;
   background: #0007;
   padding: 1em;
+}
+.start-hint-toast {
+  position: absolute;
+  left: 50%;
+  top: 4.4em;
+  transform: translateX(-50%);
+  z-index: 6;
+  max-width: calc(100% - 2em);
+  padding: 0.45em 0.9em;
+  border: 1px solid #fdb30088;
+  border-radius: 999px;
+  background: #0b0b0de6;
+  color: #fdb300;
+  font-size: 0.8em;
+  box-shadow: 0 4px 16px #000a;
+  pointer-events: none;
 }
 .viewer-overlay .overlay-card {
   width: min(32em, 100%);
