@@ -25,6 +25,7 @@ function detectIos() {
  * Chromium browsers fire `beforeinstallprompt`; iOS Safari does not, so on iOS
  * we show the Share -> Add to Home Screen instructions instead.
  */
+// eslint-disable-next-line import/prefer-default-export
 export function useInstallPrompt() {
   const deferred = ref<BeforeInstallPromptEvent>();
   const installed = ref(false);

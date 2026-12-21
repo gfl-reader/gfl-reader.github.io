@@ -39,15 +39,14 @@ function backgroundOf(content: string): string | undefined {
   const lines = content.split('\n');
   for (let i = 0; i < lines.length; i += 1) {
     let line = lines[i].trim();
-    if (!line.startsWith(':background[')) {
-      continue;
-    }
-    while (/^:\w+\[[^\]]*\]\s*/.test(line)) {
-      line = line.replace(/^:\w+\[[^\]]*\]\s*/, '');
-    }
-    const url = line.replace(/\\/g, '').trim();
-    if (url.startsWith('/') || url.startsWith('http')) {
-      return url;
+    if (line.startsWith(':background[')) {
+      while (/^:\w+\[[^\]]*\]\s*/.test(line)) {
+        line = line.replace(/^:\w+\[[^\]]*\]\s*/, '');
+      }
+      const url = line.replace(/\\/g, '').trim();
+      if (url.startsWith('/') || url.startsWith('http')) {
+        return url;
+      }
     }
   }
   // Not every story opens with a background directive; the preload list often

@@ -90,9 +90,9 @@ let lastBGM = '';
 function hashString(value: string) {
   let hash = 5381;
   for (let i = 0; i < value.length; i += 1) {
-    hash = ((hash << 5) + hash + value.charCodeAt(i)) | 0;
+    hash = (hash * 33 + value.charCodeAt(i)) % 4294967296;
   }
-  return (hash >>> 0).toString(36);
+  return hash.toString(36);
 }
 
 const viewerKey = ref('@viewer');
