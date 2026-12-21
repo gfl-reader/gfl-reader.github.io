@@ -1110,8 +1110,18 @@ onUnmounted(() => {
   height: 16px;
 }
 @media (pointer: coarse) {
+  .chapter-timeline {
+    padding: 14px 0.8em calc(0.6em + env(safe-area-inset-bottom));
+  }
+  .chapter-timeline .timeline-parts {
+    height: 18px;
+    gap: 3px;
+  }
   .chapter-timeline .timeline-parts.expanded {
-    height: 22px;
+    height: 30px;
+  }
+  .chapter-timeline .timeline-part {
+    min-width: 4px;
   }
 }
 .chapter-timeline .timeline-part {
