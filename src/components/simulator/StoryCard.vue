@@ -191,7 +191,7 @@ const artStyle = computed(() => skinArtStyle(props.art));
   margin-bottom: 0.3em;
   padding: 0.12em 0.5em;
   border: 1px solid #fdb300aa;
-  border-radius: 999px;
+  border-radius: 0;
   color: #fdb300;
   font-size: 0.62em;
   letter-spacing: 0.08em;

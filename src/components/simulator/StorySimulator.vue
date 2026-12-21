@@ -633,8 +633,9 @@ const chapterTimeline = computed(() => {
     return [];
   }
   const route = activeRoute.value;
+  let items;
   if (route && route.steps.length > 0) {
-    return route.steps.map((step, index) => {
+    items = route.steps.map((step, index) => {
       const records = step.partKeys.map((key) => progress.stories[key]);
       let status: 'unread' | 'reading' | 'read' = 'unread';
       if (step.partKeys.length > 0
@@ -650,22 +651,26 @@ const chapterTimeline = computed(() => {
         current: index === route.currentStepIndex,
       };
     });
+  } else {
+    items = navigation.flowOrderForChapter(entry.chapter).map((part) => {
+      const record = progress.stories[part.key];
+      let status: 'unread' | 'reading' | 'read' = 'unread';
+      if (record?.status === 'read') {
+        status = 'read';
+      } else if (record) {
+        status = 'reading';
+      }
+      return {
+        key: part.key,
+        title: part.title,
+        status,
+        current: part.key === entry.key,
+      };
+    });
   }
-  return navigation.flowOrderForChapter(entry.chapter).map((part) => {
-    const record = progress.stories[part.key];
-    let status: 'unread' | 'reading' | 'read' = 'unread';
-    if (record?.status === 'read') {
-      status = 'read';
-    } else if (record) {
-      status = 'reading';
-    }
-    return {
-      key: part.key,
-      title: part.title,
-      status,
-      current: part.key === entry.key,
-    };
-  });
+  // Huge event chapters have hundreds of tiny parts; a compact timeline is
+  // no longer usable there, so omit it entirely.
+  return items.length > 130 ? [] : items;
 });
 
 function updateFromLocation() {
