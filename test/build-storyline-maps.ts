@@ -125,7 +125,11 @@ const REMOVED_STORIES = new Set([
   '-36-3-12-point90429.txt', '-36-3-14-point90521.txt', '-36-3-16-point90564.txt',
   '-36-3-38-point90883.txt', '-36-3-30-point90663.txt', '-36-ext-point70301.txt',
   '-36-ext-point90935.txt',
-  // EP. 13.25 Dual Randomness: 41 Specoalbattletips is kept (J/Angelia/Morridow scene).
+  // EP. 13.25 Dual Randomness: ranking-map junk, Snake Eater EX puzzle rules
+  // and the Ange/Morridow jumping tutorial are gameplay-only.
+  '-41-3-4-ex99point92405.txt',
+  '-41-4-4-ex99point92686.txt',
+  'battleavg/-41-specoalbattletips.txt',
   // EP. 13.5 Mirror Stage
   '-44-ext-01.txt', '-44-ext-02.txt', // ranking-map scoring rules
   '-44-ext-03.txt', '-44-ext-04.txt', // Operation Mistbuster zone instructions
@@ -744,14 +748,8 @@ function main() {
     // Interpreter episodes are listed in curated reading order. Connect each
     // generated lane to the next lane in that order so the map is a connected
     // reading path rather than a stack of unrelated components. Hand-authored
-    // maps keep their original game-flow edges and are not changed here.
-    for (let i = 0; i + 1 < flows.length; i += 1) {
-      const bridgeSource = flows[i][flows[i].length - 1];
-      const target = flows[i + 1][0];
-      if (bridgeSource && target && bridgeSource !== target) {
-        edges.push({ source: bridgeSource, target });
-      }
-    }
+    // Do not invent reading-order bridges between unrelated flows. If there is
+    // no evidence connecting two flows, they stay visibly separate lanes.
     const groups = flows.map((flow) => [flow[0]]);
     return {
       map: {
