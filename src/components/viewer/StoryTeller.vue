@@ -955,16 +955,6 @@ onUnmounted(() => {
               {{ nextStoryline.description }}
             </p>
           </div>
-          <div v-if="backToChoice" class="end-action end-action-branch">
-            <p class="end-action-label">Back to the branch split</p>
-            <button class="btn-accent" @click="emit('back-to-choice', backToChoice.key)">
-              <span class="btn-title">Back to the choice</span>
-              <span class="btn-sub">{{ backToChoice.title }}</span>
-            </button>
-            <p v-if="backToChoice.description" class="end-action-desc">
-              {{ backToChoice.description }}
-            </p>
-          </div>
           <div v-if="nextSuggestion" class="end-action end-action-primary">
             <p class="end-action-label">Continue reading</p>
             <button class="btn-primary" @click="navigateTo(nextSuggestion.key)">
@@ -1012,6 +1002,16 @@ onUnmounted(() => {
                 <span v-if="branch.description" class="btn-sub">{{ branch.description }}</span>
               </button>
             </div>
+          </div>
+          <div v-if="backToChoice" class="end-action end-action-branch">
+            <p class="end-action-label">Back to the branch split</p>
+            <button class="btn-accent" @click="emit('back-to-choice', backToChoice.key)">
+              <span class="btn-title">Back to the choice</span>
+              <span class="btn-sub">{{ backToChoice.title }}</span>
+            </button>
+            <p v-if="backToChoice.description" class="end-action-desc">
+              {{ backToChoice.description }}
+            </p>
           </div>
           <div v-if="showNextGame" class="overlay-next-game">
             <img class="overlay-next-game-art" src="/covers/gfl2-exilium.jpg"

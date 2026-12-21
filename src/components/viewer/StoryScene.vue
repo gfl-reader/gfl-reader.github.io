@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { SelectLine } from '@brocatel/mdc';
 import {
-  nextTick, onMounted, ref, watch,
+  nextTick, onMounted, onUnmounted, ref, watch,
 } from 'vue';
 
 import AnimatedText from './AnimatedText.vue';
@@ -194,17 +194,24 @@ watch(textAnimating, (animating) => {
   }
 });
 
+function handleKeyPress(event: KeyboardEvent) {
+  if (props.options.length > 0) {
+    return;
+  }
+  if (document.activeElement?.tagName === 'BODY'
+    && (event.key === 'Enter' || event.key === ' ')) {
+    next();
+  }
+}
+/** Toolbar clicks must not leave focus on a button, or Space re-clicks it. */
+function releaseToolbarFocus(event: MouseEvent) {
+  (event.target as HTMLElement | null)?.closest('button')?.blur();
+}
 onMounted(() => {
-  document.addEventListener('keypress', (e) => {
-    if (props.options.length > 0) {
-      return;
-    }
-    if (document.activeElement?.tagName === 'BODY') {
-      if (e.key === 'Enter' || e.key === ' ') {
-        next();
-      }
-    }
-  });
+  document.addEventListener('keypress', handleKeyPress);
+});
+onUnmounted(() => {
+  document.removeEventListener('keypress', handleKeyPress);
 });
 watch(() => props.history, (history) => {
   if (history) {
@@ -219,7 +226,7 @@ watch(() => props.history, (history) => {
 
 <template>
   <div class="story-background" :class="classes">
-    <div class="button-slot" v-show="!history">
+    <div class="button-slot" v-show="!history" @click="releaseToolbarFocus">
       <slot></slot>
     </div>
     <div class="background-image">
