@@ -3,7 +3,13 @@ import type {
 } from '../types/assets';
 
 import { chapters as chapterPresets } from './chapterData';
-import { CHAPTER_EDGES, MAPPED_CHAPTERS } from '../components/simulator/edges';
+import {
+  CHAPTER_EDGES, CHAPTER_GROUPS, MAPPED_CHAPTERS,
+} from '../components/simulator/edges';
+import {
+  buildChapterBranchGraph,
+  type BranchChoices, type ChapterBranchGraph, type RouteInfo,
+} from './branches';
 import {
   additionalChapters,
   resolveReadingOrder,
@@ -62,6 +68,8 @@ export class Navigation {
 
   private flowOrderByChapter = new Map<Chapter, StoryEntry[]>();
 
+  private branchGraphByChapter = new Map<Chapter, ChapterBranchGraph | undefined>();
+
   constructor(chapters: GfChaptersInfo) {
     this.chapters = chapters;
     this.readingOrder = resolveReadingOrder(chapters);
@@ -104,6 +112,23 @@ export class Navigation {
     return this.byKey.get(key);
   }
 
+  /** First file ("section 1") of the story that contains this key. */
+  storyStartKey(key: string): string {
+    const entry = this.getEntry(key);
+    return entry ? graphNodeKey(entry) : key;
+  }
+
+  /** Every file/part of the story that contains this key, in reading order. */
+  storyPartEntries(key: string): StoryEntry[] {
+    const entry = this.getEntry(key);
+    if (!entry) {
+      return [];
+    }
+    return filesOf(entry.story)
+      .map((fileKey) => this.byKey.get(fileKey))
+      .filter((part): part is StoryEntry => part !== undefined);
+  }
+
   getAllKeys(): string[] {
     return this.entries.map((entry) => entry.key);
   }
@@ -123,53 +148,72 @@ export class Navigation {
       return cached;
     }
     const entries = this.entriesForChapter(chapter);
-    const ep = this.epForChapter(chapter);
-    if (!ep || entries.length < 2) {
+    const graph = this.branchGraphForChapter(chapter);
+    if (!graph) {
       this.flowOrderByChapter.set(chapter, entries);
       return entries;
     }
-    const keys = new Set(entries.map((entry) => entry.key));
-    const edges = (CHAPTER_EDGES[ep] ?? [])
-      .filter((edge) => keys.has(edge.source) && keys.has(edge.target));
-    if (edges.length === 0) {
-      this.flowOrderByChapter.set(chapter, entries);
-      return entries;
-    }
-    const indexOf = new Map(entries.map((entry, index) => [entry.key, index]));
-    const successors = new Map<string, string[]>();
-    const indegree = new Map<string, number>();
-    entries.forEach((entry) => {
-      successors.set(entry.key, []);
-      indegree.set(entry.key, 0);
-    });
-    edges.forEach((edge) => {
-      const list = successors.get(edge.source)!;
-      if (!list.includes(edge.target)) {
-        list.push(edge.target);
-        indegree.set(edge.target, (indegree.get(edge.target) ?? 0) + 1);
-      }
-    });
-    successors.forEach((list) => {
-      list.sort((a, b) => (indexOf.get(a) ?? 0) - (indexOf.get(b) ?? 0));
-    });
+
+    // Canonical storyline of each section first, then other graph nodes in
+    // their original chapter order. Every part of a story follows its story.
     const ordered: StoryEntry[] = [];
     const visited = new Set<string>();
-    const visit = (key: string) => {
-      if (visited.has(key)) {
+    const pushNode = (nodeKey: string) => {
+      if (visited.has(nodeKey)) {
         return;
       }
-      visited.add(key);
-      const entry = this.byKey.get(key);
-      if (entry) {
-        ordered.push(entry);
-      }
-      (successors.get(key) ?? []).forEach(visit);
+      visited.add(nodeKey);
+      (graph.parts.get(nodeKey) ?? []).forEach((part) => ordered.push(part));
     };
-    entries.filter((entry) => (indegree.get(entry.key) ?? 0) === 0)
-      .forEach((entry) => visit(entry.key));
-    entries.forEach((entry) => visit(entry.key));
+    graph.sections.forEach((section) => {
+      section.canonicalRoute.forEach(pushNode);
+    });
+    graph.nodeKeys.forEach(pushNode);
     this.flowOrderByChapter.set(chapter, ordered);
     return ordered;
+  }
+
+  /** Pure branch graph for a mapped stage chapter, if it has any edges. */
+  branchGraphForChapter(chapter: Chapter): ChapterBranchGraph | undefined {
+    if (this.branchGraphByChapter.has(chapter)) {
+      return this.branchGraphByChapter.get(chapter);
+    }
+    const ep = this.epForChapter(chapter);
+    const entries = this.entriesForChapter(chapter);
+    const edges = (ep ? CHAPTER_EDGES[ep] : undefined) ?? [];
+    const graph = ep && edges.length > 0 && entries.length > 1
+      ? buildChapterBranchGraph({
+        ep,
+        entries,
+        edges,
+        groups: CHAPTER_GROUPS[ep] ?? [],
+      })
+      : undefined;
+    this.branchGraphByChapter.set(chapter, graph);
+    return graph;
+  }
+
+  /** Story-level route (canonical or the dead-end/alternate branch taken). */
+  routeForEntry(key: string): RouteInfo | undefined {
+    const entry = this.getEntry(key);
+    if (!entry) {
+      return undefined;
+    }
+    const graph = this.branchGraphForChapter(entry.chapter);
+    if (!graph) {
+      return undefined;
+    }
+    return graph.routeForNode(graphNodeKey(entry));
+  }
+
+  /** Graph branch options at the current story, if it is a real split. */
+  branchChoicesFor(key: string): BranchChoices | undefined {
+    const entry = this.getEntry(key);
+    if (!entry) {
+      return undefined;
+    }
+    const graph = this.branchGraphForChapter(entry.chapter);
+    return graph?.branchChoices(graphNodeKey(entry));
   }
 
   chapterKeys(chapter: Chapter): string[] {

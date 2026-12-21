@@ -88,7 +88,9 @@ const LATER: OrderEntry[] = [
   main('Fixed Point', 13.8, '13.8'),
   main('Longitudinal Strain', 13.9, '13.9'),
   main('Eclipses & Saros', 13.95, '13.95'),
+  { title: 'Maze Guess', chapterNames: ['Maze Guess'], chapterType: 'event' },
   main('Slow Shock', 14, '14'),
+  { title: 'Lost in Thoughts', chapterNames: ['Lost in Thoughts'], chapterType: 'event' },
 ];
 
 const FRANKFURT: OrderEntry[] = [

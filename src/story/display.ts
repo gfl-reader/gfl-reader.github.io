@@ -36,6 +36,9 @@ export function readingEntryKicker(entry: ResolvedReadingEntry): string {
   if (entry.chapterType === 'upgrading') {
     return 'Neural Upgrade';
   }
+  if (entry.title === 'Maze Guess' || entry.title === 'Lost in Thoughts') {
+    return 'Minor Event - Backstory';
+  }
   const chapter = entry.chapters[0];
   const number = chapter ? chapterNumberOf(chapter.name) : undefined;
   if (number) {

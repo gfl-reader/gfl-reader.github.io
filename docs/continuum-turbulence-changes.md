@@ -1,6 +1,21 @@
 # Continuum Turbulence (CT) story-data changes
 
-Scope touched: only English CT story files under `public/stories/`. No `src/`, `test/`, other-chapter story, or `chapters.json` edits; no git commit. Pre-edit backups of all 83 `-24/-25/-26` CT files (plus `-27-1-3round6.txt`) are in `.scratch/ct-before/public/stories/`; `.scratch/ct/` raw downloads are unchanged. `public/stories/-24-9-2.txt` was updated externally by the en-source subagent and was **not** edited or retranslated by me.
+## Latest revision (branch/timeline pass)
+
+This supersedes the stub and R1/R2 mapping details in the historical notes below.
+
+- Choice labels no longer carry the “(dead end)” suffix (`-24-2-1`, `-24-6-1`, `-25-4-1`, `-25-5-1`, `-25-7-1`).
+- The “told in full in …” signposts were resolved per section context:
+  - Cloned the referenced canonical content back over contextually needed parts: `-24-4-2first` ← `-24-3-2`, `-24-5-2first` ← `-24-4-2`, `-24-7-2first` ← original `-24-6-2`, `-24-8-2first` ← `-24-7-2`, `-25-10-2first` ← `-25-9-2first`.
+  - Removed the misplaced duplicate sections/files entirely and dropped them from both `chapters.json` copies: `-24-10-2` (Peaceful Negotiations), `-24-12-2first` and `-24-12-2` (Sangvis Elite Outpost), `-24-15-2` (Final Destination).
+- Route outcomes and reader navigation now agree with the `edges.ts` stage graph:
+  - R1 Waste: helipad → Safe House, command post → Nightfall.
+  - R2 Reserve Outpost: rescue → The Last Day, capture → Farewell, Scarecrow.
+  - R6 Black Doll: radar → Safe and Sound, helipad → Short-lived Peace, command post → Final Flight.
+  - R3/R4/R5 inline dead-end options keep their inline endings; R7/R8 map Red/Yellow Zone and Luck/Bad News.
+- The in-reader timeline follows the active storyline route, dead-end branches show their own route and return to the split/choice, and section ends offer the next storyline (`Unknown Enemy` for CT). The previous stub/dedup details below are retained as historical analysis.
+
+Original pass scope: English CT story files under `public/stories/` only; pre-edit backups of all 83 `-24/-25/-26` CT files (plus `-27-1-3round6.txt`) are in `.scratch/ct-before/public/stories/`; `.scratch/ct/` raw downloads are unchanged. `public/stories/-24-9-2.txt` was updated externally by the en-source subagent and was **not** edited or retranslated there.
 
 ## 1. Deduplicated / stubbed files (9 files, no keys deleted)
 

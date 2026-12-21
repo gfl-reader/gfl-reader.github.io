@@ -13,10 +13,20 @@ import type { GfChaptersInfo } from '../src/types/assets';
 
 const STORIES_DIR = 'public/stories';
 const OUTPUT = 'src/data/mod-dolls.json';
+const FACE_ANCHORS = 'src/data/mod-face-anchors.json';
 
 interface RawSprite { name: string; url: string }
 interface RawCharacter { name: string; sprites: RawSprite[] }
-export interface ModDollSprite { id: string; url: string }
+interface FaceAnchor { x: number; y: number; source: string }
+export interface ModDollSprite {
+  id: string;
+  url: string;
+  /** Horizontal face anchor (midpoint between the eyes) as a fraction of sprite width. */
+  faceX?: number;
+  /** Vertical face anchor as a fraction of sprite height (stored for reference only). */
+  faceY?: number;
+  faceSource?: string;
+}
 export interface ModDollMetrics {
   width: number;
   height: number;
@@ -257,6 +267,11 @@ const ALIASES: Record<string, string[]> = {
 };
 
 const result: Record<string, ModDoll> = {};
+// Detected face anchors are produced by test/detect-mod-faces.py and merged
+// into the generated sprites here so rebuilding the doll list keeps them.
+const faceAnchors: Record<string, FaceAnchor> = fs.existsSync(FACE_ANCHORS)
+  ? JSON.parse(fs.readFileSync(FACE_ANCHORS, 'utf-8')) as Record<string, FaceAnchor>
+  : {};
 
 chapters.upgrading.forEach((chapter) => {
   const files = chapter.stories.flatMap(
@@ -327,7 +342,18 @@ chapters.upgrading.forEach((chapter) => {
     ?? pool[0]
     ?? candidates[0];
 
-  const sprites = [...new Map(chosen.sprites.map((s) => [s.url, s])).values()];
+  const sprites: ModDollSprite[] = [...new Map(chosen.sprites.map((s) => [s.url, s])).values()]
+    .map((sprite) => {
+      const anchor = faceAnchors[sprite.url];
+      return anchor
+        ? {
+          ...sprite,
+          faceX: anchor.x,
+          faceY: anchor.y,
+          faceSource: anchor.source,
+        }
+        : sprite;
+    });
   // Put the sprite shown last in the MOD story first, then the base one.
   const endingId = lastSprite.get(chosen.character.name);
   sprites.sort((a, b) => {

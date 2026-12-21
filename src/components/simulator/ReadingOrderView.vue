@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import {
+  computed, nextTick, onMounted, onUnmounted, ref, watch,
+} from 'vue';
 import { PlayCircleFilled } from '@vicons/material';
 
 import type { Chapter, ChapterType } from '../../types/assets';
@@ -33,6 +35,7 @@ const {
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{
   (event: 'select', key: string): void,
+  (event: 'resume', key: string): void,
   (event: 'open-menu'): void,
   (event: 'open-map', ep: string): void,
   (event: 'update:activeTab', tab: StorySection): void,
@@ -110,14 +113,21 @@ async function importData(event: Event) {
   input.value = '';
 }
 
-const resumeKey = computed(() => progress.lastStory);
+const resumeKey = computed(() => {
+  if (progress.lastStory) {
+    return progress.lastStory;
+  }
+  const latest = Object.entries(progress.stories)
+    .sort((a, b) => (b[1].updatedAt ?? 0) - (a[1].updatedAt ?? 0))[0];
+  return latest?.[0];
+});
 const resumeRecord = computed(() => (
   resumeKey.value ? progress.stories[resumeKey.value] : undefined
 ));
 const resumeEntry = computed(() => (
   resumeKey.value ? navigation.getEntry(resumeKey.value) : undefined
 ));
-const canResume = computed(() => !!resumeKey.value && !!resumeRecord.value && !!resumeEntry.value);
+const canResume = computed(() => !!resumeKey.value && !!resumeEntry.value);
 const isCurrentlyReading = computed(() => (
   resumeRecord.value?.status === 'reading' && !!resumeRecord.value.save
 ));
@@ -216,6 +226,12 @@ function openChapter(chapter: Chapter) {
   }
 }
 
+function chapterBadge(chapter: Chapter) {
+  return resumeKey.value && navigation.chapterKeys(chapter).includes(resumeKey.value)
+    ? 'Last read'
+    : undefined;
+}
+
 function coverOfChapters(chapters: Chapter[]) {
   return coverForChapters(chapters);
 }
@@ -230,17 +246,55 @@ function scrollTo(id: string) {
 
 function scrollToNextUnread(index: number) {
   const element = document.getElementById(`reading-entry-${index}`);
-  if (!element) {
+  const container = document.querySelector('.reading-home');
+  if (!element || !(container instanceof HTMLElement)) {
     return;
   }
   const header = document.querySelector('.reading-topbar')?.getBoundingClientRect().height ?? 0;
-  const top = element.getBoundingClientRect().top + window.scrollY - header - 150;
-  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  const offset = element.getBoundingClientRect().top - container.getBoundingClientRect().top;
+  const top = container.scrollTop + offset - header - 150;
+  container.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
 }
+
+const resumeNextButton = ref<HTMLElement>();
+const topNextButtonVisible = ref(false);
+let homeScrollContainer: HTMLElement | null = null;
+const showFloatingNext = computed(() => !!nextUnreadAfterLast.value && !(
+  canResume.value && !isCurrentlyReading.value && topNextButtonVisible.value
+));
+const floatingNext = computed(() => (
+  showFloatingNext.value ? nextUnreadAfterLast.value : undefined
+));
+
+function updateTopNextVisibility() {
+  const element = resumeNextButton.value;
+  if (!element) {
+    topNextButtonVisible.value = false;
+    return;
+  }
+  const rect = element.getBoundingClientRect();
+  topNextButtonVisible.value = rect.bottom > 8 && rect.top < window.innerHeight - 8;
+}
+
+function bindHomeScroll() {
+  homeScrollContainer = document.querySelector('.reading-home');
+  homeScrollContainer?.addEventListener('scroll', updateTopNextVisibility, { passive: true });
+  window.addEventListener('resize', updateTopNextVisibility);
+  nextTick(updateTopNextVisibility);
+}
+
+onMounted(bindHomeScroll);
+onUnmounted(() => {
+  homeScrollContainer?.removeEventListener('scroll', updateTopNextVisibility);
+  window.removeEventListener('resize', updateTopNextVisibility);
+});
+watch([canResume, isCurrentlyReading, nextUnreadAfterLast], () => {
+  nextTick(updateTopNextVisibility);
+}, { flush: 'post' });
 
 function resume() {
   if (resumeKey.value) {
-    emit('select', resumeKey.value);
+    emit('resume', resumeKey.value);
   }
 }
 </script>
@@ -321,15 +375,21 @@ function resume() {
             <h3>{{ resumeTitle }}</h3>
             <p v-if="resumePreview" class="resume-text">{{ resumePreview }}</p>
           </div>
-          <button class="primary" @click="resume">
+          <button v-if="isCurrentlyReading" class="primary" @click="resume">
             <play-circle-filled class="resume-icon" />
-            {{ isCurrentlyReading ? 'Resume' : 'Read again' }}
+            Resume
+          </button>
+          <button v-else-if="nextUnreadAfterLast" ref="resumeNextButton" class="primary"
+            @click="scrollToNextUnread(nextUnreadAfterLast.index)">
+            <span>Next chapter</span>
+            <span class="resume-arrow chapter-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" /></svg>
+            </span>
           </button>
         </section>
 
-        <section v-for="(saga, sagaIndex) in sagas" :key="saga.name"
-          :id="`reading-saga-${sagaIndex}`" class="reading-saga">
-          <header class="saga-heading">
+        <section v-for="(saga, sagaIndex) in sagas" :key="saga.name" class="reading-saga">
+          <header :id="`reading-saga-${sagaIndex}`" class="saga-heading">
             <span class="saga-index">{{ pad(sagaIndex + 1) }}</span>
             <div class="saga-titles">
               <span class="saga-kicker">Arc {{ sagaIndex + 1 }}</span>
@@ -354,6 +414,7 @@ function resume() {
           <div class="timeline">
             <story-card v-for="entry in saga.entries" :key="entry.index"
               :id="`reading-entry-${entry.index}`"
+              :badge="resumeKey && entry.keys.includes(resumeKey) ? 'Last read' : undefined"
               :kicker="entry.chapters.length > 0 ? readingEntryKicker(entry) : 'Not available yet'"
               :title="readingEntryTitle(entry)"
               :cover="coverOfChapters(entry.chapters)"
@@ -420,12 +481,14 @@ function resume() {
           </p>
         </section>
       </main>
-      <button v-if="nextUnreadAfterLast" class="next-unread-fab"
-        :title="`Next unread: ${nextUnreadAfterLast.title}`"
-        :aria-label="`Next unread: ${nextUnreadAfterLast.title}`"
-        @click="scrollToNextUnread(nextUnreadAfterLast.index)">
+      <button v-if="floatingNext"
+        class="next-unread-fab" :title="`Next unread: ${floatingNext.title}`"
+        :aria-label="`Next unread: ${floatingNext.title}`"
+        @click="scrollToNextUnread(floatingNext.index)">
         <span class="next-unread-label">Next chapter</span>
-        <span class="next-unread-arrow">&darr;</span>
+        <span class="next-unread-arrow chapter-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 4v15m0 0l-6-6m6 6l6-6" /></svg>
+        </span>
       </button>
     </div>
 
@@ -438,6 +501,7 @@ function resume() {
       </header>
       <div v-if="activeTab === 'skin'" class="timeline side-timeline library-timeline">
         <story-card v-for="skin in skinCards" :key="skin.key"
+          :badge="resumeKey === skin.key ? 'Last read' : undefined"
           variant="skin"
           :kicker="skin.chapter"
           :title="skin.title"
@@ -452,10 +516,10 @@ function resume() {
       </div>
       <div v-else class="timeline side-timeline library-timeline">
         <story-card v-for="chapter in libraryChapters" :key="chapter.name"
+          :badge="chapterBadge(chapter)"
           variant="side"
           :kicker="chapterCardKicker(chapter, activeTab as ChapterType)"
           :title="chapterCardTitle(chapter, activeTab as ChapterType)"
-          :subtitle="`${navigation.chapterKeys(chapter).length} scenes`"
           :cover="coverOfChapter(chapter)"
           :cover-crop="cropForChapter(chapter)"
           :doll="modDollForChapter(chapter)"
@@ -661,6 +725,7 @@ function resume() {
   margin-bottom: 2em;
   border: 1px solid #fdb30080;
   background: linear-gradient(90deg, #fdb30012, transparent 60%);
+  scroll-margin-top: 118px;
 }
 .install-banner {
   display: flex;
@@ -739,6 +804,74 @@ function resume() {
   cursor: pointer;
   white-space: nowrap;
 }
+.resume-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05em;
+  height: 1.05em;
+  margin-left: 0.05em;
+  color: inherit;
+  line-height: 0;
+}
+.chapter-arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.15s ease;
+}
+.reading-resume .primary:hover .chapter-arrow svg {
+  transform: translateY(2px);
+}
+.next-unread-fab {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.42rem 0.5rem 0.42rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #fdb300b8;
+  background: linear-gradient(135deg, #17140def, #0b0b0df2);
+  color: #f4f4f5;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px #000c, 0 0 0 1px #fdb30022 inset;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.next-unread-fab:hover {
+  border-color: #fdb300;
+  box-shadow: 0 8px 24px #000e, 0 0 10px #fdb30033;
+  transform: translateY(-2px);
+}
+.next-unread-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd166, #fdb300);
+  color: #0b0b0d;
+  font-size: 1rem;
+  line-height: 1;
+  box-shadow: 0 2px 8px #fdb30055;
+}
+.next-unread-arrow svg {
+  width: 1em;
+  height: 1em;
+  stroke-width: 2.6;
+}
 .resume-icon {
   width: 1.1em;
   height: 1.1em;
@@ -751,44 +884,6 @@ function resume() {
   padding-top: 1em;
   border-top: 1px solid #ffffff22;
   scroll-margin-top: 130px;
-}
-.next-unread-fab {
-  position: fixed;
-  right: 1.4rem;
-  bottom: 1.4rem;
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.45rem 0.55rem 0.45rem 1rem;
-  border-radius: 999px;
-  border: 1px solid #fdb300aa;
-  background: #0b0b0df0;
-  color: #f4f4f5;
-  font-family: 'Noto Sans SC', sans-serif;
-  font-size: 0.82rem;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  box-shadow: 0 4px 16px #000c, 0 0 0 1px #fdb30022 inset;
-  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
-}
-.next-unread-fab:hover {
-  background: #17140d;
-  border-color: #fdb300;
-  transform: translateY(-2px);
-}
-.next-unread-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.9rem;
-  height: 1.9rem;
-  border-radius: 50%;
-  background: #fdb300;
-  color: #0b0b0d;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1;
 }
 .manga-notice {
   display: flex;

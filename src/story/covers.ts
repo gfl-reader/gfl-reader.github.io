@@ -23,7 +23,16 @@ export interface CoverCrop {
 
 export interface ModDoll {
   character: string;
-  sprites: { id: string; url: string }[];
+  sprites: {
+    id: string;
+    url: string;
+    /** Midpoint between the eyes, as a fraction of sprite width. */
+    faceX?: number;
+    /** Midpoint between the eyes, as a fraction of sprite height. */
+    faceY?: number;
+    /** How the anchor was obtained: "yunet" or "manual". */
+    faceSource?: string;
+  }[];
   metrics?: {
     width: number;
     height: number;
@@ -125,10 +134,10 @@ export function modDollForChapter(chapter: Chapter): ModDoll | undefined {
 
 /**
  * Default placement of the MOD doll on a cover. `x` is the percentage of the
- * cover width where the alpha-density centre of the upper body (head and
- * shoulders) sits; the sprite is shifted horizontally by its own centroid so
- * every face lines up. Vertical placement and zoom keep the previous
- * top-anchored defaults, relative to the visible sprite height.
+ * cover width where the visible face (eye midpoint) should sit; the sprite is
+ * shifted horizontally by its own face anchor so every face lines up.
+ * Vertical placement and zoom keep the top-anchored defaults, relative to the
+ * existing metrics.
  */
 export function defaultDollPlacement(doll: ModDoll): { x: number; y: number; scale: number } {
   const { metrics } = doll;
@@ -205,4 +214,26 @@ export function visibleDensityCenterX(
     }
   }
   return centroidOf(rows, 0.42) ?? 0.5;
+}
+
+/**
+ * Horizontal anchor (fraction of the sprite width) of the visible face for the
+ * sprite actually rendered on a card. MOD sprites carry a detected face point
+ * (midpoint between the eyes) in mod-dolls.json; when a sprite has none, fall
+ * back to the visible skin/density heuristic inside the crop window.
+ */
+export function dollFaceAnchorX(
+  doll: ModDoll | undefined,
+  spriteUrl: string | undefined,
+  topPercent: number,
+  heightPercent: number,
+): number {
+  if (!doll) {
+    return 0.5;
+  }
+  const sprite = doll.sprites.find((candidate) => candidate.url === spriteUrl);
+  if (sprite && typeof sprite.faceX === 'number' && Number.isFinite(sprite.faceX)) {
+    return sprite.faceX;
+  }
+  return visibleDensityCenterX(doll, topPercent, heightPercent);
 }
