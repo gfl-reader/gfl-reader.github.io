@@ -68,6 +68,11 @@ export function coverForChapter(chapter: Chapter): string | undefined {
   return candidates && candidates.length > 0 ? candidates[0].url : generatedCovers[chapter.name];
 }
 
+/** The official promotional / login art from IOP Wiki, if one was mirrored. */
+export function promotionalCoverForChapter(chapter: Chapter): string | undefined {
+  return iopCovers[chapter.name];
+}
+
 export function coverForChapters(chapters: Chapter[]): string | undefined {
   return chapters.map(coverForChapter).find(Boolean);
 }

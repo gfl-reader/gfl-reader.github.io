@@ -7,7 +7,8 @@ import { ContentCopyFilled, DeleteFilled, DownloadFilled } from '@vicons/materia
 import type { Chapter, ChapterType } from '../../types/assets';
 import { CHAPTER_TYPE_ORDER, navigation } from '../../story/navigation';
 import {
-  coverForChapter, hasPromotionalCover, savedCoverChoices, savedCoverCrops,
+  coverForChapter, hasPromotionalCover, promotionalCoverForChapter,
+  savedCoverChoices, savedCoverCrops,
   type CoverCrop,
 } from '../../story/covers';
 import { chapterCardKicker, chapterCardTitle } from '../../story/display';
@@ -16,6 +17,7 @@ interface Candidate {
   url: string;
   count: number;
   cg: boolean;
+  promo?: boolean;
 }
 
 const candidateModules = import.meta.glob(
@@ -116,7 +118,13 @@ function effectiveCover(chapter: Chapter): string | undefined {
 }
 
 function candidateList(chapter: Chapter): Candidate[] {
-  const list = candidates[chapter.name] ?? [];
+  const promo = promotionalCoverForChapter(chapter);
+  const list = [...(candidates[chapter.name] ?? [])];
+  if (promo) {
+    list.unshift({
+      url: promo, count: 0, cg: false, promo: true,
+    });
+  }
   const current = effectiveCover(chapter);
   if (current && !list.some((candidate) => candidate.url === current)) {
     return [{ url: current, count: 0, cg: false }, ...list];
@@ -281,7 +289,7 @@ function download() {
             :title="candidate.url" @click="selectCandidate(row.chapter, candidate.url)">
             <img :src="displayUrl(candidate.url)" loading="lazy" alt="" />
             <span class="candidate-tag">
-              {{ candidate.cg ? 'CG' : 'BG' }}
+              {{ candidate.promo ? 'PROMO' : (candidate.cg ? 'CG' : 'BG') }}
               <template v-if="candidate.count > 0">x{{ candidate.count }}</template>
             </span>
           </button>

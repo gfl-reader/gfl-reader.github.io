@@ -24,9 +24,7 @@ import { READING_ORDER_SAGAS } from '../../story/readingOrder';
 import { isStoryRead, statsFor } from '../../story/progress';
 import { chapterLabel, readingEntryLabel } from '../../story/display';
 
-import jsonChapterPresets from '../../assets/chapters.json';
-
-const chapterPresets: GfChaptersInfo = jsonChapterPresets;
+import { chapters as chapterPresets } from '../../story/chapterData';
 
 type StoryMenuOption = MenuOption & TreeSelectOption & {
   /** Story file keys whose progress is shown next to this entry. */
