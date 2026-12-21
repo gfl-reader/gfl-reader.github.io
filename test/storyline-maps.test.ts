@@ -96,8 +96,9 @@ describe('generated Storyline Connections maps', () => {
       if (nodes.length > 1) {
         multiNodeChapters += 1;
         assert.ok(map.edges.length > 0, `${id} has multiple stories but no edges`);
-        // Generated maps are connected paths (lanes + reading-order bridges).
-        assert.equal(map.edges.length, nodes.length - 1, `${id}: map is not one connected tree`);
+        // Each evidence-backed flow is its own lane; separate lanes are NOT
+        // joined by invented last-to-next bridges.
+        assert.equal(map.edges.length, nodes.length - map.groups.length, `${id}: lanes are not independent paths`);
         nodes.forEach((node) => {
           assert.ok(
             (incoming.get(node) ?? 0) + (outgoing.get(node) ?? 0) > 0,
@@ -132,23 +133,19 @@ describe('generated Storyline Connections maps', () => {
     });
     assert.equal(multiNodeChapters, 189);
     assert.equal(singleNodeChapters, 85);
-    assert.equal(generatedEdges, 3364);
+    assert.equal(generatedEdges, 3235);
   });
 
-  test('interpreter perspective lanes are kept together and then connected', () => {
+  test('interpreter perspective lanes stay separate with no invented bridges', () => {
     const dual = generatedMaps.chapters['main::EP. 13.25 Dual Randomness'];
-    // C side, A side, the shared epilogue and the Ranking map extra.
-    assert.equal(dual.groups.length, 4, 'C/A perspective lanes plus epilogue/extras');
+    // C side, A side and the shared epilogue; gameplay-only Ranking map removed.
+    assert.equal(dual.groups.length, 3, 'C/A perspective lanes plus epilogue');
     const mirror = generatedMaps.chapters['main::EP. 13.5 Mirror Stage'];
     assert.equal(mirror.groups.length, 3, 'A track, B track and news segments');
-    // A lane change is a cross-flow edge from one lane's last node to the next root.
-    const groups = generatedMaps.chapters['main::EP. 13.5 Mirror Stage'].groups
-      .flatMap((group) => group);
-    const sources = new Set(mirror.edges.map((edge) => edge.source));
-    groups.forEach((root) => assert.ok(sources.has(root) || mirror.edges.length > 0));
     assert.equal(
       mirror.edges.length,
-      (rawChapters.main.find((c) => c.name === 'EP. 13.5 Mirror Stage')?.stories.length ?? 0) - 1,
+      (rawChapters.main.find((c) => c.name === 'EP. 13.5 Mirror Stage')?.stories.length ?? 0)
+        - mirror.groups.length,
     );
   });
 
@@ -344,8 +341,9 @@ describe('story titles from the interpreter', () => {
     assert.equal(titles.get('-68-point-6.txt'), 'Combat Report #6?');
     assert.equal(titles.get('-51-4-2-tip.txt'), 'A bunch of random stuff');
     assert.equal(titles.get('-33-59-4-point13290.txt'), 'Fractured Cognition IV- Combat');
-    assert.equal(titles.get('-41-3-4-ex99point92405.txt'), 'Ranking map junk');
-    assert.equal(titles.get('battleavg/-41-specoalbattletips.txt'), '41 Specoalbattletips');
+    assert.equal(titles.has('-41-3-4-ex99point92405.txt'), false);
+    assert.equal(titles.has('battleavg/-41-specoalbattletips.txt'), false);
+    assert.equal(titles.has('-41-4-4-ex99point92686.txt'), false);
     assert.equal(titles.get('-36-5-ex.txt'), 'Escape Acceleration EX-II');
     assert.equal(titles.get('-44-t2-2-ex.txt'), '44 T2 2 Ex');
     assert.equal(titles.get('-75-ext-04.txt'), '75 Ext 04');
@@ -353,7 +351,7 @@ describe('story titles from the interpreter', () => {
     assert.equal(titles.get('theater/theaterguide.txt'), 'Theaterguide');
     [
       '-68-point-1.txt', '-51-4-2-tip.txt', '-33-59-4-point13290.txt',
-      'battleavg/-41-specoalbattletips.txt', '-36-5-ex.txt', '-44-t2-2-ex.txt',
+      '-36-5-ex.txt', '-44-t2-2-ex.txt',
       '-75-ext-04.txt', '-76-ext-02.txt', 'theater/theaterguide.txt',
     ].forEach((file) => assert.ok(fs.existsSync(`public/stories/${file}`), `${file} kept on disk`));
   });
