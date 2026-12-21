@@ -32,23 +32,28 @@ function isGeneric(url: string): boolean {
 /**
  * A background line looks like
  * `:background[] :classes[!night] /images/background/name.png`.
- * The image is the last token.
+ * Background file names can contain spaces, so the URL is everything after
+ * the leading `:directive[...]` markers, not just the last whitespace token.
  */
 function backgroundOf(content: string): string | undefined {
   const lines = content.split('\n');
   for (let i = 0; i < lines.length; i += 1) {
-    const line = lines[i].trim();
-    if (line.startsWith(':background[')) {
-      const tokens = line.split(/\s+/);
-      const url = tokens[tokens.length - 1];
-      if (url.startsWith('/') || url.startsWith('http')) {
-        return url;
-      }
+    let line = lines[i].trim();
+    if (!line.startsWith(':background[')) {
+      continue;
+    }
+    while (/^:\w+\[[^\]]*\]\s*/.test(line)) {
+      line = line.replace(/^:\w+\[[^\]]*\]\s*/, '');
+    }
+    const url = line.replace(/\\/g, '').trim();
+    if (url.startsWith('/') || url.startsWith('http')) {
+      return url;
     }
   }
   // Not every story opens with a background directive; the preload list often
   // still references the art used later in the story.
-  const referenced = content.match(/\/images\/background\/[^"'\s\\]+/g) ?? [];
+  const referenced = (content.match(/\/images\/background\/[^"'\n\\]+/g) ?? [])
+    .map((url) => url.trim());
   return referenced.find((url) => !isGeneric(url)) ?? referenced[0];
 }
 
