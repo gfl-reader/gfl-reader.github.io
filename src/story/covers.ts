@@ -24,10 +24,17 @@ export interface CoverCrop {
 export interface ModDoll {
   character: string;
   sprites: { id: string; url: string }[];
-  metrics?: { width: number; height: number; bbox: number[] };
+  metrics?: {
+    width: number;
+    height: number;
+    bbox: number[];
+    centroid?: [number, number] | undefined;
+    rows?: number[][];
+    skinRows?: number[][];
+  };
 }
 
-const modDolls = jsonModDolls as Record<string, ModDoll>;
+const modDolls = jsonModDolls as unknown as Record<string, ModDoll>;
 
 /**
  * Per-background default crops. Only listed backgrounds get a custom Y;
@@ -117,19 +124,85 @@ export function modDollForChapter(chapter: Chapter): ModDoll | undefined {
 }
 
 /**
- * Default placement of the MOD doll on a cover, relative to how much of the
- * sprite image the character actually occupies: the top 30% of the visible
- * sprite fills the cover height. X=50 puts the sprite on the right half.
+ * Default placement of the MOD doll on a cover. `x` is the percentage of the
+ * cover width where the alpha-density centre of the upper body (head and
+ * shoulders) sits; the sprite is shifted horizontally by its own centroid so
+ * every face lines up. Vertical placement and zoom keep the previous
+ * top-anchored defaults, relative to the visible sprite height.
  */
 export function defaultDollPlacement(doll: ModDoll): { x: number; y: number; scale: number } {
   const { metrics } = doll;
   if (!metrics || metrics.height <= 0) {
-    return { x: 50, y: 0, scale: 400 };
+    return { x: 54, y: 0, scale: 400 };
   }
   const [, top, , bottom] = metrics.bbox;
-  const visible = Math.max(1, (bottom - top) / metrics.height);
+  const visible = Math.max(0.01, (bottom - top) / metrics.height);
   const rawScale = 100 / (0.3 * visible);
   const scale = Math.min(900, Math.max(100, Math.round(rawScale)));
   const y = Math.round(-((top / metrics.height) * scale) - 2);
-  return { x: 50, y, scale };
+  return { x: 54, y, scale };
+}
+
+/**
+ * Horizontal density centre (fraction of the image width) of the top 42% of
+ * opaque pixels that are actually visible inside the cover for the given top
+ * offset and sprite height (both in percent of the cover height). Focusing on
+ * the topmost visible pixels tracks the head/face even when large weapons or
+ * bodies shift the overall pixel mass sideways.
+ */
+export function visibleDensityCenterX(
+  doll: ModDoll,
+  topPercent: number,
+  heightPercent: number,
+): number {
+  const rows = doll.metrics?.rows;
+  const width = doll.metrics?.width ?? 0;
+  if (!rows || width <= 0 || heightPercent <= 0) {
+    return 0.5;
+  }
+  const top = topPercent / 100;
+  const scale = heightPercent / 100;
+  const visibleStart = Math.max(0, -top / scale);
+  const visibleEnd = Math.min(1, (1 - top) / scale);
+  if (visibleEnd <= visibleStart) {
+    return 0.5;
+  }
+  const bands = rows.length;
+  const centroidOf = (source: number[][], fraction: number) => {
+    const overlaps = source.map((row, index) => {
+      const start = index / bands;
+      const end = (index + 1) / bands;
+      const overlap = Math.max(0, Math.min(end, visibleEnd) - Math.max(start, visibleStart));
+      return overlap * row[0];
+    });
+    const total = overlaps.reduce((sum, value) => sum + value, 0);
+    if (total <= 0) {
+      return undefined;
+    }
+    const target = total * fraction;
+    let accumulated = 0;
+    let weight = 0;
+    let weightedX = 0;
+    for (let index = 0; index < source.length && accumulated < target; index += 1) {
+      const row = source[index];
+      const take = Math.min(overlaps[index], target - accumulated);
+      if (take > 0 && row[0] > 0) {
+        accumulated += take;
+        weight += take;
+        weightedX += (row[1] / row[0]) * take;
+      }
+    }
+    return weight > 0 ? weightedX / weight / width : undefined;
+  };
+  // Skin-tone pixels in the visible frame locate the face even when weapons,
+  // capes or long hair shift the overall pixel density. Fall back to the
+  // topmost visible pixels when no skin is in view.
+  const skinRows = doll.metrics?.skinRows;
+  if (skinRows) {
+    const skin = centroidOf(skinRows, 0.7);
+    if (skin !== undefined) {
+      return skin;
+    }
+  }
+  return centroidOf(rows, 0.42) ?? 0.5;
 }

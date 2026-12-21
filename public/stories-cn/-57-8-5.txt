@@ -1,0 +1,576 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Lily\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-lily/Pic_Lily_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-lily/Pic_Lily_8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-lily/Pic_Lily_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-lily/Pic_Lily_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Saki\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-saki/Pic_Saki_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-saki/Pic_Saki_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-saki/Pic_Saki_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-saki/Pic_Saki_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-saki/Pic_Saki_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tae\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-tae/Pic_Tae_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Sakura\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-sakura/Pic_Sakura_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-sakura/Pic_Sakura_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-sakura/Pic_Sakura_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-sakura/Pic_Sakura_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-sakura/Pic_Sakura_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Yugiri\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MizunoAi\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-mizunoai/Pic_MizunoAi_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-mizunoai/Pic_MizunoAi_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Junko\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-junko/Pic_Junko_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-junko/Pic_Junko_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/npc-kalin/版娘-7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-kalin/版娘-3.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_Rromantic.m4a\", \"/images/background/雪地.png\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/2023saga_corridor.png\", \"/audio/se/Rope.m4a\", \"/audio/bgm/m_halloween19_host.m4a\", \"/audio/se/AVG_Door_Close.m4a\", \"/images/background/2022saros_seasurface_b.png\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_fall_into_water.m4a\", \"/audio/bgm/BGM_Saga_AVG_Live_Good.m4a\", \"/images/background/2023saga_livingroom_b.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_splash_water.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_Door_Open.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_AMB_Rain.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_Tinnitus.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a\", \"/images/background/2023saga_villanight.png\", \"/audio/bgm/BGM_Saga_AVG_Day.m4a\", \"/audio/bgm/m_20winter_2_n.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2023saga_livingroom_c.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_livingroom_c.png
+
+:audio[] /audio/bgm/BGM_Saga_AVG_Day.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……洋房大厅。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>昨晚下了一整夜的暴雨，刚刚雨势终于转小了。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你在心里断定，这一定是个好兆头。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>大家都准备好了吗！要出发去演出场地了！</p>
+
+:se[] /audio/se/AVG_Rromantic.m4a
+
+:sprites[NPC-Lily/0/position,scale] :remote[] :narrator[星川莉莉] :color[#fff] <p>莉莉准备好了！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Saki/4/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p><span style="font-size: 1.0em">法兰秀秀，出发！！！</span></p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[NPC-Tae/4/position,scale,shake] :remote[] :narrator[山田多惠] :color[#fff] <p>哇……啊……！（一边旋转一边很兴奋地吼叫）</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>二阶堂咲已经迫不及待地扛起行李箱做好冲刺的姿势，只等你一声令下。</p>
+
+:sprites[NPC-Sakura/0/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>指挥官，我们都准备好了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>好！法兰秀秀，全体出发！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你走到大门边，颇具仪式感地拉开了门，迎接你们的是——</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_seasurface_b.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_AMB_Rain.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滚滚河流向东涌去。</p>
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>诶，洋房外面原来是河来着吗？</p>
+
+:sprites[NPC-Sakura/5/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>啊！怎么会这样？！</p>
+
+:sprites[NPC-Sakura/5/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>我们被……冲到河里了吗？！</p>
+
+:sprites[NPC-Yugiri/2/position,scale] :remote[] :narrator[夕雾] :color[#fff] <p>我记得我们原来和河之间有一段距离来着……</p>
+
+:sprites[NPC-Lily/8/position,scale] :remote[] :narrator[星川莉莉] :color[#fff] <p>我们会不会被传送到了其他地方？！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_livingroom_c.png
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[fade-in !blank] :sprites[NPC-MizunoAi/1/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>大家，冷静一下！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>水野爱小心地把住门探头向外看去。</p>
+
+:sprites[NPC-MizunoAi/3/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>我们没有被冲走，只是附近的道路全部被河水淹没了。</p>
+
+:sprites[NPC-Junko/6/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>下了一晚上的雨而已……怎么会这样？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>看看新闻吧。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你心神不定地打开了电视机，屏幕上只有一片闪烁的雪花。</p>
+
+:se[] /audio/se/AVG_splash_water.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪嗒——什么东西从屋顶掉落到了河中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只是仓促一瞥，你已经基本确定那就是电视的天线。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Sakura/7/position,scale,shake] :remote[] :narrator[源樱] :color[#fff] <p>咋办啊！咋办啊！那我们的演唱会咋办啊！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你如梦初醒，慌乱地扑到了电话机边，拨打了演出举办方的电话。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而电话机同样没有讯号。</p>
+
+:sprites[NPC-MizunoAi/3/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>……</p>
+
+:sprites[NPC-MizunoAi/3/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>指挥官，看外面的情况，恐怕整个佐贺都遭殃了。</p>
+
+:sprites[NPC-Junko/3/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>我们的演唱会……</p>
+
+:sprites[NPC-Yugiri/2/position,scale] :remote[] :narrator[夕雾] :color[#fff] <p>大概也要随着这场大雨付诸东流了。</p>
+
+:sprites[NPC-Lily/4/position,scale,shake] :remote[] :narrator[星川莉莉] :color[#fff] <p>呜哇……莉莉不要！</p>
+
+:sprites[NPC-Sakura/1/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>莉莉别哭……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>方才还热闹欢腾的气氛瞬间落入冰点，你手足无措地站在门口，看着什么也感受不到的河水奔向远方。</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[NPC-Saki/3/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p><span style="font-size: 1.0em">我不同意！我们准备了那么久，付出了那么多努力！</span></p>
+
+:sprites[NPC-Sakura/7/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>咲，我们已经改变不了什么了……</p>
+
+:sprites[NPC-Saki/3/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p>我命由我不由天！就算是游，我也要游到演出场地看看！</p>
+
+:sprites[NPC-Yugiri/1/position,scale] :remote[] :narrator[夕雾] :color[#fff] <p>不要做傻事啊，这样湍急的河水……</p>
+
+:sprites[NPC-MizunoAi/1/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>笨蛋，别乱来！</p>
+
+:sprites[NPC-Junko/6/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>指挥官，快劝劝她吧！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>二阶堂咲固执地推开了前来阻拦的队友，你看着她坚定的眼神，心情也开始动摇起来。</p>
+
+- <p>A 赞同</p>
+
+  `branch = 1`
+
+- <p>B 制止</p>
+
+  `branch = 2`
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>咲，别冲动行事，这么猛的水流太危险了。</p>
+
+:se[] /audio/se/Rope.m4a
+
+`branch == 0 or branch == 2` :sprites[NPC-Saki/3/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p>指挥官，怎么连你也这么怂啊！</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-MizunoAi/1/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>现在就应该冷静下来才行，别去做冒险的事。</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Junko/3/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>是啊，我们再一起想想办法吧。</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Sakura/1/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>咲，别去了……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>大家重新围拢在二阶堂咲的身边，但她依然坚定自己的想法。</p>
+
+:audio[] /audio/bgm/.m4a
+
+`branch == 0 or branch == 2` :sprites[NPC-Saki/3/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p>就算只有我一个人，我也会去的！</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Saki/0/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p>你们就在这里等着我的好消息吧！</p>
+
+`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_seasurface_b.png
+
+:audio[] /audio/bgm/m_20winter_2_n.m4a
+
+:se[] /audio/se/AVG_fall_into_water.m4a
+
+`branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑通——二阶堂咲胡乱地穿上救生衣就跳入了河水中。</p>
+
+`branch == 0 or branch == 2` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>咲——</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你只能眼睁睁看着她娇小的身影在凶猛的波涛间沉浮。</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Sakura/5/position,scale,shake] :remote[] :narrator[源樱] :color[#fff] <p>咋办啊咋办啊咋办啊……</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你暗自在心里捏了把汗。</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>二阶堂咲一路矫健地破开风浪，平稳地朝着岸边推进。</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>突然，她停下了游泳，然后转身面向了你们——</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[二阶堂咲] :color[#fff] <p>看见没！我没问题的！</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-MizunoAi/1/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>笨蛋，好好游啊！</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你松了口气，正准备回应她——</p>
+
+:se[] /audio/se/AVG_splash_water.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哗啦——</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一根粗壮的树干突然被暗流冲刷到了二阶堂咲的面前，来不及躲闪，二阶堂咲被树干结结实实地撞击，陷入了昏迷。</p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">咲！</span></p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Sakura/2/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>快醒醒啊，咲！</p>
+
+:se[] /audio/se/AVG_fall_into_water.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没有犹豫的时间，你立刻穿上了救生衣跃入河中，奋力朝着二阶堂咲的方向划去。</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>浑浊的河水，潜藏在暗流中的障碍物，无不干扰着你的前进。</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但你顾不上这些，也顾不上你的体力条，你拼命划到二阶堂咲的身边。</p>
+
+`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+`branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>咲……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_splash_water.m4a
+
+`branch == 0 or branch == 2` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你的眼前被黑色的波涛冲刷着。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>咲，我跟你一起去。</p>
+
+:audio[] /audio/bgm/m_20winter_2_n.m4a
+
+`branch == 0 or branch == 1` :sprites[NPC-Saki/4/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p>指挥官！我就知道你一定会站在我的身边！</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Sakura/2/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>诶，指挥官？！</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-MizunoAi/1/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>怎么连你也变笨蛋了！</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>洋房大厅瞬间炸开了锅，但你依然坚持选择。</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Saki/1/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p>你们就在这等着我们的好消息吧！</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>今晚的演唱会一定要举行！</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Junko/6/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>指挥官，再想想吧……</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Lily/5/position,scale] :remote[] :narrator[星川莉莉] :color[#fff] <p>这也太冒险了！</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你和二阶堂咲对视了一眼，彼此都从眼神中找到了勇气。</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>套上洋房中翻找出来的救生衣后，你们站在了门前，直面汹涌的河流。</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Saki/3/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p><span style="font-size: 1.0em">出发！</span></p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">冲啊！</span></p>
+
+:se[] /audio/se/AVG_fall_into_water.m4a
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_seasurface_b.png
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑通——</p>
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>整齐划一的落水声后，你跟在二阶堂咲奋力游动的身影后面，朝着看上去近在眼前的岸边划去。</p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[NPC-Saki/0/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p>指挥官，可别落后我太多！</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>放心吧，我就跟在你后面！</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你看着前方二阶堂咲矫健地破开河面，为你开辟出航线，感到一阵心安。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但就在此刻，那个矫健的身影突然一滞。</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>怎么了？</p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:se[] /audio/se/AVG_splash_water.m4a
+
+`branch == 0 or branch == 1` :sprites[NPC-Saki/6/position,scale,shake] :remote[] :narrator[二阶堂咲] :color[#fff] <p><span style="font-size: 1.0em">救命啊！我抽筋了！</span></p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>啊？！</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你赶紧加快划速，朝着二阶堂咲的方向而去，但她被河水冲走的速度远快于你……</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">咲！</span></p>
+
+:se[] /audio/se/AVG_splash_water.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[二阶堂咲] :color[#fff] <p>咕嘟嘟嘟……</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你不顾一切地划向她，看不见水中的障碍物，也看不见自己的体力条——</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚——</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你感觉后脑勺闷闷的，像是被什么敲击了。</p>
+
+:se[] /audio/se/AVG_Tinnitus.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗中，似乎有什么东西紧抓你不放。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="font-size: 0.6em">指挥官！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>混沌的被稀释模糊的声音在你耳边荡漾。</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>快救救指挥官啊！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你分辨不出是谁，你只能感觉到声音中的悲怆……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2023saga_corridor.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你睁开双眼，面前是熟悉的卧室。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我回来了？</p>
+
+:se[] /audio/se/AVG_Camera_Focus.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你走到窗边拉开窗帘，外面已是沉沉的夜。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>糟了！演唱会！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Door_Open.m4a
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>连鞋也顾不上穿，你匆匆跑向大厅……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2023saga_livingroom_b.png
+
+:se[] /audio/se/AVG_Door_Close.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>大厅中一片漆黑，没有开灯。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你感到一股孤寂和冰冷从脚底升起。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>樱？小爱？纯子？</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……咲？夕雾？莉莉？多惠？</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>罗梅罗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没有任何回应。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你的心开始慌乱起来。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>3！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>谁？</p>
+
+:sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>2！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>樱？</p>
+
+:sprites[/0/] :remote[] :narrator[？] :color[#fff] <p>1！</p>
+
+:se[] /audio/se/AVG_Rromantic.m4a
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_villanight.png
+
+:audio[] /audio/bgm/BGM_Saga_AVG_Live_Good.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>灯光重新燃起，你的眼前一片明亮。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰秀秀在你的面前排开了队形，脸上带着灿烂的笑容。</p>
+
+:sprites[/0/] :remote[] :narrator[源樱] :color[#fff] <p>大家好，我们是——</p>
+
+:sprites[/0/] :remote[] :narrator[二阶堂咲] :color[#fff] <p><span style="font-size: 1.0em">法兰秀秀！！！</span></p>
+
+:sprites[/0/] :remote[] :narrator[源樱] :color[#fff] <p>接下来，请欣赏我们的演出！</p>
+
+:sprites[/0/] :remote[] :narrator[二阶堂咲] :color[#fff] <p><span style="font-size: 1.0em">请多指教！！！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>音乐响起的瞬间，你感觉眼泪也快要跟着落下。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她们在你眼前跳起了熟悉的舞蹈，你曾帮助排练过上百次，但再一次亲眼看见，你仍然觉得万分感动。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>法兰秀秀……</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你捡起地上的荧光棒挥舞起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>此刻，你就是法兰秀秀演唱会的唯一观众，你要竭尽全力为她们应援。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你吞下了哽咽，扬起比她们更加灿烂的笑容。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">法兰秀秀——！！！</span></p>
+
+:sprites[/0/] :remote[] :narrator[罗梅罗] :color[#fff] <p><span style="font-size: 1.0em">汪呜——！！！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你声嘶力竭的应援划破了这沉重的夜晚。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰秀秀失去了演出场地，但她们没有失去继续前进的勇气和信念。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你一边泪流满面，一边大喊大叫，直到体力消耗殆尽……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我又昏过去了吗？</p>
+
+:se[] /audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哗啦啦——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>浪花拍打在船底的声音，海边特有的咸味空气中飘来一丝若有似无的花香。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>你醒了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我怎么在这里？你是谁？</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>你又问了同样的问题。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我们是不是见过？</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>见与不见都已经不再重要。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>因为，命运的轮盘重新开始转动了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>什么意思？</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>一切早已开始，此刻也不曾停下。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>船只高速飞驰起来，耳边能听见海面被划破的声音……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/雪地.png
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你睁开双眼，此刻的你，似乎正躺在冰面上被谁拖拽着，身上是湿淋淋的冰冷内衣。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我……</p>
+
+:audio[] /audio/bgm/m_halloween19_host.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">阿嚏——！</span></p>
+
+:sprites[NPC-Kalin/7/] :remote[] :narrator[格琳娜] :color[#fff] <p>指挥官！你终于醒了！</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>脸蛋被冻得红红的格琳娜扑到你的身上。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……我怎么了？</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>我不知道……</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>我正准备找你对工作进度，就看见你从卧室里冲了出去……</p>
+
+:sprites[NPC-Kalin/4/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我？</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>我以为出什么急事了，就赶紧跟了上来，没想到——</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>你嘴里狂吼乱叫着什么“笑”的，就跳进了冰湖里！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Kalin/3/] :remote[] :narrator[格琳娜] :color[#fff] <p>我好不容易才用树枝把你叉上来，吓死我了！</p>
+
+:sprites[NPC-Kalin/3/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我怎么会干这种事？</p>
+
+:sprites[NPC-Kalin/3/] :remote[] :narrator[格琳娜] :color[#fff] <p>我怎么知道！以后不准做这种蠢事了！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>抱歉……阿嚏……</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜将自己的大衣披在你的身上，你哆嗦着跟她一起朝基地的方向走去。</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>对了，你的平板落在湖边，刚刚一直在发出提示声。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>又有什么紧急联络了吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你打开平板，上面出现了一个奇怪的游戏界面。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #FFFF00">“请从以下几个元素中选择您喜欢的选项。”</span></p>
+
+- <p>A温柔可爱一天能劈三吨柴的女仆偶像</p>
+
+  `branch = 1`
+
+- <p>B冷艳高贵一脚能踏穿胸口的人形偶像</p>
+
+  `branch = 2`
+
+- <p>C唱跳RAP篮球全方位发展的僵尸偶像</p>
+
+  `branch = 3`
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这是中病毒了吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你胡乱戳了戳，但界面没有任何反应。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>烦躁的你将平板收起，继续哆嗦着朝基地走去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你没有注意到，选项C自己悄悄亮了起来。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Card_Reader.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒——</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>脚下冰雪裂开的声音和命运的转轮声重叠在一起，一切再一次重新开始了。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

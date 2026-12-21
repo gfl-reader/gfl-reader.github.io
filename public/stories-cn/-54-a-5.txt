@@ -1,0 +1,472 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/rpd/pic_RPD.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PP2000\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/pp2000/pic_PP2000.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Ash127\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ash127/pic_Ash127.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR18\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/ar18/AR18_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"8\", \"url\": \"/images/npc-ange/pic_NPC_Ange_8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-ange/NPC-Ange.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_Geiger_Counter.m4a\", \"/audio/se/AVG_Spanner.m4a\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/bgm/GF_EV5_BattleL2.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/images/background/desert.png\", \"/audio/se/AVG_Shield_Startup.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/Select.m4a\", \"/images/background/主界面背景.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/Heartbeat.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/desert.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>新苏联 特沙科夫特区 一次特别行动</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>是夜，浑浊的风夹杂着令人反胃的气味，在特沙科夫的荒野上吹拂。</p>
+
+:se[] /audio/se/AVG_engine_speedup.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一辆装甲车行驶在黄沙之间，卷起的尘土将地面上不时冒出的杂草染成了棕色。</p>
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>……所以我就跟那个王八蛋说。</p>
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>想跟人形较劲，还是滚回你的预备队再练个两三年吧。</p>
+
+:sprites[PP2000/0/] :remote[] :narrator[PP-2000] :color[#fff] <p>同样是为祖国母亲战斗的同伴，你犯不上那么严苛。</p>
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>省省吧，如果都是战士我也不会这么说。</p>
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>但那些人这辈子打过最多的枪，都是在训练场里。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPD躺在车顶的护栏上，抱着自己的枪。</p>
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>真有这种糟心的工作，不都是我们来做？</p>
+
+:sprites[PP2000/0/] :remote[] :narrator[PP-2000] :color[#fff] <p>话是这么说……</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[“Я”教官] :color[#fff] <p>——别聊了。</p>
+
+:sprites[/0/] :remote[] :narrator[“Я”教官] :color[#fff] <p>接近目标位置，阿舍，把“老鹰”丢出去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从装甲车的舱室内传出一个不容置疑的声音，打断了两人的闲聊。</p>
+
+:sprites[Ash127/0/] :remote[] :narrator[ASh-12.7] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_Spanner.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一直蜷缩在角落闷声不说话的人形闻言站了起来，熟练地从一旁的箱子里取出了一台无人机。</p>
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>……我们这次的活是什么来着？</p>
+
+:sprites[PP2000/0/] :remote[] :narrator[PP-2000] :color[#fff] <p>根据报告，特沙科夫最近突然兴起的神秘教会势力就在前面的村子里盘踞着。</p>
+
+:sprites[PP2000/0/] :remote[] :narrator[PP-2000] :color[#fff] <p>因为之前的屠杀事件，上头已经把他们判定为“极端危险势力”了。</p>
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>切……这群垃圾。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻咻咻……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ASh-12.7用目镜确认并调整了飞行轨道，随即抛出了手中的无人机。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPD和PP-2000也停下了聊天，凑到手提电脑前观看起了拍摄的画面。</p>
+
+:se[] /audio/se/AVG_brake.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这时，车子也停了下来。</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>尤莉亚，准备布置临时营地。</p>
+
+:sprites[PP2000/0/] :remote[] :narrator[PP-2000] :color[#fff] <p>是，教官。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>PP-2000起身，从车顶上一跃而下。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而RPD与ASh-12.7看着屏幕，不禁皱起了眉头。</p>
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>……怎么一点动静都没有？</p>
+
+:sprites[Ash127/0/] :remote[] :narrator[ASh-12.7] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_NightVision_Start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ASh-12.7操作了一番，将画面调整为热成像镜头。</p>
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>……</p>
+
+:sprites[Ash127/0/] :remote[] :narrator[ASh-12.7] :color[#fff] <p>……还是没有。</p>
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>我看得见！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>喂，教官，村子里没人！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她转头趴到栏杆上，冲着车下仍在布置的两人说话。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>PP-2000刚刚拉好反光布，而她身边的人已经落座在了会议桌前。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>……阿舍，把设备装好。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>谢尔盖……</p>
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>在！</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>闭上你的嘴。</p>
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>……是！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/主界面背景.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在距目标村镇仅有三公里的野地中，临时搭建的营地里，昏黄的灯映照着士兵们沉寂的面庞。</p>
+
+:se[] /audio/se/AVG_Shield_Startup.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>沙黄色的装甲车旁，已经安装好的设备开始了正常运转。</p>
+
+:se[] /audio/se/AVG_Camera_Focus.m4a
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>……侦察机已经绕了几圈。</p>
+
+:sprites[RPD/0/] :remote[] :narrator[RPD] :color[#fff] <p>没有发现任何异常情况。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>……</p>
+
+:sprites[PP2000/0/] :remote[] :narrator[PP-2000] :color[#fff] <p>他们可能已经从这里撤走了。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>连村民一起吗？</p>
+
+:sprites[PP2000/0/] :remote[] :narrator[PP-2000] :color[#fff] <p>这……</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>侦察机没有发现任何人员活动的迹象。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>但这里是个村落，不是军事基地，这本来就是最危险的异常了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“Я” 教官侧过身，用手杖指了指白板上的地图。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>这里刚好位于我们的防线包围区。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>我们来的方向是唯一的豁口，除非和我们正面碰撞。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>否则他们无路可逃——他们就在这里，而且已经知道我们来了。</p>
+
+:sprites[Ash127/0/] :remote[] :narrator[ASh-12.7] :color[#fff] <p>……该怎么办？</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>照原计划，我们进入村落。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>搜索目标，然后清除他们。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>如果他们真的消失了，也要收集遗留的踪迹。</p>
+
+:sprites[/0/] :remote[] :narrator[三人] :color[#fff] <p>是！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/desert.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲呲……</p>
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“Я” 教官戴着耳机。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面前的所有通讯工具和雷达全部处于工作状态。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>每一分，每一秒，她的神经都越加紧绷，她的头疼都在不断加剧。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即便如此，她依然在保持运算。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是新苏联国家安全部第七总局下属改进作战训练队“Я”分队的一次特别行动。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>受总部的命令，“Я”分队的精英们毫无疑虑地前往了前线。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而她作为战地指挥员，要对任务目标，以及自己的下属负责。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但她无法亲临前线。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……或许也正是因为这个理由，此时此刻，她的脸色非常沉重。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>汇报情况。</p>
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">我们已经进入目标区域，暂时没有发现敌方单位。</span></p>
+
+:sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">建筑内已确认平民尸体……我们在寻找生还者。</span></p>
+
+:sprites[RPD/0/通讯框] :remote[RPD/0] :narrator[RPD] :color[#fff] <p><span style="color: #00CCFF">该死的……阿舍，做一下尸检。</span></p>
+
+:sprites[RPD/0/通讯框] :remote[RPD/0] :narrator[RPD] :color[#fff] <p><span style="color: #00CCFF">伤口好像不太对劲……</span></p>
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">这是……！</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>尤莉亚，什么情况？</p>
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">报告教官，我们在尸体上发现了熟悉的伤口。</span></p>
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">……这些被处刑的平民是被枪杀的，敌人拥有不同型号的热武器，数量不明。</span></p>
+
+:sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">死者体表有明显硅化。</span></p>
+
+:sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">他们都是辐射病患者。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>辐射病患者……</p>
+
+:se[] /audio/se/AVG_Camera_Focus.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“Я”教官似乎意识到了什么，操纵着无人机降低了飞行高度。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>你们所在位置的辐射量异常超标。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>注意空气净化荷载量。</p>
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">辐射值比村外高很多……</span></p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>有可能是那些邪教徒的杰作。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>教官沉吟着，目光一刻也不敢离开桌面上的地图。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尽管她们没有携带足够的电子设备，但即使是在纸面上，她也能还原出完整的俯瞰视角。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在她的脑中。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……持有热武器的神秘宗教团伙，莫名升高的辐射浓度，还有被残杀的平民尸体。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p><span style="color: #A9A9A9">她们到底是什么人……究竟有何目的……</span></p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“Я” 教官顺手拿起了一旁的情报资料。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>现下，唯一知道的，她们的特征……就是以“白色”为主色调。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">教官……我觉得情况不大对劲。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而这时候，在通讯的另一头，PP-2000似乎也感觉到了什么。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>三人前进的脚步随着她的声音而短暂地停止了下来。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>什么意思？</p>
+
+:sprites[AR18/6/position|PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">现场比我们侦察的结果要更加复杂。</span></p>
+
+:sprites[AR18/6/position|PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">我们还要按原计划前进吗？</span></p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>……依照指挥手册，在信息情报不明朗的情况下。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>冒进是战场大忌，准备一下，撤出来。</p>
+
+:sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">等等……</span></p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>有什么问题？</p>
+
+:sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">虽然……目标区域的确比已知情报要大很多。</span></p>
+
+:sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">但我们的状态可以继续任务。</span></p>
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">我状态绝佳，可以继续探索。</span></p>
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">……教官，这次如果放跑他们，下一次想要再抓住，机会可就渺茫了。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“Я”教官思考了一会。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>不行……</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>现在的情况，撤退才是最稳妥的选择。</p>
+
+:sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">明白了……</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲呲……</p>
+
+:sprites[RPD/0/通讯框] :remote[RPD/0] :narrator[RPD] :color[#fff] <p><span style="color: #00CCFF">……什么声音？</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这时候，通讯的另一侧突然传来了异常的声响。</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“Я”教官皱了皱眉，低头检查了一下通讯频道。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>……通讯频道被干扰了！</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>从那里撤出去！立刻马——</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">轰！！</span></p>
+
+:audio[] /audio/bgm/GF_EV6_90w_pt3.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲呲——</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p><span style="font-size: 1.0em">尤莉亚！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“Я” 教官发出的怒吼声将足以刺破耳膜的轰鸣压了下去。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">我们被攻击了！</span></p>
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">该死！他们冒出来了！四面八方……到处都是……</span></p>
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">白色！</span></p>
+
+:se[] /audio/se/AVG_Geiger_Counter.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴，滴。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>辐射仪亮起了红灯，对致死量的辐射率开始发出哀鸣。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>冷静下来，按照战术摆好防御阵型！</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲呲……</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">我们被包围了！她们的火力——远超情报预料！</span></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[RPD/0/通讯框] :remote[RPD/0] :narrator[RPD] :color[#fff] <p><span style="color: #00CCFF">靠！这真是宗教团伙？</span></p>
+
+:sprites[RPD/0/通讯框] :remote[RPD/0] :narrator[RPD] :color[#fff] <p><span style="color: #00CCFF">你说她们是正规军我也信了！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“Я” 教官的心猛地一沉。</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">正在计算突围路线……</span></p>
+
+:sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">……我们应该立刻从西北方向突围。</span></p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>袭击你们的火力源头就在西北角。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>你是怎么做出这个判断的？</p>
+
+:sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">我认为那样的火力不可能无间隙覆盖……现在的话，说不定会有中空期。</span></p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>……风险太大了。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">轰！</span></p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">防守阵型完成……东边，西边，西南边均有火力覆盖。</span></p>
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">我们被困在这了！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“Я”教官深吸了一口气，力图令自己保持冷静。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>不要乱了阵脚，我们才是追击的一方。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>做好坚守准备，她们迟早会放弃进攻！</p>
+
+:sprites[RPD/0/通讯框] :remote[RPD/0] :narrator[RPD] :color[#fff] <p><span style="color: #00CCFF">但是……</span></p>
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即便队员们不说，“Я”教官也从现场的回音中，感受到了状况的严峻。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>思考……她必须思考，有什么能够……</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴……</p>
+
+:background[] :classes[!night] /images/background/desert.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯！</p>
+
+:sprites[PP2000/0/通讯框] :remote[PP2000/0] :narrator[PP-2000] :color[#fff] <p><span style="color: #00CCFF">什……什么？</span></p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>那是什么声音？立刻汇报！</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[RPD/0/通讯框] :remote[RPD/0] :narrator[RPD] :color[#fff] <p><span style="color: #00CCFF">报，报告……西北方向出现火光。</span></p>
+
+:sprites[RPD/0/通讯框] :remote[RPD/0] :narrator[RPD] :color[#fff] <p><span style="color: #00CCFF">敌方火力出现空白区域！</span></p>
+
+:audio[] /audio/bgm/GF_EV5_BattleL2.m4a
+
+:sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">信号灯！是我们的人！</span></p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯信号内忽然传出一阵杂音。</p>
+
+:sprites[NPC-Ange/8/通讯框] :remote[NPC-Ange/8] :narrator[？？？？] :color[#fff] <p><span style="color: #00CCFF">冷静下来，支援已经就位。</span></p>
+
+:sprites[NPC-Ange/8/通讯框] :remote[NPC-Ange/8] :narrator[？？？？] :color[#fff] <p><span style="color: #00CCFF">继续战斗，不要自乱阵脚。</span></p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>……！？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>响起的通讯中，一个不容置疑的陌生女声突然插入了几人的对话。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伴随着她的出现，前线的战火声也变得愈加混乱。</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[“Я”教官] :color[#fff] <p>你是——？</p>
+
+:sprites[NPC-Ange/0/通讯框] :remote[NPC-Ange/0] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">我是“狼群小队”的指挥官安洁莉娅。</span></p>
+
+:sprites[NPC-Ange/0/通讯框] :remote[NPC-Ange/0] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">现在这里的指挥权由我接手——“Я”分队。</span></p>
+
+:sprites[NPC-Ange/0/通讯框] :remote[NPC-Ange/0] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">启动13号防御阵型，坚守阵地，援兵很快就到。</span></p>
+
+:sprites[Ash127/0/通讯框] :remote[Ash127/0] :narrator[ASh-12.7] :color[#fff] <p><span style="color: #00CCFF">……了解。</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

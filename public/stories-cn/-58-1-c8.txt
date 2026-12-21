@@ -1,0 +1,758 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Pamzan\", \"sprites\": [{\"name\": \"12\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_12.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_13.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_10.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"11\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_11.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"19\", \"url\": \"/images/npc-ange/NPC-ange_jobless_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"22\", \"url\": \"/images/npc-ange/NPC-ange_jobless_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"20\", \"url\": \"/images/npc-ange/NPC-ange_jobless_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"21\", \"url\": \"/images/npc-ange/NPC-ange_jobless_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"33\", \"url\": \"/images/npc-ange/NPC-ange_teenager_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"34\", \"url\": \"/images/npc-ange/NPC-ange_teenager_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"36\", \"url\": \"/images/npc-ange/NPC-ange_teenager_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"37\", \"url\": \"/images/npc-ange/NPC-ange_teenager_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"35\", \"url\": \"/images/npc-ange/NPC-ange_teenager_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"23\", \"url\": \"/images/npc-ange/NPC-ange_student_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"24\", \"url\": \"/images/npc-ange/NPC-ange_student_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ahmin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-ahmin/NPC-Ahmin_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-ahmin/NPC-Ahmin_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Sana\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-sana/NPC-Sana_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-sana/NPC-Sana_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-sana/NPC-Sana_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Laplace\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-laplace/NPC-Laplace_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/an94/AN94_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/an94/pic_AN94.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ak12/AK12_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ak12/pic_AK12.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/雪地.png\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/images/background/2023slow_lastwords_a.png\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/2023slow_lecturetheatre.png\", \"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/images/background/2023slow_lastwords_b.png\", \"/audio/bgm/GF_EV6_SF_pt3.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_bigglassbreak.m4a\", \"/images/background/2023slow_operation_c.png\", \"/images/background/metro.png\", \"/audio/bgm/GF_EV6_G&K_pt3.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/images/background/2023slow_drillground.png\", \"/images/background/bg-kitchen.png\", \"/audio/se/AVG_pistol_finalshot_sup.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/2022saros_mansionlobby.png\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_2022Saros_button.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/audio/se/Select.m4a\", \"/images/background/冰湖.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/images/background/2023slow_lastwords_c.png\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2023slow_lastwords_c.png
+
+:audio[] /audio/bgm/GF_EV4_Map3.m4a
+
+:classes[fade-in !blank night] :sprites[NPC-Pamzan/12/position] :remote[] :narrator[甘拉狄] :color[#fff] <p>哈哈……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他发出低沉又狂妄的笑声，手中的枪已然耗尽了弹药。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>站在他对面的安洁固执地举起手枪，颤抖的手指迟迟没有扣下扳机。</p>
+
+:sprites[NPC-Pamzan/12/position] :remote[] :narrator[甘拉狄] :color[#fff] <p>你为什么不开枪？没记错的话，你还有最后一颗子弹。</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/12/position] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/12/position] :remote[] :narrator[甘拉狄] :color[#fff] <p>还是说，你想留给自己？</p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/12/position] :remote[] :narrator[安洁] :color[#fff] <p>告诉我，到底发生了什么？</p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/12/position] :remote[] :narrator[安洁] :color[#fff] <p>你的身上，到底发生了什么？</p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/13/position] :remote[] :narrator[甘拉狄] :color[#fff] <p>你不配问出这个问题！</p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/13/position] :remote[] :narrator[甘拉狄] :color[#fff] <p>你是一切悲剧的始作俑者，大哥和纱那都被你亲手杀害……</p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/13/position] :remote[] :narrator[安洁] :color[#fff] <p>你到底在说些什么？</p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/13/position] :remote[] :narrator[安洁] :color[#fff] <p>别斯兰的事情你忘了吗？！</p>
+
+:classes[blank] :sprites[NPC-Pamzan/13/position] :remote[] :narrator[甘拉狄] :color[#fff] <p>死也不会忘！</p>
+
+:classes[blank] :sprites[NPC-Pamzan/13/position] :remote[] :narrator[甘拉狄] :color[#fff] <p>在别斯兰，他们……都死在你的枪下……</p>
+
+:background[] :classes[!night] /images/background/2023slow_lecturetheatre.png
+
+:classes[fade-in !blank !night] :sprites[NPC-Ahmin/0/] :remote[] :narrator[艾赫明] :color[#fff] <p>安洁……为什么？</p>
+
+:classes[!fade-in] :sprites[NPC-Sana/3/position] :remote[] :narrator[纱那] :color[#fff] <p>安洁姐姐，不要拿枪指着我好吗？我很害怕……</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即便艾赫明和纱那苦苦哀求，安洁也没有放下手中的枪。</p>
+
+:sprites[/0/] :remote[] :narrator[甘拉狄] :color[#fff] <p>你在干什么！把枪放下！</p>
+
+:sprites[NPC-Ange/20/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听见狂奔而来的甘拉狄的呼喊，安洁只是回头冷笑了下。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰——</p>
+
+:background[] :classes[night] /images/background/2023slow_lastwords_c.png
+
+:classes[fade-in !blank night] :sprites[NPC-Pamzan/10/position] :remote[] :narrator[甘拉狄] :color[#fff] <p>杀了你！现在就杀了你！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被愤怒驱使，他丢掉了弹药耗尽的枪支，冲向了安洁。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁立刻捡回了手枪，翻滚向掩体后。</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>我从来没有……也绝不可能对她们开枪……</p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[甘拉狄] :color[#fff] <p><span style="font-size: 1.0em">杀了你！杀了你！杀了你！</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>怒意在血液中狂涌，他提着手中的刀不顾一切地冲向安洁——</p>
+
+:background[] :classes[!night] /images/background/bg-kitchen.png
+
+:classes[fade-in !blank !night] :sprites[NPC-Sana/1/position] :remote[] :narrator[纱那] :color[#fff] <p>老师怎么还没来？</p>
+
+:classes[!fade-in] :sprites[NPC-Ahmin/1/] :remote[] :narrator[艾赫明] :color[#fff] <p>就快了，先喝点牛奶吧？一会就要凉了。</p>
+
+:sprites[NPC-Sana/3/position] :remote[] :narrator[纱那] :color[#fff] <p>我不爱喝嘛，你帮我喝！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>温热的牛奶杯来到了他的面前。</p>
+
+:sprites[/0/] :remote[] :narrator[甘拉狄] :color[#fff] <p>不行哦，纱那，要是老师来了发现你还没喝光牛奶，一定不会带你去玩的。</p>
+
+:sprites[NPC-Sana/4/position] :remote[] :narrator[纱那] :color[#fff] <p>……那不行，哼！你们都不帮我！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在大哥和他温柔的注视下，纱那喝光了杯中的所有牛奶。</p>
+
+:background[] :classes[night] /images/background/2023slow_lastwords_c.png
+
+:classes[fade-in !blank night] :sprites[NPC-Pamzan/13/position] :remote[] :narrator[甘拉狄] :color[#fff] <p>纱那还那么年幼……就死在了你的枪下……</p>
+
+:classes[fade-in !blank night] :sprites[NPC-Pamzan/13/position] :remote[] :narrator[甘拉狄] :color[#fff] <p>她那么天真单纯……</p>
+
+:classes[fade-in !blank night] :sprites[NPC-Pamzan/13/position] :remote[] :narrator[甘拉狄] :color[#fff] <p>为什么死的是她，不是你？！</p>
+
+:classes[!fade-in] :sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>甘拉狄……</p>
+
+:classes[!fade-in] :sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>你的名字，真的叫甘拉狄吗？！</p>
+
+:classes[!fade-in] :sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>……想起你真正的名字！</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被愤怒扭曲得面目全非的他尖啸起来，猛地跳进了安洁所在的掩体。</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[？甘拉狄] :color[#fff] <p>我这就来……杀了你！！！</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他狂笑着高举起了手中的刀——</p>
+
+:background[] :classes[!night] /images/background/雪地.png
+
+:se[] /audio/se/AVG_pistol_finalshot_sup.m4a
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一只金黄的小鸟坠落，栽进了齐膝深的雪地里。</p>
+
+:classes[!fade-in] :sprites[NPC-Sana/3/position] :remote[] :narrator[纱那] :color[#fff] <p>呜哇……我……是我杀了它……</p>
+
+:sprites[NPC-Sana/3/position,同时置暗] :remote[] :narrator[甘拉狄] :color[#fff] <p>别哭啊……纱那……</p>
+
+:sprites[NPC-Sana/3/position] :remote[] :narrator[纱那] :color[#fff] <p>呜呜呜……我不是故意的……</p>
+
+:sprites[NPC-Sana/3/position] :remote[] :narrator[纱那] :color[#fff] <p>我没想打死小鸟……</p>
+
+:sprites[NPC-Sana/3/position,同时置暗] :remote[] :narrator[甘拉狄] :color[#fff] <p>我知道的……你只是想跟我打玩具枪玩……别哭别哭……</p>
+
+:sprites[NPC-Sana/3/position] :remote[] :narrator[纱那] :color[#fff] <p>可是我不小心打死了它……呜呜呜……</p>
+
+:sprites[NPC-Sana/3/position,同时置暗] :remote[] :narrator[甘拉狄] :color[#fff] <p>乖，别哭了，我们去找老师，她会有办法的。</p>
+
+:sprites[NPC-Sana/4/position] :remote[] :narrator[纱那] :color[#fff] <p>……真、真的吗？</p>
+
+:sprites[NPC-Sana/4/position,同时置暗] :remote[] :narrator[甘拉狄] :color[#fff] <p>嗯，她能把我救回来，也一定能救回一只小鸟。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>为纱那擦去满脸的泪水，甘拉狄牵着她走向了雪地深处……</p>
+
+:background[] :classes[night] /images/background/2023slow_lastwords_c.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank night] :sprites[NPC-Pamzan/10/position] :remote[] :narrator[？甘拉狄] :color[#fff] <p>纱那她啊……连不小心误杀一只小鸟也会哭个不停啊……</p>
+
+:classes[!fade-in] :sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[？甘拉狄] :color[#fff] <p>你怎么可以……杀掉她啊？！</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[？甘拉狄] :color[#fff] <p>她是我唯一的妹妹……我和大哥要一起守护的妹妹……</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他狠狠扼住了安洁的喉咙，将她提到空中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁脸色惨白，右腿自膝盖以下尽数消失，只剩下淋漓的鲜血。</p>
+
+:audio[] /audio/bgm/GF_EV6_SF_pt3.m4a
+
+:sprites[NPC-Ange/21/] :remote[] :narrator[安洁] :color[#fff] <p>……我没有哭。</p>
+
+:sprites[NPC-Ange/21/|NPC-Pamzan/10/position] :remote[] :narrator[？甘拉狄] :color[#fff] <p>哈啊？</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/10/position] :remote[] :narrator[安洁] :color[#fff] <p>那只小鸟坠落的时候，我没有哭。</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/10/position] :remote[] :narrator[？甘拉狄] :color[#fff] <p>你在说什么？</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/10/position] :remote[] :narrator[安洁] :color[#fff] <p>是你……</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/10/position] :remote[] :narrator[安洁] :color[#fff] <p>你捧起那只小鸟的尸体……</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/10/position] :remote[] :narrator[安洁] :color[#fff] <p>骗我说，是你故意瞄准的……</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/10/position] :remote[] :narrator[？甘拉狄] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/10/position] :remote[] :narrator[安洁] :color[#fff] <p>我当时以为你真的那么混蛋……</p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/10/position] :remote[] :narrator[安洁] :color[#fff] <p>狠狠揍了你一顿……</p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[？甘拉狄] :color[#fff] <p>闭嘴！你胡说些什么啊！！</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁的眼球血红，她拼命掰开他的手，想要为自己再争取一口氧气，却被混乱中的他攫取得更狠。</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>拉姆赞，松手……</p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[？甘拉狄] :color[#fff] <p><span style="font-size: 1.0em">闭嘴！闭嘴！闭嘴！</span></p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>你是……拉姆赞……</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>才不是……甘拉狄……</p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[？甘拉狄] :color[#fff] <p>我的名字是甘拉狄！！！</p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[？甘拉狄] :color[#fff] <p>不准用那三个字称——</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>拉、姆、赞——</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在挣扎中，她扣动了板机——</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>子弹歪歪扭扭地擦过了他的太阳穴，打掉了那枚早已松懈的零件。</p>
+
+:sprites[NPC-Pamzan/11/position] :remote[] :narrator[？甘拉狄] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>叮铃——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>零件落地的一瞬，噪音像海啸般袭来。</p>
+
+:background[] :classes[!night] /images/background/雪地.png
+
+:se[] /audio/se/AVG_pistol_finalshot_sup.m4a
+
+:classes[fade-in memories !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
+
+:classes[fade-in memories !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一只金黄的小鸟坠落，栽进了齐膝深的雪地里。</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night.m4a
+
+:classes[!fade-in] :sprites[NPC-Ange/33/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Pamzan/1/] :remote[] :narrator[拉姆赞] :color[#fff] <p>啊，小鸟掉下来了……</p>
+
+:sprites[NPC-Ange/34/] :remote[] :narrator[安娜] :color[#fff] <p>好像……是被我的子弹打中了……</p>
+
+:sprites[NPC-Pamzan/1/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜面色惨白地咬住了下嘴唇，显然是内心在和愧疚斗争。</p>
+
+:sprites[NPC-Pamzan/2/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……</p>
+
+:sprites[NPC-Pamzan/2/] :remote[] :narrator[拉姆赞] :color[#fff] <p>你吹牛！</p>
+
+:sprites[NPC-Ange/36/] :remote[] :narrator[安娜] :color[#fff] <p>什么？</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>是我干的！你哪有那个准头？</p>
+
+:sprites[NPC-Ange/37/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>我刚刚可是瞄准了好半天才打中那小鸟的！</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>你不会以为我真的在跟你打玩具枪游戏吧？你太菜了，不如打小鸟好玩！</p>
+
+:sprites[NPC-Ange/37/] :remote[] :narrator[安娜] :color[#fff] <p>……你说的都是真的？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜刚刚还惨白的小脸阴沉了起来。</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>对啊，怎么样！</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>回应他无赖嘴脸的，是来自安娜的一记拳头。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像小时候的很多个午后，两人又恶狠狠地打了一架，直到大哥找到并分开了他们。</p>
+
+:background[] :classes[!night] /images/background/2023slow_lastwords_c.png
+
+:classes[fade-in !blank !memories] :sprites[NPC-Pamzan/10/position] :remote[] :narrator[？拉姆赞] :color[#fff] <p>……安娜？</p>
+
+:classes[!fade-in] :sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他懵然地松开了手，安洁跌落在地。</p>
+
+:sprites[NPC-Pamzan/10/position,shake] :remote[] :narrator[？拉姆赞] :color[#fff] <p>不可能……你在骗我！</p>
+
+:sprites[NPC-Pamzan/10/position,shake] :remote[] :narrator[？拉姆赞] :color[#fff] <p>我不相信！</p>
+
+:sprites[NPC-Pamzan/10/position,shake] :remote[] :narrator[？拉姆赞] :color[#fff] <p>不是安娜……是纱那……</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>那一次……在出去玩之前，我为了赢你……</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>悄悄把你的玩具枪里的子弹倒掉了一半……</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[？拉姆赞] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>我们一路打到白桦林那里，你的子弹早用光了……</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[？拉姆赞] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/20/] :remote[] :narrator[安洁] :color[#fff] <p>拉姆赞，你是拉姆赞……</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——他胡乱地将刀劈向了地面。</p>
+
+:sprites[NPC-Pamzan/11/position] :remote[] :narrator[？拉姆赞] :color[#fff] <p>我不是……我不是拉姆赞……</p>
+
+:sprites[NPC-Pamzan/11/position] :remote[] :narrator[？拉姆赞] :color[#fff] <p>我是甘拉狄，我已经摆脱死亡的纠缠，重新回来了！</p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[？拉姆赞] :color[#fff] <p>老师赐予了我重生！她绝对不会欺骗我！</p>
+
+:classes[blank] :sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>拉姆赞上尉，我们才是兄妹……</p>
+
+:classes[blank] :sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>我们……一起……并肩作战……</p>
+
+:classes[blank] :sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>我……见证了你的死亡……</p>
+
+:background[] :classes[!night] /images/background/2022saros_mansionlobby.png
+
+:classes[fade-in memories blank !blank] :sprites[NPC-Laplace/6/] :remote[] :narrator[拉普拉斯] :color[#fff] <p>……</p>
+
+:background[] :classes[!night] /images/background/2023slow_lastwords_c.png
+
+:classes[fade-in !memories] :sprites[NPC-Pamzan/10/position] :remote[] :narrator[？拉姆赞] :color[#fff] <p><span style="font-size: 1.0em">撒谎！你在撒谎！！！</span></p>
+
+:classes[!fade-in] :sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>……你已经……死了……</p>
+
+:classes[!fade-in] :sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>现在的你……是怪物……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——他猛地掀开了挡在安洁面前的掩体，扔下了天台。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁倒在他的脚边，几乎奄奄一息。</p>
+
+:sprites[NPC-Pamzan/12/position] :remote[] :narrator[？拉姆赞] :color[#fff] <p>怪？物？</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>拉姆赞……</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>我不允许……</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>不……你自己怎么可以允许自己……</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>以这样的形态存活……</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[？拉姆赞] :color[#fff] <p>为了纱那……</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[？拉姆赞] :color[#fff] <p>为了艾赫明……</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[？拉姆赞] :color[#fff] <p>不，纱那？安娜？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁闭上了眼睛，强忍住泪水。</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>哥……</p>
+
+:sprites[NPC-Pamzan/11/position,shake] :remote[] :narrator[？拉姆赞] :color[#fff] <p>……什么？</p>
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt3.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁苍白的脸和记忆中那张稚嫩的面孔重合起来……</p>
+
+:background[] :classes[!night] /images/background/冰湖.png
+
+:classes[fade-in memories !blank] :sprites[NPC-Ange/33/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[NPC-Pamzan/1/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>小屋前白茫茫的雪地中，两人呆呆地相对而立。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞疑惑地看着眼前仿佛凭空出现的小女孩，她身形瘦小，只穿着单薄的校服。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的眼神一片死寂，她望向了拉姆赞，却又好像远远地越过了他。</p>
+
+:sprites[NPC-Pamzan/1/] :remote[] :narrator[拉姆赞] :color[#fff] <p>你是谁？</p>
+
+:sprites[NPC-Ange/33/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>窸窣——身后传来在雪中移动的声音，是拿着斗篷的大哥。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>大哥小跑到女孩的身边，将斗篷披在了她的身上。</p>
+
+:sprites[NPC-Ahmin/0/] :remote[] :narrator[艾赫明] :color[#fff] <p>拉姆赞，还傻站着干什么？去屋里准备点热水和食物。</p>
+
+:sprites[NPC-Pamzan/1/] :remote[] :narrator[拉姆赞] :color[#fff] <p>什么意思？</p>
+
+:sprites[NPC-Ahmin/0/] :remote[] :narrator[艾赫明] :color[#fff] <p>这是安娜，以后她就是我们的妹妹了。</p>
+
+:sprites[NPC-Pamzan/3/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……我才不要什么妹妹！</p>
+
+:classes[blank] :sprites[NPC-Ahmin/0/] :remote[] :narrator[艾赫明] :color[#fff] <p>嘿，别在这时候犯浑！</p>
+
+:classes[blank] :sprites[NPC-Ahmin/0/] :remote[] :narrator[艾赫明] :color[#fff] <p>不管你接不接受，从此以后，安娜就是我们的妹妹，我们要一起保护她，听见没有！</p>
+
+:background[] :classes[!night] /images/background/bg-kitchen.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[memories !fade-in] :sprites[NPC-Ahmin/1/] :remote[] :narrator[艾赫明] :color[#fff] <p>安娜，把牛奶喝了吧，刚给你热好的。</p>
+
+:sprites[NPC-Ange/35/] :remote[] :narrator[安娜] :color[#fff] <p>嗯，谢谢。</p>
+
+:sprites[NPC-Pamzan/2/] :remote[] :narrator[拉姆赞] :color[#fff] <p>你要去哪？</p>
+
+:sprites[NPC-Ange/33/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Pamzan/2/] :remote[] :narrator[拉姆赞] :color[#fff] <p>你又要去找玛莎·迈特纳对吧？！</p>
+
+:sprites[NPC-Ange/33/] :remote[] :narrator[安娜] :color[#fff] <p>跟你没关系。</p>
+
+:se[] /audio/se/AVG_bigglassbreak.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——拉姆赞愤怒地拍掉了安娜手中的牛奶。</p>
+
+:sprites[NPC-Ahmin/0/] :remote[] :narrator[艾赫明] :color[#fff] <p>拉姆赞！你在干什么？！</p>
+
+:sprites[NPC-Ange/33/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Pamzan/2/] :remote[] :narrator[拉姆赞] :color[#fff] <p>我不准你去找那个混蛋！她是个美国佬！</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜不再理睬，低头拿起书包就匆匆离开了家。</p>
+
+:background[] :classes[!night] /images/background/2023slow_lecturetheatre.png
+
+:classes[fade-in !blank] :sprites[NPC-Ange/33/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[NPC-Pamzan/3/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像是初次见面时那样，两人呆呆地相对而立，站在满目疮痍的教室中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>地上的血迹已经干涸，还没有被清洗掉。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两人的目光都牢牢凝聚在同一片血泊中——</p>
+
+:sprites[NPC-Pamzan/3/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……</p>
+
+:sprites[NPC-Pamzan/3/] :remote[] :narrator[拉姆赞] :color[#fff] <p>大哥走得很痛快。</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[拉姆赞] :color[#fff] <p>我看过了，他是被一发子弹直接贯穿了大脑，当场就死掉了，没什么痛苦。</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[拉姆赞] :color[#fff] <p>这相比于其他人来说已经很幸运了，你知道今天别斯兰中学有多少人死掉吗？</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[拉姆赞] :color[#fff] <p>他们有的被乱枪扫射，有的被人群踩踏，还有的吊着一口气硬撑了好久……</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[拉姆赞] :color[#fff] <p>所以大哥已经很幸运了……</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/34/] :remote[] :narrator[安娜] :color[#fff] <p>那你为什么要哭？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞拼尽全力想要吞掉自己的哭声，但那些讨厌的声音还是想方设法地钻了出来。</p>
+
+:sprites[NPC-Ange/34/] :remote[] :narrator[安娜] :color[#fff] <p>拉姆赞……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜挪动了僵硬的脚步，走向了拉姆赞。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她轻轻将拉姆赞拉入怀中，拍着他的后背。</p>
+
+:classes[blank] :sprites[NPC-Ange/34/] :remote[] :narrator[安娜] :color[#fff] <p>大哥……是这样安慰我们的，对吧？</p>
+
+:background[] :classes[!night] /images/background/2023slow_drillground.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就算身着统一的制服，但拉姆赞还是一眼认出了她。</p>
+
+:classes[!fade-in] :sprites[NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/23/|NPC-Pamzan/4/] :remote[] :narrator[安娜] :color[#fff] <p>……拉姆赞？</p>
+
+:sprites[NPC-Ange/23/|NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>你为什么在这里？</p>
+
+:sprites[NPC-Ange/23/|NPC-Pamzan/4/] :remote[] :narrator[安娜] :color[#fff] <p>因为我也入伍了。</p>
+
+:sprites[NPC-Ange/23/|NPC-Pamzan/6/] :remote[] :narrator[拉姆赞] :color[#fff] <p>我明明叫你不要入伍！让你老实呆在家里！</p>
+
+:sprites[NPC-Ange/24/|NPC-Pamzan/6/] :remote[] :narrator[安娜] :color[#fff] <p>你叫我不要做的事情多了去。</p>
+
+:sprites[NPC-Ange/24/|NPC-Pamzan/6/] :remote[] :narrator[拉姆赞] :color[#fff] <p>你就是不肯听我的！老老实实在家里平安度日不好吗？！</p>
+
+:sprites[NPC-Ange/24/|NPC-Pamzan/6/] :remote[] :narrator[安娜] :color[#fff] <p>你没有权利干涉我的人生。</p>
+
+:sprites[NPC-Pamzan/6/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜冷冷地敬礼之后就转身离开了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞望着她的背影，感到了浓烈的陌生感。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>想要保护的妹妹，却一直在努力从他的羽翼之下挣脱而出。</p>
+
+:classes[blank] :sprites[NPC-Pamzan/5/] :remote[] :narrator[拉姆赞] :color[#fff] <p>大哥……你还在的话，会怎么做？</p>
+
+:background[] :classes[!night] /images/background/2023slow_lastwords_c.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>右边太阳穴再次剧痛起来，他好像听见脑内的空中楼阁一点点塌陷的声音。</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night.m4a
+
+:classes[!fade-in] :sprites[NPC-Pamzan/10/position] :remote[] :narrator[拉姆赞] :color[#fff] <p>安娜……你是安娜……</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞苍凉一笑，看向自己沾满血液的双手。</p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[拉姆赞] :color[#fff] <p>已经没有回头路了……</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一串子弹打在了他的脚边，迫使他远离了安洁，是狼群小队赶来了。</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[拉姆赞] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>不……等等……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁竭力支撑起身体，但她虚弱的声音无法抵达狼群小队的位置。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他突然笑了起来，在暗哑的笑声中，他来到安洁的对面——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>踩在天台的边缘不远处，他又一次露出了当年欺骗安娜的坏笑。</p>
+
+:sprites[NPC-Pamzan/12/position] :remote[] :narrator[拉姆赞] :color[#fff] <p>啧……叫一声哥来听听看……</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>混蛋……拉姆赞……你是混蛋……</p>
+
+:sprites[NPC-Pamzan/12/position] :remote[] :narrator[拉姆赞] :color[#fff] <p>害怕的话，就闭上眼睛。</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>滚……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他离边缘越来越近……</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>……不……你回来……</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——他捡起了早就耗尽弹药的枪支瞄准安洁。</p>
+
+:classes[blank] :sprites[NPC-Pamzan/12/position] :remote[] :narrator[拉姆赞] :color[#fff] <p>看这里，安娜！</p>
+
+:background[] :classes[!night] /images/background/雪地.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……趁着大哥去拿外套，拉姆赞手中的玩具枪又一次悄悄瞄准了安娜。</p>
+
+:classes[!fade-in] :sprites[NPC-Pamzan/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>看这里，安娜！</p>
+
+:sprites[NPC-Ange/33/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜冷漠地侧脸，看向拉姆赞。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰——拉姆赞扣动玩具枪的扳机，几发塑料子弹打在了安娜的脚边。</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>喂，你怎么不跑啊？真没劲！</p>
+
+:sprites[NPC-Ange/35/] :remote[] :narrator[安娜] :color[#fff] <p>……该跑的是你。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜从口袋中掏出刚刚用雪团好的石块，精确地砸向了拉姆赞的手——</p>
+
+:background[] :classes[!night] /images/background/2023slow_lastwords_a.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>好吧，这一次，就当个称职的哥哥好了。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>……我会为你报仇……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>我一定……一定为你报仇……</p>
+
+:sprites[/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>哈，就算我拒绝，你也不会搭理我的意见。</p>
+
+:sprites[/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>算了，你就是这种讨厌的妹妹，从来不肯听我的话。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他仍然笑着，目光始终望向安洁。</p>
+
+:sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>拉姆赞……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他想起来了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他死在了那次行动中，为了将安洁从枪炮的死神手中夺回，他献祭了自己的生命。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>毕竟大哥说过，要一起保护妹妹。</p>
+
+:sprites[/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他记起来了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜扑在他的身体上嚎啕大哭，温热的泪水砸在他的脸上、手上……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他回想起了那样的温度。</p>
+
+:sprites[/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>我以为我真的从亚巴顿爬回了人间，原来我从来没有逃离过啊。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞微笑着向安洁伸出手去，像是他们正身处毕业晚会一样。</p>
+
+:sprites[/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>我该走了。</p>
+
+:sprites[/0/] :remote[] :narrator[拉姆赞] :color[#fff] <p>安娜，我在世界的另一边等你。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[安洁] :color[#fff] <p>……你可不会等太久……</p>
+
+:background[] :classes[!night] /images/background/2023slow_lastwords_b.png
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一阵风吹来——</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>站在天台边缘的拉姆赞顺从了这阵黎明的风，倒向了无尽深渊。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[NPC-Ange/22/] :remote[] :narrator[安洁] :color[#fff] <p>哥……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在安洁近乎虚弱无声的呼喊中，拉姆赞的身影消失在了眼前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只剩下黎明划破天际，让光明涌现。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>还是鱼肚白色的光明向着黑暗而去，将它们吞噬驱散。</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_2.m4a
+
+:sprites[AN94/2/position] :remote[] :narrator[AN94] :color[#fff] <p>安洁！你……流了好多血……</p>
+
+:sprites[AN94/2/position] :remote[] :narrator[AN94] :color[#fff] <p>我们需要带你去做紧急医疗处理！</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94慌张地将安洁扶起来，进行包扎止血。</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>12……</p>
+
+:sprites[AK12/2/position] :remote[] :narrator[AK12] :color[#fff] <p>我在。</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>把这里都炸了。</p>
+
+:sprites[AN94/0/position] :remote[] :narrator[AN94] :color[#fff] <p>……</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>我倒是很乐意这么做，不过，为什么？</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>从此这个世界上，不再存在拉姆赞，也不再存在安娜。</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>更没有什么甘拉狄和安洁莉娅指挥官。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>用一场爆炸来结束复仇吗？想不到你还挺浪漫。</p>
+
+:classes[blank] :sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:background[] :classes[!night] /images/background/metro.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94将安洁扶到背上，离开了这幢摇摇欲坠的大楼。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK12迅速完成了炸药布置，也跟上了她们。</p>
+
+:classes[!fade-in] :sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>我猜，你应该会想亲自按下爆炸开关吧？</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>嗯，给我。</p>
+
+:sprites[AN94/0/position] :remote[] :narrator[AN94] :color[#fff] <p>……</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>除了你刚刚说的那些，我觉得还有些东西也该一起被埋葬在这里。</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁] :color[#fff] <p>什么？</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>“狼群小队”，这个名字太讨厌了。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>每次看到这几个字，就会想起那个讨厌的家伙。</p>
+
+:sprites[AN94/0/position] :remote[] :narrator[AN94] :color[#fff] <p>你是在说……</p>
+
+:sprites[NPC-Ange/20/] :remote[] :narrator[安洁] :color[#fff] <p>叫忤逆吧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁合上了眼皮，缓缓将头放在AN94的肩膀上。</p>
+
+:sprites[NPC-Ange/21/] :remote[] :narrator[安洁] :color[#fff] <p>我们今后的每一步都将走在黑暗的道路上，和光明背道而驰。</p>
+
+:sprites[NPC-Ange/21/] :remote[] :narrator[安洁] :color[#fff] <p>我们将忤逆世间的教条、规矩，只按照自己的心意做事。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>……忤逆？我喜欢。</p>
+
+:sprites[AN94/0/position] :remote[] :narrator[AN94] :color[#fff] <p>我没有意见。</p>
+
+:se[] /audio/se/AVG_2022Saros_button.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁微微笑了笑，然后按下了手中的遥控器——</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Explo_Distance.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——</p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是我给你的礼物。</p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>很好，它成功点燃了我的愤怒。</p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——亚巴顿，我在地狱等待你的到来。</p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——拉普拉斯，我会亲手解决你，以我自己的方式。</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:se[] /audio/se/AVG_Rain_Heavy.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_operation_c.png
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[？？？？] :color[#fff] <p>不论你多少次失去记忆，不论身边的人是何种面貌，你总是不会更改自己的决定。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？？] :color[#fff] <p>不愧是我的学生。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>您对她，似乎有些不够了解。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[？？？？] :color[#fff] <p>真是遗憾呢，不过人类都是这样，自以为是的了解，其实还差的很远，不过好在，我们还有很多时间。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亲爱的迈特纳，没想到过了那么久还能得到你的信息。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这真是一件令人高兴也令人难过的事情，我想我们之间的友情出现了裂痕……</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你依旧闪耀着坚强、勇气和彻头彻尾的固执，依旧拥有一腔热血，依旧一往无前。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但是，你已经走在了邪道上。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我们不再是同路人，抱歉，我必须拒绝加入这一计划。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我依旧怀念霍普金斯大学的时光。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 2058年，布莱克薇尔写于柏林。</p>

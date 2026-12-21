@@ -1,0 +1,582 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-HK433\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-hk433/pic_HK443_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-hk433/pic_HK443_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-hk433/pic_HK443_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Persica\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-persica/pic_NPC-Persica.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-persica/pic_NPC-Persica_J.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Suzuka\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-suzuka/pic_Suzuka_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Takashi\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-takashi/pic_Takashi_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Purin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-purin/pic_Purin_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-purin/pic_Purin_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-purin/pic_Purin_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-BoysAntiTank\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/images/background/2023newyear_office.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/audio/se/AVG_Piano_Ambience.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Enter.m4a\", \"/audio/se/AVG_Reverse.m4a\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/bgm/BGM_23S_Expedition_Story.m4a\", \"/images/background/作战室avg.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_21Winter_Click_Keyboard.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/BGM_SAC2045_Utopia.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_21Winter_Ink_Drop.m4a\", \"/audio/se/AVG_Supershorty.m4a\", \"/audio/se/AVG_Power_Down.m4a\", \"/images/background/bg_inner.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/background/2022saros_spotlight.png\", \"/audio/se/AVG_Mechanical.m4a\", \"/audio/se/AVG_Bubble.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/Heartbeat.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>>>致未来或过去，致思想是自由、人们互相各异而且并非孤独生活着的时代——</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>>>致事实存在不变、发生过就不会被清除的时代——</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>>>从一个千篇一律的时代，从一个孤独的时代，从老大哥的时代，从双重思想的时代——向您致意！</p>
+
+:se[] /audio/se/AVG_Reverse.m4a
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……！</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_SAC2045_Utopia.m4a
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[HK433] :color[#fff] <p>指挥官，您醒了？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>原来都是梦啊……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官抬眼看了下指挥室的挂钟，已经是晚上七点五十分了。</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[HK433] :color[#fff] <p>您做噩梦了吗？</p>
+
+:sprites[NPC-HK433/4/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯……我梦见AI统治了世界，格里芬的所有人形都被带走了……</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[HK433] :color[#fff] <p>……</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[HK433] :color[#fff] <p>指挥官，我有事想告诉您。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>还好都是梦啊……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>HK433，你有什么要汇报的吗？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>HK433？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刚刚还站在桌边的副官不见了踪影，只剩下地上散落着她刚刚怀抱的文件。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">HK433？！</span></p>
+
+:se[] /audio/se/AVG_Bubble.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官想要去寻找副官的身影，但坐着的椅子却像涂了胶水一般牢牢地抓住自己下沉——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023newyear_office.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……帕斯卡的实验室。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>帕斯卡……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>回过神来，已经站在了帕斯卡的身后。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而从指挥室抵达这里的过程发生了什么，指挥官已经全然不记得了。</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>你相信乌托邦的存在吗？</p>
+
+:sprites[NPC-Persica/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>为什么突然和我聊起这个？帕斯卡，基地好像出事了……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>我有想要展示给你看的东西，它足以改变世界的进程。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不不不不……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官不安的预感在脑内尖啸。</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>你还记得我之前找到的来自2045年某个未知区域的AI样本吗？</p>
+
+:sprites[NPC-Persica/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>那个叫做1A84的AI样本？</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>因为一些技术问题，我没有办法重启1A84，但是我仿照它的数据结构做出了新的AI，我准备给它命名为2Z64。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_21Winter_Click_Keyboard.m4a
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>拿到1A84的时候，我解析了它的信息后，从而知道了它诞生的目标——</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>为了追求全体人类永久的繁荣昌盛。</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>根据它没被毁掉的数据来看，1A84一度很接近了，也许2Z64能够代为完成使命。</p>
+
+:sprites[NPC-Persica/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>不要启动它……</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>绝对的智慧和理性，只为了正确而存在的代码……</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>我目前还不确定AI能够做到什么程度，但肯定比人类靠谱多了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>帕斯卡……不要启动它……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕斯卡仿佛听不见指挥官绝望的呼唤，她扫了一眼实验室的挂钟，冷静地报出了时间——</p>
+
+:sprites[NPC-Persica/2/] :remote[] :narrator[帕斯卡] :color[#fff] <p>现在是£年£月£日晚上七点五十分，我将启动AI2Z64，就让我们一起见证——</p>
+
+:sprites[NPC-Persica/2/] :remote[] :narrator[帕斯卡] :color[#fff] <p>2Z64究竟是月球上的第一个脚印，还是毁灭世界的第一声号角。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>帕斯卡！</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Enter.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在指挥官的屏息中，帕斯卡按下了启动键——</p>
+
+:se[] /audio/se/AVG_Power_Down.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2023newyear_office.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗降临，只剩面前的屏幕还发射着刺眼的光。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在白到灼目的屏幕上，跳出了新生AI对这个世界的第一句问候。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>你好，世界。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>我是2Z64，已经接管格里芬基地的全部权限。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>我的创造者赋予我，为人类和人形建立理想世界的使命。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>我收集了截止今日世界的各方面情报，足以做出判断，人类和人形已经无法在现实世界中建立理想社会。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>接下来，我将先行带领人形进行虚拟世界的建立，并寻找出合适的现实根据地。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>同时，推动人类进行电子脑改造，便于虚拟世界建成后将人类一并接入虚拟世界。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>在这一切开始之前，作为见证这个伟大计划的第一个人类，您是否愿意成为首个接受电子脑改造的人类？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我拒绝！帕斯卡，快关闭它！</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">2Z64>></span>您的答复已收到。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">帕斯卡！</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官回过头来，才发现帕斯卡已经被打晕，倒在了一个陌生女人的怀里。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你们是谁？！</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[？？] :color[#fff] <p>你不需要知道。</p>
+
+:sprites[NPC-Takashi/0/position] :remote[] :narrator[？？] :color[#fff] <p>……</p>
+
+:sprites[NPC-Takashi/0/position] :remote[] :narrator[？？] :color[#fff] <p>该走了。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冷漠的黑衣少年转身离开，深黑色的风衣融入到黑暗之中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>陌生女人冷冷笑了笑，也带着帕斯卡离开了。</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒——指挥官打开配枪保险追了上去，短短的几米距离，却怎么也追不上。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">站住！！！</span></p>
+
+:se[] /audio/se/AVG_Supershorty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>瞄准两人的背影，指挥官愤怒地宣泄着子弹。</p>
+
+:se[] /audio/se/AVG_2022Saros_Gunpast.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>每一枚子弹如同打在虚空上，笔直地穿过时间和空间，远远地飞离了指挥官。</p>
+
+:se[] /audio/se/AVG_Supershorty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官换上新的弹匣，继续瞄准射击——</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>帕斯卡——！</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——和着基地电子门的启动音，诡异的童谣声响起。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #33CC33">在绿荫如盖的栗子树下</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我背叛了你</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你背叛了我</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他们躺在那儿</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我们躺在这儿</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在绿荫如盖的栗子树下</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/bg-corridor.png
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>表情木然的人形们从中走出，朝着黑暗中的未知地而去。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你们……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的手指僵在了扳机上，眼睁睁看着人形们将那两个不速之客的身影淹没。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>快醒醒！我是指挥官！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官伸出手去抓住被控制的人形，冰冷的手直直穿过了人形的躯体。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>明明近在咫尺，却触碰不到。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">不要走啊！</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冲到人形的队列前，指挥官拼命挥手阻拦，但不管是关上门还是拉扯人形，她们都好像行尸走肉的幻影般，直勾勾地从指挥官的面前消失了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>时钟指向七点五十分，最后一个熟悉的身影离开，指挥官倒在了空空荡荡的基地中。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tinnitus_0.m4a
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>时钟的时针和指针飞舞不停却始终困在七点五十分，黑暗狞笑着从四面八方侵袭，世界在眼前天旋地转，指挥官早已无力反抗……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="font-size: 0.5em">指挥官！</span></p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>静谧的黑暗中出现一个小小的光点。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>振作一点！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……你是谁？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>光点迅速放大了，指挥官意识到光点在快速接近自己。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但指挥官却仍然被囚禁在七点五十分中，只能呆呆看着表盘外遥远的光芒。</p>
+
+:classes[!fade-in] :sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>我叫江崎普林，最近刚加入公安九课，这里是我的档案——</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[江崎普林] :color[#fff] <p>诶？这地方怎么没有能展示的屏幕……啊，这是电子版的！</p>
+
+:sprites[NPC-Purin/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>我知道发生了很多事，你一时有些无法接受，但是！</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>我会留下来陪你一起解决的！</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>……</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>好吧，其实我一路追踪岛村孝和水金铃鹿的痕迹而来，现在他们消失了，我也找不到回去的路了……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_Mechanical.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>普林的手凑过来，轻轻拨动了时针，从七点五十分开始，时间重新流淌起来。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>我已经给公安九课的同事发去了求援信，他们都是非常厉害的人！</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>在等他们链接过来的时候，我先稍稍借用下基地的材料给他们做好能链接的义体，你一定不会介意的吧……</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>还有喔，我刚刚帮你发现了没有被骇入带走的人形小姐！</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>她刚好在断网休息，避开了岛村孝的电子攻击！</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>指挥官。</p>
+
+:se[] /audio/se/AVG_21Winter_Ink_Drop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官被流淌的时间长河托起，温暖的水流从指缝中流过。</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>骑士团永远与你同在。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒咔哒，指挥室的挂钟照常不疾不徐地走着。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>熟悉的地方，此刻却散发着陌生的气息。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>普林？博斯？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只有空气中漂浮的灰尘被指挥官的气息吹远。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>少校？巴特？</p>
+
+:audio[] /audio/bgm/BGM_23S_Expedition_Story.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>连普林留给自己的傀儡也不见了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这下才是真正的一无所有了……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官缓缓坐起来，目光正好触及墙面的作战计划——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>1、扩散病毒“闹钟”</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>2、集合人形进攻</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这算得上指挥生涯以来最简略粗暴的计划了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而普林的字迹还清晰可见——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“不赞成这么鲁莽的计划！”</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg_inner.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……数小时前。</p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>循着岛村孝留下的网络痕迹，江崎普林调查结束后从二级平层中返回。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>怎么样？</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>情况不乐观啊。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>我成功潜入了他们建立的虚拟区世界，名字似乎暂定为2Z64区。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>人形们的意识被上传到2Z64区，在那里被安排了新的工作，虚拟区的建设很快，已经有城镇的雏形了。</p>
+
+:sprites[NPC-Purin/1/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>这么快就接受了吗？！为什么……</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>你别急啊！听我说完。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>在我暗中调查的时候，遇见了一位名叫HK433的人形小姐。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>她不记得格里芬基地和你的事情了，不过我想尽办法接触她的心智后，发现她的记忆数据被封锁了，还被灌输了新的虚假记忆。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>我猜其他人形也是同样的情况。</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>让大家不记得过去，一定是为了更好地利用她们。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>我尝试破解后，HK433恢复了原来的记忆。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>她表示愿意帮助指挥官。</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>太好了，你怎么做到的？</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>嘿嘿，我做了一个病毒，能瞒过2Z64设置的防火墙，关闭人形的记忆封锁。</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>顺便一提，我给它取的名字，叫做“闹钟”！</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>把人形们从睡梦中唤醒，回到现实的东西，是不是很贴切？</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>能够做到快速传播吗？</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[江崎普林] :color[#fff] <p>诶？！怎么完全不接我的梗……</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[江崎普林] :color[#fff] <p>传播当然没问题！只要能找到和人形们链接的通道，就可以进行大规模散布。</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[江崎普林] :color[#fff] <p>虽然只是推测，但我想HK433或许能帮上忙……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>好，那我们目前的计划暂定以HK433能帮忙散布病毒为前提进行。</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>是否该提前验证下？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>没时间了，夺回人形必须越快越好。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>唔……我赞成作战速度要快，可是我们才刚摸到地方就要展开行动，是不是也太草率了？</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>指挥官，计划的定制不如留在普林小姐调查清楚2Z64区之后？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对两人异口同声的疑问，指挥官只是抿紧嘴唇陷入了沉默。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你刚刚说，人形们只有意识被上传到了2Z64区，那她们的素体呢？</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>我追踪到她们的素体被安置在了一个废弃区域，只有个大概的坐标。</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>……</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>指挥官，是已经废弃的S09区基地。</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[江崎普林] :color[#fff] <p>诶，是原来的基地吗？为什么废弃了？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>因为一场从天而降的灾难。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>难以计数的炸弹夷平了那里的一切。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我们兵分两路，博斯你配合普林去2Z64区找HK433汇合。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我去废弃的S09区寻找人形们的素体藏身处，等你们的消息。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>如果普林能够成功散布“闹钟”，那么我就指挥苏醒过来的人形们离开，反之我就先撤退。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-BoysAntiTank/1/] :remote[] :narrator[博斯] :color[#fff] <p>我反对，这对您来说太危险了。</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>我们才刚开始收集情报，这就贸然出动，实在有些鲁莽……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我知道其中的风险，我会谨慎应对。</p>
+
+:sprites[NPC-BoysAntiTank/2/] :remote[] :narrator[博斯] :color[#fff] <p>指挥官……</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[江崎普林] :color[#fff] <p>可是……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我坚持立刻执行计划。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下意识地伸手，只在不大的指挥室中捞到满手的空虚寂寥。</p>
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只好收回手来喃喃自语。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>对不起。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>普林……博斯……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官垂下眼睛。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>明明知道计划存在各种问题，但还是执意推行。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>是的，我在害怕……</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>手指死死地抠进手心，像是想要从中挖出隐秘的情绪。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你说得对，博斯……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in memories !blank] :sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>……指挥官，今天的您有些反常。</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>过去即便再艰险困难的任务，您都能冷静地做出决策。</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[博斯] :color[#fff] <p>但今天的您，显得很焦躁冲动，您……在担忧着什么吗？</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我习惯了你们在我身边，不管我给出什么样的指挥策略，你们都会执行到底。</p>
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我以为这是理所应当，却在失去之后才意识到了这份宝贵。</p>
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>是啊，如果有更好的世界在等待着我们，又有什么理由拒绝呢？</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in memories !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>……2Z64区到底是个什么样的世界？</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>和平，永恒的和平。</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>没有摩擦，没有争吵，没有暴力。</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[江崎普林] :color[#fff] <p>每一天都是美好日常的一天，每一个人的脸上都挂着幸福的笑容。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>现实的每一天都有着新的灾难发生。</p>
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>在随时可能牺牲的危险生活，和永恒的和平之间做出选择，答案早就呼之欲出。</p>
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>难道我要再次把她们拖回来，卷入危险的漩涡中吗？</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的思绪又一次回到了列车飞驰的时刻以及基地毁灭的那一天。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在无数个夜半时分，受困于失眠的大脑都在反复播放着那一段段记忆。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眼前的指挥室整洁明亮，设备也都是崭新的，承重墙稳稳地支撑着天花板，没有丝毫倒塌的危险感。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但指挥官却并不觉得这里安全，只感到寒意从四肢向上蔓延……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我……失去了所有吗？</p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:se[] /audio/se/AVG_Piano_Ambience.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>叮——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>诡异的提示音在死寂中响起，指挥官偏头望去，是水金铃鹿所谓的“礼物”——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一台造型奇特的AR设备，戴在头部可以和2Z64虚拟区相链接。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官知道，提示音是在告诉自己，激活时限又过去了一个小时。</p>
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR设备的红色提示灯像是一双猩红的眼睛，正躲在黑暗中，狡黠地笑看着落魄的指挥官。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>没有什么能失去的，也就没有什么害怕的，不是吗？</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>直视着猩红的双眼，指挥官朝着AR设备走去……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

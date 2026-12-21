@@ -1,0 +1,612 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Vector\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/vector/pic_Vector.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Dima\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-dima/NPC-Dima(1).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M870P\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m870p/pic_M870P.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/m870p/pic_M870P_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"VSK\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/vsk/pic_VSK.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2020tctdkalin1.png\", \"/audio/se/GF_Halloween_Wind_loop.m4a\", \"/audio/bgm/GF_The_Division_Ola_Strandh_Dark Zone.m4a\", \"/images/background/metro.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/bgm/GF_xDivision_Scene1.m4a\", \"/images/background/2020tctddarkarea1.png\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_xDivision_Battle1.m4a\", \"/images/background/2020tctdkalin.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020tctddarkarea1.png
+
+:audio[] /audio/bgm/GF_The_Division_Ola_Strandh_Dark Zone.m4a
+
+:se[] /audio/se/GF_Halloween_Wind_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>0:12，Vector头上的“饥饿”标识已经消失，她缓缓从地上站起来，耳边只有萧瑟的风声。</p>
+
+:classes[!fade-in] :sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>P……</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[Vector/0/|NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">……特工。</span></p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[Vector/0/|NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[Vector] :color[#fff] <p>……是你啊。</p>
+
+:sprites[Vector/0/|NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">PP90已经退出了游戏，我为你的损失感到抱歉，特工。</span></p>
+
+:sprites[Vector/0/|NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[Vector] :color[#fff] <p>PP90……</p>
+
+:sprites[Vector/0/|NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">刚刚春田小队经过了这里。</span></p>
+
+:sprites[Vector/0/|NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[Vector] :color[#fff] <p>她们也是朝着暗区方向前进的吗？</p>
+
+:sprites[Vector/0/|NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">是的。</span></p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">现在幸存的队伍应该都在前往暗区了。</span></p>
+
+:classes[blank] :sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>好，那我先去车站跟R93她们汇合吧。</p>
+
+:background[] :classes[night] /images/background/metro.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……被高楼大厦包围的布莱恩特公园。</p>
+
+:audio[] /audio/bgm/GF_xDivision_Scene1.m4a
+
+:classes[!fade-in] :sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>呼……呼……</p>
+
+:classes[!fade-in] :sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>这群胆小如鼠的蠢蛋，全身的技能点都点在逃跑上了吗？！</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>呼……呼……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>盛怒之下，M870拎起了路人的衣领。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>喂，你有没有看见几个贼眉鼠眼的人形经过这里？</p>
+
+:sprites[/0/] :remote[] :narrator[路人1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[路人2] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两位路人保持着原来的神态，没有对M870做出回应。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>……瞪着那么大的眼睛，却看不见大哥我站在你们面前？</p>
+
+:sprites[/0/] :remote[] :narrator[路人1] :color[#fff] <p>……</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>跟我杠是不是？</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>算了吧，M870，这些路人是无法交互的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870恶狠狠地在两位路人的身上贴了几张罚单。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>P7，ART556，你们俩去那边侦查下，看能不能找到她们的轨迹。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>P7？ART556？</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>她们没有跟上……</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>所以我最讨厌跟身高不达标的人形合作了！</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>每次都在关键的时刻消失，不是掉进下水道，就是卡在什么奇怪的地方……</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>我们得回去找到她们。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>干嘛跟天天守在幼儿园门口的老妈子一样？</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>放心啦，P7和ART556又不是小朋友，能照顾好自己的。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>谁、谁天天守在幼儿园门口？</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>我刚刚试着联络她们，但是根本联系不上，她们的信号被屏蔽了。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>别着急，待会就会有绑匪打电话来要赎金了。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>……</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>我就是开个玩笑缓和下气氛，你别当真啊。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>她们可能进暗区了吧，刚刚不一直在弹系统提示吗？</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>什么特工已进入暗区之类的？</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>那情况不是更危急了吗？</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>只靠她们俩很难应付暗区的危险情况的。</p>
+
+:sprites[M870P/0/|NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">没错，仅靠她们很难在暗区存活的。</span></p>
+
+:sprites[M870P/0/|NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[M870] :color[#fff] <p>喂——不要突然弹通讯框啊！很吓人的！</p>
+
+:sprites[M870P/0/|NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">抱歉，特工。</span></p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">但是我建议你们立刻前去支援。</span></p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>好了好了，你可以闭麦了。</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>我们得立刻去暗区。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>……知道啦，那我们朝暗区走吧。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着VSK94的眼神，M870知道这次没那么好敷衍过去，只好暂时同意。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>朝着暗区行进的Vector经过了布莱恩特公园。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在寂静肃杀的氛围中，两个人形正在有条不紊地清点各自的物资。</p>
+
+:classes[!fade-in] :sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>看上去像是格里芬的战术人形。</p>
+
+:classes[!fade-in] :sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>原来格里芬也有这样安静的家伙吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Vector调整了一下面部表情，朝着两个人形走去……</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>另外，M870，我有个建议。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>什么建议？</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>由我们俩共同决定抓捕的对象。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>决策权当然是我这个队长来掌控啊，怎么？你想篡位？</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>不是，我没有这种想法。</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>我只是认为你的部分决定有些冲动。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>啊哈？我冲动？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两个人形突然爆发的争论让Vector的脚步停滞。</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>……</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>光听这几句争吵，我就已经想翻白眼宕机了。</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>还是算了，我这种讨嫌的人形就不要勉强自己去社交了吧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Vector悄无声息地改道，准备绕开M870和VSK94。</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>我没有针对你的意思。</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>最开始，罚AK47她们酒驾，我没有异议。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>你接着说。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>刚刚遇到的春田小队，明明她们只是搜集物资而已，并且配合调查的态度也非常好。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>但是你却暴力恐吓她们，甚至逼得她们逃跑。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>那明明是畏罪潜逃！</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>在抓捕春田小队的过程中，由于事先没有做好沟通，导致P7和ART556没有跟上我们。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>我们的人员本就紧缺，这下就更难以开展我们的工作了。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>啰嗦死了，干嘛要对我进行说教啊？</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>我没有说教你，我只是在想办法避免不必要的损失。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>你只是个新人，我才是队长！</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>别以为你是新人，我就会一直让着你。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>国有国法，家有家规，在我M870的地盘活动就要按我M870的法律行事。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>你要还想继续跟着大哥我混，就好好遵守我的规矩！</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>……</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>所以你的意思是，决定继续按照刚刚的方式来维护正义？</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>看来我们对正义的理解出现了无法消除的分歧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知从哪飞来的石头砸向M870，所幸她闪躲及时，没有造成伤害。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>谁啊？光天化日之下就敢袭警？</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>那边那个人形！是你吗？</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>那个银色头发的，就是你，给我站住！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Vector下意识停住了脚步。</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p><span style="color: #A9A9A9">……或许我应该直接跑？</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在Vector思考决策时，M870已经拽着VSK94来到她身边。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>犯罪嫌疑人，报上你的ID来。</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>战术人形Vector。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>不是吧？这都什么年代了，还有人形用真名当网名的？</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>纳甘上网（就是在网上冲浪的意思）都知道取些花里胡哨的网名……</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>嘲笑我的网名就算了，你这个括号是什么意思？</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>你别在意，她就是这样满嘴跑火车的人形。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>说谁呢？！我还在边上听着的诶。</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>那个，我还有事先走了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被吵得头痛的Vector迫不及待地想要逃离现场。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>等等！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870敏捷地拦住了Vector的去路。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>我看你不对劲！</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>……</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>你又要干什么？</p>
+
+:sprites[M870P/4/] :remote[] :narrator[M870] :color[#fff] <p>你不是指责我乱给人定罪吗？</p>
+
+:sprites[M870P/4/] :remote[] :narrator[M870] :color[#fff] <p>我现在就让你看看，我的定罪流程是多么清晰准确……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870仔细打量起了Vector。</p>
+
+:sprites[M870P/4/] :remote[] :narrator[M870] :color[#fff] <p>犯罪嫌疑人，回答我的问题！</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>……</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>该不会是在跟我说话吧？</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[M870] :color[#fff] <p>就是你！“战术人形”Vector！</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[M870] :color[#fff] <p>刚刚你企图抓住我和新人讨论案情的空隙，偷偷袭警然后溜走，是吗？！</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>不要这么自恋，我只是单纯路过而已。</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[M870] :color[#fff] <p>我不信！</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[M870] :color[#fff] <p>说吧，你有什么阴谋？</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>……</p>
+
+:sprites[M870P/4/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>审讯犯人是这么直接的吗？！</p>
+
+:sprites[M870P/4/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>新人，不要插话，我正在为你演示标准的定罪流程。</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>我正在执行指挥官委派给我的任务，赢得这场游戏的胜利。</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[M870] :color[#fff] <p>有什么证——</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>如果你一定要证明的话，我只能开枪毙了你，让你回到现实中去问指挥官了。</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[M870] :color[#fff] <p>你这是袭警未遂之后企图再次袭警！</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>如果你说的袭警，是指在心智云图中模拟枪毙你的情境的话，没错，我已经进行上千次袭警犯罪了。</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[M870] :color[#fff] <p>……</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[M870] :color[#fff] <p>哼，嘴巴很厉害嘛。</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[M870] :color[#fff] <p>等等，指挥官只派了你一个人吗？</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>我还有2个队友，没跟我一起行动而已。</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>警官大哥，还有什么问题吗？</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[M870] :color[#fff] <p>你们为什么不一起行动？</p>
+
+:sprites[M870P/4/|Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>可能因为我比较讨人厌吧。</p>
+
+:sprites[M870P/0/|Vector/0/] :remote[] :narrator[M870] :color[#fff] <p>哈哈哈哈哈，我喜欢你这样清醒的家伙！</p>
+
+:sprites[M870P/4/] :remote[] :narrator[M870] :color[#fff] <p><span style="font-size: 0.5em">可惜被人讨厌不能当做罪名啊……</span></p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>……</p>
+
+:sprites[M870P/4/] :remote[] :narrator[M870] :color[#fff] <p>咳——那你接下来打算去哪？</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>暗区。</p>
+
+:sprites[M870P/4/] :remote[] :narrator[M870] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870的审讯陷入了僵局。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她皱着眉头仔细观察着Vector，想要发现一点能用来定罪的蛛丝马迹……</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>我可以走了吧？</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>抱歉耽误你了，你可以离开了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870诧异地看向VSK94，从新人的脸上，她看见了毫不掩饰的鄙夷和无奈。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一种“如果再不挽回，就要失去她了”的预感油然而生。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>等一下！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870再一次拦住了Vector。</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>……</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>能不能干脆点？</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>想打架直接动手就好，单挑群殴我都行。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>哼，不管你如何掩饰，都瞒不过我这双犀利的眼睛。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>我已经知晓你的罪行了，战术人形Vector！</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>哈啊？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870迅速瞥了一眼VSK94，新人的眼中流露出一丝疑惑。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870知道，自己的挽救已经成功了一步。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>无需多言，我的心中已经有了答案。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>“把一切可能都排除后，剩下的唯一可能就是真相！”</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>……</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>而“真相只有一个！”</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>你的技能发动需要吟唱这么久吗？</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>那就是——</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>你犯下了——</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p><span style="font-size: 1.0em">非法持有枪支罪！！！</span></p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>……</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……空气顿时凝滞。</p>
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>……</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p><span style="font-size: 1.0em">非法持有枪支？你的心智被苏打水泡过吗？！</span></p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>你干嘛凶我啊！有没有搞清楚你的阵营？！</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>我对你的忍耐已经到达了极限。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>VSK94迅速背好自己的包裹准备离开。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>喂——你要去哪啊？</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>我要去救回ART556和P7。</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>……那个，我可以走了吧？</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>我不准你走！</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>啊？</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>开什么玩笑，你以为你有能力阻挡我吗？</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>哼，那你就来试试啊！</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>看看没有我的允许，你走不走得掉！</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>不是在跟我说话啊……</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>那我先——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870将自己的背包甩到Vector的怀里。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>来啊，跟我决斗吧！</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>输了的一方要无条件服从胜利的一方，你敢吗？</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>我只怕你会哭着向我求饶。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>VSK94卸下自己的背包塞给Vector。</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>……</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>虽然我知道我有些讨人嫌，但也不必这样吧……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870先发制人，朝着VSK94开了一枪。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>VSK94踏上公园长椅，灵活地避开了攻击。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>完美落地之后，她开始朝公园深处跑去……</p>
+
+:audio[] /audio/bgm/GF_xDivision_Battle1.m4a
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>想拉开间距，远距离击杀我吗？门都没有！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870立刻跟上。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Vector叹了口气，拎着两个沉重的包坐在了长椅上。</p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被枪声惊吓，附近的鸟类全部飞走，只剩下一个寂静无声的小树林。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>VSK94的身影早已消失不见，铺满落叶的小径也没有留下她的痕迹。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870深知此刻的情形对自己不利，只能放缓脚步，更加警惕地搜索着VSK94的踪迹。</p>
+
+:classes[!fade-in] :sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……一阵清风拂过，捋下了几片落叶。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870敏锐地转身，面向发出声响的方向。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>……什么嘛，吓我一跳。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在她稍微放松警惕的一瞬，侧面树上的杀气瞬间沸腾。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870举盾防护的同时，立刻朝着树上开枪。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>VSK94见自己的袭击落空，也在同一时间闪身转移地点。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870惊魂甫定，但还是嘴硬地呛了几句。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>喂喂喂，新人你也太狠了吧！怎么对我的袭击都是直奔要害的！</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>多少也是大哥我把你从一堆酒鬼里捞出——</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>又是一发来自枝杈深处的致命袭击。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870险险擦过，HP条也被擦去了大半。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870不敢再嘴硬，她翻身躲在树干后面，开始思考对策。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p><span style="color: #A9A9A9">这样下去，肯定是我先输……</span></p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p><span style="color: #A9A9A9">我得先打破现在的僵局，引诱她现身，再近距离攻击。</span></p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p><span style="color: #A9A9A9">先卖惨弱化一下她的攻击欲，再假装认输，附和一下她的观点，不知道提那两个小破孩有没有用……</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870假装疼得龇牙咧嘴地一阵挣扎，撞得树叶簌簌乱摇，VSK94果然没有朝这个方向开枪。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p><span style="color: #A9A9A9">哼哼，第一步计划顺利。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870将枪扔出树后的隐蔽范围，开始大声求饶。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>呜啊——好痛啊！VSK94，别打我！</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>我不打了！你看，我把枪都扔出去了！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870故意让手在VSK94的可攻击范围内出现。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>VSK94没有开枪。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p><span style="color: #A9A9A9">嘿嘿，果然，VSK94的心理活动规律已经被我掌握了！</span></p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p><span style="color: #A9A9A9">接下来，我再——</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870小心翼翼从树后伸出头……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个黑洞洞的枪口正好抵在她的额头上。</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>你输了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>VSK94冷冷地看着她，脚下死死踩着M870扔出来的枪。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>等等！怎么会这样？！</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>还不认输吗？那我就——</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>别别别！等一下，有话好说！</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>我知道，你是因为我不管那两个小家伙的事在跟我置气。</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>这样吧，我们一起回去找那两个小家伙怎么样？</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>……</p>
+
+:sprites[M870P/0/|VSK/0/] :remote[] :narrator[M870] :color[#fff] <p>你不也说了吗？仅靠两个人形是难以应付暗区里的危险的。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>如果只剩你一个人形的话，胜算更低了！我们俩的话多少还有些可能……</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>你真的愿意？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>抵在M870额头上的枪口稍微松开了些。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>当然啊！</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>我们快走吧，那两个小家伙要是真的进了暗区，我们越早找到她们越好！</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>再为这些没意义的争吵耽误的话，她们就——</p>
+
+:sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>x 7号助理警长被一名NPC杀死。</p>
+
+:sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>x 556号助理警长被一名NPC杀死。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>……</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870感觉自己的额头快被VSK94的枪口戳烂了……</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>你冷静一点……</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>那个……就算没有这两个小家伙了，我们也还可以找些其他的小朋友嘛……</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>呵呵……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>VSK94眼中燃起两簇火苗，M870恐慌的脸在其中熊熊燃烧。</p>
+
+:sprites[M870P/4/] :remote[] :narrator[M870] :color[#fff] <p>……</p>
+
+:sprites[M870P/4/] :remote[] :narrator[M870] :color[#fff] <p>实在不行，我也可以做你的小朋友啊……</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870知道自己的计划已经全面破灭，但她并不甘心就在这里停下。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870燃尽所有的演技，扮出温驯纯良如小狗般的眼神望向VSK94，同时她的手悄悄伸向被VSK94踩在脚下的枪……</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>我已经看穿你了，M870。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>VSK94狠狠地踹开了M870的枪。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但她没想到，M870居然趁这个空隙向她扔出了手榴弹。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>嘿嘿♪大哥我可是深不可测的！</p>
+
+:sprites[VSK/0/] :remote[] :narrator[VSK94] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M870灵活地向边上翻滚开。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>VSK94见来不及躲闪，索性直接朝空中的手榴弹扑了上去，再顺势死死压住了M870。</p>
+
+:sprites[M870P/0/] :remote[] :narrator[M870] :color[#fff] <p>你、你要干什么？！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爆炸的巨响惊飞了鸟群，也惊醒了正在公园门口的长椅上休眠的Vector。</p>
+
+:sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>x 曼哈顿分局警长击杀我真的不是人贩子。</p>
+
+:sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>x 曼哈顿分局警长被手榴弹炸死。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>唔……刚刚发生了什么？</p>
+
+:background[] :classes[!night] /images/background/2020tctdkalin1.png
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……格琳娜的直播间。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[人形A] :color[#fff] <p>可恶！！！我血本无归了！！！</p>
+
+:sprites[/0/] :remote[] :narrator[人形B] :color[#fff] <p>VSK！！！枉我这么看好你！！！</p>
+
+:sprites[/0/] :remote[] :narrator[人形C] :color[#fff] <p>哈哈哈哈哈哈……笑死我了！</p>
+
+:sprites[/0/] :remote[] :narrator[人形D] :color[#fff] <p>V宝放心冲！V5永相随！</p>
+
+:background[] :classes[!night] /images/background/2020tctdkalin.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听着人形们的哭喊，格琳娜看着不断上涨的数字露出了满意的笑容。</p>
+
+:sprites[/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>哈哈哈哈哈哈……想不到M870也有认怂的时候！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>赛况越来越有意思了。</p>
+
+:sprites[/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>来来来！让我们把注意力放在接下来的赛况上，还有好几只队伍呢！</p>
+
+:sprites[/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>不要为已经失去的钱财落泪，这只会让你错过接下来的发财机会！</p>
+
+:sprites[/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>买起来啊！说不定你买的下一支队伍就能让你翻身！！！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官看了看格琳娜眼中闪动的金光，悄悄将钱包捂得更紧了些。</p>

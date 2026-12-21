@@ -1,0 +1,628 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Pamzan\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"29\", \"url\": \"/images/npc-ange/NPC-ange_student_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"31\", \"url\": \"/images/npc-ange/NPC-ange_student_8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"28\", \"url\": \"/images/npc-ange/NPC-ange_student_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"32\", \"url\": \"/images/npc-ange/NPC-ange_student_9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Wiktor\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-wiktor/NPC-Reynard_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Alexander\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-alexander/NPC-Reynard_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/images/background/bg-wildbattle.png\", \"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_flag.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/bgm/BGM_23S_Expedition_Story.m4a\", \"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/bg-burncity.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/2022winter_nps.png\", \"/audio/se/AVG_Rifle.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/images/background/cg4n.png\", \"/audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a\", \"/audio/bgm/GF_EV6_90w_pt2.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/2022winter_town.png\", \"/images/background/2019summer_12.png\", \"/images/background/2022winter_redarea.png\", \"/images/background/19winter_inbg_2.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/cg4n.png
+
+:audio[] /audio/bgm/GF_EV4_Map3.m4a
+
+:se[] /audio/se/AVG_Gunfire.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰！废弃城镇中，枪声如烟花般一直未曾停歇。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[NPC-Pamzan/4/通讯框] :remote[NPC-Pamzan/4] :narrator[拉姆赞] :color[#fff] <p><span style="color: #00CCFF">安娜，交替掩护撤退，你立刻带着三排进行火力掩护！</span></p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>收到，但是我方弹药告急。</p>
+
+:sprites[NPC-Pamzan/6/通讯框] :remote[NPC-Pamzan/6] :narrator[拉姆赞] :color[#fff] <p><span style="color: #00CCFF">想办法！</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴。</p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜踹开脚下泥泞的泥土，看向三排仅剩的四名幸存者。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>再次联系上级指挥部！</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[NPC-Wiktor/0/position] :remote[] :narrator[一班长维克多] :color[#fff] <p>信号丢失，联系不上！</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>临时集合点还有三个人，让他们过来接应！</p>
+
+:sprites[NPC-Wiktor/0/position] :remote[] :narrator[一班长维克多] :color[#fff] <p>有信号，但是没人响应！</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>……节省弹药，注意隐蔽！</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜在瞄准镜中锁定了目标，扣下扳机。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！一名敌人应声而倒，安娜立刻俯身。</p>
+
+:se[] /audio/se/AVG_2022Saros_Gunpast.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下一刻，子弹擦着墙体飞了过去！</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>排长，上尉他们快到预定位置了！</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>三排！收缩防线！准备后撤！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜端着枪，快速确定了新一段撤退路线。</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>妈的是黑巴曼蛇吗？咬得这么紧！</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——亚历山大用单发射击压制着敌人的火力，随后赶到安娜身旁数米的距离。</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>维克多，待会儿再收拾那台破机器，快过来！</p>
+
+:sprites[NPC-Wiktor/0/position] :remote[] :narrator[一班长维克多] :color[#fff] <p>来了！诶，有信号了？！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>维克多高兴地举起通讯仪器——</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！</p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>子弹穿过将仪器击得粉碎，连同维克多的手。</p>
+
+:sprites[NPC-Wiktor/0/position,shake] :remote[] :narrator[一班长维克多] :color[#fff] <p><span style="font-size: 1.0em">啊啊啊啊啊——！！！</span></p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>维克多，快隐蔽！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>维克多踉跄着想跟上亚历山大，身体一歪摔出了掩体。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随即弹药倾泻，维克多的身上爆开血花。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[士兵] :color[#fff] <p>班长！</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>笨蛋！别过去！</p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+
+:sprites[/0/] :remote[] :narrator[士兵] :color[#fff] <p>啊啊啊啊！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两名士兵试图拖走维克多，下一刻，子弹穿透了他们的身躯。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>士兵们倒在维克多身边，痛苦地嚎叫。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p><span style="font-size: 1.0em">维克多！尤里！科兹洛夫！</span></p>
+
+:se[] /audio/se/AVG_Gunfire.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>另一侧，拉姆赞终于就位，迅速带领人形小队织起火力网，掩护友军。</p>
+
+:sprites[NPC-Wiktor/0/position,shake] :remote[] :narrator[一班长维克多] :color[#fff] <p>排长！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大见机试图返回，可他刚跨出两步，一波子弹便在维克多身边爆出一串弹坑，他只能立刻缩回掩体后。</p>
+
+:sprites[NPC-Wiktor/0/position] :remote[] :narrator[一班长维克多] :color[#fff] <p>救——</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！声音戛然而止，维克多的脑袋直直磕在地上，没了声息。</p>
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>……该死的！</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>亚历山大，跟上！</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大最后看一眼倒在地上的队友们，决然转身。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>上尉，我部只剩2人，无法继续交替掩护，请求会合，重复，请求会合。</p>
+
+:sprites[NPC-Pamzan/4/通讯框] :remote[NPC-Pamzan/4] :narrator[拉姆赞] :color[#fff] <p><span style="color: #00CCFF">……了解了，迅速向我方靠拢。</span></p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>收到！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_redarea.png
+
+:se[] /audio/se/Battlefield.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>废弃房屋外，亚历山大丢下了打空所有弹药的步枪。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形保护着他们向东撤退。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-burncity.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>红区边缘，伤痕累累的人形与拉姆赞互相敬礼，就此告别。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>三人继续向东。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_town.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>红区附近，临时集合点外。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>暂时摆脱追击的三人沉默着赶路，直到废弃工厂出现在薄雾之后。</p>
+
+:classes[!fade-in] :sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>我们的运输车就藏在那座工厂里，三辆，配有通讯设备和补给包。</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>给我一辆，我必须把情报传回去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜正要开口，忽然站住脚步，隐藏在建筑后。</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>……有哨兵，不是我们的人。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰！工厂内猛然爆出一声枪响。</p>
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜拔枪便要迈步，走出两步又停下来，咬紧牙关。</p>
+
+:sprites[NPC-Ange/31/] :remote[] :narrator[安娜] :color[#fff] <p>只有一声枪响……</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>三排只剩他们了。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>我知道！</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜来回踱步，拉姆赞冷冷站着。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>工厂背后有一段塌掉的围墙，我们可以翻进去。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>也许还有机会。</p>
+
+:sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>那还等什么？</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜看向拉姆赞。</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>不要惊动对方，见机行事。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_inbg_2.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>厂房内。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>十多名全副武装的士兵围成一圈，为首的队长握着通讯器说着什么。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一名驾驶员倒在血泊中，另外两名跪在地上，举着双手，战战兢兢。</p>
+
+:sprites[/0/] :remote[] :narrator[？士兵队长] :color[#fff] <p>还没收到那几个逃兵的通讯？</p>
+
+:sprites[/0/] :remote[] :narrator[？士兵] :color[#fff] <p>没有。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>士兵队长看了一眼时间。</p>
+
+:sprites[/0/] :remote[] :narrator[？士兵队长] :color[#fff] <p>撤离时间就快到了，不等了。</p>
+
+:sprites[/0/] :remote[] :narrator[？士兵队长] :color[#fff] <p>注射。</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一名士兵从医药箱中取出三支针剂。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[运输车驾驶员A] :color[#fff] <p><span style="font-size: 1.0em">不，不——放开我！唔——</span></p>
+
+:sprites[/0/] :remote[] :narrator[？士兵队长] :color[#fff] <p>按住他！</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>针尖刺破后颈，淡绿色的液体被推入，很快，注射器见底。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[运输车驾驶员B] :color[#fff] <p><span style="font-size: 1.0em">班长救我！亚历山大，排长！啊！！！</span></p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>又一支注射器推尽，倒在血泊中的驾驶员也被打上针剂。</p>
+
+:sprites[/0/] :remote[] :narrator[？士兵队长] :color[#fff] <p>要是能找到……就好了，教授一定会满意的。</p>
+
+:sprites[/0/] :remote[] :narrator[运输车驾驶员A] :color[#fff] <p><span style="font-size: 1.0em">啊啊啊——！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一阵古怪的嘶嚎，不似人类的声音。</p>
+
+:se[] /audio/se/AVG_flag.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>三名驾驶员的身体变得灰败，脸部迅速干瘪下去，他们抽搐着，抓挠着，上下牙齿不断叩击。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>士兵们围在外圈，端着枪，一脸漠然。</p>
+
+:sprites[/0/] :remote[] :narrator[？士兵队长] :color[#fff] <p>还是不合格的“材料”……</p>
+
+:sprites[/0/] :remote[] :narrator[？士兵队长] :color[#fff] <p>没时间了，带上车，清理掉这里。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰！士兵队长开枪，其余士兵跟上。</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>三名驾驶员不再动弹，六名士兵熟练地将三人抬走。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>终于，厂房内恢复了寂静。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>厂房后侧，透过缝隙看到一切的亚历山大眼睛几乎要滴出血。</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:classes[!fade-in] :sprites[NPC-Alexander/0/position] :remote[] :narrator[亚历山大] :color[#fff] <p>该死的，该死的，这群魔鬼！人渣！！！</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜胸膛剧烈起伏，几乎要攥碎手里的枪柄。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞面上也泛起怒色，但他很快控制住了情绪。</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>先离开这里，把情报传回去。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>……等主力部队过来，我要亲手打碎这些畜生的脑袋。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>亚历山大，起来，等他们走远，我们去拿车。</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>等等，他们没有破坏运输车？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Pamzan/6/] :remote[] :narrator[拉姆赞] :color[#fff] <p>不好——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻咻咻——炮弹破空飞来！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Pamzan/6/shake] :remote[] :narrator[拉姆赞] :color[#fff] <p>卧倒！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——火舌蹿天而起，只有四面墙壁的厂房轰然炸裂！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[NPC-Alexander/0/position,shake] :remote[] :narrator[亚历山大] :color[#fff] <p>小心！</p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜后背受力，整个人飞扑出去，连滚数圈，才在泥泞中停住。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_nps.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>热浪烟尘席卷而过，此时细小的建筑碎屑劈里啪啦落下。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞拨开身上的建筑碎块，护着头顶的义肢为他挡下了多次砸击，他竟然没受到太多伤害。</p>
+
+:classes[!fade-in] :sprites[NPC-Pamzan/5/] :remote[] :narrator[拉姆赞] :color[#fff] <p>亚历山大？！</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞挥手拨开烟尘，看向墙体下的同伴。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>整面墙体倒下来，完全压住了亚历山大下半身……</p>
+
+:sprites[NPC-Ange/29/shake] :remote[] :narrator[安娜] :color[#fff] <p><span style="font-size: 1.0em">亚历山大！！！</span></p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜手脚并用爬过来，颤抖着手试图抬起墙壁残块——纹丝不动。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>你撑住！大部队就要来了，有最好的军医，你会没事的！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大脸上满是灰尘，又被血水浸润，他的身体难以抑制地抽搐着。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[亚历山大] :color[#fff] <p>我……有点冷……</p>
+
+:sprites[/0/] :remote[] :narrator[亚历山大] :color[#fff] <p>春末了，怎么还这么冷……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大一开口，鲜血便涌上来，每次呼吸如同拉响风箱。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>别死，活下来——</p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>安娜。</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[NPC-Ange/29/shake] :remote[] :narrator[安娜] :color[#fff] <p>走开！</p>
+
+:sprites[NPC-Ange/29/shake] :remote[] :narrator[安娜] :color[#fff] <p><span style="font-size: 1.0em">亚历山大，我命令你活下来！！！</span></p>
+
+:sprites[NPC-Pamzan/6/] :remote[] :narrator[拉姆赞] :color[#fff] <p>安娜，听他说。</p>
+
+:sprites[NPC-Ange/31/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[亚历山大] :color[#fff] <p>我想……回家……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鲜血淌入土地，向更深处渗去。</p>
+
+:sprites[/0/] :remote[] :narrator[亚历山大] :color[#fff] <p>玛缇娜来接我……回家……种土豆……</p>
+
+:sprites[/0/] :remote[] :narrator[亚历山大] :color[#fff] <p>排长，我真的能回家吗……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜的声音无比轻柔，她竭力挤出一个笑脸。</p>
+
+:sprites[NPC-Ange/28/] :remote[] :narrator[安娜] :color[#fff] <p>可以，一定可以，我带你回家。</p>
+
+:sprites[/0/] :remote[] :narrator[亚历山大] :color[#fff] <p>说话……算话。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亚历山大阖上了眼睛。</p>
+
+:se[] /audio/se/AVG_Water_Drip.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>泪水滴落土地，混入染红的泥土，安娜扣住他的肩膀，压着声音嘶吼。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Ange/32/] :remote[] :narrator[安娜] :color[#fff] <p><span style="font-size: 1.0em">混蛋，睁开眼睛，睁开！！！</span></p>
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞站起身，正对着亚历山大，并拢手指，注目敬礼。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>爆炸产生的粉尘仍在落下，如一场冷灰色的雪。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_town.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>废弃工厂外侧。</p>
+
+:audio[] /audio/bgm/BGM_23S_Expedition_Story.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜回头看了一眼废墟，又看向雾蒙蒙的远方。</p>
+
+:sprites[NPC-Ange/32/] :remote[] :narrator[安娜] :color[#fff] <p>没有运输车了。</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/32/] :remote[] :narrator[拉姆赞] :color[#fff] <p>你还有腿。</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/32/] :remote[] :narrator[安娜] :color[#fff] <p>我的通讯器坏了。</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/32/] :remote[] :narrator[拉姆赞] :color[#fff] <p>我的还在。</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/32/] :remote[] :narrator[安娜] :color[#fff] <p>你还有通讯器，我没有了。</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/32/] :remote[] :narrator[安娜] :color[#fff] <p>我什么都没有了。</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/32/] :remote[] :narrator[拉姆赞] :color[#fff] <p>这里辐射浓度明显下降了，再走远点，应该能恢复通讯。</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/32/] :remote[] :narrator[安娜] :color[#fff] <p>你聋了吗？</p>
+
+:sprites[NPC-Pamzan/6/|NPC-Ange/32/] :remote[] :narrator[拉姆赞] :color[#fff] <p>失去战友的感受，我比你更明白。</p>
+
+:sprites[NPC-Pamzan/6/|NPC-Ange/32/] :remote[] :narrator[拉姆赞] :color[#fff] <p>安娜，这就是战争。</p>
+
+:sprites[NPC-Pamzan/6/|NPC-Ange/32/] :remote[] :narrator[安娜] :color[#fff] <p>这就是战争……</p>
+
+:sprites[NPC-Pamzan/6/|NPC-Ange/32/] :remote[] :narrator[安娜] :color[#fff] <p>想要活着的人死了，不该活着的人活着。</p>
+
+:sprites[NPC-Pamzan/6/|NPC-Ange/32/] :remote[] :narrator[拉姆赞] :color[#fff] <p>你要去找“死罪”？为了立功，一个人去送死？</p>
+
+:sprites[NPC-Pamzan/6/|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>去***的功劳，我不会让“死罪”多活一秒钟！</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/29/] :remote[] :narrator[拉姆赞] :color[#fff] <p>等主力部队到了——</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>来不及了，记得那些人说的吗？“死罪”就要撤走。</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>我必须在那之前找到“死罪”藏身的工厂。</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>错过这次机会，不会有下次了。</p>
+
+:sprites[NPC-Pamzan/5/|NPC-Ange/29/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……你杀了“死罪”，又能怎么样呢？</p>
+
+:sprites[NPC-Pamzan/5/|NPC-Ange/29/] :remote[] :narrator[拉姆赞] :color[#fff] <p>各个国家就像一群互相撕咬的鬣狗，你拼上性命拔掉一根狗毛，然后呢，战争就结束了吗？</p>
+
+:sprites[NPC-Pamzan/6/|NPC-Ange/31/] :remote[] :narrator[安娜] :color[#fff] <p>这个时候你又不提你的立场论了吗？</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/31/] :remote[] :narrator[拉姆赞] :color[#fff] <p>我这是在提醒你保存实力，别做无意义的牺牲……</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>我必须得做点什么。</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>上一次，我没有力量，只能躲在安全箱后面。</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>但这一次，我有。</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/29/] :remote[] :narrator[拉姆赞] :color[#fff] <p>安娜，等等——</p>
+
+:sprites[NPC-Pamzan/4/|NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>帮我，或者让开。</p>
+
+:sprites[NPC-Pamzan/6/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞缓缓放下手臂。</p>
+
+:sprites[NPC-Ange/31/] :remote[] :narrator[安娜] :color[#fff] <p>所以你永远比不上艾赫明。</p>
+
+:sprites[NPC-Ange/31/] :remote[] :narrator[安娜] :color[#fff] <p>他在这里的话，会选择跟我一起。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>擦肩而过，安娜没有回头。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜追踪着车辙印一路前行，穿过空寂泥泞的原野。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>粘腻的春风风干了脸上的泪痕，她双眸中如有火焰灼灼。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2019summer_12.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黄区边缘。</p>
+
+:audio[] /audio/bgm/GF_EV6_90w_pt2.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>壕沟、高墙、电网、塔楼，站岗的士兵持枪守卫。</p>
+
+:se[] /audio/se/AVG_engine_speedup.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>此刻工厂外院的门大开，一队八辆厢式货车驶离，另一队厢式货车立刻开进去，一字排开。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>士兵们川流不息将种种物资、箱体搬装上车。</p>
+
+:sprites[/0/] :remote[] :narrator[？士兵] :color[#fff] <p>快点，搬快点，只剩20分钟了！</p>
+
+:sprites[/0/] :remote[] :narrator[？士兵] :color[#fff] <p>手脚轻点你这蠢货，摔坏了样本箱，你把自己剁了放进去！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜躲在一栋废弃房屋后，观察着材料工厂的情况。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>这里果然是“死罪”的实验基地。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>我可能只有一次开枪的机会，或者零次——</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>没有时间了……</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜双手紧紧握着枪身，贴在额头上。</p>
+
+:sprites[NPC-Ange/31/] :remote[] :narrator[安娜] :color[#fff] <p>潘、维克多、亚历山大，三排的兄弟们，请保佑我。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜深吸一口气，再次检查过弹药，迈出脚步。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>谁？</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜低喝，下意识变迈步为旋身，回身肘击。</p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚——拉姆赞捂着胸口后退两步。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>拉姆赞？为什么不躲？</p>
+
+:sprites[NPC-Ange/29/|NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/29/|NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>如果我不来，你准备直接冲进去？</p>
+
+:sprites[NPC-Ange/31/|NPC-Pamzan/4/] :remote[] :narrator[安娜] :color[#fff] <p>“两点之间，直线最短。”你教的。</p>
+
+:sprites[NPC-Ange/31/|NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>实战课你只学到搏击，把脑子忘在教室了？</p>
+
+:sprites[NPC-Ange/28/] :remote[] :narrator[安娜] :color[#fff] <p>什么样的老师，教什么样的学生。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拉姆赞鼻腔里发出不屑的喷气声。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>现在大部分人忙着搬家，内部守卫力量必然松懈，所以我只需要三步。</p>
+
+:sprites[NPC-Ange/29/] :remote[] :narrator[安娜] :color[#fff] <p>混进去，找到“死罪”，开枪。</p>
+
+:sprites[NPC-Ange/29/|NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>在开枪之前，你已经死了。</p>
+
+:sprites[NPC-Ange/28/|NPC-Pamzan/4/] :remote[] :narrator[安娜] :color[#fff] <p>你是专门赶过来嘲讽我的？</p>
+
+:sprites[NPC-Ange/28/|NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>……我找到信号了。</p>
+
+:sprites[NPC-Ange/28/|NPC-Pamzan/4/] :remote[] :narrator[安娜] :color[#fff] <p>然后呢？</p>
+
+:sprites[NPC-Ange/28/|NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>上级要求我监视材料工厂，试着获得更多死罪的情报。</p>
+
+:sprites[NPC-Ange/28/|NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>我认为某种程度上，我们可以合作。</p>
+
+:sprites[NPC-Ange/29/|NPC-Pamzan/4/] :remote[] :narrator[安娜] :color[#fff] <p>我可不是来找情报的。</p>
+
+:sprites[NPC-Ange/29/|NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>随便你，你做你的事，我做我的，各取所需。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[NPC-Pamzan/4/] :remote[] :narrator[拉姆赞] :color[#fff] <p>看好了菜鸟，什么叫做“教科书级的潜入”。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

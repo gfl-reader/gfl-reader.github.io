@@ -55,6 +55,7 @@ pnpm install
 pnpm build-covers
 pnpm build-cover-candidates
 pnpm build-mod-dolls
+pnpm build-skin-covers
 pnpm build-index
 pnpm build
 

@@ -1,0 +1,196 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ump9/pic_UMP9_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ump9/pic_UMP9_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Seele\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-seele/pic_NPC-Seele.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Deele\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-deele/pic_NPC-Deele.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G11\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/g11/pic_G11_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416/pic_HK416.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK74U\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak74u/pic_AK74U.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/images/background/white.png\", \"/audio/bgm/bossbattle_loop.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/17xh-404room.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……格里芬维修室。</p>
+
+:classes[!fade-in] :sprites[UMP9/4/] :remote[] :narrator[UMP9] :color[#fff] <p>希尔！希尔，快回答！</p>
+
+:classes[!fade-in] :sprites[UMP9/4/] :remote[] :narrator[UMP9] :color[#fff] <p>你们讨论出结果了吗，为什么45姐……</p>
+
+:classes[!fade-in] :sprites[UMP9/4/] :remote[] :narrator[UMP9] :color[#fff] <p>45姐完全重启不了了——！</p>
+
+:sprites[NPC-Seele/0/通讯框] :remote[NPC-Seele/0] :narrator[希尔] :color[#fff] <p><span style="color: #00CCFF">啊，那个……请不要慌……</span></p>
+
+:sprites[NPC-Seele/0/通讯框] :remote[NPC-Seele/0] :narrator[希尔] :color[#fff] <p><span style="color: #00CCFF">其实是……是那个……</span></p>
+
+:sprites[NPC-Deele/0/通讯框] :remote[NPC-Deele/0] :narrator[德尔] :color[#fff] <p><span style="color: #00CCFF">哎呀麻烦死了！为了省电我把她二级平层也关闭了！</span></p>
+
+:sprites[NPC-Deele/0/通讯框] :remote[NPC-Deele/0] :narrator[德尔] :color[#fff] <p><span style="color: #00CCFF">别打扰我，我正在远程帮她紧急维修！</span></p>
+
+:sprites[G11/2/|NPC-Deele/0/] :remote[NPC-Deele/0] :narrator[G11] :color[#fff] <p>能让45活过来吗？</p>
+
+:sprites[NPC-Deele/0/] :remote[NPC-Deele/0] :narrator[德尔] :color[#fff] <p><span style="color: #00CCFF">刚才那个格里芬的后勤官干得还不错，</span></p>
+
+:sprites[NPC-Deele/0/] :remote[NPC-Deele/0] :narrator[德尔] :color[#fff] <p><span style="color: #00CCFF">不过就算保证了最低的供能，也只能保住一些核心模块，帮她能拖延点时间。</span></p>
+
+:sprites[NPC-Deele/0/] :remote[NPC-Deele/0] :narrator[德尔] :color[#fff] <p><span style="color: #00CCFF">然后你们得把她送到高级点的维修设施内，我才能彻底搞定！</span></p>
+
+:sprites[UMP9/4/|NPC-Deele/0/] :remote[NPC-Deele/0] :narrator[UMP9] :color[#fff] <p>这里不可能有你想要的设施，我们需要运输机带走45姐，希尔，能安排一下吗？</p>
+
+:sprites[UMP9/4/|NPC-Seele/0/通讯框] :remote[NPC-Seele/0] :narrator[希尔] :color[#fff] <p><span style="color: #00CCFF">抱歉……你们所在的坐标现在太危险了。</span></p>
+
+:sprites[UMP9/4/|NPC-Seele/0/通讯框] :remote[NPC-Seele/0] :narrator[希尔] :color[#fff] <p><span style="color: #00CCFF">情报显示，各种作战势力，坍缩液污染区域，你们的临时基地又在遭受攻击……</span></p>
+
+:sprites[UMP9/2/|NPC-Seele/0/] :remote[NPC-Seele/0] :narrator[UMP9] :color[#fff] <p>做不到吗？</p>
+
+:sprites[UMP9/2/|NPC-Seele/0/] :remote[NPC-Seele/0] :narrator[希尔] :color[#fff] <p><span style="color: #00CCFF">也可以，但是愿意冒这种风险的人选，不会很便宜……</span></p>
+
+:sprites[UMP9/2/|NPC-Seele/0/] :remote[NPC-Seele/0] :narrator[希尔] :color[#fff] <p><span style="color: #00CCFF">你知道，我们的资金储备……</span></p>
+
+:sprites[UMP9/4/|NPC-Seele/0/] :remote[NPC-Seele/0] :narrator[UMP9] :color[#fff] <p>花多少钱都无所谓，快点派最好的撤离小组过来！</p>
+
+:sprites[NPC-Seele/0/] :remote[NPC-Seele/0] :narrator[希尔] :color[#fff] <p><span style="color: #00CCFF">我、我知道了！我现在就——</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……滴！</p>
+
+:sprites[HK416/0/通讯框] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">9，45那边的情况怎么样！</span></p>
+
+:sprites[UMP9/4/|HK416/0/] :remote[HK416/0] :narrator[UMP9] :color[#fff] <p>我还在联系希尔她们，45姐等会儿可能要被转移！</p>
+
+:sprites[UMP9/4/|HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">现在不行，敌人已经攻进了基地！</span></p>
+
+:sprites[UMP9/4/|HK416/0/] :remote[HK416/0] :narrator[UMP9] :color[#fff] <p>那不是很糟糕了吗！</p>
+
+:sprites[UMP9/4/|HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">我们正在为指挥官的援军争取时间，虽然我还不知道援军是什么。</span></p>
+
+:sprites[UMP9/4/|HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">总之你和G11继续保护好45，它们随时会突破防线。</span></p>
+
+:sprites[UMP9/2/|HK416/0/] :remote[HK416/0] :narrator[UMP9] :color[#fff] <p>我会的，但是416……</p>
+
+:sprites[UMP9/2/|HK416/0/] :remote[HK416/0] :narrator[UMP9] :color[#fff] <p>你知道你欠45姐的，已经还清了。</p>
+
+:sprites[UMP9/2/|HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">我知道，她早说过了。</span></p>
+
+:sprites[UMP9/2/|HK416/0/] :remote[HK416/0] :narrator[UMP9] :color[#fff] <p>所以现在……是时候了吗？</p>
+
+:sprites[UMP9/2/|HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">我想要的一切，就是证明自己。</span></p>
+
+:sprites[UMP9/2/|HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">但是第一步，是保证你们先活下来。</span></p>
+
+:sprites[UMP9/2/|HK416/0/] :remote[HK416/0] :narrator[UMP9] :color[#fff] <p>那……拜托你了，我们一定会救下45姐的。</p>
+
+:sprites[G11/2/|HK416/0/] :remote[HK416/0] :narrator[G11] :color[#fff] <p>416，你那边不要紧吗？</p>
+
+:sprites[G11/2/|HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">有指挥官在，而且这里有很多人形。</span></p>
+
+:sprites[G11/2/|HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">保证自己别死掉，我们会再见面。</span></p>
+
+:sprites[G11/2/|HK416/0/] :remote[HK416/0] :narrator[G11] :color[#fff] <p>虽然不知道是什么时候，对吗？</p>
+
+:sprites[G11/2/|HK416/0/] :remote[HK416/0] :narrator[G11] :color[#fff] <p>我还是希望……我们最后至少会一起战斗一次。</p>
+
+:sprites[HK416/0/] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">这次是不行了，我已经背不动你了。</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……通讯结束。</p>
+
+:background[] :classes[!night] /images/background/bg-ruinedcity.png
+
+:audio[] /audio/bgm/bossbattle_loop.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in !blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>……而且，你们来了也帮不上忙。</p>
+
+:classes[fade-in !blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>可恶！到底怎么才能击穿它们，它们到底是什么东西！</p>
+
+:classes[!fade-in] :sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>别浪费子弹了，这就是我说的，它们有专门针对我们的动能弹药的立场，要击穿它们太困难了。</p>
+
+:classes[!fade-in] :sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>不过多亏了你，我们至少还能在防线里组织反击。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>不客气。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……砰砰！</p>
+
+:sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>HK416，我想说的是，刚才的事我很抱歉，还有……</p>
+
+:sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>你真的还能可靠，比起格里芬现在基地里的人形都要能干。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>把你的事情做好就行了，战场上我只听命令。</p>
+
+:sprites[AK74U/0/|HK416/0/] :remote[] :narrator[AK74U] :color[#fff] <p>说到这个，416，你记得指挥官刚才的命令吧？</p>
+
+:sprites[AK74U/0/|HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>吸引敌人注意力，拖住敌人的脚步，不要让它们找到我们的撤离点。</p>
+
+:sprites[AK74U/0/|HK416/0/] :remote[] :narrator[AK74U] :color[#fff] <p>没错，不然大家就全完蛋了。</p>
+
+:sprites[AK74U/0/|HK416/0/] :remote[] :narrator[AK74U] :color[#fff] <p>416，我们的任务是在指挥官说的“支援”到来前拖延时间，而不是消灭敌人，所以我想没必要非得死守在这里——</p>
+
+:sprites[AK74U/0/|HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>指挥官说的“支援”还不知道什么时候会到，别抱着侥幸心态。</p>
+
+:sprites[AK74U/0/|HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>而且，我们也不知道那个“支援”究竟可不可靠。</p>
+
+:sprites[AK74U/0/|HK416/0/] :remote[] :narrator[AK74U] :color[#fff] <p>至少，光靠我们可赢不了吧？</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>一会儿要死命冲出去，一会儿又要龟缩后退，你还有没有战术人形的样子。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……砰砰！</p>
+
+:sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>（叹气）我只是建议啦，那就陪你喽。</p>
+
+:sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>我只是觉得，该多信任指挥官啦，毕竟你也没有指挥模块，在这个地方防守很没效率……</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>指挥官还在忙着调度那个所谓的“支援”，等到完成我就会收到信息……</p>
+
+:sprites[HK416/0/] :remote[] :narrator[] :color[#fff] <p>……滴。</p>
+
+:sprites[AK74U/0/] :remote[] :narrator[AK74U] :color[#fff] <p>啊，来了。</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>先自由射击，不要后退。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>指挥官，我们不能一直龟缩在这里！</p>
+
+:sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>我们只能阻挡敌人的攻势，但它们很快会突破其它据点！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p></p>
+
+- <p>已经在想办法了！</p>
+
+  `branch = 1`
+
+- <p>你以为我会没有准备吗？</p>
+
+  `branch = 2`
+
+- <p>再坚持一下，支援马上就到！</p>
+
+  `branch = 3`
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>请再快一点，敌人一旦发现我们已经没几个可用的人形，撤离点就完蛋了！</p>
+
+`branch == 0 or branch == 2` :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>不管是什么，希望你的准备真的有用！</p>
+
+`branch == 0 or branch == 3` :classes[blank] :sprites[HK416/0/] :remote[] :narrator[HK416] :color[#fff] <p>我可不希望这是我被干掉前听到的最后一个命令！</p>
+
+:background[] :classes[!night] /images/background/white.png
+
+:classes[fade-in blank !blank] :sprites[HK416/0/通讯框] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">总之，我们会听从你的，拖住进攻的敌人……确保支援单位到达！</span></p>
+
+:classes[fade-in blank !blank] :sprites[HK416/0/通讯框] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">不过指挥官，这个“支援”到底是什么？真的可以击退敌人吗？</span></p>
+
+:classes[fade-in blank !blank] :sprites[HK416/0/通讯框] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">抱歉，我并不是不相信你，我只是不想再……</span></p>
+
+:classes[fade-in blank !blank] :sprites[HK416/0/通讯框] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">……算了，我会专注在任务上的。</span></p>
+
+:classes[fade-in blank !blank] :sprites[HK416/0/通讯框] :remote[HK416/0] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">时间紧迫，重复一遍任务，我们必须在限时内巩固好防线，确保支援单位抵达基地！</span></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #fff775">完成该战役的不同任务目标可进入不同路线，当完成任务目标后，这周目将无法进入其他未通过的路线，只有通过回溯才可以重新选择。</span></p>
+
+:background[] :classes[!night] /images/background/white.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

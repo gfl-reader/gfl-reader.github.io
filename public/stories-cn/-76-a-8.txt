@@ -1,0 +1,1052 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-WilliamYoung\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-williamyoung/NPC-WilliamYoung_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-williamyoung/NPC-WilliamYoung_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-williamyoung/NPC-WilliamYoung_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Rudolf\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-rudolf/NPC-Rudolf_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-rudolf/NPC-Rudolf_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-rudolf/NPC-Rudolf_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Laplace\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/npc-laplace/NPC-Laplace_11.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/npc-laplace/NPC-Laplace_13.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-William\", \"sprites\": [{\"name\": \"8\", \"url\": \"/images/npc-william/NPC-William_9.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-william/NPC-William_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-william/NPC-William_8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/npc-william/NPC-William_10.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-william/NPC-William_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Machlian\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-machlian/NPC-Machlian(0).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Lunasia\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/2020summeroffice.png\", \"/audio/se/AVG_Slime_Movement.m4a\", \"/images/background/2022winter_confinementroom.png\", \"/images/background/2021white_safehouse.png\", \"/audio/bgm/BGM_DescartesInTheTheatre.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/2021white_bernvillage.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tableware.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/images/background/2023slow_teacher-student_c.png\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_MAP13_1_BGM.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/BGM_AuguriesofInnocence.m4a\", \"/images/background/2021white_virgin.png\", \"/audio/se/Select.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/se/AVG_Dismember.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\", \"/audio/se/Heartbeat.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in memories !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福 白区 某处林地</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!fade-in] :sprites[NPC-WilliamYoung/2/] :remote[] :narrator[巴拉德] :color[#fff] <p>呼……呼……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗之中，巴拉德一路狂奔。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>心跳如同激烈的鼓点，双腿却像灌了铅。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>每一次呼吸，他的双肺都在用火灼般的痛楚向他抗议过度的压榨。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>更别提……</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[巴拉德] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他背后的箱子又方又沉。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>背着这东西长途奔袭已是极限，更别提身后还有追兵抓捕。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而巴拉德顾不上这些，他大脑空空。如今的他，只记得两件事。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一件是跑，拼命地跑，全力地跑，能跑多远跑多远。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>至于第二件，则是回头确认追兵的距离。</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[巴拉德] :color[#fff] <p>（……啧。）</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>身后的亮光仍频频闪起，有好几次差点照中他的后背。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>追兵就像一个充满耐心的猎人，丝毫不担心猎物跑出包围圈，只是步步紧逼。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>猛啐一口过后，无力反抗的巴拉德只能抬起步子，疯狂地向前狂奔。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……他的力量还是太弱了，他不适合事力亲为。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但现在，不存在他和姐姐能信任的对象，他必须自己完成。</p>
+
+:sprites[/0/] :remote[] :narrator[？露尼西亚] :color[#fff] <p>比尔……我们没时间了，他们要追上来了。</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[巴拉德] :color[#fff] <p>姐姐……</p>
+
+:sprites[NPC-WilliamYoung/2/同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>跑起来，比尔，跑起来。</p>
+
+:sprites[NPC-WilliamYoung/2/同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>还没有时间留给你喘息。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>半空中，姐姐的面容凛然，令巴拉德咽了咽口水。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巴拉德顺着她的指引看过去，果然如她所说，战术手电筒的光芒已近在咫尺。</p>
+
+:sprites[/0/] :remote[] :narrator[士兵] :color[#fff] <p>脚印就在前面！</p>
+
+:sprites[/0/] :remote[] :narrator[士兵] :color[#fff] <p>方向正确，我们追！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>灯光越来越近。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>隐约之间，巴拉德已经能看到人影了。</p>
+
+:sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>汪呜……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而就在巴拉德咬着牙向前狂奔之际，他忽然听到身后传来一声呜咽。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听到这个声音，巴拉德本能地止住步伐。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他回头瞥去，发现小比尔——那只马尔济斯犬，它的后腿被带有钩刺的藤蔓缠住，动弹不得。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>别怕，我来了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巴拉德忍住长途奔袭的恶心感，他强行吞下干呕冲动，将小比尔从藤蔓当中拔了出来。</p>
+
+:sprites[/0/] :remote[] :narrator[马尔济斯犬] :color[#fff] <p>呜~呜……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>小家伙在巴拉德的怀里蹭着，显然它的体力也濒临极限。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>作为玩赏犬，它的体力自然不如工作犬、猎狼犬，而巴拉德对此也心知肚明。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>没关系的，姐姐没有抛弃你……我也不会……</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>我们是一家人，对吧，小家伙？</p>
+
+:sprites[/0/] :remote[] :narrator[马尔济斯犬] :color[#fff] <p>呜……呜！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就像是回应他一样，怀里这只雪白讨喜的小狗也用自己的鼻吻蹭着巴拉德的脸颊。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>还不等他歇息片刻，一阵刺眼的白光打在他的身上。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[士兵] :color[#fff] <p>不许动！举起双手！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从声音上判断，巴拉德认为那些人离他还有点距离。既然如此他自然不会坐以待毙。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他一只胳膊夹起小狗，另外一只胳膊则夹紧了一个罐子，然后迈开双腿疯狂地向前跑去。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声枪响划破了夜间林地的寂静。</p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着钢铁铸就的子弹打穿他的身躯，巴拉德心中最后的幻想彻底破灭。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他千算万算，始终算错一点——未经亲身体验，他永远不知道父亲能冷血到什么程度。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那个肮脏的老头，可以对女儿的尸体动刀，当然也可以猎杀儿子的性命。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>士兵的脚步声渐近，跌落在地的巴拉德只觉得血流如注，意识渐渐涣散。</p>
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>要听不见姐姐的声音了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>临合眼前，他满脑子都是这个想法。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_teacher-student_c.png
+
+:audio[] /audio/bgm/GF_EV6_90w_pt1.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福 白区 奥贝斯坦宅邸 书房</p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>半小时前。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[NPC-Rudolf/1/] :remote[] :narrator[奥贝斯坦] :color[#fff] <p>如果我没听错，你是说露尼西亚留下来的脑切片缺一不可？</p>
+
+:classes[!fade-in] :sprites[NPC-Rudolf/1/] :remote[] :narrator[奥贝斯坦] :color[#fff] <p>据我所知，只是五分之一的脑切片失窃，不应对局部实验造成影响。</p>
+
+:classes[!fade-in] :sprites[NPC-Rudolf/1/] :remote[] :narrator[奥贝斯坦] :color[#fff] <p>我需要得到合理的解释，拉普拉斯。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯那端，拉普拉斯的身影毫无动摇，她面如止水。</p>
+
+:sprites[NPC-Laplace/11/通讯框] :remote[NPC-Laplace/11] :narrator[拉普拉斯] :color[#fff] <p>阁下，您的理解基本正确，但是落入具体实验当中，则需要具体讨论。</p>
+
+:sprites[NPC-Laplace/11/通讯框] :remote[NPC-Laplace/11] :narrator[拉普拉斯] :color[#fff] <p>巴拉德偷走的脑组织，是从前联合皮层到内侧颞叶的连续冠状面切片。</p>
+
+:sprites[NPC-Laplace/11/通讯框] :remote[NPC-Laplace/11] :narrator[拉普拉斯] :color[#fff] <p>这恰好是贯穿了前额叶到海马记忆编码环路的部分，负责人脑当中的认知与思考功能。</p>
+
+:sprites[NPC-Laplace/11/通讯框] :remote[NPC-Laplace/11] :narrator[拉普拉斯] :color[#fff] <p>缺少这部分切片组织，接下来的实验会寸步难行。</p>
+
+:sprites[NPC-Laplace/11/通讯框] :remote[NPC-Laplace/11] :narrator[拉普拉斯] :color[#fff] <p>但我的担忧不止于此。</p>
+
+:sprites[NPC-Laplace/11/通讯框|NPC-Rudolf/1/] :remote[NPC-Laplace/11] :narrator[奥贝斯坦] :color[#fff] <p>有话直说。</p>
+
+:sprites[NPC-Laplace/11/通讯框|NPC-Rudolf/1/] :remote[NPC-Laplace/11] :narrator[拉普拉斯] :color[#fff] <p>巴拉德带走的，除了脑切片，还有一套自动化装置。</p>
+
+:sprites[NPC-Laplace/11/通讯框|NPC-Rudolf/1/] :remote[NPC-Laplace/11] :narrator[拉普拉斯] :color[#fff] <p>这套装置，可以在十分钟内生成一套外科手术环境。虽然这装置仍处原型阶段，但已经可以达成最低的手术要求了。</p>
+
+:sprites[NPC-Laplace/11/通讯框|NPC-Rudolf/1/] :remote[NPC-Laplace/11] :narrator[拉普拉斯] :color[#fff] <p>这项技术，原本是打算给军方的战地医生使用的。</p>
+
+:sprites[NPC-Laplace/11/通讯框|NPC-Rudolf/1/] :remote[NPC-Laplace/11] :narrator[奥贝斯坦] :color[#fff] <p>假设这些东西没有丢失，你需要几天完成我们的计划？</p>
+
+:sprites[NPC-Laplace/13/通讯框|NPC-Rudolf/1/] :remote[NPC-Laplace/13] :narrator[拉普拉斯] :color[#fff] <p>三天。</p>
+
+:sprites[NPC-Rudolf/1/] :remote[] :narrator[奥贝斯坦] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奥贝斯坦思考了片刻。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他的身后站着一名军官。</p>
+
+:sprites[NPC-Rudolf/1/] :remote[] :narrator[奥贝斯坦] :color[#fff] <p>优先寻回目标。</p>
+
+:sprites[NPC-Rudolf/1/] :remote[] :narrator[奥贝斯坦] :color[#fff] <p>禁令解除，允许你们荷装实弹。</p>
+
+:sprites[NPC-Rudolf/1/同时置暗] :remote[] :narrator[上校] :color[#fff] <p>是。</p>
+
+:sprites[NPC-Rudolf/1/同时置暗] :remote[] :narrator[上校] :color[#fff] <p>请问，“目标”的捕获标准……</p>
+
+:sprites[NPC-Rudolf/1/] :remote[] :narrator[奥贝斯坦] :color[#fff] <p>我最近才发觉到，我这个不起眼的小儿子似乎拥有超出我预想的才能。</p>
+
+:sprites[NPC-Rudolf/1/] :remote[] :narrator[奥贝斯坦] :color[#fff] <p>儿子反抗父亲是很正当的，我在他的年纪，也曾做过一些不那么恰当的行为。</p>
+
+:sprites[NPC-Rudolf/1/] :remote[] :narrator[奥贝斯坦] :color[#fff] <p>倘若他能够度过这一关，我很乐意培养他成为我的接班人。</p>
+
+:sprites[NPC-Rudolf/1/] :remote[] :narrator[奥贝斯坦] :color[#fff] <p>如果不能，那只能说明，我的儿子远远及不上他的姐姐。</p>
+
+:sprites[NPC-Rudolf/1/同时置暗] :remote[] :narrator[上校] :color[#fff] <p>所以……？</p>
+
+:sprites[NPC-Rudolf/1/] :remote[] :narrator[奥贝斯坦] :color[#fff] <p>让他自己决定他的命运。</p>
+
+:sprites[NPC-Rudolf/1/] :remote[] :narrator[奥贝斯坦] :color[#fff] <p>我只给你12小时，不得延误。</p>
+
+:sprites[NPC-Rudolf/1/同时置暗] :remote[] :narrator[上校] :color[#fff] <p>遵命。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_safehouse.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福 白区 林地小屋</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就像做了一个无边的噩梦。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[巴拉德] :color[#fff] <p>姐姐！</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巴拉德挣扎着醒来，然而他并未看到医院的天花板，也没有看到钢铁混凝土铸就的囚笼。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>相反，他意识到这是一座小木屋，而他睡在一团温暖的篝火前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>马尔济斯犬率先意识到自己的醒来，他听见了小狗四爪着地的声音。</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随后，它扑了上来，用湿漉漉的舌头舔舐着他的脸。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>小比尔……</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>等下……我没死？</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>发生了什么？</p>
+
+:sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>棉花球，快下来~</p>
+
+:sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>你的主人刚刚苏醒，可不能乱来喔~</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>循着声音，巴拉德看了过去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而与那银铃般的声音对上视线的一瞬间，巴拉德差点心肺骤停。</p>
+
+:sprites[NPC-WilliamYoung/1/] :remote[] :narrator[巴拉德] :color[#fff] <p>姐……姐姐……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他伸出手，想要确认眼前所见是否真实。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那迫切的心情是如此强烈，以至于他甚至没有关心自己的肢体平衡。</p>
+
+:sprites[/0/] :remote[] :narrator[疑似姐姐的少女] :color[#fff] <p>诶……？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“姐姐”也被他吓了一跳，她下意识地向后躲去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这样一来，巴拉德失去能抓到的一切，不由得跌落在地。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_safehouse.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>过了半小时之后，在巴拉德的反复端详和打量当中，他不得不接受这个基因学的小小玩笑。</p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眼前的少女名为妮塔。只是乍一看和姐姐很像，但实际上完全不是一个人。</p>
+
+:classes[!fade-in] :sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>……我好像失礼了，真不好意思。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>理清情况之后，巴拉德打量了一下屋内，发现自己随身携带的东西都在。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那套自动化手术环境配置箱，好好地摆在床边，没有任何开封过的痕迹。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而脑切片装置也摆在上面。</p>
+
+:sprites[/0/] :remote[] :narrator[妮塔] :color[#fff] <p>没关系啦，你肩膀中枪，摔倒的时候又撞到了脑袋，一时之间认错人也很正常。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>妮塔的声音将他从想象中拽了出来。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>所以……是你救了我？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眼前的少女为他端来一碗热汤，巴拉德想要伸手，然而肩膀的枪伤让他龇牙咧嘴。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>也正是这时，他发现自己的头和自己的肩膀都被仔细包扎好了。</p>
+
+:sprites[/0/] :remote[] :narrator[妮塔] :color[#fff] <p>我看你伤得很重，就带你回来了。</p>
+
+:sprites[/0/] :remote[] :narrator[妮塔] :color[#fff] <p>发现你的时候，这团小棉花球一直护着你不让我动你呢~</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>妮塔抱起小比尔，她们不知何时变得亲密无间，一人一狗其乐融融。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>对你帮助，我深表谢意，但我很好奇。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>你是怎么躲开追兵的？</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>哼哼~</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>我们家族世代在这座林地当中打猎维生，这附近我再熟不过。</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>至于你说的那些人，我带他们在林子里转了几圈之后他们就跟丢啦~</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>这附近的污染浓度可不低，据我所知，大多数猎户都已经搬离了。</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>好像是这样，不过我对辐射不怎么敏感，就一直住在这了。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>……那你是怎么带我回来的？</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>别看我是个女生，我力气可不小。</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>别说你这种小男孩，就算是搬一头野猪回家都没问题。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>你完全没有考虑过，我是个罪犯的可能？</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>你这样的小孩子能是什么罪犯？</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>而且，就算你真是坏人，你打得过我吗？</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>……</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>不过，从见到你的那瞬间，我就知道你一定很累了。</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>你年纪这么小，眉头就拧得这么紧，昏迷的时候身体也紧张得不行。</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>仔细看看，黑眼圈也格外明显……</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>看你的衣着打扮和谈吐，也不像穷苦人家，怎么活得这么苦？</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>你还是个小弟弟呐，这个时候应该上学读书才对吧？</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[？露尼西亚] :color[#fff] <p>比尔，看那边……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>顺着姐姐的话，比尔这才注意到房间里还有一台电视开着。</p>
+
+:sprites[/0/] :remote[] :narrator[电视字幕] :color[#fff] <p><span style="color: #00CCFF">……法兰克福白区林地，特警队员荷枪实弹，正在缉查走私团伙。</span></p>
+
+:sprites[/0/] :remote[] :narrator[电视字幕] :color[#fff] <p><span style="color: #00CCFF">请知情人员拨打以下号码提供相关资讯……</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>画面中，几辆军用直升机在扫视着林区周遭，严阵以待的架势，俨然真的在寻找着那危险至极的走私团伙。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>……</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[妮塔] :color[#fff] <p>天呐……真可怕，难道就是刚才那些人？</p>
+
+:sprites[/0/] :remote[] :narrator[？露尼西亚] :color[#fff] <p>你了解我们的父亲，他刚愎自用，自负到了极点。</p>
+
+:sprites[/0/] :remote[] :narrator[？露尼西亚] :color[#fff] <p>在他眼中，你是逃不出他的掌心的，他这是……在告诉你这一点。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>……也许吧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巴拉德轻轻地说着，眯着眼睛，却不知究竟是在回应谁的声音。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他低下了头，仿佛在盘算着什么。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_safehouse.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福 白区 林地小屋</p>
+
+:audio[] /audio/bgm/BGM_DescartesInTheTheatre.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>妮塔负责守夜，而她打算用织毛衣消磨时间。小比尔依偎在妮塔的身旁，已经睡熟。</p>
+
+:sprites[/0/] :remote[] :narrator[？露尼西亚] :color[#fff] <p>他不会放过我们的，比尔。</p>
+
+:sprites[/0/] :remote[] :narrator[？露尼西亚] :color[#fff] <p>躲在这里迟早会被人发现。</p>
+
+:sprites[/0/] :remote[] :narrator[？露尼西亚] :color[#fff] <p>……他不介意被你挑战，也许你咬下他的一块肉，他反倒会表示赞许。</p>
+
+:sprites[/0/] :remote[] :narrator[？露尼西亚] :color[#fff] <p>但如果你什么都不做，他就连你的生死都不会在乎。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>姐姐的声音在耳畔响起。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>……</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>……比尔，你知道的。</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>……那个唯一能救我们于绝境之中的办法。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚的手，指了指巴拉德抱在怀里的脑切片容器，然后又指向篝火处。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>……她很像你，姐姐。</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>那说明她一定很合适。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>……</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>你我都知道，奥贝斯坦需要什么。</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>只要你能向他证明你有那个能力。</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>证明你有被利用的价值，你才能活下去。</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>仅凭现在的你，是扳不倒他的，你要利用他的自负，一点一点去蚕食他的血肉。</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>……为我报仇。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>……</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>奥贝斯坦的人迟早会找上门来。</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>届时不光是你，就连我也难以幸免于难。</p>
+
+:sprites[NPC-WilliamYoung/0/同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>你要看着他们，杀死我第二次吗？</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[巴拉德] :color[#fff] <p>……</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[巴拉德] :color[#fff] <p>不……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>身后的篝火响起燃烧的噼啪声，火焰吞噬着巴拉德仅存的理智。</p>
+
+:sprites[NPC-WilliamYoung/2/] :remote[] :narrator[巴拉德] :color[#fff] <p>绝不。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他的手摸向床边的黑色箱子，手指按向按钮。</p>
+
+:se[] /audio/se/AVG_Grey_Hand_Mech.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>很快，那箱子内部发出了精密的机械声响。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在那声音的夹杂下，巴拉德内心中最后一点良知，也随之磨平消湮。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“……My mother has killed me,</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>My father is eating me,</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>My brothers and sisters sit under the table,</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Picking up my bones,</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And they bury them</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>under the cold marble stones♪”</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_safehouse.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福 白区 林地小屋</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+
+:sprites[/0/] :remote[] :narrator[军方士兵] :color[#fff] <p>巴拉德·冯·奥贝斯坦！你被……呃！？</p>
+
+:sprites[/0/] :remote[] :narrator[军方士兵] :color[#fff] <p>……见鬼，呜……呕……！！</p>
+
+:audio[] /audio/bgm/GF_MAP13_1_BGM.m4a
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>……你们来得很准时。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巴拉德转过了身，面朝着脸色惨白，连枪口都忘记要抬起的两名军人。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>欢迎，欢迎……啊，您应该正看着现场画面吧，父亲？</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>很抱歉，我好像影响到了您享用晚餐的胃口。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——即便是训练有素的士兵，也不禁为眼前的惨状而感到畏惧。</p>
+
+:se[] /audio/se/AVG_Slime_Movement.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>墙上、地上、走廊里、过道处……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>遍地的鲜血和残肢就像一副图画，被肆意地涂抹在粗糙的画布上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而在这地狱般的景象当中，那个一脸无辜，甚至还面带笑容的男孩，此时此刻，就宛若魔鬼的化身。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他惨淡的笑脸上，沾染的鲜血甚至濡湿了他的额发，显得格外诡谲。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[军方士兵] :color[#fff] <p>不、不许动！巴拉德，你被捕了！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>后知后觉地，军人才从当前的状况中醒悟过来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对着黑漆漆的枪口，巴拉德的嘴角依然咧着惨淡的笑容，双手缓缓地举起。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他没有丝毫慌张。</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而从房间的阴影中，另一个影子缓缓地拖曳着身体，移动到了他们面前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那存在，看起来，就“像”是个人类。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[军方士兵] :color[#fff] <p>你！不许动！举起双手！</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[？妮塔] :color[#fff] <p>……敌对威胁确认。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>士兵转动枪口，在进入建筑物之前，他们就已经收到调查结果，除了目标以外，这里还有一个本地猎户。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尽管眼前的情景令他们一时慌了手脚，但情报和手中的武器不会欺骗他们。</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——所以，当他转动枪口，却感到喉头一甜，低头看去，只见自己的胸口被刺穿了一个窟窿的时候，他根本不明白发生了什么。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下一秒，他的脖子被利落地斩断，鲜血喷涌而出。</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一息之间，士兵应声倒地。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>……没有得到准许就随便咬人的狗，就只是垃圾。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巴拉德眯着眼睛，微微颔首，轻轻打了个响指。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着这轻巧的响动，那只“怪物”立刻便停下了所有动作。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>你喜欢这件礼物吗？父亲？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>领头的军人并没有放下枪的意思，但巴拉德十分坦然地看着他的脸因愤怒而逐渐扭曲。</p>
+
+:sprites[/0/] :remote[] :narrator[上校] :color[#fff] <p>……您确定吗？</p>
+
+:sprites[/0/] :remote[] :narrator[上校] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[上校] :color[#fff] <p>……我明白了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他看了看巴拉德，又看了看巴拉德身前的“人”。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随后，巴拉德从通讯中看见了奥贝斯坦的脸。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Rudolf/0/通讯框] :remote[NPC-Rudolf/0] :narrator[奥贝斯坦] :color[#fff] <p>这是什么？</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/0/] :remote[NPC-Rudolf/0] :narrator[巴拉德] :color[#fff] <p>我称呼她为“涅托”。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/0/] :remote[NPC-Rudolf/0] :narrator[巴拉德] :color[#fff] <p>如您所见，她们是绝对值得信赖的道具。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[奥贝斯坦] :color[#fff] <p>……虽然你的老师对此嗤之以鼻，不过我要对此表达我的肯定。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[奥贝斯坦] :color[#fff] <p>但我还是要你给我一个具体的答案——</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[奥贝斯坦] :color[#fff] <p>它能为我带来什么？</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[巴拉德] :color[#fff] <p>您想要的一切。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[巴拉德] :color[#fff] <p>我只是想要证明，我可以更好的利用姐姐的遗产。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[巴拉德] :color[#fff] <p>比起让那些蠢货和垃圾玷污，倒不如由我来亲自动手。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[巴拉德] :color[#fff] <p>如您所见，即便是在这样的场合下，我依然能够完成一件试验品。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[巴拉德] :color[#fff] <p>只要您肯给我机会——还有足够的资源。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[巴拉德] :color[#fff] <p>我可以交给您一个任由您控制的帝国。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[奥贝斯坦] :color[#fff] <p>……很有意思，巴拉德。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[奥贝斯坦] :color[#fff] <p>你在暗指你的老师不具备这个能力？</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[巴拉德] :color[#fff] <p>我丝毫不怀疑拉普拉斯老师的能力。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[巴拉德] :color[#fff] <p>但是，我才是您的儿子，父亲……只有我，才会真正地替您着想。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[奥贝斯坦] :color[#fff] <p>……把你的试验品，还有切片都带回来。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[奥贝斯坦] :color[#fff] <p>我们可以仔细地谈一谈，在更恰当的场合。</p>
+
+:sprites[NPC-WilliamYoung/0/|NPC-Rudolf/1/] :remote[NPC-Rudolf/1] :narrator[巴拉德] :color[#fff] <p>……遵命，父亲大人。</p>
+
+:sprites[NPC-Rudolf/2/通讯框] :remote[NPC-Rudolf/2] :narrator[奥贝斯坦] :color[#fff] <p>别忘了打扫卫生，巴拉德。</p>
+
+:sprites[NPC-Rudolf/2/通讯框] :remote[NPC-Rudolf/2] :narrator[奥贝斯坦] :color[#fff] <p>你已经不是孩子了。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯挂断。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巴拉德看向身前的涅托，朝它点了点头。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>……你听见了。</p>
+
+:sprites[NPC-WilliamYoung/0/] :remote[] :narrator[巴拉德] :color[#fff] <p>打扫干净。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>涅托空洞地点了点头。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下一秒，她的身形在原地消失。</p>
+
+:sprites[/0/] :remote[] :narrator[上校] :color[#fff] <p>什——</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>离巴拉德最近的上校率先丢掉了脑袋，巴拉德从他的手里取走了通讯器。</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随后，他走到卧室，关上了门，隔绝了客厅里的枪声——以及正在上演的单方面屠杀。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_confinementroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-William/8/position] :remote[] :narrator[威廉] :color[#fff] <p>……</p>
+
+:sprites[NPC-William/8/position,同时置暗] :remote[] :narrator[？露尼西亚] :color[#fff] <p>……怎么了？比尔？</p>
+
+:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>……没什么，只是想起了一些往事。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_AuguriesofInnocence.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在漫长而缜密的计划之中，他“使用”过不少原型体。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这其中，能让威廉耐住性子的并不多。……但10876号免疫体就算是其中之一。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她和当年那个实验体一样，和他的姐姐有着很多相似之处。</p>
+
+:sprites[NPC-William/8/position] :remote[] :narrator[威廉] :color[#fff] <p>伯恩村的情况怎么样了？</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[白涅托] :color[#fff] <p>父亲大人，一切都按照您的要求落实了，今天的记录日志已经发送给您了，请您查阅。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[白涅托] :color[#fff] <p>只是按照计划……还要请您等候片刻，10876号尚未成熟。</p>
+
+:sprites[NPC-William/8/position] :remote[] :narrator[威廉] :color[#fff] <p>……无妨。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>接过涅托递来日志之后，威廉仔细地核对着上面的各项数据。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在确认今天的数据也并无异样之后，威廉调出了一份绝密数据，然后将两份数据一一对比。</p>
+
+:sprites[NPC-William/8/position] :remote[] :narrator[威廉] :color[#fff] <p>免疫能力、人格数据、精神状态……</p>
+
+:sprites[NPC-William/8/position] :remote[] :narrator[威廉] :color[#fff] <p>呵……即便是一介垃圾，也是垃圾中最好的一个了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>此时，他正在用10876号的数据比对本体的数据。看着折线图上那几乎吻合的线条，苛刻如威廉也不得不承认，自己对10876号没有更多能挑剔的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>或许也正是因此，自己能容忍她的诸多行为。那些在他看来毫无意义的举止，威廉可以做到睁一只眼闭一只眼。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这不是垃圾该享配的待遇。</p>
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>只是数据上的优越，不会让你做到这份上。</p>
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>比尔，你一定还有其他的原因……我都知道。</p>
+
+:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>……</p>
+
+:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>让你说中了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耳畔再次回响起姐姐的声音，那声音甜美得令他生醉。</p>
+
+:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>数据再优秀，也只是垃圾中的良品而已……</p>
+
+:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>终究只是垃圾。</p>
+
+:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>但……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉顿了一下，他的眼睛看向房间当中的一角空间——在那里，只有他看得见露尼西亚的身影。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他伸出手来，却无法触碰到她的实体，手指只能虚有其表地搭在她的发丝上，毫无任何实感。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但即便如此，这番景象，也足以令他视若珍宝。</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>或许是因为她与你有几分相似吧，我亲爱的姐姐，露尼西亚。</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>作为计划的一部分，这垃圾有它的价值……</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>10876号，一定会让你重回我的身边……请再给我一点时间……</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>你的弟弟已经长大成人，拥有保护姐姐的能力了……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>露尼西亚的身影闪动了一瞬，随后来到威廉身边，留给他一个温暖的怀抱。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉陶醉地嗅吸着姐姐身上的味道，只觉得大脑一阵颤抖……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>片刻过去，露尼西亚的身影渐渐淡去，直到不见踪形，一如从前……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉这才睁开眼睛，看见抖如筛糠的涅托。</p>
+
+:sprites[NPC-William/8/position] :remote[] :narrator[威廉] :color[#fff] <p>你看见什么了？</p>
+
+:sprites[NytoWhite/0/shake] :remote[] :narrator[白涅托] :color[#fff] <p>什、什么、什么都没看见……</p>
+
+:sprites[NytoWhite/0/shake] :remote[] :narrator[白涅托] :color[#fff] <p>父亲大人……</p>
+
+:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>呵……那就对了。</p>
+
+:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>垃圾之所以垃圾，在于视野同样狭隘。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随后，空气中传来一个响指的声音。</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>紧接着，刚才的白涅托在那响指声后断绝生机，跌倒在地。</p>
+
+:se[] /audio/se/AVG_NightVision_Start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>无暇顾及垃圾的处境，威廉打开“蜂针”系统，连接上了实时监控。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>监控内容之中，是伯恩村的画面。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020summeroffice.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[富人1] :color[#fff] <p>圣女！请你来跟我合个影吧！</p>
+
+:sprites[/0/] :remote[] :narrator[富人2] :color[#fff] <p>圣女姐姐，请在我的身上签名！哪里都可以！</p>
+
+:sprites[NPC-Machlian/0/] :remote[] :narrator[10876号] :color[#fff] <p>人，人太多了，求求你们……让我离开——</p>
+
+:sprites[/0/] :remote[] :narrator[威廉] :color[#fff] <p>……令人作呕。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他本想看看10876号今天的情况，谁知道撞上这般恶俗的情景。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉眼皮直跳，不耐烦地关闭了画面。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_confinementroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[威廉] :color[#fff] <p>庸俗、低能、匮乏、拙劣，一群撞上风口的废物。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[威廉] :color[#fff] <p>司掌权力后，人生目标只剩下空洞的繁殖欲望了吗？</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[威廉] :color[#fff] <p>一群脑皮层退化的猪猡……</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随后，他又打开一段昨天的录像。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_virgin.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[10876号] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而身处画面中心的10876号一言不发，静静地诊断着。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随后，她在难民的创口上比划着什么神秘的图腾，在进行完一系列仪式后，10876号缓缓站了起来。</p>
+
+:sprites[/0/] :remote[] :narrator[难民] :color[#fff] <p>唔……我怎么在这里？</p>
+
+:sprites[/0/] :remote[] :narrator[10876号] :color[#fff] <p>没事了，休息一会就好了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>昏厥的难民迷惑地坐起身来，身着白衣的圣女已准备离去。</p>
+
+:sprites[/0/] :remote[] :narrator[难民众] :color[#fff] <p>圣女！圣女！感谢神！</p>
+
+:sprites[/0/] :remote[] :narrator[以利亚] :color[#fff] <p>谢主垂怜，果然降下圣女！</p>
+
+:sprites[/0/] :remote[] :narrator[威廉] :color[#fff] <p>……不加辨别的仁慈，与害虫无异。</p>
+
+:sprites[/0/] :remote[] :narrator[威廉] :color[#fff] <p>10876号，我赐予你的能力……就是让你浪费在垃圾身上的？</p>
+
+:sprites[/0/] :remote[] :narrator[威廉] :color[#fff] <p>还是你发自内心觉得，垃圾能与人相提并论？</p>
+
+:sprites[/0/] :remote[] :narrator[威廉] :color[#fff] <p>这么喜欢垃圾的话，就和垃圾一起去死吧。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_confinementroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>暂停画面之后，威廉只觉得眉心发胀。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>无可否认的是，10876号在性格上几乎也与姐姐有着极为相似的地方。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他想起姐姐的话。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in memories !blank] :sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我亲爱的弟弟，比尔。</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>我们要去向一个新的世界，那里的生命在向我们招手——那里才是应许之地。</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>那里是至福的图景，</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>是神启的恩赐，</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>是至高无上的新生，</p>
+
+:classes[fade-in memories !blank] :sprites[NPC-Lunasia/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>是属于芸芸众生的纯净乐园。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_confinementroom.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-William/9/position] :remote[] :narrator[威廉] :color[#fff] <p>不……姐姐，不是所有人都够资格拥有乐园的门票。</p>
+
+:classes[!fade-in] :sprites[NPC-William/9/position] :remote[] :narrator[威廉] :color[#fff] <p>小时候的我们太愚蠢了，愚蠢到以为每一个人都是值得拯救的存在。</p>
+
+:classes[!fade-in] :sprites[NPC-William/9/position] :remote[] :narrator[威廉] :color[#fff] <p>但我们全然不记得，有些垃圾和废物，就该死在阴暗的沟渠里。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他又看了一眼屏幕当中的10876号和围绕在她身边的难民，心里一阵作呕。</p>
+
+:sprites[NPC-William/8/position] :remote[] :narrator[威廉] :color[#fff] <p>乐园里面，只有我们就好。</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这时，实验室的门自动开启，他听见缓慢而沉重的、爪子着地的声音。</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>啊，小比尔……居然是你。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拐角处，一只年老的白色小型犬一瘸一拐地向他走来，并持续地发出呜咽的声音。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这正是十五年前，他和姐姐亲手拯救的那只马尔济斯犬。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>它的毛发在时间蹉跎之中已然变得黯然无光，原本小而有力的四只爪子，已经有一只后脚完全萎缩。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉将它抱起，用怜爱的眼光看着它。</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>噢，亲爱的狗狗，看看你，你太老了，老到无法和真正的姐姐重逢……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像是回应威廉似的，那只和他共享名字的马尔济斯犬在威廉的怀里愈发病弱，它的呼吸越来越急促。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>很快，它的心脏愈发迟钝，变得只能呼气，难以吸气了……</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>我不会怪你，亲爱的，十五年是小型犬寿命的极限，你已经很努力了。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随后，威廉转过头，看向蜂针系统的画面。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他朝着10876号为难民施洗的画面，露出了一个意味深长的笑容。</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>10876号……让我来告诉你谁能被允许前往新世界，谁又是更加值得的存在……</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>你不会死，你会作为姐姐垂怜过的造物，拿到去往新世界的船票……</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>你该为此庆幸，你已经比这个世界上的绝大多数人都要来得幸运。</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随后，马尔济斯犬彻底断了气，不过威廉没有在意，而是把它小心地剃毛之后，平稳地放到手术台上，将它固定好。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在它旁边同样有一张手术床，而躺在上面的，则是早已死亡的白涅托。</p>
+
+:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>还好刚才没下死手，只是脑死亡而已。</p>
+
+:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>要是心肺死亡就麻烦了……</p>
+
+:se[] /audio/se/AVG_tableware.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉拿来手术刀具，仔细地挑选了一把7号刀柄和一枚10号刀片。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>很快，刀锋成为了他手指的延伸，伸向了两颗命运迥然的心脏……</p>
+
+:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>亲爱的狗狗，该庆幸这是我主刀……太多人无此福分……</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>手术完成之后，你将成为全新的生命，将拥有漫长的生命，足以等到你真正的主人重返人间……</p>
+
+:se[] /audio/se/AVG_Dismember.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>很快，马尔济斯犬的心脏被率先取了出来，威廉捧着它，陶醉地亲吻着脏器表面，贪婪地嗅吸着它的气味……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他的鼻尖抽动了一下，然而充盈鼻腔的并非血液的腥气……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那是，那是茉莉的馨香……</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>不要怕，小家伙……我的任务就是让你想见的主人再度出现。</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>在此之前，你得率先醒来才行……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[马尔济斯犬] :color[#fff] <p>呜呜呜……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不消片刻，马尔济斯犬的呜咽声再次回荡在手术室内。</p>
+
+:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>就是这个声音……</p>
+
+:sprites[NPC-William/2/position] :remote[] :narrator[威廉] :color[#fff] <p>十五年前，姐姐切开你气管的时候，你也发出了这样动听的呜咽声……</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>远远不够，亲爱的，你值得更好的……</p>
+
+:sprites[/0/] :remote[] :narrator[马尔济斯犬] :color[#fff] <p>呜呜呜！！</p>
+
+:se[] /audio/se/AVG_tableware.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉陶醉地切开、缝合、切开、缝合……仿佛手术已经不是精密的医学工程，而是游走于指尖与刀锋的生命华尔兹。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丝毫不顾台上的马尔济斯犬痛苦到抽搐的身体。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而威廉，他已经完全沉醉于自己的艺术当中，无法自拔……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_confinementroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>手术结束之后，马尔济斯犬还要一阵子才能醒来。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉刷手过后，站在病床前凝望着他的造物。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他的眼睛像是看着狗狗，又像是看向远方。</p>
+
+:sprites[NPC-William/6/position] :remote[] :narrator[威廉] :color[#fff] <p>我亲爱的姐姐，我终于能履行我的职责了……</p>
+
+:sprites[NPC-William/6/position] :remote[] :narrator[威廉] :color[#fff] <p>下一个……就是你了……</p>
+
+:se[] /audio/se/AVG_ElecSpace.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴滴滴——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在威廉喃喃自语之际，一声紧促的的尖锐提示音，打消了室内难得的寂静。</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉皱起眉头，立刻操作设备查阅情报。</p>
+
+:sprites[NPC-William/7/position] :remote[] :narrator[威廉] :color[#fff] <p>……在前往新世界之前，确实有必要扫除旧世界的害虫。</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>威廉面不改色地离开了实验室。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而他未关闭的屏幕上显示着一条消息——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_bernvillage.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>五分钟前，一支人形武装部队入侵了伯恩村，带头的是个人类指挥官，此人带走了10876号。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>涅托回传的情报当中还附了一张模糊的图片，由于实在是过于模糊，外加不是每只害虫都有资格进入他的记忆——但过了一会，他还是认出来了这只特殊的害虫。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正如10876号在垃圾之中是独一无二的存在，这位格里芬的指挥官在一众害虫当中，亦是带给他最多麻烦的一个。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

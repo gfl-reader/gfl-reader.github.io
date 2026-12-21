@@ -9,6 +9,7 @@ import {
   resolveReadingOrder,
   type ResolvedReadingEntry,
 } from './readingOrder';
+import { chapterDisplayName } from './display';
 
 export const CHAPTER_TYPE_ORDER: ChapterType[] = [
   'main', 'event', 'colab', 'upgrading', 'bonding',
@@ -59,6 +60,8 @@ export class Navigation {
 
   private readingIndexByChapter = new Map<Chapter, number>();
 
+  private flowOrderByChapter = new Map<Chapter, StoryEntry[]>();
+
   constructor(chapters: GfChaptersInfo) {
     this.chapters = chapters;
     this.readingOrder = resolveReadingOrder(chapters);
@@ -75,7 +78,8 @@ export class Navigation {
           const files = filesOf(story);
           files.forEach((key, fileIndex) => {
             const partLabel = files.length > 1 ? `Part ${fileIndex + 1}` : undefined;
-            const title = [chapter.name, story.name, partLabel].filter(Boolean).join(' - ');
+            const title = [chapterDisplayName(chapter.name), story.name, partLabel]
+              .filter(Boolean).join(' - ');
             const entry: StoryEntry = {
               key,
               chapterType: type,
@@ -106,6 +110,66 @@ export class Navigation {
 
   entriesForChapter(chapter: Chapter): StoryEntry[] {
     return this.entriesByChapter.get(chapter) ?? [];
+  }
+
+  /**
+   * Entries in actual story-flow order. For mapped episodes with branches this
+   * follows the stage graph depth-first (siblings in file order), so the reader
+   * timeline isn't just raw script-file order.
+   */
+  flowOrderForChapter(chapter: Chapter): StoryEntry[] {
+    const cached = this.flowOrderByChapter.get(chapter);
+    if (cached) {
+      return cached;
+    }
+    const entries = this.entriesForChapter(chapter);
+    const ep = this.epForChapter(chapter);
+    if (!ep || entries.length < 2) {
+      this.flowOrderByChapter.set(chapter, entries);
+      return entries;
+    }
+    const keys = new Set(entries.map((entry) => entry.key));
+    const edges = (CHAPTER_EDGES[ep] ?? [])
+      .filter((edge) => keys.has(edge.source) && keys.has(edge.target));
+    if (edges.length === 0) {
+      this.flowOrderByChapter.set(chapter, entries);
+      return entries;
+    }
+    const indexOf = new Map(entries.map((entry, index) => [entry.key, index]));
+    const successors = new Map<string, string[]>();
+    const indegree = new Map<string, number>();
+    entries.forEach((entry) => {
+      successors.set(entry.key, []);
+      indegree.set(entry.key, 0);
+    });
+    edges.forEach((edge) => {
+      const list = successors.get(edge.source)!;
+      if (!list.includes(edge.target)) {
+        list.push(edge.target);
+        indegree.set(edge.target, (indegree.get(edge.target) ?? 0) + 1);
+      }
+    });
+    successors.forEach((list) => {
+      list.sort((a, b) => (indexOf.get(a) ?? 0) - (indexOf.get(b) ?? 0));
+    });
+    const ordered: StoryEntry[] = [];
+    const visited = new Set<string>();
+    const visit = (key: string) => {
+      if (visited.has(key)) {
+        return;
+      }
+      visited.add(key);
+      const entry = this.byKey.get(key);
+      if (entry) {
+        ordered.push(entry);
+      }
+      (successors.get(key) ?? []).forEach(visit);
+    };
+    entries.filter((entry) => (indegree.get(entry.key) ?? 0) === 0)
+      .forEach((entry) => visit(entry.key));
+    entries.forEach((entry) => visit(entry.key));
+    this.flowOrderByChapter.set(chapter, ordered);
+    return ordered;
   }
 
   chapterKeys(chapter: Chapter): string[] {

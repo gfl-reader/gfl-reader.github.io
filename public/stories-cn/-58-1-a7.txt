@@ -1,0 +1,742 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Laplace\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-laplace/NPC-Laplace_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-laplace/NPC-Laplace_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Sinia\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-sinia/NPC-Sinia_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"37\", \"url\": \"/images/npc-ange/NPC-ange_teenager_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"33\", \"url\": \"/images/npc-ange/NPC-ange_teenager_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"36\", \"url\": \"/images/npc-ange/NPC-ange_teenager_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"35\", \"url\": \"/images/npc-ange/NPC-ange_teenager_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Sana\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-sana/NPC-Sana_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-sana/NPC-Sana_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-sana/NPC-Sana_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-sana/NPC-Sana_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-sana/NPC-Sana_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/2023slow_lecturetheatre.png\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/images/background/2020summeroffice.png\", \"/audio/bgm/m_wv_scenario.m4a\", \"/images/background/2023slow_operation_c.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Knock.m4a\", \"/audio/se/AVG_Bullet_Hit_Wall.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/images/background/2023slow_teacher-student_a.png\", \"/images/background/2023slow_teacher-student_c.png\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_2023Slow_WN_Phonograph_Disc.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_23S_Winter_Night_Bayan_Version.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Zipper.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/images/background/2023slow_record.png\", \"/audio/bgm/2022_white_valentine_BGM2.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_lecturetheatre.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>别斯兰第一中学 7年级教室</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>离“永恒之火”事件过去了几天，除了教室里的学生少了一些，似乎没有过多的变化。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>时间就是这样，总是在不知不觉中抹平着一切。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>起码看起来是这样。</p>
+
+:se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>叮铃铃——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>上课铃响起……</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛莎•迈特纳走进了教室。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>今天讲第五节，临界问题的求解。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>万一找不到临界点，有哪些方法可以寻找。</p>
+
+:sprites[/0/] :remote[] :narrator[叽叽喳喳的学生] :color[#fff] <p>呵，伤害学生也配做老师吗？</p>
+
+:sprites[/0/] :remote[] :narrator[叽叽喳喳的学生] :color[#fff] <p>就是，她怎么还敢来上课。</p>
+
+:sprites[/0/] :remote[] :narrator[叽叽喳喳的学生] :color[#fff] <p>你们听说了吗，她女儿都被学校劝退了。</p>
+
+:sprites[/0/] :remote[] :narrator[叽叽喳喳的学生] :color[#fff] <p>识相点就赶紧滚啊。</p>
+
+:sprites[/0/] :remote[] :narrator[叽叽喳喳的学生] :color[#fff] <p>不知道校长在想什么……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>此时的玛莎•迈特纳在学生眼里不再是老师，只是一个引发争议，让他们同胞受难的美国人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>学生肆无忌惮的讨论声音越来越大。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>……</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“啪嗒”一声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是子弹上膛的声音。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛莎从讲台里摸出了一把枪。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>教室里好像忽然被摁下了静音键。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛莎将枪口对准了西尼娅。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>站起来。</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[西尼娅] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她不得不站起来。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>害怕吗？</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[西尼娅] :color[#fff] <p>……</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[西尼娅] :color[#fff] <p>这是学校，你是老师。</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[西尼娅] :color[#fff] <p>你不能对学生动手。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>啧。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>那么哪条校规允许学生对老师动手？</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[西尼娅] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛莎冷漠地扫了一眼教室里的学生。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随后食指扣下扳机。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯——</p>
+
+:sprites[/0/] :remote[] :narrator[学生们] :color[#fff] <p><span style="font-size: 1.0em">啊——西尼娅！</span></p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Wall.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“啪”——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>西尼娅感觉额头被什么东西弹了一下。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>又掉了地上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她忍不住看了过去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>是一小截白色圆柱体。</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[西尼娅] :color[#fff] <p>……不是子弹，你……</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_1.m4a
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[玛莎] :color[#fff] <p>现在老师们都不喜欢手写黑板了。</p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[玛莎] :color[#fff] <p>所以你们没见过这玩意儿。</p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[玛莎] :color[#fff] <p>以前我上学的时候，不听课的学生就会被丢粉笔头。</p>
+
+:sprites[/0/] :remote[] :narrator[学生们] :color[#fff] <p>……</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>你们心里怎么想，我才懒得管。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>但在我的课上，都给我闭嘴。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>回应她的是沉默，但玛莎不在乎。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她举着塞满粉笔头的改装手枪，用锐利的眼神盯住教室里每一个学生。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>或平静、或惊恐、或不屑、或愤怒。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只有一个人……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看不到表情。</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>又一发粉笔头打出去。</p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Wall.m4a
+
+:sprites[NPC-Ange/37/position,shake] :remote[] :narrator[安娜] :color[#fff] <p>……！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一直趴在座位上的安娜头顶一痛。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她茫然地看了看周围。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>既然不想听，那就别听了。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>去办公室站到这堂课结束。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020summeroffice.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>别斯兰第一中学 老师办公室</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>教师办公室在白天的时候都没什么人，但物品堆得宛如垃圾站。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>书本、试卷、器材，七零八落地堆了一圈。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜百无聊赖地找了个稍微能站人的角落，准备盯着天花板发呆。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>唔，大概还有三十分钟。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>以后可能要练习下站立的睡姿。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜往墙面靠了靠。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“咚咚咚”——</p>
+
+:sprites[NPC-Ange/36/position] :remote[] :narrator[安娜] :color[#fff] <p>什么声音？</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚咚咚——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从一堆杂物中传出的声音。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像是敲击声，闷闷的。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……什么东西？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她朝着那堆发出声音的杂物走了过去。</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚咚咚——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>声音大了点，仔细一看，杂物后面有个门，上面写着储藏间。</p>
+
+:se[] /audio/se/AVG_Knock.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜走了过去，敲了敲门。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>让我出去……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>是人声！</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜移开了门前的杂物，从外面扭开了门把手。</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个小女孩跌跌撞撞地扑了出来。</p>
+
+:sprites[NPC-Ange/36/position] :remote[] :narrator[安娜] :color[#fff] <p>这不是——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这不是玛莎的女儿吗？</p>
+
+:audio[] /audio/bgm/m_wv_scenario.m4a
+
+:sprites[NPC-Sana/4/position] :remote[] :narrator[小女孩] :color[#fff] <p>……呜呜呜呜呜——</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>软软的身体紧紧抱住安娜。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>推开也不对，但就这么放任也不合适。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜没带过孩子，准确地说，安娜自己还是个小孩。</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>哭什么……</p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/4/position] :remote[] :narrator[小女孩] :color[#fff] <p>好黑……害怕……呜呜呜呜……</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/4/position] :remote[] :narrator[安娜] :color[#fff] <p>那你去找你妈告状，那女人看着就不好惹。</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/4/position] :remote[] :narrator[小女孩] :color[#fff] <p>不要……</p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/4/position] :remote[] :narrator[安娜] :color[#fff] <p>你这只会哭的样子，路过的狗看了都想欺负你。</p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/4/position] :remote[] :narrator[小女孩] :color[#fff] <p>不……大哥哥和你，就不，就不欺负我。</p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/4/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/4/position] :remote[] :narrator[安娜] :color[#fff] <p>放手。</p>
+
+:sprites[NPC-Sana/4/position] :remote[] :narrator[小女孩] :color[#fff] <p>不要。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她把眼泪和鼻涕使劲蹭在安娜胸前。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p><span style="color: #A9A9A9">算了算了，我本来也不爱干净。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哭了一会儿，小女孩终于安静下来。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>喂——</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/2/position] :remote[] :narrator[小女孩] :color[#fff] <p>你在喊我吗？</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/2/position] :remote[] :narrator[安娜] :color[#fff] <p>不然呢？</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/2/position] :remote[] :narrator[小女孩] :color[#fff] <p>我叫纱那。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>哦，你在这里干什么？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>纱那的眼里瞬间噙满泪水。</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>停！</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>再哭我就把你妈找过来。</p>
+
+:sprites[NPC-Sana/4/position] :remote[] :narrator[纱那] :color[#fff] <p>……唔。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>想哭又不敢哭。</p>
+
+:sprites[NPC-Sana/1/position] :remote[] :narrator[纱那] :color[#fff] <p>妈妈，妈妈不准我出去玩。</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[安娜] :color[#fff] <p>……不玩就不玩呗。</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[纱那] :color[#fff] <p>但我不想在黑漆漆的房间里。</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[安娜] :color[#fff] <p>谁把你关在里面？</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[纱那] :color[#fff] <p>……妈妈。</p>
+
+:sprites[NPC-Ange/36/position|NPC-Sana/1/position] :remote[] :narrator[安娜] :color[#fff] <p>哈？？</p>
+
+:sprites[NPC-Ange/36/position|NPC-Sana/1/position] :remote[] :narrator[纱那] :color[#fff] <p>她不准我跟着她。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>原来老师也这样。</p>
+
+:sprites[NPC-Sana/1/position] :remote[] :narrator[纱那] :color[#fff] <p>嗯？</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[安娜] :color[#fff] <p>我妈也这样。</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[安娜] :color[#fff] <p>小时候她加班，把我扔洗衣机里。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Ange/33/position|NPC-Sana/0/position] :remote[] :narrator[纱那] :color[#fff] <p>噗——</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/0/position] :remote[] :narrator[纱那] :color[#fff] <p>我妈妈没有这样过。</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>……笑什么笑，关小黑屋就比我好吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>纱那一撇嘴。</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>不准哭！</p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/1/position] :remote[] :narrator[纱那] :color[#fff] <p>哦……</p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/1/position] :remote[] :narrator[纱那] :color[#fff] <p>我妈妈从来不陪我玩。</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[安娜] :color[#fff] <p>我妈也是。</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[纱那] :color[#fff] <p>我妈妈也不陪我睡觉。</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[安娜] :color[#fff] <p>我妈也是。</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[纱那] :color[#fff] <p>我妈妈……</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>好了好了，停止比谁更惨。</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>你不要抱着我了！</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>你很重！</p>
+
+:sprites[NPC-Sana/1/position] :remote[] :narrator[纱那] :color[#fff] <p>哦——</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她退了两步。</p>
+
+:sprites[NPC-Sana/0/position] :remote[] :narrator[纱那] :color[#fff] <p>姐姐，你来这里是跟我玩的吗？</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……不是。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>想起来这里的理由，安娜忍不住一把掐住纱那的脸颊。</p>
+
+:sprites[NPC-Ange/35/position] :remote[] :narrator[安娜] :color[#fff] <p>都怪你妈，算你头上了。</p>
+
+:sprites[NPC-Sana/4/position] :remote[] :narrator[纱那] :color[#fff] <p>呜呜呜……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜手重了一点。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>她如果不来这里，不就什么事都没有了。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>叮铃铃——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下课铃响，跟着响起的还有一群人狂奔的声音。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是下课铃对人性的解放。</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛莎回到办公室，发现纱那正坐在自己的椅子上晃悠着小腿，她皱了皱眉头。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>纱那，你怎么跑出来的？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Sana/3/position] :remote[] :narrator[纱那] :color[#fff] <p>……哼。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛莎上前仔细检查纱那，没有什么伤，却发现桌子上有一张歪歪扭扭的便利贴——</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>有空管教别人，不如陪陪女儿。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_teacher-student_c.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>别斯兰第一中学 图书馆</p>
+
+:audio[] /audio/bgm/2022_white_valentine_BGM2.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜再一次来到图书馆，这一次没有去书架那边，而是径直前往图书馆管理员的座位。</p>
+
+:sprites[/0/] :remote[] :narrator[图书馆管理员] :color[#fff] <p>看一下管理规则。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>嗯。</p>
+
+:sprites[NPC-Ange/33/position,同时置暗] :remote[] :narrator[图书馆管理员] :color[#fff] <p>……这个价，去那边刷卡。</p>
+
+:sprites[NPC-Ange/36/position] :remote[] :narrator[安娜] :color[#fff] <p>……不是定价的十倍吗？</p>
+
+:sprites[NPC-Ange/36/position,同时置暗] :remote[] :narrator[图书馆管理员] :color[#fff] <p>……也不看看当年的物价和现在的物价。</p>
+
+:sprites[NPC-Ange/36/position,同时置暗] :remote[] :narrator[图书馆管理员] :color[#fff] <p>通货膨胀懂不懂啊？</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……哦。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p><span style="color: #A9A9A9">这两个月零花钱看来是没有了。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜垂头丧气地走到刷卡机边上。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一只手拦在了卡槽上面。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜抬头，又是那个女人。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>拿去还给图书馆。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛莎拿出一本崭新的《路边野餐》，1972年出版的版本。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>不还的话，我就举报你。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>说你故意偷窃图书馆的书。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……为什么帮我？</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>说了不喜欢欠人人情。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>这个，就当还你照顾纱那的那几分钟。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>……你的所有东西都是用钱衡量的？</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[玛莎] :color[#fff] <p>用钱简单。</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>拿走，还是举报？</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_Zipper.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜接过《路边野餐》，然后打开书包，从书包里把旧的拿了出来，将新的放了进去。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……就当我用钱买的。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安娜拿着旧的《路边野餐》走回了图书馆管理员身边。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……又找到了。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Ange/33/position,同时置暗] :remote[] :narrator[图书管理员] :color[#fff] <p>……哦，下次注意点！</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>嗯。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>事情似乎解决了，安娜也到了放学的时间。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但她稍微有点在意。</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p><span style="color: #A9A9A9">我又不是在意她，只是觉得纱那太可怜了而已。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她在一排排书架之间漫步穿梭。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在莫斯科的话，图书馆的书架早就换成了合金，因为曾经有图书馆由于书籍太重而致使书架倒塌。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但别斯兰只是一座小城市，还保留着最早时候建造的材料和模样。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>木头架子充满了划痕，为了节约用电，书架之间的阅读灯有一大半没开。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>借着昏暗的灯光，安娜又看到了那个熟悉的人影。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……我觉得你应该多陪陪她。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>万一你死了，你女儿会多难过。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>在现在这个时代，死亡是很常见的事情。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛莎转头看了安娜一眼，眼神里是平静的不屑。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>你在说纱那，还是你自己。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>什么意思？</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>枪是爸爸留的，书是妈妈吧？</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/36/position] :remote[] :narrator[安娜] :color[#fff] <p>……！</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/36/position] :remote[] :narrator[玛莎] :color[#fff] <p>先说好，我不是故意调查你。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/36/position] :remote[] :narrator[玛莎] :color[#fff] <p>而是学生的档案，身为老师必须要看。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>……如果不打算阅读的话，留着其实没有任何意义。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>就像你的枪，不重新组装好，它只是一把废铁。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……只要维持原样就好了。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>没有东西可以维持原样。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[玛莎] :color[#fff] <p>纸张会发黄，子弹会生锈。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[玛莎] :color[#fff] <p>连你都不能永远停留在十五岁，你怎么觉得可以维持原样？</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>……那就去死好了。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>死掉，就永远是十五岁。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Laplace/1/|NPC-Ange/37/position] :remote[] :narrator[玛莎] :color[#fff] <p>噗——</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/37/position] :remote[] :narrator[玛莎] :color[#fff] <p>想死吗？</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/37/position] :remote[] :narrator[玛莎] :color[#fff] <p>也对，这个时代，想死的人真的很多。</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>别来教育我，该如何活下去！</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>别来教育我，该如何做一个母亲。</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>……是我自作多情了。</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night.m4a
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[玛莎] :color[#fff] <p>我要是你妈妈，会被你气死。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>我要是你女儿，才会被你气死。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[玛莎] :color[#fff] <p>……</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[玛莎] :color[#fff] <p>噗——你真是怪小孩。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>你也好不到哪里去。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[玛莎] :color[#fff] <p>珍惜一点吧，你还有心情去收拾悲伤，这本身就很奢侈。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>不要一副高高在上的模样。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[玛莎] :color[#fff] <p>你跟你父母也这么说话吗？</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……不是，我不跟他们说话。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>所以现在才觉得遗憾？</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>是先有了小孩才会学习如何成为父母，而不是学会如何成为父母之后再拥有小孩。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>……等我知道我不适合做一位母亲的时候，我已经是一位母亲了。</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>人生是有很多遗憾，可能会在某一个瞬间觉得没意义。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>那是因为此时此刻的你，世界太小了。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>你现在也拥有了新的家庭，不是吗？</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>艾赫明，是一位好的兄长。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……你们当敌人的概率，远比当朋友大得多。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>是啊……</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>所以，你为什么要在这里，跟“敌人”费这么多话？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……你爱纱那吗？</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>……</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>为什么这么问？</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>所有人都说我有一个幸福的家庭，只是偶然遭遇了不幸。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>但我很多事情都没有确认。</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>……</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>我觉得他们爱他们的事业，比我更多。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>噗，你怎么知道以后的自己，不会成为这种人？</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>我们来打个赌吧。</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>赌什么？</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night_Bayan_Version.m4a
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[玛莎] :color[#fff] <p>我赌你将来，会是一个冒险家。</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[玛莎] :color[#fff] <p>人类历史是一个巨大的无休止的过山车，上下起伏。过山车上的临时乘客不断地换着衣服，提着新行李，说着各种各样的行话。</p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[玛莎] :color[#fff] <p>在我看来，过山车上每个人所拥有的独一无二的东西，就是他在这趟神秘旅程中的行为。</p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[玛莎] :color[#fff] <p>只有冒险家，才会勇于享受这段旅程。</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/37/position] :remote[] :narrator[安娜] :color[#fff] <p>……说简单点。</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[玛莎] :color[#fff] <p>……还好我不是你的俄文老师。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>微弱的阅读灯亮在书架前方，两个称不上是朋友的人，竟然坐在一起。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阅读着一本，既不热门，也不经典的书籍。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_teacher-student_a.png
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[玛莎] :color[#fff] <p>……五百年后，我们东西方的争吵将会像玫瑰战争一样毫无意义。我们是谁，胆敢妄图终结一切?</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[玛莎] :color[#fff] <p>我看不出，当地球因人为的毒药而贫瘠，空气被污染，人类疾病和死亡，人类的精神寓于肌体之中，如何能够珍惜自由，尊重他人的权利，并发挥其最高的才能——爱。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[玛莎] :color[#fff] <p>我看不出，当所有的人性，包括善恶都丧失殆尽时，还能捍卫什么人类的价值。</p>
+
+:background[] :classes[!night] /images/background/2023slow_teacher-student_a.png
+
+:sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>玫瑰战争是什么？</p>
+
+:sprites[/0/] :remote[] :narrator[玛莎] :color[#fff] <p>好歹也读几本莎士比亚吧。</p>
+
+:sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>我母亲是俄文老师。</p>
+
+:sprites[/0/] :remote[] :narrator[玛莎] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>但在我以前的学校，老师的小孩无法成为优等生，几乎是既定的命运。</p>
+
+:sprites[/0/] :remote[] :narrator[玛莎] :color[#fff] <p>没事，你母亲不会怪你。</p>
+
+:sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>为什么？</p>
+
+:sprites[/0/] :remote[] :narrator[玛莎] :color[#fff] <p>身为俄文老师，应该早就知道你没有文学天赋了。</p>
+
+:sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>我就一点天赋也没有吗？</p>
+
+:sprites[/0/] :remote[] :narrator[玛莎] :color[#fff] <p>……你开枪的姿势很对。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_teacher-student_c.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我打算带着纱那离开这里了。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那我们以后通讯岂不是很不方便？</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>找个代号吧。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唔……那你是科学怪兽，拉普拉斯。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哈——那你就是死亡天使，亚巴顿。</p>
+
+:se[] /audio/se/AVG_Rain_Heavy.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_operation_c.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[？？？？] :color[#fff] <p>不论你多少次失去记忆，不论身边的人是何种面貌，你总是不会更改自己的决定。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？？] :color[#fff] <p>不愧是我的学生。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>您对她，似乎有些不够了解。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？？] :color[#fff] <p>真是抱歉，我们做师生的时间，相比拥有的人生，显得太过短暂了。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_record.png
+
+:se[] /audio/se/AVG_2023Slow_WN_Phonograph_Disc.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亲爱的迈特纳，我又去了那家“百万玫瑰”，他们进了一些新的唱片，回头我挑一些寄过去。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>现在每天都很忙碌，经常想起毕业旅行那段时间，我们周游列国的快乐。能够见识不同思路不同文化的人类和风物，在不同的思想中碰撞，真是一段有趣的日子。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>对了，最近好多人都说德国即将迎来新的技术风暴，有一位能人即将调任重要的岗位，那个名字不知道你听过没——鲁道夫•奥贝斯坦。如果有兴趣的话，你可以和他接触看看。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>2051年，布莱克薇尔写于柏林。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

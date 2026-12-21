@@ -1,0 +1,864 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15mod/AK15MOD_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ak15mod/AK15MOD_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/ak15mod/AK15MOD_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bodyguard1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-bodyguard1/NPC-Bodyguard1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Keven\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-keven/pic_NPC-Keven_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/npc-keven/pic_NPC-Keven_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-keven/pic_NPC-Keven_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/npc-keven/pic_NPC-Keven_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/npc-keven/pic_NPC-Keven_10.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Jason\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-jason/pic_NPC-Jason_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-jason/pic_NPC-Jason_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-jason/pic_NPC-Jason_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PPQ\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ppq/pic_PPQ.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-SCAR-H\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-scar-h/NPC-SCAR-H_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Sterling\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sterling/pic_Sterling.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-maya\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-maya/NPC-Maya_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-maya/NPC-Maya_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-maya/NPC-Maya_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Persica\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-persica/pic_NPC-Persica_T.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-persica/pic_NPC-Persica.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Helian\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-helian/pic_NPC-Helian.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-helian/pic_NPC-Helian_T.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kyruger\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-kyruger/pic_NPC-Kyruger.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-corridor.png\", \"/images/background/2022saros_database.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/bgm/BGM_Hume_FourAdventures.m4a\", \"/images/background/2022winter_study.png\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Enter.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Alarm_Distance.m4a\", \"/images/background/2020summeroffice.png\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_20_Winter_TVnews_Cut.m4a\", \"/audio/se/AVG_21Winter_Click_Keyboard.m4a\", \"/audio/se/AVG_Scene_Transfer.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/bgm/GF_21winter_battle_1.m4a\", \"/images/background/202407_drf_a.png\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/images/background/2022winter_bedroom.png\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/black.png\", \"/images/background/202407_ctussr3.png\", \"/audio/bgm/GF_Swim_Marnie.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/2023_springact_tower_battle.m4a\", \"/audio/bgm/BGM_Hume_ImFutue_Main.m4a\", \"/images/background/202407_ctussr2.png\", \"/images/background/2021summer_securitybureau.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_database.png
+
+:audio[] /audio/bgm/2023_springact_tower_battle.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……帕拉蒂斯临时基地。</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>噗呲。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>将尖刀从涅托的尸体上抽出，AK-15环顾四周，似乎已经没有敌人了。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>激战过后一地狼藉的房间内，再也没有了声响。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15横持匕首扫视四周，仍未放松警惕。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从她破门而入到扫平所有阻碍自己的敌人，她没有遭遇过任何一个高级涅托。</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她收起匕首端着枪，继续朝深处前进。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>寂静的基地内，不知是否藏有埋伏。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这里并不是帕拉蒂斯专属基地，更像是用现有的建筑做了临时改造。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020summeroffice.png
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪！</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>踹开了一扇门，AK-15迅速地扇入屋内，端着枪左右警戒。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是最后一个房间，但房中依然空无一人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>取而代之的，是遍地血肉模糊的人类尸体。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15放下枪口，蹲下身来搜索了一番。</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>死亡时间不超过一个小时。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕拉蒂斯在自己的基地内展开了一场屠杀？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>为什么？</p>
+
+:se[] /audio/se/AVG_Alarm_Distance.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在AK-15蹙眉思考的时候，忽然，门外传来了一阵刺耳的警笛声。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15迅速地移动到了视野开阔之处，确保自己能够准确了解外面的情况。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>里面的人听着！你们已经被警察包围了！</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>放下武器，不要做无谓的抵抗！</p>
+
+:sprites[AK15MOD/5/] :remote[] :narrator[AK-15] :color[#fff] <p>啧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15猛地意识到了自己现在的处境——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>废弃的基地，屋内混杂着涅托和人类的尸体，以及唯一一个在场的战术人形……</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>窗外，警灯闪烁，警察打开执法记录仪，按着耳麦在说什么，AK-15仔细倾听。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[法兰克福警察] :color[#fff] <p>我们已抵达现场，对，灰色的这一栋……</p>
+
+:sprites[/0/] :remote[] :narrator[法兰克福警察] :color[#fff] <p>没有人开门……也没看到人形……你确定是人形袭击人类造成的？</p>
+
+:sprites[/0/] :remote[] :narrator[法兰克福警察] :color[#fff] <p>……到底怎么回事？</p>
+
+:sprites[/0/] :remote[] :narrator[警用人形] :color[#fff] <p>长官，现场没有扫描到生命迹象！不，扫描到了不明人形信号！</p>
+
+:sprites[/0/] :remote[] :narrator[法兰克福警察] :color[#fff] <p>封锁所有出口！</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刷刷刷，警察和警用人形纷纷拔枪，迅速围拢了整栋建筑。</p>
+
+:sprites[AK15MOD/6/] :remote[] :narrator[AK-15] :color[#fff] <p>……！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>房屋外，警用人形举着防爆盾逼近。</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚——紧接着，破门的声音传来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不可以在法兰克福暴露自己的身份，这是AK-12的告诫。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凭借着雪狼之眼，AK-15迅速找到防卫缺口，随即隐入黑暗得以脱身。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_ctussr2.png
+
+:se[] /audio/se/AVG_20_Winter_TVnews_Cut.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[莫斯科电视台] :color[#fff] <p><span style="color: #00CCFF">……本台最新消息。</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[莫斯科电视台] :color[#fff] <p><span style="color: #00CCFF">此前EN440-13M次未来号列车事故发生的首要原因依旧不明朗，我方督促德方相关运营公司进行第三方检测，早日给遇难乘客和家属一个交代。</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[莫斯科电视台] :color[#fff] <p><span style="color: #00CCFF">相关人员已前往医院慰问，下面是家属采访——</span></p>
+
+:sprites[/0/] :remote[] :narrator[哭泣的女人] :color[#fff] <p><span style="color: #00CCFF">他们去柏林是为了度假，本来是打算坐飞机的。</span></p>
+
+:sprites[/0/] :remote[] :narrator[哭泣的女人] :color[#fff] <p><span style="color: #00CCFF">是他们的销售人员在机场门口拦着孩子的爸爸发宣传单。</span></p>
+
+:sprites[/0/] :remote[] :narrator[哭泣的女人] :color[#fff] <p><span style="color: #00CCFF">现在不仅是我的丈夫，我的孩子也下落不明……</span></p>
+
+:sprites[/0/] :remote[] :narrator[哭泣的女人] :color[#fff] <p><span style="color: #00CCFF">我只是想要见到尸体，为什么这么难？</span></p>
+
+:sprites[/0/] :remote[] :narrator[愤怒的男人] :color[#fff] <p><span style="color: #00CCFF">当初说好车票里涵盖了保险，现在却每天都在找借口推诿。</span></p>
+
+:sprites[/0/] :remote[] :narrator[愤怒的男人] :color[#fff] <p><span style="color: #00CCFF">人在德国消失，跟我说发生事故的时间地点不在德国。</span></p>
+
+:sprites[/0/] :remote[] :narrator[愤怒的男人] :color[#fff] <p><span style="color: #00CCFF">要我提供证明？我怎么提供？政府帮我们提供吗？</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_study.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>新闻播报画面从屏幕上消失，两张形容枯槁的脸对坐着。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>……今天能给方案吗？</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>我们已经错过了48小时的黄金公关时间。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>别说是你，我都是从新闻上才知道出了事。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>等我们拿到消息和资料的时候，时间就这么过去了！现在你就说吧还有什么办法？</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>……不回应是不可能的了，这是国际性事件。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>道歉是必须的，只是看怎么归责。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>这部分恐怕不是以我们公司的意见为主导的。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>我知道，但上面现在没有给任何态度。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>无论如何我们都有过错。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>但是我们后面还有其他的生意，这辆线路还得继续运营，这件事情的处理水平会影响到我们明年的竞标。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>我的建议是沉痛缅怀事故中的罹难者，然后委婉地撇清关系，毕竟肇事律贼都是苏联人。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>以后我们将对乘客身份展开更加严谨的盘查，以及希望新苏联能够开放更加准确的公民验证系统，以保证大家的生命财产安全。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>……赔偿草稿大概是这样。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——一张纸推到了经理的面前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>针对10月20日凌晨时分发生的EN440-13M次未来号爆炸事故，我们深表歉意。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我们公司将竭尽全力保证善后与赔偿。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在救援疏散过程中已自行离开的乘客，如后续感到身体不适，可随时联系我们，我们将承担相应治疗费用。再次向您表示歉意。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>不行，万一将来有什么慢性病，一说起来就是因为吸了口污染区的空气，那风险太大了。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>那不提赔偿，直接公告宣称我们的权限不足以覆盖不属于我国领土范围内的路线？</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>可以再强调一下，列车在我国领土范围内的安全检查报告都是没有问题的。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>不行！这样显得太无能了！</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>会对我们其他的跨国线路造成影响。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>那要么改成，都是因为不可抗力……？</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>本来只是丢点钱，我看你现在命也不要了。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>那你要我怎么写？！</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>你先别急……让我想想。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>我们下面业务有什么是苏联公司参与的吗？</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>有，车厢玻璃和方向盘。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>嗯，就说是防护玻璃的问题，我方在调查事故起因的时候发现玻璃有质量问题。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>为了杜绝此类问题，我们将重新制定验收标准，并深表歉意，然后给出一些模糊的补偿标准。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>好的。</p>
+
+:se[] /audio/se/AVG_21Winter_Click_Keyboard.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>公关部部长揉了揉黑眼圈，手指在键盘上再次敲打起来。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>中心思想是未来号是绝对安全的，两边政府也是尽力了的。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>发生问题是谁也不想的，然后失误的部分都是苏联公司的，我们只是检查标准制定得太宽松了，明白吗？</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司公关部部长] :color[#fff] <p>收到，那你看我这一版……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>门猛地被掀开，几名穿着黑衣的男人冲了进来。</p>
+
+:audio[] /audio/bgm/GF_21winter_battle_1.m4a
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[黑衣人员] :color[#fff] <p>所有人！立刻停下手里的行动，双手抱头。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>……你是什么人？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>领头人拿出了证明文件。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[黑衣人员] :color[#fff] <p>我们是警察。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[黑衣人员] :color[#fff] <p>把公司里所有人全部带走，资料进行记录，人形安排专门机器拷贝记忆。</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>什么情况？！</p>
+
+:sprites[/0/] :remote[] :narrator[运营公司经理] :color[#fff] <p>别搞错了，我们老板可是有统一社会党的资质和席位……</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[黑衣人员] :color[#fff] <p>两位先生请配合工作，将双手抱在脑后，慢慢朝门外走。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鱼贯而入的黑衣人员很快控制了整间办公室。</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>跟进来的人形们迅速对资料进行了打包和扫描，同时将列车线路的乘客资料和监控录屏也一并带走。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[黑衣人员] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>其中一名黑衣人员走到了两人刚刚还在奋战的桌前，上面堆着厚厚的一沓列车资料。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他随手拿起上面的乘客列表——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>座位号F02-A02，男，32岁，一等座，已发现部分残骸。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>座位号F15-E56，男，21岁，二等座，确认存活。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>座位号F17-E57，女，19岁，二等座，已发现部分残骸。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_Swim_Marnie.m4a
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>速溶咖啡的香气刺激着神经，印象里的K还长着一张人畜无害的面孔。</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>……K前辈。</p>
+
+:sprites[NPC-Keven/6/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>嗯？</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>我有个问题……呃，不是我的问题……</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>是我有一个朋友，最近遇上了一件难搞的事情……</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>哦？说来听听。</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>我的这个朋友最近得到了他梦寐以求的工作……</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>但是，他的导师，呃，不，是他的上级……</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>他的上级怎么了？</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>……他的上级对他很好……</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>会带他去食堂打饭，帮他指导会议室的位置，还会给他贴发票……</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>那么有什么问题呢？</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>问题在于太好了……</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>怎么个好法？</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>他的上级在同事里的风评是一个残暴冷漠的女人。</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>但对刚毕业的他这样温柔体贴，是不是有点不太寻常？</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>甚至每个月还会固定请他吃饭。</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>嗯，然后呢？</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/4/position] :remote[] :narrator[J] :color[#fff] <p>我这个朋友很担心，因为他并不想要搞办公室恋情，但又不想跟上级搞砸关系。</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>噢……我明白了……</p>
+
+:sprites[NPC-Keven/6/|NPC-Jason/4/position] :remote[] :narrator[J] :color[#fff] <p>K前辈已经明白我的意思了吗？</p>
+
+:sprites[NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>你怀疑Q暗恋你。</p>
+
+:sprites[NPC-Keven/9/shake] :remote[] :narrator[J] :color[#fff] <p>啊——！！！</p>
+
+:sprites[NPC-Keven/9/] :remote[] :narrator[J] :color[#fff] <p><span style="font-size: 0.5em">K前辈请不要这么大声！我不想影响Q女士的声誉，只想和平地解决……</span></p>
+
+:sprites[NPC-Keven/13/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>这事传出去倒确实会影响她的声誉。</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>Q女士是个非常好的人，我不希望伤害她……</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>你想在不伤害她的前提下……委婉拒绝她对你的暗恋？</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>嗯……</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/3/position] :remote[] :narrator[K] :color[#fff] <p>这个很简单，我们是特工，时刻都要面对生死未知的任务，所以有什么事都应该速战速决。</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/3/position] :remote[] :narrator[K] :color[#fff] <p>所以我建议你，去找她当面说清楚。</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/3/] :remote[] :narrator[J] :color[#fff] <p>不会太直接了吗……</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>不会，Q是个坚强的女人，她绝对能够接受你的拒绝，并继续和你正常相处。</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>但前提是，你必须坦率地跟她说清楚你的想法。</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>从你发现她暗恋你开始。</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/4/] :remote[] :narrator[J] :color[#fff] <p>……K前辈说得有道理……</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>十五分钟后，Q会来这里开会。</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>以她的个性，她会提前到的，你就趁这个时候说清楚吧。</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>……嗯！</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>谢谢你，K前辈。</p>
+
+:sprites[NPC-Jason/3/position] :remote[] :narrator[K] :color[#fff] <p>客气了。</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>那我进去了……</p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p><span style="color: #FF0000">不……不要进去……</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Scene_Transfer.m4a
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p><span style="font-size: 1.0em"><span style="color: #FF0000">不！要！进！去！啊！</span></span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_securitybureau.png
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[fade-in !blank !memories] :sprites[NPC-Keven/9/shake] :remote[] :narrator[J] :color[#fff] <p><span style="font-size: 1.0em">啊！！！</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J睁开眼，从噩梦中惊醒。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>会议室里的人齐刷刷看向他。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Hume_FourAdventures.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰克福 斯塔西总部</p>
+
+:classes[!fade-in] :sprites[PPQ/0/] :remote[] :narrator[布里吉特] :color[#fff] <p>J探员，在别人干活的时候睡觉已经很不礼貌了。</p>
+
+:classes[!fade-in] :sprites[PPQ/0/] :remote[] :narrator[布里吉特] :color[#fff] <p>你怎么还说梦话？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J看着办公室内整理资料的阿玛瑞丝、斯特林和布里吉特，以及一边视若无睹地喝着咖啡的Q。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>明白自己噩梦的根源，J只能假装无事发生，一边随手翻起桌面上的材料。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>《未来号餐车经营权授权方案书》……原来在洲际铁路上卖盒饭这么赚钱？</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>可这和帕拉蒂斯有什么关系？</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……不好意思这份是我要看的，你看下面那份。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>文件被抽走，又被塞入另一份。</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[斯特林] :color[#fff] <p>这是那家公司下属员工的口供复印件，有运营公司负责人、乘务员、酒保等人的签名。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J快速翻阅了一遍。</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>酒保和乘务员都供述，列车上会不定期进行黑市交易，但具体的交易内容他们并不清楚，只知道黑市主理人出手一向阔绰。</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>难怪能隐瞒这么久。</p>
+
+:sprites[PPQ/0/] :remote[] :narrator[布里吉特] :color[#fff] <p>不过出事的这一班列车，黑市交易被中断了，因为律贼抢劫。</p>
+
+:sprites[PPQ/0/] :remote[] :narrator[布里吉特] :color[#fff] <p>我对此持怀疑态度……毕竟太巧合了。</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[斯特林] :color[#fff] <p>你如果对新苏联的民风有一些基础的了解，就会得出截然相反的结论。</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[斯特林] :color[#fff] <p>对新苏联的律贼而言，战斗就像呼吸一样自然。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>黑市交易的情报只有这些吗？</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>初步的调查报告，说黑市交易的信息都存储在某个人形的心智里，但是当时回收人形的是格里芬的指挥官。</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>那边有给出相关人形的信息吗？</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[斯特林] :color[#fff] <p>……有，但是提交过来的都是普通人形的模糊信息。</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[斯特林] :color[#fff] <p>比如这个，玛姬•庞兹，职业是调酒师。</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[斯特林] :color[#fff] <p>凯瑟琳•庞兹，职业是房产中介。</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[斯特林] :color[#fff] <p>艾尔玛•休谟，职业是自由作家。</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>……</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>这还不如直接不给！</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>斯特林拷贝了其中一份文件，发送给了在座众人。</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>怎么了？这不是交易账本和分成吗？</p>
+
+:sprites[NPC-Keven/9/] :remote[] :narrator[J] :color[#fff] <p>哇靠，原来乘务员靠这个都能分到30盎司萨狄斯金。</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[斯特林] :color[#fff] <p>这是黑市的售卖目录。</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[斯特林] :color[#fff] <p>……一本《浮士德》开出20万萨狄斯金的价格是不是有点离谱？</p>
+
+:sprites[NPC-Keven/10/] :remote[] :narrator[J] :color[#fff] <p>……你对艺术品洗钱的了解还不够深啊。</p>
+
+:sprites[PPQ/0/] :remote[] :narrator[布里吉特] :color[#fff] <p>原来如此！那这个呢？</p>
+
+:sprites[PPQ/0/] :remote[] :narrator[布里吉特] :color[#fff] <p>《人类理智研究（第十七版）》，为什么值这么多钱？</p>
+
+:sprites[NPC-Keven/10/] :remote[] :narrator[J] :color[#fff] <p>可能也是洗钱的一种方式吧。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J扫了一眼就将目录扔到一边，阿玛瑞丝捡起来，脸色凝滞。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……这本书……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一直一言不发的Q突然放下咖啡站起来。</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>这份目录留下来，剩下的部分交给十二部情报分析评估中心。</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>J和阿玛瑞丝留下，其他人出去。</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[斯特林] :color[#fff] <p>是！</p>
+
+:sprites[PPQ/0/] :remote[] :narrator[布里吉特] :color[#fff] <p>我们立刻送达！</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两人关门离开后，Q坐到J和阿玛瑞丝的对面。</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>阿玛瑞丝，你刚刚想说的，继续。</p>
+
+:audio[] /audio/bgm/BGM_Hume_ImFutue_Main.m4a
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>……如果我没有记忆错乱，“NGAD”计划中，“曙光”诞生的参考资料中有这个文件。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>但是我不知道具体的内容。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>当时应该是《人类理智研究（第十六版）》。</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>好的，阿玛瑞丝，你今天的任务到此结束了。</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[阿玛瑞丝] :color[#fff] <p>是。</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿玛瑞丝离开了会议室。</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>你现在理解为什么我们会帮新苏联做这个任务，又为什么要接受这个人形进入斯塔西了吧。</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>……“曙光”和死罪，肖和休谟，指挥官那边的技术……</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>都或多或少有点关联。</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>可是这跟我们有什么关系？</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>……作为你的导师，让我再教你点东西吧。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Q将横亘在两人面前的资料全部推开。</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>1892年，一个德国工程师狄塞尔受面粉厂粉尘爆炸的启发，设想将吸入气缸的空气高度压缩，使其温度超过燃料的自燃温度，再用高压空气将燃料吹入气缸，使之着火燃烧。</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>1897年，他首创的压缩点火式内燃机研制成功，为内燃机的发展开拓了新途径。</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[J] :color[#fff] <p>……好的，内燃机，你打算从火车的发动机讲起？</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>压缩点火式内燃机的问世，引起了世界机械业的极大兴趣，后来以发明者而命名为狄塞尔引擎。</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>更通用的名字是，柴油机。</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[J] :color[#fff] <p>……</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>1898年，柴油机首先用于固定式发电机组，1903年用作商船动力，1904年装于舰艇，1913年第一台以柴油机为动力的内燃机车制成……</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>而第一次世界大战爆发，又被称为内燃机战争。</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[J] :color[#fff] <p>……</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>你问我技术跟我们有什么关系。</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>就是这种关系。</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>当1897年的狄塞尔改进内燃机的时候，他一定不会想到他的发明被应用于战争，而不是仅仅用在老实的列车发动机身上。</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>三战才过去十几年，你觉得第四次世界大战是什么战争呢？</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>……</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>你是想说人形。</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>我有时候确实想要建议那些坐在头把交椅上的人，将所有科学家抓起来算了。</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-maya/1/] :remote[] :narrator[Q] :color[#fff] <p>开玩笑的。</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>一点也不好笑。</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>你说这些是为了什么？</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>我们之间没有关系好到可以闲聊的程度。</p>
+
+:sprites[NPC-Keven/7/|NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>我是提醒你，离指挥官远一点。</p>
+
+:sprites[NPC-Keven/7/|NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>我们有各自的立场。</p>
+
+:sprites[NPC-Keven/7/|NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>作为导师，对学生的最后忠告而已。</p>
+
+:sprites[NPC-Keven/7/|NPC-maya/2/] :remote[] :narrator[J] :color[#fff] <p>……</p>
+
+:sprites[NPC-Keven/7/|NPC-maya/2/] :remote[] :narrator[J] :color[#fff] <p>为什么这么好心提醒我？</p>
+
+:sprites[NPC-Keven/7/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>因为现在是敏感时期，我不想因为你的私人行为上升到斯塔西群体。</p>
+
+:sprites[NPC-Keven/7/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>内务部就是这么失去权势的。</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>……罗密就是这么上位的？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看在脸上流露出轻蔑不屑的J，Q只是微笑着。</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>这就是为什么现在你还有工作，而内务部四十岁以上的无编制人员只能在家领失业救济金。</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_ctussr3.png
+
+:se[] /audio/se/AVG_20_Winter_TVnews_Cut.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[莫斯科电视台] :color[#fff] <p><span style="color: #00CCFF">……本台接到突发新闻。</span></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[莫斯科电视台] :color[#fff] <p><span style="color: #00CCFF">位于莫斯科北部霍夫里诺的霍弗林医院突发大火，当地消防人员第一时间出动。</span></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[莫斯科电视台] :color[#fff] <p><span style="color: #00CCFF">据悉，火源位于霍弗林医院的地下太平间，目前已造成存放于太平间的多具遗体损毁。</span></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[莫斯科电视台] :color[#fff] <p><span style="color: #00CCFF">在医院和警方清点现场时，意外发现了失踪多时的萨曼莎•肖博士的遗体。</span></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[莫斯科电视台] :color[#fff] <p><span style="color: #00CCFF">目前，警方正在对此事件展开调查。</span></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_drf_a.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[民主德国电视台] :color[#fff] <p><span style="color: #00CCFF">DDR2台记者获悉，莫斯科北部一家名为霍弗林医院的医院突发大火，造成了太平间的多具遗体损毁。</span></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[民主德国电视台] :color[#fff] <p><span style="color: #00CCFF">而在这之中，莫斯科警方意外发现了失踪多时的萨曼莎•肖博士。</span></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[民主德国电视台] :color[#fff] <p><span style="color: #00CCFF">萨曼莎•肖博士是著名的新苏联籍人形科学家，拥有多项尖端技术的专利，为人形的发展和进步做出了巨大的贡献。</span></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[民主德国电视台] :color[#fff] <p><span style="color: #00CCFF">莫斯科警方正在就此事进行调查，本台也会持续关注后续进展。</span></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bedroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>静悄悄的豪华酒店房间，只有电视里的新闻节目还在重复放送。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>电视机被关闭，遥控器从帕斯卡的手中滑落。</p>
+
+:audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>假的，不可能，这女人会死吗？</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>她可是哥萨克人和斯拉夫人的后代，能把歌利亚当保龄球打的那种人！</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>怎么可能悄悄死在莫斯科郊外的医院里啊？！</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>你冷静一下，我给你泡了杯咖啡……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕斯卡颤抖着接过咖啡一饮而尽。</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>假的，肯定是假的，真的肖还不知道被关押在哪里，要是那些警察信以为真，放弃寻找肖怎么办？！</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>赫丽安，我们必须立刻给搜查部门写信！不能让他们就这样被糊弄了！</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕斯卡唤醒电脑，飞快地敲起了键盘。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>赫丽安握住了她的手。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>你先坐下来，什么也别想……</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>这恐怕是真的，帕斯卡。警方对比了尸体和肖的DNA。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>千真万确，是她。</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>……</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>克鲁格先生……</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>我也很想安慰你，告诉你这一切都是假的。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>但死者的死亡已经注定，生者唯有接受这一切现实，并背负着继续前进。</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕斯卡沉默地回到自己的工作区翻找起来，赫丽安泡好了新的咖啡放在她的身边。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……帕斯卡，你还好吗？</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>……我只是在整理和肖的通讯记录而已。</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Enter.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>密集的资料记录展现在了帕斯卡的眼前，按照时间和主题进行了不同的分类。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她拉到了最上方，开始慢慢浏览——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>年少时一同考入茹科夫斯基空军学院的张狂，在初代自律人形技术上取得新的测试进展时的狂喜，主导研究项目进展停滞的痛苦……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像是打开了尘封的相册，那些久未流动的记忆重新鲜活了起来。</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的目光停留在了她在研发M4A1时遇见无法攻克的难题向肖求助的页面。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当时肖是那么强烈反对使用脑切片为心智原型，但当自己求助时，她又慷慨相助……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕斯卡的手突然顿了一下。</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>等等。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>怎么了？</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕斯卡调出了研发M4A1时使用的脑切片记录，同时调出了自己获得的铁血和涅托相关数据……</p>
+
+:audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>……框架……有一部分东西……是一样的……</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>一样的……</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>你发现了什么？</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>有人在我研发出M4A1前就知道了结果……</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>我对AR小队的研发，可能本身就是一场阴谋……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕斯卡的眼神晦暗了。</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>如果这一切都是一场巨大的阴谋。</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>那么……她可能真的死了。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……请节哀。</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>……我有时候也会想那种恐怖的斯拉夫女人，下场会是什么样子。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>重新端起咖啡，帕斯卡喝下一大半。</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>在茹科夫斯基空军学院的时候，其他人都把我当成小女孩。</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>但她不一样。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>她跟你关系很好吗？</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>哦，一点也不好。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>她把我当变态。</p>
+
+:sprites[NPC-Helian/3/|NPC-Persica/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……</p>
+
+:sprites[NPC-Helian/3/|NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>我从来不关心班上第二名是谁。</p>
+
+:sprites[NPC-Helian/3/|NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>但她挺令人印象深刻的。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>为什么？</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>她根本不执着于学术的成就。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>比起对知识和未知世界的渴望，她更像是一个手艺人。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>我觉得她对人形的态度，和对斧头没什么区别。</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>不过她最爱的还是飞机。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕斯卡指了指屏幕上肖站在飞机前的照片。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那时她的脸上还是意气风发的笑容。</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>我一直以为她会回到军队，死在某次空难中。</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>那可能比较符合她的风格。</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>比如只身一人驾驶飞机深入敌后，击落敌方五架飞机后为了不被俘虏一头撞向山崖什么的……</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>没想到现在的她，居然成为了一个谜。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/] :remote[] :narrator[赫丽安] :color[#fff] <p>帕斯卡，我有预感。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/] :remote[] :narrator[赫丽安] :color[#fff] <p>肖的死，会成为导火索。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/] :remote[] :narrator[赫丽安] :color[#fff] <p>点燃现在摇摇欲坠的炸药桶。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>啊？那个斯拉夫女人从来不会搞那些弯弯绕绕的东西。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……这个世界上，从来不缺借题发挥的人。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>……那对她反而是一种侮辱。</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>她是少见的，那种赤诚坦荡的人。</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>虽然让人烦躁，但是不会讨厌的那种人。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>跟安洁一样吗？</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>嗯，跟安洁一样。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

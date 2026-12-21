@@ -6,13 +6,13 @@
  * read chapters remain available without a connection.
  */
 
-const VERSION = 'gfstory-v1';
+const VERSION = 'gfstory-v2';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 
 const SHELL_FILES = [
   './',
-  './simulator.html',
+  './index.html',
   './manifest.webmanifest',
   './favicon.ico',
   './icons/icon-192.png',
@@ -93,7 +93,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.mode === 'navigate') {
-    event.respondWith(networkFirst(request, './simulator.html'));
+    event.respondWith(networkFirst(request, './index.html'));
     return;
   }
 
@@ -103,8 +103,9 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (isAsset(url.pathname)) {
-    // Images/audio/covers never change, use them from cache when possible.
-    if (/\/(images|audio|covers|icons)\//.test(url.pathname)) {
+    // Media, icons and Vite's content-hashed bundles never change at the same
+    // URL, so serve them from cache first; story text is network-first.
+    if (/\/(images|audio|covers|icons|assets)\//.test(url.pathname)) {
       event.respondWith(cacheFirst(request));
     } else {
       // Stories and built assets: network first so updates arrive, cache fallback offline.

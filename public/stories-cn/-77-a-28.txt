@@ -1,0 +1,364 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94MOD\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/an94mod/AN94MOD_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/an94mod/pic_AN94Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/an94mod/AN94MOD_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"CZ805\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/cz805/pic_CZ805.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Six12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/six12/pic_Six12.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"C14\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/c14/pic_C14.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PPKMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ppkmod/pic_PPKMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"WelrodMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/welrodmod/pic_WelrodMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1BOSS\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_TT33Mod\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc_tt33mod/NPC_TT33Mod_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PMMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/pmmod/pic_PMMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"VHS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/vhs/pic_VHS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"GeneralLiu\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/generalliu/pic_GeneralLiu_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SL8\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sl8/pic_SL8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AAT52\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/aat52/pic_AAT52.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AK12Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow_unfixed.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow_laugh.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/202407_passageway_c.png\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/images/background/202407_passageway_b.png\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/bgm/BGM_23SF_Main.m4a\", \"/images/background/202509_factory.png\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/202407_computerlab.png\", \"/audio/se/AVG_Gunfire.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_ev2412_PrinceIgor.m4a\", \"/images/background/202407_stasibuilding.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_ev2412_PrinceIgor.m4a
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/202407_stasibuilding.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>——！</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>又一道刀光袭来，指挥官堪堪躲过了攻击。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>相比起第一次在酒店遭遇暗杀的时候，自己此时已经可以沉着应对了。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[涅托] :color[#fff] <p>父亲大人的命令，杀了指——</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[NytoWhite/0/shake] :remote[] :narrator[涅托] :color[#fff] <p>——唔！</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯！</p>
+
+:sprites[AN94MOD/4/] :remote[] :narrator[AN-94] :color[#fff] <p>指挥官，你没事吧！</p>
+
+:sprites[AN94MOD/4/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……我还好，看来只靠你们，确实有点抵挡不住。</p>
+
+:sprites[AN94MOD/4/] :remote[] :narrator[AN-94] :color[#fff] <p>预料之中，他们的确做好了埋伏。</p>
+
+:sprites[AN94MOD/4/] :remote[] :narrator[AN-94] :color[#fff] <p>但我们也有相应的对策和方案……在我们倒下之前。</p>
+
+:sprites[AN94MOD/4/] :remote[] :narrator[AN-94] :color[#fff] <p>不会有人能伤害您。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/202407_passageway_b.png
+
+:se[] /audio/se/AVG_Gunfire.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在进入威廉的基地后，战斗随即打响。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一开始，忤逆小队还能勉强抵挡住大批自动兵器的进攻。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而，随着有越来越多的涅托加入战场，AN-94不得负责掩护指挥官。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即便是忤逆小队，也不禁陷入了苦战……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>全员自由射击，支援指挥官！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但就在这时，通讯频段中出现了全新的己方信号。</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>这个声音是？</p>
+
+:audio[] /audio/bgm/BGM_23SF_Main.m4a
+
+:sprites[CZ805/0/] :remote[] :narrator[CZ-805] :color[#fff] <p>呦吼！没想到我会是第一个冲到现场的人形！</p>
+
+:sprites[Six12/0/] :remote[] :narrator[CPS-12] :color[#fff] <p>别感叹了，赶快保护指挥官！</p>
+
+:sprites[C14/0/] :remote[] :narrator[C14] :color[#fff] <p>报告，托卡列夫临时小队前来支援！</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>突然进入战场的大量IOP人形，对企图袭击指挥官的涅托们展开了火力压制。</p>
+
+:sprites[PPKMod/0/] :remote[] :narrator[PPK] :color[#fff] <p>敌人好像没有后退的打算，接下来该怎么办呢，临时队长？</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>上前吸引敌人的注意力，别让他们接近指挥官！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>善于缠斗的人形们也开始牵制涅托。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>与此同时，一个熟悉的黑影快速越过敌人前方的梯队，目标直指正在与忤逆作战的自动机器人。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>丹德莱，配合一下我！</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>好的好的，敌人的火控系统将在0.5s后宕机。</p>
+
+:se[] /audio/se/AVG_Grey_Hand_Mech.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>配备有20毫米机炮的自动兵器，已经朝着空中的M16抬起枪管，眼看一阵猛烈的火力倾泻就要到来。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而没等到开火，突然出现的大量错误数据让它的系统陷入了瘫痪。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16发射榴弹将其摧毁，消灭掉了战场上最具威胁的火力点。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/202407_passageway_c.png
+
+:classes[fade-in !blank night] :sprites[NPC_TT33Mod/2/gradientshow] :remote[] :narrator[？？？] :color[#fff] <p>还不错嘛，指挥官的四肢完整，头也还长在脖子上，看来我们顺利地赶上了。</p>
+
+:classes[!fade-in] :sprites[NPC_TT33Mod/2/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>这声音……你是丹德莱？</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>是的，我稍微借用了一下这台素体，至于本人的心智还在素体里面沉睡着。</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>如你所见，M16的计划成功了。</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>看来IOP也没想到我们能一口气唤醒那么多人形，整个过程还挺顺利的。</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>这主要都是我的功劳哦，指挥官～</p>
+
+:sprites[NPC_TT33Mod/2/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯，谢谢你。</p>
+
+:sprites[NPC_TT33Mod/2/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>格琳呢？</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>正按照计划行动。</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>她和404一起，还有另一部分IOP人形，已经开始打击帕拉蒂斯其他的工厂和实验室了。</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>根据我搜集到的数据显示，威廉剩下的的主力都在这里，她应该不会遇到什么危险。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[PMMod/0/通讯框] :remote[PMMod/0] :narrator[马卡洛夫] :color[#fff] <p><span style="color: #00CCFF">报告，这里是调色板小队，已经从B入口进入目标基地。</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[VHS/0/通讯框] :remote[VHS/0] :narrator[VHS] :color[#fff] <p><span style="color: #00CCFF">……拼图小队到达指定地点，请下令，指挥官。</span></p>
+
+:sprites[GeneralLiu/3/通讯框] :remote[GeneralLiu/3] :narrator[刘氏步枪] :color[#fff] <p><span style="color: #00CCFF">呜呜……真的很高兴还能再次见到您，长官！</span></p>
+
+:sprites[SL8/0/通讯框] :remote[SL8/0] :narrator[SL8] :color[#fff] <p><span style="color: #00CCFF">诶？原来可以和指挥官说话吗？那我也要！指挥官，这里好玩吗！</span></p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>哎呀呀，说起这些人形们。</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>即便是在醒来后不了解情况，但一听说要来救指挥官，所有人都毫不犹豫地投入了行动中。</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>我们的指挥官真是太有人气了！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对通信画面中那些熟悉的身影，指挥官在瞬息间想到了很多过去的事。</p>
+
+:sprites[AAT52/0/通讯框] :remote[AAT52/0] :narrator[AAT-52] :color[#fff] <p><span style="color: #00CCFF">唉，别的小队都在和指挥官说话，只有马卡洛夫那么严肃。</span></p>
+
+:sprites[PMMod/0/通讯框] :remote[PMMod/0] :narrator[马卡洛夫] :color[#fff] <p><span style="color: #00CCFF">我没什么要说的……</span></p>
+
+:sprites[PMMod/0/通讯框] :remote[PMMod/0] :narrator[马卡洛夫] :color[#fff] <p><span style="color: #00CCFF">指挥官，我只希望能永远和你在一起战斗。</span></p>
+
+:sprites[PMMod/0/同时置暗] :remote[PMMod/0] :narrator[指挥官] :color[#fff] <p>……能再次看到你们，我非常开心。</p>
+
+:sprites[PMMod/0/同时置暗] :remote[PMMod/0] :narrator[指挥官] :color[#fff] <p>但还不是聊天的时候。</p>
+
+:sprites[VHS/0/通讯框] :remote[VHS/0] :narrator[VHS] :color[#fff] <p><span style="color: #00CCFF">我已经阻止那些笨蛋了，下令吧指挥官，让我们来掩护您前进。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这些身影曾陪伴指挥官走过无数个战场，而现在也即将化为前行的力量。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>拜托了，正面的所有小队，继续进行佯攻。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>调色板、拼图和其他小队从别的入口突进，对基地设施进行破坏和扫荡。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>M16、忤逆，你们和我一起前进，寻找威廉！</p>
+
+:sprites[/0/] :remote[] :narrator[众人形] :color[#fff] <p>是！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/202407_computerlab.png
+
+:audio[] /audio/bgm/GF_EV6_90w_pt1.m4a
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>背对着身后持续不断的枪声，指挥官一行突进到了基地深处。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这个房间是？</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>看起来是总控室，但这么大的规模，或许不只是用来控制这座基地的。</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>让我看看，嗯……好像能连接到其他工厂的生产系统。</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>如果能拿到控制权的话，或许可以支援格琳娜那边。</p>
+
+:sprites[NPC_TT33Mod/2/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……来不及了，洗劫IOP仓库的行为不可能不引起注意。</p>
+
+:sprites[NPC_TT33Mod/2/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我们必须在罗联的支援到来之前找到威廉。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>那就分开行动吧。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>我留在这里入侵系统，在帮助格琳的同时，确保销毁所有的实验数据和工厂。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>至于杀死威廉的任务，我已经失败两次了，所以……</p>
+
+:sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>这次机会交给你了，指挥官。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16戏谑着朝头比出手枪的姿势。</p>
+
+:sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>你可要帮我把子弹给送到哦。</p>
+
+:sprites[M16A1BOSS/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官凝视着M16比划的手势，那份刻意为之的轻快，却意味着两人的分别。</p>
+
+:sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>快走吧，不是说时间紧迫吗？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……我们还会见面的，就算不是在这场战斗后，也总会有那么一天。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>当然，你和AR小队的其他人也是。</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>可惜她们都被帕斯卡“保护”起来了。</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>我都不敢想象15事后知道我们大决战不带她玩，她会不会当场化身歌莉娅——又一次。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>放心吧，她没那么不懂事。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>……那就回头见，指挥官。</p>
+
+:sprites[M16A1BOSS/4/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>回头见。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官与M16告别，朝着基地的更深处前进。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/202509_factory.png
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>这里好像是存放实验器材的房间。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在化解了几次涅托的突袭后，一行人来到一个堆满了各种实验装置的区域。</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>指挥官，你看那里。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在丹德莱的提醒下，指挥官发现一排玻璃培养罐，里面盛满了幽蓝色的液体。而这样的设备，众人并不是第一次见到。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>指挥官？您的脸色不太好。</p>
+
+:sprites[AN94MOD/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我没事……这些设备，和阿佛那斯的实验装置很像。</p>
+
+:sprites[NPC_TT33Mod/2/] :remote[] :narrator[丹德莱] :color[#fff] <p>容器内无生命迹象，实验尚未启动。这些……只是空壳。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>除了培养液，罐子里并没有其他的东西。指挥官松了口气，记忆中噩梦般的景象似乎还没有变为现实。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而，这些器材的存在，也证明类似的实验正在准备中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在穆罗梅茨行动里被终结罪恶，正在为重返人间积蓄着邪恶的力量。</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>这里的杂物太多了，要小心埋伏……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在众人的注意力被实验装置分散时，一阵奇怪的风吹进了本该是密闭的房间里。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的视线中闪过一道白光，刚想确认是什么，却突然失去了对整个身体的感知。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官感觉自己像是被抛到空中的积木，不受控制地旋转起来。</p>
+
+:se[] /audio/se/AVG_tinnitus_0.m4a
+
+:sprites[AN94MOD/6/] :remote[] :narrator[AN-94] :color[#fff] <p><span style="font-size: 1.0em">指、指挥官！</span></p>
+
+:sprites[NPC-AK12Mod/9/] :remote[] :narrator[AK-12] :color[#fff] <p><span style="font-size: 1.0em">该死的！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官听到了忤逆呼喊，但在快速旋转的视野中，根本无法分辨同伴们的位置。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>直到意识即将远去，指挥官才意识到发生了什么——</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官摔落在地上，看到了在房间另一边瘫倒的，自己的躯干。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而在躯干的脖颈处，一股血柱正喷涌……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官随后彻底坠入了黑暗中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【END】</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[NytoIsomer/6/] :remote[] :narrator[丹德莱] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[NytoIsomer/6/] :remote[] :narrator[丹德莱] :color[#fff] <p>……该怎么说呢，我也有点没预料到。</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[丹德莱] :color[#fff] <p>作为涅托，她算得上是最特殊的个体之一了，在她的同类当中，她对威廉本人的信仰和尊重是最稀薄的，如果不是别无选择，大概威廉也不会选择修复并重启她。</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[丹德莱] :color[#fff] <p>她主观上对你并无杀意，她甚至也并不仇恨忤逆。</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[丹德莱] :color[#fff] <p>也许在她的内心深处，她早就预见到了，她与她所爱慕的对象，最终一定是这样的结果。</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[丹德莱] :color[#fff] <p>……哎，说得我都要掉眼泪了。</p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[丹德莱] :color[#fff] <p>总之，这应该是最后一次了。</p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[丹德莱] :color[#fff] <p>重新来过吧。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

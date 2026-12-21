@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { PlayCircleFilled } from '@vicons/material';
 
 import type { Chapter, ChapterType } from '../../types/assets';
 import { navigation } from '../../story/navigation';
 import {
-  READING_ORDER_SAGAS, READING_ORDER_TITLE, type ResolvedReadingEntry,
+  READING_ORDER_SAGAS, type ResolvedReadingEntry,
 } from '../../story/readingOrder';
 import {
   isStoryRead, progress, setStoriesRead, statsFor,
@@ -20,6 +20,8 @@ import {
 } from '../../story/covers';
 import StoryCard from './StoryCard.vue';
 import type { StorySection } from './chapterLabels';
+import skinCoverData from '../../data/skin-covers.json';
+import { exportBackupData, importBackupData } from '../../story/backup';
 
 const props = defineProps<{
   activeTab: StorySection,
@@ -43,17 +45,28 @@ const TABS: { key: StorySection; label: string }[] = [
   { key: 'colab', label: 'Collabs' },
   { key: 'upgrading', label: 'Neural upgrade' },
   { key: 'bonding', label: 'Griffin memories' },
-  { key: 'anniversary', label: '6th anniversary' },
-  { key: 'anniversary5', label: '5th anniversary' },
-  { key: 'anniversary4', label: '4th anniversary' },
   { key: 'anniversary3', label: '3rd anniversary' },
+  { key: 'anniversary4', label: '4th anniversary' },
+  { key: 'anniversary5', label: '5th anniversary' },
+  { key: 'anniversary', label: '6th anniversary' },
   { key: 'help', label: 'Letters' },
   { key: 'skin', label: 'Skins' },
 ];
 
+interface SkinsData { chapter: string; title: string; url: string }
+
 const activeTab = computed({
   get: () => props.activeTab,
   set: (tab: StorySection) => emit('update:activeTab', tab),
+});
+
+const skinCards = computed(() => {
+  if (activeTab.value !== 'skin') {
+    return [];
+  }
+  return Object.entries(skinCoverData as Record<string, SkinsData>)
+    .filter(([key]) => navigation.getEntry(key) !== undefined)
+    .map(([key, info]) => ({ key, ...info }));
 });
 
 const sagas = computed(() => READING_ORDER_SAGAS.map((name) => ({
@@ -75,6 +88,27 @@ const activeTabLabel = computed(() => (
 const overall = computed(() => statsFor(
   [...new Set(navigation.readingOrder.flatMap((entry) => entry.keys))],
 ));
+const readingPercent = computed(() => (
+  overall.value.total > 0 ? Math.round((overall.value.read / overall.value.total) * 100) : 0
+));
+const homeImportInput = ref<HTMLInputElement>();
+const homeBackupMessage = ref('');
+
+function exportData() {
+  exportBackupData();
+  homeBackupMessage.value = 'Backup exported.';
+}
+
+async function importData(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  if (!file) {
+    return;
+  }
+  const result = await importBackupData(file);
+  homeBackupMessage.value = result.message;
+  input.value = '';
+}
 
 const resumeKey = computed(() => progress.lastStory);
 const resumeRecord = computed(() => (
@@ -173,25 +207,27 @@ function resume() {
     <header class="reading-topbar">
       <div class="topbar-row">
         <div class="brand">
-          <span class="brand-mark">GF</span>
           <div>
-            <h1>{{ READING_ORDER_TITLE }}</h1>
-            <p>
-              Story archive
-              <span v-if="overall.total > 0">
-                &middot; {{ overall.read }} / {{ overall.total }} scenes read
-              </span>
-            </p>
+            <div class="brand-title">
+              <img class="brand-wordmark" src="/covers/gfl1-logo.png"
+                alt="Girls' Frontline" />
+              <span>READER</span>
+            </div>
+            <p>Tololo best girl &middot; {{ readingPercent }}% read</p>
           </div>
         </div>
         <div class="topbar-actions">
+          <button class="home-data-button" @click="exportData">Export data</button>
+          <button class="home-data-button" @click="homeImportInput?.click()">Import data</button>
+          <input ref="homeImportInput" class="home-file" type="file"
+            accept="application/json,.json" @change="importData" />
+          <span v-if="homeBackupMessage" class="home-data-message">{{ homeBackupMessage }}</span>
           <div class="language-toggle compact">
             <button :class="{ active: settings.language === 'en' }"
               @click="settings.language = 'en'">EN</button>
             <button :class="{ active: settings.language === 'zh' }"
               @click="settings.language = 'zh'">中</button>
           </div>
-          <button class="reading-library" @click="emit('open-menu')">Story library</button>
         </div>
       </div>
       <nav class="topbar-tabs">
@@ -218,7 +254,7 @@ function resume() {
           class="install-banner">
           <div class="install-info">
             <span class="install-kicker">Progressive web app</span>
-            <h3>Install gfStory on your device</h3>
+            <h3>Install GFL1 Reader on your device</h3>
             <p v-if="canPrompt">
               Add the reader to your home screen or desktop for a full-screen,
               app-like experience that also works offline for chapters you have opened.
@@ -256,6 +292,20 @@ function resume() {
             </div>
             <span class="saga-count">{{ saga.entries.length }} entries</span>
           </header>
+          <aside v-if="saga.name === 'Sangvis Ferri Arc'" class="manga-notice">
+            <img class="manga-cover" src="/covers/manga-sangvis-ferri.jpg"
+              alt="Girls' Frontline manga cover" loading="lazy" />
+            <div class="manga-info">
+              <h3>Sangvis Ferri Arc is available as an official manga</h3>
+              <p>
+                You can read the official Girls' Frontline manga on MangaDex for an
+                alternative and occasionally better way to read the Sangvis Ferri arc
+              </p>
+              <a class="manga-link"
+                href="https://mangadex.org/title/f677ba49-3348-4922-a772-f402a8aa0fb7/girls-frontline"
+                target="_blank" rel="noopener">Read on MangaDex</a>
+            </div>
+          </aside>
           <div class="timeline">
             <story-card v-for="entry in saga.entries" :key="entry.index"
               :kicker="entry.chapters.length > 0 ? readingEntryKicker(entry) : 'Not available yet'"
@@ -275,6 +325,8 @@ function resume() {
         </section>
 
         <footer class="reading-next-game">
+          <img class="next-game-art" src="/covers/gfl2-exilium.jpg"
+            alt="Girls' Frontline 2: Exilium key art" loading="lazy" />
           <div>
             <span class="reading-next-kicker">Sequel</span>
             <h2>Girls' Frontline 2: Exilium</h2>
@@ -328,9 +380,24 @@ function resume() {
       <header class="library-heading">
         <span class="library-kicker">Library</span>
         <h2>{{ activeTabLabel }}</h2>
-        <p>{{ libraryChapters.length }} chapters</p>
+        <p>{{ activeTab === 'skin' ? skinCards.length : libraryChapters.length }}
+          {{ activeTab === 'skin' ? 'skins' : 'chapters' }}</p>
       </header>
-      <div class="timeline side-timeline library-timeline">
+      <div v-if="activeTab === 'skin'" class="timeline side-timeline library-timeline">
+        <story-card v-for="skin in skinCards" :key="skin.key"
+          variant="skin"
+          :kicker="skin.chapter"
+          :title="skin.title"
+          :art="skin.url"
+          :percent="isStoryRead(skin.key) ? 100 : 0"
+          :read-count="isStoryRead(skin.key) ? 1 : 0"
+          :total="1"
+          :read="isStoryRead(skin.key)"
+          @open="emit('select', skin.key)"
+          @toggle-read="toggleRead([skin.key])">
+        </story-card>
+      </div>
+      <div v-else class="timeline side-timeline library-timeline">
         <story-card v-for="chapter in libraryChapters" :key="chapter.name"
           variant="side"
           :kicker="chapterCardKicker(chapter, activeTab as ChapterType)"
@@ -379,17 +446,22 @@ function resume() {
   align-items: center;
   gap: 0.7em;
 }
-.brand-mark {
-  width: 2.2em;
-  height: 2.2em;
-  flex: none;
+.brand-title {
   display: flex;
   align-items: center;
-  justify-content: center;
-  border: 1px solid #fdb300;
-  color: #fdb300;
-  font-weight: 700;
-  letter-spacing: -0.05em;
+  gap: 0.5em;
+}
+.brand-wordmark {
+  height: 1.65em;
+  width: auto;
+  display: block;
+}
+.brand-title span {
+  color: #f4f4f5;
+  font-size: 1.7em;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1;
 }
 .reading-topbar h1 {
   margin: 0;
@@ -398,9 +470,9 @@ function resume() {
   letter-spacing: 0.02em;
 }
 .reading-topbar p {
-  margin: 0;
-  font-size: 0.72em;
-  color: #ffffff77;
+  margin: 0.1em 0 0;
+  font-size: 0.76em;
+  color: #ffffffaa;
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
@@ -420,6 +492,27 @@ function resume() {
   display: flex;
   align-items: center;
   gap: 0.6em;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.home-data-button {
+  background: #ffffff0a;
+  color: #e8e8ea;
+  border: 1px solid #ffffff2a;
+  padding: 0.35em 0.65em;
+  font-size: 0.76em;
+  cursor: pointer;
+}
+.home-data-button:hover {
+  border-color: #fdb300aa;
+  color: #fdb300;
+}
+.home-file {
+  display: none;
+}
+.home-data-message {
+  font-size: 0.72em;
+  color: #fdb300;
 }
 .language-toggle {
   display: inline-flex;
@@ -605,6 +698,61 @@ function resume() {
   padding-top: 1em;
   border-top: 1px solid #ffffff22;
   scroll-margin-top: 130px;
+}
+.manga-notice {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  margin: 1em 0 1.1em 2.1em;
+  padding: 0.8em;
+  border: 1px solid #fdb30055;
+  background: linear-gradient(100deg, #17130b, #121216 70%);
+}
+.manga-cover {
+  width: 82px;
+  height: 116px;
+  object-fit: cover;
+  object-position: top center;
+  flex: none;
+  border: 1px solid #ffffff22;
+}
+.manga-kicker {
+  color: #fdb300;
+  font-size: 0.66em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.manga-info h3 {
+  margin: 0.15em 0 0.3em;
+  font-size: 1.05em;
+  font-weight: 600;
+}
+.manga-info p {
+  margin: 0 0 0.6em;
+  font-size: 0.8em;
+  color: #ffffffaa;
+  line-height: 1.55;
+}
+.manga-link {
+  display: inline-block;
+  color: #fdb300;
+  border: 1px solid #fdb300aa;
+  padding: 0.3em 0.75em;
+  font-size: 0.78em;
+  text-decoration: none;
+}
+.manga-link:hover {
+  background: #fdb30022;
+}
+.next-game-art {
+  width: 148px;
+  height: 84px;
+  object-fit: cover;
+  flex: none;
+  border: 1px solid #ffffff22;
+}
+.reading-next-game > div {
+  flex: 1;
 }
 .reading-next-game {
   display: flex;

@@ -1,0 +1,576 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Nyto\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nyto/Nyto.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MP5\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mp5/pic_MP5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MP446\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mp446/pic_MP446.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Dana\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/dana/pic_Dana.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SuperShorty\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/supershorty/pic_SuperShorty.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Jericho\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/jericho/pic_Jericho.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-9\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-9/BOSS-9.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/m_va_digital_drive.m4a\", \"/images/background/va11_cg3_1.png\", \"/images/background/white.png\", \"/audio/bgm/m_va_all_systems_go.m4a\", \"/audio/bgm/m_va_those_who_dwell_in_shadows.m4a\", \"/images/background/va11_cg3_2.png\", \"/images/background/black.png\", \"/audio/bgm/m_va_a_new_frontier.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-warehouseoff.png\", \"/audio/se/Runstep.m4a\", \"/images/background/va11_cg3.png\", \"/images/background/va11_bar.png\", \"/images/background/desert.png\", \"/audio/se/AVG_engine_speedup.m4a\", \"/images/background/sp2.2.4.png\", \"/images/background/bg7-3.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/va11_bar.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>嘘……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>嘿，看这边。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>喂！</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>这样的登场方式如何？</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>游戏已经开始了，虽然这次你用不着第一个登场，但你还是要保持个良好的状态来面对玩家。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>好吧，我知道你有点搞不清状况，让我来解释一下吧。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>接下来发生的故事，将和你记忆中的一切都没有任何关系。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>你会身处一个全新而且异常的世界，你和你朋友的身份与关系，都会和你印象中的不太一样。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>你还会遇到一些新的朋友，那些格里芬的人形们。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>你们可能会共同面对一场不可思议的冒险，也可能会陷入一些大危机。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>但就像我之前说的，生活的90%都取决于你如何对待！</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>但是光明的一面是什么呢？我确实不知道啦，也许你只要保持专注，它会突然落到你的身上？</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[安娜] :color[#fff] <p>祝你好运，朱莉安，还有Jo。</p>
+
+:classes[blank !fade-in] :sprites[Nyto/0/] :remote[] :narrator[安娜] :color[#fff] <p>……也祝这个世界好运。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/m_va_a_new_frontier.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>…………</p>
+
+:classes[!fade-in] :sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>我们……还没到吗？</p>
+
+:sprites[MP5/0/|MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>哼哼，你怕了嘛，MP5？</p>
+
+:sprites[MP5/0/|MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>继续往前走吧，导游还在前面等着我们呢。</p>
+
+:sprites[MP5/0/|MP446/0/] :remote[] :narrator[MP5] :color[#fff] <p>这里太黑了，而且全是废墟，不知道曾经发生了什么……</p>
+
+:sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>哎呀，导游说过，这里已经很久没人来过啦。</p>
+
+:sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>再说还有我在呢，你就放心——</p>
+
+:sprites[MP446/0/shake] :remote[] :narrator[MP-446] :color[#fff] <p>呜哇！！</p>
+
+:sprites[MP446/0/shake] :remote[] :narrator[MP-446] :color[#fff] <p>灯……灯在哪里……？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……MP-446颤抖着打开了手电筒。</p>
+
+:background[] :classes[!night] /images/background/bg-warehouseoff.png
+
+:sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>什么嘛，吓死我了，原来只是原住民的头骨，我还以为又是铁血的兵蚁残骸呢。</p>
+
+:sprites[MP5/0/|MP446/0/] :remote[] :narrator[MP5] :color[#fff] <p>海盗……</p>
+
+:sprites[MP5/0/|MP446/0/] :remote[] :narrator[MP5] :color[#fff] <p>其实你也怕黑……对不对？</p>
+
+:sprites[MP5/0/|MP446/0/shake] :remote[] :narrator[MP-446] :color[#fff] <p>哪……哪有！要是怕黑的话，要怎么在格里芬城（Griffin City）生活啊！</p>
+
+:sprites[MP5/0/|MP446/0/shake] :remote[] :narrator[MP-446] :color[#fff] <p>我……我只是担心自己的电量不够罢了，毕竟出门时只有79%……</p>
+
+:sprites[MP5/0/|MP446/0/shake] :remote[] :narrator[MP-446] :color[#fff] <p>不过只要能逃掉那个无聊的游行，哪怕被抓去推沙子也无所谓啦。</p>
+
+:sprites[MP5/0/|MP446/0/] :remote[] :narrator[MP5] :color[#fff] <p>我们还是应该去更安全的地方，比如去看看自由女神像或者金字塔……</p>
+
+:sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>呿，那些石头残骸到底有什么好看的？金字塔甚至都不能通电！</p>
+
+:sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>再坚持几步啦，MP5，这可是只有我们才能达成的探险！</p>
+
+:sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>而且我也相信我们的导游小姐，她可是格里芬城里最酷的原住民！</p>
+
+:sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>谢谢，虽然我更愿意你们叫我探险家。</p>
+
+:sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>各位，我很确定前面很安全，这里至少有三年没人来过了。</p>
+
+:sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>三年……果然就是从“那个时候”开始……</p>
+
+:sprites[Dana/0/] :remote[] :narrator[？？] :color[#fff] <p>是的，可爱的人形小姐。</p>
+
+:sprites[Dana/0/] :remote[] :narrator[？？] :color[#fff] <p>如果你订阅了《大视界（The Augumented Eye）》，你能看到各种关于世界末日的假说，而你的前方就是它们的部分实锤。</p>
+
+:sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>对啊对啊，我很期待呢！等会儿我要把这里全扫描下来，告诉给所有格里芬城的朋友！</p>
+
+:sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>我只是感到害怕，这里真的没有铁血冒出来吧，我看到附近的戒严令……</p>
+
+:sprites[Dana/0/] :remote[] :narrator[？？] :color[#fff] <p>我想找她们还找不到呢——两位，我在开启验证系统，请稍等片刻。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……滴。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>电子门开启了。</p>
+
+:background[] :classes[!night] /images/background/bg7-3.png
+
+:classes[fade-in !blank] :sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>你居然不用电子模块就能通过验证？</p>
+
+:classes[!fade-in] :sprites[Dana/0/] :remote[] :narrator[？？] :color[#fff] <p>我知道人形不需要上原住民历史课，所以我得提醒一下，在人类的文明灭绝前，我们才是有更多权限的物种。</p>
+
+:sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>抱歉……我至今还是理解不了“人类的文明”这个词，听起来就像……“吃肉的长颈鹿”一样……</p>
+
+:sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>所以我才更倾向于《大视界》的说法啦——</p>
+
+:sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>人类是外星文明的奴隶，他们存在的目的只是为了在主人的这个球形水上花园建造各种奇观，还有我们。</p>
+
+:sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>如今的《大视界》只有史前动物的版块值得一看。</p>
+
+:sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>上期关于美洲狮的话题最后延伸到了大龄女性原住民的生存困境，还蛮有意思的。</p>
+
+:sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>啊抱歉，你介意我们用“原住民”称呼你吗，导游小姐？</p>
+
+:sprites[Dana/0/] :remote[] :narrator[？？] :color[#fff] <p>为什么要介意呢？事实本来就是如此。</p>
+
+:sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>很多原住民不喜欢这么称呼啦，因为之前人类对待原住民的方式是烧他们的房子抢他们的土地。</p>
+
+:sprites[Dana/0/] :remote[] :narrator[？？] :color[#fff] <p>那是文明人的行为，谢天谢地，人类文明早就死了。</p>
+
+:sprites[Dana/0/] :remote[] :narrator[？？] :color[#fff] <p>不过如果你们下次想去哪儿，想联络我，可以记一下我的名字——看。</p>
+
+:sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>唔……不过这好像不是导游的证件啊？</p>
+
+:sprites[Dana/0/] :remote[] :narrator[？？] :color[#fff] <p>没错，这是我摔跤比赛时的奖牌。</p>
+
+:sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>等等！你是那个达娜·赞恩？！</p>
+
+:sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>你、你就是在“大满贯”上战胜MK48的那个赤色彗星！</p>
+
+:sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>哼哼，我说过，她可是格里芬城最酷的原住民！</p>
+
+:classes[blank] :sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>叫我达娜就可以啦，后面的只是我的工作编号，我们不像你们那样把手里拿的武器放在名字里。</p>
+
+:classes[blank] :sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>好了，我们就要到了！</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:classes[fade-in !blank] :sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>各位，请睁大眼睛！你们即将见证的，是人类文明最后的奇迹——</p>
+
+:classes[fade-in !blank] :sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>地——球——计算机——！</p>
+
+:classes[fade-in !blank] :sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>……的遗址。</p>
+
+:classes[!fade-in] :sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>哇……</p>
+
+:classes[!fade-in] :sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>可是……除了堆成山的电子垃圾我什么都没看到……</p>
+
+:sprites[MP5/0/|MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>真的够破烂的，这里发生了什么，全是破坏的痕迹……</p>
+
+:sprites[MP5/0/|MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>等等，这个抓痕……是铁血留下的！</p>
+
+:sprites[MP5/0/|MP446/0/] :remote[] :narrator[MP5] :color[#fff] <p>什么？</p>
+
+:sprites[MP5/0/|MP446/0/] :remote[] :narrator[MP5] :color[#fff] <p>啊！等等，那些电子垃圾！是铁血的残骸吧！</p>
+
+:sprites[MP446/0/shake] :remote[] :narrator[MP-446] :color[#fff] <p>什么——！</p>
+
+:sprites[MP446/0/shake] :remote[] :narrator[MP-446] :color[#fff] <p>诶！各位……你们有没有听到什么声音？</p>
+
+:se[] /audio/se/Runstep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……咚、咚、咚。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……脚步声在空荡的房间中回响。</p>
+
+:sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>呜！海、海盗——</p>
+
+:sprites[MP5/0/|MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>啊？！怎、怎么了？</p>
+
+:sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>从哪里传来的……声音……</p>
+
+:sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>不会是……铁血……</p>
+
+:sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>那些……专吃人形和人类的电子怪物……</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>流言已经传到这么夸张了吗？</p>
+
+:classes[blank] :sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>嘘——电线那边！那边的——</p>
+
+:classes[blank] :sprites[MP446/0/] :remote[] :narrator[MP-446] :color[#fff] <p>是它的影子？</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[MP5/0/] :remote[] :narrator[MP5] :color[#fff] <p>好、好大的影子……</p>
+
+:classes[!fade-in] :sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>……那只是被灯光放大了吧。</p>
+
+:sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>呃啊啊啊啊啊啊啊——！！</p>
+
+:sprites[MP5/0/shake] :remote[] :narrator[MP5] :color[#fff] <p>噫啊啊啊啊！</p>
+
+:sprites[MP5/0/shake] :remote[] :narrator[MP5] :color[#fff] <p>不要过来啊啊啊啊啊啊！！</p>
+
+:sprites[MP5/0/|MP446/0/shake] :remote[] :narrator[MP-446] :color[#fff] <p>哇啊啊啊啊！MP5，等、等等我啊——！</p>
+
+:sprites[Dana/0/] :remote[] :narrator[MP5&MP-446] :color[#fff] <p>啊啊啊啊啊啊啊——！</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>地心电梯在右手边，东亚大陆到委内瑞拉是直达！我会找到你们结清尾款和小费的！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……目送两个人形尖叫着消失后，达娜转过身。</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>所以，你到底是谁？</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>我确实很久没和铁血打过架了，真希望一次别来太多。</p>
+
+:sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>呃啊啊啊——</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>最好别超过10个，不然我就要认真了。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……那个可疑的影子慢慢走出来。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>电池……</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>嗯？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>给我……电池……</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……扑通！</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……一个虚弱的人形栽倒在了达娜面前。</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……十分钟后。</p>
+
+:background[] :classes[!night] /images/background/bg7-3.png
+
+:audio[] /audio/bgm/m_va_those_who_dwell_in_shadows.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>唔……</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>你醒了？</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我在……哪儿？</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>在我的背上，而我在地心电梯里，刚过花岗岩层，马上就到地表了。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>发生了……什么？</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>我不知道，你突然从地球计算机的遗址里钻出来，吓跑了我的两位顾客。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我怎么……动不了。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>那是因为你的电力耗光了，我要把你背上去晒晒太阳才行。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>嗯……</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>那么……你是谁……？</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>达娜·赞恩，地球原住民，女性，年龄17岁，今天的职业是史前遗迹导游。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>17岁？你看起来……</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>修正一下，是17外加你知道了我就把你的心智云图抽出来炖汤岁。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>呃……那……我还有一个问题……</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我……是谁？</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>你记不清了吗？</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>也许是因为低电量你的记忆模块被临时休眠了。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>等你在沙滩上吸满一大把阳光，然后有的是时间想。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……叮！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p><span style="color: #00CCFF">北半球地表层，到了，请带好随身物品和武器。</span></p>
+
+:background[] :classes[!night] /images/background/desert.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>…………</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……达娜把背上的人形放下。</p>
+
+:classes[!fade-in] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>这里怎么到处是沙子？</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>这可是个漫长的故事，所以你想起什么来了吗？</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>……</p>
+
+:sprites[SuperShorty/0/grey|Dana/0/grey] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……Super-Shorty握了一把地上的沙子，然后看着它们从指尖流下去。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>又不像沙子……</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>这到底是什么……</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>嘿，亲爱的，你是谁？为什么藏在地球计算机的房间里？</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我……</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我还是什么都记不起来。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>好吧，看来是你在那里躺了三年，心智云图已经被周围环境腐蚀了。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>不过没关系，我先帮你回答，你应该是Super-Shorty（超级矮子）。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>……什么？</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>不、不准说我矮！</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>啊抱歉，我说的是你的名字——Super-Shorty。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>我看到了你手上的武器，你一直不肯放开，格里芬的人形不都是用武器的名字吗？</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>也许吧……这个名字很讨厌，但我至少觉得这个武器……很熟悉。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>这可是你们被制造出来的原因，还记得吗？</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>这个……我确实还记得。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我是格里芬的人形，大家会用我们手中的武器来称呼我们。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>所以Super-Shorty是我的名字，我是为了保护人类而被制造出来的战术人形。</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>保护人类？我猜你的记忆已经直接退回到了出厂设置——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……这时，远处传来了引擎的轰鸣声。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>有什么东西来了。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>是白骑士机甲的声音，这里不能久留了，我们走。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>什么是白骑士？</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>格里芬城的警卫，成员有人形、人类、更多的是各种没有感情的机甲。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>鉴于现在地球的处境，我们可以把她们简单理解为“世界警察”。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>那为什么我们要跑？</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>你还真是个乖孩子啊。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>人形吸食过量的阳光会变得懒洋洋，导致不愿回格里芬城参与娱乐活动，讨厌社交，然后心智变得自闭。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>所以白骑士会定期搜查这片沙漠，如果你的电量有超过80%的部分，抱歉，你就要通过强制劳动去消耗掉呢。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我不想娱乐，难道还会犯法？</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>这是总理的规定，格里芬城可不需要无法笑着面对世界末日的人。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>那我们现在该怎么办？</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我是无意间触犯法律的，但也总不能一走了之吧？</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>抱歉，这可不是你说了算的。</p>
+
+:sprites[SuperShorty/0/|Dana/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>什么——</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>诶？！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……达娜一把抱起Super-Shorty，丢到了旁边的车子里。</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>坐稳了，小不点，我带你到处看看，熟悉一下这个世界，顺便绕开那群白骑士。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我们在犯法，达娜·赞恩小姐！</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>人类不会容忍一个人形的违法行为，除了你之外！</p>
+
+:classes[blank] :sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>我们只是在合理地避开这个世界不合理的部分。</p>
+
+:classes[blank] :sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>顺便大部分人类不会介意的，反正他们都已经灭绝了。</p>
+
+:background[] :classes[!night] /images/background/va11_cg3.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……10分钟后，达娜开车载着Super-Shorty在沙漠上驰骋。</p>
+
+:audio[] /audio/bgm/m_va_all_systems_go.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>嘿，现在什么感觉，小不点？</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>别叫我小不点！</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>真是的……你刚才说，人类已经灭绝了？</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>大部分都完蛋了，连同我们的文明一起。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我不明白……到底发生了什么？</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>不重要了，大概是几百年前的事了。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>由人形们投票出来的历史，是3029年，一群上层的环保主义者将食草动物纳入公民范畴……</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>结果其中几头大象在一次宗教狂欢中将一种实验性病毒传染给人类，导致他们变异……</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>人类的文明……毁在了大象身上？</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>不，我听说是当时的人权组织不肯清理被病毒感染的丧尸，还坚持因为它们数量众多所以给了它们投票权。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>然后五年后的一次联合军事演习中，对面的第一夫人喷了丧尸过敏的香水，然后一场世界大战就……</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>（耸肩）谁知道呢，我们连3029是哪一年都不知道。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我不知道该说什么，我深表遗憾，达娜小姐。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>得了吧，我们安慰过猛犸象或者雕齿兽吗？——没有，我们甚至还亲手灭绝了渡渡鸟。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>想笑就笑吧，现在是你们的时代了。</p>
+
+:background[] :classes[!night] /images/background/va11_cg3_1.png
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我才不会笑，我又不是你们人类！</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我只是不明白，我到底错过了多少历史……</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>人类不应该是地球的主宰生物吗？你们原本想做什么就做什么。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>不再是了，现在格里芬城有30万的注册用户，人类大概只占其中的1%。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>我们如今只是所谓的原住民，不再是这片土地的主人了。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>剩下的99%呢？</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>都是你们，格里芬的人形，到处都是，还有少数的仿生机械人，比如Lilim什么的。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>格里芬的人形交流效率那么低下，怎么可能靠自己活这么久。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>没有人类，我们可能连一场野餐会都组织不起来。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>很多年前，为了改善枯燥的生活环境，地球计算机选择了一个Lilim来当总理。因为Lilim比人形有着更快的处理系统，而且有着更接近人类的思考效率。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>事实上，她确实保证了城市能运转下去，但仅限于维持娱乐活动，除此之外的事务她统统交给了白骑士。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>起初大家觉得这样确实不赖，因为白骑士维护治安绰绰有余，大家只要每天在格里芬城里醉生梦死就足够了。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>但【地球计算机】失踪后，随之发生了很多糟糕的事情，总理就没什么建设性的方案了……</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>地球计算机？</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>是啊，在我的曾不知道多少辈的祖父玩死自己之前，他们造了个地球计算机。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>它用来管理和实现地球各种乱七八糟的事务……磁场、洋流、昼夜、当然还有天气。</p>
+
+:background[] :classes[!night] /images/background/va11_cg3_2.png
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>听起来真是疯狂……按理说地球应该先被这么搞死过一回了。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>也许吧，不过在那个计算机发明之后，整个地球已经能被人类完全控制了。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>想白天就白天，想下雨就下雨，想去射手座就去射手座，看个流星雨再回来，都是小意思。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>就算我们的文明灭绝后，地球计算机也能自动运行，所以格里芬城的人形统治地球的历史已经很久了。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>可既然这样，那为什么地表上到处都是沙漠呢？我看不到任何……别的东西。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>这个问题应该问你才对，可惜你已经失忆了。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>三年前，地球计算机失踪了——它曾经就在十分钟前我发现你的地方，然后地球就发生了一些问题。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>首先，地球再也不能转动了，公转和自转都没了，它每天只能杵在宇宙里不动，像个顶到天花板的气球一样，哈哈。</p>
+
+:background[] :classes[!night] /images/background/va11_cg3_1.png
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>你居然还在笑……不过地球不应该早就原地完蛋了吗？</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>算了，我觉得这里和我的常识不太通用……</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>谁在乎呢？至少我们活下来了，不过最要命的问题现在才开始呢。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>第二天，天上开始降下沙雨，每个月的10号，早上八点，准时下在北半球，然后沙子蔓延向全球。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>三年来，地球90%的陆地已经被沙子淹没了。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>就连人形也没法在这种环境待下去，只能偶尔跑来晒晒太阳。有时不小心她们还会被沙雨埋掉，还要拜托女武神部队把她们从沙子里拔出来。</p>
+
+:background[] :classes[!night] /images/background/va11_cg3.png
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>可是看起来你一点都不紧张啊，这样下去，真的就是世界末日了呢。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>也没什么办法啊，反正南半球要被完全埋掉还要几年，除了娱乐也没有人想办法解决。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>人形们现在每天都会在南半球的格里芬城娱乐度日，然后跑到北半球的沙漠上来晒太阳充电，电量过载的人形负责把沙子推到海里去。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>哼，如果我是总理，我一定会想办法做点什么。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>应该有人和你思路一致，毕竟这个世上还有几十万种想法没被沙子埋掉。</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>不过这几个月沙子蔓延到了格里芬城，大家终于开始游行抗议我们的总理不作为了。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>太晚了，她们就不该把自己的命运交给一个计算机和一个娱乐用的机器人。</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>既然这样，也怪不得我在沙漠里没看到什么人……</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>除了白骑士我们应该遇不到什么人了，不过——</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>等等……</p>
+
+:sprites[/0/] :remote[] :narrator[达娜] :color[#fff] <p>你听到引擎声了吗？</p>
+
+:sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我们的7点钟方向。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>……声音不只有一个，而且型号不同！</p>
+
+:background[] :classes[!night] /images/background/desert.png
+
+:audio[] /audio/bgm/m_va_digital_drive.m4a
+
+:classes[fade-in !blank] :sprites[Jericho/0/通讯框] :remote[Jericho/0] :narrator[杰里科] :color[#fff] <p><span style="color: #00CCFF">铁血工造建筑师，你已经走投无路了，立刻放弃抵抗！</span></p>
+
+:classes[!fade-in] :sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[建筑师] :color[#fff] <p><span style="color: #00CCFF">哈哈，你们的油门真的踩满了吗！</span></p>
+
+:classes[!fade-in] :sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[建筑师] :color[#fff] <p><span style="color: #00CCFF">这个速度可是追不上我的哦，再加把劲啦！</span></p>
+
+:sprites[Dana/0/通讯框] :remote[Dana/0] :narrator[达娜] :color[#fff] <p><span style="color: #00CCFF">哈！我没想到会这么好运！</span></p>
+
+:se[] /audio/se/AVG_engine_speedup.m4a
+
+:sprites[Dana/0/通讯框] :remote[Dana/0] :narrator[达娜] :color[#fff] <p><span style="color: #00CCFF">那些白骑士不是来抓我们，而是追捕那个铁血人形的！坐稳扶好，我要加速了！</span></p>
+
+:sprites[Dana/0/|SuperShorty/0/通讯框] :remote[Dana/0|SuperShorty/0] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #00CCFF">诶？铁血？</span></p>
+
+:sprites[Dana/0/|SuperShorty/0/通讯框] :remote[Dana/0|SuperShorty/0] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #00CCFF">……我的记忆存在一些碎片，我感觉我不喜欢她们！</span></p>
+
+:sprites[Dana/0/通讯框|SuperShorty/0/] :remote[Dana/0|SuperShorty/0] :narrator[达娜] :color[#fff] <p><span style="color: #00CCFF">没人喜欢她们，铁血人形一直是全世界的公敌，她们专门袭击格里芬和人类，没有任何理由和目的。</span></p>
+
+:sprites[Dana/0/通讯框|SuperShorty/0/] :remote[Dana/0|SuperShorty/0] :narrator[达娜] :color[#fff] <p><span style="color: #00CCFF">不过自从三年前的全球沙雨之后，它们的时代就过去了。</span></p>
+
+:sprites[Dana/0/通讯框|SuperShorty/0/] :remote[Dana/0|SuperShorty/0] :narrator[达娜] :color[#fff] <p><span style="color: #00CCFF">现在铁血工造的人形头目只剩下一个叫建筑师的，除了沙子，她已经是这个世上最坏的东西了！</span></p>
+
+:sprites[Dana/0/|SuperShorty/0/通讯框] :remote[Dana/0|SuperShorty/0] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #00CCFF">这是个危险分子吧！那你为什么还会这么开心？</span></p>
+
+:sprites[Dana/0/通讯框|SuperShorty/0/] :remote[Dana/0|SuperShorty/0] :narrator[达娜] :color[#fff] <p><span style="color: #00CCFF">能合情合理只是不那么合法地干掉世界上最后一个坏蛋，还有比这个更让人满足的事业吗？</span></p>
+
+:sprites[Dana/0/|SuperShorty/0/通讯框] :remote[Dana/0|SuperShorty/0] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #00CCFF">我只是觉得你疯了，你在跟城市的警卫抢犯人！</span></p>
+
+:sprites[Dana/0/|SuperShorty/0/通讯框] :remote[Dana/0|SuperShorty/0] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #00CCFF">达娜，我什么都不记得，但我不喜欢这么干！</span></p>
+
+:sprites[Dana/0/通讯框|SuperShorty/0/] :remote[Dana/0|SuperShorty/0] :narrator[达娜] :color[#fff] <p><span style="color: #00CCFF">真希望你失忆前不是白骑士的一员——拉紧安全带，我们要全速冲刺了！</span></p>
+
+:sprites[SuperShorty/0/通讯框] :remote[SuperShorty/0] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #00CCFF">啊啊啊啊啊啊！</span></p>
+
+:sprites[SuperShorty/0/通讯框] :remote[SuperShorty/0] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #00CCFF">喂！这个速度——你肯定私自改造了这辆车对不对！</span></p>
+
+:sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[建筑师] :color[#fff] <p><span style="color: #00CCFF">哎呀，有新玩家加入了吗？</span></p>
+
+:sprites[BOSS-9/0/|Dana/0/通讯框] :remote[BOSS-9/0|Dana/0] :narrator[达娜] :color[#fff] <p><span style="color: #00CCFF">是老朋友了，建筑师。</span></p>
+
+:sprites[BOSS-9/0/通讯框|Dana/0/] :remote[BOSS-9/0|Dana/0] :narrator[建筑师] :color[#fff] <p><span style="color: #00CCFF">我还记得你哦，要开始第二轮吗？</span></p>
+
+:sprites[BOSS-9/0/|Dana/0/通讯框] :remote[BOSS-9/0|Dana/0] :narrator[达娜] :color[#fff] <p><span style="color: #00CCFF">我很乐意，但你的那些杂鱼很烦人。</span></p>
+
+:sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[建筑师] :color[#fff] <p><span style="color: #00CCFF">你自己也带了个小跟班呢！这个身形，还挺可爱的嘛！</span></p>
+
+:sprites[SuperShorty/0/通讯框] :remote[SuperShorty/0] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #00CCFF">不许说我矮！</span></p>
+
+:classes[blank] :sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[建筑师] :color[#fff] <p><span style="color: #00CCFF">来吧，公平竞争！赢的人获得对方，或者对方的一条命！</span></p>
+
+:classes[blank] :sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[建筑师] :color[#fff] <p><span style="color: #00CCFF">我要提醒你的……是原住民的生命只有一次，请安全驾驶哦！</span></p>
+
+:classes[blank] :sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[建筑师] :color[#fff] <p><span style="color: #00CCFF">比赛开始，来吧来吧！啊哈哈哈哈哈——！</span></p>
+
+:background[] :classes[!night] /images/background/white.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

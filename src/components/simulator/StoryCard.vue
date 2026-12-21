@@ -3,7 +3,8 @@ import { computed } from 'vue';
 import { CheckCircleFilled, CircleOutlined } from '@vicons/material';
 
 import {
-  backgroundDefaultCrop, defaultDollPlacement, type CoverCrop, type ModDoll,
+  backgroundDefaultCrop, defaultDollPlacement, visibleDensityCenterX,
+  type CoverCrop, type ModDoll,
 } from '../../story/covers';
 
 const props = defineProps<{
@@ -13,12 +14,14 @@ const props = defineProps<{
   cover?: string,
   coverCrop?: CoverCrop,
   doll?: ModDoll,
+  /** Featured artwork for Skin Stories cards (transparent doll sprite). */
+  art?: string,
   percent: number,
   readCount: number,
   total: number,
   read: boolean,
   disabled?: boolean,
-  variant?: 'main' | 'side',
+  variant?: 'main' | 'side' | 'skin',
 }>();
 
 // eslint-disable-next-line no-spaced-func
@@ -52,10 +55,14 @@ const dollSrc = computed(() => {
 
 const dollStyle = computed(() => {
   const fallback = props.doll ? defaultDollPlacement(props.doll) : { x: 50, y: 0, scale: 400 };
+  const top = props.coverCrop?.dollY ?? fallback.y;
+  const height = props.coverCrop?.dollScale ?? fallback.scale;
+  const offsetX = props.doll ? visibleDensityCenterX(props.doll, top, height) : 0.5;
   return {
     left: `${props.coverCrop?.dollX ?? fallback.x}%`,
-    top: `${props.coverCrop?.dollY ?? fallback.y}%`,
-    height: `${props.coverCrop?.dollScale ?? fallback.scale}%`,
+    top: `${top}%`,
+    height: `${height}%`,
+    transform: `translateX(-${Math.round(offsetX * 1000) / 10}%)`,
   };
 });
 </script>
@@ -66,6 +73,7 @@ const dollStyle = computed(() => {
       <img v-if="cover" class="card-image" :src="cover" :style="coverStyle"
         loading="lazy" alt="" />
       <div class="card-shade"></div>
+      <img v-if="art" class="card-art" :src="art" alt="" loading="lazy" />
       <img v-if="dollSrc" class="card-doll" :src="dollSrc" :style="dollStyle" alt="" />
       <div class="card-content">
         <span v-if="kicker && kicker !== title" class="card-kicker">{{ kicker }}</span>
@@ -133,12 +141,12 @@ const dollStyle = computed(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.5;
+  opacity: 1;
 }
 .card-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #0b0b0df2 0%, #0b0b0dcc 40%, #0b0b0d33 100%);
+  background: linear-gradient(90deg, #0b0b0db8 0%, #0b0b0d70 38%, #0b0b0d00 100%);
 }
 .card-content {
   position: relative;
@@ -159,6 +167,7 @@ const dollStyle = computed(() => {
   pointer-events: none;
   user-select: none;
   filter: drop-shadow(0 4px 8px #000a);
+  opacity: 1;
 }
 .card-kicker {
   color: #fdb300;
@@ -168,6 +177,26 @@ const dollStyle = computed(() => {
 }
 .variant-side .card-kicker {
   color: #6fb3e0;
+}
+.variant-skin .card-inner {
+  background: radial-gradient(circle at 78% 30%, #3a2c1b 0%, #19150f 45%, #121216 100%);
+}
+.variant-skin .card-shade {
+  z-index: 1;
+  background: linear-gradient(90deg, #0b0b0df5 0%, #0b0b0dd9 38%, #0b0b0d12 100%);
+}
+.card-art {
+  position: absolute;
+  right: 3%;
+  top: -12%;
+  z-index: 0;
+  height: 124%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 10px #000a);
 }
 .card-title {
   margin: 0.1em 0 0;

@@ -1,0 +1,478 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/hk416/pic_HK416_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Vector\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/vector/pic_Vector_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/vector/pic_Vector.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Dima\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-dima/NPC-Dima(0).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-dima/NPC-Dima(2).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-dima/NPC-Dima(3).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Agent\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416agent/pic_HK416Agent.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Deele\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-deele/pic_NPC-Deele.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-kalin/版娘-2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-kalin/版娘-8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-kalin/版娘-1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-kalin/版娘-3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ump9mod/pic_UMP9Mod_angry.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G11\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/g11/pic_G11.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Seele\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-seele/pic_NPC-Seele_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/17xh-404room.png\", \"/audio/bgm/m_avg_tension.m4a\", \"/audio/se/AVG_Division_Flare_Gun.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/2020tctdsnow2.png\", \"/images/background/作战室avg.png\", \"/audio/se/AVG_The_Division_ISAC_Off.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/images/background/black.png\", \"/images/background/2020tctddarkarea1.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/BGM_Battle.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_The_Division_Ola_Strandh_Prologue.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_The_Division_ISAC_On.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凛冽的风雪没能冻结燃烧着直升机的火焰，但联合国广场上的战斗却已迎来了尾声。</p>
+
+:background[] :classes[!night] /images/background/2020tctddarkarea1.png
+
+:classes[fade-in] :sprites[HK416/7/] :remote[] :narrator[獠牙] :color[#fff] <p>唔——！</p>
+
+:classes[fade-in] :sprites[HK416/7/] :remote[] :narrator[獠牙] :color[#fff] <p>不应该……是这样的！</p>
+
+:classes[!fade-in] :sprites[Vector/7/] :remote[] :narrator[Vector] :color[#fff] <p>这就是……我的救赎……吗？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>呼……还真是难缠的家伙。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>不过总算结束了。</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>R93，K5，PP90……</p>
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“HK416”与“Vector”的倒地代表着最终的敌人也被消灭了，与之相对的两人也总算放松下来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她们原本可以在火光之中交换相互认可的眼神，但此时破坏气氛的聒噪却从原本一直端着的“德尔”那里传来。</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[德尔？] :color[#fff] <p>耶——！赢了！总算总算总算总——算赢了啊！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>那边那个家伙好像很高兴啊。</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>……不过倒是提醒了我事情还没完。</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[德尔？] :color[#fff] <p>嘎——啊，咳咳咳！</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[德尔？] :color[#fff] <p>不、不好意思，那个什么，是我太兴奋了……等等，干嘛又拿枪瞄我！？</p>
+
+:sprites[NPC-Dima/0/|HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>别忘了，咱们还有笔账要算呢。</p>
+
+:sprites[NPC-Dima/2/|HK416Mod/0/] :remote[] :narrator[德尔？] :color[#fff] <p>哎，有、有吗？</p>
+
+:sprites[NPC-Dima/2/|HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>还想继续装傻吗？</p>
+
+:sprites[NPC-Dima/2/|Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>我懂了，你就是那种“不见棺材不落泪”的人吧？</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>既然如此……</p>
+
+:sprites[NPC-Dima/3/] :remote[] :narrator[德尔？] :color[#fff] <p>我坦白！我坦白！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>早这样不就完了。</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[德尔？] :color[#fff] <p>呃，其实……其实最开始我也没想到会变成这个样子。</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[德尔？] :color[#fff] <p>那是一个冬天的下午，一如往常宁静的时光……</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>给我好好说话！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[NPC-Dima/0/] :remote[] :narrator[德尔？] :color[#fff] <p>哎哟！</p>
+
+:background[] :classes[!night] /images/background/2020tctdsnow2.png
+
+:audio[] /audio/bgm/BGM_Battle.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几天前，《全境封锁》游戏内……</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[!fade-in] :sprites[HK416Agent/0/] :remote[] :narrator[特工416] :color[#fff] <p>敌人已消灭。</p>
+
+:sprites[NPC-Dima/0/|HK416Agent/0/] :remote[] :narrator[德尔] :color[#fff] <p>好、好厉害！</p>
+
+:sprites[NPC-Dima/0/|HK416Agent/0/] :remote[] :narrator[德尔] :color[#fff] <p>本来这游戏一个人玩还挺难的，现在反而如有神助！</p>
+
+:sprites[NPC-Dima/0/|HK416Agent/0/] :remote[] :narrator[德尔] :color[#fff] <p>应该说真不愧是人形吗……以前偷偷备份的心智还能在这里派上用场，只要稍微修改一下游戏数据就能把她们变成同伴角色，真是太棒了！</p>
+
+:sprites[NPC-Dima/0/|HK416Agent/0/] :remote[] :narrator[特工416] :color[#fff] <p>偷偷乐个什么劲呢，还不快点呼叫撤离！？</p>
+
+:sprites[NPC-Dima/0/|HK416Agent/0/] :remote[] :narrator[德尔] :color[#fff] <p>……但也没想到连性格也一并保留了，要是416的脾气再柔和一些该多好啊。</p>
+
+:sprites[NPC-Dima/0/|HK416Agent/0/] :remote[] :narrator[德尔] :color[#fff] <p>唉，本来也把G11的心智录入进来了，但没想到上来就给冻死……唔，大概是意外吧？</p>
+
+:se[] /audio/se/AVG_Division_Flare_Gun.m4a
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>干脆下一局调整她的参数，变得更强一点吧？</p>
+
+:sprites[/0/] :remote[] :narrator[直升机驾驶员] :color[#fff] <p>回收直升机正在接近。</p>
+
+:se[] /audio/se/AVG_The_Division_ISAC_On.m4a
+
+:sprites[/0/] :remote[] :narrator[ISAC] :color[#fff] <p>警告，已侦测到高威胁性目标。</p>
+
+:se[] /audio/se/AVG_The_Division_ISAC_Off.m4a
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>来了来了，这次找来人形帮忙，看你们还能把我怎么样，啊哈哈哈哈——</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>x 蒂玛被一名NPC杀死。</p>
+
+:sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>玩家已全部阵亡，游戏将在三十秒后重新开始……</p>
+
+:sprites[NPC-Dima/3/] :remote[] :narrator[德尔] :color[#fff] <p>咦咦咦咦咦咦！？</p>
+
+:sprites[NPC-Dima/3/|HK416Agent/0/] :remote[] :narrator[特工416] :color[#fff] <p>德尔，你在搞什么鬼！？</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[德尔] :color[#fff] <p>我……我只是……！</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[特工416] :color[#fff] <p>只是？如果你只是打算解释自己有多菜就不要浪费那点口水了。</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[德尔] :color[#fff] <p>才、才不是，都怪那个叛变特工搞突然袭击我才……</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[特工416] :color[#fff] <p>出现了，德尔最喜欢的甩锅绝技。</p>
+
+:sprites[NPC-Dima/3/|HK416Agent/0/] :remote[] :narrator[德尔] :color[#fff] <p>咕……！</p>
+
+:sprites[NPC-Dima/3/|HK416Agent/0/] :remote[] :narrator[特工416] :color[#fff] <p>比起在这里狡辩，不如尽早下线去玩点过家家之类的游戏怎么样？！</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[德尔] :color[#fff] <p>区、区区一个复制的AI竟然如此毒舌！</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[特工416] :color[#fff] <p>菜就是菜，不爽不要玩。</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[德尔] :color[#fff] <p>呜……</p>
+
+:sprites[NPC-Dima/2/|HK416Agent/0/] :remote[] :narrator[特工416] :color[#fff] <p>干什么？</p>
+
+:sprites[HK416Agent/0/] :remote[] :narrator[特工416] :color[#fff] <p>想哭鼻子了？</p>
+
+:classes[blank] :sprites[NPC-Dima/3/] :remote[] :narrator[德尔] :color[#fff] <p>我才没哭呢！</p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>已离线。</p>
+
+:classes[!fade-in] :sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>真可恶，玩个游戏还要被416的AI复制品毒舌……</p>
+
+:classes[!fade-in] :sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>难道她知道我会拿来玩游戏所以保留了个性数据？</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>唔，总之先试着把416个性这部分的参数调整一下，起码变得温柔一点……</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>这样……然后这样……嗯，好像行得通！</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>嘿嘿，就算你嘴巴再厉害，不还是没办法阻挡我修改参数嘛！</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>可不要小看了天才人类后勤官的技术力啊，416！</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>游戏启动！</p>
+
+:sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>警告，参数不兼容。</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>诶！？怎么回事？</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>游戏启动！</p>
+
+:sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>警告，参数不兼容。</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>为什么会不兼容啊！？个性温柔的416就连系统都难以接受吗！？</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>游戏启动！</p>
+
+:sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>警告……</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>少废话，看招！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>德尔似乎忘记刚才对自己的称赞，挥动着扳手把心智调整终端用力地敲打了一番。</p>
+
+:sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>警告，硬件故障，启动紧急安全模式。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>哎呀糟糕……哇！</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>发现情况不对的德尔伸手想要关掉设备电源，但早就佩戴在头上的虚拟头盔里却传来了疑似HK416的声音——</p>
+
+:sprites[/0/] :remote[] :narrator[特工416] :color[#fff] <p>这是……数据流紊乱？难道是病毒攻击！？</p>
+
+:sprites[/0/] :remote[] :narrator[特工416] :color[#fff] <p>不对，这种感觉是……</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>等等，416你怎么了？</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[特工416] :color[#fff] <p>寒冷的冬天……被抛弃的城市和武装部队……</p>
+
+:sprites[/0/] :remote[] :narrator[特工416] :color[#fff] <p>谁……我是谁？</p>
+
+:sprites[/0/] :remote[] :narrator[特工416] :color[#fff] <p>我是……幸存者？</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>幸存者？难、难道416的心智被融合进了游戏里？</p>
+
+:sprites[NPC-Deele/0/] :remote[] :narrator[德尔] :color[#fff] <p>糟了，必须赶快……啊——！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一种可怕的想法涌上了德尔的心头，但他没有办法采取什么行动来阻止这一切的发生——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>突如其来的电流带走了他的意识后，一切又恢复到了平静……</p>
+
+:background[] :classes[!night] /images/background/2020tctddarkarea1.png
+
+:audio[] /audio/bgm/m_avg_tension.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[fade-in !blank !memories] :sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>结果嘛，就是我被困在了游戏里，因为终端启动了安全模式的缘故，我没办法通过正常手段下线。</p>
+
+:classes[fade-in !blank !memories] :sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>从以往发生过的案例来看，如果强制断开的话，我这么多年的游戏存档可就全没了！</p>
+
+:classes[fade-in !blank !memories] :sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>诡异的是，我录入的心智数据不知为何就被改写了。</p>
+
+:classes[fade-in !blank !memories] :sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>就像你们看到的那样，416变成了幸存者军队阵营的“獠牙”。</p>
+
+:classes[fade-in !blank !memories] :sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>她是安全模式持续运行的主因，想关闭安全模式就必须得通关游戏，然后把她吸引出来消灭掉，但是……一个人通关游戏实在是太难了！</p>
+
+:classes[fade-in !blank !memories] :sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>我前两天想方设法才向外界发送信息，吸引了两个人形来帮我玩，我则扮演NPC指引她们，但继承了416战斗数据的獠牙太强了，这点力量完全不够……</p>
+
+:classes[!fade-in] :sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[德尔] :color[#fff] <p>你、你这是什么眼神？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>谁允许你拿我的备份心智胡闹了！</p>
+
+:sprites[NPC-Dima/3/] :remote[] :narrator[德尔] :color[#fff] <p>哇！禁止暴力！禁止暴力！</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>事情我大概明白了，但为什么我的AI也在游戏里？</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>难道你黑入了我们的总服务器？</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[德尔] :color[#fff] <p>啊，不是的！</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[德尔] :color[#fff] <p>因为后来突然来玩的人形变多了，而这里面Vector的表现一直很出众，我就偷偷地复制了她的数据创造了“特工Vector”。</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[德尔] :color[#fff] <p>但谁知道獠牙那个家伙就像“木马”一样，把特工Vector也吸纳成了净化者阵营的地狱火。</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[德尔] :color[#fff] <p>也就是说，我要想离开游戏就必须得消灭这两个敌人才行……</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>……不可原谅。</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>等等，我在游戏里其实是“管理员”的身份，如果把我干掉的话，游戏又要重新开局了！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我该说你什么好，早点出来解释清楚，就没有后面这么多烦心事了不是吗！？</p>
+
+:sprites[NPC-Dima/3/] :remote[] :narrator[德尔] :color[#fff] <p>早点说，不就被人知道我在玩女号了吗！？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……这是值得在意的东西吗！？</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>当然了！之所以现在坦白，也是因为只有你们两个知道，所以拜托了，不论如何也不要告诉第三个人了！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>该怎么办呢？</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>我无所谓，反正我也根本不认识你。</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>帮我保守秘密！下次我搞到最新的配件八折……五折装给你！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>早点这样不就没事了吗？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>好吧，反正我也没兴趣跟人聊女装变态的故事。</p>
+
+:classes[blank] :sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>非，非常感谢——！</p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格里芬本部。</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/2/] :remote[] :narrator[格琳娜] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[众人形] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>现场，陷入了死一般的寂静之中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>噗呲。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知道是由谁率先开始的，但就仿佛滴在水面上的波纹一般，笑声开始迅速扩散。</p>
+
+:sprites[/0/] :remote[] :narrator[姐控人形A] :color[#fff] <p>噗……哈哈，G36姐姐，你看那个NPC，他好像个变态喔。</p>
+
+:sprites[/0/] :remote[] :narrator[厨房禁入人形B] :color[#fff] <p>恶，恶心死了！</p>
+
+:sprites[/0/] :remote[] :narrator[厨房禁入人形B] :color[#fff] <p>谁会跟这种有女装癖的宅男小鬼合作啊！</p>
+
+:sprites[/0/] :remote[] :narrator[不会游泳鲨鱼人形C] :color[#fff] <p>哈哈哈哈哈哈哈！笑死我了！</p>
+
+:sprites[/0/] :remote[] :narrator[不会游泳鲨鱼人形C] :color[#fff] <p>喂！VHS！你看到了没有！</p>
+
+:sprites[/0/] :remote[] :narrator[不高兴人形D] :color[#fff] <p>……呵。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="color: #A9A9A9">虽然不知道你是哪位……不过，我想大概你已经失去了很珍贵的东西了，德尔先生。</span></p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>404的巢穴内。</p>
+
+:classes[!fade-in] :sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>呜哇！真的假的！居然是德尔吗！</p>
+
+:sprites[G11/0/] :remote[] :narrator[G11] :color[#fff] <p>呜欸……讲真的，有点恶欸。</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+
+:classes[blank] :sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>欸？45姐！你走那么急要去哪里啊？</p>
+
+:classes[blank] :sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>喂——45姐！你别光拿折凳啊！枪！枪在这里！</p>
+
+:background[] :classes[!night] /images/background/2020tctddarkarea1.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>游戏内，暗区。</p>
+
+:classes[!fade-in] :sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>别一副事情都结束了的样子！我们还没完呢！</p>
+
+:classes[!fade-in] :sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>幺蛾子也整了，屁股也擦了，就算是奖金到手我也不能那么简单地放过你！</p>
+
+:sprites[NPC-Dima/3/] :remote[] :narrator[德尔] :color[#fff] <p>唔啊！奖金？什么奖金？</p>
+
+:sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>什么奖金……就是这次游戏的官方举办的竞技比赛，难道你不是为了这个才来玩的吗？</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>我只是因为喜欢这个游戏才来玩的，但从来没听说过有什么奖金活动啊？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416回头看了一眼同样震惊的Vector，接着深吸了一口气，再次端起枪顶着德尔的脑门向前推，直到他的身体撞在了铁丝防护网上。</p>
+
+:sprites[NPC-Dima/0/] :remote[] :narrator[德尔] :color[#fff] <p>等、等一下！请再给我一次机会！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我已经没什么耐心了！</p>
+
+:sprites[NPC-Dima/2/] :remote[] :narrator[德尔] :color[#fff] <p>对了对了！下次的维修费我给你最大的优惠，这可是所有人形都没享受到的究极待遇哦！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[NPC-Dima/3/] :remote[] :narrator[德尔] :color[#fff] <p>九八折——九七——九折——三折啦！！</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——格里芬指挥室，早上。</p>
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[!fade-in] :sprites[NPC-Kalin/8/] :remote[] :narrator[格琳娜] :color[#fff] <p>早~上好——！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>早。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你今天精神状态不错嘛？</p>
+
+:sprites[NPC-Kalin/8/] :remote[] :narrator[格琳娜] :color[#fff] <p>因为昨天举办的活动太成功了！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>啊，这个活动是真的没想到……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>一场根本不存在的活动促成了另一场成功的活动什么的。</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>啊哈哈，刚才我路过宿舍的时候大家还在探望Vector，好像因为这件事挺受打击的。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>嗯，这件事谁都没想到，不过我之后会好好安慰她的。</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>但值得高兴的是我这边赚了个盆满钵满！</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>指挥官，以后还是经常举办这种比赛吧？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这个，就算赫丽安小姐不反对，人形们也没那么多钱可以花在这上面的。</p>
+
+:sprites[NPC-Kalin/3/] :remote[] :narrator[格琳娜] :color[#fff] <p>哎，那真是可惜。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你今天不会只有这件事要汇报吧？</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>啊，对了对了。</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>我今天收到了一封匿名的道歉信来着。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>道歉信还匿名？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>同步到这边的终端上吧。</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>好的！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>邮件信息已同步，正在读取中……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[NPC-Seele/1/] :remote[] :narrator[] :color[#fff] <p>致歉信</p>
+
+:sprites[NPC-Seele/1/] :remote[] :narrator[] :color[#fff] <p>To格里芬的各位</p>
+
+:sprites[NPC-Seele/1/] :remote[] :narrator[] :color[#fff] <p>由于在下管束不严，让某个家伙惹闹出了大乱子，给格里芬的各位添麻烦了，我代表那个笨蛋向各位致以深深的歉意。</p>
+
+:sprites[NPC-Seele/1/] :remote[] :narrator[] :color[#fff] <p>随信附赠一份心意作为礼物，请务必收下。</p>
+
+:sprites[NPC-Seele/1/] :remote[] :narrator[] :color[#fff] <p>希望各位大人不记小人过，原谅他的错误。</p>
+
+:sprites[NPC-Seele/1/] :remote[] :narrator[] :color[#fff] <p>谢谢！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这……完全查不到邮件的来源吗？</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>是的，查不到。</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>不过这邮件的风格让我想起了404……大概是我的错觉吧？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不过要说接受道歉，我们昨天有什么损失吗？</p>
+
+:sprites[NPC-Kalin/8/] :remote[] :narrator[格琳娜] :color[#fff] <p>没有啊，不如说这次大家都玩得很开心！</p>
+
+:sprites[NPC-Kalin/8/] :remote[] :narrator[格琳娜] :color[#fff] <p>最最重要的是，因为这次大赚一笔，之前苦恼的财政赤字已经完全补上了！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>那些家伙，到底在昨天砸进去了多少钱？</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>反正就是拼上了全部咯~！</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>皆大欢喜皆大欢喜！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这样啊……那就皆大欢喜好了。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/GF_The_Division_Ola_Strandh_Prologue.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[服务器] :color[#fff] <p>与在线服务连接中。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[服务器] :color[#fff] <p>15%</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[服务器] :color[#fff] <p>46%</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[服务器] :color[#fff] <p>99%</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[服务器] :color[#fff] <p>——连接成功。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【暗金潮 END】</p>

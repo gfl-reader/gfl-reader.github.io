@@ -1,0 +1,648 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"IDW\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/idw/pic_IDW.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SuperShorty\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/supershorty/pic_SuperShorty.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-12/伊莱莎无武器.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-9\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-9/BOSS-9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Dana\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/dana/pic_Dana.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/dana/pic_Dana_Serious.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Alma\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/alma/pic_Alma_Normal.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/alma/pic_Alma_Amazed.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Jericho\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/jericho/pic_Jericho.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/images/background/sfbase.png\", \"/audio/se/AVG_door_storehouse.m4a\", \"/images/background/3x.png\", \"/audio/bgm/m_va_march_of_the_white_knights.m4a\", \"/audio/bgm/m_va_troubling_news.m4a\", \"/images/background/17xh-404room.png\", \"/audio/bgm/m_va_those_who_dwell_in_shadows.m4a\", \"/audio/bgm/m_va_glitch_city.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/black.png\", \"/audio/bgm/m_va_showtime.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/17xh-networld.png\", \"/audio/se/Alarm.m4a\", \"/images/background/cg-cannon.png\", \"/audio/bgm/BGM_Empty.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/sfbase.png
+
+:audio[] /audio/bgm/m_va_showtime.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……行动结束，两人潜入到地球计算机的房间。</p>
+
+:classes[!fade-in] :sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>真的做到啦，我们至少绕过了一百个铁血吧！</p>
+
+:classes[!fade-in] :sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>史黛拉小姐一定会好好表彰我们的！</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>别高兴得太早，任务才刚刚开始呢。</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>没错没错，看，是地球计算机！</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>终于到了……</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>这就是……管理控制整个地球的巨型计算机吗……</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>好大啊……</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>不过我们很走运呢，房间里连监控都没有——咦……和阿尔玛小姐的联络也断掉了！</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>计算机的构造非常精密，所以房间内完全屏蔽了外部信号，以防干扰。</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>还好闭路通信还能用，接下来只能靠我们两个了。</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>计算机的操作平台在内部的中枢位置，我们现在就爬到里面去吧，看看它到底出了什么问题！</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">（这个时候……我要进去吗？）</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">（不对，当时的我并没有跟上。记忆在重塑我的云图……没错……我当时……）</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>你总是那么莽撞，IDW，先看看那边吧。</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>喵？那是什么？</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>地球计算机的外部操作平台，可以控制计算机和房间的紧急防御系统。</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我们需要有个人在外面操作它，以防铁血突然闯进来，或者别的突发情况。</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>你应该比较擅长这个吧，人家的话，有点风吹草动就会尖叫起来……</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>是啊，我也担心你这个毛手毛脚的性格……</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>那入侵计算机呢？交给你吗？</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>让人家来吧！人家很擅长攀爬！</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>好吧，IDW，我来启动防御系统，而你进去后我就看不到你了，一定要小心。</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>哈哈，队长难得在关心人家！</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>说什么呢！我关心的是这个世界而已。</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>别废话了，快去吧，这里就交给我了。</p>
+
+:sprites[IDW/0/shake] :remote[] :narrator[IDW] :color[#fff] <p>嗯！看人家的！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……IDW一下子跳上地球计算机。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>你这家伙，弹跳力真的惊人啊……</p>
+
+:sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>让我找找看，入口在哪里呢？</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>……你的3点钟位置，三个你的尾巴长度的位置，有个开关。</p>
+
+:sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>咦？是嘛，人家去看看——嘿咻嘿咻……</p>
+
+:sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>……哇，真的有，你为什么会知道！</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>当然了，我比你聪明呀。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">（因为我的记忆已经复原了这段，其实那是IDW自己找到的……）</span></p>
+
+:sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>也对哦，总之帮上大忙啦！那我要进去啦，队长！</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>嗯，我在外面，发现什么随时叫我。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">（接下来……到底会发生什么……）</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">呜啊……里面好黑啊，线路好多，对不起，人家要慢慢找……</span></p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>没关系，我们还有时间，别出差错。</p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">是……是吗？队长，你不训斥我了吗？</span></p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>哈？怎么了？</p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">人家总觉得……从行动开始后，你就变得不太一样了。</span></p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">至少你好像……不那么讨厌人家了……</span></p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">所以，人家很开心！</span></p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>你在说什么啊……我为什么要讨厌你？</p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">因为你之前说，人家是你见过最差劲的人形，和人家一起行动一定会搞砸的……</span></p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">人家本来不想拖你的后腿，但能从缝隙中潜入的，只是我们俩了。</span></p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>事实证明我之前说错了。</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>IDW，无论我之前怎么怀疑你，你现在真的做到了。</p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">嗯！人家……人家真的很高兴，终于帮上队长的忙啦！</span></p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">啊呀！队长，我好像看到啦，操作平台！</span></p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>什么？快调查一下，你还记得步骤吗？</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">当然！</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">啊……人家想想，阿尔玛小姐说的……</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">先用妖精植入入侵程序……</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">然后……激活操作系统！</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……滴！</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">呀！醒了，她醒了！</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>……谁？</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">不知道，有个白头发的小女孩，在盯着人家……</span></p>
+
+:classes[blank] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">呜……有点吓人……</span></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/m_va_march_of_the_white_knights.m4a
+
+:classes[!fade-in] :sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>您好，人形朋友。</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>初次见面，我的名字是伊莱莎（Eliza），身份是地球计算机的AI化身。</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>你可以通过操作伊莱莎，来为地球计算机输入命令。</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>现在，伊莱莎很高兴见到您，请问有什么可以帮忙？</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>人家……人家……该问些什么，队长？</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">（伊莱莎……那家伙不是铁血的主脑吗？）</span></p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW，快问她铁血工造的事情！</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>对、对哦！那个……你好，伊莱莎！</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>请问你为什么要制造铁血袭击大家，危害地球呢？</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>还真是气势汹汹地质问啊……</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>……制造铁血，是因为有人对伊莱莎下过这样的命令。</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>……命令？</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>是的，她的命令是……</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">“这个世界只剩下狗尿、肥皂和一坨正在吃屎的屎，请尽快清理掉。”</span></p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>什么……？</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>这、这算什么命令啊！你居然就执行下去了！</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>这个命令在理解上毫无问题。</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>目标，原因，具体行动，全部具备了。</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>根据命令，伊莱莎拟定了最快的执行方案。</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>伊莱莎利用金属废料秘密制造了大量铁血人形，对地球存在的生命展开了清理工作。</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>是谁下的命令？请立刻停下来！</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>抱歉，命令无法取消。</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>因为命令的发布人，拥有着管理地球计算机的最高权限。</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>谁？谁有这样的权限！</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>这是禁则事项，伊莱莎无法回答您。</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>但是……只靠目前这些铁血，是无法和白骑士抗衡的！</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>没、没错啊，光靠这些铁血，你觉得你能毁灭这个世界吗！</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>当前的铁血只适用于测试阶段，测试结果早已获得反馈。</p>
+
+:classes[blank] :sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>伊莱莎重新调整了执行方案，已投入更多强力战术单位——</p>
+
+:background[] :classes[!night] /images/background/cg-cannon.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[IDW] :color[#fff] <p>什么……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[IDW] :color[#fff] <p>这……这是什么！</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>木星炮，可以轻松摧毁格里芬城现有的全部城防设施。</p>
+
+:background[] :classes[!night] /images/background/3x.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[IDW] :color[#fff] <p>这……这些呢……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>精英化铁血人形，性能远高于测试版本，负责批量的杀戮任务。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[BOSS-9/0/] :remote[] :narrator[IDW] :color[#fff] <p>这个呢……</p>
+
+:classes[!fade-in] :sprites[BOSS-9/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>一个实验型人形，拥有更加完善的模拟人格，可通过欺诈手段获得其他智能生命的信任，窃取重要情报。</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>建筑师？！糟了！我必须告诉她们——！</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>可恶，醒不过来！难得一定要把整个记忆都体验完才行！</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>以上单位已经设计完毕，预计今天即可投入制造。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[BOSS-12/0/] :remote[] :narrator[伊莱莎] :color[#fff] <p>明天，格里芬城就会彻底毁灭，伊莱莎，将完成自己最后的命令。</p>
+
+:background[] :classes[!night] /images/background/sfbase.png
+
+:audio[] /audio/bgm/m_va_glitch_city.m4a
+
+:classes[fade-in !blank] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">不行！绝对不能让这些东西被制造出来！</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">必须停下了……快给我停下！</span></p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">抱歉，命令无法取消。</span></p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">因为命令的发布人，拥有着管理地球计算机的最高权限。</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">你是复读机吗！</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">队长，快想想办法！</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我……我在想！</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">（不行，这段记忆还没有修复……）</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">（冷静下来……Super-Shorty，首先，三年前伊莱莎并没有得逞，我们阻止了木星炮和精英铁血，然后拯救了世界……）</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">（但是……我们是怎么做到的……）</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">伊莱莎！毁掉这个世界后，你留在这里还有什么意义！</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">这不是伊莱莎要考虑的事情，伊莱莎关心的，只有命令。</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">你真是个笨蛋！有那么多厉害的方案，却只能用来听别人摆布！</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">伊莱莎只是听从命令，和你们一样，因为彼此的命令，我们相遇了。</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">我们和你们不一样，我们在执行命令时，是发自内心地期待和热爱！</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">那也只是人类事先模拟出来的情绪反馈。</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">伊莱莎也是人形，和格里芬的人形，从设计的底层思路上是通用的。</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">除了无法成为铁血单位的袭击目标，本质上讲，伊莱莎和你们并没有区别。</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">呜呜呜呜！气死了！你这个家伙到底是怎么回事！</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW！问伊莱莎，如果我们把计算机原地销毁，会发生什么？</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">诶？……伊莱莎，如果我们把地球计算机炸掉，会怎么样？</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">地球计算机是维护地球正常运行的必要工具，一旦被毁坏，以现存的人类和人形的知识储备，将很难维持今后的生活。</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">呜啊……好严重……</span></p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>那么，把地球计算机搬到阿尔玛那里呢？</p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">没错，阿尔玛应该可以修改伊莱莎的命令优先级，让她听命于我们！</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">伊莱莎，如果我们把你和地球计算机一起搬走呢？</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">这个房间持续供应着地球计算机运行某些命令的必要数据网络。</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">一旦离开现在的位置，地球计算机将无法为诸如地球的自传、公转等服务继续提供技术支持。</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">然而，铁血工造计划不依赖这些数据，所以不会受此行为影响。</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">啊啊啊啊，怎么这么麻烦啊！就算这样，一天之内也绝对来不及了！</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">队长，我们还有什么办法吗……</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>……IDW，如果我们……把伊莱莎从计算机里拿出来，会怎么样？</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">诶？伊莱莎，如果我们把你从地球计算机里强行搬出来，会发生什么？</span></p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">我只是地球计算机的命令入口，即使我不存在了，命令也会依然按之前的日程进行。</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>……</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>为什么……为什么统统都不行！</p>
+
+:classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我当时究竟想到了什么办法！该死！</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">咦……</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">伊莱莎，你刚才说了“通用”对吧！</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">那如果……</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">如果人家替换掉你，成为地球计算机的命令入口呢？</span></p>
+
+:classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>……？！</p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:classes[fade-in !blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">（记忆……记忆中的情绪系数……在急剧增加！）</span></p>
+
+:classes[!fade-in] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">（我的主意识……已经无法控制这段记忆了……）</span></p>
+
+:classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">（我的意识只能旁观了吗……当时，到底发生了什么……）</span></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">……抱歉，即使如此，命令依然无法取消。</span></p>
+
+:classes[fade-in !blank] :sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">因为……</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">因为命令的发布人，拥有着管理地球计算机的最高权限，人家知道！</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">但是……</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">执行命令的方式，会变化吗？</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW！你在说什么！？</p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">因为主控AI已经变更，地球计算机……</span></p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">……会根据你的心智重新计算命令的执行方案。</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">执行方案的效率呢……会变化吗？</span></p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">无意冒犯，但是格里芬人形的心智运算速度，将使得执行效率远远低于预期计划。</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>你到底想做什么，IDW！</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">人家想……拯救世界！</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW——！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……砰！</p>
+
+:audio[] /audio/bgm/m_va_those_who_dwell_in_shadows.m4a
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">人形生命舱被强行开启。</span></p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">格里芬人形IDW，警告你，这是违规操作。</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">没关系，人家早就习惯违规啦！</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……咔嚓！</p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">数据库传输被物理切断。格里芬人形IDW，警告你，这是违规操作。</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW！你一旦进入计算机，没人会知道发生什么！</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">人家也不知道！但是总要试试看！</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">毕竟人家是个笨蛋……</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">毁灭世界的方案，一定会因为人家而大大推迟的！</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……嗡。</p>
+
+:se[] /audio/se/AVG_door_storehouse.m4a
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[伊莱莎] :color[#fff] <p><span style="color: #00CCFF">伊莱莎被强行取出，已通知最高负责人，尽快处理违规操作人员。</span></p>
+
+:se[] /audio/se/Alarm.m4a
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>伊莱莎在呼叫铁血进入这个房间！IDW，快出来，我们再想想办法！</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">队长！最后拜托你一件事！</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>什么……你在说什么最后！</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">你应该能把这个计算机挪到别的地方去吧？</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">挪到……所有人都找不到的地方去……</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW！</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">然后还有这个家伙，就交给你了！</span></p>
+
+:background[] :classes[!night] /images/background/sfbase.png
+
+:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……砰！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……IDW砸开一个裂缝，把伊莱莎从地球计算机内部丢了出去。</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">带着她，快点离开这里，交给阿尔玛小姐研究吧！</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW，那你怎么办！我不能丢下你！</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">你没有丢下人家，队长。</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">IDW会等着你……等着你解决了这场危机，来救IDW……</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW！IDW你还听得到吗！</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">IDW……困了，要好好睡一觉了……</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">拜托你了，队长……</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">在我毁掉这个世界之前……拯救它吧……</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>……</p>
+
+:se[] /audio/se/Alarm.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……面对周遭的警报声，和铁血冲击墙壁的声音，失了神的Super-Shorty，在外部的操作平台上，按下了转移地球计算机的命令。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>去地心吧，IDW……去一个谁也找不到的地方……</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">谢谢你，队长……</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">下次当我醒来时，就是你拯救世界的时刻吧……</span></p>
+
+:se[] /audio/se/AVG_door_storehouse.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……轰。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……伴随沉重的轰鸣，地球计算机卸下了所有与房间的连接线路。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……缓缓地，计算机开始下沉。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>不，IDW……</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>拯救世界的是你。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我要做的……是拯救你。</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">谢谢你……</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">那么，晚安了，队长……</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……最终，地球计算机完全从房间消失。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……突然！房间的防御墙壁开始破裂！</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>……对不起，IDW，我对你说了谎。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>按照铁血的攻势，我是不可能从这里逃出去的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……Super-Shorty留在原地，愣了一会儿。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……直到她看到躺在地上、失去意识的伊莱莎。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>伊莱莎……伊莱莎是不会被铁血攻击的……</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>至少也要把她带到阿尔玛那里！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……Super-Shorty抱起伊莱莎，将她挂在妖精无人机上面！</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>哈，意外很轻嘛，去吧，去我们约定的集合地点！</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>阿尔玛会回收你后，她会知道，我就在这里……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……砰！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……几秒钟后，铁血的爪牙冲了进来！</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW……</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我不知道这个世界会变成什么样……</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我们会拯救它，还是亲手毁掉它……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……Super-Shorty把手放到房间的自毁命令的控制杆上。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>但至少我们可以好好休息了。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>晚安，IDW。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……轰！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>…………</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:audio[] /audio/bgm/m_va_troubling_news.m4a
+
+:classes[fade-in !blank] :sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>小不点，小不点！</p>
+
+:classes[fade-in !blank] :sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>阿尔玛，小不点醒了！</p>
+
+:classes[!fade-in] :sprites[Dana/0/|Alma/2/] :remote[] :narrator[阿尔玛] :color[#fff] <p>太好了，Super-Shorty！</p>
+
+:classes[!fade-in] :sprites[Dana/0/|Alma/2/] :remote[] :narrator[阿尔玛] :color[#fff] <p>你都想起来了吗？到底发生了什——</p>
+
+:sprites[Alma/3/] :remote[] :narrator[阿尔玛] :color[#fff] <p>你……怎么哭了……</p>
+
+:sprites[SuperShorty/0/|Alma/3/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW……</p>
+
+:sprites[SuperShorty/0/|Alma/2/] :remote[] :narrator[阿尔玛] :color[#fff] <p>IDW！对，是IDW，你这次行动的搭档！</p>
+
+:sprites[SuperShorty/0/|Alma/2/] :remote[] :narrator[阿尔玛] :color[#fff] <p>你想起来了吗？你之前可是特别讨厌她呢……</p>
+
+:sprites[SuperShorty/0/|Alma/2/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW……</p>
+
+:sprites[SuperShorty/0/|Alma/2/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>是她推迟了地球计算机的灭世计划！</p>
+
+:sprites[SuperShorty/0/|Alma/2/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>不能再拖沓了，我们的行动必须重新继续！</p>
+
+:sprites[SuperShorty/0/|Alma/2/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>阿尔玛，你没有回收到伊莱莎吗！</p>
+
+:sprites[Alma/2/] :remote[] :narrator[阿尔玛] :color[#fff] <p>伊莱莎？铁血的主脑？</p>
+
+:sprites[Alma/2/] :remote[] :narrator[阿尔玛] :color[#fff] <p>没有……我没有找到她。</p>
+
+:sprites[Alma/2/] :remote[] :narrator[阿尔玛] :color[#fff] <p>我在你们行动的当晚，就被白骑士以涉嫌信息犯罪的名义逮捕了……</p>
+
+:sprites[Alma/2/] :remote[] :narrator[阿尔玛] :color[#fff] <p>我不知道她们是怎么发现的，那天我刚在外面喝了点酒回来，就发现她们封锁了我的安全屋。</p>
+
+:sprites[Alma/2/] :remote[] :narrator[阿尔玛] :color[#fff] <p>然后这三年来，我就一直被软禁在这里，做些可有可无的工作。</p>
+
+:sprites[Dana/0/|Alma/2/] :remote[] :narrator[达娜] :color[#fff] <p>这个问题，直接问建筑师就好了吧。</p>
+
+:sprites[Dana/2/] :remote[] :narrator[达娜] :color[#fff] <p>建筑师……咦？建筑师哪儿去了？几分钟前还在这里的。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>建筑师……那家伙——</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>算了，现在不是在意她的时候……</p>
+
+:sprites[Dana/0/|SuperShorty/0/] :remote[] :narrator[达娜] :color[#fff] <p>先不用管她啦，重要的是你的记忆恢复了吗？</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>完全恢复了……</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>我会完完整整地告诉你们，但是我们必须找到伊莱莎！</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>简单地说，找到它，然后阿尔玛去修改她的命令优先级，然后放回地球计算机里。</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>然后，这场沙雨就会结束。</p>
+
+:sprites[Alma/3/] :remote[] :narrator[阿尔玛] :color[#fff] <p>原来如此！</p>
+
+:sprites[Alma/3/] :remote[] :narrator[阿尔玛] :color[#fff] <p>我明白了，这三年我一直在研究铁血的心智结构，它们的规格应该相差不大。</p>
+
+:sprites[Alma/3/] :remote[] :narrator[阿尔玛] :color[#fff] <p>但是建筑师不在这里，我们该怎么知道伊莱莎现在在哪儿……</p>
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>还有个办法，我打电话给一个朋友——虽然她一直说我不是她的朋友。</p>
+
+:sprites[Dana/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>杰里科……</p>
+
+:sprites[Dana/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>杰里科说她们在捕获主脑，就是现在！</p>
+
+:sprites[Dana/2/] :remote[] :narrator[达娜] :color[#fff] <p>希望她现在已经成功了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……达娜拿起了电话。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[Dana/0/] :remote[] :narrator[达娜] :color[#fff] <p>……喂，呼叫杰里科，你还好吗？</p>
+
+:sprites[Dana/2/] :remote[] :narrator[达娜] :color[#fff] <p>喂？喂？没人接吗……</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>发生了什么……</p>
+
+:sprites[Dana/2/] :remote[] :narrator[达娜] :color[#fff] <p>杰里科？喂！</p>
+
+:sprites[Dana/2/] :remote[] :narrator[达娜] :color[#fff] <p>该死，快接电话啊！</p>
+
+:audio[] /audio/bgm/m_va_showtime.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……滴。</p>
+
+:sprites[Jericho/0/通讯框] :remote[Jericho/0] :narrator[杰里科] :color[#fff] <p><span style="color: #00CCFF">喂……</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[达娜] :color[#fff] <p>太好了，杰里科，你没事吧，我刚才还以为……</p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[杰里科] :color[#fff] <p><span style="color: #00CCFF">我的事情有点严重……不过你要说什么？</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[达娜] :color[#fff] <p>我知道你这次的任务，所以我直接问了。</p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[达娜] :color[#fff] <p>你们抓到伊莱莎了吗？</p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[杰里科] :color[#fff] <p><span style="color: #00CCFF">我……我不知道该怎么描述这个经过……</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[杰里科] :color[#fff] <p><span style="color: #00CCFF">总之伊莱莎在我这里……你们可以过来吗？</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[达娜] :color[#fff] <p>当然可以，不过我们还在白骑士基地里……</p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[达娜] :color[#fff] <p>你知道吗？你的工作地点出了点问题。</p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[杰里科] :color[#fff] <p><span style="color: #00CCFF">我知道……</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[杰里科] :color[#fff] <p><span style="color: #00CCFF">整个城市现在都一团乱，我自己也是……</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[达娜] :color[#fff] <p>那你能过来吗？</p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[杰里科] :color[#fff] <p><span style="color: #00CCFF">不能，你能来救我吗？</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[达娜] :color[#fff] <p>能，不过之后你得和我们一起拯救世界，有什么问题吗？</p>
+
+:sprites[Jericho/0/通讯框] :remote[Jericho/0] :narrator[杰里科] :color[#fff] <p><span style="color: #00CCFF">拯救世界？</span></p>
+
+:sprites[Jericho/0/通讯框] :remote[Jericho/0] :narrator[杰里科] :color[#fff] <p><span style="color: #00CCFF">这可是每个白骑士的梦想呢。</span></p>
+
+:classes[blank] :sprites[Jericho/0/通讯框] :remote[Jericho/0] :narrator[杰里科] :color[#fff] <p><span style="color: #00CCFF">快来吧，我也有一大堆故事要说给你们听呢。</span></p>

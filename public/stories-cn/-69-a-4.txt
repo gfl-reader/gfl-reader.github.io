@@ -1,0 +1,720 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tarot_Garren\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-tarot_garren/NPC-Tarot_Garren.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"ElisaTarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/elisatarot/Pic_ElisaTarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-1/Scarecrow.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-12/伊莱莎无武器.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"ScarecrowTarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/scarecrowtarot/Pic_ScarecrowTarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tarot_Blade\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-tarot_blade/NPC-Tarot_Blade.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1851NTarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m1851ntarot/Pic_M1851NTarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/m1851ntarot/Pic_M1851NTarot_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/m1851ntarot/Pic_M1851NTarot_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RexZero1Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/rexzero1tarot/Pic_RexZero1Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/rexzero1tarot/Pic_RexZero1Tarot_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"P50Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/p50tarot/Pic_P50Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/p50tarot/Pic_P50Tarot_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ro635tarot/Pic_RO635Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15tarot/pic_AR15Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IITarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4 sopmod iitarot/pic_M4 SOPMOD IITarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_TearCard.m4a\", \"/images/background/2022winter_nitrogenteam.png\", \"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_2022Saros_SCARL1.m4a\", \"/audio/se/AVG_Scene_Transfer.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_Bullet_Hit_Wall.m4a\", \"/audio/bgm/BGM_23SF_zonghe_1.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/images/background/202406_tarotworld.png\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_TurnOverCard.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_MAP13_1_BGM.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/bgm/GF_EV6_90w_pt2.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/BGM_AuguriesofInnocence.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_AuguriesofInnocence.m4a
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202406_tarotworld.png
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“塔罗天堂”，某处。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白发的少女独自走在荒野，一张单薄的牌卡左右围绕着，喋喋不休。</p>
+
+:classes[!fade-in] :sprites[NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>伊莱莎小姐，我刚刚为您介绍的规则，您还有什么不清楚的吗？</p>
+
+:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>……</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>您有任何问题都可以问我哦，我是您的专属精灵，绝对忠诚可信！</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>……</p>
+
+:sprites[NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>伊莱莎小姐……您就说一句话吧，哪怕只有一个字也行啊……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伊莱莎停下了脚步，她望向面前错综复杂、延伸至天际的岔路，说出了她在这个世界的第一句话。</p>
+
+:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>M4在哪？</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>喔，原来伊莱莎小姐的心愿就是找到M4吗？那么您只要——</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[NPC-Tarot_Garren/0/position,shake] :remote[] :narrator[星币精灵] :color[#fff] <p>呃——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202406_tarotworld.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>星币精灵从天旋地转中回过神来，才意识到自己被伊莱莎的力量束缚。</p>
+
+:classes[!fade-in] :sprites[NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>伊、伊莱莎小姐？</p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——伊莱莎没有给它反应的机会就将它狠狠砸在了地上。</p>
+
+:sprites[NPC-Tarot_Garren/0/position,shake] :remote[] :narrator[星币精灵] :color[#fff] <p>呃啊！</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>在我的耐心消耗光之前，你最好把我想知道的全部说出来。</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>我、我会的！</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>M4在哪？</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>我真的不知道！我拿我今年全部的业绩来发誓！</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>但凡我骗您，我今年业绩清零！</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>我怎么才能找到M4？她跟我一起进入的这里。</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>你们从同一个入口进入，可能被传送到了这个世界不同的地方。</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>这个世界正在不断坍陷缩小，只要您坚持到最后或者达到获得神眷的条件，就一定能见到她的。</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>神眷……你之前说，收集到所有的塔罗牌卡，就可以获得神眷，得到一个实现心愿的机会。</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>没有错！这是个公平合理的世界，努力，就可以改变命运！</p>
+
+:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_TurnOverCard.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伊莱莎看向自己掌心的牌卡，冷冷地笑了下。</p>
+
+:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>我猜，收集牌卡的方式是没有限制的。</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>这个嘛……就请按照您自己的意愿来了……</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>即便我杀光这里的所有人也没关系？</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>当然，伊莱莎小姐，神只在意结果，并不在意过程。</p>
+
+:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伊莱莎收敛了笑容，她若有所思地盯着星币精灵。</p>
+
+:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>让我猜猜，神的最终目的也和M4有关。</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>伊莱莎小姐，这个……</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>在我杀光这个世界前，M4都是安全的，对吗？</p>
+
+:sprites[NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是绝对不能回答的禁区，但在伊莱莎的凝视下，星币精灵不敢拒绝。</p>
+
+:sprites[NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>是、是的……</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>现在，跟我讲讲这个世界的战斗吧，再敢像之前一样兜圈子我就先杀了你。</p>
+
+:sprites[NPC-Tarot_Garren/0/position,shake] :remote[] :narrator[星币精灵] :color[#fff] <p>我一定知无不言！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_MAP13_1_BGM.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——少女在众人面前腾空而起！</p>
+
+:se[] /audio/se/Rope.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>如同被一只无形的手捏住喉咙提起来，她面色惨白，竭力嘶吼着，却说不出一个字。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>众人惊恐后退，刀具和权杖胡乱地碰撞，咯咯作响。</p>
+
+:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>永别了。</p>
+
+:se[] /audio/se/AVG_TearCard.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘶啦——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着伊莱莎的手指在空中轻轻一划，牌卡被干净利落地切开，四散开去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>鲜血如雨般飘洒下来，沐浴着这片诡异的天地。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[宝剑八] :color[#fff] <p><span style="font-size: 1.0em">啊啊啊啊啊——！！</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[圣杯四] :color[#fff] <p><span style="font-size: 1.0em">不要！</span></p>
+
+:sprites[/0/] :remote[] :narrator[圣杯四] :color[#fff] <p><span style="font-size: 1.0em">不要杀我——！</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>望着两个先后逃跑的背影，伊莱莎面无表情地伸出手，转动掌心。</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔嚓。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两张牌卡的碎片纷飞，颓然落地。</p>
+
+:sprites[/0/] :remote[] :narrator[权杖六] :color[#fff] <p>呜呜呜……</p>
+
+:sprites[/0/] :remote[] :narrator[权杖六] :color[#fff] <p>对、对不起！我和她们不是一伙的！我是被胁迫的！</p>
+
+:sprites[/0/] :remote[] :narrator[权杖六] :color[#fff] <p>求求你放过我……</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰。</p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Wall.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一枚子弹精确地洞穿牌卡。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伊莱莎伸了伸手，隐隐感到某种微妙的变化——她的武器，回来了？</p>
+
+:sprites[NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>嘻嘻……不愧是“倒吊人”小姐呢！我从一开始就很看好你哦！</p>
+
+:se[] /audio/se/AVG_TurnOverCard.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰唰——一张大阿尔卡纳“死神”牌和数张小阿尔卡纳牌先后飞入伊莱莎的掌心。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伊莱莎眯了眯眼，仔细端详着自己的右手，能量在表层之下不可思议地流动着。</p>
+
+:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>每夺走一张牌卡，能力就会得到提升。</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>弱者的所有能量将奉献给征服她的“强者”——这可是“塔罗天堂”崇高的法则之一！</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>至于拥有不同能力的大阿尔卡纳身份牌嘛，是为了给游戏增加一点小小的趣味和意外啦……</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>我现在可以使用“死神”的能力了吗？</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>您现在拥有两张大阿尔卡纳牌，只可以使用其中一张的能力。</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>那另一张对我有什么意义？</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>您可以把“死神”牌赠予其他玩家。</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>就像上一任“死神”和她的同伙一样，多一个助手，活下去的概率会更大呢……</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>……</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>哎呀，对您来说的话——</p>
+
+:sprites[ElisaTarot/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>只要链接还存在，就能召唤到同伴哦~！</p>
+
+:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>使用“倒吊人”的能力吗？我知道了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>屏息凝神间，她的身体轻盈地腾空，脚尖离地……</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呼啦——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>风暴的中心，一顶弧形屏障发出微弱的白光，将屏障内的身影衬托得愈加黑暗。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_nitrogenteam.png
+
+:audio[] /audio/bgm/GF_EV6_90w_pt1.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>屏障消失了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伊莱莎的身边悄然多出了一个高挑的黑色身影。</p>
+
+:sprites[NPC-Tarot_Garren/0/position] :remote[] :narrator[星币精灵] :color[#fff] <p>哇哦，出来了个很有杀气的家伙。</p>
+
+:sprites[BOSS-1/0/position,gradientshow] :remote[] :narrator[稻草人] :color[#fff] <p>……主脑。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>稻草人单膝跪下，谦卑的目光凝视伊莱莎的足尖。</p>
+
+:sprites[BOSS-12/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>怎么是你？</p>
+
+:sprites[BOSS-12/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>我要的明明是最强的那个。</p>
+
+:sprites[BOSS-1/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>我就是。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伊莱莎疑惑地抬起稻草人的头，冰冷陌生的眼神是她从未见过的。</p>
+
+:sprites[BOSS-12/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>……我好像明白了。</p>
+
+:sprites[BOSS-1/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>请对我下达指令。</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伊莱莎单手置于稻草人的头顶，海量信息在不知不觉间汇入稻草人的心智。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>良久，终于平息。</p>
+
+:sprites[BOSS-12/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>明白了吗？</p>
+
+:sprites[BOSS-1/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>是，主脑。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>稻草人依然没有抬头。</p>
+
+:se[] /audio/se/AVG_TurnOverCard.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伊莱莎抽出“死神”牌，按在稻草人的额头上。</p>
+
+:sprites[BOSS-12/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>别让我失望。</p>
+
+:se[] /audio/se/.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>霎时，耀眼的光芒从牌面中凝聚起来，闪烁于稻草人的眉心。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202406_tarotworld.png
+
+:se[] /audio/se/AVG_tinnitus_0.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一记针扎般的刺痛后，“死神”牌又恢复了原貌，落入稻草人手中。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>稻草人缓缓站起，后退半步，微微鞠躬。</p>
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>如您所愿，主脑……</p>
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>我将为铁血而战，清除杂碎——不计一切代价。</p>
+
+:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>为了铁血，为了实现父亲的心愿。</p>
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>……是。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>稻草人淡然转身，却在迈出步伐的时候犹豫了一瞬。</p>
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>您一个人行动，没问题吗？</p>
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>在我这边的记忆中，您——</p>
+
+:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>我没有问题。</p>
+
+:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>我们分头行动，效率才能达到最大化。</p>
+
+:sprites[ElisaTarot/0/position] :remote[] :narrator[伊莱莎] :color[#fff] <p>记住，找到M4，把M4以外的目标全部抹除。</p>
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>是。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着两个犹如黑色死神的少女分头离开，星币精灵狂喜的笑声简直快要抑制不住。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202406_tarotworld.png
+
+:classes[fade-in !blank] :sprites[NPC-Tarot_Blade/0/position] :remote[] :narrator[宝剑精灵] :color[#fff] <p>……都说了，规则就是这样。</p>
+
+:classes[fade-in !blank] :sprites[NPC-Tarot_Blade/0/position] :remote[] :narrator[宝剑精灵] :color[#fff] <p>只有拿到更多的塔罗牌，你们才会变强，才有可能获得神眷。</p>
+
+:classes[!fade-in] :sprites[M1851NTarot/0/position|NPC-Tarot_Blade/0/position] :remote[] :narrator[女皇] :color[#fff] <p>嗯，你已经讲了很多遍了，我们充分明白规则的意思。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[M1851NTarot/0/position|NPC-Tarot_Blade/0/position,shake] :remote[] :narrator[宝剑精灵] :color[#fff] <p>那你们还在干什么？在这玩露营郊游吗？！</p>
+
+:sprites[RexZero1Tarot/0/position|NPC-Tarot_Blade/0/position] :remote[] :narrator[隐士] :color[#fff] <p>你为什么在生气？我们做错了什么吗……</p>
+
+:sprites[RexZero1Tarot/0/position|NPC-Tarot_Blade/0/position,shake] :remote[] :narrator[宝剑精灵] :color[#fff] <p>你们！知不知道其他参与者已经集齐了多少塔罗牌？</p>
+
+:sprites[NPC-Tarot_Blade/0/position] :remote[] :narrator[宝剑精灵] :color[#fff] <p>要是你们继续这样优哉游哉，根本不可能获得神的眷顾！</p>
+
+:sprites[M1851NTarot/0/position] :remote[] :narrator[女皇] :color[#fff] <p>没关系，只要我们大家还在一起就好。</p>
+
+:sprites[/0/] :remote[] :narrator[圣杯二] :color[#fff] <p>我们才不在乎输赢，开心才最重要！</p>
+
+:sprites[/0/] :remote[] :narrator[星币三] :color[#fff] <p>没有错！</p>
+
+:sprites[NPC-Tarot_Blade/0/position] :remote[] :narrator[宝剑精灵] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几名少女蹦蹦跳跳地从愤怒到颤抖的宝剑精灵面前经过。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>银铃般的笑声传入它的耳中却变成了同僚的尖酸刻薄的嘲笑声……</p>
+
+:sprites[NPC-Tarot_Blade/0/position] :remote[] :narrator[宝剑精灵] :color[#fff] <p>你们真的以为彼此的友情牢不可破吗？</p>
+
+:sprites[M1851NTarot/0/position|NPC-Tarot_Blade/0/position] :remote[] :narrator[女皇] :color[#fff] <p>你在说什么吗？</p>
+
+:sprites[NPC-Tarot_Blade/0/position] :remote[] :narrator[宝剑精灵] :color[#fff] <p>让我来看看吧，你们之间的感情究竟有多坚固……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>宝剑精灵的身影倏忽之间消失了，紧接着——</p>
+
+:audio[] /audio/bgm/GF_EV6_90w_pt2.m4a
+
+:se[] /audio/se/AVG_door_storehouse.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆隆——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>隆隆巨响持续自地下深处传来，伴随着强烈的震感，天地摇晃……</p>
+
+:sprites[M1851NTarot/0/position,shake] :remote[] :narrator[女皇] :color[#fff] <p>发生了什么？！宝剑精灵！</p>
+
+:sprites[RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>它不见了……它不会有事吧？</p>
+
+:sprites[/0/] :remote[] :narrator[圣杯二] :color[#fff] <p>地面在开裂！啊——</p>
+
+:sprites[/0/] :remote[] :narrator[星币三] :color[#fff] <p>跑啊！快跑！！！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[宝剑六] :color[#fff] <p>呃啊啊啊啊啊——</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[权杖一] :color[#fff] <p>不要啊啊啊——！！！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>浮游枪肆意旋转，无情地用子弹洗礼着眼前的一切。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尖叫声凝固在空中，倏然断裂，成为绝望的回响。</p>
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>死神的影子悄然落地，踩在一堆碎片的上方。</p>
+
+:sprites[/0/] :remote[] :narrator[星币九] :color[#fff] <p>……呃啊！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>残躯的痛感将可怜的蝼蚁从昏迷中激醒，近乎哀求地看向死神。</p>
+
+:sprites[/0/] :remote[] :narrator[星币九] :color[#fff] <p>求、求求你……放过我……</p>
+
+:sprites[/0/] :remote[] :narrator[星币九] :color[#fff] <p>我还有未完成的心愿……我要寻找……失散的主人……</p>
+
+:sprites[/0/] :remote[] :narrator[星币九] :color[#fff] <p>求求你……</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>稻草人干脆利落地撕碎了她最后的生息。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>最后一丝残留的气息消失了。</p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>四周凝聚着静止的风，只有无声的水流从各种残破的孔洞中汨汨涌出。</p>
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>这里，只剩最后一点残渣了呢……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>稻草人慢慢回头，冰冷的目光将身后气喘吁吁的两人冻住。</p>
+
+:sprites[M1851NTarot/1/position] :remote[] :narrator[女皇] :color[#fff] <p>不、不要过来……</p>
+
+:sprites[RexZero1Tarot/1/position] :remote[] :narrator[隐士] :color[#fff] <p>我保护你！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>稻草人唤来浮游炮，瞄准激光已经照射在了两个瑟瑟发抖的身影——</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>……</p>
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>跑了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只一眨眼间，两人的身影就在原地消失了。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>稻草人没有留恋，朝着其他人逃跑的方向追去。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扑通。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>确认黑影远去后，一个娇小的身影从高高叠起的插画图形中跳了下来。</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[!fade-in] :sprites[P50Tarot/0/position] :remote[] :narrator[月亮] :color[#fff] <p>……她走了。</p>
+
+:sprites[M1851NTarot/0/position] :remote[] :narrator[女皇] :color[#fff] <p>谢谢你！</p>
+
+:sprites[RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>你救了我们，你是……</p>
+
+:sprites[P50Tarot/0/position] :remote[] :narrator[月亮] :color[#fff] <p>我是月亮，我拥有暂时隐身的能力。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>月亮的枪口仍然没有放下。</p>
+
+:sprites[P50Tarot/0/position] :remote[] :narrator[月亮] :color[#fff] <p>说出你们的能力，否则我们无法互相信任。</p>
+
+:sprites[P50Tarot/0/position|RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>再次感谢你的帮助，我是隐士，我可以看见一定范围内的塔罗牌动向。</p>
+
+:sprites[P50Tarot/0/position|RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>比如……我能看见“死神”仍在附近徘徊……</p>
+
+:sprites[P50Tarot/0/position|M1851NTarot/0/position] :remote[] :narrator[女皇] :color[#fff] <p>我的塔罗牌是女皇，在某种情况下，我也还不清楚是什么样的情况……</p>
+
+:sprites[P50Tarot/0/position|M1851NTarot/0/position] :remote[] :narrator[女皇] :color[#fff] <p>我可以召唤其他拥有大阿尔卡纳牌的人来到我的身边。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[P50Tarot/0/position] :remote[] :narrator[月亮] :color[#fff] <p>感谢你们的坦诚。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>月亮放下了枪。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰、砰、砰……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>远处的枪响如礼炮，一发又一发轰鸣着。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>视野的尽头，迷雾的深处，一个纤细高挑的黑色身影如幽灵般飘然而出。</p>
+
+:classes[!fade-in] :sprites[RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>为什么……她还不肯离开这里……</p>
+
+:classes[!fade-in] :sprites[RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>已经屠杀了这么多人……</p>
+
+:sprites[P50Tarot/0/position|RexZero1Tarot/0/position] :remote[] :narrator[月亮] :color[#fff] <p>我们都被困在这里了。</p>
+
+:sprites[P50Tarot/0/position|RexZero1Tarot/0/position] :remote[] :narrator[月亮] :color[#fff] <p>因为突然的地形塌陷，这里的面积急剧缩小。</p>
+
+:sprites[P50Tarot/0/position|M1851NTarot/0/position] :remote[] :narrator[女皇] :color[#fff] <p>地形塌陷……是宝剑精灵干的……</p>
+
+:sprites[P50Tarot/0/position|RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>它为什么要这么做？！</p>
+
+:sprites[P50Tarot/0/position] :remote[] :narrator[月亮] :color[#fff] <p>现在的局面就是它想要的。</p>
+
+:sprites[P50Tarot/0/position] :remote[] :narrator[月亮] :color[#fff] <p>让我们自相残杀。</p>
+
+:sprites[M1851NTarot/0/position] :remote[] :narrator[女皇] :color[#fff] <p>……</p>
+
+:sprites[RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>我不明白……我们的朋友全都死了……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>隐士颓然坐在地上。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——嘭——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>什么东西飞了过来，月亮小心地翻过来查看——</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Scene_Transfer.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>是一个少女的残片。</p>
+
+:audio[] /audio/bgm/GF_EV4_Map2.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202406_tarotworld.png
+
+:classes[fade-in !blank] :sprites[P50Tarot/0/position] :remote[] :narrator[月亮] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[RexZero1Tarot/0/position,shake] :remote[] :narrator[隐士] :color[#fff] <p>啊啊啊啊！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>虫子……都聚在这里呢。</p>
+
+:sprites[M1851NTarot/0/position] :remote[] :narrator[女皇] :color[#fff] <p>糟了！快找掩体躲起来！！！</p>
+
+:sprites[M1851NTarot/0/position] :remote[] :narrator[女皇] :color[#fff] <p>所有人——快点！！！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>稻草人轰开准备发动隐身的月亮。</p>
+
+:sprites[RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>月亮！</p>
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>无用的挣扎。</p>
+
+:sprites[RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>……！</p>
+
+:sprites[RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>可恶！！！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哒哒哒——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在激烈的火力面前，“隐士”的配枪娇弱得如同玩具。</p>
+
+:sprites[M1851NTarot/0/position] :remote[] :narrator[女皇] :color[#fff] <p>我们不是她的对手！</p>
+
+:sprites[P50Tarot/2/position] :remote[] :narrator[月亮] :color[#fff] <p>女皇，发动你的技能！</p>
+
+:sprites[M1851NTarot/0/position] :remote[] :narrator[女皇] :color[#fff] <p>还没有达成条件！</p>
+
+:sprites[RexZero1Tarot/0/position] :remote[] :narrator[隐士] :color[#fff] <p>你快跑！我拖住她！</p>
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>徒劳的挣扎。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>稻草人挥了挥手，浮游枪即刻对几人展开了狂轰滥炸……</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一阵天旋地转将女皇裹入黑暗。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>四周，安静得可怕。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她被揪心与不安的感觉所吞没。</p>
+
+:se[] /audio/se/AVG_NightVision_Start.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>此时，怀中却有什么东西忽然开始炽热地发光。</p>
+
+:sprites[M1851NTarot/2/position,shake] :remote[] :narrator[女皇] :color[#fff] <p>终于……终于有反应了！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>悲愤的感情如洪流般，令女皇全身震颤……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她忍住咬碎牙齿的冲动，默默闭上双眼。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202406_tarotworld.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>……嗯？</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>幽暗的画布中，一点耀眼的白光一闪而过。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>哼，找到你了——</p>
+
+:sprites[ScarecrowTarot/0/position,shake] :remote[] :narrator[稻草人] :color[#fff] <p>……？！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>浮游枪开火的瞬间，白色弧光笼罩了一个跪坐于冰冷地板上的娇小身影。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的眼角泛着泪光，虔诚地看向虚空，仿佛在祈求着什么……</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>又一轮火力愤怒地倾泻而出，却被温柔的白色屏障所化解。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">女皇的【祝福】——开启确认。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>屏障不断蔓延、扩散……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在一阵刺目的光辉后，三个少女轮廓才清晰地浮现出来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202406_tarotworld.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_23SF_zonghe_1.m4a
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>戒备。</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>……</p>
+
+:sprites[M4 SOPMOD IITarot/0/position,shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">我们这是到了哪里啊？！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP2倏忽瞪大双眼，将不远处漂浮的黑影连同四周惨败的战场尽数纳入眼底。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——轰隆——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不等AR小队搞清现状，稻草人毫不迟疑地瞄准了她们。</p>
+
+:sprites[ScarecrowTarot/0/position] :remote[] :narrator[稻草人] :color[#fff] <p>格里芬的渣滓们，没想到在这里也能见面。</p>
+
+:sprites[M4 SOPMOD IITarot/0/position] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>卑鄙！居然偷袭我们！</p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>汇报情况。</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[AR15] :color[#fff] <p>我没事。</p>
+
+:sprites[M4 SOPMOD IITarot/0/position] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>我也好得很！</p>
+
+:se[] /audio/se/AVG_2022Saros_SCARL1.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>硝烟散去，AR小队已经完成了战备。</p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>AR小队全体注意！</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>消灭目标——稻草人！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -1,0 +1,196 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/ar15mod/AR15Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ar15mod/AR15Mod_无奈.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ar15mod/AR15Mod_伤心.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/an94/AN94_sad.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/an94/AN94_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/an94/pic_AN94.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/an94/AN94_surprise.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/an94/pic_AN94_D.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/an94/AN94_laugh.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Mercurows\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-mercurows/NPC-Mercurows.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Alarm.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/BGM_Frontline.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/Select.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-sewer.png\", \"/audio/bgm/BGM_Sad.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/cg4n.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:se[] /audio/se/Alarm.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:sprites[AR15Mod/5/] :remote[] :narrator[AR15] :color[#fff] <p>敌人的数量太多了！</p>
+
+:sprites[AN94/4/|AR15Mod/5/] :remote[] :narrator[AN94] :color[#fff] <p>数据计算中……</p>
+
+:sprites[AN94/4/|AR15Mod/5/] :remote[] :narrator[AN94] :color[#fff] <p>胜率在百分之一以下，概率接近于零。</p>
+
+:sprites[AN94/4/|AR15Mod/5/] :remote[] :narrator[AR15] :color[#fff] <p>他们缠得太紧了，想走也没法抽身，先干掉这一波吧！</p>
+
+:sprites[AN94/4/|AR15Mod/5/] :remote[] :narrator[AN94] :color[#fff] <p>这个数量，两个人合起来也不可能对抗。你先离开，我帮你争取时间。</p>
+
+:sprites[AN94/4/|AR15Mod/5/] :remote[] :narrator[AR15] :color[#fff] <p>哪有我先走的道理，就算是临时的我们也是搭档，要走一起走！</p>
+
+:sprites[AN94/2/|AR15Mod/5/] :remote[] :narrator[AN94] :color[#fff] <p>对方的电子战很厉害，如果一起走很可能我们一起被咬上！</p>
+
+:sprites[AN94/2/|AR15Mod/5/] :remote[] :narrator[AN94] :color[#fff] <p>你没有齐纳信号，它们侦测不到你！我会掩护你离开，然后你得马上把这里的情况报告给安洁！</p>
+
+:sprites[AN94/2/|AR15Mod/5/] :remote[] :narrator[AR15] :color[#fff] <p>别说什么掩护的事了，分开逃跑吧！</p>
+
+:sprites[AN94/2/|AR15Mod/5/] :remote[] :narrator[AR15] :color[#fff] <p>这里的路线很复杂，它们总不至于所有线路都堵住了。</p>
+
+:sprites[AN94/4/|AR15Mod/5/] :remote[] :narrator[AN94] :color[#fff] <p>如果出现紧急情况，要我掩护你全身而退，这是AK12跟我说的。</p>
+
+:sprites[AN94/4/|AR15Mod/5/] :remote[] :narrator[AR15] :color[#fff] <p>这个时候还要提AK12吗！</p>
+
+:sprites[AN94/2/|AR15Mod/5/] :remote[] :narrator[AN94] :color[#fff] <p>我可以通过云图备份，但是你不可以！</p>
+
+:sprites[AN94/2/|AR15Mod/5/] :remote[] :narrator[AN94] :color[#fff] <p>我不是准备坐以待毙，只要给你争取足够的时间，我就会马上想办法脱身的！</p>
+
+:sprites[AN94/2/|AR15Mod/5/] :remote[] :narrator[AN94] :color[#fff] <p>所以，赶快！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[AN94/2/|AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p>啧……我会回来找你的，不要就这么完蛋了，AN94！</p>
+
+:sprites[AN94/2/] :remote[] :narrator[] :color[#fff] <p>说完，AR15转头逃进了某条小道。</p>
+
+:sprites[AN94/2/] :remote[] :narrator[] :color[#fff] <p>面对着似乎没有尽头的白色怪物，AN94没有犹豫，而是再次扣动了扳机。</p>
+
+:sprites[AN94/2/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>就这么抛弃队友了么？</p>
+
+:sprites[AN94/2/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>没用的、没用的！</p>
+
+:sprites[AN94/2/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>“那些充斥其中的不和谐的事物， 把它撑破，使它脱底。”</p>
+
+:sprites[AN94/2/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>你们不可能逃过，终究会变成散落在地上的零件。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[AN94/0/|NPC-Mercurows/0/] :remote[] :narrator[AN94] :color[#fff] <p>不。</p>
+
+:classes[blank] :sprites[AN94/0/|NPC-Mercurows/0/] :remote[] :narrator[AN94] :color[#fff] <p>我会圆满地……完成任务，回到她身边去。</p>
+
+:classes[blank] :sprites[AN94/0/|NPC-Mercurows/0/] :remote[] :narrator[AN94] :color[#fff] <p>所以，绝对要……带着这份记忆……离开这里！</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[fade-in blank !blank] :sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p>紧追不放……这群讨厌的东西！</p>
+
+:classes[fade-in blank !blank] :sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p><span style="color: #A9A9A9">冷静，AR15……提取出云图里记录的地图。</span></p>
+
+:classes[fade-in blank !blank] :sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p><span style="color: #A9A9A9">在哪里……</span></p>
+
+:classes[fade-in blank !blank] :sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p><span style="color: #A9A9A9">最优的路线在哪里……在弹药消耗过大之前，一定要计算出来！</span></p>
+
+:classes[fade-in blank !blank] :sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p>只要再给我几分钟，不，两分钟就可以……</p>
+
+:background[] :classes[!night] /images/background/cg4n.png
+
+:audio[] /audio/bgm/BGM_Sad.m4a
+
+:classes[fade-in] :sprites[NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>辛苦了。撑了这么久，AR15应该已经跑得很远了吧？</p>
+
+:classes[fade-in] :sprites[NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>在开启新的追逐战之前，这里的战斗该结束了。</p>
+
+:classes[!fade-in] :sprites[AN94/4/|NPC-Mercurows/0/] :remote[] :narrator[AN94] :color[#fff] <p>哈……哈……</p>
+
+:sprites[AN94/4/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>已经机体过热到不得不用换气法散热，你已经做得足够了。</p>
+
+:sprites[AN94/4/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>像个破烂人偶一样乖乖躺下不好吗？</p>
+
+:sprites[AN94/4/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>“今晚的宇宙具有遗忘的浩渺，和狂热的精确”。摆脱自己的躯体，在这里安睡吧。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[AN94/4/|NPC-Mercurows/0/] :remote[] :narrator[AN94] :color[#fff] <p>……</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[AN94/4/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>唔……！</p>
+
+:sprites[AN94/4/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>真是好险……差点就被击中了呢。</p>
+
+:sprites[AN94/4/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>真不愧是精英人形！即使这种状态下还不放弃抵抗。</p>
+
+:sprites[AN94/5/|NPC-Mercurows/0/] :remote[] :narrator[AN94] :color[#fff] <p>那是……当然的……哈……</p>
+
+:sprites[AN94/5/|NPC-Mercurows/0/] :remote[] :narrator[AN94] :color[#fff] <p>只要我……还能运作，我就不会……放弃。</p>
+
+:sprites[AN94/5/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>即使面临这种状况也能说出这样的话？我倒是有点可怜你了。</p>
+
+:sprites[AN94/5/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>支撑你的难道是像人类一样的心吗？不，绝不。你所拥有的只是无机物制作的容器。</p>
+
+:sprites[AN94/5/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>……算了，被包围的羔羊的结局，我没有兴趣再看下去了。</p>
+
+:sprites[AN94/5/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>成为猛兽口中的祭品吧——“你将化为火焰，化为主显现光辉的衬托”！</p>
+
+:sprites[AN94/5/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>为此感到荣幸……然后，变成废品就好。</p>
+
+:sprites[AN94/5/] :remote[] :narrator[] :color[#fff] <p>墨丘萝丝转过身去准备离开。</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p><span style="color: #A9A9A9">怎么办……突破点在哪里……</span></p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p><span style="color: #A9A9A9">四周都是强力的战斗单位……能用弹跳躲避吗？</span></p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p><span style="color: #A9A9A9">计算……不行，机体过热需要冷却……</span></p>
+
+:sprites[AN94/0/] :remote[] :narrator[] :color[#fff] <p>白色的敌人们向着身处包围中心的AN94举起枪。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[] :color[#fff] <p>整齐划一的金属碰撞声中，AN94重新端好枪——</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[AN94/0/|NPC-Mercurows/0/] :remote[] :narrator[墨丘萝丝] :color[#fff] <p>嗯？</p>
+
+:sprites[AN94/1/] :remote[] :narrator[AN94] :color[#fff] <p>唔……！！</p>
+
+:sprites[AN94/1/] :remote[] :narrator[AN94] :color[#fff] <p>爆炸物？从天花板上……怎么回事？</p>
+
+:sprites[AN94/1/] :remote[] :narrator[AN94] :color[#fff] <p>等等，这个信号……</p>
+
+:audio[] /audio/bgm/BGM_Frontline.m4a
+
+:sprites[AN94/1/] :remote[] :narrator[AR15] :color[#fff] <p>AN94，听得到我的声音吗？</p>
+
+:sprites[AN94/1/] :remote[] :narrator[AN94] :color[#fff] <p>听得到，你为什么会在上面？</p>
+
+:sprites[AN94/1/] :remote[] :narrator[AR15] :color[#fff] <p>那种事待会儿再说，往上跳！</p>
+
+:sprites[AN94/1/] :remote[] :narrator[AR15] :color[#fff] <p>我会掩护你，想办法到这边来！</p>
+
+:sprites[AN94/1/] :remote[] :narrator[AN94] :color[#fff] <p>收到！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！轰！轰！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>延绵的爆炸声中，AN94安全地到达了AR15身边，AR15用力将她拉进了在天花板上的通风口。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[AR15Mod/0/] :remote[] :narrator[AR15] :color[#fff] <p>没想到有密道会通往这个基地的上方，我把所有用来炸节点的炸药都用上了……</p>
+
+:classes[fade-in !blank] :sprites[AR15Mod/0/] :remote[] :narrator[AR15] :color[#fff] <p>在有粉尘存在的空间里引发高热，即使这些家伙不会被炸碎，也能让精密的隔热系统失去作用……这样这批家伙就没法行动了。</p>
+
+:classes[!fade-in] :sprites[AN94/4/|AR15Mod/0/] :remote[] :narrator[AN94] :color[#fff] <p>可是这样我们就没法完成任务了……</p>
+
+:sprites[AN94/4/|AR15Mod/0/] :remote[] :narrator[AR15] :color[#fff] <p>炸弹这种东西一会再取就是了。</p>
+
+:sprites[AN94/4/|AR15Mod/0/] :remote[] :narrator[AR15] :color[#fff] <p>只要我们能离开这里，还有的是机会完成这个任务。</p>
+
+:sprites[AN94/4/|AR15Mod/0/] :remote[] :narrator[AN94] :color[#fff] <p>真不敢相信，我完全没有演算到这种可能性。</p>
+
+:sprites[AN94/4/|AR15Mod/2/] :remote[] :narrator[AR15] :color[#fff] <p>这和演算没关系，只是单纯运气好而已。</p>
+
+:sprites[AN94/3/|AR15Mod/2/] :remote[] :narrator[AN94] :color[#fff] <p>我明白了，这是前辈的经验之谈。</p>
+
+:classes[blank] :sprites[AN94/3/|AR15Mod/2/] :remote[] :narrator[AR15] :color[#fff] <p>……别这么叫我，从你的嘴里说出来像在嘲笑我一样……</p>
+
+:classes[blank] :sprites[AN94/3/|AR15Mod/2/] :remote[] :narrator[AR15] :color[#fff] <p>总之，我找到出口了，跟我来。</p>
+
+:classes[blank] :sprites[AN94/3/|AR15Mod/2/] :remote[] :narrator[AR15] :color[#fff] <p>在那些白色家伙的援军赶到前，我们必须赶紧离开这里！</p>

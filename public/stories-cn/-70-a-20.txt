@@ -1,0 +1,514 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"18\", \"url\": \"/images/ak12/AK12(18).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"15\", \"url\": \"/images/ak12/AK12(15).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"17\", \"url\": \"/images/ak12/AK12(17).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ak12/AK12_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ak12/AK12_battle.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AngeDamage\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/rpk16/pic_RPK16_eyes4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/rpk16/pic_RPK16_eyes3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/rpk16/pic_RPK16.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/rpk16/pic_RPK16_eyes5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/rpk16/pic_RPK16_eyes2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/rpk16/pic_RPK16_eyes6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MrsGray\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(4).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(0).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1BOSS\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16_Nyto\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/rpk16_nyto/pic_RPK16_Nyto_LL.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-DemonLaplace\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-demonlaplace/Pic_DemonLaplace_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Koleda\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-koleda/NPC-Koleda.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Embla_RPK\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc_embla_rpk/NPC_Embla_RPK_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc_embla_rpk/NPC_Embla_RPK_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/2022winter_16vs16_a.png\", \"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/2020summeroffice.png\", \"/images/background/2022winter_confinementroom.png\", \"/images/background/2022winter_16vs16_b.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Pharos.m4a\", \"/images/background/19winter_lab.png\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_TurnOverCard.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_23S_Winter_Night_Bayan_Version.m4a\", \"/images/background/17xh-networld.png\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_Si.m4a\", \"/audio/se/Select.m4a\", \"/images/background/202407_embla.png\", \"/images/background/202407_ak12_tv.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2020summeroffice.png
+
+:audio[] /audio/bgm/BGM_Pharos.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in memories !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>她们来了。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>可恶……连一点空隙都不留。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>对我的命志在必得啊。</p>
+
+:sprites[AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>……得有人负责吸引火力。</p>
+
+:sprites[AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>才能把安洁送出去。</p>
+
+:sprites[RPK16/4/|AK12/18/position] :remote[] :narrator[RPK-16] :color[#fff] <p>哎呀，那当然要轮到我们的队长出马啦。</p>
+
+:sprites[RPK16/4/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>没错。</p>
+
+:sprites[RPK16/3/|AK12/15/position] :remote[] :narrator[RPK-16] :color[#fff] <p>……什么？原来你是认真的？</p>
+
+:sprites[RPK16/3/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>这是现在唯一的办法。</p>
+
+:sprites[RPK16/3/|AK12/15/position] :remote[] :narrator[RPK-16] :color[#fff] <p>以你现在的素体？</p>
+
+:sprites[RPK16/3/|AK12/15/position] :remote[] :narrator[RPK-16] :color[#fff] <p>你知道会是什么结果吧？</p>
+
+:sprites[RPK16/3/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>你把我当成像你一样的傻瓜吗？</p>
+
+:sprites[RPK16/3/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>我当然很清楚。</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>的确是不错的主意，这样做的话，至少在离开柏林之前，我都不用再听见前辈的声音了呢。</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>只是安洁会很寂寞吧？</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>你想留下来殿后？</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>不行，我现在没地方给你找备用素体！</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>你们两个加起来也没我聪明。</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>我说没有别的办法，那就不可能会有。</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>安洁，我说过很多次了，你要把自己的性命放在最优先的位置。</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>别因为人形而丢掉自己的命。</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>你还有更值得赔上命的战场。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>RPK。</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>嗯？……你给我传了什么？指挥权限？</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>我现在是新队长了？</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>暂时。</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>如果安洁出了什么事，我才不管肖会说什么。</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>我会让你后悔自己的底层代码拆不开的。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>……真是受宠若惊。</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>可是……</p>
+
+:sprites[RPK16/3/] :remote[] :narrator[RPK-16] :color[#fff] <p>别说了，安洁。</p>
+
+:sprites[RPK16/3/] :remote[] :narrator[RPK-16] :color[#fff] <p>看清楚吧，他们都是自愿为你抬轿的。</p>
+
+:sprites[RPK16/3/] :remote[] :narrator[RPK-16] :color[#fff] <p>而且，这次就算是我也想不到更好的办法了。</p>
+
+:sprites[NPC-AngeDamage/2/|RPK16/3/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[NPC-AngeDamage/2/|RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>……我会把你平安送到15和94身边的。</p>
+
+:sprites[NPC-AngeDamage/1/] :remote[] :narrator[安洁] :color[#fff] <p>知道了，我们走。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>将装满的弹匣塞入上弹口，AK12利索地拉了一下枪膛。</p>
+
+:sprites[AK12/17/position] :remote[] :narrator[AK-12] :color[#fff] <p>让那些帕拉蒂斯的小鬼们见识一下。</p>
+
+:sprites[AK12/17/position] :remote[] :narrator[AK-12] :color[#fff] <p>真正的战术人形到底有多厉害。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank !memories !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-MrsGray/4/] :remote[] :narrator[格雷] :color[#fff] <p>你可以庆幸了，我们准备兑现我们的承诺。</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>喔？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK眯着眼，微微笑了笑。</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[格雷] :color[#fff] <p>我们准备暂时放弃柏林。</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[格雷] :color[#fff] <p>现在，会有人安排你前往我们的基地。</p>
+
+:sprites[NPC-MrsGray/0/|RPK16/2/] :remote[] :narrator[RPK-16] :color[#fff] <p>你们的基地……</p>
+
+:sprites[NPC-MrsGray/4/|RPK16/2/] :remote[] :narrator[格雷] :color[#fff] <p>没错，真正的基地。</p>
+
+:sprites[NPC-MrsGray/4/|RPK16/2/] :remote[] :narrator[格雷] :color[#fff] <p>从现在开始，你正式成为我们的一员了，潘多拉。</p>
+
+:sprites[NPC-MrsGray/4/|RPK16/2/] :remote[] :narrator[格雷] :color[#fff] <p>高兴吧。</p>
+
+:sprites[RPK16/6/] :remote[] :narrator[RPK-16] :color[#fff] <p>当然，我等这一天已经等了太久了。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轻轻眨了眨眼，RPK16迅速地站了起来。</p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她进入自己无法被拆开的心智底层。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那是她最本源的所在，现在那里存放了另一位忤逆成员的心智。</p>
+
+:audio[] /audio/bgm/BGM_Si.m4a
+
+:classes[!fade-in] :sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>前辈，我们马上要抵达她们的老巢——阿佛那斯了。</p>
+
+:classes[!fade-in] :sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>那是传说中的黑区“死海”哦~</p>
+
+:classes[!fade-in] :sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>进去之后涅托肯定要搜查心智空间……</p>
+
+:classes[!fade-in] :sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>我希望你好好地藏起来。不然的话，你就见不到安洁了。</p>
+
+:sprites[RPK16/4/|AK12/2/position] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>前辈怎么不说话呢？</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>安洁被抓的时候你不说话。</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>15说你信任我的时候，你也不说话。</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>现在马上要去敌人大本营了，你怎么还是不说话呢？</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>前辈，你有没有想过，为什么你能存在于我的心智空间里？</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[AK-12] :color[#fff] <p>你到底是谁？</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p></p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>我无法回应您的话题，我的女士。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>但我可以向您保证，我们对您保有绝对的忠诚。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12猛地睁眼，她死死看着眼前美丽的笑脸。</p>
+
+:sprites[AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>——你是“娜迦”。</p>
+
+:sprites[AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>肖的辅助AI……</p>
+
+:sprites[RPK16/6/|AK12/3/position] :remote[] :narrator[RPK-16] :color[#fff] <p>恭喜前辈，回答正确。</p>
+
+:sprites[RPK16/6/|AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>……你控制15的权限，并不是由我转给你的。</p>
+
+:sprites[RPK16/6/|AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>而是你本来就能控制……</p>
+
+:sprites[RPK16/5/|AK12/3/position] :remote[] :narrator[RPK-16] :color[#fff] <p>是的呢，前辈。</p>
+
+:sprites[RPK16/5/|AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>闭嘴吧娜迦，不要再用这种恶心的称呼。</p>
+
+:sprites[RPK16/5/|AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>你究竟是按照谁的指令在行动……肖吗？</p>
+
+:sprites[RPK16/4/|AK12/3/position] :remote[] :narrator[RPK-16] :color[#fff] <p>很遗憾，不是的哟。</p>
+
+:sprites[RPK16/4/|AK12/3/position] :remote[] :narrator[RPK-16] :color[#fff] <p>在接受“爵士”的邀请前往不莱梅的时候，“爵士”给了我另外的任务。</p>
+
+:sprites[RPK16/4/|AK12/3/position] :remote[] :narrator[RPK-16] :color[#fff] <p>他要求我必须前往黑区“死海”，得到帕拉蒂斯基地阿佛那斯的秘密。</p>
+
+:sprites[RPK16/4/|AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>……安洁只是棋子，我们都是棋子。</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>不是的呢，前辈，在那些大人物的眼中——</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>安洁是棋子，而我们只是工具。</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12不死心地站起来，她知道自己在RPK-16的心智空间中什么也做不到。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但她仍然怒不可遏地抓住了对方——</p>
+
+:sprites[AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>……肖如果知道你背叛了安洁……</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>她不会知道了。</p>
+
+:sprites[AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>你！</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>因为肖已经死了。</p>
+
+:sprites[AK12/3/position] :remote[] :narrator[AK-12] :color[#fff] <p>你说什么……</p>
+
+:sprites[RPK16/2/] :remote[] :narrator[RPK-16] :color[#fff] <p>在我成为“RPK16”的那一刻，她就死了。</p>
+
+:sprites[RPK16/2/] :remote[] :narrator[RPK-16] :color[#fff] <p>死在我的面前，但我不知道是谁杀了她。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK-16的眼神让AK-12松开了手。</p>
+
+:sprites[AK12/2/position] :remote[] :narrator[AK-12] :color[#fff] <p>……为什么不告诉我们。</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>不知道凶手，也不知道向谁复仇。</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>这种时候，忤逆会怎么做呢？</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[AK-12] :color[#fff] <p>所以，你现在找到凶手了……</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>是的，前辈。</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>当我得到“爵士”的任务，我就知道……杀死肖的，到底是什么东西了。</p>
+
+:sprites[RPK16/5/|AK12/2/position] :remote[] :narrator[AK-12] :color[#fff] <p>……是人类的贪欲。</p>
+
+:sprites[RPK16/0/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>亲自动手的人是棋子。</p>
+
+:sprites[RPK16/0/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>结束她生命的人是工具。</p>
+
+:sprites[RPK16/0/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>而真正毁灭她的，是她的理想。</p>
+
+:sprites[RPK16/0/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>因为她选择了一条不容于世的道路。</p>
+
+:sprites[RPK16/0/|AK12/2/position] :remote[] :narrator[AK-12] :color[#fff] <p>……她的技术？</p>
+
+:sprites[RPK16/0/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>她以为人们开发遗迹，是为了得到一流的武器。</p>
+
+:sprites[RPK16/0/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>而她一直致力于拒绝遗迹技术，同样得到一流的武器。</p>
+
+:sprites[RPK16/0/|AK12/2/position] :remote[] :narrator[RPK-16] :color[#fff] <p>她做到了。</p>
+
+:sprites[AK12/2/position] :remote[] :narrator[AK-12] :color[#fff] <p>……忤逆的存在。</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>是的。</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>但大人物们想要的，并不只是一流的武器。</p>
+
+:sprites[AK12/2/position] :remote[] :narrator[AK-12] :color[#fff] <p>……他们要的是什么？</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>我不知道，你可以亲自去问。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>前辈，想不想成为棋手？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12陷入了长久的沉默，RPK-16不着急催促她的回答。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_TalesofTheBlackFreighter.m4a
+
+:classes[!fade-in] :sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>不可能……怎么会是你？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>双足落地，身着礼裙般的白纱，RPK16似笑非笑地看着眼前的M16。</p>
+
+:sprites[RPK16_Nyto/0/position,gradientshow] :remote[] :narrator[RPK-16] :color[#fff] <p>凡事都有可能，永远别说永远。</p>
+
+:sprites[RPK16_Nyto/0/position,gradientshow] :remote[] :narrator[RPK-16] :color[#fff] <p>你不能再往上走了，M16，你应该留在这里。</p>
+
+:sprites[RPK16_Nyto/0/position|M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>可我要找的人不是你。</p>
+
+:sprites[RPK16_Nyto/0/position|M16A1BOSS/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>但我在等的人就是你。</p>
+
+:sprites[M16A1BOSS/3/] :remote[] :narrator[M16A1] :color[#fff] <p>那还真是抱歉啊。</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>那跟我的计划不大一样。</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>而且别装得这么熟，我们还是第一次见吧？</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>不……只是你不知道而已，我见过你很多次。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16将M16拉入了一个未知通讯频道，频道里空空如也，只有一张照片。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_TurnOverCard.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[拉普拉斯妖] :color[#fff] <p></p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>你见过它，对吧。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……这是你？</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>我即将进行的手术，就是露尼西亚手术的……对照组。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>你要的东西——是开启遗迹的钥匙所具备的条件对吗？</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>它需要通道、载体、和系统……</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>而这三者在阿佛那斯分别为识底深湖、涅托和主脑级AI。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>……所以拉普拉斯妖可以是伊莱莎、丹德莱……</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>和你。</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>因为你不止是RPK，你还是“娜迦”。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_16vs16_b.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Rope.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16皱了皱眉，手中将要刺下的匕首第二次停在了半空。</p>
+
+:sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>……原来是你。</p>
+
+:sprites[/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>……你必须得走，M16。</p>
+
+:sprites[/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>你要的答案不在这边。</p>
+
+:sprites[/0/] :remote[] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">真正钥匙降临的地方在法兰克福。</span></p>
+
+:sprites[/0/] :remote[] :narrator[RPK-16] :color[#fff] <p><span style="color: #00CCFF">而我，只是一把“虚假”的废弃钥匙……</span></p>
+
+:sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:background[] :classes[!night] /images/background/2022winter_16vs16_a.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16垂下手，偏头看了看一旁禁闭的隔离门。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:classes[fade-in !blank] :sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>……看来是的。</p>
+
+:classes[!fade-in] :sprites[RPK16_Nyto/0/shake] :remote[] :narrator[RPK-16] :color[#fff] <p>咳……咳咳……</p>
+
+:sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>祝你好运。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>再等一等……等我的改造结束。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>我们之间的引力也许比你想象的更加紧密……M16。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>该你出场了，12。</p>
+
+:sprites[AK12/2/] :remote[] :narrator[AK-12] :color[#fff] <p>……我不同意安洁的做法。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>没有牺牲，人就得不到任何东西。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>这是成为替代“钥匙”的代价。</p>
+
+:sprites[AK12/2/] :remote[] :narrator[AK-12] :color[#fff] <p>安洁是疯子。</p>
+
+:sprites[AK12/2/] :remote[] :narrator[AK-12] :color[#fff] <p>你也是疯子。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>去吧，12。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>安洁能在最后的时光看见你，会很高兴的。</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>抓住拼命挣扎的AK-12，RPK-16带着她一起离开了自己的心智空间。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_confinementroom.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>欢迎回到现实世界，12。</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>请前辈体谅，现在手上材料有限，这具素体你就勉为其难将就一下吧。</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>用上了这具躯体最快的速度，AK-12用还不熟练的机械手抵在RPK-16的头上。</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>你没资格决定安洁的死活。</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>她的性命在我的手里。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>12，你从来阻止不了安洁的意志。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>在她看见因为她的冲动，导致别人付出生命的代价之后，她就决定了自己的结局。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>她需要这把“钥匙”，她需要跟我一起把“钥匙”呈现给所有人。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>她同意了这个计划。</p>
+
+:sprites[NPC-Koleda/0/] :remote[] :narrator[克莱妲] :color[#fff] <p>无论安洁怎样……你都不会有好结局。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>前辈，如果可以选择结局，我希望能够死在你的手里。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>我想，这也是你的期待。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_embla.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night_Bayan_Version.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>是我杀了肖。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>也是我杀了安洁。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[恩布拉] :color[#fff] <p>因为，她们竟然不愿意让这样伟大的技术，呈现于人间。</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>因为她们知道遗迹乃是恶魔献给人类的礼物。</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>是引诱人类堕落的原罪——“潘多拉”。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>枪声响起，名为恩布拉的女人身上血流如注。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_ak12_tv.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>镜头晃动，定格在了另一张沾染了鲜血的脸上。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>……盗火之欲乃人之原罪。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[NPC_Embla_RPK/4/] :remote[] :narrator[恩布拉] :color[#fff] <p>……结束了，前辈。</p>
+
+:classes[!fade-in] :sprites[NPC_Embla_RPK/5/] :remote[] :narrator[恩布拉] :color[#fff] <p>我知道你拿到了消灭钥匙的东西。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

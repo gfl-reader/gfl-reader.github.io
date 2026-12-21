@@ -13,6 +13,7 @@ import {
 } from 'vue';
 
 import StoryList from './StoryList.vue';
+import { parseReaderRoute, storyHash } from '../../story/links';
 import ReadingOrderView from './ReadingOrderView.vue';
 import StoryTeller from '../viewer/StoryTeller.vue';
 import { compileMarkdown } from '../../story/compiler';
@@ -21,6 +22,7 @@ import {
 } from '../../types/assets';
 import { navigation } from '../../story/navigation';
 import { isStoryRead, progress, setStoriesRead } from '../../story/progress';
+import { exportBackupData, importBackupData } from '../../story/backup';
 import { settings } from '../../story/settings';
 import type { StorySection } from './chapterLabels';
 
@@ -78,20 +80,35 @@ async function switchStory(path: string) {
 }
 
 const showMenu = ref(false);
+const homeTab = ref<StorySection>('reading');
 
 const menu = ref<MenuInst>();
 const storyList = ref<InstanceType<typeof StoryList>>();
 watch(() => value.value, (file) => {
   menu.value?.showOption(file);
-  const url = new URL(window.location.toString());
-  if (url.searchParams.get('story') !== file) {
-    url.searchParams.set('story', file);
-    window.history.pushState({}, '', url);
-  }
   showMenu.value = false;
   showHome.value = false;
   switchStory(`${storyBase.value}${file}`);
 });
+
+function syncUrl(key: string | null, replace = false) {
+  const url = new URL(window.location.href);
+  if (key === null) {
+    url.search = '';
+    url.hash = '';
+  } else {
+    url.search = '';
+    url.hash = storyHash(key);
+  }
+  if (url.href === window.location.href) {
+    return;
+  }
+  if (replace) {
+    window.history.replaceState({ story: key }, '', url);
+  } else {
+    window.history.pushState({ story: key }, '', url);
+  }
+}
 
 watch(() => settings.language, () => {
   if (value.value !== '') {
@@ -107,9 +124,11 @@ function openStory(key: string) {
   showHome.value = false;
   if (value.value === key) {
     switchStory(`${storyBase.value}${key}`);
+    syncUrl(key);
     return;
   }
   value.value = key;
+  syncUrl(key);
 }
 
 function openMapForEp(ep: string) {
@@ -149,6 +168,8 @@ const nextSuggestion = computed(() => {
     sameChapter: currentEntry.value !== undefined && next.chapter === currentEntry.value.chapter,
   };
 });
+const canOpenMap = computed(() => !!currentEntry.value
+  && navigation.epForChapter(currentEntry.value.chapter) !== undefined);
 const branchChoices = computed(() => {
   if (value.value === '') {
     return [];
@@ -170,7 +191,7 @@ function timelineSelect(key: string) {
   const entry = navigation.getEntry(current);
   const target = navigation.getEntry(key);
   if (entry && target && entry.chapter === target.chapter) {
-    const entries = navigation.entriesForChapter(entry.chapter);
+    const entries = navigation.flowOrderForChapter(entry.chapter);
     const from = entries.findIndex((e) => e.key === current);
     const to = entries.findIndex((e) => e.key === key);
     if (to > from) {
@@ -187,7 +208,7 @@ const chapterTimeline = computed(() => {
   if (!entry) {
     return [];
   }
-  return navigation.entriesForChapter(entry.chapter).map((part) => {
+  return navigation.flowOrderForChapter(entry.chapter).map((part) => {
     const record = progress.stories[part.key];
     let status: 'unread' | 'reading' | 'read' = 'unread';
     if (record?.status === 'read') {
@@ -200,11 +221,24 @@ const chapterTimeline = computed(() => {
 });
 
 function updateFromLocation() {
-  const search = new URLSearchParams(window.location.search);
-  const story = search.get('story');
-  if (story && story !== '') {
-    value.value = story;
+  const route = parseReaderRoute(window.location.search, window.location.hash);
+  if (route.name === 'story') {
+    if (value.value === route.key && !showHome.value) {
+      return;
+    }
+    resumePromptAllowed.value = false;
     showHome.value = false;
+    if (value.value === route.key) {
+      switchStory(`${storyBase.value}${route.key}`);
+    } else {
+      value.value = route.key;
+    }
+    syncUrl(route.key, true);
+  } else {
+    showHome.value = true;
+    showMenu.value = false;
+    homeTab.value = 'reading';
+    syncUrl(null, true);
   }
 }
 
@@ -215,18 +249,40 @@ onMounted(() => {
   window.addEventListener('popstate', () => {
     updateFromLocation();
   });
+  window.addEventListener('hashchange', () => {
+    updateFromLocation();
+  });
   window.addEventListener('resize', () => {
     width.value = window.innerWidth;
   });
 });
 
 const showText = ref(false);
-const homeTab = ref<StorySection>('reading');
 
 function goHome() {
   showMenu.value = false;
   showHome.value = true;
   homeTab.value = 'reading';
+  syncUrl(null);
+}
+
+const importInput = ref<HTMLInputElement>();
+const backupMessage = ref('');
+
+function exportBackup() {
+  exportBackupData();
+  backupMessage.value = 'Backup exported.';
+}
+
+async function importBackup(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  if (!file) {
+    return;
+  }
+  const result = await importBackupData(file);
+  backupMessage.value = result.message;
+  input.value = '';
 }
 </script>
 
@@ -240,11 +296,16 @@ function goHome() {
         <n-drawer-content title="Story Selection" :native-scrollbar="false">
           <button class="drawer-home" @click="goHome">Home / Reading order</button>
           <div class="drawer-setting">
-            <span>Auto speed</span>
-            <input type="range" min="1" max="10" v-model.number="settings.autoSpeed" />
-            <span class="drawer-setting-value">{{ settings.autoSpeed }}x</span>
+            <span>Text speed</span>
+            <input type="range" min="50" max="300" step="10" v-model.number="settings.textSpeed" />
+            <span class="drawer-setting-value">{{ settings.textSpeed }}%</span>
           </div>
           <div class="drawer-setting">
+            <span>Auto delay</span>
+            <input type="range" min="0.2" max="4" step="0.1" v-model.number="settings.autoDelay" />
+            <span class="drawer-setting-value">{{ settings.autoDelay.toFixed(1) }}s</span>
+          </div>
+          <div class="drawer-setting drawer-language">
             <span>Language</span>
             <div class="language-toggle">
               <button :class="{ active: settings.language === 'en' }"
@@ -253,6 +314,13 @@ function goHome() {
                 @click="settings.language = 'zh'">中文</button>
             </div>
           </div>
+          <div class="drawer-data">
+            <button class="drawer-secondary" @click="exportBackup">Export data</button>
+            <button class="drawer-secondary" @click="importInput?.click()">Import data</button>
+            <input ref="importInput" class="drawer-file" type="file"
+              accept="application/json,.json" @change="importBackup" />
+          </div>
+          <p v-if="backupMessage" class="drawer-message">{{ backupMessage }}</p>
           <story-list ref="storyList" v-model:value="value" set-title-when-selected
             :section="homeTab" />
           <button class="script-button" @click="showText = true">View script</button>
@@ -273,9 +341,10 @@ function goHome() {
         :allow-resume="resumePromptAllowed"
         :story-language="loadedLanguage"
         :show-next-game="isFinalPart"
+        :can-open-map="canOpenMap"
         @resume-checked="resumePromptAllowed = false"
         @timeline-select="timelineSelect"
-        @menu="showMenu = true" @home="showHome = true"
+        @menu="showMenu = true" @home="goHome"
         @navigate="openStory" @open-map="openMap"
         :chunk="chunk"
         :loading="loading"
@@ -378,11 +447,42 @@ function goHome() {
 }
 
 .drawer-setting-value {
-  width: 2em;
+  flex: none;
+  min-width: 3.4em;
   text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
   color: #fdb300;
 }
-
+.drawer-language .language-toggle {
+  margin-left: auto;
+}
+.drawer-data {
+  display: flex;
+  gap: 0.6em;
+  margin: 0.2em 0 0.8em;
+}
+.drawer-secondary {
+  flex: 1;
+  padding: 0.45em 0.6em;
+  background: #ffffff0a;
+  border: 1px solid #ffffff2a;
+  color: #e8e8ea;
+  font-size: 0.78em;
+  cursor: pointer;
+}
+.drawer-secondary:hover {
+  border-color: #fdb300aa;
+  color: #fdb300;
+}
+.drawer-file {
+  display: none;
+}
+.drawer-message {
+  margin: -0.3em 0 0.8em;
+  font-size: 0.75em;
+  color: #fdb300;
+}
 .language-toggle {
   display: inline-flex;
   border: 1px solid #ffffff26;

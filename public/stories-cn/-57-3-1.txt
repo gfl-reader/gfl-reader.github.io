@@ -1,0 +1,126 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Fans\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-fans/Pic_Fans.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Rope.m4a\", \"/images/background/2023saga_livehouse.png\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\", \"/images/background/bg_city.png\", \"/audio/se/AVG_Punch_Hit.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg_city.png
+
+:audio[] /audio/bgm/GF_21winter_avg_nightbar.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一上午满满的日程已经让你疲惫，但你还是没有选择休息，而是来到了今晚要进行暖场演出的livehouse门外。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你告诉法兰秀秀，你是来提前侦查敌情，但你很清楚你真实的想法是什么。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_livehouse.png
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>现场已经摆满了粉丝送来的鲜花、宣传牌，夜间咖啡馆的人气可见一斑。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你在其中发现了一个熟悉的人。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>又见面了。</p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>你果然也来了，是来看夜间咖啡馆的演唱会吗？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+- <p>A 为了夜间咖啡馆</p>
+
+  `branch = 1`
+
+- <p>B 为了法兰秀秀</p>
+
+  `branch = 2`
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>其实我粉的偶像团体今晚在这里也有演出的。</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>不会是那个……什么法兰秀秀吧？</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>正是。</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>那你们真是麻烦了。</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>希望你们不会被夜间咖啡馆甩太远喔，虽然我觉得是不可能的！</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……那可不一定呢。</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你看向夜间咖啡馆的演唱会招牌，法兰秀秀的名字甚至没有出现在上面。</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>是啊，我很期待夜间咖啡馆的演出。</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>太好了！她们绝对不会让你失望的！</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯！</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>说起来，今晚似乎有个名不见经传的偶像团体要为她们做暖场演出呢。</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>好像叫什么……</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>法兰秀秀？</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>好像是这个名字，真惨啊，排在夜间咖啡馆前面，一定会被比下去的。</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>我先走了，听说夜间咖啡馆已经抵达佐贺，正在四处闲逛喔。</p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>我也要加入偶遇她们的队伍！</p>
+
+:sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>什么？！</p>
+
+:sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>在哪里能见到她们？</p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>看来你也已经是咖啡粉的一员了嘛，我听说，夜间咖啡馆的成员每到一个地方，都会去当地有名的快餐店和练歌房看看。</p>
+
+:sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>快餐店和练歌房吗？谢谢你。</p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p>客气了，咖啡粉之间互帮互助嘛，晚上见。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>还有件事——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你抓住了这个戴着面具的少女，其实从第一次见面，你就觉得她非常眼熟……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>可以摘下你的面具看看吗？</p>
+
+:sprites[NPC-Fans/0/position,scale,shake] :remote[] :narrator[狂热粉丝] :color[#fff] <p><span style="font-size: 1.0em">你要做什么？！</span></p>
+
+:sprites[NPC-Fans/0/position,scale,shake] :remote[] :narrator[狂热粉丝] :color[#fff] <p>放开我，我的面具，只有我的爱豆才能揭下！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你长得很像我认识的一个人……</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你的手按在了她的面具上，但下一秒——</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你就遭到了一个结结实实的正面头槌。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>呜啊——</p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p><span style="font-size: 1.0em">真是看错你了！</span></p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[狂热粉丝] :color[#fff] <p><span style="font-size: 1.0em">没想到咖啡粉里还有你这样的变态！</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面具少女头也不回地跑走了，留下你在原地捂着额头缓了很久。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>至少有了点收获……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>下午去练歌房或者快餐店看看吧。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

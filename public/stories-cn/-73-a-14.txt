@@ -1,0 +1,512 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-P90_AB\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-p90_ab/NPC-P90_AB_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MDR_AB\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-mdr_ab/NPC-MDR_AB_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Hecate_AB\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-hecate_ab/NPC-Hecate_AB_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-hecate_ab/NPC-Hecate_AB_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/树林.png\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/audio/bgm/BGM_arenabreakout_battle2.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_splash_water.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/black.png\", \"/images/background/机场.png\", \"/audio/se/AVG_The_Division_Burning_Stick.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Zipper.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_TK_face.m4a\", \"/audio/bgm/BGM_carmona.m4a\", \"/audio/se/Gunfight.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:audio[] /audio/bgm/BGM_TK_face.m4a
+
+:classes[!blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知过了多久，指挥官在岸边醒来。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眼前是昏迷的卡萝和米蒂尔，白烨戈和箱子已经不见踪影。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>醒醒，醒醒。</p>
+
+:sprites[NPC-P90_AB/0/position,shake] :remote[] :narrator[米蒂尔] :color[#fff] <p>嗯？</p>
+
+:sprites[NPC-MDR_AB/0/shake] :remote[] :narrator[卡萝] :color[#fff] <p>呃……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>摇醒了两人，确认她们没事，指挥官松了口气，拿出水壶想递给她们；犹豫了一下，还是从包里翻出两瓶没有开封过的瓶装水递了过去。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>喝点水。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>怎么回事……白烨戈？</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>别提那个女人。</p>
+
+:se[] /audio/se/AVG_splash_water.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官带着水壶走到河边，把里面的水全都倒掉，用河水仔细清洗。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>白烨戈是多斯的人，箱子被他们带走了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>看天色，我们至少昏迷了一小时。整理背包，把开封过的食品和水都扔掉，我们追过去。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>不要浪费啊……</p>
+
+:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position] :remote[] :narrator[卡萝] :color[#fff] <p>一个小时，这种开过封的东西，谁能保证里面有没有毒？</p>
+
+:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>这里只有我们几个。</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>那之前的白烨戈呢？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米蒂尔沉默了，叹着气，从包里找出东西来丢掉。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>卡萝将一包开封了的饼干砸到地上，用力踩了一脚，泄愤似的把它碾碎了。</p>
+
+:audio[] /audio/bgm/BGM_carmona.m4a
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>算了吧。</p>
+
+:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>嗯？</p>
+
+:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position] :remote[] :narrator[卡萝] :color[#fff] <p>我说算了吧，这个任务。</p>
+
+:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position] :remote[] :narrator[卡萝] :color[#fff] <p>多斯、不知来路的特种兵、什么都不说的委托人，还有随时可能从身后射来的子弹……</p>
+
+:sprites[NPC-MDR_AB/0/|NPC-P90_AB/0/position] :remote[] :narrator[卡萝] :color[#fff] <p>我放弃这个任务。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>你别冲动，会有办法的。我去找车，我们追上去。</p>
+
+:se[] /audio/se/AVG_Zipper.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>卡萝已经收拾好了她本就不大的挎包，向后一甩搭在身上，站了起来。</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>你们呢？是去追箱子，还是跟我一起走？我们可以组队去接新的委托……</p>
+
+:sprites[NPC-MDR_AB/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>现在脱身恐怕已经晚了。</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>箱子已经没了，现在放弃任务，顶多信誉受损。大不了改名换姓从头再来。</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>暗区每天要死那么多人，没人会记得我们……</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>距离约定的时间还有18小时，还有机会——</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p><span style="font-size: 1.0em">可我不想了！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>卡萝突然的大声惊了米蒂尔一跳。</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>我问你，你知道箱子里是什么，委托人是谁，自己为什么要送这个箱子吗？</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>卡萝……</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>不知道。</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>为了那些只会躲在高楼大厦里，远远操控一切的大人物。值得吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米蒂尔蹲在地上眼巴巴地看着她，像是有话想说又不敢；指挥官没有抬头，手底下继续收拾着东西，假装自己很忙。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没人回应，也不知如何回应。</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>我走了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>保重。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>等等！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米蒂尔从包中掏出3枚手榴弹，几个医疗包塞到卡萝手里。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>这3个进攻手榴弹你拿好，爆炸时没有碎片，不会伤到自己。医疗包也是，别嫌重就不背在身上。你这么不管不顾不找掩体的性格……</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>……照顾好自己。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米蒂尔停下了依依不舍的嘱托，卡萝接过东西走了两步，又冲回来紧紧抱了抱米蒂尔，与指挥官点头示意。</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>保重！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>卡萝一个人离开了，河岸边只剩下了米蒂尔和指挥官。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>你为什么不拦着她？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>因为她说的对。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官停下了手上的动作，直起身看着米蒂尔。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你呢，你为什么留下？</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>我……我也不知道。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米蒂尔抱住了膝盖。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>我只是喜欢我们四……我们三个在一起的感觉；我不喜欢一个人。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>为什么突然就变成这样了？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>打起精神来，我们先去找辆车……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官带着米蒂尔朝不远处的密林走去。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>现在还不算最糟的情况。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[NPC-Hecate_AB/1/] :remote[] :narrator[？？？] :color[#fff] <p>说的没错。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官&米蒂尔] :color[#fff] <p>！</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_1.m4a
+
+:sprites[NPC-Hecate_AB/1/] :remote[] :narrator[？？？] :color[#fff] <p>现在才是。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一群身穿统一制服的特种兵围了上来，形容整肃，为首的是一个黑色长发的女人。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这一天被枪指着脑袋的次数比我之前一年都要多。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官双手举起，无奈地转过身来。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>是你？</p>
+
+:sprites[NPC-Hecate_AB/0/gradientshow] :remote[] :narrator[黑卡蒂] :color[#fff] <p></p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[？？？] :color[#fff] <p>？你知道我是谁？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不，不……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官打量着眼前的一行人，尤其是为首的女人，她的手臂上，一个章鱼的标志格外瞩目。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>黑金……</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>你们是之前在码头和船上袭击我们的特种兵！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米蒂尔已经认出了那把标志性的改装枪。</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[？？？] :color[#fff] <p>交出箱子，可以放你们一命。</p>
+
+:sprites[NPC-Hecate_AB/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>主动暴露此前遮掩了一路的身份，难道不是已经打算灭口了吗？</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[？？？] :color[#fff] <p>本来是这样打算的，但箱子不在这。</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[？？？] :color[#fff] <p>说出箱子在哪儿，让我们省点力气，我也无意为难你们。</p>
+
+:sprites[NPC-Hecate_AB/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你能保证？</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>黑卡蒂说到做到。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>黑卡蒂……是黑金的深渊小队！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被女人的名字和眼前这群人的身份惊到，米蒂尔忍不住惊呼出声。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>卡萝确实说的对……这不是一个好差事……</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>考虑得怎么样了？我没有很多时间。</p>
+
+:sprites[NPC-Hecate_AB/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>如你所见，箱子不在我们手上。</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>3。</p>
+
+:sprites[NPC-Hecate_AB/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我们被人骗了，箱子被偷走了。</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>2。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>真的不在！</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>1。</p>
+
+:sprites[NPC-Hecate_AB/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>在多斯那里！</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>多斯？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>是的，我想你已经知道了，我们原本只有三个人，但是在船上，第四人加入了我们。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>她自称为白烨戈，骗取我们的信任后，在刚刚，带着多斯的人抢走了箱子。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>所以，你的敌人现在是多斯，不是我们。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对周围指着自己的枪，指挥官想办法拖延着时间，分散着黑卡蒂和深渊小队的注意力。</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>那第三个人呢？</p>
+
+:sprites[NPC-Hecate_AB/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>如何证明你们说的是真的，而不是她们两个一起转移了东西。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>因为，因为……</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>呵。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对无法自证的两人，黑卡蒂示意旁边的手下，先处理掉米蒂尔。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>等等！箱子确实不在多斯那里。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>想知道在哪儿，就把枪放下，你说过会保证我们的安全。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>刚刚你们已经拒绝了这笔交易。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个黑金队员向前一步，枪口对准了米蒂尔的头，米蒂尔闭上了眼睛。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“轰！！！——”</p>
+
+:audio[] /audio/bgm/BGM_arenabreakout_battle2.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巨大的爆炸声响从不远的树林后传来，而后又是一声……</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“轰！！！——”</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>停。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑卡蒂叫停了准备射杀米蒂尔的手下，示意三个人去探查树林的情况。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>围着米蒂尔和指挥官的只剩下包括黑卡蒂在内的4个人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官偏头看向米蒂尔，两人对视，都在对方眼中看到了一丝隐秘的惊喜。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p><span style="font-size: 0.5em">是进攻式……</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米蒂尔用眼神向左侧的山坡示意，指挥官微微点头。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>探查的三人已经走远，但在反方向，树林中突兀地冒起了烟雾弹的白烟，吸引了大家的视线。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>现在！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官与米蒂尔突然行动，撞开身前的黑金队员。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑金的子弹偏移，倾洒到了地上；</p>
+
+:se[] /audio/se/AVG_The_Division_Burning_Stick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>与此同时另一枚烟雾弹落在几人中间，模糊了大家的视线。</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>停止射击，脱离烟雾。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几个人的站位过近，为了避免误伤，白雾中的黑金停止了盲目的攻击，移动脱离视线盲区。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>与此同时，指挥官与米蒂尔已经冲向了左侧山坡。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑卡蒂抬枪，没有刻意瞄准，子弹准确地扫向指挥官脚下的地面，逼迫两人就近寻找掩体，停止了奔逃。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>还好吗？</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>可以，但是包没带过来，身上的弹药不多了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官靠在一棵树后，与旁边巨石后的米蒂尔确认着情况。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>有投掷物吗？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>2颗手雷，2枚烟雾弹。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>够了。他们不敢强攻，毕竟要留活口。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>5米外就是密林，只要成功进去，就有机会甩脱他们。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“不咕~”、“不咕~”，突兀的鸟叫声从密林处传来。</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>……一点都不像好吧。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>做好准备。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑金的人举枪缓步朝两人压了过来，距离越来越近，米蒂尔拔出了手榴弹的栓子。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“呯——”，最前面的黑金队员中枪倒下了。</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>树林！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这声枪响就像行动的信号，米蒂尔卡着时间将手榴弹扔了出去，两人猛然起跑，跑向刚才“布谷鸟”叫的方向。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑卡蒂瞄向指挥官扣动扳机——</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_2022Saros_Gunpast.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第一发落空，另一发精准地击中指挥官左侧小腿。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官小腿中枪后一个踉跄，脚下一缓，眼见就要成为靶子；</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米蒂尔停下，转身朝黑金的追兵扫射，黑金被迫寻找掩体，为指挥官赢得片刻喘息。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>走！</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>一起！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>米蒂尔打空了弹夹，伸手去拉指挥官，被短暂压制的黑金又已经瞄准了两人。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“呯——”从树林中掷出的手榴弹又阻了黑金两秒。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>卡萝忍不住从密林中露头催促。</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>快点！</p>
+
+:sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>你的腿？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>没事。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那发本应打断指挥官左腿的子弹似乎并没有造成严重的影响，指挥官稳住身体后重新与米蒂尔朝密林奔去。</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>嗯？</p>
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>这边，跟我来，我找到了一辆车！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夜色中的密林追击难度大，黑金投鼠忌器，不敢使用手榴弹等投掷物怕将三人全部杀死。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>很快，三人便找到卡萝提前准备好的车子。</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Close.m4a
+
+:sprites[NPC-MDR_AB/0/] :remote[] :narrator[卡萝] :color[#fff] <p>都坐稳了吗？准备好，发射！</p>
+
+:se[] /audio/se/AVG_engine_speedup.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>三人疾驰而去。黑金的人没有车，在后面徒劳地开了几枪，没有射中。</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>停。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:classes[fade-in memories !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-P90_AB/0/position] :remote[] :narrator[米蒂尔] :color[#fff] <p>你的腿？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>没事。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank !memories !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑卡蒂回到之前射中指挥官左腿的地方，草丛中没有一滴鲜血。</p>
+
+:sprites[NPC-Hecate_AB/0/] :remote[] :narrator[黑卡蒂] :color[#fff] <p>难道是你？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

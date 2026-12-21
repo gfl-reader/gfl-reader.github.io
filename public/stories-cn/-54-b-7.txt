@@ -1,0 +1,548 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"ColtWalker\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nemhran\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-nemhran/NPC-Nemhran_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MrsGray\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(0).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Scalper\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-scalper/NPC-Scalper_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-scalper/NPC-Scalper_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-scalper/NPC-Scalper_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-TD_Porter\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-td_porter/NPC-TD_Porter_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-NervousMan\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-nervousman/NPC-NervousMan_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bodyguard1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-bodyguard1/NPC-Bodyguard1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-OldLady\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-oldlady/NPC-OldLady_G_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/2022summer_robbery_a.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_20Winter_People_Panic.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_21Winter_Terrorist_Attack.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_3.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/se/AVG_Card_Reader.m4a\", \"/images/background/2021white_institute.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_bigglassbreak.m4a\", \"/audio/se/AVG_21Winter_Click_Keyboard.m4a\", \"/audio/se/AVG_Wheelchair.m4a\", \"/audio/se/AVG_Scene_Transfer.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_4.m4a\", \"/images/background/black.png\", \"/images/background/2022summer_colttrain.png\", \"/audio/se/AVG_Supershorty.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/images/background/2022summer_diningcar.png\", \"/audio/se/AVG_Power_Down.m4a\", \"/images/background/2022winter_wolvesteam.png\", \"/audio/se/AVG_va_addingredient.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/bgm/BGM_Sneak.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_institute.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柏林 格雷生物科技研究所 实验室</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬睁开眼，从手术台上醒来，偌大的房间，只剩下她一个人。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>……</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>改造……已经完成了吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>出口的话语甚至在这空荡荡的房间中隐约有了回音。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬摸了摸心智存放的位置。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>不愧是知名“医生”。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>什么感觉都没有，就是最好的感觉。</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[玛姬] :color[#fff] <p>等等……委托的内容呢？</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>……</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>你好？有人在吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>始终没有回应，玛姬的目光在房间中四处转悠，最终落在了书桌上的电脑。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>电脑屏幕是休眠状态，确认没人后，她走向电脑，手轻轻地覆盖在操控屏幕上……</p>
+
+:se[] /audio/se/AVG_Card_Reader.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——电脑瞬间恢复亮度。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个白衣少女出现在了电脑屏幕上。</p>
+
+:sprites[NytoWhite/0/通讯框] :remote[NytoWhite/0] :narrator[白涅托] :color[#fff] <p><span style="color: #00CCFF">委托内容已经以档案的方式通过“蜂针”系统发送给你了。</span></p>
+
+:sprites[NytoWhite/0/通讯框] :remote[NytoWhite/0] :narrator[白涅托] :color[#fff] <p><span style="color: #00CCFF">编号为AS54876323025412。</span></p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>格雷女士呢？</p>
+
+:sprites[NytoWhite/0/通讯框] :remote[NytoWhite/0] :narrator[白涅托] :color[#fff] <p><span style="color: #00CCFF">格雷姐姐还有其他重要的事要处理。</span></p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬尝试着在心智空间里打开那份档案。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>■档案■ AS54876323025412解码中……</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>……对接人，是这位塔亚柔斯吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬再抬头时，白衣少女已经不见了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬离开后，格雷给自己新泡了一杯咖啡。</p>
+
+:classes[!fade-in] :sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">这个人形的心智数据，我们只扫描了不到90%。</span></p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[格雷] :color[#fff] <p>只要不影响大局，一点小动作就随她去吧。</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[格雷] :color[#fff] <p>换言之，能躲过您的系统，说明这份工作她应该足以胜任。</p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">随便你。</span></p>
+
+:sprites[NPC-Nemhran/0/通讯框] :remote[NPC-Nemhran/0] :narrator[尼梅兰] :color[#fff] <p><span style="color: #00CCFF">不过，我不喜欢隐患的存在。</span></p>
+
+:se[] /audio/se/AVG_Camera_Focus.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷走到唱片机的边上，将唱针轻轻放在旋转的唱片上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>悠扬雅致的音乐响起。</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[格雷] :color[#fff] <p>别担心，尼梅兰姐姐。</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[格雷] :color[#fff] <p>我会保证您的“蜂针”，占领那条生命线。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_wolvesteam.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柯尔特快车 最后一节车厢</p>
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两张扑克牌静静地躺着——</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>分别是红桃Q和红桃K。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而牌前各自坐着玛姬和凯瑟琳。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>终于结束了。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>不，才刚刚开始。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>她对你做了什么？</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>极大的性能优化。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>那你以后是不是就不用担心素体承载不住心智运算了？</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>并没有完全解决，只是扩充了部分容量。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>哎，真是血汗工厂，花的每一分钱都要加倍收回。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>展示一下？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬伸手一挥，将一个蓝色的系统界面展示在了凯瑟琳面前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>界面非常简洁，只有一个输入姓名的搜索框。</p>
+
+:se[] /audio/se/AVG_21Winter_Click_Keyboard.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬在其中输入了自己的名字。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……这才是21世纪的新技术……</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>……只要足够有钱，我们每次都能装上最新的东西。</p>
+
+:se[] /audio/se/AVG_Card_Reader.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随之跳出的页面中清晰地列出了有关玛姬的情报。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>事无巨细，连刚才凯瑟琳在茶水间吐槽了多少句玛姬都被记录在内。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>“蜂针”，无孔不入……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬现在理解了这句话的含义。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>这太可怕了……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>我现在感觉有无数双眼睛在盯着我……</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>至少现在，我们还不是他们的敌人。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>我刚刚坐在这里，听到外面的声音怕得要死。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>不过等你出现之后，那些声音似乎也停下了？</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>嗯，为了避免被他们发现，我做了点小手脚。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>我还以为……</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>你以为我为了完成交易，连这些东西也会放弃？</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>嗯……</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>不会的。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>如果连这些东西也放弃，我也不再是我了。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>感觉像是……为了摆脱无良债主，借了一屁股高利贷……</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>无归属人形就是这样啊，每一步都需要无比谨慎，我们的容错率太低了。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>只要一步错，就会落入万丈深渊。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……希望我们这一次押对了人。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>人？我从她身上什么都感觉不到。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>只能大概判断，不是人类，但我从未见过这样的人形。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>感觉有什么重大的事件要发生了，足以改变整个世界的格局。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>洪水又要淹没整个世界了吗？</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>对这个世界和滔天的洪水而言，我们真是再渺小不过的存在了。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>不过别忘了，只有那些渺小如蝼蚁般的存在，才能从缝隙爬进诺亚方舟。</p>
+
+:sprites[NPC-Scalper/0/|ColtWalker/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>没错！能从远古活到今天的生物，只有老鼠和蟑螂！</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>……下次换个形容。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>我讨厌蟑螂。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022summer_diningcar.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两年后 “未来号”洲际列车 工作间</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_4.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬不动声色地递了一张卡给苏珊娜。</p>
+
+:sprites[ColtWalker/1/] :remote[] :narrator[玛姬] :color[#fff] <p>这是这次的报酬，苏珊娜小姐。</p>
+
+:sprites[NPC-TD_Porter/0/] :remote[] :narrator[苏珊娜] :color[#fff] <p>哼，到了波兹南赶紧下车，别让人发现了。</p>
+
+:sprites[NPC-Scalper/0/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>明白。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>苏珊娜自然而然地接过了卡。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬则同样自然地检查了她的心智数据。</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在复制了所有的乘客信息后，她走到了餐车内的吧台处坐下，端起了酒杯。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[ColtWalker/1/] :remote[] :narrator[玛姬] :color[#fff] <p>今夜的龙舌兰，我请了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柯尔特快车交易开启。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022summer_colttrain.png
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“未来号”洲际列车 柯尔特快车内</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬一边游走于各个车厢交易，一边开始挨个搜寻未来号内的监控。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>餐车……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>头等车厢……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>二等车厢……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>卫生间……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>直到柯尔特快车猛烈摇晃起来。</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[玛姬] :color[#fff] <p>糟了，那个老妖婆！说给十分钟，还真就只给十分钟啊！</p>
+
+:sprites[ColtWalker/4/] :remote[] :narrator[玛姬] :color[#fff] <p>该死的，全部脱出！</p>
+
+:se[] /audio/se/AVG_Power_Down.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正在柯尔特快车中交易的人形被全部强制下线。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022summer_diningcar.png
+
+:audio[] /audio/bgm/GF_EV4_Map3.m4a
+
+:se[] /audio/se/AVG_21Winter_Terrorist_Attack.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬从桌上抬起头来，凯瑟琳正一脸惊恐地看着从车厢外冲入的柳芭老妈。</p>
+
+:audio[] /audio/bgm/GF_EV6_90w_pt3.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>柳芭老妈动手了！</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>我知道，继续看着我的素体！</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>……我就快要找到目标了……</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>在这里撤退的话，之后就很难再摸到线索了！</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>知道了！我会想办法帮你拖延的……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022summer_robbery_a.png
+
+:se[] /audio/se/AVG_Supershorty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯！</p>
+
+:se[] /audio/se/AVG_bigglassbreak.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声巨大的枪响，引得吧台上拥挤的水晶玻璃杯碎了一地。</p>
+
+:sprites[/0/] :remote[] :narrator[苏珊娜] :color[#fff] <p>啊——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即使是见识甚多的苏珊娜，都忍不住尖叫起来。</p>
+
+:se[] /audio/se/AVG_20Winter_People_Panic.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而压抑不住恐惧的乘客们再次发出尖锐的喊叫声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但这连反抗都算不上的反应刚刚冒头，名叫丹尼尔的壮汉便调转了枪口。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被那黑洞洞的枪口顺着扫了一圈，流着眼泪的男人和女人都把哭泣的声音咽了回去。</p>
+
+:sprites[/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>人形往10号走，人类往8号走。</p>
+
+:sprites[/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>所有首饰全部摊开摆在桌椅上，行李箱则全部打开。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>苏珊娜在最初的惊慌之后，突然意识到了什么，抬起头看着面前的老妇人，惊诧地连声音都开始颤抖。</p>
+
+:sprites[/0/] :remote[] :narrator[苏珊娜] :color[#fff] <p>柳、柳、柳……柳芭老妈！？</p>
+
+:sprites[/0/] :remote[] :narrator[苏珊娜] :color[#fff] <p>新苏联最后的律——</p>
+
+:sprites[/0/] :remote[] :narrator[柳芭老妈] :color[#fff] <p>……你准备的贵腐很对我的胃口。</p>
+
+:sprites[/0/] :remote[] :narrator[柳芭老妈] :color[#fff] <p>接下来的事你应该明白该怎么做了吧？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>苏珊娜咽了咽口水，又把将要出口的话咽了回去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>半天后迟疑着开口。</p>
+
+:sprites[/0/] :remote[] :narrator[苏珊娜] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[苏珊娜] :color[#fff] <p>乘客信息表在工作间。</p>
+
+:sprites[/0/] :remote[] :narrator[柳芭老妈] :color[#fff] <p>很好，你的确是一个聪明的小姑娘。</p>
+
+:se[] /audio/se/AVG_Wheelchair.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>孱弱的老妇人此时完全变了个人，她踏着自己的轮椅，一手抓着一把骇人的枪，与优雅的音乐格格不入的惨烈笑声就像某种催命的乐符。</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从她身后的大门里，手持武器的匪徒井然有序地走了出来。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022summer_diningcar.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从律贼进门就一动不敢动的凯瑟琳颤颤巍巍地坐在吧台前面，低着头，连动也不敢动一下。</p>
+
+:classes[!fade-in] :sprites[NPC-Scalper/2/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>怎么办……玛姬……</p>
+
+:sprites[/0/] :remote[] :narrator[玛姬] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬依然趴在桌面上，一动不动。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>律贼们有条不紊地进行捆绑和搜索工作。</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凯瑟琳一边拽着玛姬的素体向吧台后躲藏，一边欣喜地发现了一个救星。</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_3.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——尼古拉。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴滴——通讯在响。</p>
+
+:sprites[NPC-NervousMan/0/] :remote[] :narrator[尼古拉] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不用接通也知道是谁。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在凯瑟琳看向他的时候，他当然也看见了凯瑟琳。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>并且知道玛姬肯定在不远处。</p>
+
+:sprites[NPC-NervousMan/0/] :remote[] :narrator[尼古拉] :color[#fff] <p><span style="color: #A9A9A9">蠢女人！都帮你拖延到十五分钟了！</span></p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>有异常？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在尼古拉身边的丹尼尔注意到了尼古拉的不自然。</p>
+
+:sprites[NPC-NervousMan/0/] :remote[] :narrator[尼古拉] :color[#fff] <p>……这里大部分都是些普通人形，能有什么异常？</p>
+
+:sprites[NPC-NervousMan/0/] :remote[] :narrator[尼古拉] :color[#fff] <p>想邀功也该换个硬茬。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>……还有好几节车厢，我们最好尽快布置干扰器。</p>
+
+:sprites[NPC-NervousMan/0/] :remote[] :narrator[尼古拉] :color[#fff] <p>不是只有你一个人干活，你负责洗手间那半截，我负责吧台这半截。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴滴——通讯持之以恒地响动。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼古拉默不作声地掐掉。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然后缓缓地给自觉躲到一边的人形们慢慢地捆绑。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>三分钟之后。</p>
+
+:classes[!fade-in] :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>……我已经处理好了。</p>
+
+:sprites[NPC-NervousMan/0/] :remote[] :narrator[尼古拉] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他才绑了四五个。</p>
+
+:sprites[NPC-OldLady/1/] :remote[] :narrator[柳芭老妈] :color[#fff] <p>……丹尼尔你帮他一起。</p>
+
+:sprites[NPC-NervousMan/0/] :remote[] :narrator[尼古拉] :color[#fff] <p>……我……</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丹尼尔无视尼古拉直接来到吧台。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>吧台下是瑟瑟发抖的凯瑟琳和躺在地上的玛姬。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丹尼尔脸色古怪地向柳芭老妈汇报。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>……老妈，玛姬·庞兹也在这里。</p>
+
+:sprites[NPC-OldLady/1/] :remote[] :narrator[柳芭老妈] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她看了尼古拉一眼。</p>
+
+:sprites[NPC-OldLady/1/] :remote[] :narrator[柳芭老妈] :color[#fff] <p>十分钟早就过了。</p>
+
+:sprites[NPC-OldLady/1/|NPC-NervousMan/0/] :remote[] :narrator[尼古拉] :color[#fff] <p>……</p>
+
+:sprites[NPC-OldLady/1/|NPC-NervousMan/0/] :remote[] :narrator[柳芭老妈] :color[#fff] <p>我们已经足够给塔亚柔斯面子了。</p>
+
+:sprites[NPC-OldLady/1/|NPC-NervousMan/0/] :remote[] :narrator[尼古拉] :color[#fff] <p>……是。</p>
+
+:sprites[NPC-OldLady/1/] :remote[] :narrator[柳芭老妈] :color[#fff] <p>如常处理。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>是！</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒——凯瑟琳听见头顶传来一声清脆的响声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那是解除保险栓的声音。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她缓缓地抬起头。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>……最好不要再见面了。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>你们一出现，我们就倒霉。</p>
+
+:sprites[NPC-Scalper/2/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>柳芭老妈……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柳芭老妈完全无视凯瑟琳的声音。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丹尼尔利索地将枪口抵在了凯瑟琳的胸口，瞄准了心智核心。</p>
+
+:sprites[NPC-Scalper/2/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>等一下！！！我们是有任务在身的……</p>
+
+:sprites[NPC-Scalper/2/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>我们……严格意义上来说，算同伙的……</p>
+
+:sprites[NPC-OldLady/1/|NPC-Scalper/2/] :remote[] :narrator[柳芭老妈] :color[#fff] <p>……</p>
+
+:sprites[NPC-Scalper/2/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>尼古拉先生，尼古拉先生救命啊！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼古拉看了她一眼，然后把头转向一边。</p>
+
+:sprites[NPC-Scalper/2/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她再次体会到了绝望。</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——丹尼尔用枪声做出了回答。</p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>子弹入体的瞬间，凯瑟琳被一阵大力推向一边！</p>
+
+:sprites[NPC-Scalper/2/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>！！玛姬！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>关键时刻玛姬醒来，而射中凯瑟琳的子弹在玛姬一推之下打偏，命中了凯瑟琳的腿部。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛姬抬起了头。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>……柳芭老妈。</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>洗手间里藏着战术人形。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>！</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>戒备！</p>
+
+:se[] /audio/se/AVG_Scene_Transfer.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>所有律贼们迅速拿起了武器，指着洗手间的位置。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>战术人形，和普通人形之间的差距隔着天堑。</p>
+
+:sprites[NPC-OldLady/1/] :remote[] :narrator[柳芭老妈] :color[#fff] <p>……别紧张。</p>
+
+:sprites[NPC-OldLady/1/] :remote[] :narrator[柳芭老妈] :color[#fff] <p>我们有足够的火力。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[丹尼尔] :color[#fff] <p>……是。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在所有律贼慢慢移向洗手间的时候。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>吧台下面——</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>你还能动吗？</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……恐怕不行。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>优先保证你和任务。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>……嗯。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>那个战术人形很强吗？</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>……用你最爱的电子游戏来做比方的话。</p>
+
+:sprites[NPC-Scalper/3/|ColtWalker/3/] :remote[] :narrator[玛姬] :color[#fff] <p>如果你的战斗力只有5，那她就是530000。</p>
+
+:sprites[NPC-Scalper/3/] :remote[] :narrator[凯瑟琳] :color[#fff] <p>……看来足够你乘乱逃离了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

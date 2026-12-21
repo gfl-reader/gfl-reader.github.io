@@ -23,8 +23,8 @@ export default defineConfig(({ mode }) => {
         input: BUILD_VIEWER ? {
           viewer: fileURLToPath(new URL('./viewer.html', import.meta.url)),
         } : {
-          editor: fileURLToPath(new URL('./index.html', import.meta.url)),
-          simulator: fileURLToPath(new URL('./simulator.html', import.meta.url)),
+          home: fileURLToPath(new URL('./index.html', import.meta.url)),
+          editor: fileURLToPath(new URL('./editor.html', import.meta.url)),
           covers: fileURLToPath(new URL('./covers.html', import.meta.url)),
         },
       },

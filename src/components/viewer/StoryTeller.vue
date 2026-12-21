@@ -55,6 +55,8 @@ const props = withDefaults(defineProps<{
   allowResume?: boolean,
   /** Language of the loaded story text. Defaults to the global setting. */
   storyLanguage?: 'en' | 'zh',
+  /** Whether this chapter has a stage-selection branch map. */
+  canOpenMap?: boolean,
 }>(), {
   allowResume: true,
 });
@@ -276,16 +278,30 @@ function afterAdvance() {
   }
 }
 
+let autoHandle: ReturnType<typeof setTimeout> | undefined;
+function cancelAuto() {
+  if (autoHandle !== undefined) {
+    clearTimeout(autoHandle);
+    autoHandle = undefined;
+  }
+}
+
 function maybeAutoAdvance() {
-  if (!props.navigationEnabled || !props.nextSuggestion) {
+  if (!props.navigationEnabled || !auto.value) {
     return;
   }
-  // Only swap to the next section automatically when the path is linear; when
-  // the story branches, let the reader pick.
-  if (!props.nextSuggestion.sameChapter || (props.branchChoices?.length ?? 0) > 1) {
+  if (!props.nextSuggestion || (props.branchChoices?.length ?? 0) > 1) {
+    auto.value = false;
     return;
   }
-  emit('navigate', props.nextSuggestion.key);
+  const target = props.nextSuggestion.key;
+  cancelAuto();
+  autoHandle = setTimeout(() => {
+    autoHandle = undefined;
+    if (auto.value) {
+      emit('navigate', target);
+    }
+  }, settings.autoDelay * 1000 + 600);
 }
 
 function nextLine(option?: number) {
@@ -335,6 +351,12 @@ function nextLine(option?: number) {
     saveProgressNow();
   }
   afterAdvance();
+  const branches = props.branchChoices?.length ?? 0;
+  if (props.navigationEnabled && !auto.value && props.nextSuggestion
+    && props.nextSuggestion.sameChapter && branches <= 1) {
+    emit('navigate', props.nextSuggestion.key);
+    return;
+  }
   maybeAutoAdvance();
 }
 
@@ -395,8 +417,6 @@ async function updateStory(chunk?: string) {
   loadedStoryKey.value = storyKey.value;
   storyLoaded.value = true;
   preloading.value = false;
-  auto.value = false;
-  // autoSpeed is persisted in settings and intentionally not reset here.
   nextLine();
 
   const record = getStoryProgress(loadedStoryKey.value);
@@ -480,20 +500,32 @@ function resumeStory() {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-let autoHandle: any = 0;
 function scheduleAuto() {
-  if (auto.value) {
-    autoHandle = setTimeout(nextLine, (text.value.length / 20) * (5000 / settings.autoSpeed));
-  } else if (autoHandle !== 0) {
-    clearTimeout(autoHandle);
-    autoHandle = 0;
+  if (!auto.value) {
+    cancelAuto();
+    return;
   }
+  if (ended.value || showingHistory.value || options.value.length > 0) {
+    return;
+  }
+  cancelAuto();
+  const wait = settings.autoDelay * 1000 + text.value.length * 12;
+  autoHandle = setTimeout(() => {
+    autoHandle = undefined;
+    if (auto.value && !ended.value) {
+      nextLine();
+    }
+  }, wait);
 }
 watch(auto, scheduleAuto);
-
-const autoSpeed = computed({
-  get: () => settings.autoSpeed,
-  set: (value: number) => { settings.autoSpeed = value; },
+watch(() => settings.autoDelay, () => { if (auto.value) scheduleAuto(); });
+const autoContinues = computed(() => auto.value && !!props.nextSuggestion
+  && (props.branchChoices?.length ?? 0) <= 1);
+const endTitle = computed(() => {
+  if (props.chapterComplete) {
+    return 'Chapter complete';
+  }
+  return (props.branchChoices?.length ?? 0) > 0 ? 'Branch complete' : 'End of story';
 });
 
 const hideText = computed({
@@ -540,6 +572,8 @@ const touchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 const timelineExpanded = ref(false);
 const timelineHoverIndex = ref<number | null>(null);
 const timelineElement = ref<HTMLDivElement>();
+let timelineDragging = false;
+let timelineCollapse: ReturnType<typeof setTimeout> | undefined;
 
 function timelineSegment(event: PointerEvent): number | null {
   const element = timelineElement.value;
@@ -553,19 +587,24 @@ function timelineSegment(event: PointerEvent): number | null {
 }
 
 function onTimelineDown(event: PointerEvent) {
+  if (timelineCollapse !== undefined) {
+    clearTimeout(timelineCollapse);
+    timelineCollapse = undefined;
+  }
+  timelineDragging = true;
   timelineExpanded.value = true;
   timelineHoverIndex.value = timelineSegment(event);
   (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
 }
 
 function onTimelineMove(event: PointerEvent) {
-  if (timelineExpanded.value || event.pointerType === 'mouse') {
+  if (timelineDragging || (event.pointerType === 'mouse' && !timelineExpanded.value)) {
     timelineHoverIndex.value = timelineSegment(event);
   }
 }
 
 function onTimelineLeave() {
-  if (!timelineExpanded.value) {
+  if (!timelineDragging) {
     timelineHoverIndex.value = null;
   }
 }
@@ -573,13 +612,28 @@ function onTimelineLeave() {
 function onTimelineUp(event: PointerEvent) {
   const index = timelineSegment(event);
   const parts = props.timeline;
-  if (index !== null && parts && parts[index]) {
+  if (timelineDragging && index !== null && parts && parts[index]) {
     emit('timeline-select', parts[index].key);
   }
+  timelineDragging = false;
   (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
   timelineHoverIndex.value = null;
-  setTimeout(() => { timelineExpanded.value = false; }, 400);
+  timelineCollapse = setTimeout(() => {
+    timelineExpanded.value = false;
+    timelineCollapse = undefined;
+  }, 250);
 }
+
+function onTimelineCancel(event: PointerEvent) {
+  timelineDragging = false;
+  (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
+  timelineHoverIndex.value = null;
+  timelineExpanded.value = false;
+}
+
+watch(() => props.timeline?.map((part) => `${part.key}:${part.status}`).join('|'), () => {
+  timelineHoverIndex.value = null;
+});
 
 const isFullscreen = ref(false);
 function refreshFullscreen() {
@@ -673,6 +727,8 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  auto.value = false;
+  cancelAuto();
   flushOnExit();
   window.removeEventListener('resize', updateViewport);
   window.removeEventListener('pagehide', handlePageHide);
@@ -694,7 +750,7 @@ onUnmounted(() => {
     :sprites="sprites"
     :remote="remote"
     :text-html="text"
-    :pop-char-animation-interval="auto ? 42 / autoSpeed : 42"
+    :pop-char-animation-interval="4200 / settings.textSpeed"
     :options="options"
     @click="() => { auto = false; nextLine(); }"
     @choose="(v) => nextLine(v)"
@@ -743,10 +799,10 @@ onUnmounted(() => {
           </div>
         </div>
       </div>
-      <div v-else-if="ended && !endPanelDismissed"
+      <div v-else-if="ended && !endPanelDismissed && !autoContinues"
         class="viewer-overlay" @click.stop @mousedown.stop>
         <div class="overlay-card end-card">
-          <h3>{{ chapterComplete ? 'Chapter complete' : 'End of story' }}</h3>
+          <h3>{{ endTitle }}</h3>
           <p class="overlay-subtitle">{{ currentTitle }}</p>
           <div v-if="nextSuggestion" class="overlay-actions">
             <button @click="navigateTo(nextSuggestion.key)">
@@ -762,6 +818,8 @@ onUnmounted(() => {
             </button>
           </div>
           <div v-if="showNextGame" class="overlay-next-game">
+            <img class="overlay-next-game-art" src="/covers/gfl2-exilium.jpg"
+              alt="Girls' Frontline 2: Exilium" />
             <p class="overlay-subtitle">
               The story continues in Girls' Frontline 2: Exilium.
             </p>
@@ -770,11 +828,12 @@ onUnmounted(() => {
             </a>
           </div>
           <div class="overlay-actions">
-            <button v-if="navigationEnabled" class="secondary" @click="emit('open-map')">
-              Stage selection
-            </button>
             <button v-if="navigationEnabled" class="secondary" @click="emit('home')">
-              Reading order
+              Home
+            </button>
+            <button v-if="navigationEnabled && canOpenMap" class="secondary"
+              @click="emit('open-map')">
+              Stage selection
             </button>
             <button class="secondary" @click="endPanelDismissed = true">Stay here</button>
           </div>
@@ -792,7 +851,7 @@ onUnmounted(() => {
           :class="{ expanded: timelineExpanded }"
           @pointerdown="onTimelineDown" @pointermove="onTimelineMove"
           @pointerleave="onTimelineLeave" @pointerup="onTimelineUp"
-          @pointercancel="onTimelineUp">
+          @pointercancel="onTimelineCancel">
           <span v-for="(part, i) in timeline" :key="part.key"
             class="timeline-part" :class="[part.status, {
               current: part.key === storyKey,
@@ -848,7 +907,7 @@ onUnmounted(() => {
 .chapter-timeline .timeline-part.current {
   background: #fdb300;
 }
-.chapter-timeline .timeline-part.preview {
+.chapter-timeline .timeline-part.preview:not(.current) {
   background: #ffd166;
 }
 .chapter-timeline .timeline-label {
@@ -939,6 +998,14 @@ onUnmounted(() => {
   margin-top: 1em;
   padding-top: 0.6em;
   border-top: 1px solid #ffffff1a;
+}
+.viewer-overlay .overlay-next-game-art {
+  display: block;
+  width: 100%;
+  max-height: 92px;
+  object-fit: cover;
+  margin-bottom: 0.6em;
+  border: 1px solid #ffffff22;
 }
 .viewer-overlay .overlay-next-game a {
   display: inline-block;

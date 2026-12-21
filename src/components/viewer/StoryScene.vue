@@ -250,27 +250,34 @@ watch(() => props.history, (history) => {
 }
 .story-background .button-slot button {
   color: white;
-  background-color: #0000;
-  border: 1px solid #fff8;
-  border-radius: 3px;
+  background-color: #0b0b0d99;
+  border: 1px solid #ffffffb3;
+  border-radius: 0;
   width: 45px;
   height: 45px;
   position: relative;
-  filter: drop-shadow(1px 1px 1px #fff8);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  filter: drop-shadow(1px 1px 2px #0009);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .story-background .button-slot button.toggled {
-  color: orange;
-  border: 1px solid orange;
-  box-shadow: 0 0 5px orange;
+  color: #fdb300;
+  border-color: #fdb300;
+  background-color: #0b0b0dd9;
+  box-shadow: 0 0 3px #fdb30066;
 }
 .story-background .button-slot button:not(:first-child) {
   margin-left: 1em;
 }
 .story-background .button-slot button:hover {
-  box-shadow: 0 0 3px white;
+  background-color: #0b0b0dd9;
+  border-color: #ffffff;
+  box-shadow: none;
 }
 .story-background .button-slot button:active {
-  box-shadow: 0 0 3px white inset;
+  background-color: #1a1a1fe6;
+  box-shadow: 0 0 2px #000a inset;
 }
 .story-background .button-slot button > svg {
   position: absolute;
