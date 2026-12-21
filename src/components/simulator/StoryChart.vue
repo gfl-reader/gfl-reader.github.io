@@ -32,6 +32,8 @@ function chapterForGraph(id: string) {
 const props = defineProps<{
   epName: string;
   focusKey?: string;
+  /** Only an explicit editor may connect nodes; the reader map is read-only. */
+  editable?: boolean;
 }>();
 const emit = defineEmits<{
   'update:value': [value: string],
@@ -60,7 +62,9 @@ const {
   onConnect, onNodeClick, toObject,
 } = useVueFlow();
 onConnect((params) => {
-  addEdges(params);
+  if (props.editable) {
+    addEdges(params);
+  }
 });
 
 onNodeClick((event) => {
@@ -99,13 +103,25 @@ function layout(chapter: string) {
   let groupMinY: number[][] = [];
   if (CHAPTER_GROUPS[chapter]) {
     let paddingTop = 0;
-    groupMinY = CHAPTER_GROUPS[chapter].map((group, i) => {
+    const sections = CHAPTER_GROUPS[chapter];
+    // Each section is laid out on its own lane. A generated map connects the
+    // end of one lane to the start of the next (curated reading order); that
+    // cross-lane edge is drawn by Vue Flow but must not pull the next lane's
+    // nodes into this dagre layout.
+    const sectionRoots = new Set(sections.map((group) => group[0]));
+    groupMinY = sections.map((group, i) => {
       const graph = newGraph();
       function copyDeep(id: string) {
         graph.setNode(id, connectivity.node(id));
-        (connectivity.successors(id) as unknown as string[])?.forEach(copyDeep);
+        (connectivity.successors(id) as unknown as string[])?.forEach((next) => {
+          if (!sectionRoots.has(next)) {
+            copyDeep(next);
+          }
+        });
         connectivity.outEdges(id)?.forEach(({ v, w }) => {
-          graph.setEdge(v, w);
+          if (graph.hasNode(v) && graph.hasNode(w)) {
+            graph.setEdge(v, w);
+          }
         });
       }
       group.forEach(copyDeep);
@@ -215,12 +231,15 @@ window.exportChart = () => {
 };
 </script>
 <template>
-  <div class="story-chart">
+  <div class="story-chart" :class="{ editable }">
     <div v-if="emptyMessage" class="story-chart-empty">{{ emptyMessage }}</div>
     <vue-flow v-else :nodes="nodes" :edges="edges"
       :connection-mode="ConnectionMode.Strict"
       :connection-line-type="ConnectionLineType.SimpleBezier"
       :nodes-draggable="false"
+      :nodes-connectable="!!editable"
+      :edges-updatable="!!editable"
+      :connect-on-click="!!editable"
     >
       <template #node-story="specialNodeProps">
         <story-node v-bind="specialNodeProps" />
@@ -271,5 +290,9 @@ window.exportChart = () => {
 }
 .story-chart :deep(.vue-flow__minimap-mask) {
   fill: #fdb30011;
+}
+.story-chart:not(.editable) :deep(.vue-flow__handle) {
+  pointer-events: none;
+  opacity: 0;
 }
 </style>

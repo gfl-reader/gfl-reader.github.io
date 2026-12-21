@@ -189,12 +189,20 @@ describe('in-script route choice mapping', () => {
     assert.deepEqual(root.options.map((option) => option.label), [
       'Branch A', 'Branch B', 'Branch C',
     ]);
-    assert.ok(root.options[0].length <= root.options[1].length);
-    assert.ok(root.options[0].length <= root.options[2].length);
+    // Side branches now wrap into the following numbered part, so every
+    // Isomer route reaches the finale instead of stopping at a dead end.
+    root.options.forEach((option) => {
+      assert.ok(option.length > 0);
+      assert.equal(option.deadEnd, false);
+    });
+    assert.equal(root.options[0].reconverges, true);
+    assert.equal(root.options[1].reconverges, true);
+    assert.equal(root.options[2].canonical, true);
     const nested = navigation.branchChoicesFor('-31-1a1-1.txt');
     if (!nested) throw new Error('missing nested Isomer split');
     assert.deepEqual(nested.options.map((option) => option.label), [
       'Branch A1', 'Branch A2',
     ]);
+    nested.options.forEach((option) => assert.equal(option.deadEnd, false));
   });
 });

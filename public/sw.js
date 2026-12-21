@@ -6,7 +6,7 @@
  * read chapters remain available without a connection.
  */
 
-const VERSION = 'gfstory-v4';
+const VERSION = 'gfstory-v3';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 
@@ -85,12 +85,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   const url = new URL(request.url);
-  const remoteMirrors = [
-    'gfstory-o3o.pages.dev',
-    'gfstory-en.pages.dev',
-    'gfstory.pages.dev',
-  ];
-  if (url.origin !== self.location.origin && !remoteMirrors.includes(url.hostname)) {
+  if (url.origin !== self.location.origin) {
     return;
   }
   if (request.headers.has('range')) {
