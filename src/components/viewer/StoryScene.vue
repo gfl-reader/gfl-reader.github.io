@@ -625,7 +625,30 @@ watch(() => props.history, (history) => {
 .fade-in.story-background .background-image, .fade-in.story-background .sprites {
   animation: fade-in 1s linear 0s 1;
 }
-</style>
+
+@media (max-width: 700px), (pointer: coarse) {
+  .story-background .button-slot {
+    margin: 0.4em 0.65em;
+    row-gap: 0.35em;
+  }
+  .story-background .button-slot button {
+    width: 38px;
+    height: 38px;
+  }
+  .story-background .button-slot button:not(:first-child) {
+    margin-left: 0.55em;
+  }
+  .story-background .button-slot button > svg {
+    width: 23px;
+    height: 23px;
+    max-width: 23px;
+    max-height: 23px;
+  }
+  .story-background .button-slot button > span {
+    font-size: 9px;
+    line-height: 1.1;
+  }
+}
 
 /* Forced landscape for browsers without the Screen Orientation API (iOS Safari):
  * the page is rendered at landscape dimensions and rotated when the device is
@@ -649,3 +672,4 @@ watch(() => props.history, (history) => {
     overflow: hidden;
   }
 }
+</style>

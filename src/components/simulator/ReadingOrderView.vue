@@ -1195,4 +1195,118 @@ function resume() {
     display: none;
   }
 }
+
+:global(html), :global(body) {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+@media (max-width: 700px) {
+  .reading-home {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+  .reading-topbar {
+    position: static;
+    padding: 0.6em 0.75em 0;
+  }
+  .topbar-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45em;
+  }
+  .brand-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.18em;
+  }
+  .brand-wordmark {
+    height: 1.28em;
+  }
+  .brand-title span {
+    font-size: 1.02em;
+    letter-spacing: 0.16em;
+    line-height: 1;
+  }
+  .reading-topbar p {
+    display: none;
+  }
+  .topbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.4em;
+  }
+  .topbar-stores {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.35em;
+    margin-right: 0;
+  }
+  .home-store-label {
+    font-size: 0.66em;
+  }
+  .home-data-button {
+    font-size: 0.68em;
+    padding: 0.28em 0.45em;
+  }
+  .language-toggle.compact {
+    margin-left: auto;
+  }
+  .topbar-tabs {
+    margin-top: 0.45em;
+    gap: 0.9em;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .tab {
+    font-size: 0.72em;
+    padding: 0.35em 0;
+    white-space: nowrap;
+  }
+  .reading-body {
+    padding: 0.9em 0.8em 4em;
+    overflow-x: hidden;
+  }
+  .reading-nav {
+    gap: 0.1em 0.7em;
+    margin-bottom: 0.8em;
+  }
+  .reading-nav .nav-item {
+    padding: 0.3em 0.45em;
+    font-size: 0.68em;
+  }
+  .reading-resume {
+    flex-wrap: wrap;
+    padding: 0.8em;
+    gap: 0.6em;
+  }
+  .reading-resume h3 {
+    font-size: 1em;
+  }
+  .resume-text {
+    display: none;
+  }
+  .install-banner {
+    padding: 0.8em;
+  }
+  .saga-heading {
+    margin: 2em 0 0.8em;
+  }
+  .saga-heading h2 {
+    font-size: 1.15em;
+  }
+  .saga-index {
+    font-size: 2em;
+  }
+  .manga-notice {
+    padding: 0.7em;
+    gap: 0.6em;
+  }
+  .manga-notice img {
+    width: 64px;
+  }
+  .next-unread-fab {
+    right: 0.7rem;
+    bottom: 0.7rem;
+  }
+}
 </style>

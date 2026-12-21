@@ -300,4 +300,30 @@ const artStyle = computed(() => skinArtStyle(props.art));
 .card-hit:disabled {
   cursor: default;
 }
+
+@media (max-width: 700px) {
+  .card-inner {
+    min-height: 92px;
+  }
+  .card-content {
+    min-height: 0;
+    padding: 0.6em 0.75em 2.05em;
+  }
+  .card-title {
+    font-size: 1.02em;
+  }
+  .card-kicker {
+    font-size: 0.56em;
+  }
+  .card-badge {
+    font-size: 0.55em;
+    margin-bottom: 0.2em;
+  }
+  .card-footer {
+    padding: 0.3em 0.7em;
+  }
+  .variant-side .card-inner {
+    min-height: 82px;
+  }
+}
 </style>

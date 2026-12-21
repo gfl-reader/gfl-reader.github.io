@@ -917,9 +917,9 @@ onUnmounted(() => {
       <span>{{ hideText ? 'Show' : 'Hide' }}</span>
     </button>
     <button v-if="touchDevice" @click="toggleLandscape" :class="{ toggled: landscape }">
-      <screen-lock-landscape-filled></screen-lock-landscape-filled><span>Landscape</span>
+      <screen-lock-landscape-filled></screen-lock-landscape-filled><span>Land</span>
     </button>
-    <button @click="toggleFullscreen" :class="{ toggled: isFullscreen }">
+    <button v-if="!touchDevice" @click="toggleFullscreen" :class="{ toggled: isFullscreen }">
       <fullscreen-exit-filled v-if="isFullscreen"></fullscreen-exit-filled>
       <fullscreen-filled v-else></fullscreen-filled>
       <span>{{ isFullscreen ? 'Exit' : 'Full' }}</span>
