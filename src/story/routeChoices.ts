@@ -23,40 +23,37 @@ export interface RouteChoiceDecision {
 }
 
 export const ROUTE_CHOICES: Record<string, RouteChoiceRule[]> = {
-  // Waste: helipad repairs -> Safe House (main route), command post -> Nightfall (dead end).
+  // Waste: helipad repairs -> Safe House (right path), command post -> Nightfall (the lie ending).
   '-24-2-1.txt': [
     { match: 'helipad for repairs', targetKey: '-24-4-1.txt' },
     { match: 'sangvis command post', targetKey: '-24-3-2first.txt' },
   ],
-  // The alternate Waste Part 2 keeps its own "back to the choice" retry option.
-  '-24-2-2.txt': [
-    { match: 'helipad for repairs', targetKey: '-24-4-1.txt' },
-  ],
-  // Reserve Outpost: rescue the T-Dolls -> The Last Day, capture -> Farewell, Scarecrow.
+  // Reserve Outpost: rescue the T-Dolls -> The Last Day (right path),
+  // capture the command post -> Farewell, Scarecrow -> Bloodless Battlefield (the lie ending).
   '-24-6-1.txt': [
     { match: 'rescue the griffin t dolls', targetKey: '-24-8-1.txt' },
     { match: 'capture the enemy command post', targetKey: '-24-7-1.txt' },
   ],
-  // The alternate Reserve Outpost Part 2 retries the rescue branch.
-  '-24-6-2.txt': [
-    { match: 'rescue the griffin t dolls', targetKey: '-24-8-1.txt' },
-  ],
-  // Defense Outpost 2: rescue -> Defense Outpost 3, occupy -> inline dead end.
+  // Defense Outpost 2: mount a rescue -> Defense Outpost 3 (right path),
+  // occupy the command post -> Howl of Terror (the lie ending).
   '-25-4-1.txt': [
     { match: 'mount a rescue', targetKey: '-25-5-1.txt' },
-    { match: 'occupy the enemy command post', inlineDeadEnd: true },
+    { match: 'occupy the enemy command post', targetKey: '-25-13-2first.txt' },
   ],
-  // Defense Outpost 3: rescue -> Just Kidding (rejoins later), occupy -> inline dead end.
+  // Defense Outpost 3: mount a rescue -> Defense Outpost 4 (right path),
+  // occupy the command post -> Just Kidding (forgoes the rescue and rejoins later).
   '-25-5-1.txt': [
-    { match: 'mount a rescue', targetKey: '-25-6-1.txt' },
-    { match: 'occupy the enemy command post', inlineDeadEnd: true },
+    { match: 'mount a rescue', targetKey: '-25-7-1.txt' },
+    { match: 'occupy the enemy command post', targetKey: '-25-6-1.txt' },
   ],
-  // Defense Outpost 4: take the risk -> Exploratory Attack, forgo -> inline dead end.
+  // Defense Outpost 4: take the risk -> Exploratory Attack (right path),
+  // forgo the rescue -> Just Kidding (rejoins later).
   '-25-7-1.txt': [
     { match: 'take the risk', targetKey: '-25-8-1.txt' },
-    { match: 'forgo the rescue', inlineDeadEnd: true },
+    { match: 'forgo the rescue', targetKey: '-25-6-1.txt' },
   ],
-  // Black Doll: three outgoing branches.
+  // Black Doll: radar -> Safe and Sound, helipad -> Short-lived Peace (lie endings),
+  // command post -> Final Flight (right path to the next storyline).
   '-25-11-1.txt': [
     { match: 'radar', targetKey: '-25-14-2first.txt' },
     { match: 'helipad', targetKey: '-25-15-2first.txt' },

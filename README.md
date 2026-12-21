@@ -1,6 +1,6 @@
-# gfStory-en
+# GFL1 Reader
 
-A Girls's Frontline cutscene simulator.
+A fan-made, installable Girls' Frontline story reader built on gfStory.
 
 ## How to build
 
@@ -145,28 +145,37 @@ from), and the workflow verifies, builds and publishes `dist/`.
 
 ## Reading experience
 
-- **Reading order home page** (`simulator.html`) - a chapter-card timeline
-  organised into four arcs (Sangvis Ferri, KCCO, Berlin, Frankfurt) with the
-  neural-upgrade stories in their recommended places. Story library tabs along
-  the top switch between the reading order and every other chapter category.
-  The order ends with a link to the GFL2 reader on ogas.app.
+- **Home page** (`index.html`) - a reading-order timeline for the four main
+  arcs (Sangvis Ferri, KCCO, Berlin, Frankfurt), followed by tabs for the main
+  story, minor events, collaborations, neural upgrades, Griffin memories,
+  anniversaries, letters and skin stories. It includes a `Last read` card and
+  a `Next chapter` shortcut, plus links to play the game on Steam, Google Play
+  and the App Store.
+- **Branch-aware reader** - Continuum Turbulence route choices follow the
+  branch graph; dead-end routes return to their choice, checkpoints preserve
+  the exact saved position, and the next-chapter prompt waits until every
+  branch in the chapter is complete.
 - **Reading progress** is stored on-device (IndexedDB with a synchronous
   `localStorage` mirror and a persistent-storage request). Chapters show read
-  or in-progress markers and can be marked read/unread by hand. Reopening the
-  site offers to resume the chapter you last had open.
-- **Reader controls**: a hide-text box button, a wider desktop text box that
-  can be resized by dragging its top edge (double-click resets), fullscreen,
-  a compact timeline for the current chapter (hover or drag on mobile to skim
-  sections, with read/unread tracking when jumping), and a mobile landscape
-  lock that falls back to a rotated layout on Safari.
-- **Automatic progression**: linear chapters advance to the next section
-  automatically; at a branch you are offered the unread branches, and after a
-  dead end the reader offers to go back to the choice.
-- **Bilingual stories**: switch between English and Chinese with the EN / 中
-  buttons on the home page or in the story library menu.
-- **Audio preloading**: every audio file referenced by the loaded story is
-  warmed in the background to avoid mobile stutter when music or sound effects
-  start.
+  or in-progress markers and can be marked read/unread by hand. Reopening a
+  fully read chapter starts it fresh; reopening the last-read chapter resumes
+  from the saved line.
+- **Reader controls**: text speed, auto delay, master volume, English/Chinese
+  toggle, hide-text box, fullscreen, a resizable text box (drag the top or
+  right edge; double-click the top edge resets height), a compact chapter
+  timeline with read/unread previews, and a mobile landscape lock. Every
+  setting is saved locally and restored on reload.
+- **MOD and skin artwork** is aligned with per-sprite face anchors so every
+  character face sits consistently on its card; skin artwork is scaled from
+  its detected face size.
+- **Reading order and library** use consistent chapter/neural-upgrade labels,
+  show the franchise pairing on collaboration cards, and label Maze Guess and
+  Lost in Thoughts as `Minor Event - Backstory`.
+- **Backup and offline** - export/import JSON backups of progress and
+  settings, install as a PWA, and use previously opened stories and assets
+  offline.
+- **Share previews** - Open Graph and Twitter Card metadata plus a
+  `public/og-preview.png` social card are embedded in the home page head.
 
 ## Continuous integration and tests
 
@@ -177,6 +186,8 @@ from), and the workflow verifies, builds and publishes `dist/`.
   mirrored data.
 - `pnpm build-cover-candidates` - scans the mirrored stories and writes
   `src/data/chapter-cover-candidates.json` (BG/CG candidates per chapter).
+- `pnpm build-mod-dolls` / `pnpm build-skin-covers` - regenerate sprite metrics
+  and skin cover data.
 
 ## Choosing covers
 

@@ -71,7 +71,7 @@ export interface ChapterBranchGraph {
   sectionByNode: Map<string, number>;
   canonicalNext: Map<string, string | undefined>;
   branchChoices(nodeKey: string): BranchChoices | undefined;
-  routeForNode(nodeKey: string): RouteInfo | undefined;
+  routeForNode(nodeKey: string, viaNodeKey?: string): RouteInfo | undefined;
   canonicalRouteForSection(sectionIndex: number): string[];
 }
 
@@ -291,7 +291,33 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
     return path;
   }
 
-  function routeForNode(nodeKey: string): RouteInfo | undefined {
+  function appendContinuation(
+    activeNodes: string[],
+    section: SectionGraph,
+  ) {
+    const seen = new Set(activeNodes);
+    let current = section.canonicalNext.get(activeNodes[activeNodes.length - 1]);
+    while (current && !seen.has(current)) {
+      seen.add(current);
+      activeNodes.push(current);
+      // Rejoined the canonical route: continue along its remaining suffix.
+      const rejoined = section.canonicalRoute.indexOf(current);
+      if (rejoined >= 0) {
+        const suffix = section.canonicalRoute.slice(rejoined + 1);
+        for (let i = 0; i < suffix.length; i += 1) {
+          const next = suffix[i];
+          if (!seen.has(next)) {
+            seen.add(next);
+            activeNodes.push(next);
+          }
+        }
+        break;
+      }
+      current = section.canonicalNext.get(current);
+    }
+  }
+
+  function routeForNode(nodeKey: string, viaNodeKey?: string): RouteInfo | undefined {
     const sectionIndex = sectionByNode.get(nodeKey);
     if (sectionIndex === undefined) {
       return undefined;
@@ -299,7 +325,19 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
     const section = sections[sectionIndex];
     const canonicalIndex = section.canonicalRoute.indexOf(nodeKey);
     let activeNodes: string[];
-    if (canonicalIndex >= 0) {
+    const viaRoute = viaNodeKey && viaNodeKey !== nodeKey
+      ? routeForNode(viaNodeKey)
+      : undefined;
+    if (viaRoute && (successors.get(viaNodeKey!) ?? []).includes(nodeKey)) {
+      // The reader picked this branch at viaNodeKey; keep the actual path that
+      // reached the split (the same node can be reached from different splits)
+      // and continue from the chosen target.
+      activeNodes = [
+        ...viaRoute.steps.slice(0, viaRoute.currentStepIndex + 1).map((step) => step.nodeKey),
+        nodeKey,
+      ];
+      appendContinuation(activeNodes, section);
+    } else if (canonicalIndex >= 0) {
       activeNodes = [...section.canonicalRoute];
     } else {
       // Follow the canonical storyline as long as possible, then leave it
@@ -340,26 +378,7 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
       if (activeNodes.length === 0) {
         activeNodes = [nodeKey];
       }
-      const seen = new Set(activeNodes);
-      let current = section.canonicalNext.get(nodeKey);
-      while (current && !seen.has(current)) {
-        seen.add(current);
-        activeNodes.push(current);
-        // Rejoined the canonical route: continue along its remaining suffix.
-        const rejoined = section.canonicalRoute.indexOf(current);
-        if (rejoined >= 0) {
-          const suffix = section.canonicalRoute.slice(rejoined + 1);
-          for (let i = 0; i < suffix.length; i += 1) {
-            const next = suffix[i];
-            if (!seen.has(next)) {
-              seen.add(next);
-              activeNodes.push(next);
-            }
-          }
-          break;
-        }
-        current = section.canonicalNext.get(current);
-      }
+      appendContinuation(activeNodes, section);
     }
     if (activeNodes.length === 0) {
       activeNodes = [nodeKey];

@@ -82,7 +82,6 @@ const props = withDefaults(defineProps<{
   canOpenMap?: boolean,
   resetKeys?: string[],
   autoResume?: boolean,
-  startHint?: string,
   /** Restore the saved interpreter state at the last displayed choice. */
   resumeAtChoice?: boolean,
   /** Reopen the branch split at its saved end state (branch chooser). */
@@ -156,6 +155,11 @@ function stripHtml(html: string) {
 /** The Brocatel compiler escapes Markdown punctuation in its Lua output. */
 function cleanStoryText(html: string) {
   return html.replace(/\\([\\`*_{}[\]()#+\-.!>~&|])/g, '$1');
+}
+
+/** Plain visible text, used to tell real story lines from staging-only blanks. */
+function visibleStoryText(html: string) {
+  return html.replace(/<[^>]*>/g, '').replace(/&nbsp;/gi, ' ').replace(/\u200b/g, '').trim();
 }
 
 const showingHistory = ref<HistoryLine[]>();
@@ -399,7 +403,10 @@ function nextLine(option?: number) {
       playAudio(toText(line.text));
     } else if (tags.audio !== undefined) {
       updateAudio(toText(line.text));
-    } else {
+    } else if (visibleStoryText(line.text) !== '') {
+      // Staging-only blank lines at the end of a file are not reader turns.
+      // Leave the last real line untouched so the completion panel appears
+      // over it, instead of over an extra empty click or a wiped-out text box.
       updateLine(line.text, tags);
       afterAdvance();
       return;
@@ -407,7 +414,11 @@ function nextLine(option?: number) {
     l = story.next();
   }
   options.value = [];
-  text.value = '<i>End of story</i>';
+  // Keep the final prose on screen behind the completion panel. Only use the
+  // generic placeholder for a file that never produced visible text.
+  if (visibleStoryText(text.value) === '') {
+    text.value = '<i>End of story</i>';
+  }
   ended.value = true;
   if (canPersist.value) {
     saveProgressNow();
@@ -458,8 +469,12 @@ async function updateStory(chunk?: string) {
     saveProgressNow();
     flushProgress();
   }
+  // Hide the previous story's end/resume overlays immediately; the parent's
+  // loading prop is cleared before the new chunk finishes compiling here.
+  preloading.value = true;
   const s = chunk ?? await getGlobalStory();
   if (s.trim() === '') {
+    preloading.value = false;
     return;
   }
   if (!props.storyKey) {
@@ -906,8 +921,8 @@ onUnmounted(() => {
       <span>{{ isFullscreen ? 'Exit' : 'Full' }}</span>
     </button>
     <template #overlay>
-      <div v-if="startHint" class="start-hint-toast">{{ startHint }}</div>
-      <div v-if="showResumePrompt && !loading" class="viewer-overlay" @click.stop @mousedown.stop>
+      <div v-if="showResumePrompt && !loading && !preloading"
+        class="viewer-overlay" @click.stop @mousedown.stop>
         <div class="overlay-card resume-card">
           <h3>Continue reading?</h3>
           <p class="overlay-subtitle">{{ currentTitle }}</p>
@@ -920,7 +935,7 @@ onUnmounted(() => {
           </div>
         </div>
       </div>
-      <div v-else-if="ended && !endPanelDismissed && !autoContinues && !loading"
+      <div v-else-if="ended && !endPanelDismissed && !autoContinues && !loading && !preloading"
         class="viewer-overlay" @click.stop @mousedown.stop>
         <div class="overlay-card end-card">
           <h3>{{ endTitle }}</h3>
@@ -1030,6 +1045,7 @@ onUnmounted(() => {
           @pointerleave="onTimelineLeave" @pointerup="onTimelineUp"
           @pointercancel="onTimelineCancel">
           <span v-for="(part, i) in timeline" :key="part.key"
+            :title="part.title"
             class="timeline-part" :class="[part.status, {
               current: part.current !== undefined ? part.current : part.key === storyKey,
               preview: timelineHoverIndex === i,
@@ -1112,22 +1128,6 @@ onUnmounted(() => {
   justify-content: center;
   background: #0007;
   padding: 1em;
-}
-.start-hint-toast {
-  position: absolute;
-  left: 50%;
-  top: 4.4em;
-  transform: translateX(-50%);
-  z-index: 6;
-  max-width: calc(100% - 2em);
-  padding: 0.45em 0.9em;
-  border: 1px solid #fdb30088;
-  border-radius: 999px;
-  background: #0b0b0de6;
-  color: #fdb300;
-  font-size: 0.8em;
-  box-shadow: 0 4px 16px #000a;
-  pointer-events: none;
 }
 .viewer-overlay .overlay-card {
   width: min(32em, 100%);

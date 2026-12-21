@@ -34,7 +34,7 @@ const {
 
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{
-  (event: 'select', key: string, hint?: string): void,
+  (event: 'select', key: string): void,
   (event: 'resume', key: string): void,
   (event: 'open-menu'): void,
   (event: 'open-map', ep: string): void,
@@ -192,23 +192,8 @@ function openKeys(keys: string[]) {
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   const key = recommendedStart(keys);
   if (key) {
-    // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    emit('select', key, startHintForKey(key));
+    emit('select', key);
   }
-}
-
-function startHintForKey(key: string): string | undefined {
-  const base = navigation.storyStartKey(key);
-  const route = navigation.routeForEntry(base);
-  if (!route || route.steps.length === 0) {
-    return undefined;
-  }
-  const firstStep = route.steps[0];
-  const onFirstStep = base === firstStep.nodeKey
-    || firstStep.partKeys.includes(key);
-  return onFirstStep
-    ? 'Starting from the first section of the first storyline'
-    : 'Continuing at the next unread section on this storyline';
 }
 
 function recommendedStart(keys: string[]): string | undefined {
@@ -245,7 +230,7 @@ function openChapter(chapter: Chapter) {
   }
   const key = recommendedStart(entries.map((e) => e.key));
   if (key) {
-    emit('select', key, startHintForKey(key));
+    emit('select', key);
   }
 }
 
