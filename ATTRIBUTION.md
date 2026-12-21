@@ -6,21 +6,18 @@ non-commercial fan-made story reader. This project is not affiliated with or
 endorsed by MICA Team or Sunborn. If you are a rights holder and want something
 removed, please open an issue.
 
-The files under `public/stories`, `public/stories-cn`, `public/images` and
-`public/audio` were mirrored from these community deployments, preferring the
-original project and the most up-to-date fork where they differ:
+**All English story work — the English scripts, localization text and English chapter data — was borrowed from [AmaryllisWorks' GFL Cutscene Interpreter](https://gfl.amaryllisworks.pw/)** (also linked from its [author hub](https://amaryllisworks.pw/) and the community resources list on the IOP Wiki). We use its hosted English `avgtxt/en` content and chapter database; its AGPLv3 application source code is not copied into this project. Only the game text itself remains the property of MICA Team / Sunborn.
+
+The mirrored asset files under `public/stories`, `public/stories-cn`, `public/images` and `public/audio` come from these community deployments, preferring the original project and the most up-to-date fork where they differ:
 
 | Content | Source | Notes |
 | --- | --- | --- |
-| English stories and assets | <https://gfstory-o3o.pages.dev> (moh / yutsuku's fork of gfStory-en) | Most recent English data, including chapters 15.7–15.9. Used as the primary source. |
-| English stories and assets (fallback) | <https://gfstory-en.pages.dev> (shiropantsu's gfStory-en) | Used only when the primary source lacks a file. |
+| English stories | [GFL Cutscene Interpreter](https://gfl.amaryllisworks.pw/) by AmaryllisWorks | Source of all borrowed English work. |
+| Mirrored English assets | <https://gfstory-o3o.pages.dev> (moh / yutsuku's fork of gfStory-en) | Deployment used to mirror images/audio and packaged story files. |
+| Mirrored English assets (fallback) | <https://gfstory-en.pages.dev> (shiropantsu's gfStory-en) | Used only when the primary mirror lacks a file. |
 | Chinese stories | <https://gfstory.pages.dev> (gudzpoz's original gfStory) | Original upstream project. |
 
-The English chapter index was merged from yutsuku's deployment; chapters
-15.7 (Roche Limit), 15.8 (Virtual Pair) and 15.9 (Quantum Fluctuation) were
-restored as main chapters using the names recorded in the
-[gfl-cutscene-interpreter](https://github.com/amaryllisworks/gfl-cutscene-interpreter)
-database.
+The English chapter index and names were merged from the GFL Cutscene Interpreter database and the mirrored deployment; chapters 15.7 (Roche Limit), 15.8 (Virtual Pair) and 15.9 (Quantum Fluctuation) were restored as main chapters using the names recorded there.
 
 Chapter cover images under `public/covers` were downloaded from the
 [IOP Wiki](https://iopwiki.com/wiki) (CC BY-SA unless otherwise noted); each is
