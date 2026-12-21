@@ -463,20 +463,37 @@ const branchChoices = computed(() => {
   if (!choices || choices.options.length < 2) {
     return [];
   }
-  return choices.options.map((option) => {
-    let description = 'Alternate branch - rejoins the main storyline later';
-    if (option.canonical) {
-      description = 'Main storyline';
-    } else if (option.deadEnd) {
-      description = 'Short branch - ends before the main ending';
-    }
+  const options = choices.options.map((option) => {
+    const unread = navigation.storyPartEntries(option.key)
+      .some((part) => !isStoryRead(part.key));
     return {
       key: option.key,
       title: formatSectionLabel(option.key, false),
-      description,
-      accent: option.canonical ? 'primary' as const : 'branch' as const,
+      description: option.label,
+      accent: 'branch' as 'primary' | 'branch',
+      unread,
+      length: option.length,
+      canonical: option.canonical,
     };
   });
+  // Lead with the shortest unread branch so it is favored first. Once it is
+  // read, the next-shortest unread branch takes the highlight, gradually
+  // steering toward the longest remaining route (usually the main storyline).
+  options.sort((a, b) => {
+    if (a.unread !== b.unread) {
+      return a.unread ? -1 : 1;
+    }
+    return a.unread ? a.length - b.length : 0;
+  });
+  const primaryIndex = options.some((option) => option.unread)
+    ? options.findIndex((option) => option.unread)
+    : options.findIndex((option) => option.canonical);
+  if (primaryIndex >= 0) {
+    options[primaryIndex].accent = 'primary';
+  }
+  return options.map(({
+    unread, length, canonical, ...choice
+  }) => choice);
 });
 const backToChoice = computed(() => {
   const route = activeRoute.value;

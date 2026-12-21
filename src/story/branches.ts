@@ -3,6 +3,10 @@ import type { StoryEntry } from './navigation';
 export interface BranchOption {
   /** First file key of the target story (its "section 1"). */
   key: string;
+  /** Hierarchical label within this chapter: Branch A, Branch B, Branch A1... */
+  label: string;
+  /** Number of story nodes along the longest path from this branch. */
+  length: number;
   /** User facing story name. */
   title: string;
   /** The branch stops before the section's canonical ending. */
@@ -257,6 +261,67 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
     });
   });
 
+  // Label every split contextually: root splits are Branch A/B/C..., and a
+  // split reached through Branch A uses Branch A1/A2... Labels reset for each
+  // section root and never depend on where a file happens to sit numerically.
+  const branchLabels = new Map<string, Map<string, string>>();
+  const traversed = new Set<string>();
+  const labelBranches = (section: SectionGraph, nodeKey: string, prefix: string) => {
+    const visitKey = `${nodeKey}|${prefix}`;
+    if (traversed.has(visitKey)) {
+      return;
+    }
+    traversed.add(visitKey);
+    const nextList = (successors.get(nodeKey) ?? [])
+      .filter((next) => section.nodes.has(next));
+    if (nextList.length === 0) {
+      return;
+    }
+    if (nextList.length === 1) {
+      labelBranches(section, nextList[0], prefix);
+      return;
+    }
+    let labels = branchLabels.get(nodeKey);
+    if (!labels) {
+      labels = new Map<string, string>();
+      nextList.forEach((child, index) => {
+        const suffix = prefix === '' ? String.fromCharCode(65 + index) : `${index + 1}`;
+        labels!.set(child, `${prefix}${suffix}`);
+      });
+      branchLabels.set(nodeKey, labels);
+    }
+    nextList.forEach((child) => {
+      labelBranches(section, child, labels!.get(child) ?? prefix);
+    });
+  };
+  sections.forEach((section) => {
+    section.roots.forEach((root) => labelBranches(section, root, ''));
+  });
+
+  const branchLengths = new Map<string, number>();
+  sections.forEach((section) => {
+    const visiting = new Set<string>();
+    const measure = (nodeKey: string): number => {
+      const cached = branchLengths.get(nodeKey);
+      if (cached !== undefined) {
+        return cached;
+      }
+      if (visiting.has(nodeKey)) {
+        return 0;
+      }
+      visiting.add(nodeKey);
+      const nextList = (successors.get(nodeKey) ?? [])
+        .filter((next) => section.nodes.has(next));
+      const length = nextList.length === 0
+        ? 1
+        : 1 + Math.max(...nextList.map(measure));
+      visiting.delete(nodeKey);
+      branchLengths.set(nodeKey, length);
+      return length;
+    };
+    section.nodes.forEach((nodeKey) => { measure(nodeKey); });
+  });
+
   function pathWithin(
     section: SectionGraph,
     start: string,
@@ -473,8 +538,11 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
       return undefined;
     }
     const canonicalKey = section.canonicalNext.get(nodeKey);
-    const options: BranchOption[] = nextList.map((key) => ({
+    const labels = branchLabels.get(nodeKey);
+    const options: BranchOption[] = nextList.map((key, index) => ({
       key,
+      label: `Branch ${labels?.get(key) ?? String.fromCharCode(65 + index)}`,
+      length: branchLengths.get(key) ?? 1,
       title: parts.get(key)?.[0]?.story.name ?? key,
       deadEnd: !section.reachesTerminal.has(key),
       reconverges: section.reachesTerminal.has(key) && key !== canonicalKey,
