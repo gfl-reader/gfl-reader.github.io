@@ -1144,8 +1144,10 @@ onUnmounted(() => {
   display: flex;
   align-items: flex-start;
   gap: 0;
+  width: fit-content;
+  max-width: 100%;
   overflow-x: auto;
-  padding: 0.15em 0 0.25em;
+  padding: 10px 0 4px;
   scrollbar-width: thin;
   scrollbar-color: #fdb30088 transparent;
   touch-action: pan-x;
@@ -1153,14 +1155,15 @@ onUnmounted(() => {
 .timeline-track::before {
   content: "";
   position: absolute;
-  left: 48px;
-  right: 48px;
-  top: 8px;
+  left: 66px;
+  right: 66px;
+  top: 16px;
   height: 2px;
   background: #ffffff2e;
 }
 .timeline-node {
   position: relative;
+  box-sizing: border-box;
   flex: 0 0 132px;
   display: flex;
   flex-direction: column;
@@ -1178,9 +1181,10 @@ onUnmounted(() => {
 .timeline-node-dot {
   position: relative;
   z-index: 1;
-  width: 12px;
-  height: 12px;
-  margin-top: 2px;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin-top: 0;
   background: #2a2a32;
   border: 2px solid #ffffff55;
   border-radius: 50%;
@@ -1195,12 +1199,10 @@ onUnmounted(() => {
   border-color: #fdb300aa;
 }
 .timeline-node.current .timeline-node-dot {
-  width: 16px;
-  height: 16px;
-  margin-top: 0;
   background: #fdb300;
   border-color: #fff;
   box-shadow: 0 0 0 4px #fdb30033;
+  transform: scale(1.25);
 }
 .timeline-node-label {
   display: -webkit-box;
