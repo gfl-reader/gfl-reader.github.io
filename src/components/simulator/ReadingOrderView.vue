@@ -304,8 +304,8 @@ function resume() {
             <div class="manga-info">
               <h3>Sangvis Ferri Arc is available as an official manga</h3>
               <p>
-                You can read the official Girls' Frontline manga on MangaDex for an
-                alternative and occasionally better way to read the Sangvis Ferri arc
+                You can read the official Girls' Frontline manga on MangaDex for a
+                better way to experience the Sangvis Ferri Arc
               </p>
               <a class="manga-link"
                 href="https://mangadex.org/title/f677ba49-3348-4922-a772-f402a8aa0fb7/girls-frontline"

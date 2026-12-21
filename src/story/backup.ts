@@ -32,7 +32,7 @@ export async function importBackupData(file: File): Promise<{ ok: boolean; messa
     }
     if (data.settings && typeof data.settings === 'object') {
       Object.assign(settings, data.settings);
-      if (!(settings.textSpeed >= 50 && settings.textSpeed <= 300)) {
+      if (!(settings.textSpeed >= 50 && settings.textSpeed <= 500)) {
         settings.textSpeed = 100;
       }
       if (!(settings.autoDelay >= 0.2 && settings.autoDelay <= 4)) {

@@ -532,6 +532,12 @@ const hideText = computed({
   get: () => settings.textboxHidden,
   set: (value: boolean) => { settings.textboxHidden = value; },
 });
+function updateTextWidth(width: number) {
+  settings.textWidth = width;
+}
+function resetTextWidth() {
+  settings.textWidth = null;
+}
 
 const viewport = ref({ width: window.innerWidth, height: window.innerHeight });
 function updateViewport() {
@@ -760,8 +766,11 @@ onUnmounted(() => {
     :hide-text="hideText"
     resizable
     :text-height="textHeight"
+    :text-width="settings.textWidth"
     @update:text-height="updateTextHeight"
     @reset:text-height="resetTextHeight"
+    @update:text-width="updateTextWidth"
+    @reset:text-width="resetTextWidth"
   >
     <button v-if="menuButton" @click="emit('menu')">
       <menu-filled></menu-filled><span>Menu</span>
