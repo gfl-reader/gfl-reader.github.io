@@ -136,7 +136,7 @@ describe('generated Storyline Connections maps', () => {
     });
     assert.equal(multiNodeChapters, 190);
     assert.equal(singleNodeChapters, 88);
-    assert.equal(generatedEdges, 3047);
+    assert.equal(generatedEdges, 3087);
   });
 
   test('interpreter perspective lanes stay separate with no invented bridges', () => {
@@ -277,6 +277,54 @@ describe('hand-authored Storyline Connections maps', () => {
     // retelling, not a duplicate catalog entry to delete.
     assert.equal(CHAPTER_EDGES['main::Prologue'].length, 11);
     assert.equal(CHAPTER_EDGES['main::EP. 0 Chapter 0'].length, 8);
+  });
+
+  test('Sangvis Ferri Arc early chapters keep every stage separate and connected', () => {
+    for (let number = 1; number <= 8; number += 1) {
+      const chapter = rawChapters.main.find((item) => item.name.startsWith(`EP. ${number} `));
+      if (!chapter) throw new Error(`missing EP ${number}`);
+      const modes = chapter.stories.filter((story) => story.name !== 'Always-404');
+      assert.equal(modes.length, 14, `EP ${number}: six Normal + four Emergency + four Night stages`);
+      modes.forEach((story, index) => {
+        assert.equal(
+          story.files.length,
+          number === 8 && index === 11 ? 3 : 2,
+          `EP ${number} ${story.name}: all parts of its own stage`,
+        );
+      });
+      const id = chapterGraphId('main', chapter.name);
+      const map = (generatedMaps.chapters as Record<string, {
+        groups: string[][]; edges: { source: string; target: string }[];
+      }>)[id];
+      if (!map) throw new Error(`missing generated map ${id}`);
+      assert.equal(map.groups.length, number === 1 ? 4 : 3);
+      assert.equal(map.edges.length, 11);
+    }
+    const ep1 = rawChapters.main.find((item) => item.name === 'EP. 1 Awakening');
+    assert.deepEqual(ep1?.stories.slice(0, 3).map((story) => story.name), [
+      'Drill', 'Transport the Injured', 'Investigate Anomalies',
+    ]);
+    assert.deepEqual(ep1?.stories.at(-1), {
+      name: 'Always-404',
+      description: '',
+      files: [
+        'always-404-1-1-1.txt', 'battleavg/always-404-1-1-2.txt', 'always-404-1-1-3.txt',
+      ],
+    });
+    const ep8 = rawChapters.main.find((item) => item.name === 'EP. 8 Spark');
+    assert.deepEqual(ep8?.stories.slice(2, 5).map((story) => story.name), [
+      'Acceleration', 'Unwelcomed Guest', 'Shadow in the Sky',
+    ]);
+    const arctic = rawChapters.main.find((item) => item.name === 'EP. 7.5 Arctic Warfare');
+    assert.equal(arctic?.stories.length, 13);
+    assert.deepEqual(arctic?.stories.slice(0, 3).map((story) => story.name), [
+      'The Wolves Gather I', 'The Wolves Gather II', 'The Wolves Gather III',
+    ]);
+    assert.deepEqual(arctic?.stories[0].files, [
+      '-2-1-1.txt', '-2-1-4-point2207.txt', '-2-1-4-point2007.txt',
+      '-2-1-4-point2179.txt', '-2-1-2first.txt',
+    ]);
+    assert.equal(CHAPTER_EDGES['main::EP. 7.5 Arctic Warfare'].length, 12);
   });
 
   test('wrapped hand maps are reachable from one root and keep only intended endings', () => {
@@ -556,7 +604,9 @@ describe('story titles from the interpreter', () => {
       ));
       if (!id) throw new Error(`missing early chapter ${chapterNumber}`);
       const laneMap = (generatedMaps.chapters as Record<string, { groups: unknown[][] }>)[id];
-      assert.equal(laneMap.groups.length, 3, `${id} mode lanes`);
+      // EP 1 additionally keeps the Always-404 April Fools extras as their
+      // own lane instead of appending them to Drill.
+      assert.equal(laneMap.groups.length, chapterNumber === 1 ? 4 : 3, `${id} mode lanes`);
     });
   });
 

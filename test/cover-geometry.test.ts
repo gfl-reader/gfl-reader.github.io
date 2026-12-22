@@ -1,6 +1,8 @@
 import { assert, describe, test } from 'vitest';
 
-import { isCgArtwork, resolveCoverGeometry } from '../src/story/coverGeometry';
+import {
+  isCgArtwork, resolveContainedZoom, resolveCoverGeometry,
+} from '../src/story/coverGeometry';
 import safeBoundsData from '../src/data/cover-safe-bounds.json';
 import backgroundBoundsData from '../src/data/background-safe-bounds.json';
 
@@ -27,6 +29,33 @@ function visibleRegion(
   const top = (geometry.y / 100) * (1 - fy);
   return {
     left, top, right: left + fx, bottom: top + fy,
+  };
+}
+
+function containedRegion(
+  geometry: { zoom: number; originX: number; originY: number },
+  boxWidth: number,
+  boxHeight: number,
+  imageWidth: number,
+  imageHeight: number,
+) {
+  const scale = Math.min(boxWidth / imageWidth, boxHeight / imageHeight);
+  const drawnWidth = imageWidth * scale;
+  const drawnHeight = imageHeight * scale;
+  const baseX = (boxWidth - drawnWidth) / 2;
+  const baseY = (boxHeight - drawnHeight) / 2;
+  const originXPx = (geometry.originX / 100) * boxWidth;
+  const originYPx = (geometry.originY / 100) * boxHeight;
+  const finalLeft = baseX * geometry.zoom + originXPx * (1 - geometry.zoom);
+  const finalTop = baseY * geometry.zoom + originYPx * (1 - geometry.zoom);
+  const finalWidth = drawnWidth * geometry.zoom;
+  const finalHeight = drawnHeight * geometry.zoom;
+  const fx = Math.min(1, boxWidth / finalWidth);
+  const fy = Math.min(1, boxHeight / finalHeight);
+  const left = finalWidth > boxWidth ? -finalLeft / finalWidth : (1 - fx) / 2;
+  const top = finalHeight > boxHeight ? -finalTop / finalHeight : (1 - fy) / 2;
+  return {
+    left, top, right: left + fx, bottom: top + fy, fx, fy,
   };
 }
 
@@ -110,21 +139,20 @@ describe('responsive cover geometry', () => {
     });
   });
 
-  test('story backgrounds zoom just enough to hide baked letterbox bars at any viewport aspect', () => {
+  test('story backgrounds zoom from as-is contain just enough to hide baked bars', () => {
     const url = 'https://gfstory-o3o.pages.dev/images/background/bg-monument.png';
     const safe = backgroundBounds['bg-monument.png'];
     assert.ok(safe);
     const geometries = [[1400, 900], [390, 844], [1920, 1080], [1024, 768]]
       .map(([width, height]) => {
-        const geometry = resolveCoverGeometry({
+        const geometry = resolveContainedZoom({
           url,
-          crop: { x: 50, y: 50, zoom: 1 },
           boxWidth: width,
           boxHeight: height,
           imageWidth: 1024,
           imageHeight: 1024,
         });
-        const region = visibleRegion(geometry, width, height, 1024, 1024);
+        const region = containedRegion(geometry, width, height, 1024, 1024);
         assert.ok(region.top >= safe.top - 1e-6, `no top bars at ${width}x${height}`);
         assert.ok(region.bottom <= safe.bottom + 1e-6, `no bottom bars at ${width}x${height}`);
         assert.ok(region.left >= safe.left - 1e-6);
@@ -137,36 +165,63 @@ describe('responsive cover geometry', () => {
     if (!laptop || !phone || !widescreen) {
       throw new Error('missing geometry result');
     }
-    assert.ok(laptop.geometry.zoom > 1.1, 'taller-than-art viewport zooms in to fill height');
-    assert.ok(phone.geometry.zoom > 1.7, 'portrait viewport zooms the artwork to fill height');
-    assert.equal(widescreen.geometry.zoom, 1, '16:9 already hides the padding without extra zoom');
+    assert.ok(laptop.geometry.zoom > 1.7, 'taller viewport zooms the contained square to hide bars');
+    assert.ok(phone.geometry.zoom > 3.5, 'portrait viewport zooms further from the small contain fit');
+    assert.ok(widescreen.geometry.zoom > 1.7, '16:9 scales from contain to fill the width too');
   });
 
-  test('CG clamp keeps at least 80% of the base view or falls back to no zoom', () => {
+  test('CG zoom is continuously clamped to keep the requested share visible', () => {
     assert.equal(isCgArtwork('/covers/storycg5-fixed.png'), true);
     assert.equal(isCgArtwork('/images/background/cg8-3.1.png'), true);
     assert.equal(isCgArtwork('/images/background/bg-monument.png'), false);
-    // The squashed panoramic CG would need >2x zoom to remove its padding.
-    const squashed = resolveCoverGeometry({
-      url: '/images/background/storycg5.png',
-      crop: { x: 50, y: 50, zoom: 1 },
+    // Restored CG5 is a 3:1 panorama: covering a 2560x1600 viewport from the
+    // contained fit would need 1.875x, cropping 46.7% of its width.
+    const cg5 = {
+      url: '/covers/storycg5-fixed.png',
       boxWidth: 2560,
       boxHeight: 1600,
       imageWidth: 2048,
-      imageHeight: 1024,
-      maxAutoZoom: 100 / 80,
+      imageHeight: 683,
+    };
+    const zooms: number[] = [];
+    [100, 90, 80, 70, 60, 50].forEach((visiblePercent) => {
+      const geometry = resolveContainedZoom({
+        ...cg5,
+        maxZoom: 100 / visiblePercent,
+      });
+      const region = containedRegion(geometry, 2560, 1600, 2048, 683);
+      assert.ok(
+        region.fx * 100 >= visiblePercent - 1e-4,
+        `${visiblePercent}% clamp keeps at least that share visible`,
+      );
+      assert.ok(geometry.zoom <= 100 / visiblePercent + 1e-6);
+      zooms.push(geometry.zoom);
     });
-    assert.deepEqual(squashed, { x: 50, y: 50, zoom: 1 });
-    // A normal padded background only needs a small fill adjustment and is allowed.
-    const monument = resolveCoverGeometry({
-      url: '/images/background/bg-monument.png',
-      crop: { x: 50, y: 50, zoom: 1 },
+    // Every 10% step changes the actual scale: no flat ranges.
+    for (let index = 1; index < zooms.length; index += 1) {
+      assert.ok(zooms[index] > zooms[index - 1], 'lower minimum visible share allows more zoom');
+    }
+    assert.equal(zooms[0], 1, '100% means as-is contain');
+    assert.equal(zooms[2], 1.25, 'default 80% stops at 1.25x');
+    assert.ok(zooms[5] < 1.875, '50% still does not exceed what filling the viewport needs');
+    // A square padded CG is also clamped continuously rather than falling back.
+    const padded = resolveContainedZoom({
+      url: '/images/background/cg8-3.1.png',
       boxWidth: 1400,
       boxHeight: 900,
       imageWidth: 1024,
       imageHeight: 1024,
-      maxAutoZoom: 100 / 80,
+      maxZoom: 100 / 80,
     });
-    assert.ok(monument.zoom > 1.1 && monument.zoom < 1.25);
+    assert.equal(padded.zoom, 1.25);
+    // Scenery has no clamp: it always reaches the artwork bounds.
+    const monument = resolveContainedZoom({
+      url: '/images/background/bg-monument.png',
+      boxWidth: 1400,
+      boxHeight: 900,
+      imageWidth: 1024,
+      imageHeight: 1024,
+    });
+    assert.ok(monument.zoom > 1.7);
   });
 });

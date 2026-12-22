@@ -435,6 +435,120 @@ const CHAPTER_ZERO_PARTS: [file: string, title: string][] = [
   ['0-4-2.txt', 'Final Challenge · Stage 4-2'],
 ];
 
+// Elmo Library lists every stage as its own chapter. The upstream catalog
+// bundled consecutive stages into one story whenever their titles shared a
+// prefix, so EP 1–8 and Arctic Warfare exposed only a handful of giant nodes.
+// Titles below are per interpreter episode (Normal, Emergency, Midnight).
+const EARLY_MAIN_STAGE_TITLES: Record<string, { groupName: string; titles: string[] }> = {
+  'EP. 1 Awakening': {
+    groupName: 'Chapter 1',
+    titles: [
+      'Drill', 'Transport the Injured', 'Investigate Anomalies', 'Missing Party',
+      'Rescue Signal', 'Operation Uproot', 'Advanced Training I',
+      'Advanced Training II', 'Advanced Training III', 'Advanced Training IV',
+      'Petite Courrier I', 'Petite Courrier II', 'Petite Courrier III', 'Petite Courrier IV',
+    ],
+  },
+  'EP. 2 Echo': {
+    groupName: 'Chapter 2',
+    titles: [
+      'Record Trace', 'Emergency Reinforcement', 'Enemy Investigation',
+      'Data Collection', 'Additional Commission', 'Termination',
+      'Field Samples I', 'Field Samples II', 'Field Samples III', 'Field Samples IV',
+      'Professional Help I', 'Professional Help II', 'Professional Help III',
+      'Professional Help IV',
+    ],
+  },
+  'EP. 3 Silence': {
+    groupName: 'Chapter 3',
+    titles: [
+      'Clearing a Path', 'Intercepted Intelligence', 'Covert Reinforcement',
+      'Defensive Operation', 'Swift Counterattack', 'No Hunting',
+      'Data Retrieval I', 'Data Retrieval II', 'Data Retrieval III', 'Data Retrieval IV',
+      'Anonymous Rescue I', 'Anonymous Rescue II', 'Anonymous Rescue III',
+      'Anonymous Rescue IV',
+    ],
+  },
+  'EP. 4 Message': {
+    groupName: 'Chapter 4',
+    titles: [
+      'Assist the Mercenaries', 'Cut Off Reinforcement', 'Break Through Enemy Lines',
+      'Search for Companions', 'Locate the Coordinates', 'Eradicate the Disturbance',
+      'Reminiscing I', 'Reminiscing II', 'Reminiscing III', 'Reminiscing IV',
+      'One-Week Teammates I', 'One-Week Teammates II', 'One-Week Teammates III',
+      'One-Week Teammates IV',
+    ],
+  },
+  'EP. 5 Kindling': {
+    groupName: 'Chapter 5',
+    titles: [
+      'Drill Attendance', 'Raid Resistance', 'Counterstrike', 'Safeguard Retreat',
+      'Internal Phenomenon', 'Order to Pursue', 'Solving the Mystery I',
+      'Solving the Mystery II', 'Solving the Mystery III', 'Solving the Mystery IV',
+      'Peculiar Vendor I', 'Peculiar Vendor II', 'Peculiar Vendor III', 'Peculiar Vendor IV',
+    ],
+  },
+  'EP. 6 Comet': {
+    groupName: 'Chapter 6',
+    titles: [
+      'Squad Negev', 'Double Rescue', 'Reunion', 'Prisoner', 'Resolve',
+      'Late Farewell', 'Final Wish I', 'Final Wish II', 'Final Wish III', 'Final Wish IV',
+      'People in the Flask I', 'People in the Flask II', 'People in the Flask III',
+      'People in the Flask IV',
+    ],
+  },
+  'EP. 7 Partner': {
+    groupName: 'Chapter 7',
+    titles: [
+      'New Job', 'Sabotage', 'Daily Patrols', 'Ambush', 'Cat and Mouse', 'Reunion',
+      'Retrieval I', 'Retrieval II', 'Retrieval III', 'Retrieval IV',
+      'One-Sided Memory I', 'One-Sided Memory II', 'One-Sided Memory III',
+      'One-Sided Memory IV',
+    ],
+  },
+  'EP. 8 Spark': {
+    groupName: 'Chapter 8',
+    titles: [
+      'Report Meeting', 'The Last Supper', 'Acceleration', 'Unwelcomed Guest',
+      'Shadow in the Sky', 'Mission', 'Parader I', 'Parader II', 'Parader III',
+      'Parader IV', 'Eagle and Jackdaw I', 'Eagle and Jackdaw II',
+      'Eagle and Jackdaw III', 'Eagle and Jackdaw IV',
+    ],
+  },
+  'EP. 7.5 Arctic Warfare': {
+    groupName: 'CH. 7.5: Arctic Warfare',
+    titles: [
+      'The Wolves Gather I', 'The Wolves Gather II', 'The Wolves Gather III',
+      'The Wolves Gather IV', 'Lighting Curfew I', 'Lighting Curfew II',
+      'Lighting Curfew III', 'Lighting Curfew IV', 'Operation Homecoming I',
+      'Operation Homecoming II', 'Operation Homecoming III',
+      'Operation Homecoming IV', 'Down the Rabbit Hole',
+    ],
+  },
+};
+
+// Elmo's Arctic Warfare TOC puts the Stage 1-4 point interludes before the
+// Stage 1-2 continuation. The old bundled story had them in a different order.
+const ARCTIC_FILE_ORDER = [
+  '-2-1-1.txt', '-2-1-4-point2207.txt', '-2-1-4-point2007.txt',
+  '-2-1-4-point2179.txt', '-2-1-2first.txt',
+  '-2-2-1.txt', '-2-2-4-point2204.txt', '-2-2-2first.txt',
+  '-2-3-1.txt', '-2-3-4-point2215.txt', '-2-3-4-point2058.txt', '-2-3-2first.txt',
+  '-2-4-1.txt', '-2-4-2first.txt', '-2-4-2end.txt',
+  '-3-1-1.txt', '-3-1-2first.txt',
+  '-3-2-1.txt', '-3-2-2first.txt',
+  '-3-3-1.txt', '-3-3-2first.txt',
+  '-3-4-1.txt', '-3-4-4-point2499.txt', '-3-4-2first.txt', '-3-4-2end.txt',
+  '-4-1-1.txt', '-4-1-2first.txt',
+  '-4-2-1.txt', '-4-2-2first.txt',
+  '-4-3-1.txt', '-4-3-2first.txt',
+  '-4-4-1.txt', '-4-4-2first.txt', '-4-4-2end.txt',
+  '-5-1-1.txt', '-5-1-3round10.txt',
+];
+const EXTRA_STAGE_STORIES: Record<string, string> = {
+  'EP. 1 Awakening': 'Always-404',
+};
+
 // Official English event order (Elmo Library event archive, cross-checked with
 // the Chinese campaign catalog). Feature/side-story books that used to live in
 // the Uncategorized dump follow the named events in their own archival order.
@@ -517,6 +631,10 @@ const STAGE_QUOTES = [
 // recorded explicitly instead of guessing from catalog adjacency.
 type ExtraPlacement = { ownLane: true } | { after: string };
 const EXTRA_PLACEMENTS: Record<string, Record<string, ExtraPlacement>> = {
+  'main::EP. 1 Awakening': {
+    // April Fools micro-scenes sit beside the tutorial, not inside Drill.
+    'always-404-1-1-1.txt': { ownLane: true },
+  },
   'main::EP. 13.5 Mirror Stage': {
     // EX stage epilogue (416 leaves Squad 404). Independent of the main lanes.
     '-44-t2-2-ex.txt': { ownLane: true },
@@ -763,6 +881,57 @@ function main() {
     };
     splitEarlyStages('Prologue', PROLOGUE_PARTS);
     splitEarlyStages('EP. 0 Chapter 0', CHAPTER_ZERO_PARTS);
+
+    // The upstream English catalog collapsed consecutive interpreter episodes
+    // under their shared title prefix. Restore one story per stage, keeping
+    // all of that stage's script parts together and in catalog reading order.
+    const allInterpGroups = Object.values(db.story).flat();
+    Object.entries(EARLY_MAIN_STAGE_TITLES).forEach(([chapterName, spec]) => {
+      const chapter = chapters.main.find((item) => item.name === chapterName);
+      const group = allInterpGroups.find((item) => item.name === spec.groupName);
+      if (!chapter || !group) {
+        throw new Error(`Early stage split: missing chapter or interpreter group ${chapterName}`);
+      }
+      if (group.episodes.length !== spec.titles.length) {
+        throw new Error(
+          `Early stage split: ${chapterName} has ${group.episodes.length} episodes, `
+          + `expected ${spec.titles.length}`,
+        );
+      }
+      const originalStories = chapter.stories;
+      const owner = new Map<string, Story>();
+      originalStories.forEach((story) => {
+        filesOf(story).forEach((file) => owner.set(norm(file), story));
+      });
+      const originalOrder = chapterName === 'EP. 7.5 Arctic Warfare'
+        ? ARCTIC_FILE_ORDER
+        : originalStories.flatMap(filesOf);
+      const used = new Set<string>();
+      const stories: Story[] = group.episodes.map((episode, index) => {
+        const episodeFiles = new Set(episode.parts.map(norm));
+        const files = originalOrder.filter((file) => episodeFiles.has(norm(file)));
+        if (files.length === 0) {
+          throw new Error(`Early stage split: ${chapterName} ${episode.name} has no local files`);
+        }
+        files.forEach((file) => used.add(norm(file)));
+        return {
+          name: spec.titles[index],
+          description: owner.get(norm(files[0]))?.description ?? '',
+          files,
+        };
+      });
+      const leftovers = originalOrder.filter((file) => !used.has(norm(file)));
+      if (leftovers.length > 0) {
+        const extraName = EXTRA_STAGE_STORIES[chapterName];
+        if (!extraName) {
+          throw new Error(
+            `Early stage split: unexpected files in ${chapterName}: ${leftovers.join(', ')}`,
+          );
+        }
+        stories.push({ name: extraName, description: '', files: leftovers });
+      }
+      chapter.stories = stories;
+    });
   }
 
   // One-time, idempotent migration of the old upstream "Uncategorized"
