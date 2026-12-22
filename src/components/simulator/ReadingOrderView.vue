@@ -78,7 +78,11 @@ const skinCards = computed(() => {
   }
   return Object.entries(skinCoverData as Record<string, SkinsData>)
     .filter(([key]) => navigation.getEntry(key) !== undefined)
-    .map(([key, info]) => ({ key, ...info }));
+    .map(([key, info]) => ({ key, ...info }))
+    .sort((left, right) => (
+      left.chapter.localeCompare(right.chapter, 'en', { sensitivity: 'base', numeric: true })
+      || left.title.localeCompare(right.title, 'en', { sensitivity: 'base', numeric: true })
+    ));
 });
 
 const sagas = computed(() => READING_ORDER_SAGAS.map((name) => ({
@@ -104,7 +108,13 @@ const libraryChapters = computed(() => {
   if (activeTab.value === 'reading') {
     return [];
   }
-  return navigation.chapters[activeTab.value] ?? [];
+  const list = navigation.chapters[activeTab.value] ?? [];
+  if (activeTab.value !== 'upgrading') {
+    return list;
+  }
+  return [...list].sort((left, right) => (
+    left.name.localeCompare(right.name, 'en', { sensitivity: 'base', numeric: true })
+  ));
 });
 
 const activeTabLabel = computed(() => (

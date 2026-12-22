@@ -528,8 +528,64 @@ const filesOf = (story: Story) => story.files.map((file) => (
   typeof file === 'string' ? file : file[0]
 ));
 
+// Canonical English Doll names from the cutscene interpreter's doll table
+// (keyed by its internalName / sprite data). The old mirrored catalogs leaked
+// internal names and romanisations: "416", "100 Shiki", "4 Shiki", "HMG21",
+// "QJY-88", faction prefixes and compressed Type numbers.
+const CANONICAL_DOLL_NAMES: Record<string, string> = {
+  '100 Shiki': 'Type 100',
+  '4 Shiki': 'Type 4',
+  416: 'HK416',
+  'FF FN49': 'FN-49',
+  'FF FNC': 'FNC',
+  'Five-seven': 'Five-seveN',
+  'Fr FAMAS': 'FAMAS',
+  'Gd DSR-50': 'DSR-50',
+  'Gr G11': 'G11',
+  'Gr G28': 'G28',
+  'Gr G3': 'G3',
+  'Gr G36': 'G36',
+  'Gr G36c': 'G36C',
+  'Gr G41': 'G41',
+  'Gr MG36': 'MG36',
+  'Gr MG4': 'MG4',
+  'Gr MG5': 'MG5',
+  'Gr Mk23': 'Mk23',
+  'Gr MP5': 'MP5',
+  'Gr MP7': 'MP7',
+  'Gr PSG-1': 'PSG-1',
+  Grizzly: 'Grizzly MkV',
+  HMG21: 'HK21',
+  'Lee Enfield': 'Lee-Enfield',
+  // The third memoir is the Nagant revolver (纳甘左轮), not the M1895 CB MG.
+  M1895: 'Nagant Revolver',
+  M38: 'Beretta Model 38',
+  PzB39: 'PzB 39',
+  'QJY-88': 'Type 88',
+  SAA: 'Colt Revolver',
+  'STEN MkⅡ': 'Sten MkII',
+  'Type56-1': 'Type 56-1',
+  Type56R: 'Type 56',
+  Type64: 'Type 64',
+  Type79: 'Type 79',
+  Type80: 'Type 80',
+  Type81R: 'Type 81 Carbine',
+  Type88: 'Hanyang Type 88',
+  Type92: 'Type 92',
+  Type97S: 'Type 97 Shotgun',
+  'Welrod MkⅡ': 'Welrod MkII',
+};
+
 function main() {
   const chapters = JSON.parse(fs.readFileSync(chapterPath, 'utf8')) as Chapters;
+  // Only the Doll Library cards are renamed; story text, file paths and
+  // reading-order IDs are untouched. Idempotent: canonical names have no key.
+  (['upgrading', 'skin'] as const).forEach((type) => {
+    (chapters[type] ?? []).forEach((chapter) => {
+      const targetChapter = chapter;
+      targetChapter.name = CANONICAL_DOLL_NAMES[targetChapter.name] ?? targetChapter.name;
+    });
+  });
   const db = JSON.parse(fs.readFileSync(databasePath, 'utf8')) as InterpDb;
   const originalFiles = new Set<string>();
   chapterTypes.forEach((type) => {

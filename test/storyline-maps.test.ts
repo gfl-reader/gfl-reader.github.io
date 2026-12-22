@@ -161,8 +161,8 @@ describe('generated Storyline Connections maps', () => {
       'colab::Valhalla',
       'colab::Lorenz Butterfly',
       'bonding::Becoming a Star',
-      'upgrading::SAA',
-      'skin::SAA',
+      'upgrading::Colt Revolver',
+      'skin::Colt Revolver',
       'anniversary::Dolls',
       'help::Humans',
     ];
@@ -731,22 +731,22 @@ describe('event archive curation', () => {
 
     const memoirNames = (chapterName: string) => rawChapters.upgrading
       .find((chapter) => chapter.name === chapterName)?.stories;
-    assert.deepEqual(memoirNames('Type92')?.map((story) => [firstKey(story), story.name]), [
+    assert.deepEqual(memoirNames('Type 92')?.map((story) => [firstKey(story), story.name]), [
       ['memoir/13_1.txt', 'Type 92 · 1'],
       ['memoir/13_2.txt', 'Type 92 · 2'],
       ['memoir/13_3.txt', 'Type 92 · 3'],
       ['memoir/13_4.txt', 'Type 92 · 4'],
     ]);
-    assert.deepEqual(memoirNames('Type56-1')?.map((story) => [firstKey(story), story.name]), [
+    assert.deepEqual(memoirNames('Type 56-1')?.map((story) => [firstKey(story), story.name]), [
       ['memoir/66_1.txt', 'Type 56-1 A · 1'],
       ['memoir/66_2.txt', 'Type 56-1 A · 2'],
       ['memoir/66_3.txt', 'Type 56-1 A · 3'],
       ['memoir/66_4.txt', 'Type 56-1 A · 4'],
     ]);
-    assert.deepEqual(memoirNames('Type56-1')?.map((story) => story.files), [
+    assert.deepEqual(memoirNames('Type 56-1')?.map((story) => story.files), [
       ['memoir/66_1.txt'], ['memoir/66_2.txt'], ['memoir/66_3.txt'], ['memoir/66_4.txt'],
     ]);
-    const canon = memoirNames('Type56-1')?.[3];
+    const canon = memoirNames('Type 56-1')?.[3];
     assert.equal(canon?.files.some((file) => /battleavg\//.test(String(file))), false);
     ['memoir/13_1.txt', 'memoir/13_4.txt', 'memoir/66_1.txt', 'memoir/66_4.txt']
       .forEach((file) => assert.ok(fs.existsSync(`public/stories/${file}`), `${file} kept`));
@@ -755,7 +755,7 @@ describe('event archive curation', () => {
       chapter.name === 'Tokarev'
     ));
     const order = rawChapters.upgrading.map((chapter) => chapter.name);
-    assert.equal(tokarevIndex, order.indexOf('M1895') + 1);
+    assert.equal(tokarevIndex, order.indexOf('Nagant Revolver') + 1);
     assert.equal(order[tokarevIndex + 1], 'Stechkin');
     const tokarev = rawChapters.upgrading[tokarevIndex];
     assert.deepEqual(tokarev.stories.map((story) => [firstKey(story), story.name]), [

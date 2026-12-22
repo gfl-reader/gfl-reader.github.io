@@ -93,3 +93,10 @@
   preserved directive paths/sprite tokens (286 lines in letters, 44 in
   anniversary3). LF line endings and UTF-8 without BOM preserved. Catalogs,
   maps, `public/stories-cn` untouched; no commit/push.
+
+## 2026-12-22 — Doll Library names, sorting and card brightness
+
+- Battle Voice Extras timeline entries now open their exact part key (the old code collapsed every part to the story's first file); next/continue also advances multi-part stories without branch graph.
+- Neural Upgrade page sorted A–Z case-insensitively/naturally; Skins page sorted by canonical Doll name then skin title. Skin .card-art layer raised above the shade overlay so outfits render full brightness like MOD .card-doll.
+- Canonicalized every upgrading and skin Doll name against interpreter girlsfrontline-min.json: e.g. HK416, Type 100, Type 4, Type 88, Hanyang Type 88, Type 97 Shotgun, Type 81 Carbine, Type 56/56-1, Beretta Model 38, Colt Revolver, Nagant Revolver, Lee-Enfield, Sten MkII, Welrod MkII, G11/G36/G3/MP5/MG5/MK23 (prefixes removed), FNC/FN-49/FAMAS/DSR-50, HMG21→HK21, QJY-88→Type 88. Generator, MOD/cover/skin generators and all 81 MOD mappings now use canonical keys.
+- Verified local DOM: 82/82 MOD cards loaded and sorted, 160 skins sorted with valid artwork; vitest 9 files / 4,473 passed, type-check/lint/build passed; generator and MOD build idempotent.

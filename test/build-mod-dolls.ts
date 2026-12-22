@@ -287,7 +287,7 @@ const CANONICAL_MOD_ART: Record<string, CanonicalModArt> = {
     character: '98k',
     sprites: [{ id: 'MOD', url: '/images/98kmod/pic_98KMod.png' }],
   },
-  'Lee Enfield': {
+  'Lee-Enfield': {
     character: 'MLEMK1',
     sprites: [{ id: 'MOD', url: '/images/mlemk1mod/pic_MLEMK1Mod.png' }],
   },
