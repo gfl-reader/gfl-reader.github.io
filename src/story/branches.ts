@@ -3,7 +3,7 @@ import type { StoryEntry } from './navigation';
 export interface BranchOption {
   /** First file key of the target story (its "section 1"). */
   key: string;
-  /** Hierarchical label within this chapter: Branch A, Branch B, Branch A1... */
+  /** Hierarchical label within this chapter: Branch A, Branch A1, Branch A1a... */
   label: string;
   /** Number of story nodes along the longest path from this branch. */
   length: number;
@@ -54,6 +54,12 @@ export interface BranchChoices {
   canonicalKey?: string;
 }
 
+export interface UnreadBranchOption {
+  targetKey: string;
+  /** Contextual branch label such as Branch B or Branch A1a. */
+  label?: string;
+}
+
 /**
  * Reader-facing order at a split: unread branches first; among unread branches
  * dead ends are still favored ahead of live routes. Live routes keep the
@@ -94,10 +100,11 @@ export interface ChapterBranchGraph {
   sectionByNode: Map<string, number>;
   canonicalNext: Map<string, string | undefined>;
   branchChoices(nodeKey: string): BranchChoices | undefined;
-  convergingUnreadBranch(
+  convergingUnreadBranches(
     nodeKey: string,
     isNodeRead: (nodeKey: string) => boolean,
-  ): { mergeKey: string; targetKey: string } | undefined;
+  ): { mergeKey: string; branches: UnreadBranchOption[] } | undefined;
+  branchLabel(nodeKey: string): string | undefined;
   routeForNode(nodeKey: string, viaNodeKey?: string): RouteInfo | undefined;
   canonicalRouteForSection(sectionIndex: number): string[];
 }
@@ -284,9 +291,10 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
     });
   });
 
-  // Label every split contextually: root splits are Branch A/B/C..., and a
-  // split reached through Branch A uses Branch A1/A2... Labels reset for each
-  // section root and never depend on where a file happens to sit numerically.
+  // Label every split contextually and alternate numbering depth so a long
+  // chain does not pile up 1s ("A1111"): root children are A/B/C..., their
+  // children A1/A2..., grandchildren A1a/A1b..., then A1a1/A1a2... and so on.
+  // Labels reset for each section root and never depend on file numbering.
   const branchLabels = new Map<string, Map<string, string>>();
   const traversed = new Set<string>();
   const labelBranches = (section: SectionGraph, nodeKey: string, prefix: string) => {
@@ -308,7 +316,12 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
     if (!labels) {
       labels = new Map<string, string>();
       nextList.forEach((child, index) => {
-        const suffix = prefix === '' ? String.fromCharCode(65 + index) : `${index + 1}`;
+        let suffix = String.fromCharCode(65 + index);
+        if (prefix !== '') {
+          suffix = prefix.length % 2 === 1
+            ? `${index + 1}`
+            : String.fromCharCode(97 + index);
+        }
         labels!.set(child, `${prefix}${suffix}`);
       });
       branchLabels.set(nodeKey, labels);
@@ -319,6 +332,14 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
   };
   sections.forEach((section) => {
     section.roots.forEach((root) => labelBranches(section, root, ''));
+  });
+  const branchLabelByNode = new Map<string, string>();
+  branchLabels.forEach((labels) => {
+    labels.forEach((label, child) => {
+      if (!branchLabelByNode.has(child)) {
+        branchLabelByNode.set(child, `Branch ${label}`);
+      }
+    });
   });
 
   const branchLengths = new Map<string, number>();
@@ -575,16 +596,16 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
   }
 
   /**
-   * When this node flows straight into a merge and another branch feeding that
-   * merge is still unread, return the topmost unread node on the map that can
-   * reach the merge. This includes branches that rejoined earlier along the
-   * current route. The reader can jump there to finish the other branch before
-   * entering the shared continuation.
+   * When this node flows straight into a merge and feeders of that merge are
+   * still unread, return every unread branch frontier (ordered top-to-bottom on
+   * the map) so the reader can choose which one to read next. A frontier is the
+   * first unread node of a branch whose earlier nodes are already read. This
+   * includes branches that rejoined earlier along the current route.
    */
-  function convergingUnreadBranch(
+  function convergingUnreadBranches(
     nodeKey: string,
     isNodeRead: (candidateKey: string) => boolean,
-  ): { mergeKey: string; targetKey: string } | undefined {
+  ): { mergeKey: string; branches: UnreadBranchOption[] } | undefined {
     const sectionIndex = sectionByNode.get(nodeKey);
     if (sectionIndex === undefined) {
       return undefined;
@@ -615,19 +636,30 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
         queue.push(previous);
       });
     }
-    let targetKey: string | undefined;
-    let targetOrder = Number.POSITIVE_INFINITY;
+    const unread = new Set<string>();
     alternateAncestors.forEach((candidate) => {
       if (candidate === mergeKey || candidate === nodeKey || isNodeRead(candidate)) {
         return;
       }
-      const candidateOrder = order.get(candidate) ?? Number.POSITIVE_INFINITY;
-      if (candidateOrder < targetOrder) {
-        targetKey = candidate;
-        targetOrder = candidateOrder;
+      unread.add(candidate);
+    });
+    const branches: UnreadBranchOption[] = [];
+    unread.forEach((candidate) => {
+      const hasUnreadPredecessor = (predecessors.get(candidate) ?? [])
+        .some((previous) => previous !== candidate && unread.has(previous));
+      if (!hasUnreadPredecessor) {
+        branches.push({ targetKey: candidate, label: branchLabelByNode.get(candidate) });
       }
     });
-    return targetKey ? { mergeKey, targetKey } : undefined;
+    branches.sort((left, right) => (
+      (order.get(left.targetKey) ?? Number.POSITIVE_INFINITY)
+      - (order.get(right.targetKey) ?? Number.POSITIVE_INFINITY)
+    ));
+    return branches.length > 0 ? { mergeKey, branches } : undefined;
+  }
+
+  function branchLabel(nodeKey: string): string | undefined {
+    return branchLabelByNode.get(nodeKey);
   }
 
   return {
@@ -641,7 +673,8 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
     sectionByNode,
     canonicalNext: globalCanonicalNext,
     branchChoices,
-    convergingUnreadBranch,
+    convergingUnreadBranches,
+    branchLabel,
     routeForNode,
     canonicalRouteForSection: (sectionIndex: number) => (
       sections[sectionIndex]?.canonicalRoute ?? []

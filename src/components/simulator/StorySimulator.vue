@@ -478,18 +478,28 @@ const nextSuggestion = computed(() => {
     const isNodeRead = (nodeKey: string) => (
       (graph.parts.get(nodeKey) ?? []).every((part) => isStoryRead(part.key))
     );
-    const unreadBranch = graph.convergingUnreadBranch(currentNodeKey, isNodeRead);
-    if (unreadBranch) {
-      const branchParts = graph.parts.get(unreadBranch.targetKey) ?? [];
-      const targetPart = branchParts.find((part) => !isStoryRead(part.key)) ?? branchParts[0];
-      if (targetPart) {
-        return {
+    const unreadMerge = graph.convergingUnreadBranches(currentNodeKey, isNodeRead);
+    if (unreadMerge) {
+      const alternatives = unreadMerge.branches.flatMap((branch) => {
+        const branchParts = graph.parts.get(branch.targetKey) ?? [];
+        const targetPart = branchParts.find((part) => !isStoryRead(part.key)) ?? branchParts[0];
+        return targetPart ? [{
           key: targetPart.key,
           title: formatSectionLabel(targetPart.key),
-          description: 'You finished this branch. Read the other unread branch before continuing.',
+          label: branch.label ?? 'Unread branch',
+        }] : [];
+      });
+      if (alternatives.length > 0) {
+        return {
+          key: alternatives[0].key,
+          title: alternatives[0].title,
+          description: alternatives.length > 1
+            ? 'Choose another unread branch to read before continuing.'
+            : 'You finished this branch. Read the remaining unread branch before continuing.',
           kind: 'continue' as const,
           sameChapter: true,
           alternativeBranch: true,
+          alternativeBranches: alternatives,
         };
       }
     }

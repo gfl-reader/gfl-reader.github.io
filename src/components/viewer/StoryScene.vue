@@ -222,6 +222,21 @@ function handleKeyPress(event: KeyboardEvent) {
     next();
   }
 }
+/**
+ * Space always advances the story. Reader-chrome buttons can regain focus from
+ * pointer clicks or when the menu drawer closes; cancel their native Space
+ * activation and blur them before the advance keypress is handled.
+ */
+function defuseChromeSpace(event: KeyboardEvent) {
+  if (event.key !== ' ' || event.altKey || event.ctrlKey || event.metaKey) {
+    return;
+  }
+  const active = document.activeElement as HTMLElement | null;
+  if (active?.matches('.button-slot button, .timeline-widget button')) {
+    event.preventDefault();
+    active.blur();
+  }
+}
 /** Toolbar clicks must not leave focus on a button, or Space re-clicks it. */
 function releaseToolbarFocus(event: MouseEvent) {
   // Keep focus when a button was activated from the keyboard (Tab + Enter/Space).
@@ -231,9 +246,11 @@ function releaseToolbarFocus(event: MouseEvent) {
   (event.target as HTMLElement | null)?.closest('button')?.blur();
 }
 onMounted(() => {
+  document.addEventListener('keydown', defuseChromeSpace, true);
   document.addEventListener('keypress', handleKeyPress);
 });
 onUnmounted(() => {
+  document.removeEventListener('keydown', defuseChromeSpace, true);
   document.removeEventListener('keypress', handleKeyPress);
 });
 watch(() => props.history, (history) => {

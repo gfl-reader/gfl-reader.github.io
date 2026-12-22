@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import dagre from '@dagrejs/dagre';
 import {
-  VueFlow, useVueFlow, ConnectionMode, ConnectionLineType,
+  BaseEdge, VueFlow, useVueFlow, ConnectionMode, ConnectionLineType,
   Position,
   type Node, type Edge,
 } from '@vue-flow/core';
@@ -16,6 +16,7 @@ import '@vue-flow/minimap/dist/style.css';
 
 import { CHAPTER_EDGES, CHAPTER_GROUPS } from './edges';
 import StoryNode from './StoryNode.vue';
+import { alignNearbyRows, routedNodeEdgePath } from './edgeRouting';
 import { getStoryProgress } from '../../story/progress';
 import { chapters as chapterPresets } from '../../story/chapterData';
 
@@ -104,6 +105,7 @@ function layout(chapter: string) {
   if (CHAPTER_GROUPS[chapter]) {
     let paddingTop = 0;
     const sections = CHAPTER_GROUPS[chapter];
+    const routedPaths = new Map<string, string>();
     // Each section is laid out on its own lane. A generated map connects the
     // end of one lane to the start of the next (curated reading order); that
     // cross-lane edge is drawn by Vue Flow but must not pull the next lane's
@@ -126,6 +128,23 @@ function layout(chapter: string) {
       }
       group.forEach(copyDeep);
       dagre.layout(graph);
+      alignNearbyRows(graph);
+      graph.edges().forEach(({ v, w }) => {
+        const edgeData = graph.edge(v, w) as { points?: { x: number; y: number }[] };
+        const sourceNode = graph.node(v);
+        const targetNode = graph.node(w);
+        if (!edgeData?.points || !sourceNode || !targetNode) {
+          return;
+        }
+        const waypoints = edgeData.points.slice(1, -1).map((point) => ({
+          x: point.x, y: point.y + paddingTop,
+        }));
+        routedPaths.set(`${v}->${w}`, routedNodeEdgePath(
+          { x: sourceNode.x, y: sourceNode.y + paddingTop, width: sourceNode.width },
+          { x: targetNode.x, y: targetNode.y + paddingTop, width: targetNode.width },
+          waypoints,
+        ));
+      });
       let maxX = 0;
       let maxY = 0;
       graph.nodes().forEach((id) => {
@@ -142,16 +161,50 @@ function layout(chapter: string) {
       paddingTop += maxY + 100;
       return rect;
     });
-  } else {
-    stories?.forEach((story, i) => {
-      const id = typeof story.files[0] === 'string' ? story.files[0] : story.files[0][0];
-      connectivity.setNode(id, {
-        ...connectivity.node(id),
-        x: (i % 5) * 280,
-        y: Math.floor(i / 5) * 72,
-      });
-    });
+    // Return below with these routed paths in scope.
+    const groupedNodes = connectivity.nodes().map((node): Node<NodeData> => {
+      const {
+        x, y, width, height, label, id,
+      } = connectivity.node(node);
+      const successors = connectivity.successors(node)?.length ?? 0;
+      return {
+        id,
+        type: 'story',
+        targetPosition: Position.Left,
+        sourcePosition: Position.Right,
+        // Dagre coordinates are box centers; Vue Flow positions are top-left.
+        position: { x: x - width / 2, y: y - height / 2 },
+        data: {
+          label,
+          type: successors >= 2 ? 'star' : 'square',
+          status: readStatus(id),
+        },
+      };
+    }).concat(groupMinY.map(([x, y, w, h], i) => ({
+      id: `group-${i}`,
+      position: { x, y },
+      width: w,
+      height: h,
+      focusable: false,
+      selectable: false,
+      draggable: false,
+    })));
+    return {
+      nodes: groupedNodes,
+      edges: chapterEdges.map((edge) => {
+        const path = routedPaths.get(`${edge.source}->${edge.target}`);
+        return path ? { ...edge, type: 'routed', data: { path } } : edge;
+      }),
+    };
   }
+  stories?.forEach((story, i) => {
+    const id = typeof story.files[0] === 'string' ? story.files[0] : story.files[0][0];
+    connectivity.setNode(id, {
+      ...connectivity.node(id),
+      x: (i % 5) * 280,
+      y: Math.floor(i / 5) * 72,
+    });
+  });
   return {
     nodes: connectivity.nodes().map((node): Node<NodeData> => {
       const {
@@ -243,6 +296,9 @@ window.exportChart = () => {
     >
       <template #node-story="specialNodeProps">
         <story-node v-bind="specialNodeProps" />
+      </template>
+      <template #edge-routed="edgeProps">
+        <base-edge :id="edgeProps.id" :path="edgeProps.data.path" />
       </template>
       <mini-map zoomable pannable node-color="#fdb300" mask-color="#000000aa" />
     </vue-flow>
