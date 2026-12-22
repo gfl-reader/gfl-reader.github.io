@@ -142,7 +142,7 @@ describe('branch reading order and convergence', () => {
     ]);
   });
 
-  test('a merge offers the topmost unread alternate branch on the map first', () => {
+  test('a merge lists every unread branch frontier, topmost on the map first', () => {
     const chapter = (navigation.chapters.main ?? [])
       .find((candidate) => candidate.name === 'EP. 11.5 Isomer');
     if (!chapter) throw new Error('missing Isomer chapter');
@@ -151,11 +151,14 @@ describe('branch reading order and convergence', () => {
     const read = new Set(graph.nodeKeys.filter((key) => (
       key !== '-31-3a2-1.txt' && key !== '-31-1a11-1.txt'
     )));
-    const choice = graph.convergingUnreadBranch('-31-3b7-1.txt', (key) => read.has(key));
+    const choice = graph.convergingUnreadBranches('-31-3b7-1.txt', (key) => read.has(key));
     assert.deepEqual(choice, {
       mergeKey: '-31-3c1-1.txt',
-      // Illusory Peace I Branch (order 5) sits above Lost Bargaining Chip II (31).
-      targetKey: '-31-1a11-1.txt',
+      branches: [
+        // Illusory Peace I Branch (order 5) sits above Lost Bargaining Chip II (31).
+        { targetKey: '-31-1a11-1.txt', label: 'Branch A2' },
+        { targetKey: '-31-3a2-1.txt', label: undefined },
+      ],
     });
   });
 
@@ -179,14 +182,22 @@ describe('branch reading order and convergence', () => {
       '-31-3b7-1.txt',
     ];
     const afterA = new Set(routeA);
-    assert.equal(
-      graph.convergingUnreadBranch('-31-3a3-1.txt', (key) => afterA.has(key))?.targetKey,
-      '-31-1b1-1.txt',
+    // Finished Lost Bargaining Chip III: both Cat and Mouse I (B) and Beyond
+    // the Border I (C) are unread, so both are offered with B highlighted first.
+    assert.deepEqual(
+      graph.convergingUnreadBranches('-31-3a3-1.txt', (key) => afterA.has(key)),
+      {
+        mergeKey: '-31-3c1-1.txt',
+        branches: [
+          { targetKey: '-31-1b1-1.txt', label: 'Branch B' },
+          { targetKey: '-31-1c1-1.txt', label: 'Branch C' },
+        ],
+      },
     );
     const afterAB = new Set([...routeA, ...routeB]);
-    assert.equal(
-      graph.convergingUnreadBranch('-31-3a3-1.txt', (key) => afterAB.has(key))?.targetKey,
-      '-31-1c1-1.txt',
+    assert.deepEqual(
+      graph.convergingUnreadBranches('-31-3a3-1.txt', (key) => afterAB.has(key))?.branches,
+      [{ targetKey: '-31-1c1-1.txt', label: 'Branch C' }],
     );
     // A branch that merged into the middle of this route still counts: after
     // reading A then C/Shark, B is the only unread feeder left.
@@ -196,13 +207,13 @@ describe('branch reading order and convergence', () => {
     ];
     const shark = routeB.slice(routeB.indexOf('-31-3b1-1.txt'));
     const afterAC = new Set([...routeA, ...routeC, ...shark]);
-    assert.equal(
-      graph.convergingUnreadBranch('-31-3b7-1.txt', (key) => afterAC.has(key))?.targetKey,
-      '-31-1b1-1.txt',
+    assert.deepEqual(
+      graph.convergingUnreadBranches('-31-3b7-1.txt', (key) => afterAC.has(key))?.branches,
+      [{ targetKey: '-31-1b1-1.txt', label: 'Branch B' }],
     );
     // Once every feeder is read, the merge is no longer held back.
     assert.equal(
-      graph.convergingUnreadBranch('-31-3b7-1.txt', () => true),
+      graph.convergingUnreadBranches('-31-3b7-1.txt', () => true),
       undefined,
     );
   });
@@ -295,5 +306,9 @@ describe('in-script route choice mapping', () => {
       'Branch A1', 'Branch A2',
     ]);
     nested.options.forEach((option) => assert.equal(option.deadEnd, false));
+    const deeper = navigation.branchChoicesFor('-31-1a2-1.txt');
+    assert.deepEqual(deeper?.options.map((option) => option.label), [
+      'Branch A1a', 'Branch A1b',
+    ]);
   });
 });

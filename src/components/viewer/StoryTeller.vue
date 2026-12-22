@@ -32,6 +32,8 @@ interface NextSuggestion {
   resolvedBranch?: boolean;
   /** An unread sibling branch should be read before entering the shared continuation. */
   alternativeBranch?: boolean;
+  /** Every unread branch waiting at this convergence, topmost first. */
+  alternativeBranches?: { key: string; title: string; label?: string }[];
   description?: string;
 }
 
@@ -959,21 +961,37 @@ onUnmounted(() => {
           <div v-if="nextSuggestion" class="end-action end-action-primary">
             <p class="end-action-label">
               {{ nextSuggestion.alternativeBranch
-                ? 'Unread branch available'
+                ? ((nextSuggestion.alternativeBranches?.length ?? 0) > 1
+                  ? 'More branches to read'
+                  : 'Unread branch available')
                 : 'Continue reading' }}
             </p>
-            <button class="btn-primary" @click="navigateTo(nextSuggestion.key)">
-              <span class="btn-title">
-                {{ nextSuggestion.alternativeBranch
-                  ? 'Read another branch'
-                  : nextSuggestion.kind === 'chapter'
-                  ? 'Next chapter' : 'Continue to next section' }}
-              </span>
-              <span class="btn-sub">{{ nextSuggestion.title }}</span>
-            </button>
-            <p v-if="nextSuggestion.description" class="end-action-desc">
-              {{ nextSuggestion.description }}
-            </p>
+            <template v-if="nextSuggestion.alternativeBranch">
+              <p v-if="nextSuggestion.description" class="end-action-desc">
+                {{ nextSuggestion.description }}
+              </p>
+              <div class="branch-options">
+                <button v-for="(branch, index) in nextSuggestion.alternativeBranches ?? []"
+                  :key="branch.key"
+                  :class="['btn-branch', index === 0 ? 'is-main' : 'is-alternate']"
+                  @click="navigateTo(branch.key)">
+                  <span class="btn-title">{{ branch.title }}</span>
+                  <span v-if="branch.label" class="btn-sub">{{ branch.label }}</span>
+                </button>
+              </div>
+            </template>
+            <template v-else>
+              <button class="btn-primary" @click="navigateTo(nextSuggestion.key)">
+                <span class="btn-title">
+                  {{ nextSuggestion.kind === 'chapter'
+                    ? 'Next chapter' : 'Continue to next section' }}
+                </span>
+                <span class="btn-sub">{{ nextSuggestion.title }}</span>
+              </button>
+              <p v-if="nextSuggestion.description" class="end-action-desc">
+                {{ nextSuggestion.description }}
+              </p>
+            </template>
           </div>
           <div v-if="nextUnreadChapter || nextChapter" class="end-action-group">
             <div v-if="nextUnreadChapter" class="end-action end-action-primary">
