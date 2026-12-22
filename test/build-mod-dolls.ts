@@ -266,6 +266,65 @@ const ALIASES: Record<string, string[]> = {
   'CR-21': ['NPC-CR21Mod'],
 };
 
+/**
+ * Canonical neural-upgrade artwork for chapters where the script cannot name
+ * it unambiguously. Upgrading memoirs sometimes keep using the base sprite
+ * (Kar98k, Lee Enfield, GSh-18, XM3), put the upgraded sprite under an NPC_ /
+ * NPC- character (Tokarev, SPAS-12, Falcon, EM-2, Rex Zero 1), or mention
+ * several other MOD dolls (Suomi, Super SASS) so the generic heuristic picks
+ * the wrong girl. These are the reviewed MOD artworks for those chapters.
+ */
+interface CanonicalModArt {
+  character: string;
+  sprites: { id: string; url: string }[];
+}
+const CANONICAL_MOD_ART: Record<string, CanonicalModArt> = {
+  Tokarev: {
+    character: 'NPC_TT33Mod',
+    sprites: [{ id: '0', url: '/images/npc_tt33mod/NPC_TT33Mod_0.png' }],
+  },
+  Kar98k: {
+    character: '98k',
+    sprites: [{ id: 'MOD', url: '/images/98kmod/pic_98KMod.png' }],
+  },
+  'Lee Enfield': {
+    character: 'MLEMK1',
+    sprites: [{ id: 'MOD', url: '/images/mlemk1mod/pic_MLEMK1Mod.png' }],
+  },
+  Suomi: {
+    character: 'KP31Mod',
+    sprites: [{ id: '0', url: '/images/kp31mod/pic_KP31Mod.png' }],
+  },
+  'Super SASS': {
+    character: 'SuperSASSMod',
+    sprites: [{ id: '0', url: '/images/supersassmod/pic_SuperSASSMod.png' }],
+  },
+  'SPAS-12': {
+    character: 'NPC-SPAS12Mod',
+    sprites: [{ id: '0', url: '/images/npc-spas12mod/NPC-SPAS12_0.png' }],
+  },
+  XM3: {
+    character: 'xm3',
+    sprites: [{ id: 'MOD', url: '/images/xm3mod/pic_XM3Mod.png' }],
+  },
+  'GSh-18': {
+    character: 'gsh18',
+    sprites: [{ id: 'MOD', url: '/images/gsh18/pic_GSH18_1.png' }],
+  },
+  Falcon: {
+    character: 'NPC-Falcon',
+    sprites: [{ id: '0', url: '/images/npc-falcon/NPC-FalconMOD_0.png' }],
+  },
+  'EM-2': {
+    character: 'NPC-EM2',
+    sprites: [{ id: '0', url: '/images/npc-em2/NPC_EM2MOD_0.png' }],
+  },
+  'Rex Zero 1': {
+    character: 'NPC_RexZero1',
+    sprites: [{ id: '0', url: '/images/npc_rexzero1/NPC_RexZero1_0.png' }],
+  },
+};
+
 const result: Record<string, ModDoll> = {};
 // Detected face anchors are produced by test/detect-mod-faces.py and merged
 // into the generated sprites here so rebuilding the doll list keeps them.
@@ -326,23 +385,34 @@ chapters.upgrading.forEach((chapter) => {
     return;
   }
 
-  const chapterToken = tokenKey(chapter.name);
-  const aliases = (ALIASES[chapter.name] ?? []).map((alias) => alias.toLowerCase());
-  const positive = candidates.filter((c) => !/^(npc|boss)/i.test(c.character.name));
-  const pool = positive.length > 0 ? positive : candidates;
-  const chosen = candidates.find((c) => aliases.includes(c.character.name.toLowerCase()))
-    ?? pool.find((c) => isModName(c.character.name) && tokenKey(c.character.name) === chapterToken)
-    ?? pool.find((c) => tokenKey(c.character.name) === chapterToken)
-    ?? pool.find((c) => {
-      const key = tokenKey(c.character.name);
-      return isModName(c.character.name) && key.length >= 4
-        && (key.includes(chapterToken) || chapterToken.includes(key));
-    })
-    ?? pool.find((c) => isModName(c.character.name))
-    ?? pool[0]
-    ?? candidates[0];
+  const override = CANONICAL_MOD_ART[chapter.name];
+  let chosenName: string;
+  let chosenSprites: { id: string; url: string }[];
+  if (override) {
+    chosenName = override.character;
+    chosenSprites = override.sprites;
+  } else {
+    const chapterToken = tokenKey(chapter.name);
+    const aliases = (ALIASES[chapter.name] ?? []).map((alias) => alias.toLowerCase());
+    const positive = candidates.filter((c) => !/^(npc|boss)/i.test(c.character.name));
+    const pool = positive.length > 0 ? positive : candidates;
+    const chosen = candidates.find((c) => aliases.includes(c.character.name.toLowerCase()))
+      ?? pool.find((c) => isModName(c.character.name)
+        && tokenKey(c.character.name) === chapterToken)
+      ?? pool.find((c) => tokenKey(c.character.name) === chapterToken)
+      ?? pool.find((c) => {
+        const key = tokenKey(c.character.name);
+        return isModName(c.character.name) && key.length >= 4
+          && (key.includes(chapterToken) || chapterToken.includes(key));
+      })
+      ?? pool.find((c) => isModName(c.character.name))
+      ?? pool[0]
+      ?? candidates[0];
+    chosenName = chosen.character.name;
+    chosenSprites = chosen.sprites;
+  }
 
-  const sprites: ModDollSprite[] = [...new Map(chosen.sprites.map((s) => [s.url, s])).values()]
+  const sprites: ModDollSprite[] = [...new Map(chosenSprites.map((s) => [s.url, s])).values()]
     .map((sprite) => {
       const anchor = faceAnchors[sprite.url];
       return anchor
@@ -355,7 +425,7 @@ chapters.upgrading.forEach((chapter) => {
         : sprite;
     });
   // Put the sprite shown last in the MOD story first, then the base one.
-  const endingId = lastSprite.get(chosen.character.name);
+  const endingId = override ? undefined : lastSprite.get(chosenName);
   sprites.sort((a, b) => {
     const aEnd = a.id === endingId ? 0 : 1;
     const bEnd = b.id === endingId ? 0 : 1;
@@ -367,8 +437,26 @@ chapters.upgrading.forEach((chapter) => {
     return aBase - bBase;
   });
   const metrics = sprites[0] ? pngMetrics(path.join('public', sprites[0].url)) : undefined;
-  result[chapter.name] = { character: chosen.character.name, sprites, metrics };
+  result[chapter.name] = { character: chosenName, sprites, metrics };
 });
+
+const upgradingNames = new Set(chapters.upgrading.map((chapter) => chapter.name));
+Object.entries(CANONICAL_MOD_ART).forEach(([name, override]) => {
+  if (!upgradingNames.has(name)) {
+    throw new Error(`CANONICAL_MOD_ART.${name} is not an upgrading chapter`);
+  }
+  override.sprites.forEach((sprite) => {
+    if (!fs.existsSync(path.join('public', sprite.url))) {
+      throw new Error(`CANONICAL_MOD_ART.${name}: missing ${sprite.url}`);
+    }
+  });
+});
+const unmapped = chapters.upgrading
+  .filter((chapter) => !result[chapter.name])
+  .map((chapter) => chapter.name);
+if (unmapped.length > 0) {
+  throw new Error(`Upgrading chapters without a MOD doll: ${unmapped.join(', ')}`);
+}
 
 fs.mkdirSync(path.dirname(OUTPUT), { recursive: true });
 fs.writeFileSync(OUTPUT, `${JSON.stringify(result, null, 2)}\n`);

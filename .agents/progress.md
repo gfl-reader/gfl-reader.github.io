@@ -24,3 +24,72 @@
   3,050 generated edges, 404 roots. Generator hash-idempotent. Type-check,
   lint, full Vitest (4,470 tests) and `build-only` passed. Details:
   `docs/storyline-map-audit.md` final section.
+
+## 2026-12-22 — Machine translation of remaining CN extras (mt-other)
+
+- Translated 8 `battleavg/-lunasia-*.txt` Battle Voice Extras (27 `<p>` lines,
+  5 narrator labels) and `tutorials/step3-01.txt` (12 `<p>` lines, 14
+  Commander/Kalina labels; kept 4 literal `hhhhhhhhhhhhh` placeholder lines and
+  all resource paths with Han filenames intact).
+- Translated 27 Chinese narrator labels across 14 otherwise-English campaign
+  files (`-17-1-1`, `-20-2-1`, `-49-2-1`, `-56-17-b`, `-64-3-0`, `-64-8-2`,
+  `-68-a-8`, `-71-a-20`, `-72-a-14`, `-73-a-16`, `-73-a-24`, `-74-a-10`,
+  `-74-a-12`, `-77-a-18`) to official English names. Left `<通讯框>` markup
+  and legacy fullwidth punctuation untouched.
+- Translated 36 VA-11 Hall-A choice lines across `va11/va11_1..8.txt`
+  (`调制` -> `Mix`, `或` -> `or`). Bounty Feast `-43-*.txt` needed no edits:
+  the only Han in `<p>` text is the preserved effect tags `<下雪></下雪>` and
+  `<火焰销毁></火焰销毁>`, 31 tag occurrences; all 33 `-43-*` files stay
+  byte-identical to the pre-translation baseline.
+- Final: 31 files edited (106 changed lines: 75 `<p>` blocks + 46 narrator
+  labels, with 15 lines carrying both), line counts and directive/HTML
+  skeletons identical to baseline, 0 visible Han prose/labels remaining
+  outside `letters/`, `anniversary3/`, `skin/`, `memoir/` (3,188 files
+  scanned). Catalogs, maps and `public/stories-cn` untouched; no commit.
+
+## 2026-12-22 — Machine translation of skin story scripts (mt-skin)
+
+- Translated all visible Chinese prose in `public/stories/skin/2801.txt` through
+  `2807.txt` into English (1,203 `<p>` blocks total: 105, 214, 138, 196, 145,
+  202, 203 respectively). Used official English names (`Px4 Storm`, `P90`,
+  `ART556`, `FP-6`, `Five-seven`, `Gr G36`, `TMP`, `Super-Shorty`, `Type 56R`,
+  `Gepard M1`, etc.); kept `Kalina` and `Commander`.
+- Localized 153 Chinese narrator-label occurrences across five files (2, 15,
+  4, 65, 67 for 2801, 2802, 2803, 2804, 2806) to official English names; 0
+  Chinese narrator labels remain in these seven files.
+- Verified against `.scratch/mt-skin/*.orig`: line counts, blank lines,
+  directives, resource URLs, sprite forms (`通讯框`), HTML tags/styles/spans,
+  51 non-CJK `<p>` blocks and all non-prose bytes match baseline apart from the
+  narrator-label values. Visible CJK left in `<p>`: 0 in every file. Residual
+  Han characters exist only in preserved asset filenames and sprite-form tokens.
+  `public/stories-cn`, catalogs and maps untouched; no commit.
+
+## 2026-12-22 — Machine translation of help archive and anniversary3 letters (mt-letters)
+
+- Audited EN mirror only: `public/stories/letters/**` (398 files) and
+  `public/stories/anniversary3/**` (343 files). Machine-translated all visible
+  Chinese prose into English with MTL, keeping each speaker's tone.
+- Edited 420 files and 2,022 `<p>` paragraphs: `letters/` 373 prose files
+  (1,852 paragraphs) plus 5 narrator-label-only files (255, 258, 279, 283,
+  305); `anniversary3/` 42 files (170 paragraphs). Also localized 658 Chinese
+  narrator-label occurrences (577 in letters, 81 in anniversary3) over 117
+  distinct labels to the catalog/official English names (`Kalina`, `Helian`,
+  `Kryuger`, `Angelia`, `Persica`, `Marlohe`, `Nele`, `INSAS`, `Grizzly`,
+  `Vector`, `Spitfire`, `Model 99`, `Mosin-Nagant`, `General Liu`,
+  `Mondragon M1908`, `Scout`, `Lee Enfield`, `Bren Ten`, etc.; prose nicknames
+  `Ai-chan`, `Multi`, `Mishka`, `Dowel`, `Pett`, `Rin`, `Val`, `Aliana`,
+  `Amaris` follow official English scripts).
+- Left untouched: 20 letters files and 301 anniversary3 files already in
+  English; 8+14 of these contain Han only in asset paths/sprite-form tokens
+  (`版娘.png`, `作战室avg.png`, `通讯框`, etc.), and official
+  `anniversary3/194.txt` keeps its original `【ATK】`. Also preserved unchanged
+  25 punctuation/symbol-only ellipsis paragraphs and the already-Russian
+  `letters/8.txt:12`.
+- Verified against the pre-edit extraction (`.scratch/mt-letters/`): all 2,022
+  translated paragraphs keep their HTML tag skeleton, leading/trailing
+  whitespace, line position and file name; ♪ ♡ ☆ “ ” ‘ ’ occur with identical
+  per-paragraph counts; 0 Chinese ideographs and 0 CJK punctuation remain in
+  any `<p>` or narrator label of either directory. Residual Han exists only in
+  preserved directive paths/sprite tokens (286 lines in letters, 44 in
+  anniversary3). LF line endings and UTF-8 without BOM preserved. Catalogs,
+  maps, `public/stories-cn` untouched; no commit/push.
