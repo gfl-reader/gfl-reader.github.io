@@ -106,3 +106,7 @@
 - Embed metadata only (no preview image change): removed og:site_name (the small top brand line) and set og:title/twitter:title to Girls' Frontline Reader. og-preview.png is byte-identical to before; static title, manifest, in-app labels and backup format were left unchanged after user clarification.
 - Reader: Auto toolbar button is always rendered (disabled at final end when auto is off) instead of vanishing whenever ended=true; pointer clicks anywhere in reader chrome now blur the clicked button, so Space no longer re-triggers Timeline or other leftover-focused buttons. Keyboard Tab activation keeps focus.
 - Offline downloads: saved downloads now persist their exact URL manifest and clicking the downloaded icon removes that card's download; only cache entries not shared with other downloads are deleted. Legacy manifests are computed on removal when possible, retaining cache if another legacy download's URLs are unknown. Verified locally: Gray Zone Exploration 12 cache keys → saved → delete → 0 keys; Theater + Protocol Assimilation sharing six assets → delete Theater removes its 2 exclusive keys and Protocol keeps all 12.
+
+## 2026-12-22 — Continuum Turbulence cover restored
+
+- User asked to restore CT cover from audit export, then specified exact values: cover choice /images/background/2018summercg7.png, crop x50 y32 zoom1. Replaced the previous 2018summercg3.png / y38 override; verified local card resolves this src and object-position.
