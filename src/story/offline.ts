@@ -19,6 +19,7 @@ export interface OfflineState {
 
 const STORAGE_KEY = 'gfstory:offline-chapters';
 const CACHE_NAME = 'gfstory-v4-runtime';
+const PIN_CACHE = 'gfstory-v4-pins';
 const MEDIA_PATTERN = /\/images\/[^\s"'<>\\]+|\/audio\/[^\s"'<>\\]+/g;
 
 interface StoredOfflineState {
@@ -56,6 +57,49 @@ function readSaved(): Record<string, OfflineState> {
 }
 
 export const offlineChapters = reactive<Record<string, OfflineState>>(readSaved());
+
+function notifyCacheWorker(message: { type: string; urls: string[] }) {
+  if (!('serviceWorker' in navigator)) {
+    return;
+  }
+  navigator.serviceWorker.ready
+    .then((registration) => registration.active?.postMessage(message))
+    .catch(() => undefined);
+}
+
+/** Mark explicitly downloaded URLs as pinned so runtime LRU eviction skips them. */
+async function pinOfflineUrls(urls: string[]) {
+  if (!('caches' in window) || urls.length === 0) {
+    return;
+  }
+  try {
+    const pins = await caches.open(PIN_CACHE);
+    await Promise.all(urls.map((url) => pins.put(url, new Response('offline'))));
+  } catch {
+    // Offline data remains usable even if pin bookkeeping is unavailable.
+  }
+}
+
+async function unpinOfflineUrls(urls: string[]) {
+  if (!('caches' in window) || urls.length === 0) {
+    return;
+  }
+  try {
+    const pins = await caches.open(PIN_CACHE);
+    await Promise.all(urls.map((url) => pins.delete(url)));
+  } catch {
+    // Best-effort cleanup; the cache entry itself is already removed.
+  }
+}
+
+// Re-establish pins for downloads saved before pinning existed (or if a pin
+// write was interrupted). This is cheap: one tiny cache entry per URL.
+const existingOfflineUrls = [...new Set(Object.values(offlineChapters)
+  .filter((entry) => entry.status === 'saved')
+  .flatMap((entry) => entry.urls ?? []))];
+if (existingOfflineUrls.length > 0) {
+  pinOfflineUrls(existingOfflineUrls).catch(() => undefined);
+}
 
 function persist() {
   try {
@@ -173,6 +217,8 @@ export async function preloadChapters(slotKey: string, chapters: Chapter[], keys
       urls: [...urls],
     };
     persist();
+    await pinOfflineUrls(urls);
+    notifyCacheWorker({ type: 'gfstory:pin', urls: [...urls] });
   } catch {
     offlineChapters[slotKey] = { status: 'error', done: 0, total: 0 };
   }
@@ -226,6 +272,8 @@ export async function removeOfflineChapters(
     const removable = [...new Set(urls)].filter((url) => !keep.has(url));
     const cache = await caches.open(CACHE_NAME);
     await Promise.all(removable.map((url) => cache.delete(url)));
+    await unpinOfflineUrls(removable);
+    notifyCacheWorker({ type: 'gfstory:forget', urls: removable });
   } catch {
     // The download is already removed from the library even if cache cleanup fails.
   }

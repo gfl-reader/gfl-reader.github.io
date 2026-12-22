@@ -1,14 +1,30 @@
 /**
  * Service worker for the gfStory progressive web app.
  *
- * The app shell is precached so the home page opens offline. Stories, images,
- * audio and covers are cached at runtime as they are visited, so previously
- * read chapters remain available without a connection.
+ * The app shell is precached so the home page opens offline. Media is cached
+ * opportunistically in a bounded LRU cache, while explicit offline downloads
+ * are pinned and never evicted by that budget. Story text and catalogs are
+ * served stale-while-revalidate so rereading within the freshness window does
+ * not touch the mirrors at all. Concurrent requests for the same asset share
+ * one network fetch, and byte-range audio requests are served from the cached
+ * full file.
  */
 
 const VERSION = 'gfstory-v4';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
+const PINS = `${VERSION}-pins`;
+const META = `${VERSION}-cache-meta`;
+const META_KEY = new URL('/__gfstory_runtime_cache_meta__', self.location.origin).href;
+
+const RUNTIME_BUDGET_MAX = 128 * 1024 * 1024;
+const RUNTIME_BUDGET_MIN = 32 * 1024 * 1024;
+const RUNTIME_BUDGET_FALLBACK = 96 * 1024 * 1024;
+const RUNTIME_QUOTA_FRACTION = 0.06;
+const MAX_SINGLE_ENTRY = 12 * 1024 * 1024;
+const STORY_FRESH_MS = 6 * 60 * 60 * 1000;
+const JSON_FRESH_MS = 15 * 60 * 1000;
+const META_FLUSH_DELAY = 150;
 
 const SHELL_FILES = [
   './',
@@ -18,6 +34,12 @@ const SHELL_FILES = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
+];
+
+const REMOTE_MIRRORS = [
+  'gfstory-o3o.pages.dev',
+  'gfstory-en.pages.dev',
+  'gfstory.pages.dev',
 ];
 
 self.addEventListener('install', (event) => {
@@ -32,7 +54,8 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => key.startsWith('gfstory-') && key !== SHELL && key !== RUNTIME)
+        keys.filter((key) => key.startsWith('gfstory-')
+          && ![SHELL, RUNTIME, PINS, META].includes(key))
           .map((key) => caches.delete(key)),
       ))
       .then(() => self.clients.claim()),
@@ -42,6 +65,288 @@ self.addEventListener('activate', (event) => {
 function isAsset(pathname) {
   return /\/(stories|stories-cn|images|audio|covers|icons|assets)\//.test(pathname);
 }
+
+function isManagedMedia(pathname) {
+  return /\/(images|audio|covers)\//.test(pathname);
+}
+
+function isAppCode(pathname) {
+  return /\/(assets|icons)\//.test(pathname);
+}
+
+function isMirror(url) {
+  return url.origin === self.location.origin || REMOTE_MIRRORS.includes(url.hostname);
+}
+
+// ---------------------------------------------------------------------------
+// Runtime cache metadata (sizes + recency) and pin awareness
+// ---------------------------------------------------------------------------
+
+let metaState = null;
+let metaLoading = null;
+let metaDirty = false;
+let metaFlushTimer;
+
+async function loadMeta() {
+  if (metaState) {
+    return metaState;
+  }
+  if (!metaLoading) {
+    metaLoading = (async () => {
+      try {
+        const cache = await caches.open(META);
+        const stored = await cache.match(META_KEY);
+        const parsed = stored ? await stored.json() : null;
+        if (parsed && parsed.entries && typeof parsed.entries === 'object') {
+          metaState = parsed;
+          return metaState;
+        }
+      } catch {
+        // A corrupt/missing index starts empty; media itself stays usable.
+      }
+      metaState = { version: 1, entries: {} };
+      return metaState;
+    })();
+  }
+  return metaLoading;
+}
+
+async function flushMeta() {
+  if (metaFlushTimer) {
+    clearTimeout(metaFlushTimer);
+    metaFlushTimer = undefined;
+  }
+  if (!metaState || !metaDirty) {
+    return;
+  }
+  metaDirty = false;
+  try {
+    const cache = await caches.open(META);
+    await cache.put(META_KEY, new Response(JSON.stringify(metaState), {
+      headers: { 'Content-Type': 'application/json' },
+    }));
+  } catch {
+    metaDirty = true;
+  }
+}
+
+function scheduleMetaFlush() {
+  if (metaFlushTimer) {
+    return;
+  }
+  metaFlushTimer = setTimeout(() => {
+    metaFlushTimer = undefined;
+    flushMeta().catch(() => undefined);
+  }, META_FLUSH_DELAY);
+}
+
+async function pinnedUrls() {
+  const cache = await caches.open(PINS);
+  return new Set((await cache.keys()).map((request) => request.url));
+}
+
+async function isPinned(url) {
+  const cache = await caches.open(PINS);
+  return Boolean(await cache.match(url));
+}
+
+async function runtimeBudget() {
+  try {
+    const estimate = await self.navigator?.storage?.estimate?.();
+    const quota = estimate?.quota ?? 0;
+    if (quota > 0) {
+      return Math.min(
+        RUNTIME_BUDGET_MAX,
+        Math.max(RUNTIME_BUDGET_MIN, Math.floor(quota * RUNTIME_QUOTA_FRACTION)),
+      );
+    }
+  } catch {
+    // Storage estimates are unavailable in some browsers.
+  }
+  return RUNTIME_BUDGET_FALLBACK;
+}
+
+async function touchRuntime(url) {
+  const meta = await loadMeta();
+  const entry = meta.entries[url];
+  if (!entry) {
+    return;
+  }
+  entry.lastUsed = Date.now();
+  entry.hits = (entry.hits ?? 0) + 1;
+  metaDirty = true;
+  scheduleMetaFlush();
+}
+
+async function evictToBudget(entries, pins, budget, protectedUrl) {
+  let total = 0;
+  Object.entries(entries).forEach(([url, entry]) => {
+    if (!pins.has(url)) {
+      total += entry.size ?? 0;
+    }
+  });
+  if (total <= budget) {
+    return;
+  }
+  const candidates = Object.entries(entries)
+    .filter(([url]) => !pins.has(url) && url !== protectedUrl)
+    .sort((left, right) => (
+      (left[1].lastUsed ?? 0) - (right[1].lastUsed ?? 0)
+      || (left[1].hits ?? 0) - (right[1].hits ?? 0)
+    ));
+  const cache = await caches.open(RUNTIME);
+  let remaining = total;
+  for (let index = 0; index < candidates.length && remaining > budget; index += 1) {
+    const [url, entry] = candidates[index];
+    // eslint-disable-next-line no-await-in-loop
+    await cache.delete(url);
+    delete entries[url];
+    remaining -= entry.size ?? 0;
+    metaDirty = true;
+  }
+}
+
+async function forgetUrls(urls) {
+  if (!Array.isArray(urls) || urls.length === 0) {
+    return;
+  }
+  const meta = await loadMeta();
+  let changed = false;
+  urls.forEach((url) => {
+    if (typeof url === 'string' && meta.entries[url]) {
+      delete meta.entries[url];
+      changed = true;
+    }
+  });
+  if (changed) {
+    metaDirty = true;
+    await flushMeta();
+  }
+}
+
+self.addEventListener('message', (event) => {
+  const data = event.data;
+  if (!data || data.type !== 'gfstory:forget') {
+    return;
+  }
+  event.waitUntil(forgetUrls(data.urls));
+});
+
+// ---------------------------------------------------------------------------
+// Network snapshots: one fetch per URL, reusable bodies for every waiter
+// ---------------------------------------------------------------------------
+
+const inFlight = new Map();
+
+function sharedFetch(key, operation) {
+  const existing = inFlight.get(key);
+  if (existing) {
+    return existing;
+  }
+  const pending = Promise.resolve().then(operation).finally(() => {
+    if (inFlight.get(key) === pending) {
+      inFlight.delete(key);
+    }
+  });
+  inFlight.set(key, pending);
+  return pending;
+}
+
+async function fetchSnapshot(url) {
+  const target = new URL(url);
+  const options = target.origin === self.location.origin
+    ? { credentials: 'same-origin' }
+    : { mode: 'cors', credentials: 'omit' };
+  const response = await fetch(target.href, options);
+  if (response.type === 'opaque') {
+    throw new Error('Opaque asset cannot be measured for the bounded cache');
+  }
+  const blob = await response.blob();
+  const headers = new Headers(response.headers);
+  headers.delete('content-encoding');
+  headers.set('Content-Length', String(blob.size));
+  return {
+    status: response.status,
+    statusText: response.statusText,
+    ok: response.ok,
+    headers,
+    blob,
+    size: blob.size,
+  };
+}
+
+function snapshotResponse(snapshot) {
+  return new Response(snapshot.blob, {
+    status: snapshot.status,
+    statusText: snapshot.statusText,
+    headers: new Headers(snapshot.headers),
+  });
+}
+
+function snapshotFor(url) {
+  return sharedFetch(`asset:${url}`, () => fetchSnapshot(url));
+}
+
+async function storeManagedSnapshot(url, snapshot, kind) {
+  if (!snapshot.ok || snapshot.status !== 200 || snapshot.size <= 0) {
+    return;
+  }
+  if (snapshot.size > MAX_SINGLE_ENTRY) {
+    return;
+  }
+  if (await isPinned(url)) {
+    // Explicit offline downloads already occupy this cache entry and are
+    // intentionally outside the opportunistic budget.
+    return;
+  }
+  const meta = await loadMeta();
+  const now = Date.now();
+  const previous = meta.entries[url];
+  meta.entries[url] = {
+    size: snapshot.size,
+    storedAt: previous?.storedAt ?? now,
+    lastUsed: now,
+    updatedAt: now,
+    hits: (previous?.hits ?? 0) + 1,
+    kind,
+  };
+  metaDirty = true;
+  const budget = await runtimeBudget();
+  if (snapshot.size > budget) {
+    if (previous) {
+      meta.entries[url] = previous;
+    } else {
+      delete meta.entries[url];
+    }
+    await flushMeta();
+    return;
+  }
+  const pins = await pinnedUrls();
+  await evictToBudget(meta.entries, pins, budget, url);
+  try {
+    const cache = await caches.open(RUNTIME);
+    await cache.put(url, snapshotResponse(snapshot));
+  } catch {
+    if (previous) {
+      meta.entries[url] = previous;
+    } else {
+      delete meta.entries[url];
+    }
+  }
+  await flushMeta();
+}
+
+async function refreshManaged(url, kind) {
+  return sharedFetch(`refresh:${url}`, async () => {
+    const snapshot = await snapshotFor(url);
+    await storeManagedSnapshot(url, snapshot, kind);
+    return snapshot;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Strategies
+// ---------------------------------------------------------------------------
 
 async function networkFirst(request, fallbackUrl) {
   try {
@@ -66,7 +371,7 @@ async function networkFirst(request, fallbackUrl) {
   }
 }
 
-async function cacheFirst(request) {
+async function cacheFirstAppCode(request) {
   const cached = await caches.match(request);
   if (cached) {
     return cached;
@@ -79,21 +384,119 @@ async function cacheFirst(request) {
   return response;
 }
 
+async function cacheFirstManaged(request, event, kind) {
+  const url = request.url;
+  const cache = await caches.open(RUNTIME);
+  const cached = await cache.match(url);
+  if (cached) {
+    event.waitUntil(touchRuntime(url).catch(() => undefined));
+    return cached;
+  }
+  const snapshot = await refreshManaged(url, kind);
+  return snapshotResponse(snapshot);
+}
+
+async function staleWhileRevalidate(request, event, kind, freshMs) {
+  const url = request.url;
+  const cache = await caches.open(RUNTIME);
+  const cached = await cache.match(url);
+  if (cached) {
+    event.waitUntil((async () => {
+      const meta = await loadMeta();
+      const updatedAt = meta.entries[url]?.updatedAt ?? 0;
+      await touchRuntime(url);
+      if (Date.now() - updatedAt > freshMs) {
+        await refreshManaged(url, kind).catch(() => undefined);
+      }
+    })());
+    return cached;
+  }
+  const snapshot = await refreshManaged(url, kind);
+  return snapshotResponse(snapshot);
+}
+
+// ---------------------------------------------------------------------------
+// Byte-range audio support from the cached full file
+// ---------------------------------------------------------------------------
+
+function parseRange(header, total) {
+  const match = /^bytes=(\d*)-(\d*)$/.exec((header ?? '').trim());
+  if (!match || (match[1] === '' && match[2] === '')) {
+    return null;
+  }
+  let start;
+  let end;
+  if (match[1] === '') {
+    const suffix = Number(match[2]);
+    if (!Number.isFinite(suffix) || suffix <= 0) {
+      return { unsatisfiable: true };
+    }
+    start = Math.max(0, total - suffix);
+    end = total - 1;
+  } else {
+    start = Number(match[1]);
+    end = match[2] === '' ? total - 1 : Math.min(Number(match[2]), total - 1);
+  }
+  if (!Number.isFinite(start) || !Number.isFinite(end) || start >= total || end < start) {
+    return { unsatisfiable: true };
+  }
+  return { start, end };
+}
+
+function partialResponse(blob, headers, rangeHeader) {
+  const total = blob.size;
+  const headersOut = new Headers(headers);
+  headersOut.set('Accept-Ranges', 'bytes');
+  headersOut.set('Content-Length', String(total));
+  const range = parseRange(rangeHeader, total);
+  if (!range) {
+    return new Response(blob, { status: 200, headers: headersOut });
+  }
+  if (range.unsatisfiable) {
+    return new Response(null, {
+      status: 416,
+      headers: { 'Content-Range': `bytes */${total}` },
+    });
+  }
+  const chunk = blob.slice(range.start, range.end + 1);
+  headersOut.set('Content-Range', `bytes ${range.start}-${range.end}/${total}`);
+  headersOut.set('Content-Length', String(chunk.size));
+  return new Response(chunk, {
+    status: 206,
+    statusText: 'Partial Content',
+    headers: headersOut,
+  });
+}
+
+async function serveRange(request, event) {
+  const url = request.url;
+  const rangeHeader = request.headers.get('range');
+  const cache = await caches.open(RUNTIME);
+  const cached = await cache.match(url);
+  if (cached) {
+    const blob = await cached.blob();
+    if (blob.size > 0) {
+      event.waitUntil(touchRuntime(url).catch(() => undefined));
+      return partialResponse(blob, cached.headers, rangeHeader);
+    }
+  }
+  const snapshot = await refreshManaged(url, 'audio');
+  return partialResponse(snapshot.blob, snapshot.headers, rangeHeader);
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') {
     return;
   }
   const url = new URL(request.url);
-  const remoteMirrors = [
-    'gfstory-o3o.pages.dev',
-    'gfstory-en.pages.dev',
-    'gfstory.pages.dev',
-  ];
-  if (url.origin !== self.location.origin && !remoteMirrors.includes(url.hostname)) {
+  if (!isMirror(url)) {
     return;
   }
   if (request.headers.has('range')) {
+    if (isManagedMedia(url.pathname)) {
+      event.respondWith(serveRange(request, event));
+    }
     return;
   }
 
@@ -103,21 +506,34 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (url.pathname.endsWith('.json') || url.pathname.endsWith('.webmanifest')) {
-    event.respondWith(networkFirst(request));
+    event.respondWith(staleWhileRevalidate(request, event, 'json', JSON_FRESH_MS));
     return;
   }
 
   if (isAsset(url.pathname)) {
-    // Media, icons and Vite's content-hashed bundles never change at the same
-    // URL, so serve them from cache first; story text is network-first.
-    if (/\/(images|audio|covers|icons|assets)\//.test(url.pathname)) {
-      event.respondWith(cacheFirst(request));
+    if (isAppCode(url.pathname)) {
+      // Content-hashed Vite bundles and icons are immutable app code.
+      event.respondWith(cacheFirstAppCode(request));
+    } else if (isManagedMedia(url.pathname)) {
+      const kind = url.pathname.startsWith('/audio/') ? 'audio' : 'image';
+      event.respondWith(cacheFirstManaged(request, event, kind));
     } else {
-      // Stories and built assets: network first so updates arrive, cache fallback offline.
-      event.respondWith(networkFirst(request));
+      // Story text is stale-while-revalidate with a bounded freshness window.
+      event.respondWith(staleWhileRevalidate(request, event, 'story', STORY_FRESH_MS));
     }
     return;
   }
 
   event.respondWith(networkFirst(request));
 });
+
+// Small read-only surface for unit tests and diagnostics from the page console.
+self.gfstoryCache = {
+  runtimeBudget,
+  parseRange,
+  flushMeta,
+  snapshot: async () => {
+    const meta = await loadMeta();
+    return JSON.parse(JSON.stringify(meta));
+  },
+};
