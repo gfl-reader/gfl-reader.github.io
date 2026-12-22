@@ -85,7 +85,7 @@ const offlineTitle = computed(() => {
     return `Saving for offline${props.offlineProgress ? ` – ${props.offlineProgress}` : '…'}`;
   }
   if (props.offlineStatus === 'saved') {
-    return 'Available offline – click to refresh';
+    return 'Downloaded – click to delete offline copy';
   }
   if (props.offlineStatus === 'error') {
     return 'Offline download failed – click to retry';

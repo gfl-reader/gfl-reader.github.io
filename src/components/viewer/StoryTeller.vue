@@ -904,7 +904,7 @@ onUnmounted(() => {
     <button @click="showHistory">
       <history-filled></history-filled><span>Log</span>
     </button>
-    <button v-if="!ended" @click="auto = !auto" :class="{ toggled: auto }">
+    <button @click="auto = !auto" :class="{ toggled: auto }" :disabled="ended && !auto">
       <play-arrow-filled></play-arrow-filled><span>Auto</span>
     </button>
     <button @click="hideText = !hideText" :class="{ toggled: hideText }">

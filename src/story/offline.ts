@@ -13,19 +13,43 @@ export interface OfflineState {
   status: OfflineStatus;
   done: number;
   total: number;
+  /** Exact cache keys populated for this download (used for clean removal). */
+  urls?: string[];
 }
 
 const STORAGE_KEY = 'gfstory:offline-chapters';
 const CACHE_NAME = 'gfstory-v4-runtime';
 const MEDIA_PATTERN = /\/images\/[^\s"'<>\\]+|\/audio\/[^\s"'<>\\]+/g;
 
+interface StoredOfflineState {
+  total: number;
+  urls?: string[];
+}
+
 function readSaved(): Record<string, OfflineState> {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    const saved = raw ? JSON.parse(raw) as Record<string, number> : {};
-    return Object.fromEntries(
-      Object.entries(saved).map(([key, total]) => [key, { status: 'saved', done: total, total }]),
-    );
+    const saved = raw ? JSON.parse(raw) as Record<string, number | StoredOfflineState> : {};
+    const result: Record<string, OfflineState> = {};
+    Object.entries(saved).forEach(([key, value]) => {
+      if (typeof value === 'number') {
+        result[key] = { status: 'saved', done: value, total: value };
+        return;
+      }
+      if (!value || typeof value.total !== 'number') {
+        return;
+      }
+      const urls = Array.isArray(value.urls)
+        ? value.urls.filter((url): url is string => typeof url === 'string')
+        : undefined;
+      result[key] = {
+        status: 'saved',
+        done: value.total,
+        total: value.total,
+        ...(urls ? { urls } : {}),
+      };
+    });
+    return result;
   } catch {
     return {};
   }
@@ -35,11 +59,12 @@ export const offlineChapters = reactive<Record<string, OfflineState>>(readSaved(
 
 function persist() {
   try {
-    const saved = Object.fromEntries(
-      Object.entries(offlineChapters)
-        .filter(([, state]) => state.status === 'saved')
-        .map(([key, state]) => [key, state.total]),
-    );
+    const saved: Record<string, StoredOfflineState> = {};
+    Object.entries(offlineChapters).forEach(([key, state]) => {
+      if (state.status === 'saved') {
+        saved[key] = { total: state.total, ...(state.urls ? { urls: state.urls } : {}) };
+      }
+    });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
   } catch {
     // Offline state is a convenience; cache contents remain usable.
@@ -141,7 +166,12 @@ export async function preloadChapters(slotKey: string, chapters: Chapter[], keys
       }
     });
     await Promise.all(workers);
-    offlineChapters[slotKey] = { status: 'saved', done: urls.length, total: urls.length };
+    offlineChapters[slotKey] = {
+      status: 'saved',
+      done: urls.length,
+      total: urls.length,
+      urls: [...urls],
+    };
     persist();
   } catch {
     offlineChapters[slotKey] = { status: 'error', done: 0, total: 0 };
@@ -151,4 +181,52 @@ export async function preloadChapters(slotKey: string, chapters: Chapter[], keys
 /** Download one library chapter, keyed independently from reading-order cards. */
 export function preloadChapter(slotKey: string, chapter: Chapter, keys: string[]) {
   return preloadChapters(slotKey, [chapter], keys);
+}
+
+/**
+ * Delete one downloaded chapter/card. Cache entries shared with another saved
+ * download are kept so removing a library copy cannot break an offline
+ * reading-order copy (or two chapters using the same background/audio).
+ */
+export async function removeOfflineChapters(
+  slotKey: string,
+  chapters: Chapter[] = [],
+  keys: string[] = [],
+) {
+  const state = offlineChapters[slotKey];
+  if (!state || state.status === 'saving') {
+    return;
+  }
+  delete offlineChapters[slotKey];
+  persist();
+  if (state.status !== 'saved' || !('caches' in window)) {
+    return;
+  }
+  try {
+    let { urls } = state;
+    if (!urls && chapters.length > 0 && keys.length > 0) {
+      try {
+        urls = await collectChapterUrls(chapters, keys);
+      } catch {
+        // Offline legacy entry: at least drop its story texts from the cache.
+        urls = keys.map((key) => storyUrl(key, settings.language));
+      }
+    }
+    if (!urls || urls.length === 0) {
+      return;
+    }
+    const otherDownloads = Object.values(offlineChapters).filter((entry) => entry.status === 'saved');
+    // Pre-manifest downloads have unknown URLs; keep the cache intact rather
+    // than risk deleting a shared asset another saved download still needs.
+    if (otherDownloads.some((entry) => !entry.urls)) {
+      return;
+    }
+    const keep = new Set<string>();
+    otherDownloads.forEach((entry) => entry.urls?.forEach((url) => keep.add(url)));
+    const removable = [...new Set(urls)].filter((url) => !keep.has(url));
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.all(removable.map((url) => cache.delete(url)));
+  } catch {
+    // The download is already removed from the library even if cache cleanup fails.
+  }
 }
