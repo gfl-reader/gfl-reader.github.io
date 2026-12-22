@@ -11,7 +11,6 @@ export interface ViewerSettings {
   textHeight: number | null;
   /** Explicit dialog width in pixels; null means the responsive default. */
   textWidth: number | null;
-  textboxHidden: boolean;
   /** Force a landscape layout on phones, for browsers without orientation lock. */
   landscapeLock: boolean;
   /** Typewriter/text reveal speed, 50% (slow) to 500% (fast); 100% is normal. */
@@ -33,7 +32,6 @@ export interface ViewerSettings {
 export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   textHeight: null,
   textWidth: null,
-  textboxHidden: false,
   landscapeLock: false,
   textSpeed: 100,
   autoDelay: 0.8,
@@ -79,8 +77,6 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
   return {
     textHeight: optionalPixel(value.textHeight, DEFAULT_SETTINGS.textHeight, 36),
     textWidth: optionalPixel(value.textWidth, DEFAULT_SETTINGS.textWidth, 180),
-    textboxHidden: typeof value.textboxHidden === 'boolean'
-      ? value.textboxHidden : DEFAULT_SETTINGS.textboxHidden,
     landscapeLock: typeof value.landscapeLock === 'boolean'
       ? value.landscapeLock : DEFAULT_SETTINGS.landscapeLock,
     textSpeed: finiteNumber(value.textSpeed, DEFAULT_SETTINGS.textSpeed, 50, 500),

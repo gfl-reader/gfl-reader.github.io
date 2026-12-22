@@ -151,6 +151,9 @@ const canPersist = ref(false);
 const resumeRecord = ref<StoryProgress>();
 const showResumePrompt = ref(false);
 const endPanelDismissed = ref(false);
+// Purely a look-at-the-sprite toggle for the current part: never persisted
+// and reset whenever another story/chapter part loads.
+const hideText = ref(false);
 const scene = ref<InstanceType<typeof StoryScene>>();
 
 const ready = Promise.all([loadSettings(), loadProgress()]);
@@ -526,6 +529,7 @@ async function updateStory(chunk?: string) {
   showResumePrompt.value = false;
   resumeRecord.value = undefined;
   endPanelDismissed.value = false;
+  hideText.value = false;
   resetScene();
   await story.reload(s);
   if (disposed || generation !== loadGeneration) {
@@ -692,9 +696,12 @@ const endTitle = computed(() => {
   return (props.branchChoices?.length ?? 0) > 0 ? 'Branch complete' : 'End of story';
 });
 
-const hideText = computed({
-  get: () => settings.textboxHidden,
-  set: (value: boolean) => { settings.textboxHidden = value; },
+const timelinePosition = computed(() => {
+  const parts = props.timeline ?? [];
+  const index = parts.findIndex((part) => (
+    part.current !== undefined ? part.current : part.key === storyKey.value
+  ));
+  return index >= 0 ? `${index + 1}/${parts.length}` : '';
 });
 function updateTextWidth(width: number) {
   settings.textWidth = width;
@@ -1065,28 +1072,32 @@ onUnmounted(() => {
     <template #topRight>
       <div v-if="timeline && timeline.length > 1" class="timeline-widget">
         <button class="timeline-toggle" :class="{ open: timelineOpen }"
-          aria-label="Open story timeline" :aria-expanded="timelineOpen"
+          :aria-label="`Open story timeline, part ${timelinePosition}`"
+          :aria-expanded="timelineOpen"
           @click="timelineOpen = !timelineOpen">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="5" cy="12" r="2.2" /><circle cx="12" cy="12" r="2.2" />
             <circle cx="19" cy="12" r="2.2" /><path d="M7 12h2.8M14 12h2.8" />
           </svg>
           <span>Timeline</span>
+          <span class="timeline-position">{{ timelinePosition }}</span>
         </button>
         <div v-if="timelineOpen" class="timeline-panel" @click.stop>
           <div class="timeline-panel-head">
             <span>Chapter timeline</span>
-            <span>{{ timeline.length }} parts</span>
+            <span>Part {{ timelinePosition }} · {{ timeline.length }} parts</span>
           </div>
           <div class="timeline-track">
-            <button v-for="part in timeline" :key="part.key"
-              class="timeline-node" :class="[part.status, {
-                current: part.current !== undefined ? part.current : part.key === storyKey,
-              }]"
-              :title="part.title" @click="selectTimeline(part.key)">
-              <span class="timeline-node-dot"></span>
-              <span class="timeline-node-label">{{ part.title }}</span>
-            </button>
+            <div class="timeline-track-inner">
+              <button v-for="part in timeline" :key="part.key"
+                class="timeline-node" :class="[part.status, {
+                  current: part.current !== undefined ? part.current : part.key === storyKey,
+                }]"
+                :title="part.title" @click="selectTimeline(part.key)">
+                <span class="timeline-node-dot"></span>
+                <span class="timeline-node-label">{{ part.title }}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1129,6 +1140,13 @@ onUnmounted(() => {
   stroke-width: 1.6;
   stroke-linecap: round;
 }
+.timeline-position {
+  padding-left: 0.45em;
+  border-left: 1px solid #ffffff55;
+  color: #fdb300;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .timeline-toggle:hover,
 .timeline-toggle.open {
   color: #fdb300;
@@ -1170,9 +1188,6 @@ onUnmounted(() => {
 }
 .timeline-track {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 0;
   width: fit-content;
   max-width: 100%;
   overflow-x: auto;
@@ -1181,7 +1196,13 @@ onUnmounted(() => {
   scrollbar-color: #fdb30088 transparent;
   touch-action: pan-x;
 }
-.timeline-track::before {
+.timeline-track-inner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+}
+.timeline-track-inner::before {
   content: "";
   position: absolute;
   left: 66px;
