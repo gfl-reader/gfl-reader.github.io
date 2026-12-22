@@ -34,9 +34,11 @@ describe('story map edge routing', () => {
       { x: 80, y: 167, width: 160 },
       { x: 1546, y: 263, width: 240 },
       [{ x: 185, y: 263 }, { x: 314, y: 263 }, { x: 1426, y: 263 }],
-      18,
     );
-    assert.match(path, /^M 80 167 L 171\.72 250\.85 Q 185 263 203 263 L 1546 263$/);
+    assert.equal(
+      path,
+      'M 80 167 C 132.5 167 132.5 263 185 263 L 1546 263',
+    );
     // The horizontal run is at y=263: below the Cat and Mouse row (y=167, height 36).
     assert.ok(263 - 18 > 167 + 18, 'route clears the bottom of intermediate nodes');
   });
@@ -56,35 +58,40 @@ describe('story map edge routing', () => {
     // Lost Bargaining Chip III -> Above the Hubbub I in Isomer.
     const path = routedNodeEdgePath(
       { x: 5326, y: 44.5, width: 280 },
-      { x: 5632, y: 183.5, width: 232 },
-      [{ x: 5491, y: 45 }],
+      { x: 5632, y: 177, width: 232 },
+      [{ x: 5491, y: 44.5 }],
     );
     assert.equal(
       path,
-      'M 5326 44.5 C 5492 44.5 5492 183.5 5516 183.5 L 5632 183.5',
+      'M 5326 44.5 L 5376 44.5 C 5446 44.5 5446 177 5516 177 L 5632 177',
     );
     // The final visible segment is horizontal at target-center height and enters at its left edge.
-    assert.ok(path.endsWith(' 5516 183.5 L 5632 183.5'));
-    assert.ok(!path.includes(' Q '), 'no sudden rounded corner into the target');
+    assert.ok(path.endsWith(' 5516 177 L 5632 177'));
+    assert.ok(!path.includes(' Q '), 'all bends use the same smooth cubic shape');
   });
 
   test('a long corridor curves gently into the left edge instead of entering through the top', () => {
     // Under the Wall II -> Above the Hubbub I, routed along the clear lane below the merged row.
     const path = routedNodeEdgePath(
       { x: 3064, y: 263, width: 240 },
-      { x: 5632, y: 183.5, width: 232 },
+      { x: 5632, y: 177, width: 232 },
       [{ x: 3237, y: 273 }, { x: 3414, y: 273 }, { x: 5326, y: 273 }, { x: 5491, y: 273 }],
     );
     assert.equal(
       path,
-      'M 3064 263 L 3219.03 271.96 Q 3237 273 3255 273 L 5401.55 273'
-      + ' C 5492 273 5492 183.5 5516 183.5 L 5632 183.5',
+      'M 3064 263 C 3150.5 263 3150.5 273 3237 273 L 5394.4 273'
+      + ' C 5455.2 273 5455.2 177 5516 177 L 5632 177',
     );
-    // The cubic stays left of the target box until it reaches the left handle.
+    // Every bend is a cubic and the arrival curve stays left of the target box.
     const targetLeft = 5632 - 232 / 2;
-    const cubicX = path.match(/C ([\d.]+) [^C]+? ([\d.]+) [\d.]+ ([\d.]+) [\d.]+ L/)?.slice(1).map(Number) ?? [];
-    assert.equal(cubicX.length, 3);
-    cubicX.forEach((x) => assert.ok(x <= targetLeft));
+    const curves = path.match(/C [^CL]+/g) ?? [];
+    assert.equal(curves.length, 2, 'departure and arrival use the same cubic transition');
+    assert.ok(curves.every((curve) => {
+      const numbers = curve.slice(1).trim().split(' ').map(Number);
+      return numbers[0] === numbers[2];
+    }), 'each S-curve uses a shared midpoint control x');
+    const arrivalNumbers = curves[1].slice(1).trim().split(' ').map(Number);
+    assert.ok(arrivalNumbers[0] <= targetLeft && arrivalNumbers[4] <= targetLeft);
   });
 
   test('a corridor that detours around intermediate nodes stays clear until its smooth return', () => {
@@ -101,10 +108,14 @@ describe('story map edge routing', () => {
       ],
     );
     assert.ok(
-      path.includes('L 5661.15 98 C 5712 98 5712 44.5 5736 44.5 L 5824 44.5'),
+      path.includes('L 5661.15 98 C 5698.58 98 5698.58 44.5 5736 44.5 L 5824 44.5'),
       'the route stays on the detour corridor and returns only near the target',
     );
-    assert.ok(!path.includes('M 3586 44.5 C 5712'), 'must not cut straight through the intermediate node');
+    assert.equal(
+      path,
+      'M 3586 44.5 C 3648.5 44.5 3648.5 98 3711 98 L 5661.15 98'
+      + ' C 5698.58 98 5698.58 44.5 5736 44.5 L 5824 44.5',
+    );
   });
 
   test('an up-shifted adjacent node also starts and ends with horizontal tangents', () => {
@@ -112,11 +123,12 @@ describe('story map edge routing', () => {
     const path = routedNodeEdgePath(
       { x: 3064, y: 263, width: 240 },
       { x: 3414, y: 177, width: 240 },
-      [{ x: 3237, y: 237 }],
+      [{ x: 3237, y: 236.5 }],
     );
     assert.equal(
       path,
-      'M 3064 263 C 3270 263 3270 177 3294 177 L 3414 177',
+      'M 3064 263 C 3150.5 263 3150.5 236.5 3237 236.5'
+      + ' C 3265.5 236.5 3265.5 177 3294 177 L 3414 177',
     );
   });
 });
