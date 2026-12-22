@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import type { SelectLine } from '@brocatel/mdc';
 import {
-  nextTick, onMounted, onUnmounted, ref, watch,
+  computed, nextTick, onMounted, onUnmounted, ref, watch,
 } from 'vue';
 
 import AnimatedText from './AnimatedText.vue';
 import SpriteImageView from '../media/SpriteImage.vue';
 import type { HistoryLine, SpriteImage } from '../../story/interpreter';
+import { resolveCoverGeometry } from '../../story/coverGeometry';
 
 // eslint-disable-next-line import/no-unresolved
 import circleSvg from '../../assets/circle.svg?raw';
@@ -43,6 +44,70 @@ const props = defineProps<{
 const textBox = ref<HTMLDivElement>();
 const textAnimating = ref(false);
 const animatedText = ref<InstanceType<typeof AnimatedText>>();
+const backgroundImage = ref<HTMLImageElement | null>(null);
+const backgroundBox = ref({ width: 0, height: 0 });
+const backgroundNatural = ref({ width: 0, height: 0 });
+let backgroundObserver: ResizeObserver | undefined;
+
+function measureBackground() {
+  const image = backgroundImage.value;
+  if (!image) {
+    return;
+  }
+  const { clientWidth: width, clientHeight: height } = image;
+  if (width !== backgroundBox.value.width || height !== backgroundBox.value.height) {
+    backgroundBox.value = { width, height };
+  }
+  if (image.complete && image.naturalWidth > 0) {
+    const { naturalWidth, naturalHeight } = image;
+    if (naturalWidth !== backgroundNatural.value.width
+      || naturalHeight !== backgroundNatural.value.height) {
+      backgroundNatural.value = { width: naturalWidth, height: naturalHeight };
+    }
+  }
+}
+
+function observeBackground() {
+  const image = backgroundImage.value;
+  if (!image) {
+    return;
+  }
+  image.addEventListener('load', measureBackground);
+  if (typeof ResizeObserver !== 'undefined') {
+    backgroundObserver = new ResizeObserver(measureBackground);
+    backgroundObserver.observe(image);
+  }
+  measureBackground();
+}
+
+/**
+ * Story backgrounds are square CGs with baked-in letterbox padding. Zoom and
+ * pan the cover crop just enough that the artwork, rather than its padding,
+ * fills the current viewport aspect ratio.
+ */
+const backgroundImageStyle = computed(() => {
+  const { backgroundStyle } = props;
+  if (backgroundStyle === '' || backgroundStyle === 'cover') {
+    const geometry = resolveCoverGeometry({
+      url: props.backgroundUrl,
+      crop: { x: 50, y: 50, zoom: 1 },
+      boxWidth: backgroundBox.value.width,
+      boxHeight: backgroundBox.value.height,
+      imageWidth: backgroundNatural.value.width,
+      imageHeight: backgroundNatural.value.height,
+    });
+    return {
+      objectFit: 'cover' as const,
+      objectPosition: `${geometry.x}% ${geometry.y}%`,
+      transform: `scale(${geometry.zoom})`,
+      transformOrigin: `${geometry.x}% ${geometry.y}%`,
+    };
+  }
+  if (backgroundStyle === 'contain') {
+    return { objectFit: 'contain' as const };
+  }
+  return backgroundStyle;
+});
 
 /** Renders text immediately, without the pop-char animation (used on resume). */
 function showTextInstant(html: string) {
@@ -246,12 +311,20 @@ function releaseToolbarFocus(event: MouseEvent) {
   (event.target as HTMLElement | null)?.closest('button')?.blur();
 }
 onMounted(() => {
+  observeBackground();
   document.addEventListener('keydown', defuseChromeSpace, true);
   document.addEventListener('keypress', handleKeyPress);
 });
 onUnmounted(() => {
+  backgroundObserver?.disconnect();
+  backgroundImage.value?.removeEventListener('load', measureBackground);
   document.removeEventListener('keydown', defuseChromeSpace, true);
   document.removeEventListener('keypress', handleKeyPress);
+});
+watch(() => props.backgroundUrl, async () => {
+  backgroundNatural.value = { width: 0, height: 0 };
+  await nextTick();
+  measureBackground();
 });
 watch(() => props.history, (history) => {
   if (history) {
@@ -271,12 +344,9 @@ watch(() => props.history, (history) => {
     </div>
     <slot name="topRight"></slot>
     <div class="background-image">
-      <img v-show="backgroundUrl.endsWith('/') ? '' : backgroundUrl"
+      <img ref="backgroundImage" v-show="backgroundUrl.endsWith('/') ? '' : backgroundUrl"
         :src="backgroundUrl"
-        :style="(backgroundStyle == 'contain' || backgroundStyle == 'cover')
-          ? { objectFit: backgroundStyle }
-          : backgroundStyle
-        "
+        :style="backgroundImageStyle"
       />
     </div>
     <div ref="backgroundSpace" class="story"
