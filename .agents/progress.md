@@ -140,3 +140,9 @@
 ### Follow-up — accidental map row offset
 
 - User noticed Above the Hubbub I sitting slightly below the Shark and the Sea row. Root cause was dagre coordinate assignment jitter (Shark row y177 vs merged continuation/Reign of Chaos row y183.5), not graph hierarchy. Added lignNearbyRows(graph, tolerance=8) in edgeRouting.ts: near-identical node rows snap to the upper row, and dagre waypoints on those old rows move by the same delta so routes follow the corrected nodes. Branch lanes spaced >8px stay separate. This also aligns the CT tail rows 570.5/577. Verified live local Isomer DOM: Shark VII top686, Above Hubbub I top686, branch node top659; re-audited 197 maps / 3,304 routed edges = 0 node collisions.
+
+## 2026-12-22 — Consistent cubic map arrows, bounded panning, restored node scale
+
+- Replaced mixed rounded-polyline/cubic routing with one transition primitive in outedNodeEdgePath: every dagre route is a single horizontal corridor; row changes at departure and arrival are cubic S-curves with horizontal tangents and shared midpoint control x, joined by straight horizontal runs. No quadratic corners or diagonal half-lines remain. Isomer's 60 paths contain only M/L/C; all 197 maps / 3,304 routed edges re-audited with 0 node collisions.
+- Map panning is bounded with Vue Flow 	ranslate-extent from a separate graphBounds ref (min/max story-node boxes + 72px margin). Verified real pointer drags after zooming out: right/down drags clamp at translate x=47.271px (72px world margin at scale0.656542), left/up drags clamp at x=-4099.79px; nodes remain visible at both ends. Taller viewport than graph is centered vertically by the constraint.
+- Adding width/height to Vue Flow node objects accidentally changed fitView zoom/node size. Removed those props from story nodes and kept bounds metadata separately; restored Lost Bargaining Chip III to 246x41 screen px at scale1.35 (old size).

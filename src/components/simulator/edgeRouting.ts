@@ -125,111 +125,71 @@ export function simplifyRoute(points: RoutePoint[]): RoutePoint[] {
   return result;
 }
 
-/** Draw a polyline with gently rounded bends. */
-function roundedPolyline(input: RoutePoint[], radius: number): string {
-  const points = simplifyRoute(input);
-  if (points.length === 0) {
-    return '';
-  }
-  if (points.length === 1) {
-    return `M ${round(points[0].x)} ${round(points[0].y)}`;
-  }
-  let path = `M ${round(points[0].x)} ${round(points[0].y)}`;
-  for (let index = 1; index < points.length - 1; index += 1) {
-    const previous = points[index - 1];
-    const corner = points[index];
-    const next = points[index + 1];
-    const incoming = distance(previous, corner);
-    const outgoing = distance(corner, next);
-    const trim = Math.min(radius, incoming / 2, outgoing / 2);
-    if (trim < 0.01) {
-      path += ` L ${round(corner.x)} ${round(corner.y)}`;
-    } else {
-      const before = {
-        x: corner.x + ((previous.x - corner.x) / incoming) * trim,
-        y: corner.y + ((previous.y - corner.y) / incoming) * trim,
-      };
-      const after = {
-        x: corner.x + ((next.x - corner.x) / outgoing) * trim,
-        y: corner.y + ((next.y - corner.y) / outgoing) * trim,
-      };
-      path += ` L ${round(before.x)} ${round(before.y)}`;
-      path += ` Q ${round(corner.x)} ${round(corner.y)} ${round(after.x)} ${round(after.y)}`;
-    }
-  }
-  const last = points[points.length - 1];
-  path += ` L ${round(last.x)} ${round(last.y)}`;
-  return path;
-}
-
 /**
  * Build a smooth SVG path from dagre's obstacle-free route.
  *
- * Starts and hidden ends sit at node centers (so lines disappear beneath the
- * node boxes). If dagre's last segment is already a horizontal approach to the
- * target's left edge, the rounded polyline is used as-is. Otherwise its final
- * diagonal/top/bottom-entry tail is replaced with a cubic curve that leaves any
- * earlier corridor horizontally and arrives at the target's LEFT edge
- * horizontally. The curve stays left of the target box, so it never crosses
- * the node it is entering. Anchors are chosen only on horizontal corridor
- * runs with enough width for a gentle bend, preventing a sharp hook near the
- * target when another edge's corridor extends to the same column.
+ * Every dagre route in the catalog has the same shape: one horizontal
+ * corridor row (`waypoints` all share its y). Depending on the edge, the path
+ * needs to ease from the source row onto that corridor, off it to the target
+ * row, or both. Each row change is always the same cubic S-curve with
+ * horizontal tangents at both ends (controls at the midpoint in x), joined by
+ * straight horizontal runs. Thus branches, merges, and detours all have one
+ * visual language instead of mixing diagonal lines, rounded corners, and
+ * curves. Starts/ends sit at node centers, hidden beneath the boxes, and every
+ * visible entry is horizontal through the target's LEFT edge.
  */
 export function routedNodeEdgePath(
   source: RoutedNode,
   target: RoutedNode,
   waypoints: RoutePoint[],
-  radius = 18,
 ): string {
   const start = { x: source.x, y: source.y };
   const end = { x: target.x, y: target.y };
   const leftEdge = { x: target.x - target.width / 2, y: target.y };
-  const main = simplifyRoute([start, ...waypoints]);
-  const last = main[main.length - 1];
+  let path = `M ${round(start.x)} ${round(start.y)}`;
 
-  // Already running horizontally into the target's left side.
-  if (Math.abs(last.y - target.y) < 0.5 && last.x <= leftEdge.x + 0.5) {
-    return roundedPolyline([...main, end], radius);
-  }
-
-  // Start the final curve on the latest horizontal corridor run, far enough
-  // from the target for a generous bend. Very short corridors are skipped in
-  // favour of an earlier run; the source center is the fallback (exit right).
-  let prefix: RoutePoint[] = [start];
-  let anchor = start;
-  let found = false;
-  for (let index = main.length - 1; index >= 1; index -= 1) {
-    const from = main[index - 1];
-    const to = main[index];
-    if (Math.abs(from.y - to.y) <= 0.05) {
-      const verticalRise = Math.abs(leftEdge.y - from.y);
-      const roomNeeded = Math.max(18, Math.min(64, verticalRise * 0.55));
-      const preferredGap = Math.max(24, Math.min(140, verticalRise * 1.1 + 16));
-      const minimumX = Math.min(from.x, to.x);
-      const maximumX = Math.max(from.x, to.x);
-      const anchorX = Math.min(maximumX, Math.max(minimumX, leftEdge.x - preferredGap));
-      if (leftEdge.x - anchorX >= roomNeeded) {
-        const progress = Math.abs(to.x - from.x) > 1e-6
-          ? (anchorX - from.x) / (to.x - from.x)
-          : 0;
-        anchor = { x: anchorX, y: from.y + (to.y - from.y) * progress };
-        prefix = [...main.slice(0, index), anchor];
-        found = true;
-        break;
-      }
+  if (waypoints.length === 0) {
+    if (Math.abs(start.y - end.y) < 0.05) {
+      return `${path} L ${round(end.x)} ${round(end.y)}`;
     }
+    const middle = (start.x + leftEdge.x) / 2;
+    return `${path} C ${round(middle)} ${round(start.y)} ${round(middle)} ${round(leftEdge.y)}`
+      + ` ${round(leftEdge.x)} ${round(leftEdge.y)} L ${round(end.x)} ${round(end.y)}`;
   }
-  if (!found) {
-    prefix = [start];
-    anchor = start;
+
+  const corridorY = waypoints[0].y;
+  const xs = waypoints.map((point) => point.x);
+  const corridorStart = Math.min(...xs);
+  const corridorEnd = Math.max(...xs);
+
+  // Source row -> corridor row (unless the source already sits on it).
+  let cursor = start;
+  if (Math.abs(start.y - corridorY) > 0.05) {
+    const destination = { x: corridorStart, y: corridorY };
+    const middle = (start.x + destination.x) / 2;
+    path += ` C ${round(middle)} ${round(start.y)} ${round(middle)} ${round(destination.y)}`
+      + ` ${round(destination.x)} ${round(destination.y)}`;
+    cursor = destination;
   }
-  const horizontalGap = Math.max(0, leftEdge.x - anchor.x);
-  // Both handles share one x coordinate (< target left edge), making the
-  // curve leave rightwards and arrive rightwards without crossing the target.
-  const bendX = leftEdge.x - Math.min(24, horizontalGap / 2);
-  let path = roundedPolyline(prefix, radius);
-  path += ` C ${round(bendX)} ${round(anchor.y)}`
-    + ` ${round(bendX)} ${round(leftEdge.y)}`
+
+  // Target sits on the corridor: continue straight into its left edge.
+  if (Math.abs(target.y - corridorY) < 0.05) {
+    return `${path} L ${round(end.x)} ${round(end.y)}`;
+  }
+
+  // Corridor row -> target row. Start the arrival curve far enough from the
+  // target for a gentle bend, staying within the clear corridor run.
+  const rise = Math.abs(leftEdge.y - corridorY);
+  const preferredGap = Math.max(24, Math.min(140, rise * 1.1 + 16));
+  const lowestStart = Math.min(cursor.x, corridorEnd);
+  const highestStart = Math.max(cursor.x, corridorEnd);
+  const arrivalX = Math.min(highestStart, Math.max(lowestStart, leftEdge.x - preferredGap));
+  const arrival = { x: arrivalX, y: corridorY };
+  if (arrival.x > cursor.x + 0.005) {
+    path += ` L ${round(arrival.x)} ${round(arrival.y)}`;
+  }
+  const middle = (arrival.x + leftEdge.x) / 2;
+  path += ` C ${round(middle)} ${round(arrival.y)} ${round(middle)} ${round(leftEdge.y)}`
     + ` ${round(leftEdge.x)} ${round(leftEdge.y)}`;
   path += ` L ${round(end.x)} ${round(end.y)}`;
   return path;

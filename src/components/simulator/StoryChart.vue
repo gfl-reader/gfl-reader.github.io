@@ -7,7 +7,7 @@ import {
 } from '@vue-flow/core';
 import { MiniMap } from '@vue-flow/minimap';
 import {
-  ref, nextTick, onMounted, watch,
+  computed, ref, nextTick, onMounted, watch,
 } from 'vue';
 
 import '@vue-flow/core/dist/style.css';
@@ -58,6 +58,21 @@ function readStatus(key: string): NodeData['status'] {
 const nodes = ref<Node<NodeData>[]>([]);
 const edges = ref<Edge[]>([]);
 const emptyMessage = ref('');
+/** Breathing room around the outer story boxes while panning the map. */
+const PAN_MARGIN = 72;
+const graphBounds = ref<{
+  minX: number; minY: number; maxX: number; maxY: number;
+} | null>(null);
+const translateExtent = computed<[[number, number], [number, number]]>(() => {
+  const bounds = graphBounds.value;
+  if (!bounds) {
+    return [[-PAN_MARGIN, -PAN_MARGIN], [PAN_MARGIN, PAN_MARGIN]];
+  }
+  return [
+    [bounds.minX - PAN_MARGIN, bounds.minY - PAN_MARGIN],
+    [bounds.maxX + PAN_MARGIN, bounds.maxY + PAN_MARGIN],
+  ];
+});
 const {
   addEdges, updateNodeInternals, fitView,
   onConnect, onNodeClick, toObject,
@@ -98,7 +113,7 @@ function layout(chapter: string) {
   });
   const chapterEdges = CHAPTER_EDGES[chapter] ?? [];
   if (!stories || stories.length === 0) {
-    return { nodes: [], edges: [] };
+    return { nodes: [], edges: [], bounds: null };
   }
   chapterEdges.forEach((edge) => connectivity.setEdge(edge.source, edge.target));
   let groupMinY: number[][] = [];
@@ -189,12 +204,28 @@ function layout(chapter: string) {
       selectable: false,
       draggable: false,
     })));
+    let minX = Number.POSITIVE_INFINITY;
+    let minY = Number.POSITIVE_INFINITY;
+    let maxX = Number.NEGATIVE_INFINITY;
+    let maxY = Number.NEGATIVE_INFINITY;
+    connectivity.nodes().forEach((node) => {
+      const {
+        x, y, width, height,
+      } = connectivity.node(node);
+      minX = Math.min(minX, x - width / 2);
+      minY = Math.min(minY, y - height / 2);
+      maxX = Math.max(maxX, x + width / 2);
+      maxY = Math.max(maxY, y + height / 2);
+    });
     return {
       nodes: groupedNodes,
       edges: chapterEdges.map((edge) => {
         const path = routedPaths.get(`${edge.source}->${edge.target}`);
         return path ? { ...edge, type: 'routed', data: { path } } : edge;
       }),
+      bounds: {
+        minX, minY, maxX, maxY,
+      },
     };
   }
   stories?.forEach((story, i) => {
@@ -233,6 +264,22 @@ function layout(chapter: string) {
       draggable: false,
     }))),
     edges: chapterEdges,
+    bounds: connectivity.nodes().reduce((result, node) => {
+      const {
+        x, y, width, height,
+      } = connectivity.node(node);
+      return {
+        minX: Math.min(result.minX, x),
+        minY: Math.min(result.minY, y),
+        maxX: Math.max(result.maxX, x + (width ?? 160)),
+        maxY: Math.max(result.maxY, y + (height ?? 36)),
+      };
+    }, {
+      minX: Number.POSITIVE_INFINITY,
+      minY: Number.POSITIVE_INFINITY,
+      maxX: Number.NEGATIVE_INFINITY,
+      maxY: Number.NEGATIVE_INFINITY,
+    }),
   };
 }
 
@@ -242,6 +289,7 @@ function updateChart(chapter: string) {
     || !Object.prototype.hasOwnProperty.call(CHAPTER_GROUPS, chapter)) {
     nodes.value = [];
     edges.value = [];
+    graphBounds.value = null;
     emptyMessage.value = 'No storyline map is available for this chapter yet.';
     return;
   }
@@ -249,6 +297,7 @@ function updateChart(chapter: string) {
   const layoutResult = layout(chapter);
   nodes.value = layoutResult.nodes;
   edges.value = layoutResult.edges;
+  graphBounds.value = layoutResult.bounds;
   const handle = setInterval(updateNodeInternals, 100);
   setTimeout(() => clearInterval(handle), 1000);
   nextTick(() => {
@@ -293,6 +342,7 @@ window.exportChart = () => {
       :nodes-connectable="!!editable"
       :edges-updatable="!!editable"
       :connect-on-click="!!editable"
+      :translate-extent="translateExtent"
     >
       <template #node-story="specialNodeProps">
         <story-node v-bind="specialNodeProps" />
