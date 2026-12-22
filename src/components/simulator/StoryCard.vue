@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import {
+  computed, nextTick, onMounted, onUnmounted, ref, watch,
+} from 'vue';
 import {
   CheckCircleFilled, CircleOutlined, CloudDoneOutlined, CloudSyncOutlined,
   ArrowDownwardOutlined, ErrorOutlineOutlined,
@@ -10,6 +12,7 @@ import {
   type CoverCrop, type ModDoll,
 } from '../../story/covers';
 import { resolveMediaUrl } from '../../story/remote';
+import { resolveCoverGeometry } from '../../story/coverGeometry';
 
 const props = defineProps<{
   kicker: string,
@@ -29,7 +32,7 @@ const props = defineProps<{
   showOffline?: boolean,
   offlineStatus?: 'saving' | 'saved' | 'error',
   offlineProgress?: string,
-  variant?: 'main' | 'side' | 'skin',
+  variant?: 'main' | 'side' | 'skin' | 'branch',
 }>();
 
 // eslint-disable-next-line no-spaced-func
@@ -41,16 +44,71 @@ const emit = defineEmits<{
 
 const variant = props.variant ?? 'main';
 
+const coverEl = ref<HTMLImageElement | null>(null);
+const coverBox = ref({ width: 0, height: 0 });
+const coverNatural = ref({ width: 0, height: 0 });
+let coverObserver: ResizeObserver | undefined;
+
+function measureCover() {
+  const image = coverEl.value;
+  if (!image) {
+    return;
+  }
+  const { clientWidth: width, clientHeight: height } = image;
+  if (width !== coverBox.value.width || height !== coverBox.value.height) {
+    coverBox.value = { width, height };
+  }
+  if (image.complete && image.naturalWidth > 0) {
+    const { naturalWidth, naturalHeight } = image;
+    if (naturalWidth !== coverNatural.value.width
+      || naturalHeight !== coverNatural.value.height) {
+      coverNatural.value = { width: naturalWidth, height: naturalHeight };
+    }
+  }
+}
+
+function observeCover() {
+  coverObserver?.disconnect();
+  const image = coverEl.value;
+  if (!image) {
+    return;
+  }
+  image.addEventListener('load', measureCover);
+  if (typeof ResizeObserver !== 'undefined') {
+    coverObserver = new ResizeObserver(measureCover);
+    coverObserver.observe(image);
+  }
+  measureCover();
+}
+
+onMounted(observeCover);
+onUnmounted(() => {
+  coverObserver?.disconnect();
+  coverEl.value?.removeEventListener('load', measureCover);
+});
+watch(() => props.cover, async () => {
+  await nextTick();
+  observeCover();
+});
+
 const coverStyle = computed(() => {
   const crop = props.coverCrop;
   const defaults = backgroundDefaultCrop(props.cover);
   const x = crop?.x ?? defaults.x ?? 50;
   const y = crop?.y ?? defaults.y ?? 50;
   const zoom = crop?.zoom ?? defaults.zoom ?? 1;
+  const geometry = resolveCoverGeometry({
+    url: props.cover,
+    crop: { x, y, zoom },
+    boxWidth: coverBox.value.width,
+    boxHeight: coverBox.value.height,
+    imageWidth: coverNatural.value.width,
+    imageHeight: coverNatural.value.height,
+  });
   return {
-    objectPosition: `${x}% ${y}%`,
-    transform: `scale(${zoom})`,
-    transformOrigin: `${x}% ${y}%`,
+    objectPosition: `${geometry.x}% ${geometry.y}%`,
+    transform: `scale(${geometry.zoom})`,
+    transformOrigin: `${geometry.x}% ${geometry.y}%`,
   };
 });
 
@@ -97,8 +155,8 @@ const offlineTitle = computed(() => {
 <template>
   <article class="story-card" :class="[`variant-${variant}`, { read }]">
     <div class="card-inner">
-      <img v-if="cover" class="card-image" :src="resolveMediaUrl(cover)" :style="coverStyle"
-        loading="lazy" alt="" />
+      <img v-if="cover" ref="coverEl" class="card-image"
+        :src="resolveMediaUrl(cover)" :style="coverStyle" loading="lazy" alt="" />
       <div class="card-shade"></div>
       <img v-if="art" class="card-art" :src="resolveMediaUrl(art)" :style="artStyle"
         alt="" loading="lazy" />
@@ -156,6 +214,9 @@ const offlineTitle = computed(() => {
 .variant-side::before {
   background: #6fb3e0;
 }
+.variant-branch::before {
+  background: #6fb3e0;
+}
 .card-inner {
   position: relative;
   min-height: 118px;
@@ -167,8 +228,33 @@ const offlineTitle = computed(() => {
 .card-inner:hover {
   border-color: #fdb30066;
 }
-.variant-side .card-inner:hover {
+.variant-side .card-inner:hover,
+.variant-branch .card-inner:hover {
   border-color: #6fb3e066;
+}
+.variant-branch {
+  --branch-indent: clamp(2.5rem, 9vw, 6.5rem);
+  margin-left: var(--branch-indent);
+}
+.variant-branch::before {
+  /* Keep the blue diamond on the shared main spine while the card sits out on its own branch. */
+  left: calc(-2.12em - var(--branch-indent));
+}
+.variant-branch::after {
+  /* Dashed blue connector from the spine diamond to the indented side-story card. */
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(-1.81em - var(--branch-indent));
+  width: calc(var(--branch-indent) + 1.81em);
+  border-top: 2px dashed #6fb3e0aa;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+.variant-branch .card-inner {
+  border-left: 4px solid #6fb3e0;
+  background: linear-gradient(120deg, #101820 0%, #0f131a 55%, #121216 100%);
 }
 .read .card-inner {
   opacity: 0.74;
@@ -224,7 +310,8 @@ const offlineTitle = computed(() => {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.variant-side .card-kicker {
+.variant-side .card-kicker,
+.variant-branch .card-kicker {
   color: #6fb3e0;
 }
 .variant-skin .card-inner {

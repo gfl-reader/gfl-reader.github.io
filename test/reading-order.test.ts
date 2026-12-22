@@ -5,6 +5,7 @@ import {
   READING_ORDER, additionalChapters, resolveReadingOrder,
 } from '../src/story/readingOrder';
 import { Navigation } from '../src/story/navigation';
+import { readingEntryIsSideBranch, readingEntryTitle } from '../src/story/display';
 
 function story(files: string[], name = files[0]): Story {
   return { name, description: '', files };
@@ -36,6 +37,7 @@ const chapters: GfChaptersInfo = {
   upgrading: [
     chapter('ST AR-15', [story(['memoir/star.txt'])]),
     chapter('M4A1', [story(['memoir/m4a1.txt'])]),
+    chapter('M4 SOPMOD II', [story(['memoir/sopmod.txt'])]),
   ],
   bonding: [],
   anniversary: [],
@@ -137,6 +139,36 @@ describe('navigation', () => {
     assert.equal(
       nav.firstKeyOfReadingEntry(entry!, () => false),
       '2-1.txt',
+    );
+  });
+
+  test('reading-order MOD titles use the canonical Neural Upgrade gun names', () => {
+    const resolved = resolveReadingOrder(chapters);
+    const sopmod = resolved.find((entry) => entry.chapterType === 'upgrading'
+      && entry.chapters[0]?.name === 'M4 SOPMOD II');
+    assert.ok(sopmod);
+    assert.equal(readingEntryTitle(sopmod!), 'M4 SOPMOD II MOD');
+  });
+});
+
+describe('reading order side branches', () => {
+  test('Neural Upgrade keys and minor-event backstories hang off the main spine', () => {
+    const resolved = resolveReadingOrder(chapters);
+    const branches = READING_ORDER.filter((entry) => readingEntryIsSideBranch(entry));
+    assert.ok(branches.length > 0);
+    assert.ok(branches.every((entry) => (
+      entry.chapterType === 'upgrading'
+      || entry.title === 'Maze Guess'
+      || entry.title === 'Lost in Thoughts'
+    )));
+    assert.equal(
+      resolved.find((entry) => entry.title === 'ST AR-15 MOD')?.chapterType,
+      'upgrading',
+    );
+    assert.equal(readingEntryIsSideBranch(resolved[0]), false);
+    assert.equal(
+      readingEntryIsSideBranch(READING_ORDER.find((entry) => entry.title === 'Maze Guess')!),
+      true,
     );
   });
 });
