@@ -342,6 +342,26 @@ function scrollToNextUnread(index: number) {
 const resumeNextButton = ref<HTMLElement>();
 const topNextButtonVisible = ref(false);
 let homeScrollContainer: HTMLElement | null = null;
+let stopInitialPosition: (() => void) | undefined;
+
+/** Bring the last-read card near the top of the home viewport (below sticky chrome). */
+function positionHomeAtLastRead() {
+  const container = homeScrollContainer;
+  if (!container || !resumeKey.value) {
+    return;
+  }
+  const target = container.querySelector<HTMLElement>('[data-last-read="true"]');
+  if (!target) {
+    return;
+  }
+  const topbar = container.querySelector<HTMLElement>('.reading-topbar');
+  const stickyHeader = topbar && getComputedStyle(topbar).position === 'sticky'
+    ? topbar.getBoundingClientRect().height
+    : 0;
+  const offset = target.getBoundingClientRect().top - container.getBoundingClientRect().top;
+  container.scrollTop = Math.max(0, container.scrollTop + offset - stickyHeader - 140);
+}
+
 const showFloatingNext = computed(() => !!nextUnreadAfterLast.value && !(
   canResume.value && !isCurrentlyReading.value && topNextButtonVisible.value
 ));
@@ -363,11 +383,48 @@ function bindHomeScroll() {
   homeScrollContainer = document.querySelector('.reading-home');
   homeScrollContainer?.addEventListener('scroll', updateTopNextVisibility, { passive: true });
   window.addEventListener('resize', updateTopNextVisibility);
-  nextTick(updateTopNextVisibility);
+  nextTick(() => {
+    updateTopNextVisibility();
+    positionHomeAtLastRead();
+    const container = homeScrollContainer;
+    const content = container?.querySelector<HTMLElement>('.reading-body, .library-body');
+    if (!container || !content || !resumeKey.value) {
+      return;
+    }
+    // Keep the card anchored if the install banner or lazy cover images settle
+    // just after mount; stop as soon as the reader starts scrolling themselves.
+    let active = true;
+    const reposition = () => {
+      if (active) {
+        positionHomeAtLastRead();
+        updateTopNextVisibility();
+      }
+    };
+    let observer: ResizeObserver | undefined;
+    const stop = () => {
+      active = false;
+      observer?.disconnect();
+      container.removeEventListener('wheel', stop);
+      container.removeEventListener('touchstart', stop);
+      container.removeEventListener('pointerdown', stop);
+      stopInitialPosition = undefined;
+    };
+    observer = typeof ResizeObserver === 'undefined'
+      ? undefined
+      : new ResizeObserver(reposition);
+    observer?.observe(content);
+    container.addEventListener('wheel', stop, { passive: true });
+    container.addEventListener('touchstart', stop, { passive: true });
+    container.addEventListener('pointerdown', stop, { passive: true });
+    stopInitialPosition = stop;
+    requestAnimationFrame(reposition);
+    window.setTimeout(reposition, 150);
+  });
 }
 
 onMounted(bindHomeScroll);
 onUnmounted(() => {
+  stopInitialPosition?.();
   homeScrollContainer?.removeEventListener('scroll', updateTopNextVisibility);
   window.removeEventListener('resize', updateTopNextVisibility);
 });
@@ -514,6 +571,7 @@ function resume() {
           <div class="timeline">
             <story-card v-for="entry in saga.entries" :key="entry.index"
               :id="`reading-entry-${entry.index}`"
+              :data-last-read="resumeKey && entry.keys.includes(resumeKey) ? 'true' : undefined"
               :badge="resumeKey && entry.keys.includes(resumeKey) ? 'Last read' : undefined"
               :kicker="entry.chapters.length > 0 ? readingEntryKicker(entry) : 'Not available yet'"
               :title="readingEntryTitle(entry)"
@@ -605,6 +663,7 @@ function resume() {
       </header>
       <div v-if="activeTab === 'skin'" class="timeline side-timeline library-timeline">
         <story-card v-for="skin in skinCards" :key="skin.key"
+          :data-last-read="resumeKey === skin.key ? 'true' : undefined"
           :badge="resumeKey === skin.key ? 'Last read' : undefined"
           variant="skin"
           :kicker="skin.chapter"
@@ -624,6 +683,7 @@ function resume() {
           &larr; {{ chapterCardTitle(expandedChapter, activeTab as ChapterType) }}
         </button>
         <story-card v-for="entry in expandedEntries" :key="entry.key"
+          :data-last-read="resumeKey === entry.key ? 'true' : undefined"
           variant="side"
           :kicker="chapterCardTitle(expandedChapter, activeTab as ChapterType)"
           :title="entry.story.name"
@@ -637,6 +697,7 @@ function resume() {
       </div>
       <div v-else class="timeline side-timeline library-timeline">
         <story-card v-for="chapter in libraryChapters" :key="chapter.name"
+          :data-last-read="chapterBadge(chapter) ? 'true' : undefined"
           :badge="chapterBadge(chapter)"
           variant="side"
           :kicker="chapterCardKicker(chapter, activeTab as ChapterType)"

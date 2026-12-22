@@ -30,6 +30,8 @@ interface NextSuggestion {
   sameChapter?: boolean;
   /** The player already picked this branch through an in-script route choice. */
   resolvedBranch?: boolean;
+  /** An unread sibling branch should be read before entering the shared continuation. */
+  alternativeBranch?: boolean;
   description?: string;
 }
 
@@ -373,6 +375,7 @@ function maybeAutoAdvance() {
   }
   const resolvedBranch = props.nextSuggestion?.resolvedBranch === true;
   if (!props.nextSuggestion
+    || props.nextSuggestion.alternativeBranch
     || ((props.branchChoices?.length ?? 0) > 1 && !resolvedBranch)) {
     auto.value = false;
     return;
@@ -455,6 +458,7 @@ function nextLine(option?: number) {
   afterAdvance();
   const branches = props.branchChoices?.length ?? 0;
   if (props.navigationEnabled && !auto.value && props.nextSuggestion
+    && !props.nextSuggestion.alternativeBranch
     && props.nextSuggestion.sameChapter
     && (branches <= 1 || props.nextSuggestion.resolvedBranch === true)) {
     emit('navigate', props.nextSuggestion.key);
@@ -673,6 +677,7 @@ watch(() => settings.volume, (volume) => {
   }
 });
 const autoContinues = computed(() => auto.value && !!props.nextSuggestion
+  && !props.nextSuggestion.alternativeBranch
   && ((props.branchChoices?.length ?? 0) <= 1
     || props.nextSuggestion.resolvedBranch === true));
 const endTitle = computed(() => {
@@ -952,10 +957,16 @@ onUnmounted(() => {
             </p>
           </div>
           <div v-if="nextSuggestion" class="end-action end-action-primary">
-            <p class="end-action-label">Continue reading</p>
+            <p class="end-action-label">
+              {{ nextSuggestion.alternativeBranch
+                ? 'Unread branch available'
+                : 'Continue reading' }}
+            </p>
             <button class="btn-primary" @click="navigateTo(nextSuggestion.key)">
               <span class="btn-title">
-                {{ nextSuggestion.kind === 'chapter'
+                {{ nextSuggestion.alternativeBranch
+                  ? 'Read another branch'
+                  : nextSuggestion.kind === 'chapter'
                   ? 'Next chapter' : 'Continue to next section' }}
               </span>
               <span class="btn-sub">{{ nextSuggestion.title }}</span>

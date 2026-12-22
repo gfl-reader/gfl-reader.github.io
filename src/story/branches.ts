@@ -54,6 +54,25 @@ export interface BranchChoices {
   canonicalKey?: string;
 }
 
+/**
+ * Reader-facing order at a split: unread branches first; among unread branches
+ * dead ends are still favored ahead of live routes. Live routes keep the
+ * map's top-to-bottom order, so the topmost unread branch comes first.
+ */
+export function prioritizeBranchOptions<T extends { unread: boolean; deadEnd: boolean }>(
+  options: readonly T[],
+): T[] {
+  return [...options].sort((left, right) => {
+    if (left.unread !== right.unread) {
+      return left.unread ? -1 : 1;
+    }
+    if (left.unread && left.deadEnd !== right.deadEnd) {
+      return left.deadEnd ? -1 : 1;
+    }
+    return 0;
+  });
+}
+
 interface SectionGraph {
   index: number;
   roots: string[];
@@ -75,6 +94,10 @@ export interface ChapterBranchGraph {
   sectionByNode: Map<string, number>;
   canonicalNext: Map<string, string | undefined>;
   branchChoices(nodeKey: string): BranchChoices | undefined;
+  convergingUnreadBranch(
+    nodeKey: string,
+    isNodeRead: (nodeKey: string) => boolean,
+  ): { mergeKey: string; targetKey: string } | undefined;
   routeForNode(nodeKey: string, viaNodeKey?: string): RouteInfo | undefined;
   canonicalRouteForSection(sectionIndex: number): string[];
 }
@@ -551,6 +574,62 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
     return { nodeKey, options, canonicalKey };
   }
 
+  /**
+   * When this node flows straight into a merge and another branch feeding that
+   * merge is still unread, return the topmost unread node on the map that can
+   * reach the merge. This includes branches that rejoined earlier along the
+   * current route. The reader can jump there to finish the other branch before
+   * entering the shared continuation.
+   */
+  function convergingUnreadBranch(
+    nodeKey: string,
+    isNodeRead: (candidateKey: string) => boolean,
+  ): { mergeKey: string; targetKey: string } | undefined {
+    const sectionIndex = sectionByNode.get(nodeKey);
+    if (sectionIndex === undefined) {
+      return undefined;
+    }
+    const section = sections[sectionIndex];
+    const nextList = (successors.get(nodeKey) ?? [])
+      .filter((next) => section.nodes.has(next));
+    if (nextList.length !== 1) {
+      return undefined;
+    }
+    const mergeKey = nextList[0];
+    const incoming = (predecessors.get(mergeKey) ?? [])
+      .filter((previous) => section.nodes.has(previous) && previous !== mergeKey);
+    if (incoming.length < 2) {
+      return undefined;
+    }
+    // Every branch feeding this merge, including ones that converged into the
+    // middle of the route that just finished.
+    const alternateAncestors = new Set<string>([mergeKey]);
+    const queue = [mergeKey];
+    while (queue.length > 0) {
+      const node = queue.shift()!;
+      (predecessors.get(node) ?? []).forEach((previous) => {
+        if (alternateAncestors.has(previous) || !section.nodes.has(previous)) {
+          return;
+        }
+        alternateAncestors.add(previous);
+        queue.push(previous);
+      });
+    }
+    let targetKey: string | undefined;
+    let targetOrder = Number.POSITIVE_INFINITY;
+    alternateAncestors.forEach((candidate) => {
+      if (candidate === mergeKey || candidate === nodeKey || isNodeRead(candidate)) {
+        return;
+      }
+      const candidateOrder = order.get(candidate) ?? Number.POSITIVE_INFINITY;
+      if (candidateOrder < targetOrder) {
+        targetKey = candidate;
+        targetOrder = candidateOrder;
+      }
+    });
+    return targetKey ? { mergeKey, targetKey } : undefined;
+  }
+
   return {
     ep,
     nodeKeys,
@@ -562,6 +641,7 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
     sectionByNode,
     canonicalNext: globalCanonicalNext,
     branchChoices,
+    convergingUnreadBranch,
     routeForNode,
     canonicalRouteForSection: (sectionIndex: number) => (
       sections[sectionIndex]?.canonicalRoute ?? []

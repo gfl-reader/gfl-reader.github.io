@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { assert, describe, test } from 'vitest';
 
 import { navigation } from '../src/story/navigation';
+import { prioritizeBranchOptions } from '../src/story/branches';
 import {
   hasMappedRouteChoice, resolveRouteChoice,
 } from '../src/story/routeChoices';
@@ -114,6 +115,96 @@ describe('branch timeline routes', () => {
     assert.equal(new Set(files).size, files.length, 'each CT file listed once');
     assert.equal(files.length, 72);
     assert.ok(!files.some((file) => /told in full/i.test(fs.readFileSync(`public/stories/${file}`, 'utf8'))));
+  });
+});
+
+describe('branch reading order and convergence', () => {
+  test('unread branches stay in map order, with dead ends favored first', () => {
+    // The graph supplies branches in map order A, B, C; length must not reorder them.
+    const live = [
+      { key: 'Branch A: Illusory Peace I', unread: true, deadEnd: false },
+      { key: 'Branch B: Cat and Mouse I', unread: true, deadEnd: false },
+      { key: 'Branch C: Beyond the Border I', unread: true, deadEnd: false },
+    ];
+    assert.deepEqual(prioritizeBranchOptions(live).map((option) => option.key), [
+      'Branch A: Illusory Peace I', 'Branch B: Cat and Mouse I',
+      'Branch C: Beyond the Border I',
+    ]);
+    const mixed = [
+      { key: 'live-top', unread: true, deadEnd: false },
+      { key: 'dead-lower', unread: true, deadEnd: true },
+      { key: 'read-dead', unread: false, deadEnd: true },
+      { key: 'dead-top', unread: true, deadEnd: true },
+      { key: 'read-live', unread: false, deadEnd: false },
+    ];
+    assert.deepEqual(prioritizeBranchOptions(mixed).map((option) => option.key), [
+      'dead-lower', 'dead-top', 'live-top', 'read-dead', 'read-live',
+    ]);
+  });
+
+  test('a merge offers the topmost unread alternate branch on the map first', () => {
+    const chapter = (navigation.chapters.main ?? [])
+      .find((candidate) => candidate.name === 'EP. 11.5 Isomer');
+    if (!chapter) throw new Error('missing Isomer chapter');
+    const graph = navigation.branchGraphForChapter(chapter);
+    if (!graph) throw new Error('missing Isomer graph');
+    const read = new Set(graph.nodeKeys.filter((key) => (
+      key !== '-31-3a2-1.txt' && key !== '-31-1a11-1.txt'
+    )));
+    const choice = graph.convergingUnreadBranch('-31-3b7-1.txt', (key) => read.has(key));
+    assert.deepEqual(choice, {
+      mergeKey: '-31-3c1-1.txt',
+      // Illusory Peace I Branch (order 5) sits above Lost Bargaining Chip II (31).
+      targetKey: '-31-1a11-1.txt',
+    });
+  });
+
+  test('finishing a branch offers every unread feeder before the shared continuation', () => {
+    const chapter = (navigation.chapters.main ?? [])
+      .find((candidate) => candidate.name === 'EP. 11.5 Isomer');
+    if (!chapter) throw new Error('missing Isomer chapter');
+    const graph = navigation.branchGraphForChapter(chapter);
+    if (!graph) throw new Error('missing Isomer graph');
+    const routeA = [
+      '-31-0-1.txt', '-31-1a1-1.txt', '-31-1a2-1.txt', '-31-1a21-1.txt',
+      '-31-1a11-1.txt', '-31-1a3-1.txt', '-31-1a4-1.txt', '-31-1a5-1.txt', '-31-2a1-1.txt',
+      '-31-2a11-1.txt', '-31-2a12-1.txt', '-31-2a2-1.txt', '-31-2a21-1.txt',
+      '-31-2a3-1.txt', '-31-3a1-1.txt', '-31-3a2-1.txt', '-31-3a3-1.txt',
+    ];
+    const routeB = [
+      '-31-1b1-1.txt', '-31-1b2-1.txt', '-31-1b3-1.txt', '-31-1b31-1.txt',
+      '-31-1b4-1.txt', '-31-2b1-1.txt', '-31-2b11-1.txt', '-31-2b2-1.txt',
+      '-31-2b3-1.txt', '-31-2b4-1.txt', '-31-3b1-1.txt', '-31-3b2-1.txt',
+      '-31-3b3-1.txt', '-31-3b4-1.txt', '-31-3b5-1.txt', '-31-3b6-1.txt',
+      '-31-3b7-1.txt',
+    ];
+    const afterA = new Set(routeA);
+    assert.equal(
+      graph.convergingUnreadBranch('-31-3a3-1.txt', (key) => afterA.has(key))?.targetKey,
+      '-31-1b1-1.txt',
+    );
+    const afterAB = new Set([...routeA, ...routeB]);
+    assert.equal(
+      graph.convergingUnreadBranch('-31-3a3-1.txt', (key) => afterAB.has(key))?.targetKey,
+      '-31-1c1-1.txt',
+    );
+    // A branch that merged into the middle of this route still counts: after
+    // reading A then C/Shark, B is the only unread feeder left.
+    const routeC = [
+      '-31-1c1-1.txt', '-31-1c2-1.txt', '-31-1c3-1.txt', '-31-1c4-1.txt',
+      '-31-2c1-1.txt', '-31-2c2-1.txt',
+    ];
+    const shark = routeB.slice(routeB.indexOf('-31-3b1-1.txt'));
+    const afterAC = new Set([...routeA, ...routeC, ...shark]);
+    assert.equal(
+      graph.convergingUnreadBranch('-31-3b7-1.txt', (key) => afterAC.has(key))?.targetKey,
+      '-31-1b1-1.txt',
+    );
+    // Once every feeder is read, the merge is no longer held back.
+    assert.equal(
+      graph.convergingUnreadBranch('-31-3b7-1.txt', () => true),
+      undefined,
+    );
   });
 });
 
