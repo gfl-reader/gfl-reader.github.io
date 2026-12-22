@@ -22,6 +22,10 @@ const RUNTIME_BUDGET_MIN = 32 * 1024 * 1024;
 const RUNTIME_BUDGET_FALLBACK = 96 * 1024 * 1024;
 const RUNTIME_QUOTA_FRACTION = 0.06;
 const MAX_SINGLE_ENTRY = 12 * 1024 * 1024;
+// Repeatedly used media graduates from the LRU pool into a long-term tier.
+const FREQUENT_BUDGET_FRACTION = 0.65;
+const FREQUENT_PROMOTION_HITS = 3;
+const MAX_USAGE_RECORDS = 500;
 const STORY_FRESH_MS = 6 * 60 * 60 * 1000;
 const JSON_FRESH_MS = 15 * 60 * 1000;
 const META_FLUSH_DELAY = 150;
@@ -99,12 +103,16 @@ async function loadMeta() {
         const parsed = stored ? await stored.json() : null;
         if (parsed && parsed.entries && typeof parsed.entries === 'object') {
           metaState = parsed;
+          metaState.version = 2;
+          if (!metaState.usage || typeof metaState.usage !== 'object') {
+            metaState.usage = {};
+          }
           return metaState;
         }
       } catch {
         // A corrupt/missing index starts empty; media itself stays usable.
       }
-      metaState = { version: 1, entries: {} };
+      metaState = { version: 2, entries: {}, usage: {} };
       return metaState;
     })();
   }
@@ -172,13 +180,66 @@ async function touchRuntime(url) {
   if (!entry) {
     return;
   }
-  entry.lastUsed = Date.now();
+  const now = Date.now();
+  entry.lastUsed = now;
   entry.hits = (entry.hits ?? 0) + 1;
+  if (!entry.frequent && entry.hits >= FREQUENT_PROMOTION_HITS) {
+    entry.frequent = true;
+    entry.promotedAt = now;
+    const budget = await runtimeBudget();
+    const pins = await pinnedUrls();
+    await enforceFrequentCap(meta, pins, budget, url);
+  }
   metaDirty = true;
   scheduleMetaFlush();
 }
 
-async function evictToBudget(entries, pins, budget, protectedUrl) {
+/** Keep a small frequency history for evicted URLs so occasional eviction does not reset usage. */
+function rememberUsage(meta, url, entry) {
+  meta.usage[url] = {
+    hits: entry.hits ?? 0,
+    lastUsed: entry.lastUsed ?? Date.now(),
+  };
+  const urls = Object.keys(meta.usage);
+  if (urls.length > MAX_USAGE_RECORDS) {
+    urls.sort((left, right) => (meta.usage[left].lastUsed ?? 0) - (meta.usage[right].lastUsed ?? 0));
+    urls.slice(0, urls.length - MAX_USAGE_RECORDS).forEach((oldUrl) => {
+      delete meta.usage[oldUrl];
+    });
+  }
+}
+
+/**
+ * The long-term tier is capped as a share of the total runtime budget. If too
+ * many items qualify, the least-used/oldest frequent entries are demoted back
+ * to the normal LRU pool rather than letting the protected tier grow forever.
+ */
+async function enforceFrequentCap(meta, pins, budget, protectedUrl) {
+  const cap = Math.floor(budget * FREQUENT_BUDGET_FRACTION);
+  const frequent = Object.entries(meta.entries)
+    .filter(([url, entry]) => entry.frequent && !pins.has(url));
+  let total = frequent.reduce((sum, [, entry]) => sum + (entry.size ?? 0), 0);
+  if (total <= cap) {
+    return;
+  }
+  frequent.sort((left, right) => (
+    (left[1].hits ?? 0) - (right[1].hits ?? 0)
+    || (left[1].lastUsed ?? 0) - (right[1].lastUsed ?? 0)
+  ));
+  const now = Date.now();
+  for (let index = 0; index < frequent.length && total > cap; index += 1) {
+    const [url, entry] = frequent[index];
+    if (url !== protectedUrl) {
+      entry.frequent = false;
+      entry.demotedAt = now;
+      total -= entry.size ?? 0;
+      metaDirty = true;
+    }
+  }
+}
+
+async function evictToBudget(meta, pins, budget, protectedUrl) {
+  const { entries } = meta;
   let total = 0;
   Object.entries(entries).forEach(([url, entry]) => {
     if (!pins.has(url)) {
@@ -188,21 +249,40 @@ async function evictToBudget(entries, pins, budget, protectedUrl) {
   if (total <= budget) {
     return;
   }
-  const candidates = Object.entries(entries)
-    .filter(([url]) => !pins.has(url) && url !== protectedUrl)
+  const cache = await caches.open(RUNTIME);
+  let remaining = total;
+  const evict = async (url, entry) => {
+    // eslint-disable-next-line no-await-in-loop
+    await cache.delete(url);
+    delete entries[url];
+    rememberUsage(meta, url, entry);
+    remaining -= entry.size ?? 0;
+    metaDirty = true;
+  };
+  // Normal one-off/recent media leaves first, oldest first.
+  const probation = Object.entries(entries)
+    .filter(([url, entry]) => !entry.frequent && !pins.has(url) && url !== protectedUrl)
     .sort((left, right) => (
       (left[1].lastUsed ?? 0) - (right[1].lastUsed ?? 0)
       || (left[1].hits ?? 0) - (right[1].hits ?? 0)
     ));
-  const cache = await caches.open(RUNTIME);
-  let remaining = total;
-  for (let index = 0; index < candidates.length && remaining > budget; index += 1) {
-    const [url, entry] = candidates[index];
+  for (let index = 0; index < probation.length && remaining > budget; index += 1) {
+    const [url, entry] = probation[index];
     // eslint-disable-next-line no-await-in-loop
-    await cache.delete(url);
-    delete entries[url];
-    remaining -= entry.size ?? 0;
-    metaDirty = true;
+    await evict(url, entry);
+  }
+  // Only if frequent media alone exceeds the whole budget do we evict the
+  // least-used/oldest long-term entries (never the one just stored).
+  const longTerm = Object.entries(entries)
+    .filter(([url, entry]) => entry.frequent && !pins.has(url) && url !== protectedUrl)
+    .sort((left, right) => (
+      (left[1].hits ?? 0) - (right[1].hits ?? 0)
+      || (left[1].lastUsed ?? 0) - (right[1].lastUsed ?? 0)
+    ));
+  for (let index = 0; index < longTerm.length && remaining > budget; index += 1) {
+    const [url, entry] = longTerm[index];
+    // eslint-disable-next-line no-await-in-loop
+    await evict(url, entry);
   }
 }
 
@@ -213,9 +293,12 @@ async function forgetUrls(urls) {
   const meta = await loadMeta();
   let changed = false;
   urls.forEach((url) => {
-    if (typeof url === 'string' && meta.entries[url]) {
-      delete meta.entries[url];
-      changed = true;
+    if (typeof url === 'string') {
+      if (meta.entries[url] || meta.usage[url]) {
+        delete meta.entries[url];
+        delete meta.usage[url];
+        changed = true;
+      }
     }
   });
   if (changed) {
@@ -302,36 +385,46 @@ async function storeManagedSnapshot(url, snapshot, kind) {
   const meta = await loadMeta();
   const now = Date.now();
   const previous = meta.entries[url];
-  meta.entries[url] = {
+  const priorUsage = meta.usage[url];
+  const hits = (previous?.hits ?? priorUsage?.hits ?? 0) + 1;
+  const entry = {
     size: snapshot.size,
     storedAt: previous?.storedAt ?? now,
     lastUsed: now,
     updatedAt: now,
-    hits: (previous?.hits ?? 0) + 1,
+    hits,
     kind,
+    ...(previous?.frequent || hits >= FREQUENT_PROMOTION_HITS
+      ? { frequent: true, promotedAt: previous?.promotedAt ?? now }
+      : {}),
   };
+  meta.entries[url] = entry;
+  delete meta.usage[url];
   metaDirty = true;
-  const budget = await runtimeBudget();
-  if (snapshot.size > budget) {
+  const rollback = () => {
     if (previous) {
       meta.entries[url] = previous;
     } else {
       delete meta.entries[url];
+      if (priorUsage) {
+        meta.usage[url] = priorUsage;
+      }
     }
+  };
+  const budget = await runtimeBudget();
+  if (snapshot.size > budget) {
+    rollback();
     await flushMeta();
     return;
   }
   const pins = await pinnedUrls();
-  await evictToBudget(meta.entries, pins, budget, url);
+  await enforceFrequentCap(meta, pins, budget, url);
+  await evictToBudget(meta, pins, budget, url);
   try {
     const cache = await caches.open(RUNTIME);
     await cache.put(url, snapshotResponse(snapshot));
   } catch {
-    if (previous) {
-      meta.entries[url] = previous;
-    } else {
-      delete meta.entries[url];
-    }
+    rollback();
   }
   await flushMeta();
 }
