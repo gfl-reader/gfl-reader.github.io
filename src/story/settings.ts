@@ -13,6 +13,12 @@ export interface ViewerSettings {
   textWidth: number | null;
   /** Force a landscape layout on phones, for browsers without orientation lock. */
   landscapeLock: boolean;
+  /** Auto-zoom scenery backgrounds so baked padding bars are not shown. */
+  zoomBackgrounds: boolean;
+  /** Auto-zoom CG illustrations (stricter content-preservation by default). */
+  zoomCgs: boolean;
+  /** Minimum percentage of a CG kept visible when auto-zooming. */
+  cgVisible: number;
   /** Typewriter/text reveal speed, 50% (slow) to 500% (fast); 100% is normal. */
   textSpeed: number;
   /** Base pause after a line finishes before Auto advances, in seconds. */
@@ -33,6 +39,9 @@ export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   textHeight: null,
   textWidth: null,
   landscapeLock: false,
+  zoomBackgrounds: true,
+  zoomCgs: true,
+  cgVisible: 80,
   textSpeed: 100,
   autoDelay: 0.8,
   volume: 0.5,
@@ -79,6 +88,11 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
     textWidth: optionalPixel(value.textWidth, DEFAULT_SETTINGS.textWidth, 180),
     landscapeLock: typeof value.landscapeLock === 'boolean'
       ? value.landscapeLock : DEFAULT_SETTINGS.landscapeLock,
+    zoomBackgrounds: typeof value.zoomBackgrounds === 'boolean'
+      ? value.zoomBackgrounds : DEFAULT_SETTINGS.zoomBackgrounds,
+    zoomCgs: typeof value.zoomCgs === 'boolean'
+      ? value.zoomCgs : DEFAULT_SETTINGS.zoomCgs,
+    cgVisible: finiteNumber(value.cgVisible, DEFAULT_SETTINGS.cgVisible, 50, 100),
     textSpeed: finiteNumber(value.textSpeed, DEFAULT_SETTINGS.textSpeed, 50, 500),
     autoDelay: finiteNumber(value.autoDelay, DEFAULT_SETTINGS.autoDelay, 0.2, 4),
     volume: finiteNumber(value.volume, DEFAULT_SETTINGS.volume, 0, 1),

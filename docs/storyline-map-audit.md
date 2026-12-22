@@ -610,3 +610,10 @@ extras listing does not override that direct interpreter evidence.
   order (A/C/B/M) used by its generated map; it was not restructured in this
   pass. Newer Elmo-only books not present in the local narrative mirror were
   not fabricated.
+
+## Opening tutorial archive: Prologue and EP. 0 The Seed
+
+- Source of truth: Elmo Library [Prologue](https://elmolibrary.com/b/g1-ep-PROLOGUE) (12 parts) and [EP. 0 The Seed](https://www.elmolibrary.com/b/g1-ep-0) (nine playable tutorial stages plus two script-less placeholder entries), cross-checked with the cutscene interpreter's chapterDatabase (event group Prologue Start0–Start11; main group Chapter 0 Normal 0-1–0-4).
+- Catalog repair in 	est/build-storyline-maps.ts: Prologue is split from the upstream "Section 1" 10-file bundle into Parts 1–12 (startavg/start0–start11). EP 0 is split from two upstream bundles into nine single-stage stories in archive order: Warm-Up 1-1, 1-2; Dark Information 2-1, 2-3 Round2, 2-2; Defend the Base 3-1, 3-2; Final Challenge 4-1, 4-2. This follows Elmo's displayed order (Round2 before 2-2), not the interpreter's raw parts-array order.
+- Map repair in src/components/simulator/edges.ts: these two chapters are explicit linear hand-authored chains (11 and 8 edges). The generated maps had collapsed multi-part stories into only three Prologue nodes and two EP 0 nodes. The eight other hand-authored maps are unchanged.
+- Final Challenge 4-1/4-2 are legitimate official abridged tutorial scripts, not accidental duplicates to remove. They retell parts of Prologue (4-1 shares dialogue with startavg/start0 and later scenes; 4-2 with startavg/start11) but are distinct files and separate entries in Elmo's archive. Both routes remain readable as separate chapters.

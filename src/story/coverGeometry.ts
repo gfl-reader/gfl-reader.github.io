@@ -16,6 +16,15 @@ export interface CoverCropRequest {
 
 export interface ResolvedCoverGeometry extends CoverCropRequest {}
 
+/** Illustration/CG artwork uses the stricter content-preservation rules. */
+export function isCgArtwork(url?: string): boolean {
+  if (!url) {
+    return false;
+  }
+  const filename = url.split(/[?#]/)[0].split('/').pop() ?? '';
+  return /(?:cg|^div_t\d|^viscosity_bomb|^202404_angel_|^zlsr_leveltip)/i.test(filename);
+}
+
 const FULL_BOUNDS: CoverSafeBounds = {
   left: 0, top: 0, right: 1, bottom: 1,
 };
@@ -86,6 +95,8 @@ export function resolveCoverGeometry(input: {
   boxHeight: number;
   imageWidth: number;
   imageHeight: number;
+  /** Optional ceiling for automatically required zoom (callers may fall back). */
+  maxAutoZoom?: number;
 }): ResolvedCoverGeometry {
   const requested: CoverCropRequest = {
     x: input.crop?.x ?? 50,
@@ -106,11 +117,17 @@ export function resolveCoverGeometry(input: {
   const drawnWidth = imageWidth * scale;
   const drawnHeight = imageHeight * scale;
   // CSS transform scale around the same position used for transform-origin.
-  const zoom = Math.max(
+  const requiredZoom = Math.max(
     requested.zoom,
     boxWidth / (drawnWidth * safeWidth),
     boxHeight / (drawnHeight * safeHeight),
   );
+  // If removing baked padding would require cropping away too much of the
+  // image (e.g. a wide panoramic CG in a tall padded canvas), don't zoom at
+  // all: keep the ordinary cover view instead of mangling the artwork.
+  const zoom = input.maxAutoZoom !== undefined && requiredZoom > input.maxAutoZoom
+    ? requested.zoom
+    : requiredZoom;
   const visibleX = boxWidth / (zoom * drawnWidth);
   const visibleY = boxHeight / (zoom * drawnHeight);
   const px = clampPosition(requested.x / 100, visibleX, bounds.left, bounds.right);

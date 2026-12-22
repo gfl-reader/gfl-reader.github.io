@@ -891,6 +891,9 @@ onUnmounted(() => {
     ref="scene"
     :background-url="resolveMediaUrl(background)"
     :background-style="style"
+    :zoom-backgrounds="settings.zoomBackgrounds"
+    :zoom-cgs="settings.zoomCgs"
+    :cg-visible="settings.cgVisible"
     :classes="classes"
     :narrator-html="narratorHtml"
     :sprites="sprites"
@@ -1085,7 +1088,6 @@ onUnmounted(() => {
         <div v-if="timelineOpen" class="timeline-panel" @click.stop>
           <div class="timeline-panel-head">
             <span>Chapter timeline</span>
-            <span>Part {{ timelinePosition }} · {{ timeline.length }} parts</span>
           </div>
           <div class="timeline-track">
             <div class="timeline-track-inner">
@@ -1180,11 +1182,6 @@ onUnmounted(() => {
   font-size: 0.68em;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-}
-.timeline-panel-head span:last-child {
-  color: #fdb300;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
 }
 .timeline-track {
   position: relative;

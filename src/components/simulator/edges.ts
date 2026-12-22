@@ -338,7 +338,34 @@ Object.entries(generatedChapters).forEach(([id, map]) => {
   generatedGroups[id] = map.groups;
 });
 
+// Opening tutorial chapters are linear sequences verified against Elmo
+// Library and the cutscene interpreter. Prologue's twelve parts were grouped
+// into only three catalog stories and EP 0's nine stages into two, which left
+// the generated map missing most nodes and edges.
+const PROLOGUE_EDGES: Edge[] = Array.from({ length: 11 }, (_, index) => ({
+  source: `startavg/start${index}.txt`,
+  target: `startavg/start${index + 1}.txt`,
+})).map(genId);
+
+const CHAPTER_ZERO_FILES = [
+  '0-1-1.txt',
+  '0-1-2.txt',
+  '0-2-1.txt',
+  '0-2-3round2.txt',
+  '0-2-2.txt',
+  '0-3-1.txt',
+  '0-3-2.txt',
+  '0-4-1.txt',
+  '0-4-2.txt',
+];
+const CHAPTER_ZERO_EDGES: Edge[] = CHAPTER_ZERO_FILES.slice(0, -1).map((source, index) => ({
+  source,
+  target: CHAPTER_ZERO_FILES[index + 1],
+})).map(genId);
+
 const HAND_EDGES: Record<string, Edge[]> = {
+  [chapterGraphId('main', 'Prologue')]: PROLOGUE_EDGES,
+  [chapterGraphId('main', 'EP. 0 Chapter 0')]: CHAPTER_ZERO_EDGES,
   [chapterGraphId('main', 'EP. 10.5 Singularity')]: EP_10_5,
   [chapterGraphId('main', 'EP. 10.75 Continuum Turbulence')]: EP_10_75,
   [chapterGraphId('main', 'EP. 11.5 Isomer')]: EP_11_5,
@@ -347,6 +374,8 @@ const HAND_EDGES: Record<string, Edge[]> = {
 };
 
 const HAND_GROUPS: Record<string, string[][]> = {
+  [chapterGraphId('main', 'Prologue')]: [['startavg/start0.txt']],
+  [chapterGraphId('main', 'EP. 0 Chapter 0')]: [['0-1-1.txt']],
   [chapterGraphId('main', 'EP. 10.5 Singularity')]: EP_10_5_GROUPS,
   [chapterGraphId('main', 'EP. 10.75 Continuum Turbulence')]: EP_10_75_GROUPS,
   [chapterGraphId('main', 'EP. 11.5 Isomer')]: EP_11_5_GROUPS,

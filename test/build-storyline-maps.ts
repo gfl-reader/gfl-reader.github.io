@@ -91,6 +91,8 @@ const chapterTypes: ChapterType[] = [
 // Keep the existing hand-authored maps in edges.ts. The generator only fills
 // the gaps; these ids are checked against it at runtime by the unit tests.
 const HAND_AUTHORED = new Set([
+  'main::Prologue',
+  'main::EP. 0 Chapter 0',
   'main::EP. 10.5 Singularity',
   'main::EP. 10.75 Continuum Turbulence',
   'main::EP. 11.5 Isomer',
@@ -404,6 +406,35 @@ const SANDTABLE_EVENT = 'Silent Sandtable';
 const SANDTABLE_FILES = ['-77-1-1.txt', '-77-a-50.txt'];
 const UNCATEGORIZED_EVENT = 'Uncategorized';
 
+// Elmo Library / cutscene interpreter archive: Prologue has 12 individual
+// chapters (not one 10-file "Section 1"), and EP 0 The Seed has nine playable
+// tutorial stages (the two placeholder 0-0/0-1 entries have no script files).
+const PROLOGUE_PARTS: [file: string, title: string][] = [
+  ['startavg/start0.txt', 'Part 1'],
+  ['startavg/start1.txt', 'Part 2'],
+  ['startavg/start2.txt', 'Part 3'],
+  ['startavg/start3.txt', 'Part 4'],
+  ['startavg/start4.txt', 'Part 5'],
+  ['startavg/start5.txt', 'Part 6'],
+  ['startavg/start6.txt', 'Part 7'],
+  ['startavg/start7.txt', 'Part 8'],
+  ['startavg/start8.txt', 'Part 9'],
+  ['startavg/start9.txt', 'Part 10'],
+  ['startavg/start10.txt', 'Part 11'],
+  ['startavg/start11.txt', 'Part 12'],
+];
+const CHAPTER_ZERO_PARTS: [file: string, title: string][] = [
+  ['0-1-1.txt', 'Warm-Up Exercise · Stage 1-1'],
+  ['0-1-2.txt', 'Warm-Up Exercise · Stage 1-2'],
+  ['0-2-1.txt', 'Dark Information · Stage 2-1'],
+  ['0-2-3round2.txt', 'Dark Information · Stage 2-3 Round2'],
+  ['0-2-2.txt', 'Dark Information · Stage 2-2'],
+  ['0-3-1.txt', 'Defend the Base · Stage 3-1'],
+  ['0-3-2.txt', 'Defend the Base · Stage 3-2'],
+  ['0-4-1.txt', 'Final Challenge · Stage 4-1'],
+  ['0-4-2.txt', 'Final Challenge · Stage 4-2'],
+];
+
 // Official English event order (Elmo Library event archive, cross-checked with
 // the Chinese campaign catalog). Feature/side-story books that used to live in
 // the Uncategorized dump follow the named events in their own archival order.
@@ -710,6 +741,28 @@ function main() {
         }
       }
     }
+
+    const splitEarlyStages = (
+      chapterName: string,
+      parts: [file: string, title: string][],
+    ) => {
+      const chapter = chapters.main.find((item) => item.name === chapterName);
+      if (!chapter) return;
+      const previous = new Map<string, Story>();
+      chapter.stories.forEach((story) => {
+        filesOf(story).forEach((file) => previous.set(file.toLowerCase(), story));
+      });
+      chapter.stories = parts.map(([file, title]) => {
+        const original = previous.get(file.toLowerCase());
+        return {
+          name: title,
+          description: original?.description ?? '',
+          files: [file],
+        };
+      });
+    };
+    splitEarlyStages('Prologue', PROLOGUE_PARTS);
+    splitEarlyStages('EP. 0 Chapter 0', CHAPTER_ZERO_PARTS);
   }
 
   // One-time, idempotent migration of the old upstream "Uncategorized"
