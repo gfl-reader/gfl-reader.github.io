@@ -24,7 +24,9 @@ import StoryCard from './StoryCard.vue';
 import type { StorySection } from './chapterLabels';
 import skinCoverData from '../../data/skin-covers.json';
 import { exportBackupData, importBackupData } from '../../story/backup';
-import { offlineChapters, preloadChapter, preloadChapters } from '../../story/offline';
+import {
+  offlineChapters, preloadChapter, preloadChapters, removeOfflineChapters,
+} from '../../story/offline';
 
 const props = defineProps<{
   activeTab: StorySection,
@@ -287,7 +289,12 @@ function offlineProgress(chapter: Chapter) {
   return state ? `${state.done}/${state.total}` : undefined;
 }
 function toggleOffline(chapter: Chapter) {
-  preloadChapter(offlineSlot(chapter), chapter, navigation.chapterKeys(chapter));
+  const slotKey = offlineSlot(chapter);
+  if (offlineChapters[slotKey]?.status === 'saved') {
+    removeOfflineChapters(slotKey, [chapter], navigation.chapterKeys(chapter));
+    return;
+  }
+  preloadChapter(slotKey, chapter, navigation.chapterKeys(chapter));
 }
 function entryOfflineSlot(entry: ResolvedReadingEntry) {
   return `reading:${entry.index}`;
@@ -300,7 +307,12 @@ function entryOfflineProgress(entry: ResolvedReadingEntry) {
   return state ? `${state.done}/${state.total}` : undefined;
 }
 function toggleEntryOffline(entry: ResolvedReadingEntry) {
-  preloadChapters(entryOfflineSlot(entry), entry.chapters, entry.keys);
+  const slotKey = entryOfflineSlot(entry);
+  if (offlineChapters[slotKey]?.status === 'saved') {
+    removeOfflineChapters(slotKey, entry.chapters, entry.keys);
+    return;
+  }
+  preloadChapters(slotKey, entry.chapters, entry.keys);
 }
 
 function coverOfChapters(chapters: Chapter[]) {

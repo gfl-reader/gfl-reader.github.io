@@ -224,6 +224,10 @@ function handleKeyPress(event: KeyboardEvent) {
 }
 /** Toolbar clicks must not leave focus on a button, or Space re-clicks it. */
 function releaseToolbarFocus(event: MouseEvent) {
+  // Keep focus when a button was activated from the keyboard (Tab + Enter/Space).
+  if (event.detail === 0) {
+    return;
+  }
   (event.target as HTMLElement | null)?.closest('button')?.blur();
 }
 onMounted(() => {
@@ -244,8 +248,8 @@ watch(() => props.history, (history) => {
 </script>
 
 <template>
-  <div class="story-background" :class="classes">
-    <div class="button-slot" v-show="!history" @click="releaseToolbarFocus">
+  <div class="story-background" :class="classes" @click="releaseToolbarFocus">
+    <div class="button-slot" v-show="!history">
       <slot></slot>
     </div>
     <slot name="topRight"></slot>
