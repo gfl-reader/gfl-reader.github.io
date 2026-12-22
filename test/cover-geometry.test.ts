@@ -2,8 +2,12 @@ import { assert, describe, test } from 'vitest';
 
 import { resolveCoverGeometry } from '../src/story/coverGeometry';
 import safeBoundsData from '../src/data/cover-safe-bounds.json';
+import backgroundBoundsData from '../src/data/background-safe-bounds.json';
 
 const bounds = safeBoundsData as Record<string, {
+  left: number; top: number; right: number; bottom: number;
+}>;
+const backgroundBounds = backgroundBoundsData as Record<string, {
   left: number; top: number; right: number; bottom: number;
 }>;
 
@@ -104,5 +108,37 @@ describe('responsive cover geometry', () => {
       });
       assert.deepEqual(geometry, crop);
     });
+  });
+
+  test('story backgrounds zoom just enough to hide baked letterbox bars at any viewport aspect', () => {
+    const url = 'https://gfstory-o3o.pages.dev/images/background/bg-monument.png';
+    const safe = backgroundBounds['bg-monument.png'];
+    assert.ok(safe);
+    const geometries = [[1400, 900], [390, 844], [1920, 1080], [1024, 768]]
+      .map(([width, height]) => {
+        const geometry = resolveCoverGeometry({
+          url,
+          crop: { x: 50, y: 50, zoom: 1 },
+          boxWidth: width,
+          boxHeight: height,
+          imageWidth: 1024,
+          imageHeight: 1024,
+        });
+        const region = visibleRegion(geometry, width, height, 1024, 1024);
+        assert.ok(region.top >= safe.top - 1e-6, `no top bars at ${width}x${height}`);
+        assert.ok(region.bottom <= safe.bottom + 1e-6, `no bottom bars at ${width}x${height}`);
+        assert.ok(region.left >= safe.left - 1e-6);
+        assert.ok(region.right <= safe.right + 1e-6);
+        return { width, geometry };
+      });
+    const laptop = geometries.find((entry) => entry.width === 1400);
+    const phone = geometries.find((entry) => entry.width === 390);
+    const widescreen = geometries.find((entry) => entry.width === 1920);
+    if (!laptop || !phone || !widescreen) {
+      throw new Error('missing geometry result');
+    }
+    assert.ok(laptop.geometry.zoom > 1.1, 'taller-than-art viewport zooms in to fill height');
+    assert.ok(phone.geometry.zoom > 1.7, 'portrait viewport zooms the artwork to fill height');
+    assert.equal(widescreen.geometry.zoom, 1, '16:9 already hides the padding without extra zoom');
   });
 });

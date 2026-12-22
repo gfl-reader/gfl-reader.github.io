@@ -1201,13 +1201,14 @@ onUnmounted(() => {
   display: flex;
   align-items: flex-start;
   width: max-content;
+  --timeline-node-pad-top: 0px;
 }
 .timeline-track-inner::before {
   content: "";
   position: absolute;
   left: 66px;
   right: 66px;
-  top: 16px;
+  top: calc(6px + var(--timeline-node-pad-top));
   height: 2px;
   background: #ffffff2e;
 }
@@ -1275,6 +1276,10 @@ onUnmounted(() => {
   color: #ffd166;
 }
 @media (pointer: coarse) {
+  .timeline-track-inner {
+    /* .timeline-node padding-top (.25em at .76em font-size), expressed on the inner track. */
+    --timeline-node-pad-top: 0.19em;
+  }
   .timeline-toggle {
     height: 2.75em;
     font-size: 0.82em;

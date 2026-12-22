@@ -1,4 +1,5 @@
 import safeBoundsData from '../data/cover-safe-bounds.json';
+import backgroundBoundsData from '../data/background-safe-bounds.json';
 
 export interface CoverSafeBounds {
   left: number;
@@ -19,6 +20,31 @@ const FULL_BOUNDS: CoverSafeBounds = {
   left: 0, top: 0, right: 1, bottom: 1,
 };
 const safeBounds = safeBoundsData as unknown as Record<string, CoverSafeBounds>;
+const backgroundBounds = backgroundBoundsData as unknown as Record<string, CoverSafeBounds>;
+const BACKGROUND_PREFIX = '/images/background/';
+
+/** Resolve safe artwork bounds for local/remote cover or story-background URLs. */
+export function safeBoundsForUrl(url?: string): CoverSafeBounds | undefined {
+  if (!url) {
+    return undefined;
+  }
+  let pathname = url;
+  try {
+    if (/^[a-z][a-z\d+.-]*:\/\//i.test(url)) {
+      pathname = new URL(url).pathname;
+    }
+    pathname = decodeURIComponent(pathname.split(/[?#]/)[0]);
+  } catch {
+    // Keep the raw string for a direct lookup below.
+  }
+  if (safeBounds[pathname]) {
+    return safeBounds[pathname];
+  }
+  if (pathname.startsWith(BACKGROUND_PREFIX)) {
+    return backgroundBounds[pathname.slice(BACKGROUND_PREFIX.length)];
+  }
+  return undefined;
+}
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -72,7 +98,7 @@ export function resolveCoverGeometry(input: {
   if (boxWidth <= 0 || boxHeight <= 0 || imageWidth <= 0 || imageHeight <= 0) {
     return requested;
   }
-  const bounds = (input.url ? safeBounds[input.url] : undefined) ?? FULL_BOUNDS;
+  const bounds = safeBoundsForUrl(input.url) ?? FULL_BOUNDS;
   const safeWidth = Math.max(0.0001, bounds.right - bounds.left);
   const safeHeight = Math.max(0.0001, bounds.bottom - bounds.top);
   // object-fit: cover scales the source to fill both axes.
