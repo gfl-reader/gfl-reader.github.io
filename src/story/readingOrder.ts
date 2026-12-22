@@ -64,7 +64,7 @@ const SINGULARITY: OrderEntry[] = [
   mod('M4A1 MOD', 'M4A1'),
   main('Continuum Turbulence', 10.75, '10.75'),
   mod('UMP45 MOD', 'UMP45'),
-  mod('SOPMOD II MOD', 'M4 SOPMOD II', 'SOPMOD II'),
+  mod('M4 SOPMOD II MOD', 'M4 SOPMOD II', 'SOPMOD II'),
   main('Chapter 11', 11),
   main('Isomer', 11.5, '11.5'),
   mod('UMP9 MOD', 'UMP9'),

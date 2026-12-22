@@ -16,6 +16,7 @@ import { settings } from '../../story/settings';
 import { useInstallPrompt } from '../../story/pwa';
 import {
   chapterCardKicker, chapterCardTitle, readingEntryKicker, readingEntryTitle,
+  readingEntryIsSideBranch,
 } from '../../story/display';
 import {
   coverForChapter, coverForChapters, cropForChapter, modDollForChapter,
@@ -571,6 +572,7 @@ function resume() {
           <div class="timeline">
             <story-card v-for="entry in saga.entries" :key="entry.index"
               :id="`reading-entry-${entry.index}`"
+              :variant="readingEntryIsSideBranch(entry) ? 'branch' : 'main'"
               :data-last-read="resumeKey && entry.keys.includes(resumeKey) ? 'true' : undefined"
               :badge="resumeKey && entry.keys.includes(resumeKey) ? 'Last read' : undefined"
               :kicker="entry.chapters.length > 0 ? readingEntryKicker(entry) : 'Not available yet'"

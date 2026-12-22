@@ -32,11 +32,21 @@ export function chapterLabel(name: string): string {
   return number ? `Chapter ${number} - ${chapterShortTitle(name)}` : name;
 }
 
+/** MOD keys and plot-relevant event backstories hang off the spine as side branches. */
+export function readingEntryIsSideBranch(
+  entry: Pick<ResolvedReadingEntry, 'chapterType' | 'title'>,
+): boolean {
+  if (entry.chapterType === 'upgrading') {
+    return true;
+  }
+  return entry.title === 'Maze Guess' || entry.title === 'Lost in Thoughts';
+}
+
 export function readingEntryKicker(entry: ResolvedReadingEntry): string {
   if (entry.chapterType === 'upgrading') {
     return 'Neural Upgrade';
   }
-  if (entry.title === 'Maze Guess' || entry.title === 'Lost in Thoughts') {
+  if (readingEntryIsSideBranch(entry)) {
     return 'Minor Event - Backstory';
   }
   const chapter = entry.chapters[0];
@@ -49,7 +59,9 @@ export function readingEntryKicker(entry: ResolvedReadingEntry): string {
 
 export function readingEntryTitle(entry: ResolvedReadingEntry): string {
   if (entry.chapterType === 'upgrading') {
-    return entry.title;
+    const chapter = entry.chapters[0];
+    // Use the same canonical "<gun name> MOD" label as the Neural Upgrade tab.
+    return chapter ? `${chapter.name} MOD` : entry.title;
   }
   const chapter = entry.chapters[0];
   return chapter ? chapterShortTitle(chapter.name) : entry.title;
