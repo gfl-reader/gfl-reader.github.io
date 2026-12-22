@@ -119,7 +119,10 @@ function createHarness() {
       runtimeBudget: () => Promise<number>;
       parseRange: (header: string, total: number) => unknown;
       flushMeta: () => Promise<void>;
-      snapshot: () => Promise<{ entries: Record<string, { size: number; hits: number }> }>;
+      snapshot: () => Promise<{
+        entries: Record<string, { size: number; hits: number; frequent?: boolean }>;
+        usage: Record<string, { hits: number; lastUsed: number }>;
+      }>;
     };
   }).gfstoryCache;
 
@@ -331,5 +334,116 @@ describe('bounded service worker cache', () => {
     expect(await refreshed.response.text()).toBe('story version 2');
     await refreshed.settle();
     expect(harness.calls).toHaveLength(2);
+  });
+
+  test('frequently reused media graduates to the long-term tier and survives one-off churn', async () => {
+    harness.setQuota(500 * MiB); // 32 MiB budget, 20.8 MiB long-term tier.
+    harness.setHandler((url) => new Response(new Uint8Array(
+      url.endsWith('favorite.png') ? 6 * MiB : 10 * MiB,
+    )));
+    const base = 'https://gfstory-o3o.pages.dev/images/background/';
+    const favorite = `${base}favorite.png`;
+    const load = async (url: string) => {
+      const result = await harness.dispatch(url);
+      await result.settle();
+    };
+    // First load stores it; two further uses reach the promotion threshold.
+    await load(favorite);
+    await load(favorite);
+    await load(favorite);
+    expect(harness.calls).toHaveLength(1);
+    let snapshot = await harness.api.snapshot();
+    expect(snapshot.entries[favorite]).toMatchObject({ hits: 3, frequent: true });
+
+    // Three 10 MiB one-off files exceed the 32 MiB budget. The old LRU entry
+    // would have been evicted; the frequently used one is retained.
+    await load(`${base}one-off-1.png`);
+    await load(`${base}one-off-2.png`);
+    await load(`${base}one-off-3.png`);
+    snapshot = await harness.api.snapshot();
+    expect(snapshot.entries[favorite]).toMatchObject({ hits: 3, frequent: true });
+    expect((await runtime()).store.has(favorite)).toBe(true);
+    expect(snapshot.entries[`${base}one-off-1.png`]).toBeUndefined();
+    expect((await runtime()).store.has(`${base}one-off-2.png`)).toBe(true);
+    const used = Object.values(snapshot.entries).reduce((sum, entry) => sum + entry.size, 0);
+    expect(used).toBeLessThanOrEqual(32 * MiB);
+  });
+
+  test('long-term tier is capped so frequent items cannot consume the whole cache', async () => {
+    harness.setQuota(500 * MiB); // 32 MiB budget, 20.8 MiB protected cap.
+    harness.setHandler((url) => new Response(new Uint8Array(
+      url.endsWith('.png') ? 8 * MiB : 8,
+    )));
+    const base = 'https://gfstory-o3o.pages.dev/images/background/';
+    const names = ['a.png', 'b.png', 'c.png'];
+    const load = async (url: string) => {
+      const result = await harness.dispatch(url);
+      await result.settle();
+    };
+    await names.reduce(async (chain, name) => {
+      await chain;
+      await load(`${base}${name}`);
+    }, Promise.resolve());
+    // Touch each twice more: all three reach three uses, but only two 8 MiB
+    // entries fit in the protected 20.8 MiB tier.
+    await names.reduce(async (chain, name) => {
+      await chain;
+      await load(`${base}${name}`);
+      await load(`${base}${name}`);
+    }, Promise.resolve());
+    const { entries } = await harness.api.snapshot();
+    const frequent = names.filter((name) => entries[`${base}${name}`]?.frequent);
+    expect(frequent).toHaveLength(2);
+    const protectedBytes = frequent.reduce((sum, name) => sum + entries[`${base}${name}`].size, 0);
+    expect(protectedBytes).toBe(16 * MiB);
+    expect(protectedBytes).toBeLessThanOrEqual(Math.floor(32 * MiB * 0.65));
+    expect(names.some((name) => !entries[`${base}${name}`]?.frequent)).toBe(true);
+  });
+
+  test('usage history survives eviction so repeated later loads can still become long-term', async () => {
+    harness.setQuota(500 * MiB);
+    const base = 'https://gfstory-o3o.pages.dev/images/background/';
+    const audio = 'https://gfstory-o3o.pages.dev/audio/bgm/recurring-theme.m4a';
+    harness.setHandler((url) => new Response(new Uint8Array(
+      url === audio ? 2 * MiB : 10 * MiB,
+    )));
+    const load = async (url: string) => {
+      harness.advanceClock(10);
+      const result = await harness.dispatch(url);
+      await result.settle();
+    };
+    await load(audio);
+    await ['f1', 'f2', 'f3', 'f4'].reduce(async (chain, name) => {
+      await chain;
+      await load(`${base}${name}.png`);
+    }, Promise.resolve());
+    let snapshot = await harness.api.snapshot();
+    expect(snapshot.entries[audio]).toBeUndefined();
+    expect(snapshot.usage[audio]).toMatchObject({ hits: 1 });
+    expect(harness.calls.filter((call) => call.url === audio)).toHaveLength(1);
+
+    // Second use still misses, but remembered frequency reaches two.
+    await load(audio);
+    snapshot = await harness.api.snapshot();
+    expect(snapshot.entries[audio]).toMatchObject({ hits: 2 });
+    expect(snapshot.entries[audio].frequent).toBeUndefined();
+    expect(harness.calls.filter((call) => call.url === audio)).toHaveLength(2);
+
+    // More one-off churn evicts it again; the usage record is retained.
+    await ['f5', 'f6', 'f7', 'f8'].reduce(async (chain, name) => {
+      await chain;
+      await load(`${base}${name}.png`);
+    }, Promise.resolve());
+    snapshot = await harness.api.snapshot();
+    expect(snapshot.entries[audio]).toBeUndefined();
+    expect(snapshot.usage[audio]).toMatchObject({ hits: 2 });
+
+    // Third use promotes it and further one-off churn no longer evicts it.
+    await load(audio);
+    await load(`${base}f9.png`);
+    snapshot = await harness.api.snapshot();
+    expect(snapshot.entries[audio]).toMatchObject({ hits: 3, frequent: true });
+    expect((await runtime()).store.has(audio)).toBe(true);
+    expect(harness.calls.filter((call) => call.url === audio)).toHaveLength(3);
   });
 });
