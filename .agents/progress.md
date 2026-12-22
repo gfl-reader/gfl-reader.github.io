@@ -110,3 +110,9 @@
 ## 2026-12-22 — Continuum Turbulence cover restored
 
 - User asked to restore CT cover from audit export, then specified exact values: cover choice /images/background/2018summercg7.png, crop x50 y32 zoom1. Replaced the previous 2018summercg3.png / y38 override; verified local card resolves this src and object-position.
+
+## 2026-12-22 — Read remaining branches before convergences; home returns beside last-read card
+
+- Branch points now keep map order for unread live branches (first/topmost unread is primary) instead of shortest-length sorting; unread dead-end branches are still prioritized ahead of live branches.
+- Before entering a merge with multiple feeders, if any feeder branch is still unread, the reader now stops at the end of the previous node with an "Unread branch available" / "Read another branch" offer (auto does not skip it). The offered jump is the topmost unread map node that can reach that merge, including branches that rejoined earlier, and repeats until all feeders are read. Implemented via ChapterBranchGraph.convergingUnreadBranch + StorySimulator.nextSuggestion alternativeBranch; next/auto respect it. Verified live-local: Isomer end of Lost Bargaining Chip III offers Cat and Mouse I first, then opens it; Souvenir lists A, B, C with A primary; branch tests 13 passed including dead-end priority.
+- Home (ReadingOrderView) marks last-read cards with data-last-read and, on mount, scrolls the reading-order home to place that card 140px below the sticky topbar; it re-anchors while banner/lazy images resize the layout and stops on user scroll/pointer input. Verified with progress at -28-1-1: target Continuum Turbulence card visible with 140px gap below header, scrollTop 3945.

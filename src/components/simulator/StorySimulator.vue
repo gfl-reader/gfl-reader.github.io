@@ -21,7 +21,7 @@ import {
   STORY_PATH_PREFIX,
 } from '../../types/assets';
 import { navigation } from '../../story/navigation';
-import type { RouteInfo } from '../../story/branches';
+import { prioritizeBranchOptions, type RouteInfo } from '../../story/branches';
 import type { ResolvedReadingEntry } from '../../story/readingOrder';
 import {
   chapterDisplayName, readingEntryKicker, readingEntryTitle,
@@ -469,6 +469,31 @@ const nextSuggestion = computed(() => {
   if (!route) {
     return undefined;
   }
+  // Before entering a node where branches converge, finish every unread
+  // alternate branch that feeds that convergence. The jump target is the
+  // topmost unread node on the map, so branches are read in visual order.
+  const graph = navigation.branchGraphForChapter(current.chapter);
+  const currentNodeKey = route.steps[route.currentStepIndex]?.nodeKey;
+  if (graph && currentNodeKey) {
+    const isNodeRead = (nodeKey: string) => (
+      (graph.parts.get(nodeKey) ?? []).every((part) => isStoryRead(part.key))
+    );
+    const unreadBranch = graph.convergingUnreadBranch(currentNodeKey, isNodeRead);
+    if (unreadBranch) {
+      const branchParts = graph.parts.get(unreadBranch.targetKey) ?? [];
+      const targetPart = branchParts.find((part) => !isStoryRead(part.key)) ?? branchParts[0];
+      if (targetPart) {
+        return {
+          key: targetPart.key,
+          title: formatSectionLabel(targetPart.key),
+          description: 'You finished this branch. Read the other unread branch before continuing.',
+          kind: 'continue' as const,
+          sameChapter: true,
+          alternativeBranch: true,
+        };
+      }
+    }
+  }
   const choices = navigation.branchChoicesFor(current.key);
   if (choices && choices.options.length > 1) {
     // At a real branch the reader picks a branch (or the script choice does).
@@ -567,25 +592,20 @@ const branchChoices = computed(() => {
       unread,
       length: option.length,
       canonical: option.canonical,
+      deadEnd: option.deadEnd,
     };
   });
-  // Lead with the shortest unread branch so it is favored first. Once it is
-  // read, the next-shortest unread branch takes the highlight, gradually
-  // steering toward the longest remaining route (usually the main storyline).
-  options.sort((a, b) => {
-    if (a.unread !== b.unread) {
-      return a.unread ? -1 : 1;
-    }
-    return a.unread ? a.length - b.length : 0;
-  });
-  const primaryIndex = options.some((option) => option.unread)
-    ? options.findIndex((option) => option.unread)
-    : options.findIndex((option) => option.canonical);
+  // Unread branches first, dead ends favored ahead of live routes, then the
+  // map's top-to-bottom order (not route length).
+  const orderedOptions = prioritizeBranchOptions(options);
+  const primaryIndex = orderedOptions.some((option) => option.unread)
+    ? orderedOptions.findIndex((option) => option.unread)
+    : orderedOptions.findIndex((option) => option.canonical);
   if (primaryIndex >= 0) {
-    options[primaryIndex].accent = 'primary';
+    orderedOptions[primaryIndex].accent = 'primary';
   }
-  return options.map(({
-    unread, length, canonical, ...choice
+  return orderedOptions.map(({
+    unread, length, canonical, deadEnd, ...choice
   }) => choice);
 });
 const backToChoice = computed(() => {
@@ -616,12 +636,14 @@ const nextStoryline = computed(() => {
 function handleNavigate(key: string) {
   const current = currentEntry.value;
   const targetEntry = navigation.getEntry(navigation.storyStartKey(key));
+  let preservesRoute = false;
   if (current && targetEntry && current.chapter === targetEntry.chapter) {
     const route = activeRoute.value;
     if (route) {
       const target = route.steps.findIndex(
         (step) => step.nodeKey === targetEntry.key || step.partKeys.includes(key),
       );
+      preservesRoute = target >= 0;
       if (target > route.currentStepIndex) {
         setStoriesRead(
           route.steps.slice(0, target).flatMap((step) => step.partKeys),
@@ -633,11 +655,14 @@ function handleNavigate(key: string) {
   // Route decisions resolve to a branch target; keep that context while the
   // reader advances along the chosen route. Explicit menu/home navigation
   // calls openStory without this flag and starts a fresh context.
-  openStory(key, true);
+  openStory(key, preservesRoute);
 }
 const endTitleOverride = computed(() => {
   if (branchChoices.value.length > 0) {
     return 'Branch point';
+  }
+  if (nextSuggestion.value?.alternativeBranch) {
+    return 'More branches to read';
   }
   const route = activeRoute.value;
   if (!route) {
