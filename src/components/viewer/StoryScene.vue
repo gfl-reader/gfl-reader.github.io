@@ -7,7 +7,7 @@ import {
 import AnimatedText from './AnimatedText.vue';
 import SpriteImageView from '../media/SpriteImage.vue';
 import type { HistoryLine, SpriteImage } from '../../story/interpreter';
-import { resolveCoverGeometry } from '../../story/coverGeometry';
+import { isCgArtwork, resolveCoverGeometry } from '../../story/coverGeometry';
 
 // eslint-disable-next-line import/no-unresolved
 import circleSvg from '../../assets/circle.svg?raw';
@@ -25,6 +25,9 @@ const boxLayerSvgUrl = `url("${
 const props = defineProps<{
   backgroundUrl: string,
   backgroundStyle: 'contain' | 'cover' | string,
+  zoomBackgrounds?: boolean,
+  zoomCgs?: boolean,
+  cgVisible?: number,
   classes: string[],
   narratorHtml: string,
   sprites: SpriteImage[],
@@ -88,13 +91,32 @@ function observeBackground() {
 const backgroundImageStyle = computed(() => {
   const { backgroundStyle } = props;
   if (backgroundStyle === '' || backgroundStyle === 'cover') {
+    const isCg = isCgArtwork(props.backgroundUrl);
+    const zoomEnabled = isCg ? props.zoomCgs !== false : props.zoomBackgrounds !== false;
+    if (!zoomEnabled) {
+      return { objectFit: 'cover' as const };
+    }
+    const minimumVisible = props.cgVisible ?? 80;
+    const { width: boxWidth, height: boxHeight } = backgroundBox.value;
+    const { width: imageWidth, height: imageHeight } = backgroundNatural.value;
+    if (isCg && boxWidth > 0 && boxHeight > 0 && imageWidth > 0 && imageHeight > 0) {
+      // A wide panoramic CG cannot fill a taller viewport without cropping
+      // most of its width. Show the whole illustration instead of mangling it.
+      const baseVisibleWidth = Math.min(1, (boxWidth / boxHeight) / (imageWidth / imageHeight));
+      if (baseVisibleWidth * 100 < minimumVisible) {
+        return { objectFit: 'contain' as const };
+      }
+    }
     const geometry = resolveCoverGeometry({
       url: props.backgroundUrl,
       crop: { x: 50, y: 50, zoom: 1 },
-      boxWidth: backgroundBox.value.width,
-      boxHeight: backgroundBox.value.height,
-      imageWidth: backgroundNatural.value.width,
-      imageHeight: backgroundNatural.value.height,
+      boxWidth,
+      boxHeight,
+      imageWidth,
+      imageHeight,
+      ...(isCg
+        ? { maxAutoZoom: 100 / Math.max(50, Math.min(100, minimumVisible)) }
+        : {}),
     });
     return {
       objectFit: 'cover' as const,

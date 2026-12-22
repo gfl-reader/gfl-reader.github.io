@@ -1,6 +1,6 @@
 import { assert, describe, test } from 'vitest';
 
-import { resolveCoverGeometry } from '../src/story/coverGeometry';
+import { isCgArtwork, resolveCoverGeometry } from '../src/story/coverGeometry';
 import safeBoundsData from '../src/data/cover-safe-bounds.json';
 import backgroundBoundsData from '../src/data/background-safe-bounds.json';
 
@@ -140,5 +140,33 @@ describe('responsive cover geometry', () => {
     assert.ok(laptop.geometry.zoom > 1.1, 'taller-than-art viewport zooms in to fill height');
     assert.ok(phone.geometry.zoom > 1.7, 'portrait viewport zooms the artwork to fill height');
     assert.equal(widescreen.geometry.zoom, 1, '16:9 already hides the padding without extra zoom');
+  });
+
+  test('CG clamp keeps at least 80% of the base view or falls back to no zoom', () => {
+    assert.equal(isCgArtwork('/covers/storycg5-fixed.png'), true);
+    assert.equal(isCgArtwork('/images/background/cg8-3.1.png'), true);
+    assert.equal(isCgArtwork('/images/background/bg-monument.png'), false);
+    // The squashed panoramic CG would need >2x zoom to remove its padding.
+    const squashed = resolveCoverGeometry({
+      url: '/images/background/storycg5.png',
+      crop: { x: 50, y: 50, zoom: 1 },
+      boxWidth: 2560,
+      boxHeight: 1600,
+      imageWidth: 2048,
+      imageHeight: 1024,
+      maxAutoZoom: 100 / 80,
+    });
+    assert.deepEqual(squashed, { x: 50, y: 50, zoom: 1 });
+    // A normal padded background only needs a small fill adjustment and is allowed.
+    const monument = resolveCoverGeometry({
+      url: '/images/background/bg-monument.png',
+      crop: { x: 50, y: 50, zoom: 1 },
+      boxWidth: 1400,
+      boxHeight: 900,
+      imageWidth: 1024,
+      imageHeight: 1024,
+      maxAutoZoom: 100 / 80,
+    });
+    assert.ok(monument.zoom > 1.1 && monument.zoom < 1.25);
   });
 });

@@ -112,6 +112,9 @@ function resetAppearance() {
   settings.textSize = 100;
   settings.lineSpacing = 1.4;
   settings.readingFont = '';
+  settings.zoomBackgrounds = true;
+  settings.zoomCgs = true;
+  settings.cgVisible = 80;
 }
 const value = ref('');
 const pendingReset = ref<string[]>([]);
@@ -891,6 +894,20 @@ async function importBackup(event: Event) {
               </option>
             </select>
           </div>
+          <label class="drawer-setting drawer-toggle-setting">
+            <input type="checkbox" v-model="settings.zoomBackgrounds" />
+            <span>Auto-zoom scenery backgrounds</span>
+          </label>
+          <label class="drawer-setting drawer-toggle-setting">
+            <input type="checkbox" v-model="settings.zoomCgs" />
+            <span>Auto-zoom CG artwork</span>
+          </label>
+          <div class="drawer-setting" :class="{ 'drawer-setting-disabled': !settings.zoomCgs }">
+            <span>Keep CG visible</span>
+            <input type="range" min="50" max="100" step="5"
+              v-model.number="settings.cgVisible" :disabled="!settings.zoomCgs" />
+            <span class="drawer-setting-value">{{ settings.cgVisible }}%</span>
+          </div>
           <button class="drawer-reset-appearance" @click="resetAppearance">
             Reset reading &amp; display
           </button>
@@ -1048,6 +1065,17 @@ async function importBackup(event: Event) {
 .drawer-setting input {
   flex: 1;
   accent-color: #fdb300;
+}
+.drawer-toggle-setting {
+  cursor: pointer;
+}
+.drawer-toggle-setting input {
+  flex: none;
+  width: auto;
+  margin: 0;
+}
+.drawer-setting-disabled {
+  opacity: 0.45;
 }
 
 .drawer-setting-value {

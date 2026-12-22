@@ -15,6 +15,8 @@ const rawChapters = JSON.parse(
 const types = Object.keys(rawChapters) as (keyof GfChaptersInfo)[];
 
 const HAND_AUTHORED = [
+  'main::Prologue',
+  'main::EP. 0 Chapter 0',
   'main::EP. 10.5 Singularity',
   'main::EP. 10.75 Continuum Turbulence',
   'main::EP. 11.5 Isomer',
@@ -58,7 +60,7 @@ describe('generated Storyline Connections maps', () => {
         ))).filter((id) => !HAND_AUTHORED.includes(id)).sort()
       ),
     );
-    assert.equal(Object.keys(generatedMaps.chapters).length, 280);
+    assert.equal(Object.keys(generatedMaps.chapters).length, 278);
     HAND_AUTHORED.forEach((id) => {
       assert.equal(Object.prototype.hasOwnProperty.call(generatedMaps.chapters, id), false);
       assert.ok((CHAPTER_EDGES[id] ?? []).length > 0, `${id} hand-authored edges missing`);
@@ -132,9 +134,9 @@ describe('generated Storyline Connections maps', () => {
       assert.ok(map.groups.length >= 1);
       assert.ok(['interpreter', 'catalog'].includes(map.source));
     });
-    assert.equal(multiNodeChapters, 192);
+    assert.equal(multiNodeChapters, 190);
     assert.equal(singleNodeChapters, 88);
-    assert.equal(generatedEdges, 3050);
+    assert.equal(generatedEdges, 3047);
   });
 
   test('interpreter perspective lanes stay separate with no invented bridges', () => {
@@ -188,6 +190,18 @@ describe('hand-authored Storyline Connections maps', () => {
     roots?: number;
   }[] = [
     {
+      id: 'main::Prologue',
+      type: 'main',
+      chapter: 'Prologue',
+      terminals: ['startavg/start11.txt'],
+    },
+    {
+      id: 'main::EP. 0 Chapter 0',
+      type: 'main',
+      chapter: 'EP. 0 Chapter 0',
+      terminals: ['0-4-2.txt'],
+    },
+    {
       id: 'main::EP. 10.5 Singularity',
       type: 'main',
       chapter: 'EP. 10.5 Singularity',
@@ -226,6 +240,44 @@ describe('hand-authored Storyline Connections maps', () => {
       terminals: ['-36-5-6end.txt'],
     },
   ];
+
+  test('opening archive keeps every prologue part and EP 0 stage as its own story', () => {
+    const prologue = rawChapters.main.find((chapter) => chapter.name === 'Prologue');
+    const chapterZero = rawChapters.main.find((chapter) => chapter.name === 'EP. 0 Chapter 0');
+    if (!prologue || !chapterZero) throw new Error('opening chapters missing');
+    assert.equal(prologue.stories.length, 12);
+    assert.deepEqual(
+      prologue.stories.map((story) => story.name),
+      Array.from({ length: 12 }, (_, index) => `Part ${index + 1}`),
+    );
+    assert.deepEqual(
+      prologue.stories.map((story) => firstKey(story)),
+      Array.from({ length: 12 }, (_, index) => `startavg/start${index}.txt`),
+    );
+    assert.equal(chapterZero.stories.length, 9);
+    assert.deepEqual(chapterZero.stories.map((story) => firstKey(story)), [
+      '0-1-1.txt', '0-1-2.txt', '0-2-1.txt', '0-2-3round2.txt', '0-2-2.txt',
+      '0-3-1.txt', '0-3-2.txt', '0-4-1.txt', '0-4-2.txt',
+    ]);
+    assert.deepEqual(
+      chapterZero.stories.map((story) => story.name),
+      [
+        'Warm-Up Exercise · Stage 1-1',
+        'Warm-Up Exercise · Stage 1-2',
+        'Dark Information · Stage 2-1',
+        'Dark Information · Stage 2-3 Round2',
+        'Dark Information · Stage 2-2',
+        'Defend the Base · Stage 3-1',
+        'Defend the Base · Stage 3-2',
+        'Final Challenge · Stage 4-1',
+        'Final Challenge · Stage 4-2',
+      ],
+    );
+    // Both tutorial routes are linear; Final Challenge is an official abridged
+    // retelling, not a duplicate catalog entry to delete.
+    assert.equal(CHAPTER_EDGES['main::Prologue'].length, 11);
+    assert.equal(CHAPTER_EDGES['main::EP. 0 Chapter 0'].length, 8);
+  });
 
   test('wrapped hand maps are reachable from one root and keep only intended endings', () => {
     expected.forEach(({
