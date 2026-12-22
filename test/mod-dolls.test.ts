@@ -34,7 +34,7 @@ const anchors = jsonAnchors as unknown as Record<string, { x: number; y: number 
 const CANONICAL_MOD_ART: Record<string, string> = {
   Tokarev: '/images/npc_tt33mod/NPC_TT33Mod_0.png',
   Kar98k: '/images/98kmod/pic_98KMod.png',
-  'Lee Enfield': '/images/mlemk1mod/pic_MLEMK1Mod.png',
+  'Lee-Enfield': '/images/mlemk1mod/pic_MLEMK1Mod.png',
   Suomi: '/images/kp31mod/pic_KP31Mod.png',
   'Super SASS': '/images/supersassmod/pic_SuperSASSMod.png',
   'SPAS-12': '/images/npc-spas12mod/NPC-SPAS12_0.png',

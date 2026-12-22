@@ -240,7 +240,9 @@ const offlineTitle = computed(() => {
   position: absolute;
   right: 3%;
   top: -12%;
-  z-index: 0;
+  /* Keep the featured Doll above the left-to-right shade so it renders at
+     full brightness, matching the Neural Upgrade sprite layer. */
+  z-index: 1;
   height: 124%;
   width: auto;
   max-width: none;

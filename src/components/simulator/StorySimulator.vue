@@ -430,10 +430,10 @@ const activeRoute = computed<RouteInfo | undefined>(() => {
 const nextSuggestion = computed(() => {
   const current = currentEntry.value;
   const route = activeRoute.value;
-  if (!current || !route) {
+  if (!current) {
     return undefined;
   }
-  const decision = routeDecision.value?.sourceKey === current.key
+  const decision = route && routeDecision.value?.sourceKey === current.key
     ? routeDecision.value
     : undefined;
   if (decision) {
@@ -465,6 +465,9 @@ const nextSuggestion = computed(() => {
       kind: 'continue' as const,
       sameChapter: true,
     };
+  }
+  if (!route) {
+    return undefined;
   }
   const choices = navigation.branchChoicesFor(current.key);
   if (choices && choices.options.length > 1) {
@@ -659,7 +662,9 @@ const isFinalPart = computed(() => {
 function timelineSelect(key: string) {
   const current = value.value;
   const entry = navigation.getEntry(current);
-  const targetKey = navigation.storyStartKey(key);
+  // Timeline entries are already exact part keys (including each individual
+  // file of a multi-file story such as Battle Voice Extras).
+  const targetKey = navigation.getEntry(key)?.key ?? key;
   const target = navigation.getEntry(targetKey);
   if (entry && target && entry.chapter === target.chapter) {
     const route = activeRoute.value;
