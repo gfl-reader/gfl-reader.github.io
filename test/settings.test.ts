@@ -10,9 +10,10 @@ describe('reader settings normalization', () => {
   });
 
   it('keeps valid values and drops unknown keys', () => {
-    expect(normalizeSettings({
+    const normalized = normalizeSettings({
       textHeight: 170,
       textWidth: 1016,
+      // Legacy persisted field: hiding the box is transient UI state now.
       textboxHidden: true,
       landscapeLock: true,
       textSpeed: 180,
@@ -23,10 +24,10 @@ describe('reader settings normalization', () => {
       readingFont: 'Georgia',
       language: 'zh',
       injected: 'ignored',
-    })).toEqual({
+    });
+    expect(normalized).toEqual({
       textHeight: 170,
       textWidth: 1016,
-      textboxHidden: true,
       landscapeLock: true,
       textSpeed: 180,
       autoDelay: 2.3,
@@ -36,6 +37,7 @@ describe('reader settings normalization', () => {
       readingFont: 'Georgia',
       language: 'zh',
     });
+    expect('textboxHidden' in normalized).toBe(false);
   });
 
   it('clamps numeric ranges and rejects wrong types', () => {
