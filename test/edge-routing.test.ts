@@ -129,18 +129,22 @@ describe('story map edge routing', () => {
     );
     assert.equal(
       path,
-      'M 3184 263 C 3239 263 3239 177 3294 177 L 3414 177',
+      'M 3064 263 C 3179 263 3179 177 3294 177 L 3414 177',
     );
   });
 
-  test('Defense Outpost 4 to Exploratory Attack leaves from the right edge in one smooth cubic', () => {
+  test('Defense Outpost 4 to Exploratory Attack leaves through the right side in one smooth cubic', () => {
     const path = routedNodeEdgePath(
       { x: 1402, y: 120.5, width: 224 },
       { x: 1680, y: 233, width: 232 },
       [{ x: 1539, y: 233 }],
     );
-    assert.equal(path, 'M 1514 120.5 C 1539 120.5 1539 233 1564 233 L 1680 233');
-    assert.ok(path.startsWith('M 1514 120.5'), 'departs from the right edge centre');
+    assert.equal(path, 'M 1402 120.5 C 1483 120.5 1483 233 1564 233 L 1680 233');
+    // Starts hidden at the layout centre and moves right immediately. Rendered
+    // boxes can be narrower than reserved width, so starting at width/2 would
+    // float outside the real right border and leave a gap.
+    const controlX = Number(/^M 1402 120\.5 C (\d+(?:\.\d+)?)/.exec(path)?.[1]);
+    assert.ok(controlX > 1402, 'first control pulls right, out through the source right border');
     assert.equal((path.match(/ C /g) ?? []).length, 1, 'no double-hook transition');
   });
 
@@ -152,7 +156,7 @@ describe('story map edge routing', () => {
         { x: 1210, y: 18, width: 176 },
         [{ x: 1097, y: 44.5 }],
       ),
-      'M 1072 61 C 1097 61 1097 18 1122 18 L 1210 18',
+      'M 992 61 C 1057 61 1057 18 1122 18 L 1210 18',
     );
     // Red Zone -> Final Order: same row; ignore dagre's 10px corridor jitter.
     assert.equal(
@@ -173,7 +177,7 @@ describe('story map edge routing', () => {
         { x: 774, y: 104, width: 176 },
         [{ x: 451, y: 114 }, { x: 556, y: 114 }, { x: 661, y: 114 }],
       ),
-      'M 426 77.5 C 556 77.5 556 104 686 104 L 774 104',
+      'M 334 77.5 C 510 77.5 510 104 686 104 L 774 104',
     );
   });
 

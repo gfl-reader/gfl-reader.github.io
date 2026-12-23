@@ -185,7 +185,6 @@ export function routedNodeEdgePath(
 ): string {
   const start = { x: source.x, y: source.y };
   const end = { x: target.x, y: target.y };
-  const rightEdge = { x: source.x + source.width / 2, y: source.y };
   const leftEdge = { x: target.x - target.width / 2, y: target.y };
   let path = `M ${round(start.x)} ${round(start.y)}`;
 
@@ -193,9 +192,8 @@ export function routedNodeEdgePath(
     if (Math.abs(start.y - end.y) < 0.05) {
       return `${path} L ${round(end.x)} ${round(end.y)}`;
     }
-    const middle = (rightEdge.x + leftEdge.x) / 2;
-    return `M ${round(rightEdge.x)} ${round(rightEdge.y)}`
-      + ` C ${round(middle)} ${round(rightEdge.y)} ${round(middle)} ${round(leftEdge.y)}`
+    const middle = (start.x + leftEdge.x) / 2;
+    return `${path} C ${round(middle)} ${round(start.y)} ${round(middle)} ${round(leftEdge.y)}`
       + ` ${round(leftEdge.x)} ${round(leftEdge.y)} L ${round(end.x)} ${round(end.y)}`;
   }
 
@@ -203,8 +201,8 @@ export function routedNodeEdgePath(
   const xs = waypoints.map((point) => point.x);
   const corridorStart = Math.min(...xs);
   const corridorEnd = Math.max(...xs);
-  const directGap = leftEdge.x - rightEdge.x;
-  const directRise = Math.abs(leftEdge.y - rightEdge.y);
+  const directGap = leftEdge.x - start.x;
+  const directRise = Math.abs(leftEdge.y - start.y);
 
   // Same-row edges with only dagre's few-pixel jitter are straight rails.
   if (Math.abs(start.y - end.y) < 0.05 && Math.abs(corridorY - start.y) <= 12) {
@@ -212,13 +210,15 @@ export function routedNodeEdgePath(
   }
 
   // Adjacent-row branches have no useful corridor run: use one smooth cubic
-  // from the source's RIGHT edge to the target's LEFT edge. Splitting these
-  // into two tiny S-curves produced the wiggly hooks around CT's endings.
+  // from the source centre (hidden beneath its box, exiting through the RIGHT
+  // edge) to the target's LEFT edge. Splitting these into two tiny S-curves
+  // produced the wiggly hooks around CT's endings. Start at the node centre,
+  // not at layout width/2: rendered node boxes can be narrower than dagre's
+  // reserved width, and starting outside the real box leaves a visible gap.
   if ((corridorEnd - corridorStart <= 0.5 && directRise <= 130)
     || (directGap <= 360 && directRise <= 120)) {
-    const middle = (rightEdge.x + leftEdge.x) / 2;
-    return `M ${round(rightEdge.x)} ${round(rightEdge.y)}`
-      + ` C ${round(middle)} ${round(rightEdge.y)} ${round(middle)} ${round(leftEdge.y)}`
+    const middle = (start.x + leftEdge.x) / 2;
+    return `${path} C ${round(middle)} ${round(start.y)} ${round(middle)} ${round(leftEdge.y)}`
       + ` ${round(leftEdge.x)} ${round(leftEdge.y)} L ${round(end.x)} ${round(end.y)}`;
   }
 

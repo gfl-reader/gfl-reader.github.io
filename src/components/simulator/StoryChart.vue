@@ -58,8 +58,8 @@ function readStatus(key: string): NodeData['status'] {
 const nodes = ref<Node<NodeData>[]>([]);
 const edges = ref<Edge[]>([]);
 const emptyMessage = ref('');
-/** Breathing room around the outer story boxes while panning the map. */
-const PAN_MARGIN = 72;
+/** Room around the outer story boxes so edge nodes can be moved clear of the minimap. */
+const PAN_MARGIN = 360;
 const graphBounds = ref<{
   minX: number; minY: number; maxX: number; maxY: number;
 } | null>(null);
@@ -354,7 +354,7 @@ window.exportChart = () => {
       <template #edge-routed="edgeProps">
         <base-edge :id="edgeProps.id" :path="edgeProps.data.path" />
       </template>
-      <mini-map zoomable pannable node-color="#fdb300" mask-color="#000000aa" />
+      <mini-map node-color="#fdb300" mask-color="#000000aa" />
     </vue-flow>
   </div>
 </template>
@@ -397,6 +397,8 @@ window.exportChart = () => {
 }
 .story-chart :deep(.vue-flow__minimap) {
   background-color: #0b0b0d;
+  /* Overview only: never intercept clicks on nodes or pan gestures behind it. */
+  pointer-events: none !important;
 }
 .story-chart :deep(.vue-flow__minimap-mask) {
   fill: #fdb30011;

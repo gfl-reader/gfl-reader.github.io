@@ -4,7 +4,7 @@ import { assert, describe, test } from 'vitest';
 import { navigation } from '../src/story/navigation';
 import { prioritizeBranchOptions } from '../src/story/branches';
 import {
-  hasMappedRouteChoice, resolveRouteChoice,
+  contextualRouteLabel, hasMappedRouteChoice, resolveRouteChoice, ROUTE_CHOICES,
 } from '../src/story/routeChoices';
 import { compileMarkdown } from '../src/story/compiler';
 import { StoryInterpreter } from '../src/story/interpreter';
@@ -233,9 +233,50 @@ describe('in-script route choice mapping', () => {
     assert.equal(resolveRouteChoice('-25-7-1.txt', 'Forgo the rescue')?.targetKey, '-25-6-1.txt');
     assert.equal(resolveRouteChoice('-25-11-1.txt', 'Radar: leave Squad 404 and join Griffin')?.targetKey, '-25-14-2first.txt');
     assert.equal(resolveRouteChoice('-25-11-1.txt', 'Command post: stay behind for Griffin\'s special operation')?.targetKey, '-25-16-2first.txt');
+    assert.equal(resolveRouteChoice('-25-11-1.txt', 'Helipad: regroup with Squad 404')?.targetKey, '-25-15-2first.txt');
     assert.equal(resolveRouteChoice('-26-2-1.txt', 'Launch the signal flare over the Red Zone (shorter route, higher radiation)')?.targetKey, '-26-3-1.txt');
+    assert.equal(resolveRouteChoice('-26-2-1.txt', 'Launch the signal flare over the Yellow Zone (more enemies)')?.targetKey, '-26-4-1.txt');
     assert.equal(resolveRouteChoice('-26-9-1.txt', 'Everyone enters the building (AK-12 and AN-94 retreat from a friendly helipad)')?.targetKey, '-26-10-2first.txt');
+    assert.equal(resolveRouteChoice('-26-9-1.txt', 'Only DEFY and Ange enter (establish a supply line and draw the enemies away)')?.targetKey, '-26-11-1.txt');
     assert.equal(hasMappedRouteChoice('-25-2-1.txt'), false);
+  });
+
+  test('contextual route labels name the actual action at each CT strongpoint', () => {
+    Object.entries(ROUTE_CHOICES).forEach(([source, rules]) => {
+      rules.forEach((rule) => {
+        if (!rule.targetKey) return;
+        const label = contextualRouteLabel(source, rule.targetKey);
+        assert.ok(label.length > 0, `${source} -> ${rule.targetKey} has contextual wording`);
+      });
+    });
+    const do2 = contextualRouteLabel('-25-4-1.txt', '-25-5-1.txt');
+    const do3 = contextualRouteLabel('-25-5-1.txt', '-25-7-1.txt');
+    const do4 = contextualRouteLabel('-25-7-1.txt', '-25-8-1.txt');
+    assert.ok(do2.includes('Strongpoint No.2') && do2.includes('9A-91'));
+    assert.ok(do3.includes('Strongpoint No.3') && do3.includes('Thompson'));
+    assert.ok(do4.includes('Strongpoint No.4') && do4.includes('MP40'));
+    assert.notEqual(do2, do3, 'identical source wording gets distinct contextual labels');
+    assert.ok(contextualRouteLabel('-25-4-1.txt', '-25-13-2first.txt').includes('Howl of Terror'));
+    assert.ok(contextualRouteLabel('-25-5-1.txt', '-25-6-1.txt').includes('Withdraw'));
+    // Gameplay-outcome splits without option lines also get action-based names.
+    const synthetic: [source: string, target: string, action: string][] = [
+      ['-25-2-1.txt', '-25-3-1.txt', 'Hold the supply line'],
+      ['-25-2-1.txt', '-25-12-2first.txt', 'Fail to hold the line'],
+      ['-26-3-1.txt', '-26-4-1.txt', 'AK-12'],
+      ['-26-3-1.txt', '-26-15-2first.txt', 'Push on through the Red Zone'],
+      ['-26-4-1.txt', '-26-6-1.txt', 'Trace the rescue team'],
+      ['-26-4-1.txt', '-26-5-1.txt', 'Give up finding the mark'],
+      ['-26-5-1.txt', '-26-7-1.txt', 'Hold the trench'],
+      ['-26-5-1.txt', '-26-15-2first.txt', 'Fail to hold out'],
+      ['-26-7-1.txt', '-26-8-2first.txt', 'Fight our way out'],
+      ['-26-7-1.txt', '-26-9-1.txt', 'Sneak out'],
+      ['-26-12-1.txt', '-26-13-1.txt', 'Hold out long enough'],
+      ['-26-12-1.txt', '-26-18-2first.txt', 'Fail to finish the IEDs'],
+    ];
+    synthetic.forEach(([source, target, action]) => {
+      const label = contextualRouteLabel(source, target);
+      assert.ok(label.includes(action), `${source} -> ${target}: ${label}`);
+    });
   });
 
   test('reconverging choices keep the split they were picked at', () => {

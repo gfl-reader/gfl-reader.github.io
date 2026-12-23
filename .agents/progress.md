@@ -194,3 +194,16 @@
 - Next chapter: offered when a terminal storyline lane is completed even if optional modes/bonus stories remain unread, as well as when the whole chapter is complete.
 - CT choices: explicit mappings for Waste/Reserve/DO2/DO3/DO4/Black Doll/Signal Flare/Vile Rats remain in-script. Gameplay-outcome splits with no option lines (Support, Red Zone, Yellow Zone, Vengeance, A New Hope, IED, etc.) now show synthesized in-script route buttons from the stage graph instead of the regular end-panel branch picker. DO2 and DO3 genuinely repeat the same rescue-vs-command-post wording in their source scripts, with different targets. Verified DO2, DO3, and Support in browser; synthetic option navigates to chosen branch.
 - CT map: direct short adjacent branches use one smooth cubic from source right edge to target left edge; same-row jitter rails are straight. DO4→Exploratory Attack starts at1514,120.5 (right edge) and curves once. Black Doll's three endings left-align at x2338 with equal50px gaps and fan out from its right edge. Tests updated/added.
+
+## 2026-12-23 (arrow correction) — Connect CT arrows to actual node boxes; free minimap
+
+- First routing pass started direct cubics at dagre reserved width/2, but rendered StoryNode boxes are narrower than reserved width; arrows visibly floated outside the real right border. Direct cubics now start at layout centre hidden inside the box, exit through the actual right edge, and arrive at target left edge. Verified local DOM/screenshot: DO2/DO3/DO4 fan-outs connected, DO4→Exploratory smooth single cubic, group2 Vengeance/Mark/ANewHope/VileRats all clean.
+- Black Doll endings remain left-aligned at2338 and their outgoing curves start inside Black Doll and connect to each ending.
+- Minimap is overview-only: pointer-events none !important overrides library inline all, so clicks pass to nodes behind. PAN_MARGIN increased72→360 so graph can be moved further clear of minimap. Computed pointer-events verified none.
+- CT analysis subagent ct-analyzer reactivated to research contextual choice labels and DO2/3/4 repetition.
+
+## 2026-12-23 (CT choices follow-up) — Contextual labels from ct-analyzer findings
+
+- ct-analyzer confirmed DO2/DO3 genuinely repeat the same route template in source; DO3 also has an earlier three-reply ordinary dialogue group that is not a route split. DO4 wording differs and only shares destination Just Kidding with DO3 occupy. ROUTE_CHOICES keyed by source maps all17 targets correctly.
+- Added CONTEXTUAL_ROUTE_LABELS/contextualRouteLabel in routeChoices.ts for all CT explicit split nodes and the six synthetic gameplay-outcome splits. StoryTeller displays these labels for original in-script options (matching still uses original script text) and synthetic buttons. Browser verified DO2 shows 'Rescue 9A-91's echelon at Strongpoint No.2…' vs 'Seize the command post…'; Support shows 'Hold the supply line with 416…' vs 'Fail to hold the line…'. DO3 labels name Thompson/Strongpoint3, DO4 names MP40/Strongpoint4. Tests now cover17 mapped targets and synthetic wording.
+- ct-analyzer also flagged source/graph issues not changed here: -26-3-1 Red Zone→-26-4-1 Yellow Zone opening contradicts the Red Zone flare; canonical Mark-over-Vengeance is order-derived; routeDecision is in-memory only so reloading shared -25-6-1 loses whether it was reached via DO3 or DO4.
