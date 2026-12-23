@@ -20,6 +20,46 @@ interface AlignableGraph {
   edge(source: string, target: string): AlignableEdge | undefined;
 }
 
+interface AlignableColumnGraph {
+  nodes(): string[];
+  node(id: string): { x: number; y?: number; width: number } | undefined;
+}
+
+/**
+ * Align every node to the right of an anchor on one clean left edge. CT's
+ * Black Doll endings have different label widths; centring them on one x left
+ * three ragged left edges and uneven gaps. Left edges are what the incoming
+ * arrows meet, so use the widest node's existing left edge as the column.
+ */
+export function alignColumnLeft(
+  graph: AlignableColumnGraph,
+  anchorId: string,
+): Map<string, number> {
+  const anchor = graph.node(anchorId);
+  const adjusted = new Map<string, number>();
+  if (!anchor) {
+    return adjusted;
+  }
+  const targets = graph.nodes().filter((id) => {
+    const node = graph.node(id);
+    return id !== anchorId && node !== undefined && node.x > anchor.x;
+  });
+  if (targets.length < 2) {
+    return adjusted;
+  }
+  const columnLeft = Math.min(...targets.map((id) => {
+    const node = graph.node(id)!;
+    return node.x - node.width / 2;
+  }));
+  targets.forEach((id) => {
+    const node = graph.node(id)!;
+    const nextX = columnLeft + node.width / 2;
+    adjusted.set(id, nextX - node.x);
+    node.x = nextX;
+  });
+  return adjusted;
+}
+
 /**
  * Dagre's coordinate assignment can leave two stretches of the same visual row
  * a few pixels apart (for example Isomer's Shark row at y177 and the merged
@@ -145,6 +185,7 @@ export function routedNodeEdgePath(
 ): string {
   const start = { x: source.x, y: source.y };
   const end = { x: target.x, y: target.y };
+  const rightEdge = { x: source.x + source.width / 2, y: source.y };
   const leftEdge = { x: target.x - target.width / 2, y: target.y };
   let path = `M ${round(start.x)} ${round(start.y)}`;
 
@@ -152,8 +193,9 @@ export function routedNodeEdgePath(
     if (Math.abs(start.y - end.y) < 0.05) {
       return `${path} L ${round(end.x)} ${round(end.y)}`;
     }
-    const middle = (start.x + leftEdge.x) / 2;
-    return `${path} C ${round(middle)} ${round(start.y)} ${round(middle)} ${round(leftEdge.y)}`
+    const middle = (rightEdge.x + leftEdge.x) / 2;
+    return `M ${round(rightEdge.x)} ${round(rightEdge.y)}`
+      + ` C ${round(middle)} ${round(rightEdge.y)} ${round(middle)} ${round(leftEdge.y)}`
       + ` ${round(leftEdge.x)} ${round(leftEdge.y)} L ${round(end.x)} ${round(end.y)}`;
   }
 
@@ -161,6 +203,24 @@ export function routedNodeEdgePath(
   const xs = waypoints.map((point) => point.x);
   const corridorStart = Math.min(...xs);
   const corridorEnd = Math.max(...xs);
+  const directGap = leftEdge.x - rightEdge.x;
+  const directRise = Math.abs(leftEdge.y - rightEdge.y);
+
+  // Same-row edges with only dagre's few-pixel jitter are straight rails.
+  if (Math.abs(start.y - end.y) < 0.05 && Math.abs(corridorY - start.y) <= 12) {
+    return `${path} L ${round(end.x)} ${round(end.y)}`;
+  }
+
+  // Adjacent-row branches have no useful corridor run: use one smooth cubic
+  // from the source's RIGHT edge to the target's LEFT edge. Splitting these
+  // into two tiny S-curves produced the wiggly hooks around CT's endings.
+  if ((corridorEnd - corridorStart <= 0.5 && directRise <= 130)
+    || (directGap <= 360 && directRise <= 120)) {
+    const middle = (rightEdge.x + leftEdge.x) / 2;
+    return `M ${round(rightEdge.x)} ${round(rightEdge.y)}`
+      + ` C ${round(middle)} ${round(rightEdge.y)} ${round(middle)} ${round(leftEdge.y)}`
+      + ` ${round(leftEdge.x)} ${round(leftEdge.y)} L ${round(end.x)} ${round(end.y)}`;
+  }
 
   // Source row -> corridor row (unless the source already sits on it).
   let cursor = start;

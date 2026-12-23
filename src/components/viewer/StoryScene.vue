@@ -7,7 +7,7 @@ import {
 import AnimatedText from './AnimatedText.vue';
 import SpriteImageView from '../media/SpriteImage.vue';
 import type { HistoryLine, SpriteImage } from '../../story/interpreter';
-import { isCgArtwork, resolveContainedZoom } from '../../story/coverGeometry';
+import { isCgArtwork, resolveCoverGeometry } from '../../story/coverGeometry';
 
 // eslint-disable-next-line import/no-unresolved
 import circleSvg from '../../assets/circle.svg?raw';
@@ -94,30 +94,29 @@ const backgroundImageStyle = computed(() => {
     const isCg = isCgArtwork(props.backgroundUrl);
     const zoomEnabled = isCg ? props.zoomCgs !== false : props.zoomBackgrounds !== false;
     if (!zoomEnabled) {
-      // Disabled means show the source as-is: whole image, no crop or zoom.
-      return { objectFit: 'contain' as const };
+      // Disabled still fills the viewport like the original reader; only the
+      // extra auto-zoom/crop pass is skipped.
+      return { objectFit: 'cover' as const };
     }
     const minimumVisible = props.cgVisible ?? 80;
     const { width: boxWidth, height: boxHeight } = backgroundBox.value;
     const { width: imageWidth, height: imageHeight } = backgroundNatural.value;
-    const geometry = resolveContainedZoom({
+    const geometry = resolveCoverGeometry({
       url: props.backgroundUrl,
+      crop: { x: 50, y: 50, zoom: 1 },
       boxWidth,
       boxHeight,
       imageWidth,
       imageHeight,
       ...(isCg
-        ? { maxZoom: 100 / Math.max(50, Math.min(100, minimumVisible)) }
+        ? { maxAutoZoom: 100 / Math.max(50, Math.min(100, minimumVisible)) }
         : {}),
     });
-    if (geometry.zoom <= 1) {
-      return { objectFit: 'contain' as const };
-    }
     return {
-      objectFit: 'contain' as const,
-      objectPosition: '50% 50%',
+      objectFit: 'cover' as const,
+      objectPosition: `${geometry.x}% ${geometry.y}%`,
       transform: `scale(${geometry.zoom})`,
-      transformOrigin: `${geometry.originX}% ${geometry.originY}%`,
+      transformOrigin: `${geometry.x}% ${geometry.y}%`,
     };
   }
   if (backgroundStyle === 'contain') {

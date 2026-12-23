@@ -41,6 +41,7 @@ import type { StorySection } from './chapterLabels';
 
 const chunk = ref('');
 const html = ref('');
+const teller = ref<InstanceType<typeof StoryTeller>>();
 const loading = ref(false);
 const showHome = ref(true);
 const loadedLanguage = ref<'en' | 'zh'>(settings.language);
@@ -535,8 +536,14 @@ const currentReadingIndex = computed(() => {
   const reading = navigation.readingEntryForChapter(current.chapter);
   return reading ? navigation.readingOrder.indexOf(reading) : -1;
 });
+/** Reached the terminal of a complete storyline lane, even if optional modes remain unread. */
+const atStorylineEnd = computed(() => {
+  const route = activeRoute.value;
+  return !!route?.sectionEnd && route.terminal
+    && route.currentStepIndex === route.steps.length - 1;
+});
 const nextChapterSuggestion = computed(() => {
-  if (!chapterComplete.value) {
+  if (!chapterComplete.value && !atStorylineEnd.value) {
     return undefined;
   }
   const index = currentReadingIndex.value;
@@ -657,18 +664,23 @@ function handleNavigate(key: string) {
         (step) => step.nodeKey === targetEntry.key || step.partKeys.includes(key),
       );
       preservesRoute = target >= 0;
-      if (target > route.currentStepIndex) {
-        setStoriesRead(
-          route.steps.slice(0, target).flatMap((step) => step.partKeys),
-          true,
-        );
-      }
     }
   }
   // Route decisions resolve to a branch target; keep that context while the
   // reader advances along the chosen route. Explicit menu/home navigation
   // calls openStory without this flag and starts a fresh context.
   openStory(key, preservesRoute);
+}
+function handleRouteChoice(key: string) {
+  const current = currentEntry.value;
+  if (current) {
+    routeDecision.value = {
+      sourceKey: current.key,
+      optionText: 'stage route choice',
+      targetKey: key,
+    };
+  }
+  handleNavigate(key);
 }
 const endTitleOverride = computed(() => {
   if (branchChoices.value.length > 0) {
@@ -703,33 +715,10 @@ function timelineSelect(key: string) {
   // Timeline entries are already exact part keys (including each individual
   // file of a multi-file story such as Battle Voice Extras).
   const targetKey = navigation.getEntry(key)?.key ?? key;
-  const target = navigation.getEntry(targetKey);
-  if (entry && target && entry.chapter === target.chapter) {
-    const route = activeRoute.value;
-    if (route) {
-      const from = route.currentStepIndex;
-      const to = route.steps.findIndex((step) => step.partKeys[0] === targetKey);
-      if (to > from) {
-        setStoriesRead(
-          route.steps.slice(0, to).flatMap((step) => step.partKeys),
-          true,
-        );
-      } else if (to >= 0 && to < from) {
-        setStoriesRead(
-          route.steps.slice(to).flatMap((step) => step.partKeys),
-          false,
-        );
-      }
-    } else {
-      const entries = navigation.flowOrderForChapter(entry.chapter);
-      const from = entries.findIndex((e) => e.key === current);
-      const to = entries.findIndex((e) => e.key === targetKey);
-      if (to > from) {
-        setStoriesRead(entries.slice(0, to).map((e) => e.key), true);
-      } else if (to < from) {
-        setStoriesRead(entries.slice(to).map((e) => e.key), false);
-      }
-    }
+  // Re-selecting the active timeline entry restarts that bit from line one.
+  if (targetKey === current && entry) {
+    teller.value?.restartStory();
+    return;
   }
   openStory(targetKey);
 }
@@ -937,7 +926,7 @@ async function importBackup(event: Event) {
         @select="openStory" @resume="resumeStoryFromHome"
         @open-menu="showMenu = true" @open-map="openMapForEp">
       </reading-order-view>
-      <story-teller v-else
+      <story-teller v-else ref="teller"
         menu-button navigation-enabled
         :story-key="value"
         :story-title="storyTitle"
@@ -965,6 +954,7 @@ async function importBackup(event: Event) {
         @back-to-choice="openAtChoice"
         @resume-checked="resumePromptAllowed = false"
         @timeline-select="timelineSelect"
+        @route-choice="handleRouteChoice"
         @menu="showMenu = true" @home="goHome"
         @navigate="handleNavigate" @open-map="openMap"
         :chunk="chunk"

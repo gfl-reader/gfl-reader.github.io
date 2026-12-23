@@ -1,6 +1,8 @@
 import { assert, describe, test } from 'vitest';
 
-import { alignNearbyRows, routedNodeEdgePath, simplifyRoute } from '../src/components/simulator/edgeRouting';
+import {
+  alignColumnLeft, alignNearbyRows, routedNodeEdgePath, simplifyRoute,
+} from '../src/components/simulator/edgeRouting';
 
 describe('story map edge routing', () => {
   test('near-identical node rows align to the upper row with their edge points', () => {
@@ -127,8 +129,70 @@ describe('story map edge routing', () => {
     );
     assert.equal(
       path,
-      'M 3064 263 C 3150.5 263 3150.5 236.5 3237 236.5'
-      + ' C 3265.5 236.5 3265.5 177 3294 177 L 3414 177',
+      'M 3184 263 C 3239 263 3239 177 3294 177 L 3414 177',
     );
+  });
+
+  test('Defense Outpost 4 to Exploratory Attack leaves from the right edge in one smooth cubic', () => {
+    const path = routedNodeEdgePath(
+      { x: 1402, y: 120.5, width: 224 },
+      { x: 1680, y: 233, width: 232 },
+      [{ x: 1539, y: 233 }],
+    );
+    assert.equal(path, 'M 1514 120.5 C 1539 120.5 1539 233 1564 233 L 1680 233');
+    assert.ok(path.startsWith('M 1514 120.5'), 'departs from the right edge centre');
+    assert.equal((path.match(/ C /g) ?? []).length, 1, 'no double-hook transition');
+  });
+
+  test('CT ending branches use clean single bends and straight same-row rails', () => {
+    // Vengeance -> Final Order: a short adjacent-column rise.
+    assert.equal(
+      routedNodeEdgePath(
+        { x: 992, y: 61, width: 160 },
+        { x: 1210, y: 18, width: 176 },
+        [{ x: 1097, y: 44.5 }],
+      ),
+      'M 1072 61 C 1097 61 1097 18 1122 18 L 1210 18',
+    );
+    // Red Zone -> Final Order: same row; ignore dagre's 10px corridor jitter.
+    assert.equal(
+      routedNodeEdgePath(
+        { x: 556, y: 18, width: 160 },
+        { x: 1210, y: 18, width: 176 },
+        [
+          { x: 661, y: 8 }, { x: 774, y: 8 }, { x: 887, y: 8 }, { x: 992, y: 8 },
+          { x: 1097, y: 8 },
+        ],
+      ),
+      'M 556 18 L 1210 18',
+    );
+    // Signal Flare -> Yellow Zone: a shallow adjacent-column drop.
+    assert.equal(
+      routedNodeEdgePath(
+        { x: 334, y: 77.5, width: 184 },
+        { x: 774, y: 104, width: 176 },
+        [{ x: 451, y: 114 }, { x: 556, y: 114 }, { x: 661, y: 114 }],
+      ),
+      'M 426 77.5 C 556 77.5 556 104 686 104 L 774 104',
+    );
+  });
+
+  test('Black Doll endings align on one left edge with even arrow gaps', () => {
+    const nodes = new Map<string, { x: number; y: number; width: number }>([
+      ['black-doll', { x: 2204, y: 190, width: 168 }],
+      ['safe', { x: 2450, y: 61, width: 200 }],
+      ['short', { x: 2450, y: 147, width: 224 }],
+      ['flight', { x: 2450, y: 233, width: 184 }],
+      ['left-of-anchor', { x: 1958, y: 147, width: 224 }],
+    ]);
+    const graph = { nodes: () => [...nodes.keys()], node: (id: string) => nodes.get(id) };
+    const moved = alignColumnLeft(graph, 'black-doll');
+    assert.deepEqual([...moved], [['safe', -12], ['short', 0], ['flight', -20]]);
+    ['safe', 'short', 'flight'].forEach((id) => {
+      const node = nodes.get(id)!;
+      assert.equal(node.x - node.width / 2, 2338);
+      assert.equal(node.x - node.width / 2 - (2204 + 168 / 2), 50, `${id}: even arrow gap`);
+    });
+    assert.equal(nodes.get('left-of-anchor')?.x, 1958, 'nodes left of Black Doll are untouched');
   });
 });
