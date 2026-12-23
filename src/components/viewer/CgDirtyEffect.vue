@@ -5,6 +5,10 @@
  *   0.04s with a random non-repeating plate and random horizontal/vertical flip;
  * - Spark (`<火花>`): native `火花粒子` additive stretch-billboard embers
  *   emitted from the lower-left of the 2048x1152 stage.
+ * - Grunge frame (`<边框>2</边框>`): native black `CGframe` matte, drawn as a
+ *   procedural rounded-rectangle grunge border over everything else.
+ * - CG pan (`<平移>`): native stretched 3540x2655 duplicate sweeping from
+ *   x=+745 to x=-745 over 6s, then disappearing (one-shot).
  *
  * No extracted native PNG is loaded: scratch marks are vector strokes built
  * from `scratchMark` descriptors and embers are drawn from a runtime canvas
@@ -17,15 +21,19 @@ import {
 } from 'vue';
 
 import {
+  CG_PAN_NATIVE,
   CG_STAGE_HEIGHT,
   CG_STAGE_WIDTH,
+  GRUNGE_FRAME_NATIVE,
   SCRATCH_IMAGE_ALPHA,
   SCRATCH_INTERVAL_SECONDS,
   SCRATCH_PLATES,
   SCRATCH_PLATE_HEIGHT,
   SCRATCH_PLATE_WIDTH,
   SPARK_STATIC_AGE_SECONDS,
+  generateGrungeFrameAlpha,
   nextScratchFrame,
+  panCenterXAt,
   sparkParticlesAt,
   type ScratchFrame,
   type ScratchMark,
@@ -40,6 +48,14 @@ const props = withDefaults(defineProps<{
   sparkDelay?: number;
   /** Change this key while `spark` stays true to restart the delayed start. */
   sparkKey?: string | number;
+  /** Show the native `<边框>2</边框>` CGframe grunge matte. */
+  frame?: boolean;
+  /** Play the native one-shot `<平移>` pan when enabled. */
+  pan?: boolean;
+  /** Change this key while `pan` stays true to replay the 6s pan. */
+  panKey?: string | number;
+  /** Background image URL used as the stretching pan duplicate. */
+  backgroundUrl?: string;
   /** Master toggle for both effects. */
   enabled?: boolean;
   /** Accessibility: render a single deterministic still, no timers or rAF. */
@@ -55,6 +71,10 @@ const props = withDefaults(defineProps<{
   spark: false,
   sparkDelay: 0,
   sparkKey: 0,
+  frame: false,
+  pan: false,
+  panKey: 0,
+  backgroundUrl: '',
   enabled: true,
   reduceMotion: false,
   speed: 1,
@@ -65,11 +85,16 @@ const props = withDefaults(defineProps<{
 const root = ref<HTMLDivElement | null>(null);
 const scratchCanvas = ref<HTMLCanvasElement | null>(null);
 const sparkCanvas = ref<HTMLCanvasElement | null>(null);
+const frameCanvas = ref<HTMLCanvasElement | null>(null);
+const panImage = ref<HTMLImageElement | null>(null);
 
 const scratchVisible = computed(() => props.enabled && props.scratch);
 const sparkVisible = computed(() => props.enabled && props.spark);
+const frameVisible = computed(() => props.enabled && props.frame);
 const staticMode = computed(() => props.reduceMotion || props.speed <= 0);
 const activeSpeed = computed(() => Math.max(0.01, props.speed));
+const panVisible = computed(() => props.enabled && props.pan
+  && !staticMode.value && !!props.backgroundUrl);
 
 /** Native 128x128 particle quad aspects; drawn only inside this component. */
 const SCRATCH_PLATE_SCALE = 2;
@@ -78,6 +103,8 @@ const SCRATCH_PLATE_SCALE = 2;
 const SPARK_LENGTH_SCALE = 2.5;
 const SPARK_HEIGHT_SCALE = 1.55;
 const SPARK_ALPHA_SCALE = 1;
+// Slight overscan keeps the diagonal emitter crossing the whole visible frame.
+const SPARK_FRAME_OVERSCAN = 1.12;
 const MAX_DEVICE_PIXEL_RATIO = 2;
 
 const scratchPlateCache: HTMLCanvasElement[] = [];
@@ -87,6 +114,11 @@ let sparkSprite: HTMLCanvasElement | null = null;
 let sparkFrameRequest = 0;
 let sparkDelayTimer: number | undefined;
 let sparkStartTime = 0;
+const panActive = ref(false);
+let panFrameRequest = 0;
+let panStartTime = 0;
+let lastPanCenterX: number = CG_PAN_NATIVE.fromX;
+let grungeSprite: { seed: number; canvas: HTMLCanvasElement } | null = null;
 let resizeObserver: ResizeObserver | undefined;
 let resizeListener: (() => void) | undefined;
 
@@ -293,9 +325,10 @@ function drawSparkFrame(ageSeconds: number): void {
   ctx.globalCompositeOperation = 'source-over';
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  const stageScale = props.stageFit === 'contain'
+  const fittedScale = props.stageFit === 'contain'
     ? Math.min(fitted.width / CG_STAGE_WIDTH, fitted.height / CG_STAGE_HEIGHT)
     : Math.max(fitted.width / CG_STAGE_WIDTH, fitted.height / CG_STAGE_HEIGHT);
+  const stageScale = fittedScale * SPARK_FRAME_OVERSCAN;
   const offsetX = (fitted.width - CG_STAGE_WIDTH * stageScale) / 2;
   const offsetY = (fitted.height - CG_STAGE_HEIGHT * stageScale) / 2;
   const particles = staticMode.value
@@ -373,9 +406,126 @@ function startSpark(): void {
   }
 }
 
+function buildGrungeSprite(): HTMLCanvasElement {
+  if (grungeSprite && grungeSprite.seed === props.seed) {
+    return grungeSprite.canvas;
+  }
+  const [width, height] = GRUNGE_FRAME_NATIVE.textureSize;
+  const sprite = document.createElement('canvas');
+  sprite.width = width;
+  sprite.height = height;
+  const ctx = sprite.getContext('2d');
+  if (ctx) {
+    const image = ctx.createImageData(width, height);
+    const alpha = generateGrungeFrameAlpha(width, height, props.seed);
+    for (let i = 0; i < alpha.length; i += 1) {
+      // Native CGframe RGB is pure black everywhere; only alpha carries art.
+      image.data[i * 4] = 0;
+      image.data[i * 4 + 1] = 0;
+      image.data[i * 4 + 2] = 0;
+      image.data[i * 4 + 3] = Math.round(alpha[i] * 255);
+    }
+    ctx.putImageData(image, 0, 0);
+  }
+  grungeSprite = { seed: props.seed, canvas: sprite };
+  return sprite;
+}
+
+function drawGrungeFrame(): void {
+  const canvas = frameCanvas.value;
+  const fitted = canvas ? fitCanvas(canvas) : null;
+  const ctx = canvas?.getContext('2d');
+  if (!canvas || !ctx || !fitted) {
+    return;
+  }
+  const sprite = buildGrungeSprite();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  // Native Image is Simple/stretch, no material, filling the whole viewport.
+  ctx.drawImage(sprite, 0, 0, canvas.width, canvas.height);
+}
+
+function applyPanTransform(centerX: number): void {
+  const image = panImage.value;
+  const host = root.value;
+  if (!image || !host) {
+    return;
+  }
+  const rect = host.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) {
+    return;
+  }
+  const stageScale = props.stageFit === 'contain'
+    ? Math.min(rect.width / CG_STAGE_WIDTH, rect.height / CG_STAGE_HEIGHT)
+    : Math.max(rect.width / CG_STAGE_WIDTH, rect.height / CG_STAGE_HEIGHT);
+  const offsetX = (rect.width - CG_STAGE_WIDTH * stageScale) / 2;
+  const offsetY = (rect.height - CG_STAGE_HEIGHT * stageScale) / 2;
+  const width = CG_PAN_NATIVE.width * stageScale;
+  // The mirrored storycg5-fixed asset already has its native black padding
+  // cropped to the 2048x683 artwork strip (the installed texture was a
+  // 2048x1024 padded canvas). Keep the native 3540-unit width and restore the
+  // visible artwork height (~1181 units) so the pan duplicate is not squashed.
+  const height = (props.backgroundUrl.includes('storycg5')
+    ? width * (683 / 2048)
+    : CG_PAN_NATIVE.height * stageScale);
+  const left = offsetX
+    + (CG_PAN_NATIVE.stageCenterX + centerX) * stageScale - width / 2;
+  const top = offsetY + CG_PAN_NATIVE.stageCenterY * stageScale - height / 2;
+  image.style.width = `${width}px`;
+  image.style.height = `${height}px`;
+  image.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+}
+
+function stopPan(): void {
+  if (panFrameRequest) {
+    window.cancelAnimationFrame(panFrameRequest);
+    panFrameRequest = 0;
+  }
+  panActive.value = false;
+}
+
+function animatePan(now: number): void {
+  if (!panVisible.value) {
+    stopPan();
+    return;
+  }
+  const elapsed = ((now - panStartTime) / 1000) * activeSpeed.value;
+  const centerX = panCenterXAt(elapsed);
+  lastPanCenterX = centerX;
+  applyPanTransform(centerX);
+  if (elapsed >= CG_PAN_NATIVE.defaultDurationSeconds) {
+    panActive.value = false;
+    panFrameRequest = 0;
+    return;
+  }
+  panFrameRequest = window.requestAnimationFrame(animatePan);
+}
+
+function startPan(): void {
+  stopPan();
+  if (!panVisible.value) {
+    return;
+  }
+  panActive.value = true;
+  panStartTime = performance.now();
+  lastPanCenterX = CG_PAN_NATIVE.fromX;
+  applyPanTransform(lastPanCenterX);
+  panFrameRequest = window.requestAnimationFrame(animatePan);
+}
+
 function handleResize(): void {
   if (scratchVisible.value && lastScratchFrame) {
     drawScratchFrame(lastScratchFrame);
+  }
+  if (frameVisible.value) {
+    drawGrungeFrame();
+  }
+  if (panActive.value) {
+    applyPanTransform(lastPanCenterX);
   }
   if (sparkVisible.value) {
     if (staticMode.value) {
@@ -404,6 +554,20 @@ watch(
   ],
   () => startSpark(),
 );
+watch(
+  [frameVisible, () => props.seed],
+  () => {
+    if (frameVisible.value) {
+      drawGrungeFrame();
+    } else {
+      clearCanvas(frameCanvas.value);
+    }
+  },
+);
+watch(
+  [panVisible, () => props.panKey],
+  () => startPan(),
+);
 
 onMounted(() => {
   if (typeof ResizeObserver !== 'undefined') {
@@ -417,11 +581,16 @@ onMounted(() => {
   }
   startScratch();
   startSpark();
+  if (frameVisible.value) {
+    drawGrungeFrame();
+  }
+  startPan();
 });
 
 onBeforeUnmount(() => {
   stopScratchTimer();
   stopSparkTimer();
+  stopPan();
   resizeObserver?.disconnect();
   resizeObserver = undefined;
   if (resizeListener) {
@@ -435,11 +604,25 @@ onBeforeUnmount(() => {
   <div
     ref="root"
     class="cg-dirty-effect"
-    :class="{ 'is-scratch-on': scratchVisible, 'is-spark-on': sparkVisible }"
+    :class="{
+      'is-scratch-on': scratchVisible,
+      'is-spark-on': sparkVisible,
+      'is-frame-on': frameVisible,
+      'is-pan-on': panActive,
+    }"
     aria-hidden="true"
   >
+    <img
+      v-show="panActive"
+      ref="panImage"
+      class="cg-dirty-effect__pan"
+      :src="backgroundUrl || undefined"
+      alt=""
+      draggable="false"
+    />
     <canvas v-show="scratchVisible" ref="scratchCanvas" class="cg-dirty-effect__scratch"></canvas>
     <canvas v-show="sparkVisible" ref="sparkCanvas" class="cg-dirty-effect__spark"></canvas>
+    <canvas v-show="frameVisible" ref="frameCanvas" class="cg-dirty-effect__frame"></canvas>
   </div>
 </template>
 
@@ -468,10 +651,38 @@ onBeforeUnmount(() => {
 }
 
 .cg-dirty-effect__scratch {
-  z-index: 0;
+  z-index: 1;
 }
 
 .cg-dirty-effect__spark {
-  z-index: 1;
+  z-index: 2;
+}
+
+/* Native CG duplicate: 3540x2655 stage units, stretched Simple Image,
+ * translated in stage pixels by the component's rAF pan loop. */
+.cg-dirty-effect__pan {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  display: block;
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+/* Native CGframe matte: opaque black with an alpha grunge border, normal
+ * compositing above Scratch/Spark and below sprites/dialogue. */
+.cg-dirty-effect__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 </style>

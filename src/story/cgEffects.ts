@@ -557,6 +557,256 @@ export const SPARK_STATIC_PARTICLES: readonly SparkParticle[] = Object.freeze(
 );
 
 /* ------------------------------------------------------------------------- */
+/* Native grunge frame (`<边框>2</边框>`, sprite CGframe 6720)                */
+/* ------------------------------------------------------------------------- */
+
+/**
+ * `<边框>2</边框>` sets `BackgroundInfo.backgroundFrameNumber = 2`
+ * (`AVGController.DecodeLine` RVA 0x1A3E263, field +0x14). On background load
+ * `AVGBackgroundController.ChangeBackgroundImage` RVA 0x1A31FA0 indexes the
+ * `DialoguePicHolder.pic` array on `AVGPicPrefabs/backgroundFrame` and assigns
+ * `imageFrame.sprite = pic[2]`.
+ *
+ * In `resources.assets` that slot is the only non-null entry of the holder on
+ * the `backgroundFrame` child (GO 21709): Sprite **6720** `CGframe`, texture
+ * **1400** `CGframe`, 512x288 RGBA. RGB is 0 everywhere; alpha is the black
+ * torn/grunge matte. The Image is simple/stretch, no material, colour white.
+ */
+export const GRUNGE_FRAME_NATIVE = Object.freeze({
+  tag: '<边框>2</边框>',
+  backgroundFrameNumber: 2,
+  backgroundFramePrefab: 'AVGPicPrefabs/backgroundFrame.prefab',
+  backgroundFrameGameObject: 'backgroundFrame',
+  backgroundFrameGameObjectPathId: 21709,
+  backgroundFrameRectPathId: 150218,
+  backgroundFrameRectSize: [2048, 1152.757446] as const,
+  imagePathId: 228039,
+  dialoguePicHolderPathId: 220086,
+  holderPicSlot: 2,
+  spritePathId: 6720,
+  spriteName: 'CGframe',
+  texturePathId: 1400,
+  textureName: 'CGframe',
+  textureSize: [512, 288] as const,
+  material: null,
+  color: [1, 1, 1, 1] as const,
+  blend: 'normal (opaque black RGB, alpha mask)',
+  displayScale: [4, 4.00263] as const,
+  cornerRadiusPixels: 48,
+});
+
+/**
+ * Fitted alpha density of the native `CGframe` matte by inward depth from the
+ * rounded-rectangle border (512x288 texture pixels, corner radius 48).
+ * Index = depth 0..31; native alpha is zero at depth >= 32. These 32 means and
+ * standard deviations are measurements of the installed texture, used to
+ * regenerate the matte procedurally without shipping the native pixels.
+ */
+export const GRUNGE_FRAME_ALPHA_MEAN: readonly number[] = Object.freeze([
+  0.886, 0.783, 0.73, 0.671, 0.6, 0.527, 0.46, 0.397,
+  0.328, 0.269, 0.227, 0.179, 0.145, 0.113, 0.084, 0.063,
+  0.05, 0.039, 0.028, 0.02, 0.012, 0.009, 0.006, 0.004,
+  0.004, 0.003, 0.002, 0.001, 0.001, 0.001, 0, 0,
+]);
+
+export const GRUNGE_FRAME_ALPHA_SIGMA: readonly number[] = Object.freeze([
+  0.106, 0.124, 0.135, 0.143, 0.155, 0.169, 0.175, 0.173,
+  0.169, 0.164, 0.152, 0.132, 0.12, 0.102, 0.088, 0.075,
+  0.062, 0.053, 0.042, 0.034, 0.026, 0.021, 0.017, 0.015,
+  0.013, 0.011, 0.008, 0.006, 0.006, 0.003, 0.003, 0.001,
+]);
+
+/**
+ * Inward distance (in texture pixels) from the rounded-rectangle border.
+ * Outside/at the outer edge is <= 0; the transparent interior is > 32.
+ */
+export function grungeFrameDepth(
+  x: number,
+  y: number,
+  width: number = GRUNGE_FRAME_NATIVE.textureSize[0],
+  height: number = GRUNGE_FRAME_NATIVE.textureSize[1],
+  radius: number = GRUNGE_FRAME_NATIVE.cornerRadiusPixels,
+): number {
+  const straight = Math.min(x, width - 1 - x, y, height - 1 - y);
+  const inCornerX = x < radius || x > width - 1 - radius;
+  const inCornerY = y < radius || y > height - 1 - radius;
+  if (inCornerX && inCornerY) {
+    const cx = x < radius ? radius : width - 1 - radius;
+    const cy = y < radius ? radius : height - 1 - radius;
+    return radius - Math.hypot(x - cx, y - cy);
+  }
+  return straight;
+}
+
+/** `alpha = clamp(mean(depth) + sigma(depth) * normalNoise)` in [0, 1]. */
+export function grungeFrameAlphaAtDepth(
+  depthPixels: number,
+  noise: number,
+): number {
+  if (depthPixels >= GRUNGE_FRAME_ALPHA_MEAN.length) {
+    return 0;
+  }
+  const depth = Math.min(
+    GRUNGE_FRAME_ALPHA_MEAN.length - 1,
+    Math.max(0, Math.round(depthPixels)),
+  );
+  return Math.min(
+    1,
+    Math.max(0, GRUNGE_FRAME_ALPHA_MEAN[depth] + GRUNGE_FRAME_ALPHA_SIGMA[depth] * noise),
+  );
+}
+
+function grungeWhite(x: number, y: number, seed: number, salt: number): number {
+  const hashA = Math.sin(x * 12.9898 + y * 78.233 + seed * 37.719 + salt * 3.13)
+    * 43758.5453;
+  const hashB = Math.sin(x * 39.3467 + y * 11.135 + seed * 83.155 + salt * 7.71)
+    * 24634.6345;
+  const a = (hashA - Math.floor(hashA)) * 2 - 1;
+  const b = (hashB - Math.floor(hashB)) * 2 - 1;
+  return (a + b) * 0.5;
+}
+
+/**
+ * Procedural recreation of the native 512x288 `CGframe` alpha matte.
+ * Returns alpha in [0,1], row-major. It reproduces the native rounded-rect
+ * silhouette, 32px ragged falloff (about 128 stage pixels after the 4x UI
+ * stretch), measured density per depth, and deterministic high-frequency
+ * grain; it does not embed or decode the native PNG.
+ */
+export function generateGrungeFrameAlpha(
+  width = GRUNGE_FRAME_NATIVE.textureSize[0],
+  height = GRUNGE_FRAME_NATIVE.textureSize[1],
+  seed = 1,
+): Float32Array {
+  const w = Math.max(1, Math.round(width));
+  const h = Math.max(1, Math.round(height));
+  const scale = w / GRUNGE_FRAME_NATIVE.textureSize[0];
+  const radius = GRUNGE_FRAME_NATIVE.cornerRadiusPixels * scale;
+  const white = new Float32Array(w * h);
+  const smoothSource = new Float32Array(w * h);
+  for (let y = 0; y < h; y += 1) {
+    for (let x = 0; x < w; x += 1) {
+      const index = y * w + x;
+      white[index] = grungeWhite(x, y, seed, 1);
+      smoothSource[index] = grungeWhite(x, y, seed, 2);
+    }
+  }
+  const rawNoise = new Float32Array(w * h);
+  let sum = 0;
+  for (let y = 0; y < h; y += 1) {
+    for (let x = 0; x < w; x += 1) {
+      let smooth = 0;
+      let count = 0;
+      for (let dy = -1; dy <= 1; dy += 1) {
+        for (let dx = -1; dx <= 1; dx += 1) {
+          const sx = x + dx;
+          const sy = y + dy;
+          if (sx >= 0 && sx < w && sy >= 0 && sy < h) {
+            smooth += smoothSource[sy * w + sx];
+            count += 1;
+          }
+        }
+      }
+      const value = 0.62 * white[y * w + x] + 0.55 * (smooth / count);
+      rawNoise[y * w + x] = value;
+      sum += value;
+    }
+  }
+  let variance = 0;
+  const meanNoise = sum / (w * h);
+  for (let i = 0; i < rawNoise.length; i += 1) {
+    const d = rawNoise[i] - meanNoise;
+    variance += d * d;
+  }
+  const std = Math.sqrt(variance / Math.max(1, w * h)) || 1;
+  const alpha = new Float32Array(w * h);
+  for (let y = 0; y < h; y += 1) {
+    for (let x = 0; x < w; x += 1) {
+      const index = y * w + x;
+      const depth = grungeFrameDepth(x, y, w, h, radius) / scale;
+      const noise = (rawNoise[index] - meanNoise) / std;
+      alpha[index] = grungeFrameAlphaAtDepth(depth, noise);
+    }
+  }
+  return alpha;
+}
+
+/* ------------------------------------------------------------------------- */
+/* Native CG pan (`<平移>`, AVGController Translation -> 6s linear sweep)     */
+/* ------------------------------------------------------------------------- */
+
+/**
+ * Bare `<平移>` in the raw prologue line 7 carries no closing `</平移>` or
+ * parameters. `AVGController.WriteEffectToLineData` (RVA 0x1A4C2D0) therefore
+ * leaves `AVGEffect.speed = 0`. `AVGBackgroundController.PlayEffect2` RVA
+ * 0x1A353C0 calls `TranslationBackgroundPic(0)` RVA 0x1A362E0, which skips
+ * overwriting the prefab's TweenPosition.duration (6.0f) when the argument is
+ * zero, then plays the tween and schedules `DoTweenEffectFinish` at duration.
+ *
+ * `UGUIPrefabs/AVG/CG` (GO 20164, `resources.assets`):
+ * - RectTransform 154160: centre anchor/pivot, sizeDelta **3540x2655**,
+ *   localPosition/anchoredPosition **(745, 0, 0)**, scale 1.
+ * - Image 220628: Simple, preserveAspect **false**, colour white, sprite is set
+ *   at runtime to `imageBackground.sprite` (the current background CG).
+ * - TweenPosition 221610: usefrom=true, from **(745,0,0)**, to **(-745,0,0)**,
+ *   duration **6.0s**, delay 0, easeType **Linear (1)**.
+ * It is parented under `backgroundController` (worldPositionStays=false) and
+ * destroyed at the end. The stretched duplicate covers the 2048x1152 stage
+ * for the full sweep: at t=0 its x spans [-1,3539]; at t=6 [-1491,2049].
+ */
+export const CG_PAN_NATIVE = Object.freeze({
+  tag: '<平移>',
+  effectType: 'Translation',
+  effectTypeId: 2,
+  rawSpeedParameter: 0,
+  defaultDurationSeconds: 6,
+  delaySeconds: 0,
+  ease: 'Linear',
+  prefab: 'UGUIPrefabs/AVG/CG.prefab',
+  prefabGameObjectPathId: 20164,
+  rectPathId: 154160,
+  imagePathId: 220628,
+  tweenPositionPathId: 221610,
+  imageSimpleStretch: true,
+  preserveAspect: false,
+  width: 3540,
+  height: 2655,
+  fromX: 745,
+  toX: -745,
+  stageCenterX: 1024,
+  stageCenterY: 576,
+});
+
+/**
+ * Native duration for a Translation effect: zero/empty uses the prefab's 6s,
+ * a nonzero authored numeric value (`<平移>N</平移>`) replaces duration with N.
+ */
+export function panDurationSeconds(effectSpeed = 0): number {
+  return effectSpeed === 0 ? CG_PAN_NATIVE.defaultDurationSeconds : effectSpeed;
+}
+
+export function panProgressAt(
+  animationSeconds: number,
+  effectSpeed = 0,
+): number {
+  const duration = panDurationSeconds(effectSpeed);
+  if (duration <= 0) {
+    return 1;
+  }
+  return Math.min(1, Math.max(0, animationSeconds / duration));
+}
+
+/** Linear TweenPosition x of the panning CG duplicate in stage pixels. */
+export function panCenterXAt(
+  animationSeconds: number,
+  effectSpeed = 0,
+): number {
+  const progress = panProgressAt(animationSeconds, effectSpeed);
+  return CG_PAN_NATIVE.fromX
+    + (CG_PAN_NATIVE.toX - CG_PAN_NATIVE.fromX) * progress;
+}
+
+/* ------------------------------------------------------------------------- */
 /* Raw script cue data                                                        */
 /* ------------------------------------------------------------------------- */
 
@@ -564,7 +814,10 @@ export type CgEffectDirectiveKind =
   | 'scratch-start'
   | 'scratch-stop'
   | 'spark-start'
-  | 'spark-stop';
+  | 'spark-stop'
+  | 'frame-start'
+  | 'frame-stop'
+  | 'pan-start';
 
 export interface CgEffectDirective {
   kind: CgEffectDirectiveKind;
@@ -576,12 +829,14 @@ export interface CgEffectDirective {
   index: number;
 }
 
-const CG_EFFECT_TAG_PATTERN = /<刮花>|<关闭火花>|<火焰销毁>|<火花>(?:([0-9]+(?:\.[0-9]+)?)(?:<\/火花>)?)?/g;
+const CG_EFFECT_TAG_PATTERN = /<刮花>|<关闭火花>|<火焰销毁>|<边框>[0-9]+<\/边框>|<平移>|<火花>(?:([0-9]+(?:\.[0-9]+)?)(?:<\/火花>)?)?/g;
 
 /**
  * Extracts native CG effect directives from one decoded raw AVG line.
  * `<火花>1.7</火花>` carries a 1.7s AVGEffect delay; bare `<火花>` uses 0s.
- * `<刮花>` starts Scratch; `<关闭火花>`/`<火焰销毁>` stop Spark.
+ * `<刮花>` starts Scratch; `<关闭火花>`/`<火焰销毁>` stop Spark;
+ * `<边框>2</边框>` starts the native CGframe matte and `<平移>` starts the
+ * native 6s CG pan.
  */
 export function parseCgEffectDirectives(rawLine: string): CgEffectDirective[] {
   const directives: CgEffectDirective[] = [];
@@ -596,6 +851,17 @@ export function parseCgEffectDirectives(rawLine: string): CgEffectDirective[] {
     } else if (tag === '<关闭火花>' || tag === '<火焰销毁>') {
       directives.push({
         kind: 'spark-stop', delaySeconds: 0, tag, index: match.index,
+      });
+    } else if (tag === '<平移>') {
+      directives.push({
+        kind: 'pan-start', delaySeconds: 0, tag, index: match.index,
+      });
+    } else if (tag.startsWith('<边框>')) {
+      directives.push({
+        kind: tag === GRUNGE_FRAME_NATIVE.tag ? 'frame-start' : 'frame-stop',
+        delaySeconds: 0,
+        tag,
+        index: match.index,
       });
     } else {
       directives.push({
@@ -613,18 +879,23 @@ export function parseCgEffectDirectives(rawLine: string): CgEffectDirective[] {
 export interface CgEffectState {
   scratch: boolean;
   spark: boolean;
+  frame: boolean;
   /** Delay supplied by the most recent `<火花>` start. */
   sparkDelaySeconds: number;
   /** Increments on each `<火花>` start so the renderer can replay the delay. */
   sparkRevision: number;
+  /** Increments on each `<平移>` start so the renderer can replay the pan. */
+  panRevision: number;
 }
 
 export function createCgEffectState(): CgEffectState {
   return {
     scratch: false,
     spark: false,
+    frame: false,
     sparkDelaySeconds: 0,
     sparkRevision: 0,
+    panRevision: 0,
   };
 }
 
@@ -637,6 +908,15 @@ export function applyCgEffectDirective(
   }
   if (directive.kind === 'scratch-stop') {
     return { ...state, scratch: false };
+  }
+  if (directive.kind === 'frame-start') {
+    return { ...state, frame: true };
+  }
+  if (directive.kind === 'frame-stop') {
+    return { ...state, frame: false };
+  }
+  if (directive.kind === 'pan-start') {
+    return { ...state, panRevision: state.panRevision + 1 };
   }
   if (directive.kind === 'spark-start') {
     return {
@@ -760,6 +1040,43 @@ export const PROLOGUE_EFFECT_CUES: readonly CgEffectCue[] = [
     background: '/images/background/打海猫.png',
     backgroundAfter: '/images/background/m16开枪.png',
     trigger: 'On advancing past compiled line 66 ("...!", with the blank staging line 70 before the next background), stop Spark; the background changes to m16开枪.png at line 72.',
+  },
+  {
+    id: 'prologue-grunge-frame',
+    story: 'startavg/start0.txt',
+    rawStories: ['startavg/start0.txt', '0-4-1.txt'],
+    rawLine: 7,
+    compiledLine: 42,
+    kind: 'frame-start',
+    tag: '<边框>2</边框>',
+    delaySeconds: 0,
+    background: '/images/background/storycg5.png',
+    trigger: 'When storycg5.png becomes active at compiled line 42, enable the native CGframe matte (index 2); it sits over the CG, Scratch and Spark.',
+  },
+  {
+    id: 'prologue-grunge-frame-stop',
+    story: 'startavg/start0.txt',
+    rawStories: ['startavg/start0.txt', '0-4-1.txt'],
+    rawLine: 7,
+    compiledLine: 54,
+    kind: 'frame-stop',
+    tag: '<background 打海猫.png>',
+    delaySeconds: 0,
+    background: '/images/background/storycg5.png',
+    backgroundAfter: '/images/background/打海猫.png',
+    trigger: 'Implicit teardown: leaving storycg5.png at compiled line 54 selects frame index 0 (null sprite), removing the CGframe matte.',
+  },
+  {
+    id: 'prologue-cg-pan',
+    story: 'startavg/start0.txt',
+    rawStories: ['startavg/start0.txt', '0-4-1.txt'],
+    rawLine: 7,
+    compiledLine: 42,
+    kind: 'pan-start',
+    tag: '<平移>',
+    delaySeconds: 0,
+    background: '/images/background/storycg5.png',
+    trigger: 'When storycg5.png becomes active at compiled line 42, play the native 6s linear pan once (3540x2655 stretched duplicate from x=745 to -745); destroyed on completion.',
   },
 ];
 

@@ -4,8 +4,12 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
+  CG_PAN_NATIVE,
   CG_STAGE_HEIGHT,
   CG_STAGE_WIDTH,
+  GRUNGE_FRAME_ALPHA_MEAN,
+  GRUNGE_FRAME_ALPHA_SIGMA,
+  GRUNGE_FRAME_NATIVE,
   PROLOGUE_EFFECT_CUES,
   PROLOGUE_NEIGHBOURING_TAGS,
   SCRATCH_IMAGE_ALPHA,
@@ -21,7 +25,14 @@ import {
   applyCgEffectDirective,
   applyCgEffectDirectives,
   createCgEffectState,
+  generateGrungeFrameAlpha,
+  grungeFrameAlphaAtDepth,
+  grungeFrameDepth,
+  injectCgEffectTags,
   nextScratchFrame,
+  panCenterXAt,
+  panDurationSeconds,
+  panProgressAt,
   parseCgEffectDirectives,
   sampleSparkLateralCurve,
   sparkAlphaAt,
@@ -207,6 +218,125 @@ describe('native Spark (火花粒子) data', () => {
   });
 });
 
+describe('native CGframe grunge border (<边框>2)', () => {
+  it('pins the native sprite, texture, slot and stage stretch', () => {
+    expect(GRUNGE_FRAME_NATIVE).toMatchObject({
+      backgroundFrameNumber: 2,
+      holderPicSlot: 2,
+      spritePathId: 6720,
+      texturePathId: 1400,
+      textureSize: [512, 288],
+      blend: 'normal (opaque black RGB, alpha mask)',
+      cornerRadiusPixels: 48,
+    });
+    expect(GRUNGE_FRAME_NATIVE.backgroundFrameGameObjectPathId).toBe(21709);
+    expect(GRUNGE_FRAME_NATIVE.imagePathId).toBe(228039);
+    expect(GRUNGE_FRAME_NATIVE.dialoguePicHolderPathId).toBe(220086);
+    expect(GRUNGE_FRAME_NATIVE.backgroundFrameRectSize)
+      .toEqual([2048, 1152.757446]);
+  });
+
+  it('measures the rounded border depth and ragged 32px falloff', () => {
+    expect(grungeFrameDepth(256, 144)).toBeGreaterThan(32);
+    expect(grungeFrameDepth(8, 144)).toBe(8);
+    expect(grungeFrameDepth(144, 12)).toBe(12);
+    expect(grungeFrameDepth(0, 0)).toBeLessThan(0);
+    expect(grungeFrameDepth(24, 24)).toBeCloseTo(48 - Math.hypot(24, 24), 8);
+    expect(grungeFrameDepth(0, 0)).toBeCloseTo(48 - Math.hypot(48, 48), 8);
+    expect(GRUNGE_FRAME_ALPHA_MEAN).toHaveLength(32);
+    expect(GRUNGE_FRAME_ALPHA_SIGMA).toHaveLength(32);
+    for (let depth = 1; depth < GRUNGE_FRAME_ALPHA_MEAN.length; depth += 1) {
+      expect(GRUNGE_FRAME_ALPHA_MEAN[depth])
+        .toBeLessThanOrEqual(GRUNGE_FRAME_ALPHA_MEAN[depth - 1]);
+    }
+    expect(grungeFrameAlphaAtDepth(0, 0)).toBeCloseTo(0.886, 5);
+    expect(grungeFrameAlphaAtDepth(0, 9)).toBe(1);
+    expect(grungeFrameAlphaAtDepth(18, -9)).toBe(0);
+    expect(grungeFrameAlphaAtDepth(32, 0)).toBe(0);
+    expect(grungeFrameAlphaAtDepth(999, 3)).toBe(0);
+  });
+
+  it('regenerates the matte procedurally with native coverage and zero interior', () => {
+    const alpha = generateGrungeFrameAlpha();
+    expect(alpha).toHaveLength(512 * 288);
+    let sum = 0;
+    let nonzero = 0;
+    let max = 0;
+    for (let i = 0; i < alpha.length; i += 1) {
+      expect(alpha[i]).toBeGreaterThanOrEqual(0);
+      expect(alpha[i]).toBeLessThanOrEqual(1);
+      sum += alpha[i];
+      if (Math.round(alpha[i] * 255) > 0) {
+        nonzero += 1;
+      }
+      max = Math.max(max, alpha[i]);
+    }
+    const mean = sum / alpha.length;
+    expect(mean).toBeGreaterThan(0.065);
+    expect(mean).toBeLessThan(0.095);
+    expect(nonzero / alpha.length).toBeGreaterThan(0.17);
+    expect(nonzero / alpha.length).toBeLessThan(0.25);
+    expect(max).toBe(1);
+    // Every alpha value must be at the outer border: interior stays transparent.
+    for (let y = 40; y < 248; y += 17) {
+      for (let x = 64; x < 448; x += 19) {
+        expect(alpha[y * 512 + x]).toBe(0);
+      }
+    }
+    // The outer row is almost solid black, as in the native matte (mean .86).
+    let topRow = 0;
+    for (let x = 0; x < 512; x += 1) {
+      topRow += alpha[x];
+    }
+    expect(topRow / 512).toBeGreaterThan(0.75);
+    expect(generateGrungeFrameAlpha()).toEqual(alpha);
+    expect(generateGrungeFrameAlpha(512, 288, 2)).not.toEqual(alpha);
+  });
+});
+
+describe('native 6s CG pan (<平移>)', () => {
+  it('uses the prefab default duration only for a zero/empty authored speed', () => {
+    expect(CG_PAN_NATIVE).toMatchObject({
+      prefabGameObjectPathId: 20164,
+      rectPathId: 154160,
+      imagePathId: 220628,
+      tweenPositionPathId: 221610,
+      width: 3540,
+      height: 2655,
+      fromX: 745,
+      toX: -745,
+      defaultDurationSeconds: 6,
+      preserveAspect: false,
+      ease: 'Linear',
+    });
+    expect(panDurationSeconds(0)).toBe(6);
+    expect(panDurationSeconds()).toBe(6);
+    expect(panDurationSeconds(3)).toBe(3);
+  });
+
+  it('sweeps linearly from +745 to -745 and covers the 2048 stage throughout', () => {
+    expect(panProgressAt(0)).toBe(0);
+    expect(panProgressAt(3)).toBeCloseTo(0.5, 12);
+    expect(panProgressAt(6)).toBe(1);
+    expect(panProgressAt(-5)).toBe(0);
+    expect(panProgressAt(99)).toBe(1);
+    expect(panCenterXAt(0)).toBe(745);
+    expect(panCenterXAt(1.5)).toBeCloseTo(372.5, 10);
+    expect(panCenterXAt(3)).toBe(0);
+    expect(panCenterXAt(4.5)).toBeCloseTo(-372.5, 10);
+    expect(panCenterXAt(6)).toBe(-745);
+    expect(panCenterXAt(60)).toBe(-745);
+    const halfWidth = CG_PAN_NATIVE.width / 2;
+    for (let frame = 0; frame <= 180; frame += 1) {
+      const center = CG_PAN_NATIVE.stageCenterX + panCenterXAt(frame / 30);
+      expect(center - halfWidth).toBeLessThanOrEqual(0);
+      expect(center + halfWidth).toBeGreaterThanOrEqual(CG_STAGE_WIDTH);
+    }
+    expect(CG_PAN_NATIVE.stageCenterX + panCenterXAt(0) - halfWidth).toBe(-1);
+    expect(CG_PAN_NATIVE.stageCenterX + panCenterXAt(6) + halfWidth).toBe(2049);
+  });
+});
+
 describe('raw prologue effect directives and cues', () => {
   it('parses the exact prologue tags and their delays', () => {
     expect(parseCgEffectDirectives('<火花>1.7</火花>')).toEqual([
@@ -233,20 +363,38 @@ describe('raw prologue effect directives and cues', () => {
       '<黑屏2><刮花><边框>2</边框><火花>0.5</火花><关闭火花>',
     ).map((directive) => [directive.kind, directive.delaySeconds, directive.index])).toEqual([
       ['scratch-start', 0, 5],
+      ['frame-start', 0, 9],
       ['spark-start', 0.5, 19],
       ['spark-stop', 0, 31],
     ]);
+    expect(parseCgEffectDirectives('<平移><BIN>20</BIN>')).toEqual([
+      {
+        kind: 'pan-start', delaySeconds: 0, tag: '<平移>', index: 0,
+      },
+    ]);
+    expect(parseCgEffectDirectives('<边框>2</边框>')[0].kind).toBe('frame-start');
+    expect(parseCgEffectDirectives('<边框>0</边框>')[0].kind).toBe('frame-stop');
     expect(parseCgEffectDirectives('<common_effect>%%code=CJ_fire%%</common_effect>')).toEqual([]);
   });
 
   it('reduces directives into component state and replays delayed starts', () => {
     let state = createCgEffectState();
     expect(state).toEqual({
-      scratch: false, spark: false, sparkDelaySeconds: 0, sparkRevision: 0,
+      scratch: false,
+      spark: false,
+      frame: false,
+      sparkDelaySeconds: 0,
+      sparkRevision: 0,
+      panRevision: 0,
     });
     state = applyCgEffectDirectives(state, parseCgEffectDirectives('<睁眼><火花>1.7</火花>'));
     expect(state).toEqual({
-      scratch: false, spark: true, sparkDelaySeconds: 1.7, sparkRevision: 1,
+      scratch: false,
+      spark: true,
+      frame: false,
+      sparkDelaySeconds: 1.7,
+      sparkRevision: 1,
+      panRevision: 0,
     });
     state = applyCgEffectDirective(state, {
       kind: 'spark-stop', delaySeconds: 0, tag: '<关闭火花>', index: 0,
@@ -264,11 +412,20 @@ describe('raw prologue effect directives and cues', () => {
       kind: 'spark-start', delaySeconds: 0, tag: '<火花>', index: 0,
     });
     expect(state).toMatchObject({ spark: true, sparkDelaySeconds: 0, sparkRevision: 2 });
+    state = applyCgEffectDirectives(
+      state,
+      parseCgEffectDirectives('<边框>2</边框><平移>'),
+    );
+    expect(state).toMatchObject({ frame: true, panRevision: 1, spark: true });
+    state = applyCgEffectDirective(state, {
+      kind: 'frame-stop', delaySeconds: 0, tag: '<边框>0</边框>', index: 0,
+    });
+    expect(state.frame).toBe(false);
   });
 
   it('pins every prologue cue to the raw and compiled script lines', () => {
-    expect(PROLOGUE_EFFECT_CUES).toHaveLength(6);
-    expect(new Set(PROLOGUE_EFFECT_CUES.map((cue) => cue.id)).size).toBe(6);
+    expect(PROLOGUE_EFFECT_CUES).toHaveLength(9);
+    expect(new Set(PROLOGUE_EFFECT_CUES.map((cue) => cue.id)).size).toBe(9);
     expect(PROLOGUE_EFFECT_CUES.some((cue) => cue.tag.includes('common_effect'))).toBe(false);
 
     const scratchCue = PROLOGUE_EFFECT_CUES.find((cue) => cue.kind === 'scratch-start');
@@ -293,6 +450,22 @@ describe('raw prologue effect directives and cues', () => {
     });
     expect(PROLOGUE_EFFECT_CUES.filter((cue) => cue.kind === 'spark-start')).toHaveLength(2);
     expect(PROLOGUE_EFFECT_CUES.filter((cue) => cue.kind === 'spark-stop')).toHaveLength(2);
+    const frameCue = PROLOGUE_EFFECT_CUES.find((cue) => cue.kind === 'frame-start');
+    expect(frameCue).toMatchObject({
+      rawLine: 7,
+      compiledLine: 42,
+      tag: '<边框>2</边框>',
+      background: '/images/background/storycg5.png',
+    });
+    const frameStop = PROLOGUE_EFFECT_CUES.find((cue) => cue.kind === 'frame-stop');
+    expect(frameStop).toMatchObject({ compiledLine: 54, backgroundAfter: '/images/background/打海猫.png' });
+    const panCue = PROLOGUE_EFFECT_CUES.find((cue) => cue.kind === 'pan-start');
+    expect(panCue).toMatchObject({
+      rawLine: 7,
+      compiledLine: 42,
+      tag: '<平移>',
+      background: '/images/background/storycg5.png',
+    });
 
     const lines = readFileSync(
       resolve(process.cwd(), 'public/stories/startavg/start0.txt'),
@@ -304,6 +477,19 @@ describe('raw prologue effect directives and cues', () => {
     expect(lines[57]).toContain('You just have to die');
     expect(lines[65]).toContain('...!');
     expect(lines[71]).toContain('m16开枪.png');
+  });
+
+  it('injects frame and pan directives alongside scratch at compiled lines 42 and 54', () => {
+    const markdown = Array.from({ length: 60 }, (_, index) => `line ${index + 1}`).join('\n');
+    const injected = injectCgEffectTags(markdown, 'startavg/start0.txt').split('\n');
+    expect(injected[41]).toBe(
+      ':cg_effect[scratch-start,0;frame-start,0;pan-start,0] line 42',
+    );
+    expect(injected[53]).toBe(
+      ':cg_effect[scratch-stop,0;spark-start,0;frame-stop,0] line 54',
+    );
+    expect(injected[19]).toBe(':cg_effect[spark-start,1.7] line 20');
+    expect(injected[39]).toBe(':cg_effect[spark-stop,0] line 40');
   });
 
   it('keeps the repository-wide Scratch occurrence inventory and neighbour tags', () => {

@@ -440,9 +440,14 @@ const cgSpark = ref(false);
 const cgSparkDelay = ref(0);
 const cgSparkKey = ref(0);
 const cgScratch = ref(false);
+const cgFrame = ref(false);
+const cgPan = ref(false);
+const cgPanKey = ref(0);
 
 function resetCgEffects() {
   cgScratch.value = false;
+  cgFrame.value = false;
+  cgPan.value = false;
   cgSpark.value = false;
   cgSparkDelay.value = 0;
 }
@@ -461,6 +466,13 @@ function applyCgEffectTag(raw: string) {
       cgScratch.value = true;
     } else if (kind === 'scratch-stop') {
       cgScratch.value = false;
+    } else if (kind === 'frame-start') {
+      cgFrame.value = true;
+    } else if (kind === 'frame-stop') {
+      cgFrame.value = false;
+    } else if (kind === 'pan-start') {
+      cgPan.value = true;
+      cgPanKey.value += 1;
     }
   });
 }
@@ -1105,6 +1117,9 @@ onUnmounted(() => {
     :story-key="loadedStoryKey"
     :background-rect="backgroundRect"
     :cg-scratch="cgScratch"
+    :cg-frame="cgFrame"
+    :cg-pan="cgPan"
+    :cg-pan-key="cgPanKey"
     :cg-spark="cgSpark"
     :cg-spark-delay="cgSparkDelay"
     :cg-spark-key="cgSparkKey"

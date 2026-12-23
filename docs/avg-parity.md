@@ -39,12 +39,16 @@ reader's existing mirrored sprite files. Public repo pin stays
   reminiscence tint modes remain unimplemented.
 - Prologue CG effects: exact script cue tags injected onto mirrored physical
   lines (`PROLOGUE_EFFECT_CUES`) drive Spark start (line20, 1.7s delay), stop
-  (40), Scratch start on storycg5 (42), stop+new Spark (54), stop (66).
-  `CgDirtyEffect.vue` renders procedural film-scratch plates and Spark embers;
-  live verified active canvases on lines20/42. CG5 sweeps left→right with CSS
-  object-position over a 12s editorial duration because installed raw data has
-  no authored pan parameters for this newer mirrored revision. Border art is a
-  procedural canvas; ember shape/scale and exact shader output are approximate.
+  (40), Scratch + grunge frame + pan on storycg5 (42), frame/Scratch stop and
+  new Spark (54), Spark stop (66). `CgDirtyEffect.vue` renders procedural
+  film-scratch plates, Spark embers, and the native `<边框>2` CGframe matte
+  (black rounded rough border reproduced from measured depth/alpha statistics).
+  Native `<平移>` is a six-second linear sweep of a 3540×2655 stretched
+  duplicate from +745 to −745 stage units; the cropped mirrored CG5 art keeps
+  native 3540-unit width and visible artwork height, centered at stage y576.
+  Live verified matte, Scratch, pan transform and correct undistorted framing
+  at 2320×1268; ember shape and Spark/Scratch pixel identity remain
+  approximate and reduced-motion shows the static frame without pan.
 - Native `<bg_move>`: 116 native-applied occurrences (one narrator-prefix tag is
   inert per native parser) injected into mirrored lines; rAF interpolation of
   pivot/sizeDelta with native linear timing and reduced-motion/speed handling.
@@ -58,10 +62,8 @@ reader's existing mirrored sprite files. Public repo pin stays
 
 - Native `AVGCommunicationBox` full shader bytecode effects, type24 vibrate and
   reminiscence color mode, and exact vectorized frame/pattern pixel identity.
-- Exact native `<边框>2` frame/dirty border artwork for CG5 and `<平移>` authored
-  pan parameters for the newer mirror revision; the earlier invented black
-  border was removed. Scratch marks and Spark remain active, with Spark sizes
-  and coverage only approximate and awaiting visual acceptance.
+- Exact native byte-identical CGframe/Scratch textures and Spark shader output
+  (current versions are statistical/vector procedural recreations).
 - Prologue post-"…!" zoom-in ("running imitation"), next-background shake, and
   missing scripted SFX tags; other chapters' 88 common_effect codes, PicShake,
   open-eye/blink, flashes, masks and remaining particle systems.

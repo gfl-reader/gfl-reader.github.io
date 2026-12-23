@@ -12,7 +12,6 @@ import type { CommBoxSlot } from '../../story/communicationBox';
 import { COMM_BOX_SLOT_X } from '../../story/communicationBox';
 import {
   COMM_SCAN_DEFAULTS,
-  COMM_SCAN_STRIPE_SPACING_NATIVE,
   COMM_SCAN_STRIPE_SPEED_NATIVE,
   commGlitchEnvelopeAtFrame,
   sampleCommGlitchBurst,
@@ -25,8 +24,11 @@ const PATTERN_ART_URL = svgUrl(layerBordTopArt);
 
 const MASK_HEIGHT_SETTLED = 825 - 94.7;
 const PORTRAIT_UNITS = 1024;
-/** One stripe visible at a time in the 730-unit mask (3.685 s at 227.5 u/s). */
-const ACTIVE_SCAN_SPACING = COMM_SCAN_STRIPE_SPACING_NATIVE * 2;
+/**
+ * _ScanDistance = 1.0 spans the settled mask height (825 - 94.7 = 730.3 u);
+ * keep one scan disturbance in the mask at a time.
+ */
+const SCAN_STRIPE_SPACING = MASK_HEIGHT_SETTLED / COMM_SCAN_DEFAULTS.scanDistance;
 
 const props = defineProps<{
   sprite: SpriteImage,
@@ -117,8 +119,9 @@ uniform float u_glitchEnv;
 uniform float u_power;
 uniform float u_moveX;
 uniform float u_lineYMove;
-uniform float u_lineYPower;
-uniform float u_step;
+  uniform float u_lineYPower;
+  uniform float u_step;
+  uniform float u_frameSeed;
 
 float hash21(vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -156,10 +159,28 @@ void main() {
   float warpY = band * u_scanDisturb * ripple * 0.32;
   vec2 uvWarp = v_uv + vec2(warpX, warpY);
 
-  vec4 base = texture2D(u_tex, uvWarp);
-  vec4 sampleR = texture2D(u_tex, uvWarp + u_offR);
-  vec4 sampleG = texture2D(u_tex, uvWarp + u_offG);
-  vec4 sampleB = texture2D(u_tex, uvWarp + u_offB);
+  // ShowMessageEffect: _MoveX, _LineYMove, _LineYPower and _Step randomize
+  // every frame with full power. They drive horizontal band/tear sampling
+  // while the RGB offsets below carry the compiled triangle-ish envelope.
+  float glitchAmt = clamp(u_glitchEnv / max(u_power, 0.001), 0.0, 1.0);
+  vec2 tearWarp = vec2(0.0);
+  if (glitchAmt > 0.001) {
+    float density = 0.3 + u_lineYPower * 0.09;
+    float gy = v_uv.y * density + u_lineYMove * 0.02 + u_step * 0.011;
+    float n = vnoise(vec2(gy * 3.1 + u_frameSeed, u_step * 0.17));
+    float n2g = vnoise(vec2(v_uv.y * 14.0 + u_lineYMove * 0.1,
+      u_step * 0.29 + u_frameSeed));
+    tearWarp.x = ((n - 0.5) * 0.16 + (n2g - 0.5) * 0.035) * glitchAmt;
+    tearWarp.y = (n - 0.5) * 0.016 * glitchAmt;
+    float row = floor(gy * 2.2 + u_frameSeed * 3.0);
+    float tear = step(0.7, hash21(vec2(row, floor(u_step))));
+    tearWarp.x += tear * (hash21(vec2(row, 7.3)) - 0.5) * 0.21 * glitchAmt;
+  }
+  vec2 uvSample = uvWarp + tearWarp;
+  vec4 base = texture2D(u_tex, uvSample);
+  vec4 sampleR = texture2D(u_tex, uvSample + u_offR);
+  vec4 sampleG = texture2D(u_tex, uvSample + u_offG);
+  vec4 sampleB = texture2D(u_tex, uvSample + u_offB);
   // Texture is uploaded premultiplied: these channel samples are already
   // premultiplied RGB, matching the premultiplied WebGL canvas.
   vec3 col = vec3(sampleR.r, sampleG.g, sampleB.b);
@@ -301,7 +322,7 @@ function initGl(canvas: HTMLCanvasElement): GlTexture | null {
     'u_tex', 'u_time', 'u_portraitH', 'u_portraitTop', 'u_offR', 'u_offG',
     'u_offB', 'u_scanDisturb', 'u_scanColor', 'u_scanSpeed', 'u_scanSpacing',
     'u_glitchEnv', 'u_power', 'u_moveX', 'u_lineYMove', 'u_lineYPower',
-    'u_step',
+    'u_step', 'u_frameSeed',
   ];
   const uniforms: Record<string, WebGLUniformLocation | null> = {};
   uniformNames.forEach((name) => {
@@ -369,7 +390,6 @@ function loadTexture(state: GlTexture) {
     webglReady.value = true;
     startTime = performance.now();
     resizeCanvas();
-    triggerGlitch();
   };
   image.onerror = () => {
     webglReady.value = false;
@@ -422,13 +442,14 @@ function drawFrame(now: number) {
   gl.uniform1f(uniforms.u_scanDisturb, COMM_SCAN_DEFAULTS.scanDisturb);
   gl.uniform3fv(uniforms.u_scanColor, COMM_SCAN_DEFAULTS.scanColor.slice(0, 3));
   gl.uniform1f(uniforms.u_scanSpeed, COMM_SCAN_STRIPE_SPEED_NATIVE);
-  gl.uniform1f(uniforms.u_scanSpacing, ACTIVE_SCAN_SPACING);
+  gl.uniform1f(uniforms.u_scanSpacing, SCAN_STRIPE_SPACING);
   gl.uniform1f(uniforms.u_glitchEnv, offsets.env);
   gl.uniform1f(uniforms.u_power, 3);
   gl.uniform1f(uniforms.u_moveX, offsets.moveX);
   gl.uniform1f(uniforms.u_lineYMove, offsets.lineYMove);
   gl.uniform1f(uniforms.u_lineYPower, offsets.lineYPower);
   gl.uniform1f(uniforms.u_step, offsets.step);
+  gl.uniform1f(uniforms.u_frameSeed, Math.floor(time * 60) * 0.173);
   gl.clearColor(0, 0, 0, 0);
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -438,7 +459,9 @@ function frame(now: number) {
   if (disposed) {
     return;
   }
-  drawFrame(now);
+  if (webglReady.value) {
+    drawFrame(now);
+  }
   raf = requestAnimationFrame(frame);
 }
 
@@ -469,6 +492,7 @@ onMounted(async () => {
   }
   glTexture = state;
   loadTexture(state);
+  triggerGlitch();
   raf = requestAnimationFrame(frame);
 });
 
@@ -532,6 +556,14 @@ onUnmounted(() => {
   filter: none;
   overflow: visible;
   pointer-events: none;
+}
+.sprite.comm-box.sprite-enter-active,
+.sprite.comm-box.sprite-leave-active {
+  animation: comm-lifecycle var(--reader-portrait-move-duration, 233.333ms) linear both;
+}
+@keyframes comm-lifecycle {
+  from { visibility: visible; }
+  to { visibility: visible; }
 }
 .comm-card {
   position: absolute;
@@ -615,14 +647,14 @@ onUnmounted(() => {
     transparent calc(var(--cu) * 4.4),
     transparent 100%
   );
-  background-size: 100% calc(var(--cu) * 419.2);
+  background-size: 100% calc(var(--cu) * 730.3);
   background-repeat: repeat-y;
   mix-blend-mode: screen;
-  animation: comm-scan-sweep 1.842s linear infinite;
+  animation: comm-scan-sweep 3.21s linear infinite;
 }
 @keyframes comm-scan-sweep {
   from { background-position-y: 0; }
-  to { background-position-y: calc(var(--cu) * 419.2); }
+  to { background-position-y: calc(var(--cu) * 730.3); }
 }
 .comm-pattern {
   position: absolute;

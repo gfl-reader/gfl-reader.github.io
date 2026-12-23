@@ -70,6 +70,9 @@ const props = defineProps<{
   typographyRevision?: string,
   /** Native Spark emitter state, driven by exact script cues in StoryTeller. */
   cgScratch?: boolean,
+  cgFrame?: boolean,
+  cgPan?: boolean,
+  cgPanKey?: number,
   cgSpark?: boolean,
   cgSparkDelay?: number,
   cgSparkKey?: number,
@@ -169,27 +172,7 @@ function observeBackground() {
  * pan the cover crop just enough that the artwork, rather than its padding,
  * fills the current viewport aspect ratio.
  */
-const isStoryCg5 = computed(() => props.backgroundUrl.includes('storycg5'));
 const backgroundImageStyle = computed(() => {
-  if (isStoryCg5.value) {
-    const speed = props.animationSpeed ?? 100;
-    if (props.zoomCgs !== false && !props.reduceMotion && speed > 0) {
-      // The installed corpus has no raw params for this newer mirrored script:
-      // its authored presentation is a left-to-right sweep across the wide CG.
-      return {
-        objectFit: 'cover' as const,
-        objectPosition: '0% 50%',
-        transform: 'none',
-        transformOrigin: '50% 50%',
-        animation: `cg5-pan ${((12 * 100) / speed).toFixed(3)}s linear 1 both`,
-      };
-    }
-    return {
-      objectFit: 'contain' as const,
-      objectPosition: '50% 50%',
-      transform: 'none',
-    };
-  }
   if (props.backgroundRect) {
     return {
       objectFit: 'fill' as const,
@@ -838,6 +821,10 @@ watch(() => props.history, (history) => {
     >
       <cg-dirty-effect
         :scratch="!!cgScratch"
+        :frame="!!cgFrame"
+        :pan="!!cgPan"
+        :pan-key="cgPanKey ?? 0"
+        :background-url="backgroundUrl"
         :spark="!!cgSpark"
         :spark-delay="cgSparkDelay ?? 0"
         :spark-key="cgSparkKey ?? 0"
@@ -1432,10 +1419,6 @@ watch(() => props.history, (history) => {
 }
 
 /* All kinds of effects. */
-@keyframes cg5-pan {
-  from { object-position: 0% 50%; }
-  to { object-position: 100% 50%; }
-}
 .night.story-background .background-image {
   background-color: #00f8;
 }
