@@ -1,8 +1,10 @@
 /**
- * Native AVG prefabs use a 1024×1024 dialogue canvas inside the 2048×1152
- * logical stage. CanvasScaler matches width, so one logical unit is
- * viewportWidth / 2048 physical pixels. Prefab root/orderScale and scripted
- * Scale then determine the actual sprite width.
+ * Native AVGPicController always draws on its cloned template PicController
+ * RectTransform, which is fixed at 1024×1024 inside the 2048×1152 logical
+ * stage. CanvasScaler matches width, so one logical unit is
+ * viewportWidth / 2048 physical pixels. Donor prefab root/orderScale and
+ * scripted Scale determine the controller localScale; donor root sizeDelta
+ * (e.g. 1536×1536) is not copied and never changes the 1024 canvas width.
  */
 export const NATIVE_STAGE_WIDTH = 2048;
 export const NATIVE_STAGE_HEIGHT = 1152;
@@ -34,7 +36,6 @@ export interface NativeSpriteLayout {
   offset?: [number, number];
   /** Serialized prefab root anchoredPosition. */
   rootPosition?: [number, number];
-  pivot?: [number, number];
 }
 
 export interface SpriteGeometryInput {
@@ -75,15 +76,17 @@ export function computeSpriteGeometry(input: SpriteGeometryInput): SpriteGeometr
     if (input.nativeLayout) {
       const rawY = input.nativeLayout.rawPosition?.[1] ?? 0;
       // Native normal portraits do not apply orderScale.avgOffset; that is
-      // only used by the communication-box branch. Authored prefab pivots
-      // are semantically required: top-pivot art hangs below its slot point,
-      // center-pivot art is centred on it.
-      const pivotX = input.nativeLayout.pivot?.[0] ?? 0.5;
-      const pivotY = input.nativeLayout.pivot?.[1] ?? 0.5;
-      left = -pivotX * width;
+      // only used by the communication-box branch. The visible image is the
+      // template PicController's own Image on a 1024×1024 RectTransform with
+      // centre pivot (0.5, 0.5). AVGPicController.UpdatePic copies only the
+      // donor prefab root's localScale and writes localPosition on that
+      // controller RectTransform; it never reads the donor prefab's pivot.
+      // So top-pivot and centre-pivot prefabs all centre their artwork on the
+      // slot point (art near the controller centre, not hanging from its top).
+      left = -width / 2;
       const anchorY = containerHeight / 2
         - (NATIVE_MIDDLE_Y + rawY) * unit;
-      top = anchorY - (1 - pivotY) * height;
+      top = anchorY - height / 2;
     }
     return {
       boxWidth: width,

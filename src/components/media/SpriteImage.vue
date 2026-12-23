@@ -4,8 +4,11 @@ import {
 } from 'vue';
 
 import type { SpriteImage } from '../../story/interpreter';
-import { resolvePortraitPrefab } from '../../story/portraitPrefabs';
+import type { CommBoxSlot } from '../../story/communicationBox';
+import { portraitMotionStyle } from '../../story/portraitMotion';
+import { effectivePortraitScale, resolvePortraitPrefab } from '../../story/portraitPrefabs';
 import { computeSpriteGeometry } from '../../story/spriteGeometry';
+import CommBoxArt from './CommBoxArt.vue';
 
 const props = defineProps<{
   sprite: SpriteImage,
@@ -13,20 +16,17 @@ const props = defineProps<{
   container: HTMLDivElement,
   framed?: boolean,
   dimmed?: boolean,
+  commSlot?: CommBoxSlot,
 }>();
 const url = computed(() => `url(${props.sprite.image.src})`);
+const commUnit = ref(0);
+const resolvedCommSlot = computed<CommBoxSlot>(() => props.commSlot ?? 'M');
 
 function computeImageProperties() {
   const { sprite } = props;
   const { naturalWidth, naturalHeight } = sprite.image;
   const prefab = resolvePortraitPrefab(sprite.image.src, sprite.scale);
-  let effectiveScale = sprite.scale > 0 ? sprite.scale : 1;
-  if (prefab) {
-    const localScale = prefab.scriptScale !== undefined
-      ? prefab.scriptScale * prefab.rootScale
-      : prefab.scale;
-    effectiveScale = localScale * (prefab.size / 1024);
-  }
+  const effectiveScale = effectivePortraitScale(sprite.image.src, sprite.scale);
   return computeSpriteGeometry({
     naturalWidth,
     naturalHeight,
@@ -40,7 +40,6 @@ function computeImageProperties() {
         rawPosition: sprite.layoutPosition,
         offset: prefab.offset,
         rootPosition: prefab.position,
-        pivot: prefab.pivot,
       },
     } : {}),
   });
@@ -57,6 +56,13 @@ const top = ref(0);
 const clipPath = ref('');
 
 function updateImageProperties() {
+  commUnit.value = Math.min(
+    props.container.clientWidth / 2048,
+    props.container.clientHeight / 1152,
+  );
+  if (props.framed) {
+    return;
+  }
   const geometry = computeImageProperties();
   boxWidth.value = geometry.boxWidth;
   boxHeight.value = geometry.boxHeight;
@@ -69,14 +75,20 @@ function updateImageProperties() {
   clipPath.value = geometry.clipPath;
 }
 updateImageProperties();
-onMounted(() => window.addEventListener('resize', updateImageProperties));
+onMounted(() => {
+  window.addEventListener('resize', updateImageProperties);
+  updateImageProperties();
+});
 onUnmounted(() => window.removeEventListener('resize', updateImageProperties));
 watch(() => props.framed, updateImageProperties);
 </script>
 
 <template>
-  <div class="sprite" :class="[sprite.effects ?? [], { 'speaker-dimmed': dimmed }]"
-    :style="{ left: `${center}px` }"
+  <CommBoxArt v-if="framed" :sprite="sprite" :unit="commUnit"
+    :comm-slot="resolvedCommSlot" :dimmed="dimmed"
+  />
+  <div v-else class="sprite" :class="[sprite.effects ?? [], { 'speaker-dimmed': dimmed }]"
+    :style="{ left: `${center}px`, ...portraitMotionStyle(center, container.clientWidth) }"
   >
     <div class="sprite-frame"
       :style="{
@@ -102,12 +114,16 @@ watch(() => props.framed, updateImageProperties);
 </template>
 
 <style>
-.sprite.sprite-enter-from, .sprite.sprite-leave-to {
-  opacity: 0;
-  transform: translateX(calc(-50% - 20px));
-}
 .sprite {
-  transition: all 0.2s ease;
+  /* Native SlowInOrDisappear slide is ±79 logical units on the 2048×1152
+   * stage, so its CSS length follows the same min(W/2048, H/1152) scalar as
+   * the stage. Both opacity and transform tween linearly over 0.233333 s. */
+  --sprite-enter-x: min(3.857421875vw, 6.857638888888889vh);
+  --sprite-leave-x: max(-3.857421875vw, -6.857638888888889vh);
+  transition:
+    filter 0.2s ease,
+    opacity var(--reader-portrait-move-duration, 233.333ms) linear,
+    transform var(--reader-portrait-move-duration, 233.333ms) linear;
   transform: translateX(-50%);
   overflow: visible;
   position: absolute;
@@ -171,14 +187,31 @@ watch(() => props.framed, updateImageProperties);
   transition:
     filter var(--reader-portrait-duration, 0.266667s) linear
       var(--reader-portrait-focus-delay, 0.233333s),
-    opacity 0.2s ease,
-    transform 0.2s ease;
+    opacity var(--reader-portrait-move-duration, 233.333ms) linear,
+    transform var(--reader-portrait-move-duration, 233.333ms) linear;
 }
 .sprite.speaker-dimmed:not(.stealth) {
   transition:
     filter var(--reader-portrait-duration, 0.266667s) linear 0s,
-    opacity 0.2s ease,
-    transform 0.2s ease;
+    opacity var(--reader-portrait-move-duration, 233.333ms) linear,
+    transform var(--reader-portrait-move-duration, 233.333ms) linear;
+}
+
+/* Native DoFadePosition: entering slides from ±79 logical units toward the
+ * slot while fading in; leaving slides onward by ±79 while fading out.
+ * Left-slot signs are the reverse of middle/right, supplied inline from
+ * portraitMotionStyle(). State rules live after .stealth so the fade applies
+ * to stealth portraits too. */
+.sprite.sprite-enter-from {
+  opacity: 0;
+  transform: translateX(calc(-50% + var(--sprite-enter-x)));
+}
+.sprite.sprite-leave-to {
+  opacity: 0;
+  transform: translateX(calc(-50% + var(--sprite-leave-x)));
+}
+.sprite.sprite-leave-active {
+  pointer-events: none;
 }
 
 @supports (mask-type: luminance) {

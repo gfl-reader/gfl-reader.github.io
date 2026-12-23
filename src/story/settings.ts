@@ -37,6 +37,8 @@ export interface ViewerSettings {
   animateTextbox: boolean;
   /** Play native portrait focus/mute tween. */
   animatePortraits: boolean;
+  /** Disable all presentation animations for reduced-motion preferences. */
+  reduceMotion: boolean;
   /** Multiplier for presentation animations; 100% is native timing. */
   animationSpeed: number;
 }
@@ -57,6 +59,7 @@ export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   language: 'en',
   animateTextbox: true,
   animatePortraits: true,
+  reduceMotion: false,
   animationSpeed: 100,
 });
 
@@ -93,7 +96,7 @@ function optionalPixel(value: unknown, fallback: number | null, min: number): nu
 export function normalizeSettings(raw: unknown): ViewerSettings {
   const value = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {};
   return {
-    textHeight: optionalPixel(value.textHeight, DEFAULT_SETTINGS.textHeight, 36),
+    textHeight: optionalPixel(value.textHeight, DEFAULT_SETTINGS.textHeight, 24),
     textWidth: optionalPixel(value.textWidth, DEFAULT_SETTINGS.textWidth, 180),
     landscapeLock: typeof value.landscapeLock === 'boolean'
       ? value.landscapeLock : DEFAULT_SETTINGS.landscapeLock,
@@ -105,7 +108,7 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
     textSpeed: finiteNumber(value.textSpeed, DEFAULT_SETTINGS.textSpeed, 50, 500),
     autoDelay: finiteNumber(value.autoDelay, DEFAULT_SETTINGS.autoDelay, 0.2, 4),
     volume: finiteNumber(value.volume, DEFAULT_SETTINGS.volume, 0, 1),
-    textSize: finiteNumber(value.textSize, DEFAULT_SETTINGS.textSize, 80, 180),
+    textSize: finiteNumber(value.textSize, DEFAULT_SETTINGS.textSize, 30, 180),
     lineSpacing: finiteNumber(value.lineSpacing, DEFAULT_SETTINGS.lineSpacing, 1, 2.2),
     readingFont: typeof value.readingFont === 'string'
       ? [...value.readingFont]
@@ -120,6 +123,8 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
       ? value.animateTextbox : DEFAULT_SETTINGS.animateTextbox,
     animatePortraits: typeof value.animatePortraits === 'boolean'
       ? value.animatePortraits : DEFAULT_SETTINGS.animatePortraits,
+    reduceMotion: typeof value.reduceMotion === 'boolean'
+      ? value.reduceMotion : DEFAULT_SETTINGS.reduceMotion,
     animationSpeed: finiteNumber(value.animationSpeed, DEFAULT_SETTINGS.animationSpeed, 25, 300),
   };
 }
@@ -132,22 +137,27 @@ export function applyAppearance() {
   const root = document.documentElement;
   root.style.setProperty('--reader-text-scale', String(settings.textSize / 100));
   root.style.setProperty('--reader-line-height', String(settings.lineSpacing));
+  const speed = settings.animationSpeed > 0 ? 100 / settings.animationSpeed : 0;
+  const motionEnabled = !settings.reduceMotion && speed > 0;
   root.style.setProperty(
     '--reader-animation-scale',
-    String(settings.animationSpeed > 0 ? 100 / settings.animationSpeed : 0),
+    String(motionEnabled ? speed : 0),
   );
-  const speed = settings.animationSpeed > 0 ? 100 / settings.animationSpeed : 0;
   root.style.setProperty(
     '--reader-portrait-duration',
-    settings.animatePortraits ? `${266.667 * speed}ms` : '0ms',
+    motionEnabled && settings.animatePortraits ? `${266.667 * speed}ms` : '0ms',
   );
   root.style.setProperty(
     '--reader-portrait-focus-delay',
-    settings.animatePortraits ? `${233.333 * speed}ms` : '0ms',
+    motionEnabled && settings.animatePortraits ? `${233.333 * speed}ms` : '0ms',
+  );
+  root.style.setProperty(
+    '--reader-portrait-move-duration',
+    motionEnabled && settings.animatePortraits ? `${233.333 * speed}ms` : '0ms',
   );
   root.style.setProperty(
     '--reader-textbox-duration',
-    settings.animateTextbox ? `${333.333 * speed}ms` : '0ms',
+    motionEnabled && settings.animateTextbox ? `${333.333 * speed}ms` : '0ms',
   );
   root.style.setProperty(
     '--reader-font',

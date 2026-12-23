@@ -28,6 +28,7 @@ describe('reader settings normalization', () => {
       language: 'zh',
       animateTextbox: false,
       animatePortraits: false,
+      reduceMotion: true,
       animationSpeed: 175,
       injected: 'ignored',
     });
@@ -47,6 +48,7 @@ describe('reader settings normalization', () => {
       language: 'zh',
       animateTextbox: false,
       animatePortraits: false,
+      reduceMotion: true,
       animationSpeed: 175,
     });
     expect('textboxHidden' in normalized).toBe(false);
@@ -67,7 +69,7 @@ describe('reader settings normalization', () => {
       readingFont: 'Bad"font<>',
     })).toEqual({
       ...DEFAULT_SETTINGS,
-      textHeight: 36,
+      textHeight: 24,
       textWidth: 180,
       textSpeed: 500,
       autoDelay: 0.2,
@@ -80,5 +82,9 @@ describe('reader settings normalization', () => {
       .toMatchObject({ textHeight: null, textWidth: null });
     expect(normalizeSettings({ volume: Number.NaN, textSpeed: Infinity }).volume)
       .toBe(DEFAULT_SETTINGS.volume);
+    expect(normalizeSettings({ reduceMotion: 'yes' }).reduceMotion).toBe(false);
+    expect(normalizeSettings({ reduceMotion: true }).reduceMotion).toBe(true);
+    expect(normalizeSettings({ textSize: 5 }).textSize).toBe(30);
+    expect(normalizeSettings({ textHeight: 8 }).textHeight).toBe(24);
   });
 });

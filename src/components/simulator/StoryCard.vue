@@ -164,47 +164,51 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
 <template>
   <article class="story-card" :class="[`variant-${variant}`, { read }]">
     <div class="card-inner">
-      <img v-if="cover" ref="coverEl" class="card-image"
-        :src="resolveMediaUrl(cover)" :style="coverStyle" loading="lazy" alt="" />
-      <div class="card-shade"></div>
-      <img v-if="art" class="card-art" :src="resolveMediaUrl(art)" :style="artStyle"
-        alt="" loading="lazy" />
-      <img v-if="dollSrc" class="card-doll" :src="resolveMediaUrl(dollSrc)" :style="dollStyle"
-        alt="" />
-      <div class="card-content">
-        <span v-if="badge" class="card-badge">{{ badge }}</span>
-        <h3 class="card-title" :class="{ 'chapter-banner': chapterBanner.number }">
-          <template v-if="chapterBanner.number">
-            <span class="card-chapter-prefix">{{ chapterBanner.prefix }}</span>
-            <span class="card-chapter-number">{{ chapterBanner.number }}</span>
-            <span class="card-chapter-name">{{ chapterBanner.title }}</span>
-          </template>
-          <template v-else>
-            <span v-if="chapterBanner.prefix" class="card-kicker">{{ chapterBanner.prefix }}</span>
-            <span class="card-chapter-name">{{ chapterBanner.title }}</span>
-          </template>
-        </h3>
-        <p v-if="subtitle" class="card-meta">{{ subtitle }}</p>
-      </div>
-      <div class="card-footer">
-        <span class="card-bar">
-          <span :style="{ width: `${percent}%` }"></span>
-        </span>
-        <span class="card-count">{{ readCount }}/{{ total }}</span>
-        <button v-if="showOffline" class="offline-button" :class="offlineStatus"
-          :title="offlineTitle" :aria-label="offlineTitle"
-          @click.stop="emit('toggle-offline')">
-          <cloud-sync-outlined v-if="offlineStatus === 'saving'" class="offline-spin" />
-          <cloud-done-outlined v-else-if="offlineStatus === 'saved'" />
-          <error-outline-outlined v-else-if="offlineStatus === 'error'" />
-          <arrow-downward-outlined v-else />
-        </button>
-        <button v-if="total > 0" class="mark-button"
-          :title="read ? 'Mark as unread' : 'Mark as read'"
-          @click.stop="emit('toggle-read')">
-          <check-circle-filled v-if="read" />
-          <circle-outlined v-else />
-        </button>
+      <div class="card-cover">
+        <img v-if="cover" ref="coverEl" class="card-image"
+          :src="resolveMediaUrl(cover)" :style="coverStyle" loading="lazy" alt="" />
+        <div class="card-shade"></div>
+        <img v-if="art" class="card-art" :src="resolveMediaUrl(art)" :style="artStyle"
+          alt="" loading="lazy" />
+        <img v-if="dollSrc" class="card-doll" :src="resolveMediaUrl(dollSrc)" :style="dollStyle"
+          alt="" />
+        <div class="card-content">
+          <span v-if="badge" class="card-badge">{{ badge }}</span>
+          <h3 class="card-title" :class="{ 'chapter-banner': chapterBanner.number }">
+            <template v-if="chapterBanner.number">
+              <span class="card-chapter-prefix">{{ chapterBanner.prefix }}</span>
+              <span class="card-chapter-number">{{ chapterBanner.number }}</span>
+              <span class="card-chapter-name">{{ chapterBanner.title }}</span>
+            </template>
+            <template v-else>
+              <span v-if="chapterBanner.prefix" class="card-kicker">
+                {{ chapterBanner.prefix }}
+              </span>
+              <span class="card-chapter-name">{{ chapterBanner.title }}</span>
+            </template>
+          </h3>
+          <p v-if="subtitle" class="card-meta">{{ subtitle }}</p>
+        </div>
+        <div class="card-footer">
+          <span class="card-bar">
+            <span :style="{ width: `${percent}%` }"></span>
+          </span>
+          <span class="card-count">{{ readCount }}/{{ total }}</span>
+          <button v-if="showOffline" class="offline-button" :class="offlineStatus"
+            :title="offlineTitle" :aria-label="offlineTitle"
+            @click.stop="emit('toggle-offline')">
+            <cloud-sync-outlined v-if="offlineStatus === 'saving'" class="offline-spin" />
+            <cloud-done-outlined v-else-if="offlineStatus === 'saved'" />
+            <error-outline-outlined v-else-if="offlineStatus === 'error'" />
+            <arrow-downward-outlined v-else />
+          </button>
+          <button v-if="total > 0" class="mark-button"
+            :title="read ? 'Mark as unread' : 'Mark as read'"
+            @click.stop="emit('toggle-read')">
+            <check-circle-filled v-if="read" />
+            <circle-outlined v-else />
+          </button>
+        </div>
       </div>
       <button class="card-hit" :disabled="disabled"
         :aria-label="`Read ${title}`" @click="emit('open')">
@@ -225,7 +229,7 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   top: 50%;
   width: 9px;
   height: 9px;
-  background: #fdb300;
+  background: #ff7a0d;
   transform: translateY(-50%) rotate(45deg);
   z-index: 1;
 }
@@ -235,15 +239,18 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
 .variant-branch::before {
   background: #6fb3e0;
 }
+.variant-skin::before {
+  background: #6fb3e0;
+}
 .card-inner {
+  --card-cut: 24px;
+  --card-outline: rgba(255, 255, 255, 0.4);
   position: relative;
   box-sizing: border-box;
-  min-height: 148px;
   border: 0;
   background: #202530;
   overflow: hidden;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 4.3% 100%, 0 calc(100% - 12px));
-  box-shadow: inset 0 0 0 1px #d8b466a6;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--card-cut) 100%, 0 calc(100% - var(--card-cut)));
   transition: filter 0.15s;
 }
 .card-inner:hover {
@@ -251,12 +258,48 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
 }
 .card-inner::before {
   content: "";
-  position: absolute;
-  z-index: 4;
-  inset: 0 0 auto;
-  height: 9px;
+  display: block;
+  box-sizing: border-box;
+  height: 10px;
   background: linear-gradient(90deg, #f2580a, #ff7a0d 55%, #f46a0c);
-  border-bottom: 1px solid #c7aa70b3;
+  pointer-events: none;
+}
+.variant-side .card-inner::before,
+.variant-skin .card-inner::before,
+.variant-branch .card-inner::before {
+  background: #6fb3e0;
+}
+.card-cover {
+  position: relative;
+  /* Matches the pre-strip card's cover box: 118px content + 1em/2.6em padding. */
+  min-height: calc(118px + 3.6em);
+}
+.card-cover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  background: var(--card-outline);
+  /*
+   * U-shaped 2px frame around the cover: left, bottom, right, and the
+   * bottom-left diagonal cut. The top edge is deliberately omitted so the
+   * colored strip above acts as the top border.
+   */
+  clip-path: polygon(
+    0 0,
+    2px 0,
+    2px calc(100% - var(--card-cut) - 0.83px),
+    calc(var(--card-cut) + 0.83px) calc(100% - 2px),
+    calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) 0,
+    100% 0,
+    100% 100%,
+    var(--card-cut) 100%,
+    0 calc(100% - var(--card-cut))
+  );
   pointer-events: none;
 }
 .variant-branch {
@@ -280,7 +323,6 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   z-index: 0;
 }
 .variant-branch .card-inner {
-  border-left: 4px solid #6fb3e0;
   background: linear-gradient(120deg, #101820 0%, #0f131a 55%, #121216 100%);
 }
 .read .card-inner {
@@ -297,19 +339,24 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
 .card-shade {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(90deg, #1b2029f5 0%, #202632f2 48%, #29303df0 100%),
-    linear-gradient(0deg, #11151dcc, #11151d22);
+  z-index: 1;
+  background: linear-gradient(90deg,
+    #0b0b0dae 0%,
+    #0b0b0d6b 26%,
+    #0b0b0d29 48%,
+    transparent 68%);
+  pointer-events: none;
 }
 .card-content {
   position: relative;
   z-index: 2;
   box-sizing: border-box;
-  min-height: 148px;
+  min-height: calc(118px + 3.6em);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   padding: 33px 18px 38px 20px;
+  text-shadow: 0 1px 3px #000d, 0 0 8px #0008;
   pointer-events: none;
 }
 .card-doll {
@@ -336,9 +383,9 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   right: 10px;
   margin: 0;
   padding: 0.1em 0.48em;
-  border: 1px solid #fdb300aa;
+  border: 1px solid #ff7a0daa;
   border-radius: 0;
-  color: #fdb300;
+  color: #ff7a0d;
   font-size: 0.62em;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -352,16 +399,11 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   /* cqw units used by .card-art are relative to this card's width. */
   container-type: inline-size;
 }
-.variant-skin .card-shade {
-  z-index: 1;
-  background: linear-gradient(90deg, #0b0b0df5 0%, #0b0b0dd9 38%, #0b0b0d12 100%);
-}
 .card-art {
   position: absolute;
   right: 3%;
   top: -12%;
-  /* Keep the featured Doll above the left-to-right shade so it renders at
-     full brightness, matching the Neural Upgrade sprite layer. */
+  /* Keep the featured Doll above the card background at full brightness. */
   z-index: 1;
   height: 124%;
   width: auto;
@@ -437,7 +479,7 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   align-items: center;
   gap: 0.7em;
   padding: 0.35em 0.8em 0.42em 1.25em;
-  background: linear-gradient(0deg, #111722a8, transparent);
+  text-shadow: 0 1px 3px #000d, 0 0 6px #000a;
 }
 .card-bar {
   flex: 1;
@@ -448,9 +490,11 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
 .card-bar > span {
   display: block;
   height: 100%;
-  background: #fdb300;
+  background: #ff7a0d;
 }
-.variant-side .card-bar > span {
+.variant-side .card-bar > span,
+.variant-skin .card-bar > span,
+.variant-branch .card-bar > span {
   background: #6fb3e0;
 }
 .card-count {
@@ -486,7 +530,7 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   border: 1px solid #ffffff33;
   border-radius: 50%;
   background: #0b0b0daa;
-  color: #fdb300;
+  color: #ff7a0d;
   cursor: pointer;
 }
 .offline-button svg {
@@ -495,7 +539,7 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
 }
 .offline-button:hover {
   color: #ffd166;
-  border-color: #fdb300;
+  border-color: #ff7a0d;
 }
 .offline-button.saved {
   color: #63e2b7;
@@ -510,8 +554,8 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   to { transform: rotate(360deg); }
 }
 .mark-button:hover {
-  border-color: #fdb300;
-  color: #fdb300;
+  border-color: #ff7a0d;
+  color: #ff7a0d;
 }
 .mark-button svg {
   width: 1em;
@@ -530,7 +574,7 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
 }
 
 @media (max-width: 700px) {
-  .card-inner {
+  .card-cover {
     min-height: 92px;
   }
   .card-content {
@@ -550,7 +594,7 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   .card-footer {
     padding: 0.3em 0.7em;
   }
-  .variant-side .card-inner {
+  .variant-side .card-cover {
     min-height: 82px;
   }
 }

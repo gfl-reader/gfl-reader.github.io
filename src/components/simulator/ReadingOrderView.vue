@@ -784,14 +784,14 @@ function resume() {
 .reading-library {
   background: none;
   color: #e8e8ea;
-  border: 1px solid #fdb300c0;
+  border: 1px solid #ff7a0dc0;
   padding: 0.45em 0.8em;
   font-size: 0.85em;
   cursor: pointer;
   white-space: nowrap;
 }
 .reading-library:hover {
-  background: #fdb30022;
+  background: #ff7a0d22;
 }
 .topbar-actions {
   display: flex;
@@ -841,19 +841,19 @@ function resume() {
   cursor: pointer;
 }
 .collection-back:hover {
-  border-color: #fdb300aa;
-  color: #fdb300;
+  border-color: #ff7a0daa;
+  color: #ff7a0d;
 }
 .home-data-button:hover {
-  border-color: #fdb300aa;
-  color: #fdb300;
+  border-color: #ff7a0daa;
+  color: #ff7a0d;
 }
 .home-file {
   display: none;
 }
 .home-data-message {
   font-size: 0.72em;
-  color: #fdb300;
+  color: #ff7a0d;
 }
 .language-toggle {
   display: inline-flex;
@@ -868,7 +868,7 @@ function resume() {
   cursor: pointer;
 }
 .language-toggle button.active {
-  background: #fdb300;
+  background: #ff7a0d;
   color: #111;
 }
 .topbar-tabs {
@@ -898,8 +898,8 @@ function resume() {
   color: #fff;
 }
 .tab.active {
-  color: #fdb300;
-  border-bottom-color: #fdb300;
+  color: #ff7a0d;
+  border-bottom-color: #ff7a0d;
 }
 .reading-body {
   display: flex;
@@ -934,7 +934,7 @@ function resume() {
 .nav-item:hover {
   color: #fff;
   background: #ffffff08;
-  border-left-color: #fdb300;
+  border-left-color: #ff7a0d;
 }
 .reading-main {
   flex: 1;
@@ -947,8 +947,8 @@ function resume() {
   gap: 1em;
   padding: 1em 1.2em;
   margin-bottom: 2em;
-  border: 1px solid #fdb30080;
-  background: linear-gradient(90deg, #fdb30012, transparent 60%);
+  border: 1px solid #ff7a0d80;
+  background: linear-gradient(90deg, #ff7a0d12, transparent 60%);
   scroll-margin-top: 118px;
 }
 .install-banner {
@@ -1008,7 +1008,7 @@ function resume() {
   font-size: 0.75em;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #fdb300;
+  color: #ff7a0d;
 }
 .resume-text {
   margin: 0;
@@ -1021,7 +1021,7 @@ function resume() {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
-  background: #fdb300;
+  background: #ff7a0d;
   color: #111;
   border: none;
   padding: 0.55em 1em;
@@ -1062,7 +1062,7 @@ function resume() {
   gap: 0.65rem;
   padding: 0.42rem 0.5rem 0.42rem 1rem;
   border-radius: 0;
-  border: 1px solid #fdb300b8;
+  border: 1px solid #ff7a0db8;
   background: linear-gradient(135deg, #17140def, #0b0b0df2);
   color: #f4f4f5;
   font-family: 'Noto Sans SC', sans-serif;
@@ -1074,7 +1074,7 @@ function resume() {
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 .next-unread-fab:hover {
-  border-color: #fdb300;
+  border-color: #ff7a0d;
   transform: translateY(-2px);
 }
 .next-unread-arrow {
@@ -1084,7 +1084,7 @@ function resume() {
   width: 1.85rem;
   height: 1.85rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ffd166, #fdb300);
+  background: #ffad25;
   color: #0b0b0d;
   font-size: 1rem;
   line-height: 1;
@@ -1114,7 +1114,7 @@ function resume() {
   align-items: center;
   margin: 1em 0 1.1em 2.1em;
   padding: 0.8em;
-  border: 1px solid #fdb30055;
+  border: 1px solid #ff7a0d55;
   background: linear-gradient(100deg, #17130b, #121216 70%);
 }
 .manga-info {
@@ -1130,7 +1130,7 @@ function resume() {
   border: 1px solid #ffffff22;
 }
 .manga-kicker {
-  color: #fdb300;
+  color: #ff7a0d;
   font-size: 0.66em;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1155,8 +1155,8 @@ function resume() {
 .manga-link,
 .manga-read-button {
   display: inline-block;
-  color: #fdb300;
-  border: 1px solid #fdb300aa;
+  color: #ff7a0d;
+  border: 1px solid #ff7a0daa;
   padding: 0.3em 0.75em;
   background: transparent;
   font-family: inherit;
@@ -1168,7 +1168,7 @@ function resume() {
 }
 .manga-link:hover,
 .manga-read-button:hover {
-  background: #fdb30022;
+  background: #ff7a0d22;
 }
 .next-game-art {
   width: 148px;
@@ -1190,7 +1190,7 @@ function resume() {
   border-top: 1px solid #ffffff22;
 }
 .reading-next-kicker {
-  color: #fdb300;
+  color: #ff7a0d;
   font-size: 0.7em;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1207,14 +1207,14 @@ function resume() {
 }
 .reading-next-game a {
   flex: none;
-  color: #fdb300;
-  border: 1px solid #fdb300c0;
+  color: #ff7a0d;
+  border: 1px solid #ff7a0dc0;
   padding: 0.5em 0.9em;
   text-decoration: none;
   white-space: nowrap;
 }
 .reading-next-game a:hover {
-  background: #fdb30022;
+  background: #ff7a0d22;
 }
 .reading-about {
   margin-top: 2.5em;
@@ -1265,7 +1265,7 @@ function resume() {
 }
 .saga-kicker {
   display: block;
-  color: #fdb300;
+  color: #ff7a0d;
   font-size: 0.7em;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1296,7 +1296,7 @@ function resume() {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: #fdb300;
+  background: #ff7a0d;
   opacity: 0.75;
 }
 .side-timeline::before {

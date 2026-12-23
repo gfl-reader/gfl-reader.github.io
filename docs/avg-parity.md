@@ -2,57 +2,71 @@
 
 Research artifacts from the installed Steam client live under `.scratch/avg-*`
 (ignored; not runtime assets). Runtime recreations use CSS/SVG/code and the
-reader's existing mirrored sprite files.
+reader's existing mirrored sprite files. Public repo pin stays
+`2c5c602b5946deeeb98b020c7924ac319533cebbf9ed0c5b29831dd00c764b55`.
 
-## Implemented in the reader
+## Implemented and live-verified
 
-- Native portrait sizing from all 911 DialoguePicHolder prefabs:
-  `src/data/portrait-prefabs.json`, resolved by mirrored image path. Uses root
-  or sparse picture-name orderScale; scripted Scale multiplies root default.
-- Native stage geometry: 2048×1152 logical canvas scaled by
-  `min(W/2048, H/1152)`; slots L x=-271, R x=371, M x=0, vertical base -320
-  logical units, with authored prefab pivot (center or top) applied. Script Position offsets are
-  restored in `src/data/sprite-position-overrides.json` (Taunt Fairy 0,250).
-- Native mute: RGB×0.4 neutral multiply, linear 266.667ms; refocus adds
-  233.333ms delay. Not grayscale. Configurable via settings
-  `animatePortraits` / `animationSpeed`.
-- Top toolbar: native 58×58 LOG/AUTO geometry, dark translucent fill, gray
-  outline, condensed uppercase bottom-right labels, recreated SVG icons.
-  Additional reader controls remain after the native pair.
-- Timeline button: native SKIP-style chamfered translucent treatment, retaining
-  Timeline icon, label and position.
-- Dialogue panel: responsive 120vmin wide, native notch polygon, translucent
-  dark fill with additive 6.2px dot grid, translucent #ffb200 accent, native
-  name/body sizes and 32px body leading, diagonal outline, recreated meter.
-  Remains draggable/resizable through existing controls.
-- Home reading-order cards: native-style cut lower-left corner, orange top
-  strip, dark artwork scrim, condensed flow `CH.` + large light chapter number
-  + heavy uppercase title; non-chapter cards share treatment.
-- Animation configuration: `animateTextbox`, `animatePortraits`,
-  `animationSpeed` (25–300%) exist in settings and CSS variables.
+- Native portrait sizing from all 911 DialoguePicHolder prefabs
+  (`src/data/portrait-prefabs.json`), resolved by mirrored image path; orderScale
+  and scripted Scale multiply the 1024 controller scale. Vertical placement is
+  always stage-centered (donor pivot is not applied). Portrait enter/exit slides
+  ±79 logical units while fading over 233.333ms linear (`portraitMotion.ts`).
+- Native stage units are `min(W/2048,H/1152)`. Slots L x=-271, R x=371, M x=0,
+  vertical base -320 units plus authored script Position; muted non-speakers use
+  neutral multiply brightness .4 with native linear timings.
+- Dialogue panel: transparent clipped `dialog-bg` fill rgba(16,12,13,.702) with
+  additive dot grid; text paints above it at opacity 1. One continuous SVG
+  mitered outline (3px measured at2560) replaces the earlier fading even-odd
+  ring. Yellow accent starts at the bevel end and spans to the right edge.
+  Responsive resizable textbox (horizontal pill + whole header drag), fit-to-box
+  font scaling 30–180 size, line spacing 24–400, global hidden scrollbar.
+- Dialogue hide/reveal WAAPI transition tables (`dialogTransition.ts`) driven by
+  settings `animateTextbox`, `animatePortraits`, `reduceMotion`,
+  `animationSpeed` 25–300%. Cross-fade timing verified live; the typewriter still
+  starts at reveal rather than the native later content start.
+- Top toolbar: smaller squares with fixed translucent fill, frost blur, no
+  gradients, lighter condensed lower labels; timeline chamfer button retained.
+  Home/reading-order cards and library rows restyled; next-chapter arrow is a
+  solid color (no gradient).
+- Communication boxes (`communicationBox.ts`, `CommBoxArt.vue`): fixed 587-unit
+  9-slice vector frame/tile SVG (no runtime native PNG), mask-clipped portrait
+  sized from native prefab scales, centered grow 273→825 on 30Hz samples,
+  slide -79 units over233ms, collapse/fade hide; WebGL portrait scan stripe and
+  RGB/line glitch burst on appearance with CSS fallback. Live verified centered
+  geometry, show/hide animation and settled reference-size art. Shader math is a
+  property-faithful reconstruction, not pixel-certified; type24 vibrate and
+  reminiscence tint modes remain unimplemented.
+- Prologue CG effects: exact script cue tags injected onto mirrored physical
+  lines (`PROLOGUE_EFFECT_CUES`) drive Spark start (line20, 1.7s delay), stop
+  (40), Scratch start on storycg5 (42), stop+new Spark (54), stop (66).
+  `CgDirtyEffect.vue` renders procedural film-scratch plates and Spark embers;
+  live verified active canvases on lines20/42. CG5 sweeps left→right with CSS
+  object-position over a 12s editorial duration because installed raw data has
+  no authored pan parameters for this newer mirrored revision. Border art is a
+  procedural canvas; ember shape/scale and exact shader output are approximate.
+- Native `<bg_move>`: 116 native-applied occurrences (one narrator-prefix tag is
+  inert per native parser) injected into mirrored lines; rAF interpolation of
+  pivot/sizeDelta with native linear timing and reduced-motion/speed handling.
+  Live verified first move of -72-a-22. Resume mid-move does not yet restore
+  motion state.
+- Progress: jumping forward on a timeline marks prior timeline entries/parts
+  read; Home from the final timeline bit marks the current bit read. Both live
+  verified.
 
-## Recovered but not yet fully ported
+## Recovered / still missing
 
-- Native transition clips decoded (`avg-reverse` report): DialogueBoxIn /
-  Disappear cubic height/position/alpha and Word reveal; portrait enter/exit
-  slide ±79 logical units + alpha over 233ms linear; auto PicShake 8-frame
-  OutQuad sequence; background movement/shake and masks.
-- Chapter-specific effects: 103 FG prefabs, 117 ParticleSystems, 60 Animators;
-  88 common_effect codes referenced by mirrored stories, 87 mapped to shipped
-  prefabs. Data in `.scratch/avg-reverse/` and `.scratch/avg-ui-assets/`.
-- Comm-box/glitch inset, reminiscence color grading, white/red flashes, eye
-  open/blink, all remaining script effect tags, full portrait enter/exit and
-  dialogue squash/fade transitions.
-- Native bitmap fonts/material exactness; current recreation is measured
-  responsive CSS, not pixel-certified across a full chapter yet.
-- Decoded native `DialogueBorder 1` texture/9-slice/metrics and exact
-  DialogueBoxIn/Disappear curves are in `.scratch/avg-ui/SPEC.md` and
-  `.scratch/avg-reverse/`. The CSS now uses native translucent body/tint
-  values and measured typography, but the DialogueBorder artwork must still
-  be faithfully recreated as SVG/CSS and the transition curves wired.
-- Space/hold-to-skip currently advances/skips typewriter; bypassing every slow
-  presentation transition still needs wiring to the new settings.
+- Native `AVGCommunicationBox` full shader bytecode effects, type24 vibrate and
+  reminiscence color mode, and exact vectorized frame/pattern pixel identity.
+- Exact native `<边框>2` frame/dirty border artwork for CG5 and `<平移>` authored
+  pan parameters for the newer mirror revision; the earlier invented black
+  border was removed. Scratch marks and Spark remain active, with Spark sizes
+  and coverage only approximate and awaiting visual acceptance.
+- Prologue post-"…!" zoom-in ("running imitation"), next-background shake, and
+  missing scripted SFX tags; other chapters' 88 common_effect codes, PicShake,
+  open-eye/blink, flashes, masks and remaining particle systems.
+- Typewriter content-start offset, Space hold-to-bypass every transition,
+  exact bitmap font/material parity, and full-chapter screenshot certification.
 
-Default-settings screenshots are **not yet certified pixel-identical**.
-The goal remains open until a complete chapter traversal matches native frames
-and this ledger records every recovered effect as implemented and tested.
+Default-settings screenshots are **not certified pixel-identical**. The goal
+remains open until exhaustive chapter playback matches native frames.

@@ -1,0 +1,477 @@
+<script setup lang="ts">
+/**
+ * Procedural recreation of the native prologue CG effects:
+ * - Scratch (`<刮花>`): five white film-dust plates, additive, switching every
+ *   0.04s with a random non-repeating plate and random horizontal/vertical flip;
+ * - Spark (`<火花>`): native `火花粒子` additive stretch-billboard embers
+ *   emitted from the lower-left of the 2048x1152 stage.
+ *
+ * No extracted native PNG is loaded: scratch marks are vector strokes built
+ * from `scratchMark` descriptors and embers are drawn from a runtime canvas
+ * gradient. The component is standalone, transparent, and never intercepts
+ * pointer events, so it can sit above `.background-image` and below sprites
+ * and dialogue UI.
+ */
+import {
+  computed, onBeforeUnmount, onMounted, ref, watch,
+} from 'vue';
+
+import {
+  CG_STAGE_HEIGHT,
+  CG_STAGE_WIDTH,
+  SCRATCH_IMAGE_ALPHA,
+  SCRATCH_INTERVAL_SECONDS,
+  SCRATCH_PLATES,
+  SCRATCH_PLATE_HEIGHT,
+  SCRATCH_PLATE_WIDTH,
+  SPARK_STATIC_AGE_SECONDS,
+  nextScratchFrame,
+  sparkParticlesAt,
+  type ScratchFrame,
+  type ScratchMark,
+} from '../../story/cgEffects';
+
+const props = withDefaults(defineProps<{
+  /** Play the native Scratch film-dust overlay. */
+  scratch?: boolean;
+  /** Play the native Spark ember particle system. */
+  spark?: boolean;
+  /** Delay before a newly started Spark begins, in seconds (`<火花>1.7` = 1.7). */
+  sparkDelay?: number;
+  /** Change this key while `spark` stays true to restart the delayed start. */
+  sparkKey?: string | number;
+  /** Master toggle for both effects. */
+  enabled?: boolean;
+  /** Accessibility: render a single deterministic still, no timers or rAF. */
+  reduceMotion?: boolean;
+  /** 1 = native speed, 0 (or less) = static still, larger = faster. */
+  speed?: number;
+  /** Deterministic emitter/static frame seed. */
+  seed?: number;
+  /** Map the native 2048x1152 stage to the overlay box. */
+  stageFit?: 'cover' | 'contain';
+}>(), {
+  scratch: false,
+  spark: false,
+  sparkDelay: 0,
+  sparkKey: 0,
+  enabled: true,
+  reduceMotion: false,
+  speed: 1,
+  seed: 1,
+  stageFit: 'cover',
+});
+
+const root = ref<HTMLDivElement | null>(null);
+const scratchCanvas = ref<HTMLCanvasElement | null>(null);
+const sparkCanvas = ref<HTMLCanvasElement | null>(null);
+
+const scratchVisible = computed(() => props.enabled && props.scratch);
+const sparkVisible = computed(() => props.enabled && props.spark);
+const staticMode = computed(() => props.reduceMotion || props.speed <= 0);
+const activeSpeed = computed(() => Math.max(0.01, props.speed));
+
+/** Native 128x128 particle quad aspects; drawn only inside this component. */
+const SCRATCH_PLATE_SCALE = 2;
+// Stretch-billboard flame streaks: keep their long diagonal reach legible at
+// every viewport scale and across the full visible background.
+const SPARK_LENGTH_SCALE = 2.5;
+const SPARK_HEIGHT_SCALE = 1.55;
+const SPARK_ALPHA_SCALE = 1;
+const MAX_DEVICE_PIXEL_RATIO = 2;
+
+const scratchPlateCache: HTMLCanvasElement[] = [];
+let scratchTimer: number | undefined;
+let lastScratchFrame: ScratchFrame | null = null;
+let sparkSprite: HTMLCanvasElement | null = null;
+let sparkFrameRequest = 0;
+let sparkDelayTimer: number | undefined;
+let sparkStartTime = 0;
+let resizeObserver: ResizeObserver | undefined;
+let resizeListener: (() => void) | undefined;
+
+function devicePixelRatio(): number {
+  if (typeof window === 'undefined') {
+    return 1;
+  }
+  return Math.min(MAX_DEVICE_PIXEL_RATIO, Math.max(1, window.devicePixelRatio || 1));
+}
+
+function fitCanvas(canvas: HTMLCanvasElement): {
+  width: number; height: number; dpr: number;
+} | null {
+  const host = root.value;
+  if (!host) {
+    return null;
+  }
+  const rect = host.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) {
+    return null;
+  }
+  const dpr = devicePixelRatio();
+  const width = Math.max(1, Math.round(rect.width * dpr));
+  const height = Math.max(1, Math.round(rect.height * dpr));
+  const element = canvas;
+  if (element.width !== width || element.height !== height) {
+    element.width = width;
+    element.height = height;
+  }
+  return { width: rect.width, height: rect.height, dpr };
+}
+
+function strokeMark(ctx: CanvasRenderingContext2D, mark: ScratchMark): void {
+  const [x, y, length, width, angle, opacity] = mark;
+  ctx.save();
+  ctx.translate(x * SCRATCH_PLATE_SCALE, y * SCRATCH_PLATE_SCALE);
+  ctx.rotate((angle * Math.PI) / 180);
+  ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+  ctx.lineWidth = width * SCRATCH_PLATE_SCALE;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo((-length * SCRATCH_PLATE_SCALE) / 2, 0);
+  ctx.lineTo((length * SCRATCH_PLATE_SCALE) / 2, 0);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function scratchPlate(index: number): HTMLCanvasElement {
+  const cached = scratchPlateCache[index];
+  if (cached) {
+    return cached;
+  }
+  const plate = document.createElement('canvas');
+  plate.width = SCRATCH_PLATE_WIDTH * SCRATCH_PLATE_SCALE;
+  plate.height = SCRATCH_PLATE_HEIGHT * SCRATCH_PLATE_SCALE;
+  const ctx = plate.getContext('2d');
+  if (ctx) {
+    // The native Add shader sums overlapping white coverages.
+    ctx.globalCompositeOperation = 'lighter';
+    SCRATCH_PLATES[index].forEach((mark) => strokeMark(ctx, mark));
+  }
+  scratchPlateCache[index] = plate;
+  return plate;
+}
+
+function clearCanvas(canvas: HTMLCanvasElement | null): void {
+  if (!canvas) {
+    return;
+  }
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+function drawScratchFrame(frame: ScratchFrame): void {
+  const canvas = scratchCanvas.value;
+  const fitted = canvas ? fitCanvas(canvas) : null;
+  const ctx = canvas?.getContext('2d');
+  if (!canvas || !ctx || !fitted) {
+    return;
+  }
+  const plate = scratchPlate(frame.plate);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = 1;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.save();
+  // Scale the 512x286 plate over the whole stage (native Image is Simple with
+  // preserveAspect off), optionally flipped on either axis by ChangeSprite.
+  ctx.translate(frame.flipX ? canvas.width : 0, frame.flipY ? canvas.height : 0);
+  ctx.scale(
+    (frame.flipX ? -1 : 1) * (canvas.width / plate.width),
+    (frame.flipY ? -1 : 1) * (canvas.height / plate.height),
+  );
+  ctx.globalAlpha = SCRATCH_IMAGE_ALPHA;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(plate, 0, 0);
+  ctx.restore();
+}
+
+function seededRandom(seed: number): () => number {
+  let index = 0;
+  return () => {
+    index += 1;
+    const value = Math.sin(seed * 12.9898 + index * 78.233 + 37.719) * 43758.5453123;
+    return value - Math.floor(value);
+  };
+}
+
+function stopScratchTimer(): void {
+  if (scratchTimer !== undefined) {
+    window.clearInterval(scratchTimer);
+    scratchTimer = undefined;
+  }
+}
+
+function startScratch(): void {
+  stopScratchTimer();
+  if (!scratchVisible.value) {
+    clearCanvas(scratchCanvas.value);
+    return;
+  }
+  const random = staticMode.value ? seededRandom(props.seed) : Math.random;
+  const paintNext = () => {
+    const frame = nextScratchFrame(lastScratchFrame?.plate ?? -1, random);
+    lastScratchFrame = frame;
+    drawScratchFrame(frame);
+  };
+  paintNext();
+  if (!staticMode.value) {
+    const interval = Math.max(16, (SCRATCH_INTERVAL_SECONDS * 1000) / activeSpeed.value);
+    scratchTimer = window.setInterval(paintNext, interval);
+  }
+}
+
+/** Runtime-generated stand-in for texture 2045 `jiaopianhuohua 1`. */
+function buildSparkSprite(): HTMLCanvasElement {
+  const sprite = document.createElement('canvas');
+  sprite.width = 128;
+  sprite.height = 128;
+  const ctx = sprite.getContext('2d');
+  if (!ctx) {
+    return sprite;
+  }
+  // Outer orange/red bloom.
+  let gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 47);
+  gradient.addColorStop(0, 'rgba(255, 118, 18, 0.38)');
+  gradient.addColorStop(0.36, 'rgba(230, 70, 10, 0.22)');
+  gradient.addColorStop(0.72, 'rgba(150, 25, 0, 0.08)');
+  gradient.addColorStop(1, 'rgba(80, 10, 0, 0)');
+  ctx.fillStyle = gradient;
+  ctx.beginPath();
+  ctx.arc(64, 64, 47, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Soft warm horizontal streak.
+  ctx.save();
+  ctx.translate(64, 64);
+  ctx.scale(1, 0.34);
+  gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 38);
+  gradient.addColorStop(0, 'rgba(255, 188, 54, 0.58)');
+  gradient.addColorStop(0.55, 'rgba(255, 112, 18, 0.34)');
+  gradient.addColorStop(1, 'rgba(200, 48, 0, 0)');
+  ctx.fillStyle = gradient;
+  ctx.beginPath();
+  ctx.arc(0, 0, 38, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  // Bright yellow core, matching texture RGB peak (255, 220, 38) and the
+  // native stretched ~3:1 core before the renderer's length stretch.
+  ctx.save();
+  ctx.translate(64, 64);
+  ctx.scale(1, 0.19);
+  gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 28);
+  gradient.addColorStop(0, 'rgba(255, 250, 196, 1)');
+  gradient.addColorStop(0.5, 'rgba(255, 224, 66, 0.96)');
+  gradient.addColorStop(0.82, 'rgba(255, 166, 26, 0.55)');
+  gradient.addColorStop(1, 'rgba(255, 116, 8, 0)');
+  ctx.fillStyle = gradient;
+  ctx.beginPath();
+  ctx.arc(0, 0, 28, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  return sprite;
+}
+
+function drawSparkFrame(ageSeconds: number): void {
+  const canvas = sparkCanvas.value;
+  const fitted = canvas ? fitCanvas(canvas) : null;
+  const ctx = canvas?.getContext('2d');
+  if (!canvas || !ctx || !fitted) {
+    return;
+  }
+  if (!sparkSprite) {
+    sparkSprite = buildSparkSprite();
+  }
+  const sprite = sparkSprite;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const stageScale = props.stageFit === 'contain'
+    ? Math.min(fitted.width / CG_STAGE_WIDTH, fitted.height / CG_STAGE_HEIGHT)
+    : Math.max(fitted.width / CG_STAGE_WIDTH, fitted.height / CG_STAGE_HEIGHT);
+  const offsetX = (fitted.width - CG_STAGE_WIDTH * stageScale) / 2;
+  const offsetY = (fitted.height - CG_STAGE_HEIGHT * stageScale) / 2;
+  const particles = staticMode.value
+    ? sparkParticlesAt(SPARK_STATIC_AGE_SECONDS, props.seed)
+    : sparkParticlesAt(ageSeconds, props.seed);
+
+  ctx.save();
+  ctx.setTransform(fitted.dpr, 0, 0, fitted.dpr, 0, 0);
+  ctx.globalCompositeOperation = 'lighter';
+  particles.forEach((particle) => {
+    if (particle.alpha > 0.004) {
+      const x = offsetX + particle.x * stageScale;
+      const y = offsetY + particle.y * stageScale;
+      const size = particle.size * stageScale;
+      const drawWidth = size * SPARK_LENGTH_SCALE;
+      const drawHeight = size * SPARK_HEIGHT_SCALE;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.atan2(particle.directionY, particle.directionX));
+      ctx.globalAlpha = Math.min(1, particle.alpha * SPARK_ALPHA_SCALE);
+      ctx.drawImage(sprite, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
+      ctx.restore();
+    }
+  });
+  ctx.restore();
+}
+
+function stopSparkTimer(): void {
+  if (sparkDelayTimer !== undefined) {
+    window.clearTimeout(sparkDelayTimer);
+    sparkDelayTimer = undefined;
+  }
+  if (sparkFrameRequest) {
+    window.cancelAnimationFrame(sparkFrameRequest);
+    sparkFrameRequest = 0;
+  }
+  sparkStartTime = 0;
+}
+
+function animateSpark(now: number): void {
+  if (!sparkVisible.value || staticMode.value) {
+    sparkFrameRequest = 0;
+    return;
+  }
+  const age = ((now - sparkStartTime) / 1000) * activeSpeed.value;
+  drawSparkFrame(Math.max(0, age));
+  sparkFrameRequest = window.requestAnimationFrame(animateSpark);
+}
+
+function startSpark(): void {
+  stopSparkTimer();
+  if (!sparkVisible.value) {
+    clearCanvas(sparkCanvas.value);
+    return;
+  }
+  if (staticMode.value) {
+    drawSparkFrame(0);
+    return;
+  }
+  const delayMs = (Math.max(0, props.sparkDelay) / activeSpeed.value) * 1000;
+  const begin = () => {
+    sparkDelayTimer = undefined;
+    if (!sparkVisible.value || staticMode.value) {
+      return;
+    }
+    sparkStartTime = performance.now();
+    drawSparkFrame(0);
+    sparkFrameRequest = window.requestAnimationFrame(animateSpark);
+  };
+  if (delayMs > 0) {
+    clearCanvas(sparkCanvas.value);
+    sparkDelayTimer = window.setTimeout(begin, delayMs);
+  } else {
+    begin();
+  }
+}
+
+function handleResize(): void {
+  if (scratchVisible.value && lastScratchFrame) {
+    drawScratchFrame(lastScratchFrame);
+  }
+  if (sparkVisible.value) {
+    if (staticMode.value) {
+      drawSparkFrame(0);
+    } else if (sparkStartTime > 0) {
+      drawSparkFrame(
+        Math.max(0, ((performance.now() - sparkStartTime) / 1000) * activeSpeed.value),
+      );
+    }
+  }
+}
+
+watch(
+  [scratchVisible, staticMode, activeSpeed, () => props.seed],
+  () => startScratch(),
+);
+watch(
+  [
+    sparkVisible,
+    staticMode,
+    activeSpeed,
+    () => props.sparkDelay,
+    () => props.sparkKey,
+    () => props.seed,
+    () => props.stageFit,
+  ],
+  () => startSpark(),
+);
+
+onMounted(() => {
+  if (typeof ResizeObserver !== 'undefined') {
+    resizeObserver = new ResizeObserver(handleResize);
+    if (root.value) {
+      resizeObserver.observe(root.value);
+    }
+  } else {
+    resizeListener = handleResize;
+    window.addEventListener('resize', resizeListener);
+  }
+  startScratch();
+  startSpark();
+});
+
+onBeforeUnmount(() => {
+  stopScratchTimer();
+  stopSparkTimer();
+  resizeObserver?.disconnect();
+  resizeObserver = undefined;
+  if (resizeListener) {
+    window.removeEventListener('resize', resizeListener);
+    resizeListener = undefined;
+  }
+});
+</script>
+
+<template>
+  <div
+    ref="root"
+    class="cg-dirty-effect"
+    :class="{ 'is-scratch-on': scratchVisible, 'is-spark-on': sparkVisible }"
+    aria-hidden="true"
+  >
+    <canvas v-show="scratchVisible" ref="scratchCanvas" class="cg-dirty-effect__scratch"></canvas>
+    <canvas v-show="sparkVisible" ref="sparkCanvas" class="cg-dirty-effect__spark"></canvas>
+  </div>
+</template>
+
+<style scoped>
+.cg-dirty-effect {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cg-dirty-effect__scratch,
+.cg-dirty-effect__spark {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* Native materials are both additive (SrcAlpha, One). Screen blending the
+   * transparent canvases reproduces that brightening without darkening the CG;
+   * plus-lighter is the exact premultiplied additive compositing where
+   * supported and gracefully falls back to screen. */
+  mix-blend-mode: screen;
+  mix-blend-mode: plus-lighter;
+}
+
+.cg-dirty-effect__scratch {
+  z-index: 0;
+}
+
+.cg-dirty-effect__spark {
+  z-index: 1;
+}
+</style>

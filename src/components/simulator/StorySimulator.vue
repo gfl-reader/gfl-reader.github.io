@@ -23,6 +23,8 @@ import {
 } from '../../types/assets';
 import { navigation } from '../../story/navigation';
 import { prioritizeBranchOptions, type RouteInfo } from '../../story/branches';
+import { injectBackgroundMoveTags } from '../../story/backgroundMoves';
+import { injectCgEffectTags } from '../../story/cgEffects';
 import type { ResolvedReadingEntry } from '../../story/readingOrder';
 import {
   chapterDisplayName, readingEntryKicker, readingEntryTitle,
@@ -117,6 +119,10 @@ function resetAppearance() {
   settings.zoomBackgrounds = true;
   settings.zoomCgs = true;
   settings.cgVisible = 80;
+  settings.animateTextbox = true;
+  settings.animatePortraits = true;
+  settings.reduceMotion = false;
+  settings.animationSpeed = 100;
 }
 const value = ref('');
 const pendingReset = ref<string[]>([]);
@@ -172,7 +178,10 @@ async function switchStory() {
     }
     loadedLanguage.value = usedLanguage;
     const source = usedLanguage === 'en' ? applySpriteScaleOverrides(markdown, key) : markdown;
-    chunk.value = await compileMarkdown(source);
+    const annotated = usedLanguage === 'en'
+      ? injectCgEffectTags(injectBackgroundMoveTags(source, key), key)
+      : source;
+    chunk.value = await compileMarkdown(annotated);
     html.value = micromark(markdown, {
       allowDangerousHtml: true,
       extensions: [directive()],
@@ -264,6 +273,10 @@ function openStory(key: string, preserveRouteContext = false) {
     routeDecision.value = undefined;
   }
   const target = prepareStoryKey(key);
+  if (!preserveRouteContext && !showHome.value) {
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    markEarlierTimelineRead(target);
+  }
   resumePromptAllowed.value = true;
   showHome.value = false;
   if (value.value === target) {
@@ -711,6 +724,44 @@ const isFinalPart = computed(() => {
     && last.keys[last.keys.length - 1] === value.value;
 });
 
+/**
+ * Jumping ahead on a chapter timeline counts the nodes/parts before the
+ * chosen target as read. Otherwise the completion logic sees them as missed
+ * work, sends the reader back to the earliest one, and can cycle there.
+ */
+function markEarlierTimelineRead(targetKey: string) {
+  const current = currentEntry.value;
+  const target = navigation.getEntry(targetKey);
+  if (!current || !target || current.chapter !== target.chapter) {
+    return;
+  }
+  const route = activeRoute.value;
+  const earlier: string[] = [];
+  if (route && route.steps.length > 0) {
+    const targetIndex = route.steps.findIndex((step) => step.partKeys.includes(targetKey));
+    if (targetIndex < 0 || targetIndex < route.currentStepIndex) {
+      return;
+    }
+    for (let i = 0; i < targetIndex; i += 1) {
+      earlier.push(...(route.steps[i]?.partKeys ?? []));
+    }
+    const targetParts = route.steps[targetIndex].partKeys;
+    earlier.push(...targetParts.slice(0, targetParts.indexOf(targetKey)));
+  } else {
+    const flow = navigation.flowOrderForChapter(current.chapter);
+    const currentIndex = flow.findIndex((part) => part.key === current.key);
+    const targetIndex = flow.findIndex((part) => part.key === targetKey);
+    if (currentIndex < 0 || targetIndex <= currentIndex) {
+      return;
+    }
+    earlier.push(...flow.slice(0, targetIndex).map((part) => part.key));
+  }
+  const unread = earlier.filter((partKey) => !isStoryRead(partKey));
+  if (unread.length > 0) {
+    setStoriesRead(unread, true);
+  }
+}
+
 function timelineSelect(key: string) {
   const current = value.value;
   const entry = navigation.getEntry(current);
@@ -722,6 +773,7 @@ function timelineSelect(key: string) {
     teller.value?.restartStory();
     return;
   }
+  markEarlierTimelineRead(targetKey);
   openStory(targetKey);
 }
 
@@ -813,6 +865,20 @@ onMounted(() => {
 const showText = ref(false);
 
 function goHome() {
+  const entry = currentEntry.value;
+  if (entry) {
+    const route = activeRoute.value;
+    let onLastPart = false;
+    if (route && route.steps.length > 0) {
+      onLastPart = route.currentStepIndex === route.steps.length - 1;
+    } else {
+      const flow = navigation.flowOrderForChapter(entry.chapter);
+      onLastPart = flow[flow.length - 1]?.key === entry.key;
+    }
+    if (onLastPart) {
+      setStoriesRead([entry.key], true);
+    }
+  }
   showMenu.value = false;
   showHome.value = true;
   homeTab.value = 'reading';
@@ -866,7 +932,7 @@ async function importBackup(event: Event) {
           <div class="drawer-setting drawer-appearance-heading">Reading &amp; display</div>
           <div class="drawer-setting">
             <span>Text size</span>
-            <input type="range" min="80" max="180" step="5" v-model.number="settings.textSize" />
+            <input type="range" min="30" max="180" step="5" v-model.number="settings.textSize" />
             <span class="drawer-setting-value">{{ settings.textSize }}%</span>
           </div>
           <div class="drawer-setting">
@@ -898,6 +964,25 @@ async function importBackup(event: Event) {
             <input type="range" min="50" max="100" step="5"
               v-model.number="settings.cgVisible" :disabled="!settings.zoomCgs" />
             <span class="drawer-setting-value">{{ settings.cgVisible }}%</span>
+          </div>
+          <div class="drawer-setting drawer-appearance-heading">Animations</div>
+          <label class="drawer-setting drawer-toggle-setting">
+            <input type="checkbox" v-model="settings.animateTextbox" />
+            <span>Textbox transitions</span>
+          </label>
+          <label class="drawer-setting drawer-toggle-setting">
+            <input type="checkbox" v-model="settings.animatePortraits" />
+            <span>Portrait focus &amp; transitions</span>
+          </label>
+          <label class="drawer-setting drawer-toggle-setting">
+            <input type="checkbox" v-model="settings.reduceMotion" />
+            <span>Reduce motion (turn animations off)</span>
+          </label>
+          <div class="drawer-setting" :class="{ 'drawer-setting-disabled': settings.reduceMotion }">
+            <span>Animation speed</span>
+            <input type="range" min="25" max="300" step="25"
+              v-model.number="settings.animationSpeed" :disabled="settings.reduceMotion" />
+            <span class="drawer-setting-value">{{ settings.animationSpeed }}%</span>
           </div>
           <button class="drawer-reset-appearance" @click="resetAppearance">
             Reset reading &amp; display

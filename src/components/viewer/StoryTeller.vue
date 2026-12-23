@@ -3,12 +3,7 @@ import type { SelectLine, TextLine } from '@brocatel/mdc';
 import {
   computed, onMounted, onUnmounted, ref, watch,
 } from 'vue';
-import {
-  FullscreenExitFilled, FullscreenFilled,
-  MenuFilled,
-  ScreenLockLandscapeFilled,
-  VisibilityFilled, VisibilityOffFilled,
-} from '@vicons/material';
+import { ScreenLockLandscapeFilled } from '@vicons/material';
 
 import StoryScene from './StoryScene.vue';
 import {
@@ -18,6 +13,11 @@ import { loadSettings, settings } from '../../story/settings';
 import { getPreloadedAudio } from '../../story/audio';
 import { resolveMediaUrl } from '../../story/remote';
 import { contextualRouteLabel, resolveRouteChoice } from '../../story/routeChoices';
+import {
+  backgroundMoveDurationMs, backgroundMoveTarget, getBackgroundMove,
+  interpolateBackgroundMove, NATIVE_BACKGROUND_REST,
+  sampleBackgroundMove, type BackgroundRectFrame, type BackgroundRectState,
+} from '../../story/backgroundMoves';
 import { parseSpriteEffects } from '../../story/spriteTransforms';
 import {
   flushProgress, getStoryProgress, loadProgress, progress,
@@ -130,6 +130,8 @@ const narratorHtml = computed(() => `<span style="color: ${narratorColor.value}"
 const sprites = ref<SpriteImage[]>([]);
 const remote = ref<Set<string>>(new Set<string>());
 const text = ref('');
+/** Bumped only when a real visible dialogue line starts a new presentation. */
+const lineRevision = ref(0);
 const ended = ref(false);
 const auto = ref(false);
 const options = ref<SelectLine['select']>([]);
@@ -203,6 +205,10 @@ function visibleStoryText(html: string) {
 
 const showingHistory = ref<HistoryLine[]>();
 function showHistory() {
+  if (showingHistory.value) {
+    showingHistory.value = undefined;
+    return;
+  }
   showingHistory.value = history;
 }
 
@@ -315,6 +321,7 @@ function updateLine(line: string, tags: Tags) {
     narratorColor: color,
     line: cleaned,
   });
+  lineRevision.value += 1;
 }
 
 function makeSnapshot(): StorySnapshot {
@@ -426,6 +433,94 @@ function maybeAutoAdvance() {
   }, settings.autoDelay * 1000 + 600);
 }
 
+const backgroundRect = ref<BackgroundRectState | null>(null);
+const backgroundController = ref<BackgroundRectFrame>({ ...NATIVE_BACKGROUND_REST });
+let backgroundMoveFrame: number | undefined;
+const cgSpark = ref(false);
+const cgSparkDelay = ref(0);
+const cgSparkKey = ref(0);
+const cgScratch = ref(false);
+
+function resetCgEffects() {
+  cgScratch.value = false;
+  cgSpark.value = false;
+  cgSparkDelay.value = 0;
+}
+
+/** Apply cue directives carried on compiled lines (Spark only; CG5 border/pan are CSS). */
+function applyCgEffectTag(raw: string) {
+  raw.split(';').forEach((entry) => {
+    const [kind, delay] = entry.split(',');
+    if (kind === 'spark-start') {
+      cgSparkDelay.value = Number(delay) || 0;
+      cgSpark.value = true;
+      cgSparkKey.value += 1;
+    } else if (kind === 'spark-stop') {
+      cgSpark.value = false;
+    } else if (kind === 'scratch-start') {
+      cgScratch.value = true;
+    } else if (kind === 'scratch-stop') {
+      cgScratch.value = false;
+    }
+  });
+}
+
+function resetBackgroundMove() {
+  if (backgroundMoveFrame !== undefined) {
+    cancelAnimationFrame(backgroundMoveFrame);
+    backgroundMoveFrame = undefined;
+  }
+  backgroundRect.value = null;
+  backgroundController.value = { ...NATIVE_BACKGROUND_REST };
+}
+
+/** Native AVGBackgroundController.BackgroundMovement (AVGEffect type 41). */
+function triggerBackgroundMove(occurrence: number) {
+  const move = getBackgroundMove(loadedStoryKey.value || storyKey.value, occurrence);
+  if (!move) {
+    return;
+  }
+  if (backgroundMoveFrame !== undefined) {
+    cancelAnimationFrame(backgroundMoveFrame);
+    backgroundMoveFrame = undefined;
+  }
+  const from = { ...backgroundController.value };
+  const playbackOptions = {
+    reduceMotion: settings.reduceMotion,
+    animationSpeed: settings.animationSpeed,
+  };
+  if (backgroundMoveDurationMs(move, playbackOptions) <= 0) {
+    const target = backgroundMoveTarget(move);
+    backgroundController.value = {
+      pivotX: target.pivotX, pivotY: target.pivotY, sizeDelta: target.sizeDelta,
+    };
+    backgroundRect.value = target;
+    return;
+  }
+  backgroundRect.value = interpolateBackgroundMove(move, 0, from);
+  const started = performance.now();
+  const step = (now: number) => {
+    const sample = sampleBackgroundMove(move, now - started, { ...playbackOptions, from });
+    backgroundController.value = {
+      pivotX: sample.state.pivotX,
+      pivotY: sample.state.pivotY,
+      sizeDelta: sample.state.sizeDelta,
+    };
+    backgroundRect.value = sample.state;
+    if (sample.done) {
+      backgroundMoveFrame = undefined;
+      const target = backgroundMoveTarget(move);
+      backgroundController.value = {
+        pivotX: target.pivotX, pivotY: target.pivotY, sizeDelta: target.sizeDelta,
+      };
+      backgroundRect.value = target;
+    } else {
+      backgroundMoveFrame = requestAnimationFrame(step);
+    }
+  };
+  backgroundMoveFrame = requestAnimationFrame(step);
+}
+
 function nextLine(option?: number) {
   if (showingHistory.value) {
     showingHistory.value = undefined;
@@ -459,6 +554,14 @@ function nextLine(option?: number) {
 
     const line = l as TextLine;
     const tags = line.tags as Tags;
+    const moveOccurrence = Number((tags as Tags & { bg_move?: string }).bg_move);
+    if (Number.isFinite(moveOccurrence) && moveOccurrence > 0) {
+      triggerBackgroundMove(moveOccurrence);
+    }
+    const cgEffectTag = (tags as Tags & { cg_effect?: string }).cg_effect;
+    if (cgEffectTag) {
+      applyCgEffectTag(cgEffectTag);
+    }
     if (tags.classes) {
       updateClasses(tags.classes);
     }
@@ -523,6 +626,32 @@ function nextLine(option?: number) {
   maybeAutoAdvance();
 }
 
+function dialogMotionEnabled() {
+  return settings.animateTextbox
+    && !settings.reduceMotion
+    && settings.animationSpeed > 0;
+}
+
+/**
+ * Player/auto advance runs the native box disappear first, then loads the
+ * next line which triggers its reveal. Motion-disabled settings advance
+ * immediately; any click/Space while hiding skips straight to the next line.
+ */
+function requestNextLine(option?: number) {
+  if (showingHistory.value || ended.value || !dialogMotionEnabled()) {
+    nextLine(option);
+    return;
+  }
+  const sceneRef = scene.value;
+  if (!sceneRef?.playDialogHide) {
+    nextLine(option);
+    return;
+  }
+  sceneRef.playDialogHide(() => {
+    nextLine(option);
+  });
+}
+
 async function getGlobalStory() {
   const script = document.head.querySelector('script[type="application/lua"]');
   return script?.innerHTML ?? await fetch('./sample.lua').then((res) => res.text()) ?? '';
@@ -584,6 +713,8 @@ async function updateStory(chunk?: string, restart = false) {
   endPanelDismissed.value = false;
   hideText.value = false;
   resetScene();
+  resetBackgroundMove();
+  resetCgEffects();
   await story.reload(s);
   if (disposed || generation !== loadGeneration) {
     return;
@@ -657,7 +788,7 @@ function chooseDisplayedOption(option: number) {
     emit('route-choice', target);
     return;
   }
-  nextLine(option);
+  requestNextLine(option);
 }
 
 function applySnapshot(snapshot: StorySnapshot) {
@@ -724,6 +855,8 @@ function resumeStory() {
     return;
   }
   history.splice(0, history.length, ...(record.history ?? []));
+  resetBackgroundMove();
+  resetCgEffects();
   applySnapshot(record.snapshot);
   showResumePrompt.value = false;
   resumeRecord.value = undefined;
@@ -745,7 +878,7 @@ function scheduleAuto() {
   autoHandle = setTimeout(() => {
     autoHandle = undefined;
     if (auto.value && !ended.value) {
-      nextLine();
+      requestNextLine();
     }
   }, wait);
 }
@@ -798,10 +931,10 @@ function logicalViewport() {
 }
 function defaultTextHeight() {
   const { width, height } = logicalViewport();
-  if (width < 700) {
-    return Math.round(Math.min(Math.max(height * 0.12, 88), 130));
-  }
-  return Math.round(Math.min(Math.max(height * 0.15, 112), 180));
+  // Native default outer box is 26.301vmin; borders (0.422vmin), narrator row
+  // (3.657vmin) and the text top margin (4.45vmin) leave this text height.
+  const vmin = Math.min(width, height) / 100;
+  return 17.914 * vmin;
 }
 
 const textHeight = computed(() => {
@@ -812,8 +945,8 @@ const textHeight = computed(() => {
 });
 
 function updateTextHeight(height: number) {
-  const max = Math.max(logicalViewport().height * 0.7, 120);
-  settings.textHeight = Math.round(Math.min(Math.max(height, 36), max));
+  const max = Math.max(logicalViewport().height * 0.85, 120);
+  settings.textHeight = Math.round(Math.min(Math.max(height, 24), max));
 }
 
 function resetTextHeight() {
@@ -954,6 +1087,8 @@ onUnmounted(() => {
   releaseLandscapeMode();
   auto.value = false;
   cancelAuto();
+  resetBackgroundMove();
+  resetCgEffects();
   flushOnExit();
   window.removeEventListener('resize', updateViewport);
   window.removeEventListener('pagehide', handlePageHide);
@@ -967,6 +1102,12 @@ onUnmounted(() => {
 <template>
   <story-scene
     ref="scene"
+    :story-key="loadedStoryKey"
+    :background-rect="backgroundRect"
+    :cg-scratch="cgScratch"
+    :cg-spark="cgSpark"
+    :cg-spark-delay="cgSparkDelay"
+    :cg-spark-key="cgSparkKey"
     :background-url="resolveMediaUrl(background)"
     :background-style="style"
     :zoom-backgrounds="settings.zoomBackgrounds"
@@ -980,8 +1121,14 @@ onUnmounted(() => {
     :text-html="text"
     :pop-char-animation-interval="4200 / settings.textSpeed"
     :options="displayedOptions"
-    @click="() => { auto = false; nextLine(); }"
+    :line-revision="lineRevision"
+    :animate-textbox="settings.animateTextbox"
+    :animation-speed="settings.animationSpeed"
+    :reduce-motion="settings.reduceMotion"
+    :typography-revision="`${settings.textSize}:${settings.lineSpacing}:${settings.readingFont}`"
+    @click="() => { auto = false; requestNextLine(); }"
     @choose="(v) => chooseDisplayedOption(v)"
+    @unhide="hideText = false"
     @animation-finished="scheduleAuto"
     :loading="loading || preloading"
     :history="showingHistory"
@@ -995,7 +1142,10 @@ onUnmounted(() => {
     @reset:text-width="resetTextWidth"
   >
     <button v-if="menuButton" @click="emit('menu')">
-      <menu-filled></menu-filled><span>Menu</span>
+      <svg class="native-menu-icon" xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 18" aria-hidden="true">
+        <path fill="currentColor" d="M0 0h24v2.7H0zm0 7.65h24v2.7H0zM0 15.3h24v2.7H0z" />
+      </svg><span>Menu</span>
     </button>
     <button @click="showHistory">
       <svg class="native-log-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 18" aria-hidden="true">
@@ -1009,17 +1159,26 @@ onUnmounted(() => {
       </svg><span>Auto</span>
     </button>
     <button @click="hideText = !hideText" :class="{ toggled: hideText }">
-      <visibility-off-filled v-if="!hideText"></visibility-off-filled>
-      <visibility-filled v-else></visibility-filled>
+      <svg class="native-hide-icon" xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 18" aria-hidden="true">
+        <path fill="none" stroke="currentColor" stroke-width="2"
+          d="M2 9c2.6-4.2 6-6.3 10-6.3S19.4 4.8 22 9c-2.6 4.2-6 6.3-10 6.3S4.6 13.2 2 9Z" />
+        <circle cx="12" cy="9" r="3.2" fill="currentColor" />
+        <path v-if="!hideText" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" d="M3.2 1.7 20.8 17.2" />
+      </svg>
       <span>{{ hideText ? 'Show' : 'Hide' }}</span>
     </button>
     <button v-if="touchDevice" @click="toggleLandscape" :class="{ toggled: landscape }">
-      <screen-lock-landscape-filled></screen-lock-landscape-filled><span>Land</span>
+      <screen-lock-landscape-filled class="native-land-icon" />
+      <span>Land</span>
     </button>
     <button v-if="!touchDevice" @click="toggleFullscreen" :class="{ toggled: isFullscreen }">
-      <fullscreen-exit-filled v-if="isFullscreen"></fullscreen-exit-filled>
-      <fullscreen-filled v-else></fullscreen-filled>
-      <span>{{ isFullscreen ? 'Exit' : 'Full' }}</span>
+      <svg class="native-full-icon" xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 18 18" aria-hidden="true">
+        <path fill="none" stroke="currentColor" stroke-width="2"
+          d="M1 6V1h5M12 1h5v5M17 12v5h-5M6 17H1v-5" />
+      </svg><span>{{ isFullscreen ? 'Exit' : 'Full' }}</span>
     </button>
     <template #overlay>
       <div v-if="showResumePrompt && !loading && !preloading"
@@ -1163,8 +1322,8 @@ onUnmounted(() => {
           :aria-expanded="timelineOpen"
           @click="timelineOpen = !timelineOpen">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="5" cy="12" r="2.2" /><circle cx="12" cy="12" r="2.2" />
-            <circle cx="19" cy="12" r="2.2" /><path d="M7 12h2.8M14 12h2.8" />
+            <circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" />
+            <circle cx="19" cy="12" r="1.8" />
           </svg>
           <span>Timeline</span>
           <span class="timeline-position">{{ timelinePosition }}</span>
@@ -1205,13 +1364,17 @@ onUnmounted(() => {
   font-family: 'Noto Sans SC', sans-serif;
 }
 .timeline-toggle {
+  --timeline-chamfer: 0.984vmin;
+  --timeline-stroke: 0.14vmin;
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
   height: 3.516vmin;
   padding: 0 1.25vmin 0 1.69vmin;
   color: #f0f2f1;
-  background: linear-gradient(160deg, #383735e8, #191b1cf5);
+  background: #b8bcbb99;
   border: 0;
   border-radius: 0;
   font: inherit;
@@ -1224,18 +1387,29 @@ onUnmounted(() => {
   cursor: pointer;
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
-  clip-path: polygon(0 0, calc(100% - 0.984vmin) 0, 100% 0.984vmin, 100% 100%, 0 100%);
-  outline: 0.14vmin solid #b8bcbb99;
-  outline-offset: -0.14vmin;
+  clip-path: polygon(0 0, calc(100% - var(--timeline-chamfer)) 0,
+    100% var(--timeline-chamfer), 100% 100%, 0 100%);
+  outline: none;
+}
+/* Separate outer stroke and inset fill so the border follows the chamfer. */
+.timeline-toggle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--timeline-stroke);
+  background: linear-gradient(160deg, #383735e8, #191b1cf5);
+  clip-path: polygon(0 0, calc(100% - 0.902vmin) 0, 100% 0.902vmin, 100% 100%, 0 100%);
 }
 .timeline-toggle svg {
   width: 1.7em;
   height: 2.813vmin;
   fill: #f0f2f1;
-  stroke: #f0f2f1;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke: none;
+}
+.timeline-toggle > svg,
+.timeline-toggle > span {
+  position: relative;
+  top: 0.22vmin;
 }
 .timeline-position {
   padding-left: 0.4em;
@@ -1247,12 +1421,15 @@ onUnmounted(() => {
 .timeline-toggle:hover,
 .timeline-toggle.open {
   color: #ffd76b;
+  background: #e1e4e1cc;
+}
+.timeline-toggle:hover::before,
+.timeline-toggle.open::before {
   background: #252426f5;
 }
 .timeline-toggle:hover svg,
 .timeline-toggle.open svg {
   fill: #ffd76b;
-  stroke: #ffd76b;
 }
 .timeline-panel {
   position: absolute;

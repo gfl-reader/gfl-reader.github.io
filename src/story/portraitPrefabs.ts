@@ -3,9 +3,16 @@ import prefabData from '../data/portrait-prefabs.json';
 interface NativePrefab {
   /** Root RectTransform localScale.x when no per-picture override applies. */
   scale: number;
-  /** Root RectTransform sizeDelta.x in native canvas units (normally 1024). */
+  /**
+   * Donor prefab root RectTransform sizeDelta.x. Kept as extracted metadata;
+   * the visible runtime Image lives on the fixed 1024×1024 controller rect.
+   */
   size: number;
-  /** Root RectTransform pivot. */
+  /**
+   * Donor prefab root RectTransform pivot. AVGPicController draws on its own
+   * centre-pivoted template RectTransform, so this metadata does not affect
+   * portrait placement.
+   */
   pivot: [number, number];
   /** Serialized root anchoredPosition, when non-zero. */
   position?: [number, number];
@@ -23,6 +30,7 @@ export interface EffectivePortraitPrefab {
   /** Scripted native scale override, when present. */
   scriptScale?: number;
   offset: [number, number];
+  /** Donor prefab root sizeDelta.x; informational, never used for scale. */
   size: number;
   pivot: [number, number];
   position: [number, number];
@@ -77,17 +85,20 @@ export function resolvePortraitPrefab(
 }
 
 /**
- * Native SetScale(scale>0) multiplies the script value by defaultScale, the
- * prefab root localScale. With no script value, sparse orderScale wins over
- * the root. 1536px prefabs normalize as 1.5× the standard 1024 canvas.
+ * Native UpdatePic copies only the donor prefab root localScale onto the
+ * controller template's own fixed 1024×1024 RectTransform and records it as
+ * defaultScale. A sparse orderScale entry replaces that controller scale;
+ * with no script value it wins over the root. SetScale(q) for q>0 then sets
+ * q × defaultScale (the root localScale), replacing an orderScale override
+ * rather than multiplying it. Donor sizeDelta (1024, 1536, …) is never copied
+ * to the controller and must not enter the effective scale.
  */
 export function effectivePortraitScale(imageSrc: string, scriptScale: number): number {
   const prefab = resolvePortraitPrefab(imageSrc, scriptScale);
   if (!prefab) {
     return scriptScale > 0 ? scriptScale : 1;
   }
-  const localScale = prefab.scriptScale !== undefined
+  return prefab.scriptScale !== undefined
     ? prefab.scriptScale * prefab.rootScale
     : prefab.scale;
-  return localScale * (prefab.size / 1024);
 }
