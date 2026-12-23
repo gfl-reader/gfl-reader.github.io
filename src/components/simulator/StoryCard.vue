@@ -150,6 +150,15 @@ const offlineTitle = computed(() => {
   }
   return 'Save chapter for offline reading';
 });
+
+/** Native chapter ticker: CH. + display number + title flow on one baseline row. */
+const chapterBanner = computed<{ prefix: string, number?: string, title: string }>(() => {
+  const chapter = /^Chapter\s+([0-9]+(?:\.[0-9]+)?)\b/i.exec(props.kicker);
+  if (chapter) {
+    return { prefix: 'CH.', number: chapter[1], title: props.title };
+  }
+  return { prefix: props.kicker && props.kicker !== props.title ? props.kicker : '', title: props.title };
+});
 </script>
 
 <template>
@@ -164,8 +173,17 @@ const offlineTitle = computed(() => {
         alt="" />
       <div class="card-content">
         <span v-if="badge" class="card-badge">{{ badge }}</span>
-        <span v-if="kicker && kicker !== title" class="card-kicker">{{ kicker }}</span>
-        <h3 class="card-title">{{ title }}</h3>
+        <h3 class="card-title" :class="{ 'chapter-banner': chapterBanner.number }">
+          <template v-if="chapterBanner.number">
+            <span class="card-chapter-prefix">{{ chapterBanner.prefix }}</span>
+            <span class="card-chapter-number">{{ chapterBanner.number }}</span>
+            <span class="card-chapter-name">{{ chapterBanner.title }}</span>
+          </template>
+          <template v-else>
+            <span v-if="chapterBanner.prefix" class="card-kicker">{{ chapterBanner.prefix }}</span>
+            <span class="card-chapter-name">{{ chapterBanner.title }}</span>
+          </template>
+        </h3>
         <p v-if="subtitle" class="card-meta">{{ subtitle }}</p>
       </div>
       <div class="card-footer">
@@ -219,18 +237,27 @@ const offlineTitle = computed(() => {
 }
 .card-inner {
   position: relative;
-  min-height: 118px;
-  border: 1px solid #ffffff14;
-  background: #121216;
+  box-sizing: border-box;
+  min-height: 148px;
+  border: 0;
+  background: #202530;
   overflow: hidden;
-  transition: border-color 0.15s;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 4.3% 100%, 0 calc(100% - 12px));
+  box-shadow: inset 0 0 0 1px #d8b466a6;
+  transition: filter 0.15s;
 }
 .card-inner:hover {
-  border-color: #fdb30066;
+  filter: brightness(1.08);
 }
-.variant-side .card-inner:hover,
-.variant-branch .card-inner:hover {
-  border-color: #6fb3e066;
+.card-inner::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: 9px;
+  background: linear-gradient(90deg, #f2580a, #ff7a0d 55%, #f46a0c);
+  border-bottom: 1px solid #c7aa70b3;
+  pointer-events: none;
 }
 .variant-branch {
   --branch-indent: clamp(2.5rem, 9vw, 6.5rem);
@@ -257,7 +284,7 @@ const offlineTitle = computed(() => {
   background: linear-gradient(120deg, #101820 0%, #0f131a 55%, #121216 100%);
 }
 .read .card-inner {
-  opacity: 0.74;
+  opacity: 0.82;
 }
 .card-image {
   position: absolute;
@@ -270,16 +297,19 @@ const offlineTitle = computed(() => {
 .card-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #0b0b0db8 0%, #0b0b0d70 38%, #0b0b0d00 100%);
+  background:
+    linear-gradient(90deg, #1b2029f5 0%, #202632f2 48%, #29303df0 100%),
+    linear-gradient(0deg, #11151dcc, #11151d22);
 }
 .card-content {
   position: relative;
   z-index: 2;
-  min-height: 118px;
+  box-sizing: border-box;
+  min-height: 148px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 1em 1.2em 2.6em;
+  justify-content: flex-start;
+  padding: 33px 18px 38px 20px;
   pointer-events: none;
 }
 .card-doll {
@@ -294,15 +324,18 @@ const offlineTitle = computed(() => {
   opacity: 1;
 }
 .card-kicker {
-  color: #fdb300;
-  font-size: 0.68em;
-  letter-spacing: 0.14em;
+  color: #cbd1dc;
+  font-size: 0.72em;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 .card-badge {
-  align-self: flex-start;
-  margin-bottom: 0.3em;
-  padding: 0.12em 0.5em;
+  position: absolute;
+  top: 15px;
+  right: 10px;
+  margin: 0;
+  padding: 0.1em 0.48em;
   border: 1px solid #fdb300aa;
   border-radius: 0;
   color: #fdb300;
@@ -312,7 +345,7 @@ const offlineTitle = computed(() => {
 }
 .variant-side .card-kicker,
 .variant-branch .card-kicker {
-  color: #6fb3e0;
+  color: #cbd1dc;
 }
 .variant-skin .card-inner {
   background: radial-gradient(circle at 78% 30%, #3a2c1b 0%, #19150f 45%, #121216 100%);
@@ -339,14 +372,59 @@ const offlineTitle = computed(() => {
   filter: drop-shadow(0 4px 10px #000a);
 }
 .card-title {
-  margin: 0.1em 0 0;
-  font-size: clamp(1.35em, 2.2vw, 1.9em);
-  font-weight: 600;
-  line-height: 1.1;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1;
+}
+.card-title.chapter-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.2em;
+  row-gap: 0.03em;
+  font-family: 'Noto Sans', 'Noto Sans SC', sans-serif;
+  text-transform: uppercase;
+}
+.card-chapter-prefix {
+  color: #cdd1d8;
+  font-size: 1.08em;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.94;
+}
+.card-chapter-number {
+  color: #eef1f5;
+  font-size: 3.28em;
+  font-weight: 200;
+  letter-spacing: -0.045em;
+  line-height: 0.74;
+  margin-right: 0.23em;
+}
+.card-chapter-name {
+  color: #f5f6f8;
+  font-size: 2.1em;
+  font-weight: 900;
+  letter-spacing: 0.005em;
+  line-height: 0.88;
+}
+.card-title:not(.chapter-banner) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.45em;
+  row-gap: 0.12em;
+}
+.card-title:not(.chapter-banner) .card-chapter-name {
+  font-size: 2.1em;
+  font-weight: 900;
+  letter-spacing: 0.005em;
+  line-height: 0.88;
+  text-transform: uppercase;
 }
 .card-meta {
   margin: 0;
-  color: #ffffff77;
+  color: #cfd5dfb3;
   font-size: 0.78em;
 }
 .card-footer {
@@ -358,13 +436,13 @@ const offlineTitle = computed(() => {
   display: flex;
   align-items: center;
   gap: 0.7em;
-  padding: 0.5em 0.8em;
-  background: linear-gradient(0deg, #0b0b0de6, transparent);
+  padding: 0.35em 0.8em 0.42em 1.25em;
+  background: linear-gradient(0deg, #111722a8, transparent);
 }
 .card-bar {
   flex: 1;
   height: 3px;
-  background: #ffffff1c;
+  background: #ffffff24;
   overflow: hidden;
 }
 .card-bar > span {

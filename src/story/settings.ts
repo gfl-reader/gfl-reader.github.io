@@ -33,6 +33,12 @@ export interface ViewerSettings {
   readingFont: string;
   /** Language of the story text. */
   language: StoryLanguage;
+  /** Play native speaker-change panel transition. */
+  animateTextbox: boolean;
+  /** Play native portrait focus/mute tween. */
+  animatePortraits: boolean;
+  /** Multiplier for presentation animations; 100% is native timing. */
+  animationSpeed: number;
 }
 
 export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
@@ -49,6 +55,9 @@ export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   lineSpacing: 1.4,
   readingFont: '',
   language: 'en',
+  animateTextbox: true,
+  animatePortraits: true,
+  animationSpeed: 100,
 });
 
 export const settings = reactive<ViewerSettings>({ ...DEFAULT_SETTINGS });
@@ -107,6 +116,11 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
         .slice(0, 80)
       : DEFAULT_SETTINGS.readingFont,
     language: value.language === 'zh' ? 'zh' : 'en',
+    animateTextbox: typeof value.animateTextbox === 'boolean'
+      ? value.animateTextbox : DEFAULT_SETTINGS.animateTextbox,
+    animatePortraits: typeof value.animatePortraits === 'boolean'
+      ? value.animatePortraits : DEFAULT_SETTINGS.animatePortraits,
+    animationSpeed: finiteNumber(value.animationSpeed, DEFAULT_SETTINGS.animationSpeed, 25, 300),
   };
 }
 
@@ -118,6 +132,23 @@ export function applyAppearance() {
   const root = document.documentElement;
   root.style.setProperty('--reader-text-scale', String(settings.textSize / 100));
   root.style.setProperty('--reader-line-height', String(settings.lineSpacing));
+  root.style.setProperty(
+    '--reader-animation-scale',
+    String(settings.animationSpeed > 0 ? 100 / settings.animationSpeed : 0),
+  );
+  const speed = settings.animationSpeed > 0 ? 100 / settings.animationSpeed : 0;
+  root.style.setProperty(
+    '--reader-portrait-duration',
+    settings.animatePortraits ? `${266.667 * speed}ms` : '0ms',
+  );
+  root.style.setProperty(
+    '--reader-portrait-focus-delay',
+    settings.animatePortraits ? `${233.333 * speed}ms` : '0ms',
+  );
+  root.style.setProperty(
+    '--reader-textbox-duration',
+    settings.animateTextbox ? `${333.333 * speed}ms` : '0ms',
+  );
   root.style.setProperty(
     '--reader-font',
     settings.readingFont

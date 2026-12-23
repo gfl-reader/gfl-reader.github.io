@@ -14,6 +14,11 @@ test('original numeric Scale values survive into sprite effects and stay CSS-cla
   assert.deepEqual(parseSpriteEffects('position,shake'), {
     names: ['position', 'shake'],
   });
+  assert.deepEqual(parseSpriteEffects('position=0:250,scale=0.9'), {
+    names: ['position', 'scale'],
+    scale: 0.9,
+    position: [0, 250],
+  });
   assert.deepEqual(parseSpriteEffects('scale=not-a-number'), { names: ['scale'] });
   assert.deepEqual(parseSpriteEffects(undefined), { names: [] });
 });
@@ -27,7 +32,7 @@ test('applies the original KAC-PDW scale to the matching sprite occurrence only'
   const result = applySpriteScaleOverrides(occurrences, '-52-e-5.txt');
   const spriteLines = result.split('\n\n');
   assert.ok(spriteLines[77].includes(':sprites[DP12/1/]'));
-  assert.ok(spriteLines[78].includes(':sprites[KAC/4/scale=0.9,position]'));
+  assert.ok(spriteLines[78].includes(':sprites[KAC/4/scale=0.9,position=0:60]'));
 });
 
 test('a multi-portrait line scales only the portrait that originally had Scale', () => {
@@ -37,7 +42,7 @@ test('a multi-portrait line scales only the portrait that originally had Scale',
       : ':sprites[DP12/1/] <p>Earlier line.</p>'
   )).join('\n');
   const result = applySpriteScaleOverrides(occurrences, '-52-e-5.txt');
-  assert.ok(result.endsWith(':sprites[DP12/4/|KAC/3/scale=0.9,position] :narrator[KAC-PDW] <p>Stop.</p>'));
+  assert.ok(result.endsWith(':sprites[DP12/4/|KAC/3/scale=0.9,position=0:60] :narrator[KAC-PDW] <p>Stop.</p>'));
 });
 
 test('sprite tokens without a Scale tag can still receive a numeric override', () => {
@@ -45,7 +50,7 @@ test('sprite tokens without a Scale tag can still receive a numeric override', (
     index === 78 ? ':sprites[KAC/4/position] <p>Line.</p>' : ':sprites[/0/] <p>Earlier.</p>'
   )).join('\n');
   const result = applySpriteScaleOverrides(occurrences, '-52-e-5.txt');
-  assert.ok(result.endsWith(':sprites[KAC/4/position,scale=0.9] <p>Line.</p>'));
+  assert.ok(result.endsWith(':sprites[KAC/4/position=0:60,scale=0.9] <p>Line.</p>'));
   assert.equal(
     applySpriteScaleOverrides(':sprites[KAC/4/scale,position]', 'not-a-story.txt'),
     ':sprites[KAC/4/scale,position]',

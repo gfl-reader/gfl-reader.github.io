@@ -5,7 +5,7 @@ import {
 } from 'vue';
 import {
   FullscreenExitFilled, FullscreenFilled,
-  HistoryFilled, MenuFilled, PlayArrowFilled,
+  MenuFilled,
   ScreenLockLandscapeFilled,
   VisibilityFilled, VisibilityOffFilled,
 } from '@vicons/material';
@@ -300,6 +300,7 @@ function updateLine(line: string, tags: Tags) {
           ...image,
           effects: parsed.names,
           ...(parsed.scale !== undefined ? { scale: parsed.scale } : {}),
+          ...(parsed.position !== undefined ? { layoutPosition: parsed.position } : {}),
         };
       })
       .filter((s) => s) as SpriteImage[];
@@ -334,6 +335,7 @@ function makeSnapshot(): StorySnapshot {
       key: s.id,
       effects: s.effects,
       ...(typeof s.scale === 'number' && s.scale > 0 ? { scale: s.scale } : {}),
+      ...(s.layoutPosition ? { layoutPosition: s.layoutPosition } : {}),
     })),
     remote: [...remote.value],
     text: text.value,
@@ -674,6 +676,7 @@ function applySnapshot(snapshot: StorySnapshot) {
       ...image,
       ...(saved.effects ? { effects: saved.effects } : {}),
       ...(typeof saved.scale === 'number' && saved.scale > 0 ? { scale: saved.scale } : {}),
+      ...(saved.layoutPosition ? { layoutPosition: saved.layoutPosition } : {}),
     }];
   });
   options.value = snapshot.options ?? [];
@@ -971,6 +974,7 @@ onUnmounted(() => {
     :cg-visible="settings.cgVisible"
     :classes="classes"
     :narrator-html="narratorHtml"
+    :speaker="narrator"
     :sprites="sprites"
     :remote="remote"
     :text-html="text"
@@ -994,10 +998,15 @@ onUnmounted(() => {
       <menu-filled></menu-filled><span>Menu</span>
     </button>
     <button @click="showHistory">
-      <history-filled></history-filled><span>Log</span>
+      <svg class="native-log-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 18" aria-hidden="true">
+        <path fill="currentColor"
+          d="M0 0h6v3H0zm0 7h6v3H0zm0 7h6v3H0zM9 0h19v3H9zm0 7h19v3H9zm0 7h19v3H9z" />
+      </svg><span>Log</span>
     </button>
     <button @click="auto = !auto" :class="{ toggled: auto }" :disabled="ended && !auto">
-      <play-arrow-filled></play-arrow-filled><span>Auto</span>
+      <svg class="native-auto-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17 24" aria-hidden="true">
+        <path d="M0 0L17 12L0 24Z" fill="#fafcfa" />
+      </svg><span>Auto</span>
     </button>
     <button @click="hideText = !hideText" :class="{ toggled: hideText }">
       <visibility-off-filled v-if="!hideText"></visibility-off-filled>
@@ -1187,8 +1196,8 @@ onUnmounted(() => {
 <style>
 .timeline-widget {
   position: absolute;
-  top: 0.6em;
-  right: 0.75em;
+  top: 2.531vmin;
+  right: 2.532vmin;
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -1198,39 +1207,52 @@ onUnmounted(() => {
 .timeline-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.35em;
-  height: 2.35em;
-  padding: 0 0.75em;
-  color: #fff;
-  background: #0b0b0dd9;
-  border: 1px solid #ffffffb3;
+  gap: 0.4em;
+  height: 3.516vmin;
+  padding: 0 1.25vmin 0 1.69vmin;
+  color: #f0f2f1;
+  background: linear-gradient(160deg, #383735e8, #191b1cf5);
+  border: 0;
   border-radius: 0;
   font: inherit;
-  font-size: 0.8em;
+  font-family: 'Bahnschrift', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  font-stretch: condensed;
+  font-size: 3.094vmin;
+  line-height: 1;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
   cursor: pointer;
   backdrop-filter: blur(3px);
   -webkit-backdrop-filter: blur(3px);
+  clip-path: polygon(0 0, calc(100% - 0.984vmin) 0, 100% 0.984vmin, 100% 100%, 0 100%);
+  outline: 0.14vmin solid #b8bcbb99;
+  outline-offset: -0.14vmin;
 }
 .timeline-toggle svg {
-  width: 1.35em;
-  height: 1.35em;
-  fill: currentColor;
-  stroke: currentColor;
-  stroke-width: 1.6;
+  width: 1.7em;
+  height: 2.813vmin;
+  fill: #f0f2f1;
+  stroke: #f0f2f1;
+  stroke-width: 1.9;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .timeline-position {
-  padding-left: 0.45em;
-  border-left: 1px solid #ffffff55;
+  padding-left: 0.4em;
+  border-left: 1px solid #ffffff4d;
   color: #fdb300;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .timeline-toggle:hover,
 .timeline-toggle.open {
-  color: #fdb300;
-  border-color: #fdb300;
-  background: #0b0b0df2;
+  color: #ffd76b;
+  background: #252426f5;
+}
+.timeline-toggle:hover svg,
+.timeline-toggle.open svg {
+  fill: #ffd76b;
+  stroke: #ffd76b;
 }
 .timeline-panel {
   position: absolute;
@@ -1371,8 +1393,8 @@ onUnmounted(() => {
     --timeline-node-pad-top: 0.19em;
   }
   .timeline-toggle {
-    height: 2.75em;
-    font-size: 0.82em;
+    height: 3.516vmin;
+    font-size: 3.516vmin;
   }
   .timeline-node {
     min-height: 4.8em;

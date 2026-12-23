@@ -26,6 +26,9 @@ describe('reader settings normalization', () => {
       lineSpacing: 1.7,
       readingFont: 'Georgia',
       language: 'zh',
+      animateTextbox: false,
+      animatePortraits: false,
+      animationSpeed: 175,
       injected: 'ignored',
     });
     expect(normalized).toEqual({
@@ -42,6 +45,9 @@ describe('reader settings normalization', () => {
       lineSpacing: 1.7,
       readingFont: 'Georgia',
       language: 'zh',
+      animateTextbox: false,
+      animatePortraits: false,
+      animationSpeed: 175,
     });
     expect('textboxHidden' in normalized).toBe(false);
   });

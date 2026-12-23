@@ -1,14 +1,16 @@
 import { assert, test } from 'vitest';
 
 import {
-  computeSpriteGeometry, INTERPRETER_PORTRAIT_WIDTH_RATIO,
+  computeSpriteGeometry, NATIVE_STAGE_WIDTH, nativeSlotX,
+  PORTRAIT_REFERENCE_WIDTH_RATIO,
 } from '../src/story/spriteGeometry';
 
 const desktop = { containerWidth: 1996, containerHeight: 1123 };
 const sentinel = { scale: -1, center: [-1, -1] as const };
+const expectedReferenceWidth = () => (1996 / NATIVE_STAGE_WIDTH) * 1024;
 
-test('portrait width follows the interpreter canvas proportion, not PNG resolution', () => {
-  const expectedWidth = 1123 * INTERPRETER_PORTRAIT_WIDTH_RATIO;
+test('portrait width follows the native 2048-wide stage, not PNG resolution', () => {
+  const expectedWidth = 1996 * PORTRAIT_REFERENCE_WIDTH_RATIO;
   [512, 1024, 2048].forEach((resolution) => {
     const geometry = computeSpriteGeometry({
       ...desktop, ...sentinel, naturalWidth: resolution, naturalHeight: resolution,
@@ -33,8 +35,8 @@ test('Taunt Fairy is no longer enlarged relative to full-resolution T-Dolls', ()
     ...desktop, ...sentinel, naturalWidth: 2048, naturalHeight: 2048,
   });
   assert.deepEqual(fairy, doll);
-  assert.ok(Math.abs(fairy.width - 797.33) < 1e-9);
-  assert.ok(Math.abs(fairy.boxTop - 387.435) < 1e-9);
+  assert.ok(Math.abs(fairy.width - expectedReferenceWidth()) < 1e-9);
+  assert.ok(Math.abs(fairy.boxTop - (1123 * 0.70 - expectedReferenceWidth() / 2)) < 1e-9);
 });
 
 test('the short viewport side is the reference on narrow or portrait screens', () => {
@@ -45,9 +47,10 @@ test('the short viewport side is the reference on narrow or portrait screens', (
     containerWidth: 800,
     containerHeight: 1200,
   });
-  assert.equal(narrow.width, 568);
-  assert.equal(narrow.height, 568);
-  assert.equal(narrow.boxTop, 1200 * 0.70 - 284);
+  const narrowWidth = 800 * PORTRAIT_REFERENCE_WIDTH_RATIO;
+  assert.ok(Math.abs(narrow.width - narrowWidth) < 1e-9);
+  assert.ok(Math.abs(narrow.height - narrowWidth) < 1e-9);
+  assert.ok(Math.abs(narrow.boxTop - (1200 * 0.70 - narrowWidth / 2)) < 1e-9);
 });
 
 test('source scale overrides enlarge or shrink around the same anchor', () => {
@@ -83,11 +86,10 @@ test('source scale is relative to the canvas at every resolution', () => {
       scale: 1.27,
       center: [-1, -1],
     });
-    const expected = Math.min(containerWidth, containerHeight)
-      * INTERPRETER_PORTRAIT_WIDTH_RATIO * 1.27;
+    const expected = containerWidth * PORTRAIT_REFERENCE_WIDTH_RATIO * 1.27;
     assert.ok(Math.abs(geometry.width - expected) < 1e-9);
-    assert.ok(Math.abs(geometry.width / Math.min(containerWidth, containerHeight)
-      - INTERPRETER_PORTRAIT_WIDTH_RATIO * 1.27) < 1e-12);
+    assert.ok(Math.abs(geometry.width / containerWidth
+      - PORTRAIT_REFERENCE_WIDTH_RATIO * 1.27) < 1e-12);
   });
 });
 
@@ -95,7 +97,61 @@ test('framed communication portraits keep their frame while using the same sourc
   const geometry = computeSpriteGeometry({
     ...desktop, ...sentinel, naturalWidth: 2048, naturalHeight: 2048, framed: true,
   });
-  assert.ok(Math.abs(geometry.boxHeight - 797.33 * 0.6) < 1e-9);
+  assert.ok(Math.abs(geometry.boxHeight - expectedReferenceWidth() * 0.6) < 1e-9);
   assert.ok(Math.abs(geometry.boxWidth - (geometry.boxHeight * 11) / 16) < 1e-9);
   assert.ok(geometry.clipPath.startsWith('polygon('));
+});
+
+test('native slots place two speakers left and right of stage centre', () => {
+  assert.equal(nativeSlotX(0, 1), 0);
+  assert.deepEqual([nativeSlotX(0, 2), nativeSlotX(1, 2)], [-271, 371]);
+  assert.deepEqual(
+    [nativeSlotX(0, 3), nativeSlotX(1, 3), nativeSlotX(2, 3)],
+    [-271, 0, 371],
+  );
+});
+
+test('MP40 native prefab root scale and stage anchor determine its box', () => {
+  const unit = 1996 / NATIVE_STAGE_WIDTH;
+  const geometry = computeSpriteGeometry({
+    ...sentinel,
+    naturalWidth: 2048,
+    naturalHeight: 2048,
+    scale: 1.35,
+    ...desktop,
+    nativeLayout: { pivot: [0.5, 0.5], offset: [0, 0], rootPosition: [0, 0] },
+  });
+  assert.ok(Math.abs(geometry.width - 1024 * 1.35 * unit) < 1e-9);
+  assert.ok(Math.abs(geometry.boxLeft + geometry.width / 2) < 1e-9);
+  assert.ok(Math.abs(geometry.boxTop - (
+    (1123 / 2) + 320 * unit - geometry.height / 2
+  )) < 1e-9);
+});
+
+test('Taunt Fairy root half-scale plus script Position lifts it above the textbox', () => {
+  const unit = 1996 / NATIVE_STAGE_WIDTH;
+  const geometry = computeSpriteGeometry({
+    ...sentinel,
+    naturalWidth: 512,
+    naturalHeight: 512,
+    scale: 0.5,
+    ...desktop,
+    nativeLayout: {
+      rawPosition: [0, 250],
+      pivot: [0.5, 0.5],
+      offset: [0, 0],
+      rootPosition: [0, 0],
+    },
+  });
+  assert.ok(Math.abs(geometry.width - 1024 * 0.5 * unit) < 1e-9);
+  assert.ok(Math.abs(geometry.boxTop - (
+    (1123 / 2) + (320 - 250) * unit - geometry.height / 2
+  )) < 1e-9);
+  // At the reference 1264×711 frame the box top is 240.7px and the asset's
+  // first opaque pixel (alpha bbox y=39 of512) lands at ~264.8px.
+  const refUnit = 1264 / NATIVE_STAGE_WIDTH;
+  const refTop = 711 / 2 + (320 - 250) * refUnit - (1024 * 0.5 * refUnit) / 2;
+  assert.ok(Math.abs(refTop - 240.703125) < 1e-9);
+  const visibleTop = refTop + (39 / 512) * (1024 * 0.5 * refUnit);
+  assert.ok(Math.abs(visibleTop - 264.7734375) < 1e-9);
 });

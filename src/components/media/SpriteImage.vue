@@ -4,6 +4,7 @@ import {
 } from 'vue';
 
 import type { SpriteImage } from '../../story/interpreter';
+import { resolvePortraitPrefab } from '../../story/portraitPrefabs';
 import { computeSpriteGeometry } from '../../story/spriteGeometry';
 
 const props = defineProps<{
@@ -11,20 +12,37 @@ const props = defineProps<{
   center: number,
   container: HTMLDivElement,
   framed?: boolean,
+  dimmed?: boolean,
 }>();
 const url = computed(() => `url(${props.sprite.image.src})`);
 
 function computeImageProperties() {
   const { sprite } = props;
   const { naturalWidth, naturalHeight } = sprite.image;
+  const prefab = resolvePortraitPrefab(sprite.image.src, sprite.scale);
+  let effectiveScale = sprite.scale > 0 ? sprite.scale : 1;
+  if (prefab) {
+    const localScale = prefab.scriptScale !== undefined
+      ? prefab.scriptScale * prefab.rootScale
+      : prefab.scale;
+    effectiveScale = localScale * (prefab.size / 1024);
+  }
   return computeSpriteGeometry({
     naturalWidth,
     naturalHeight,
-    scale: sprite.scale,
+    scale: effectiveScale,
     center: sprite.center,
     containerWidth: props.container.clientWidth,
     containerHeight: props.container.clientHeight,
     framed: props.framed,
+    ...(prefab ? {
+      nativeLayout: {
+        rawPosition: sprite.layoutPosition,
+        offset: prefab.offset,
+        rootPosition: prefab.position,
+        pivot: prefab.pivot,
+      },
+    } : {}),
   });
 }
 
@@ -57,7 +75,7 @@ watch(() => props.framed, updateImageProperties);
 </script>
 
 <template>
-  <div class="sprite" :class="sprite.effects ?? []"
+  <div class="sprite" :class="[sprite.effects ?? [], { 'speaker-dimmed': dimmed }]"
     :style="{ left: `${center}px` }"
   >
     <div class="sprite-frame"
@@ -141,6 +159,26 @@ watch(() => props.framed, updateImageProperties);
 .sprite.stealth {
   opacity: 0.5;
   filter: drop-shadow(0 0 5px cyan) blur(2px);
+}
+
+/* Native AVGPicController.FocusOrDefocus tweens Image.color toward RGB
+ * (0x66,0x66,0x66) — a 40% neutral multiply, preserving chroma rather than
+ * grayscale. Tween duration 0.266667s; returning to focus delays 0.233333s. */
+.sprite.speaker-dimmed:not(.stealth) {
+  filter: brightness(0.4);
+}
+.sprite:not(.stealth) {
+  transition:
+    filter var(--reader-portrait-duration, 0.266667s) linear
+      var(--reader-portrait-focus-delay, 0.233333s),
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.sprite.speaker-dimmed:not(.stealth) {
+  transition:
+    filter var(--reader-portrait-duration, 0.266667s) linear 0s,
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 @supports (mask-type: luminance) {

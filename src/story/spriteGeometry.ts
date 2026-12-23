@@ -1,14 +1,16 @@
 /**
- * Sprite layout shared by the reader's scene renderer.
- *
- * Reference: gfl-cutscene-interpreter stylesheet `.storydoll { width: 71% }`
- * on its square 700px story canvas. Its portraits are sized by the canvas
- * width, not by each PNG's native resolution; a 512px fairy and a 2048px
- * T-Doll therefore occupy the same square. We use the short side of the
- * full-viewport scene as that square's side so the proportions survive both
- * wide desktop and narrow/mobile viewports.
+ * Native AVG prefabs use a 1024×1024 dialogue canvas inside the 2048×1152
+ * logical stage. CanvasScaler matches width, so one logical unit is
+ * viewportWidth / 2048 physical pixels. Prefab root/orderScale and scripted
+ * Scale then determine the actual sprite width.
  */
-export const INTERPRETER_PORTRAIT_WIDTH_RATIO = 0.71;
+export const NATIVE_STAGE_WIDTH = 2048;
+export const NATIVE_STAGE_HEIGHT = 1152;
+/** A standard 1024 prefab is half the 2048 logical stage width. */
+export const PORTRAIT_REFERENCE_WIDTH_RATIO = 1024 / NATIVE_STAGE_WIDTH;
+export const NATIVE_MIDDLE_Y = -320;
+export const NATIVE_LEFT_X = -271;
+export const NATIVE_RIGHT_X = 371;
 const IDEAL_CENTER_TOP = 0.70;
 const FRAMED_ADJUSTMENT = 0.6;
 const FRAMED_WH_RATIO = 11 / 16;
@@ -26,36 +28,63 @@ export interface SpriteGeometry {
   clipPath: string;
 }
 
+export interface NativeSpriteLayout {
+  rawPosition?: [number, number];
+  /** orderScale.avgOffset in native canvas units. */
+  offset?: [number, number];
+  /** Serialized prefab root anchoredPosition. */
+  rootPosition?: [number, number];
+  pivot?: [number, number];
+}
+
 export interface SpriteGeometryInput {
   naturalWidth: number;
   naturalHeight: number;
-  /** Source scale, or <= 0 when the asset carries no override. */
+  /** Normalized effective scale (prefab root/orderScale or script override). */
   scale: number;
   /** Source centre, or negative sentinels when the asset carries no override. */
   center: readonly [number, number];
   containerWidth: number;
   containerHeight: number;
   framed?: boolean;
+  /** Native AVGPicController placement when drawn as a dialogue portrait. */
+  nativeLayout?: NativeSpriteLayout;
 }
 
 export function computeSpriteGeometry(input: SpriteGeometryInput): SpriteGeometry {
   const {
     naturalWidth, naturalHeight, containerWidth, containerHeight,
   } = input;
-  const canvasSize = Math.min(containerWidth, containerHeight);
-  const idealWidth = canvasSize * INTERPRETER_PORTRAIT_WIDTH_RATIO;
+  const unit = Math.min(
+    containerWidth / NATIVE_STAGE_WIDTH,
+    containerHeight / NATIVE_STAGE_HEIGHT,
+  );
+  const idealWidth = 1024 * unit
+    * (input.scale > 0 ? input.scale : 1);
   const idealHeight = idealWidth * (naturalHeight / naturalWidth);
-  const idealScale = idealWidth / naturalWidth;
-  const scale = idealScale * (input.scale > 0 ? input.scale : 1);
+  const scale = idealWidth / naturalWidth;
 
   const width = scale * naturalWidth;
   const height = scale * naturalHeight;
   const [centerX, centerY] = input.center;
 
   if (!input.framed) {
-    const left = -scale * (centerX > 0 ? centerX : naturalWidth / 2);
-    const top = containerHeight * IDEAL_CENTER_TOP
+    let left = -scale * (centerX > 0 ? centerX : naturalWidth / 2);
+    let top = containerHeight * IDEAL_CENTER_TOP
       - scale * (centerY > 0 ? centerY : naturalHeight / 2);
+    if (input.nativeLayout) {
+      const rawY = input.nativeLayout.rawPosition?.[1] ?? 0;
+      // Native normal portraits do not apply orderScale.avgOffset; that is
+      // only used by the communication-box branch. Authored prefab pivots
+      // are semantically required: top-pivot art hangs below its slot point,
+      // center-pivot art is centred on it.
+      const pivotX = input.nativeLayout.pivot?.[0] ?? 0.5;
+      const pivotY = input.nativeLayout.pivot?.[1] ?? 0.5;
+      left = -pivotX * width;
+      const anchorY = containerHeight / 2
+        - (NATIVE_MIDDLE_Y + rawY) * unit;
+      top = anchorY - (1 - pivotY) * height;
+    }
     return {
       boxWidth: width,
       boxHeight: height,
@@ -88,4 +117,18 @@ ${boxWidth - left}px ${boxHeight - top}px, ${-left}px ${boxHeight - top}px)`;
     top,
     clipPath,
   };
+}
+
+/** Native horizontal slot offsets in 1440-unit stage coordinates. */
+export function nativeSlotX(index: number, count: number): number {
+  if (count <= 1) {
+    return 0;
+  }
+  if (count === 2) {
+    return index === 0 ? NATIVE_LEFT_X : NATIVE_RIGHT_X;
+  }
+  if (index === 0) {
+    return NATIVE_LEFT_X;
+  }
+  return index === count - 1 ? NATIVE_RIGHT_X : 0;
 }

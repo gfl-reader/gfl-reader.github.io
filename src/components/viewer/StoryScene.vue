@@ -8,6 +8,10 @@ import AnimatedText from './AnimatedText.vue';
 import SpriteImageView from '../media/SpriteImage.vue';
 import type { HistoryLine, SpriteImage } from '../../story/interpreter';
 import { isCgArtwork, resolveCoverGeometry } from '../../story/coverGeometry';
+import { isDimmedPortrait } from '../../story/spritePresentation';
+import {
+  NATIVE_STAGE_HEIGHT, NATIVE_STAGE_WIDTH, nativeSlotX,
+} from '../../story/spriteGeometry';
 
 // eslint-disable-next-line import/no-unresolved
 import circleSvg from '../../assets/circle.svg?raw';
@@ -30,6 +34,8 @@ const props = defineProps<{
   cgVisible?: number,
   classes: string[],
   narratorHtml: string,
+  /** Plain current speaker label, used to focus the matching portrait. */
+  speaker?: string,
   sprites: SpriteImage[],
   options: SelectLine['select'],
   remote: Set<string>,
@@ -191,8 +197,12 @@ function emitClick(event: MouseEvent) {
 const backgroundSpace = ref<HTMLDivElement>();
 function computeCenter(i: number) {
   const div = backgroundSpace.value!;
-  const unit = div.clientWidth / (props.sprites.length + 1);
-  return (i + 1) * unit;
+  const stage = Math.min(
+    div.clientWidth / NATIVE_STAGE_WIDTH,
+    div.clientHeight / NATIVE_STAGE_HEIGHT,
+  );
+  const rawX = props.sprites[i].layoutPosition?.[0] ?? 0;
+  return div.clientWidth / 2 + (nativeSlotX(i, props.sprites.length) + rawX) * stage;
 }
 
 const resizing = ref(false);
@@ -377,6 +387,7 @@ watch(() => props.history, (history) => {
           :center="computeCenter(i)"
           :container="backgroundSpace!"
           :framed="remote.has(sprite.id)"
+          :dimmed="isDimmedPortrait(sprite, sprites, speaker ?? '')"
           :key="sprite.id"
         >
         </sprite-image-view>
@@ -443,53 +454,87 @@ watch(() => props.history, (history) => {
   flex-wrap: wrap;
   align-content: center;
   z-index: 3;
-  margin: 0.5em 1.2em 0.5em 1.2em;
-  max-width: calc(100% - 2.4em);
-  row-gap: 0.5em;
+  /* Native 1264×711 frame: 58px squares at x18/y12, 31px horizontal gap. */
+  margin: 1.688vmin 0 0 2.532vmin;
+  gap: 1.55vmin;
+  max-width: calc(100% - 5.064vmin);
 }
 .story-background .button-slot button {
-  color: white;
-  background-color: #0b0b0d99;
-  border: 1px solid #ffffffb3;
+  color: #e1e1de;
+  background:
+    linear-gradient(155deg, rgba(68, 66, 61, 0.54) 0%,
+      rgba(27, 27, 25, 0.7) 46%, rgba(20, 21, 20, 0.78) 100%);
+  border: 1px solid rgba(196, 198, 191, 0.62);
   border-radius: 0;
-  width: 45px;
-  height: 45px;
+  box-sizing: border-box;
+  width: 8.157vmin;
+  height: 8.157vmin;
+  padding: 0;
   position: relative;
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  filter: drop-shadow(1px 1px 2px #0009);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.045), 0 0 3px #0008;
+  filter: none;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .story-background .button-slot button.toggled {
   color: #fdb300;
-  border-color: #fdb300;
-  background-color: #0b0b0dd9;
-  box-shadow: 0 0 3px #fdb30066;
+  border-color: #e8b548;
+  background:
+    linear-gradient(155deg, rgba(82, 61, 26, 0.62), rgba(27, 22, 14, 0.82));
+  box-shadow: inset 0 0 0 1px #ffd66b22, 0 0 5px #fdb30055;
 }
 .story-background .button-slot button:not(:first-child) {
-  margin-left: 1em;
+  margin-left: 0;
 }
 .story-background .button-slot button:hover {
-  background-color: #0b0b0dd9;
-  border-color: #ffffff;
-  box-shadow: none;
+  border-color: #e7e5d8;
+  background:
+    linear-gradient(155deg, rgba(86, 83, 74, 0.64), rgba(34, 34, 30, 0.82));
+  box-shadow: inset 0 0 0 1px #ffffff18, 0 0 4px #000a;
 }
 .story-background .button-slot button:active {
   background-color: #1a1a1fe6;
-  box-shadow: 0 0 2px #000a inset;
+  box-shadow: inset 0 0 5px #000c;
 }
 .story-background .button-slot button > svg {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 30px;
-  height: 30px;
+  left: 1.27vmin;
+  top: 1.27vmin;
+  width: 3.94vmin;
+  height: 3.94vmin;
+}
+.story-background .button-slot button > svg.native-log-icon {
+  left: 0.985vmin;
+  top: 1.125vmin;
+  width: 3.94vmin;
+  height: 2.532vmin;
+  color: #fafcfa;
+}
+.story-background .button-slot button > svg.native-auto-icon {
+  left: 0.985vmin;
+  top: 0.6vmin;
+  width: 2.532vmin;
+  height: 3.657vmin;
 }
 .story-background .button-slot button > span {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  padding-right: 3px;
+  right: 0.7vmin;
+  bottom: 0.45vmin;
+  color: #a3a5a2;
+  font-family: 'Bahnschrift', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  font-stretch: condensed;
+  font-size: 3.094vmin;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-shadow: 0 1px 1px #000b;
+  transform: scaleX(0.8);
+  transform-origin: right bottom;
+}
+.story-background .button-slot button.toggled > span {
+  color: #fdb300;
 }
 
 .story-background .background-image, .story-background > .background-image > img {
@@ -570,26 +615,48 @@ watch(() => props.history, (history) => {
 .dialog {
   position: absolute;
   bottom: 0;
-  min-width: 300px;
-  min-height: 3.5em;
+  box-sizing: border-box;
+  min-width: min(120vmin, calc(100vw - 4vmin));
+  min-height: 26.301vmin;
   margin: auto;
-  margin-bottom: 2em;
-  width: calc(100% - 2em);
-  max-width: 64em;
+  margin-bottom: 3.798vmin;
+  width: min(120vmin, calc(100vw - 4vmin));
+  max-width: none;
   left: 0;
   right: 0;
+  padding: 0;
 
-  border: 1.5px solid #ccca;
-  box-shadow: inset 0 0 1px black;
-  background-image: radial-gradient(#ccc8 0, #000a 0.6px);
-  background-size: 4px 4px;
-  clip-path: polygon(0 0, 0 100%, 100% 100%, 100% 18px, 258px 18px, 240px 0);
+  /* Measured from the native 1264×711 frame: 851×188 outer box, raised
+   * name area to (501,497)→(527,523), 1.5px translucent neutral outline,
+   * near-black fill and a 6.2px additive dot grid at reference size. */
+  border: 0.211vmin solid rgba(239, 239, 239, 0.36);
+  box-shadow: inset 0 0 0 0.211vmin rgba(90, 89, 90, 0.6);
+  background-color: rgba(16, 12, 13, 0.702);
+  background-image: radial-gradient(circle,
+    rgba(255, 255, 255, 0.11) 0 0.105vmin, transparent 0.134vmin);
+  background-size: 0.872vmin 0.872vmin;
+  background-position: 0.25vmin 0.25vmin;
+  clip-path: polygon(0 0, 41.42vmin 0, 45.08vmin 3.657vmin, 100% 3.657vmin, 100% 100%, 0 100%);
 
   /* TODO: Decide what fonts to use.
    * On Firefox, using online fonts with AnimatedText seems to cause flickering text.
    */
-  font-family: 'Noto Sans SC', sans-serif;
-  color: white;
+  font-family: 'Noto Sans SC', 'Noto Sans', sans-serif;
+  font-size: 4.167vmin;
+  color: #f5f6f5;
+}
+.dialog::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: 41.48vmin;
+  top: 0.07vmin;
+  width: 5.18vmin;
+  height: 0.211vmin;
+  background: rgba(239, 239, 239, 0.36);
+  transform: rotate(45deg);
+  transform-origin: left center;
+  pointer-events: none;
 }
 .dialog .corner {
   position: absolute;
@@ -605,9 +672,10 @@ watch(() => props.history, (history) => {
 
 .dialog .text {
   font-family: var(--reader-font, 'Noto Sans SC', sans-serif);
-  font-size: calc(1.1em * var(--reader-text-scale, 1));
-  line-height: var(--reader-line-height, 1.4);
-  margin: 0.5em 1.2em 1.2em 1.2em;
+  font-size: calc(3.646vmin * var(--reader-text-scale, 1));
+  line-height: calc(4.371vmin * var(--reader-text-scale, 1));
+  margin: 4.45vmin 1.4vmin 0 4.5vmin;
+  color: #f5f6f5;
   word-wrap: break-word;
   overflow-y: auto;
   height: 5em;
@@ -701,30 +769,37 @@ watch(() => props.history, (history) => {
   margin-right: 6px;
   width: 12px;
   height: 12px;
+  /* Native 19px ring at the measured seam above the wordmark. */
+  transform: translateY(17px) scale(1.583333);
+  transform-origin: center;
 }
 
 .narrator-box {
-  height: 24px;
+  height: 3.657vmin;
 }
 .narrator-box .narrator {
   display: inline-block;
-  height: 24px;
+  height: 100%;
   vertical-align: top;
 }
 .narrator-box .narrator span {
-  font-size: 1.2em;
-  margin-left: 1em;
+  display: inline-block;
+  margin-left: 4.3vmin;
+  font-size: 1em;
+  font-weight: 400;
+  line-height: 1;
+  color: #f5f6f5;
 }
 .narrator-box .narrator-corner {
-  display: inline-block;
+  display: block;
   position: absolute;
-  top: 0;
-  right: 0;
-  height: 24px;
-  width: calc(100% - 238px);
-  background: linear-gradient(0.25turn, #ccca 0, #ccca 18px, #fdb300c0 19px);
-  clip-path: polygon(0 0, 25px 25px, 100% 25px, 100% 0);
-  box-shadow: 0 0 2px black;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 178, 0, 0.702);
+  clip-path: polygon(45.49vmin 3.516vmin, 100% 3.516vmin, 100% 5.204vmin, 47.18vmin 5.204vmin);
+  box-shadow: none;
+  pointer-events: none;
 }
 
 @keyframes loading-spin {

@@ -24,6 +24,8 @@ export type Tags = {
 export interface SpriteImage extends CharacterSprite {
   image: HTMLImageElement;
   effects?: string[];
+  /** Original scripted `<Position>x,y</Position>` layout offset. */
+  layoutPosition?: [number, number];
 }
 
 export type HistoryLine = {
