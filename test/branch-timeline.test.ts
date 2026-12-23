@@ -247,6 +247,7 @@ describe('in-script route choice mapping', () => {
         if (!rule.targetKey) return;
         const label = contextualRouteLabel(source, rule.targetKey);
         assert.ok(label.length > 0, `${source} -> ${rule.targetKey} has contextual wording`);
+        assert.ok(!label.includes('('), `${source} -> ${rule.targetKey} has no stage-name suffix: ${label}`);
       });
     });
     const do2 = contextualRouteLabel('-25-4-1.txt', '-25-5-1.txt');
@@ -256,8 +257,10 @@ describe('in-script route choice mapping', () => {
     assert.ok(do3.includes('Strongpoint No.3') && do3.includes('Thompson'));
     assert.ok(do4.includes('Strongpoint No.4') && do4.includes('MP40'));
     assert.notEqual(do2, do3, 'identical source wording gets distinct contextual labels');
-    assert.ok(contextualRouteLabel('-25-4-1.txt', '-25-13-2first.txt').includes('Howl of Terror'));
+    assert.equal(contextualRouteLabel('-25-4-1.txt', '-25-13-2first.txt'), 'Seize the command post and abandon Strongpoint No.2');
     assert.ok(contextualRouteLabel('-25-5-1.txt', '-25-6-1.txt').includes('Withdraw'));
+    assert.equal(contextualRouteLabel('-25-2-1.txt', '-25-3-1.txt'), 'Hold the supply line with 416 until reinforcements arrive');
+    assert.equal(contextualRouteLabel('-26-9-1.txt', '-26-11-1.txt'), 'Only DEFY and Ange enter; establish a supply line and draw the enemies away');
     // Gameplay-outcome splits without option lines also get action-based names.
     const synthetic: [source: string, target: string, action: string][] = [
       ['-25-2-1.txt', '-25-3-1.txt', 'Hold the supply line'],

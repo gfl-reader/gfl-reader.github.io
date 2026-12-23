@@ -4,6 +4,7 @@ import {
 } from 'vue';
 
 import type { SpriteImage } from '../../story/interpreter';
+import { computeSpriteGeometry } from '../../story/spriteGeometry';
 
 const props = defineProps<{
   sprite: SpriteImage,
@@ -13,46 +14,18 @@ const props = defineProps<{
 }>();
 const url = computed(() => `url(${props.sprite.image.src})`);
 
-const idealHeightRatio = 1;
-const idealWHRatio = 11 / 16;
-const idealCenterTop = 0.70;
-const framedAdjustment = 0.6;
-const framedTopPadding = 0.10;
-
 function computeImageProperties() {
   const { sprite } = props;
   const { naturalWidth, naturalHeight } = sprite.image;
-  const { clientHeight } = props.container;
-
-  const idealHeight = clientHeight * idealHeightRatio;
-  const idealScale = idealHeight / naturalHeight;
-  const scale = idealScale * (sprite.scale > 0 ? sprite.scale : 1);
-
-  const width = scale * naturalWidth;
-  const height = scale * naturalHeight;
-  const [centerX, centerY] = sprite.center;
-
-  const centerRatio = idealCenterTop;
-
-  if (!props.framed) {
-    const left = -scale * (centerX > 0 ? centerX : naturalWidth / 2);
-    const top = clientHeight * centerRatio - scale * (centerY > 0 ? centerY : naturalHeight / 2);
-
-    return [width, height, width, height, left, top, 0, 0, 'none'];
-  }
-
-  const boxHeight = idealHeight * framedAdjustment;
-  const boxWidth = boxHeight * idealWHRatio;
-  const boxLeft = -boxWidth / 2;
-  const top = idealHeight * framedTopPadding;
-  const boxTop = clientHeight * centerRatio - idealHeight / 2 - top;
-  const left = boxWidth / 2 - scale * (centerX > 0 ? centerX : naturalWidth / 2);
-  return [
-    boxWidth, boxHeight, width, height,
-    boxLeft, boxTop, left, top,
-    `polygon(${-left}px ${-top}px, ${boxWidth - left}px ${-top}px, \
-${boxWidth - left}px ${boxHeight - top}px, ${-left}px ${boxHeight - top}px)`,
-  ];
+  return computeSpriteGeometry({
+    naturalWidth,
+    naturalHeight,
+    scale: sprite.scale,
+    center: sprite.center,
+    containerWidth: props.container.clientWidth,
+    containerHeight: props.container.clientHeight,
+    framed: props.framed,
+  });
 }
 
 const boxWidth = ref(0);
@@ -66,12 +39,16 @@ const top = ref(0);
 const clipPath = ref('');
 
 function updateImageProperties() {
-  const properties = computeImageProperties();
-  clipPath.value = properties[8] as string;
-  [
-    boxWidth.value, boxHeight.value, width.value, height.value,
-    boxLeft.value, boxTop.value, left.value, top.value,
-  ] = properties as number[];
+  const geometry = computeImageProperties();
+  boxWidth.value = geometry.boxWidth;
+  boxHeight.value = geometry.boxHeight;
+  width.value = geometry.width;
+  height.value = geometry.height;
+  boxLeft.value = geometry.boxLeft;
+  boxTop.value = geometry.boxTop;
+  left.value = geometry.left;
+  top.value = geometry.top;
+  clipPath.value = geometry.clipPath;
 }
 updateImageProperties();
 onMounted(() => window.addEventListener('resize', updateImageProperties));
