@@ -101,6 +101,7 @@ const emit = defineEmits<{
   (event: 'home'): void,
   (event: 'navigate', key: string): void,
   (event: 'timeline-select', key: string): void,
+  (event: 'route-choice', key: string): void,
   (event: 'open-map'): void,
   (event: 'resume-checked'): void,
   (event: 'story-loaded'): void,
@@ -130,6 +131,9 @@ const text = ref('');
 const ended = ref(false);
 const auto = ref(false);
 const options = ref<SelectLine['select']>([]);
+/** Stage-graph choices shown in-script when a gameplay split has no option lines. */
+const routeOptions = ref<SelectLine['select']>([]);
+const routeOptionTargets = new Map<number, string>();
 const history: HistoryLine[] = [];
 let startTime = 0;
 let lastBGM = '';
@@ -400,7 +404,7 @@ function nextLine(option?: number) {
     showingHistory.value = undefined;
     return;
   }
-  if (option === undefined && options.value.length > 0) {
+  if (option === undefined && (options.value.length > 0 || routeOptions.value.length > 0)) {
     return;
   }
   if (option !== undefined && options.value.length > 0) {
@@ -451,6 +455,23 @@ function nextLine(option?: number) {
     l = story.next();
   }
   options.value = [];
+  const fallbackChoices = props.navigationEnabled && !auto.value
+    ? props.branchChoices ?? []
+    : [];
+  if (fallbackChoices.length > 1) {
+    routeOptionTargets.clear();
+    routeOptions.value = fallbackChoices.map((choice, index) => {
+      routeOptionTargets.set(index + 1, choice.key);
+      return {
+        key: index + 1,
+        option: { text: choice.title.split(' — ').pop() ?? choice.title },
+      };
+    }) as SelectLine['select'];
+    afterAdvance();
+    return;
+  }
+  routeOptions.value = [];
+  routeOptionTargets.clear();
   // Keep the final prose on screen behind the completion panel. Only use the
   // generic placeholder for a file that never produced visible text.
   if (visibleStoryText(text.value) === '') {
@@ -491,11 +512,13 @@ function resetScene() {
   text.value = '';
   ended.value = false;
   options.value = [];
+  routeOptions.value = [];
+  routeOptionTargets.clear();
   stopAllAudio();
   history.splice(0);
 }
 
-async function updateStory(chunk?: string) {
+async function updateStory(chunk?: string, restart = false) {
   if (disposed) {
     return;
   }
@@ -503,7 +526,7 @@ async function updateStory(chunk?: string) {
   loadGeneration = generation;
   // Save where we left the previous story, unless it was deliberately marked
   // unread while jumping backwards (the record is gone in that case).
-  if (loadedStoryKey.value !== ''
+  if (!restart && loadedStoryKey.value !== ''
     && !(props.resetKeys ?? []).includes(loadedStoryKey.value)
     && progress.stories[loadedStoryKey.value] !== undefined) {
     saveProgressNow();
@@ -543,7 +566,7 @@ async function updateStory(chunk?: string) {
   preloading.value = false;
   nextLine();
 
-  const record = getStoryProgress(loadedStoryKey.value);
+  const record = restart ? undefined : getStoryProgress(loadedStoryKey.value);
   const checkpoint = props.resumeAtChoice && record?.checkpoint
     && (record.checkpoint.language ?? record.language ?? 'en') === storyLanguage.value
     ? record.checkpoint
@@ -589,7 +612,23 @@ async function updateStory(chunk?: string) {
   emit('story-loaded');
 }
 updateStory(props.chunk);
-watch(() => props.chunk, updateStory);
+watch(() => props.chunk, (nextChunk) => updateStory(nextChunk));
+
+async function restartStory() {
+  await updateStory(props.chunk, true);
+}
+defineExpose({ restartStory });
+
+function chooseDisplayedOption(option: number) {
+  const target = routeOptionTargets.get(option);
+  if (target) {
+    routeOptions.value = [];
+    routeOptionTargets.clear();
+    emit('route-choice', target);
+    return;
+  }
+  nextLine(option);
+}
 
 function applySnapshot(snapshot: StorySnapshot) {
   background.value = snapshot.background;
@@ -758,6 +797,10 @@ function selectTimeline(key: string) {
   emit('timeline-select', key);
   timelineOpen.value = false;
 }
+function openTimelineStages() {
+  timelineOpen.value = false;
+  emit('open-map');
+}
 
 watch(() => props.timeline?.map((part) => `${part.key}:${part.status}`).join('|'), () => {
   timelineOpen.value = false;
@@ -900,9 +943,9 @@ onUnmounted(() => {
     :remote="remote"
     :text-html="text"
     :pop-char-animation-interval="4200 / settings.textSpeed"
-    :options="options"
+    :options="routeOptions.length > 0 ? routeOptions : options"
     @click="() => { auto = false; nextLine(); }"
-    @choose="(v) => nextLine(v)"
+    @choose="(v) => chooseDisplayedOption(v)"
     @animation-finished="scheduleAuto"
     :loading="loading || preloading"
     :history="showingHistory"
@@ -1088,6 +1131,8 @@ onUnmounted(() => {
         <div v-if="timelineOpen" class="timeline-panel" @click.stop>
           <div class="timeline-panel-head">
             <span>Chapter timeline</span>
+            <button v-if="navigationEnabled && canOpenMap" class="timeline-stages"
+              @click="openTimelineStages">Stage selection</button>
           </div>
           <div class="timeline-track">
             <div class="timeline-track-inner">
@@ -1182,6 +1227,22 @@ onUnmounted(() => {
   font-size: 0.68em;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+.timeline-stages {
+  padding: 0.15em 0.55em;
+  border: 1px solid #fdb30088;
+  background: #fdb30012;
+  color: #fdb300;
+  font-family: inherit;
+  font-size: 1em;
+  letter-spacing: 0.08em;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.timeline-stages:hover,
+.timeline-stages:focus-visible {
+  background: #fdb3002e;
+  border-color: #fdb300;
 }
 .timeline-track {
   position: relative;

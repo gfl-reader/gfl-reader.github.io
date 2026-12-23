@@ -16,7 +16,7 @@ import '@vue-flow/minimap/dist/style.css';
 
 import { CHAPTER_EDGES, CHAPTER_GROUPS } from './edges';
 import StoryNode from './StoryNode.vue';
-import { alignNearbyRows, routedNodeEdgePath } from './edgeRouting';
+import { alignColumnLeft, alignNearbyRows, routedNodeEdgePath } from './edgeRouting';
 import { getStoryProgress } from '../../story/progress';
 import { chapters as chapterPresets } from '../../story/chapterData';
 
@@ -144,6 +144,10 @@ function layout(chapter: string) {
       group.forEach(copyDeep);
       dagre.layout(graph);
       alignNearbyRows(graph);
+      if (chapter === 'main::EP. 10.75 Continuum Turbulence') {
+        // The three endings right of Black Doll share one tidy left edge.
+        alignColumnLeft(graph, '-25-11-1.txt');
+      }
       graph.edges().forEach(({ v, w }) => {
         const edgeData = graph.edge(v, w) as { points?: { x: number; y: number }[] };
         const sourceNode = graph.node(v);

@@ -75,6 +75,12 @@ function clampPosition(
   }
   const min = start / (1 - visible);
   const max = (end - visible) / (1 - visible);
+  if (min > max) {
+    // The viewport still includes some baked padding because auto-zoom is
+    // capped. Centre that partial view on the artwork instead of hugging one edge.
+    const centered = ((start + end) / 2 - visible / 2) / (1 - visible);
+    return clamp(centered, 0, 1);
+  }
   return clamp(preferred, min, Math.max(min, max));
 }
 
@@ -95,6 +101,8 @@ export function resolveCoverGeometry(input: {
   boxHeight: number;
   imageWidth: number;
   imageHeight: number;
+  /** Maximum automatic zoom relative to the cover-fill baseline. */
+  maxAutoZoom?: number;
 }): ResolvedCoverGeometry {
   const requested: CoverCropRequest = {
     x: input.crop?.x ?? 50,
@@ -115,11 +123,15 @@ export function resolveCoverGeometry(input: {
   const drawnWidth = imageWidth * scale;
   const drawnHeight = imageHeight * scale;
   // CSS transform scale around the same position used for transform-origin.
-  const zoom = Math.max(
+  const requiredZoom = Math.max(
     requested.zoom,
     boxWidth / (drawnWidth * safeWidth),
     boxHeight / (drawnHeight * safeHeight),
   );
+  const ceiling = input.maxAutoZoom === undefined
+    ? requiredZoom
+    : Math.max(requested.zoom, input.maxAutoZoom);
+  const zoom = Math.min(requiredZoom, ceiling);
   const visibleX = boxWidth / (zoom * drawnWidth);
   const visibleY = boxHeight / (zoom * drawnHeight);
   const px = clampPosition(requested.x / 100, visibleX, bounds.left, bounds.right);
@@ -128,91 +140,5 @@ export function resolveCoverGeometry(input: {
     x: Math.round(px * 1000000) / 10000,
     y: Math.round(py * 1000000) / 10000,
     zoom: Math.round(zoom * 1000000) / 1000000,
-  };
-}
-
-export interface ContainedZoomGeometry {
-  /** Total scale relative to the uncropped, as-is contain view. */
-  zoom: number;
-  /** CSS transform-origin percentages within the image element box. */
-  originX: number;
-  originY: number;
-}
-
-function clampCenter(
-  preferred: number,
-  visible: number,
-  start: number,
-  end: number,
-): number {
-  if (visible >= 1 - 1e-9) {
-    return preferred;
-  }
-  const min = start + visible / 2;
-  const max = end - visible / 2;
-  if (min > max) {
-    // The viewport still includes some baked padding. Keep the crop centred
-    // on the artwork instead of hugging one edge.
-    return (start + end) / 2;
-  }
-  return clamp(preferred, min, max);
-}
-
-/**
- * Story backgrounds and CG illustrations start from the whole image as-is
- * (object-fit: contain). Auto-zoom then scales toward filling the viewport
- * with real artwork, optionally clamped so a minimum share of the CG remains
- * visible. Returning zoom 1 means "leave it as-is".
- */
-export function resolveContainedZoom(input: {
-  url?: string;
-  boxWidth: number;
-  boxHeight: number;
-  imageWidth: number;
-  imageHeight: number;
-  /** Optional maximum scale relative to the contained image (1 = no zoom). */
-  maxZoom?: number;
-}): ContainedZoomGeometry {
-  const {
-    boxWidth, boxHeight, imageWidth, imageHeight,
-  } = input;
-  if (boxWidth <= 0 || boxHeight <= 0 || imageWidth <= 0 || imageHeight <= 0) {
-    return { zoom: 1, originX: 50, originY: 50 };
-  }
-  const scale = Math.min(boxWidth / imageWidth, boxHeight / imageHeight);
-  const drawnWidth = imageWidth * scale;
-  const drawnHeight = imageHeight * scale;
-  const bounds = safeBoundsForUrl(input.url) ?? FULL_BOUNDS;
-  const safeWidth = Math.max(0.0001, bounds.right - bounds.left);
-  const safeHeight = Math.max(0.0001, bounds.bottom - bounds.top);
-  const requiredZoom = Math.max(
-    boxWidth / (drawnWidth * safeWidth),
-    boxHeight / (drawnHeight * safeHeight),
-  );
-  const ceiling = input.maxZoom === undefined
-    ? requiredZoom
-    : Math.max(1, input.maxZoom);
-  const zoom = Math.max(1, Math.min(requiredZoom, ceiling));
-  const visibleX = Math.min(1, boxWidth / (drawnWidth * zoom));
-  const visibleY = Math.min(1, boxHeight / (drawnHeight * zoom));
-  const centerX = clampCenter(0.5, visibleX, bounds.left, bounds.right);
-  const centerY = clampCenter(0.5, visibleY, bounds.top, bounds.bottom);
-  if (Math.abs(zoom - 1) < 1e-9) {
-    return { zoom: 1, originX: 50, originY: 50 };
-  }
-  // With a centred contain baseline, scale around an origin chosen so the
-  // desired source point lands at the viewport centre on both axes.
-  const baseX = (boxWidth - drawnWidth) / 2;
-  const baseY = (boxHeight - drawnHeight) / 2;
-  const originXPx = (
-    boxWidth / 2 - centerX * drawnWidth * zoom - baseX * zoom
-  ) / (1 - zoom);
-  const originYPx = (
-    boxHeight / 2 - centerY * drawnHeight * zoom - baseY * zoom
-  ) / (1 - zoom);
-  return {
-    zoom: Math.round(zoom * 1000000) / 1000000,
-    originX: Math.round((originXPx / boxWidth) * 1000000) / 10000,
-    originY: Math.round((originYPx / boxHeight) * 1000000) / 10000,
   };
 }
