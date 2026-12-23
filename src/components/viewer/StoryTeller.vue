@@ -17,6 +17,7 @@ import {
 import { loadSettings, settings } from '../../story/settings';
 import { getPreloadedAudio } from '../../story/audio';
 import { resolveMediaUrl } from '../../story/remote';
+import { contextualRouteLabel, resolveRouteChoice } from '../../story/routeChoices';
 import {
   flushProgress, getStoryProgress, loadProgress, progress,
   recordStoryState, setLastStory, setStoriesRead,
@@ -171,6 +172,23 @@ function stripHtml(html: string) {
   div.innerHTML = html;
   return div.textContent ?? '';
 }
+
+const displayedOptions = computed<SelectLine['select']>(() => {
+  if (routeOptions.value.length > 0) {
+    return routeOptions.value;
+  }
+  return options.value.map((entry) => {
+    const original = stripHtml(entry.option?.text ?? '');
+    const decision = resolveRouteChoice(loadedStoryKey.value, original);
+    if (!decision?.targetKey) {
+      return entry;
+    }
+    const label = contextualRouteLabel(loadedStoryKey.value, decision.targetKey, original);
+    return label === original
+      ? entry
+      : { ...entry, option: { ...entry.option, text: label } };
+  }) as SelectLine['select'];
+});
 
 /** The Brocatel compiler escapes Markdown punctuation in its Lua output. */
 function cleanStoryText(html: string) {
@@ -462,9 +480,12 @@ function nextLine(option?: number) {
     routeOptionTargets.clear();
     routeOptions.value = fallbackChoices.map((choice, index) => {
       routeOptionTargets.set(index + 1, choice.key);
+      const shortTitle = choice.title.split(' — ').pop() ?? choice.title;
       return {
         key: index + 1,
-        option: { text: choice.title.split(' — ').pop() ?? choice.title },
+        option: {
+          text: contextualRouteLabel(storyKey.value, choice.key, shortTitle),
+        },
       };
     }) as SelectLine['select'];
     afterAdvance();
@@ -943,7 +964,7 @@ onUnmounted(() => {
     :remote="remote"
     :text-html="text"
     :pop-char-animation-interval="4200 / settings.textSpeed"
-    :options="routeOptions.length > 0 ? routeOptions : options"
+    :options="displayedOptions"
     @click="() => { auto = false; nextLine(); }"
     @choose="(v) => chooseDisplayedOption(v)"
     @animation-finished="scheduleAuto"
