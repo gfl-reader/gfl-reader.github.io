@@ -9,6 +9,8 @@ export type StoryStatus = 'reading' | 'read';
 export interface SavedSprite {
   key: string;
   effects?: string[];
+  /** Original numeric `<Scale>` override for the currently displayed line. */
+  scale?: number;
 }
 
 export interface SavedBgm {

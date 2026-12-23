@@ -17,6 +17,7 @@ import { parseReaderRoute, storyHash } from '../../story/links';
 import ReadingOrderView from './ReadingOrderView.vue';
 import StoryTeller from '../viewer/StoryTeller.vue';
 import { compileMarkdown } from '../../story/compiler';
+import { applySpriteScaleOverrides } from '../../story/spriteTransforms';
 import {
   STORY_PATH_PREFIX,
 } from '../../types/assets';
@@ -170,7 +171,8 @@ async function switchStory() {
       throw new Error(`story not found: ${key}`);
     }
     loadedLanguage.value = usedLanguage;
-    chunk.value = await compileMarkdown(markdown);
+    const source = usedLanguage === 'en' ? applySpriteScaleOverrides(markdown, key) : markdown;
+    chunk.value = await compileMarkdown(source);
     html.value = micromark(markdown, {
       allowDangerousHtml: true,
       extensions: [directive()],

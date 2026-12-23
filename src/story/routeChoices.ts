@@ -75,66 +75,66 @@ export const ROUTE_CHOICES: Record<string, RouteChoiceRule[]> = {
  * Reader-facing names for CT's route decisions. The source repeats the same
  * template wording at several strongpoints and leaves gameplay-only outcomes
  * without option lines at all; these labels say what the Commander is
- * actually choosing at that point in the story. The parenthesised name is
- * the destination/outcome shown by the stage graph.
+ * actually choosing at that point in the story. Destination stage names stay
+ * out of the buttons; the stage graph supplies them separately.
  */
 export const CONTEXTUAL_ROUTE_LABELS: Record<string, Record<string, string>> = {
   '-24-2-1.txt': {
-    '-24-4-1.txt': 'Go to the helipad for repairs (Safe House)',
-    '-24-3-2first.txt': 'Fight to the Sangvis command post (Nightfall)',
+    '-24-4-1.txt': 'Go to the helipad for repairs',
+    '-24-3-2first.txt': 'Fight to the Sangvis command post',
   },
   '-24-6-1.txt': {
-    '-24-8-1.txt': 'Rescue the Griffin T-Dolls — hold out until they escape (The Last Day)',
-    '-24-7-1.txt': 'Capture the command post and abandon the rescue (Farewell, Scarecrow)',
+    '-24-8-1.txt': 'Rescue the Griffin T-Dolls — hold out until they escape',
+    '-24-7-1.txt': 'Capture the command post and abandon the rescue',
   },
   '-25-2-1.txt': {
-    '-25-3-1.txt': 'Hold the supply line with 416 until reinforcements arrive (Griffin Expendables)',
-    '-25-12-2first.txt': 'Fail to hold the line — the base falls before reinforcements arrive (Roaring Sun)',
+    '-25-3-1.txt': 'Hold the supply line with 416 until reinforcements arrive',
+    '-25-12-2first.txt': 'Fail to hold the line — the base falls before reinforcements arrive',
   },
   '-25-4-1.txt': {
-    '-25-5-1.txt': "Rescue 9A-91's echelon at Strongpoint No.2 — escort them to the helipad (Defense Outpost 3)",
-    '-25-13-2first.txt': 'Seize the command post and abandon Strongpoint No.2 (Howl of Terror)',
+    '-25-5-1.txt': "Rescue 9A-91's echelon at Strongpoint No.2 — escort them to the helipad",
+    '-25-13-2first.txt': 'Seize the command post and abandon Strongpoint No.2',
   },
   '-25-5-1.txt': {
-    '-25-7-1.txt': 'Push on to rescue Thompson at Strongpoint No.3 (Defense Outpost 4)',
-    '-25-6-1.txt': 'Withdraw from Strongpoint No.3 and occupy the command post (Just Kidding)',
+    '-25-7-1.txt': 'Push on to rescue Thompson at Strongpoint No.3',
+    '-25-6-1.txt': 'Withdraw from Strongpoint No.3 and occupy the command post',
   },
   '-25-7-1.txt': {
-    '-25-8-1.txt': "Take the risk: rescue MP40's trapped logistics team at Strongpoint No.4 (Exploratory Attack)",
-    '-25-6-1.txt': 'Forgo the rescue and withdraw from Strongpoint No.4 (Just Kidding)',
+    '-25-8-1.txt': "Take the risk: rescue MP40's trapped logistics team at Strongpoint No.4",
+    '-25-6-1.txt': 'Forgo the rescue and withdraw from Strongpoint No.4',
   },
   '-25-11-1.txt': {
-    '-25-14-2first.txt': 'Head for the radar: leave Squad 404 and join Griffin (Safe and Sound)',
-    '-25-15-2first.txt': 'Head for the helipad: regroup with Squad 404 (Short-lived Peace)',
-    '-25-16-2first.txt': "Stay at the command post for Griffin's special operation (Final Flight)",
+    '-25-14-2first.txt': 'Head for the radar: leave Squad 404 and join Griffin',
+    '-25-15-2first.txt': 'Head for the helipad: regroup with Squad 404',
+    '-25-16-2first.txt': "Stay at the command post for Griffin's special operation",
   },
   '-26-2-1.txt': {
-    '-26-3-1.txt': 'Launch the flare over the Red Zone — shorter route, higher radiation (Red Zone)',
-    '-26-4-1.txt': 'Launch the flare over the Yellow Zone — more enemies, lower radiation (Yellow Zone)',
+    '-26-3-1.txt': 'Launch the flare over the Red Zone — shorter route, higher radiation',
+    '-26-4-1.txt': 'Launch the flare over the Yellow Zone — more enemies, lower radiation',
   },
   '-26-3-1.txt': {
     '-26-4-1.txt': 'Take AK-12’s advice — divert toward the Yellow Zone',
-    '-26-15-2first.txt': "Push on through the Red Zone — Ange's infection becomes fatal (Final Order)",
+    '-26-15-2first.txt': "Push on through the Red Zone — Ange's infection becomes fatal",
   },
   '-26-4-1.txt': {
-    '-26-6-1.txt': "Trace the rescue team's signal mark on foot (Mark)",
-    '-26-5-1.txt': 'Give up finding the mark — head for lower-contamination ground and signal for rescue (Vengeance)',
+    '-26-6-1.txt': "Trace the rescue team's signal mark on foot",
+    '-26-5-1.txt': 'Give up finding the mark — head for lower-contamination ground and signal for rescue',
   },
   '-26-5-1.txt': {
-    '-26-7-1.txt': 'Hold the trench until the rescue party arrives (A New Hope)',
-    '-26-15-2first.txt': "Fail to hold out — Ange's infection runs out of time (Final Order)",
+    '-26-7-1.txt': 'Hold the trench until the rescue party arrives',
+    '-26-15-2first.txt': "Fail to hold out — Ange's infection runs out of time",
   },
   '-26-7-1.txt': {
-    '-26-8-2first.txt': 'Fight our way out — break through the encirclement (Sum of All Wraths)',
-    '-26-9-1.txt': "Sneak out — slip past the military's scouts (Vile Rats)",
+    '-26-8-2first.txt': 'Fight our way out — break through the encirclement',
+    '-26-9-1.txt': "Sneak out — slip past the military's scouts",
   },
   '-26-9-1.txt': {
-    '-26-10-2first.txt': 'Everyone enters the building; AK-12 and AN-94 retreat from a friendly helipad (Luck)',
-    '-26-11-1.txt': 'Only DEFY and Ange enter; establish a supply line and draw the enemies away (Bad News)',
+    '-26-10-2first.txt': 'Everyone enters the building; AK-12 and AN-94 retreat from a friendly helipad',
+    '-26-11-1.txt': 'Only DEFY and Ange enter; establish a supply line and draw the enemies away',
   },
   '-26-12-1.txt': {
-    '-26-13-1.txt': 'Hold out long enough for DEFY to finish rigging the IEDs (Stumbling Block)',
-    '-26-18-2first.txt': 'Fail to finish the IEDs in time — abort the mission (Victor)',
+    '-26-13-1.txt': 'Hold out long enough for DEFY to finish rigging the IEDs',
+    '-26-18-2first.txt': 'Fail to finish the IEDs in time — abort the mission',
   },
 };
 

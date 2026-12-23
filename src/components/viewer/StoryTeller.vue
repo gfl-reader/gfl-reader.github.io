@@ -18,6 +18,7 @@ import { loadSettings, settings } from '../../story/settings';
 import { getPreloadedAudio } from '../../story/audio';
 import { resolveMediaUrl } from '../../story/remote';
 import { contextualRouteLabel, resolveRouteChoice } from '../../story/routeChoices';
+import { parseSpriteEffects } from '../../story/spriteTransforms';
 import {
   flushProgress, getStoryProgress, loadProgress, progress,
   recordStoryState, setLastStory, setStoriesRead,
@@ -294,9 +295,11 @@ function updateLine(line: string, tags: Tags) {
         if (!effects || effects === '') {
           return image;
         }
+        const parsed = parseSpriteEffects(effects);
         return {
           ...image,
-          effects: effects.split(','),
+          effects: parsed.names,
+          ...(parsed.scale !== undefined ? { scale: parsed.scale } : {}),
         };
       })
       .filter((s) => s) as SpriteImage[];
@@ -327,7 +330,11 @@ function makeSnapshot(): StorySnapshot {
     classes: [...classes.value],
     narrator: narrator.value,
     narratorColor: narratorColor.value,
-    sprites: sprites.value.map((s) => ({ key: s.id, effects: s.effects })),
+    sprites: sprites.value.map((s) => ({
+      key: s.id,
+      effects: s.effects,
+      ...(typeof s.scale === 'number' && s.scale > 0 ? { scale: s.scale } : {}),
+    })),
     remote: [...remote.value],
     text: text.value,
     options: options.value,
@@ -663,7 +670,11 @@ function applySnapshot(snapshot: StorySnapshot) {
     if (!image) {
       return [];
     }
-    return [saved.effects ? { ...image, effects: saved.effects } : image];
+    return [{
+      ...image,
+      ...(saved.effects ? { effects: saved.effects } : {}),
+      ...(typeof saved.scale === 'number' && saved.scale > 0 ? { scale: saved.scale } : {}),
+    }];
   });
   options.value = snapshot.options ?? [];
   ended.value = snapshot.ended;
