@@ -1,0 +1,402 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Saki\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-saki/Pic_Saki_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-saki/Pic_Saki_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-saki/Pic_Saki_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-saki/Pic_Saki_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-saki/Pic_Saki_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ninja\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/npc-ninja/Pic_Ninja_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Sakura\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-sakura/Pic_Sakura_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-sakura/Pic_Sakura_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-sakura/Pic_Sakura_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MizunoAi\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-mizunoai/Pic_MizunoAi_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Junko\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-junko/Pic_Junko_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-junko/Pic_Junko_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Yugiri\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Lily\", \"sprites\": [{\"name\": \"8\", \"url\": \"/images/npc-lily/Pic_Lily_8.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Wonder.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/2023saga_revengelive_b.png\", \"/audio/bgm/m_halloween19_host.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/images/background/2023saga_livingroom_c.png\", \"/audio/se/AVG_20Winter_Horn_Car.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/2023saga_park_b.png\", \"/images/background/black.png\", \"/images/background/2023saga_street_a.png\", \"/images/background/2023saga_villanight.png\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/guncglake.png\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/m_wv_scenario.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_Awkward.m4a\", \"/audio/se/AVG_Stiff.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_flag.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/BGM_Saga_AVG_Dusk.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/audio/se/AVG_Zipper.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_livingroom_c.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! You rush into the living room of the mansion and start rummaging around in a panic.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Saki, help me find it!</p>
+
+:sprites[NPC-Saki/2/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>Okay!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The performance is only two hours away, but you are forced to return to the mansion riding behind Saki on her motorbike because you've forgotten to bring some important IDs.</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You have absolutely no memory of where you've left the IDs, so you are searching through every possible place in the living room frantically. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Your anxiety level increases with every minute.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>C'mon, IDs! We're gonna be late if you don't show yourselves soon!</p>
+
+:sprites[NPC-Saki/3/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>What's the rush? Don't worry, I'll make sure we get back in time!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Saki pokes her head out from the messy clutter and thumps her chest confidently. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Your anxiety lets up a little, and you continue with the search.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Hurry, hurry, hurry... Come out already!</p>
+
+:sprites[NPC-Saki/3/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>Where the hell are they?!</p>
+
+:se[] /audio/se/AVG_flag.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clatter... The sound of furious rummaging resounds through every corner of the living room. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At long last, 15 minutes after you started your "demolition"...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Saki/0/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p><span style="font-size: 1.0em">Commander, I got them!</span></p>
+
+:sprites[NPC-Saki/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Great! </p>
+
+:sprites[NPC-Saki/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Now let's be on our way!</p>
+
+:sprites[NPC-Saki/4/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p><span style="font-size: 1.0em">Let's go!!!</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_street_a.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ten minutes later. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You look at the map in your hands, then at the street in front of you.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Saki, I don't think we're on the right path...</p>
+
+:sprites[NPC-Saki/3/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>Stop fussing! I'm just taking a shortcut! </p>
+
+:sprites[NPC-Saki/3/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>We'll get to the venue with time to spare!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Okay...</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You put down the map dutifully and decide to trust Saki.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_park_b.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Rope.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A while later. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You are shaken awake when the motorbike comes to an abrupt halt.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What happened? Are we there yet?</p>
+
+:sprites[NPC-Saki/2/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>...</p>
+
+:sprites[NPC-Saki/2/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Saki?</p>
+
+:sprites[NPC-Saki/2/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>I think... I might be lost...</p>
+
+:audio[] /audio/bgm/m_halloween19_host.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">Huhhh? Didn't you say you knew this shortcut?!</span></p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[NPC-Saki/3/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p><span style="font-size: 1.0em">Why are you yelling at me?! The shortcut somehow led me here!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The landscape is unfamiliar. The streets are unfamiliar. You flip through the map in a futile attempt to find out where you are.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ring-ring-ring... Your cell phone rings.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Hello?</p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="color: #00CCFF">What the hell are you up to?! The show is set to begin in an hour!</span></p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="color: #00CCFF">As the producer and manager, how come you still haven't submitted your papers?!</span></p>
+
+:sprites[NPC-Ninja/5/同时置暗] :remote[NPC-Ninja/5] :narrator[Commander] :color[#fff] <p>I've found them, and I'm on my way...</p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="color: #00CCFF">How far away are you?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Uh...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You look around the deserted neighborhood helplessly, trying to find something that can clue you in on your current location.</p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="color: #00CCFF">...You're not lost, are you?</span></p>
+
+:sprites[NPC-Ninja/5/同时置暗] :remote[NPC-Ninja/5] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="color: #00CCFF">You... got lost... in Saga?!</span></p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[NPC-Ninja/5/同时置暗] :remote[NPC-Ninja/5] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">I'm not from around these parts! So what if I got lost?!</span></p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="color: #00CCFF">Didn't you bring No. 2 with you?</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You glance at Saki, who is crouching by the road. She looks away glumly.</p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="color: #00CCFF">Alright, tell me what obvious signposts you can see around you. I'll come and get you.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Okay, I'm seeing...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You scan the sparse buildings around you carefully.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>A few tall trees with yellowing leaves, and a small river flows right by me. There's a convenience store across the street from me.</p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="color: #00CCFF">You got any idea how many places in Saga match this description?</span></p>
+
+:sprites[NPC-Ninja/5/同时置暗] :remote[NPC-Ninja/5] :narrator[Commander] :color[#fff] <p>Uh... Not really...</p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="font-size: 1.0em"><span style="color: #00CCFF">Just stay where you are and wait for me!</span></span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He hangs up angrily.</p>
+
+:sprites[NPC-Saki/2/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>Hey, what are we gonna do?</p>
+
+:sprites[NPC-Saki/2/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Wait for the production assistant to come and get us?</p>
+
+:sprites[NPC-Saki/2/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>How long will that take...?</p>
+
+:se[] /audio/se/AVG_engine_speedup.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rumble... The revving engines of several motorbikes interrupt your conversation. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A dozen young people dressed like biking gangsters appear in these remote suburbs. They pull over to the side of the road while having a heated argument. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You and Saki look at them reflexively.</p>
+
+:sprites[NPC-Saki/2/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>I'll see what their deal is.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Saki gets to her feet with the intention to mediate this argument. Remembering what happened before, you pull her back immediately.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No, get on the bike! We'll hang around somewhere else.</p>
+
+:sprites[NPC-Saki/2/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>Why?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Just get moving! Stop asking questions!</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You jump onto the backseat behind Saki and the two of you drive away.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/guncglake.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Some time later.</p>
+
+:audio[] /audio/bgm/m_wv_scenario.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You're crouching on the side of the road with your phone pressed against your ear.</p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="color: #00CCFF">...So you're telling me... While I'm out looking for you, you've moved somewhere else?</span></p>
+
+:sprites[NPC-Ninja/5/同时置暗] :remote[NPC-Ninja/5] :narrator[Commander] :color[#fff] <p>Yeah...</p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="color: #00CCFF">I don't even know what to say.</span></p>
+
+:sprites[NPC-Ninja/5/通讯框] :remote[NPC-Ninja/5] :narrator[Production Assistant] :color[#fff] <p><span style="color: #00CCFF">No. 1, I'll let you talk to your Commander.</span></p>
+
+:sprites[NPC-Sakura/2/通讯框] :remote[NPC-Sakura/2] :narrator[Sakura Minamoto] :color[#fff] <p><span style="color: #00CCFF">Commander, it's me!</span></p>
+
+:sprites[NPC-Sakura/2/通讯框] :remote[NPC-Sakura/2] :narrator[Sakura Minamoto] :color[#fff] <p><span style="color: #00CCFF">Are there any eye-catching landmarks around you? We've got to return to the venue soon!</span></p>
+
+:sprites[NPC-Saki/2/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>I think we're not far from the Forest Park...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>We're by a lake. There's a sign that says "No Fishing".</p>
+
+:sprites[NPC-Sakura/1/通讯框] :remote[NPC-Sakura/1] :narrator[Sakura Minamoto] :color[#fff] <p><span style="color: #00CCFF">A lake with a "No Fishing" sign near the Forest Park...</span></p>
+
+:sprites[NPC-Sakura/1/通讯框] :remote[NPC-Sakura/1] :narrator[Sakura Minamoto] :color[#fff] <p><span style="color: #00CCFF">I understand. We'll find you as soon as we can!</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sakura hangs up.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You sit down next to Saki and join her in spacing out.</p>
+
+:sprites[NPC-Saki/7/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>...It was my fault.</p>
+
+:sprites[NPC-Saki/7/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Huh?</p>
+
+:sprites[NPC-Saki/7/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>I shouldn't have tried to be clever and taken any shortcuts!</p>
+
+:sprites[NPC-Saki/7/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Don't say that. You just wanted to get us back to the venue quickly. </p>
+
+:sprites[NPC-Saki/7/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Besides, it's all thanks to you that we found the IDs in time.</p>
+
+:sprites[NPC-Saki/4/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>Heheh, you're right!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The grim mood lets up a little. You take out the pouch in which the IDs are stored as you chatter with Saki.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Zipper.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Vwoop... You unzip the pouch... to find it completely empty.</p>
+
+:se[] /audio/se/AVG_Awkward.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Saki/3/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/m_wv_title.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The tension that has just eased up returns instantly.</p>
+
+:se[] /audio/se/AVG_Stiff.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Saki turns her head stiffly to stare at you. She opens her quivering lips, as if to say something...</p>
+
+:se[] /audio/se/AVG_brake.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Squeeeak! A sharp braking sound rings out next to you.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[NPC-Sakura/0/position,scale] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p>Commander! Saki! We got you, finally!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sakura jumps out of the car cheerfully and runs toward you.</p>
+
+:sprites[NPC-MizunoAi/3/position,scale] :remote[] :narrator[Ai Mizuno] :color[#fff] <p>Gosh, I wasn't expecting so much drama over some IDs.</p>
+
+:sprites[NPC-Junko/1/position,scale] :remote[] :narrator[Junko Konno] :color[#fff] <p>Anyway, good thing we've got them back. Now let's get going.</p>
+
+:sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p><span style="font-size: 1.0em">What are you two still waiting for?! Get in the car!</span></p>
+
+:sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p><span style="font-size: 1.0em">The show begins in just 15 minutes!</span></p>
+
+:se[] /audio/se/AVG_20Winter_Horn_Car.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Honk, honk! The production assistant honks his car horn impatiently.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Saki/7/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>...</p>
+
+:sprites[NPC-Yugiri/0/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>What's the matter? Why do you look so deathly pale?</p>
+
+:sprites[NPC-Lily/8/position,scale] :remote[] :narrator[Lily Hoshikawa] :color[#fff] <p>Do you have an upset stomach?</p>
+
+:sprites[NPC-Sakura/1/position,scale] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p>Commander?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You raise the pouch painfully and show everyone its empty contents.</p>
+
+:sprites[NPC-Junko/0/position,scale] :remote[] :narrator[Junko Konno] :color[#fff] <p>What is the meaning of this?</p>
+
+:sprites[NPC-MizunoAi/3/position,scale] :remote[] :narrator[Ai Mizuno] :color[#fff] <p>If I remember correctly, this is the pouch in which the Commander stores our IDs...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Wonder.m4a
+
+:sprites[NPC-Sakura/2/position,scale,shake] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p><span style="font-size: 1.0em">Huh?!</span></p>
+
+:se[] /audio/se/AVG_Thunder_Dry.m4a
+
+:sprites[/0/] :remote[] :narrator[Production Assistant] :color[#fff] <p><span style="font-size: 1.0em">WHAAAAAT?!!!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The production assistant's wretched howl echoes through the quiet lakeside...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_revengelive_b.png
+
+:audio[] /audio/bgm/BGM_Saga_AVG_Dusk.m4a
+
+:se[] /audio/se/AVG_Pause.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the end, you are delayed so much all the audience has left by the time you finally arrive at the venue. </p>
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The organizers have angrily blacklisted Franchouchou. </p>
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You have no choice but to leave the venue and return to the mansion.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_villanight.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Franchouchou put on the show in the living room of the mansion. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As their only audience, you watch their performance for which they have put in a lot of effort to prepare on the sofa. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You've got to admit that the quality of their performance has room for improvement, but their sincerity and earnestness certainly shine through. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They keep up their dazzling smiles on the stage as you dissolve into a sobbing mess. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>If only... you had... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You can't stop beating yourself up for what happened.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then like a sudden power outage, everything goes dark around you.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>A power cut?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nobody answers you.</p>
+
+:se[] /audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Splash... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The waves strike the hull of the boat rhythmically. The salty sea air is laced with a barely noticeable tinge of floral fragrance.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What's going on?</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>The wheel of fate has started to turn again. </p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>You may have a chance to put things right.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What do you mean?</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>It has been set in motion since long ago. It will not stop now.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The boat suddenly surges forward at high speed. You can hear the sound of its bow cutting through the surface of the sea... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Somehow you have a feeling... you are about to be given a second chance.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

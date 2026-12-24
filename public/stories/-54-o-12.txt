@@ -1,0 +1,276 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Erma\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/erma/pic_Erma_NPC_8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/erma/pic_Erma_NPC_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"ColtWalker\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/coltwalker/Pic_ColtWalker_N_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR18\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/ar18/AR18_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Doctor\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-doctor/NPC-Doctor_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-doctor/NPC-Doctor_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-TD_Boy\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-td_boy/NPC-TD_Boy_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Soldier\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-soldier/NPC-YegorArm3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tareus\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-tareus/NPC-Tareus_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/2022summer_joint.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Amb_Rain_0.m4a\", \"/images/background/black.png\", \"/audio/se/RunStep.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/树林.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/GF_EV6_Motor_Loop.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/2022summer_vipseat.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Brain.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2022summer_joint.png
+
+:audio[] /audio/bgm/GF_EV6_Motor_Loop.m4a
+
+:se[] /audio/se/AVG_Amb_Rain_0.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The rain keeps pouring down. Gunshots and firelight fill the night, turning the dark, ruined carriage into an endless corridor of nightmares.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Maggie clings tightly to Erma's hand and runs through door after door.</p>
+
+:sprites[Erma/7/] :remote[] :narrator[Erma] :color[#fff] <p>...Are we really not going to take her? </p>
+
+:sprites[Erma/7/] :remote[] :narrator[Erma] :color[#fff] <p>At the very least, we ought to get her neural cloud core...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma looks back, but Maggie doesn't give her a chance to hesitate.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In fact, she's going so fast that she almost pulls Erma off her feet. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Maggie coldly interrupts Erma.</p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Maggie] :color[#fff] <p>If you waste a single moment, I'm going to leave you behind.</p>
+
+:sprites[Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A message comes in through the comms channel.</p>
+
+:sprites[AR18/6/position,通讯框] :remote[AR18/6] :narrator[Lyudmila] :color[#fff] <p><span style="color: #00CCFF">How long until you reach Carriage F02?</span></p>
+
+:sprites[ColtWalker/3/|AR18/6/position] :remote[AR18/6] :narrator[Maggie] :color[#fff] <p>40 seconds! </p>
+
+:sprites[ColtWalker/3/|AR18/6/position] :remote[AR18/6] :narrator[Maggie] :color[#fff] <p>No, half a minute tops!</p>
+
+:sprites[ColtWalker/3/|AR18/6/position,通讯框] :remote[AR18/6] :narrator[Lyudmila] :color[#fff] <p><span style="color: #00CCFF">...Then, do you have any questions?</span></p>
+
+:sprites[ColtWalker/3/|AR18/6/position] :remote[AR18/6] :narrator[Maggie] :color[#fff] <p>We just need to wait, yeah?</p>
+
+:sprites[ColtWalker/3/|AR18/6/position,通讯框] :remote[AR18/6] :narrator[Lyudmila] :color[#fff] <p><span style="color: #00CCFF">That's right. Help is on the way.</span></p>
+
+:sprites[ColtWalker/3/] :remote[] :narrator[Maggie] :color[#fff] <p>Then I'm good.</p>
+
+:sprites[Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>... </p>
+
+:sprites[Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>You're going to do something very dangerous, right?</p>
+
+:sprites[Erma/6/|AR18/6/position,通讯框] :remote[AR18/6] :narrator[Lyudmila] :color[#fff] <p><span style="color: #00CCFF">...Yeah. I'm going to do what I ought to do.</span></p>
+
+:sprites[Erma/6/|AR18/6/position] :remote[AR18/6] :narrator[Erma] :color[#fff] <p>...So you're not going to explain anything to me?</p>
+
+:sprites[Erma/6/|AR18/6/position,通讯框] :remote[AR18/6] :narrator[Lyudmila] :color[#fff] <p><span style="color: #00CCFF">...</span> </p>
+
+:sprites[Erma/6/|AR18/6/position,通讯框] :remote[AR18/6] :narrator[Lyudmila] :color[#fff] <p><span style="color: #00CCFF">I'm sorry, Doctor Hume is a military secret.</span></p>
+
+:sprites[Erma/7/|AR18/6/position] :remote[AR18/6] :narrator[Erma] :color[#fff] <p>...Do you want to back yourself up in my neural cloud? </p>
+
+:sprites[Erma/7/|AR18/6/position] :remote[AR18/6] :narrator[Erma] :color[#fff] <p>The Summer Garden—you should know what it is.</p>
+
+:sprites[AR18/6/position,通讯框] :remote[AR18/6] :narrator[Lyudmila] :color[#fff] <p><span style="color: #00CCFF">...There's no need for that.</span> </p>
+
+:sprites[AR18/6/position,通讯框] :remote[AR18/6] :narrator[Lyudmila] :color[#fff] <p><span style="color: #00CCFF">I work for the Military.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The transmission seems exceptionally quiet for a moment.</p>
+
+:sprites[AR18/6/position,通讯框] :remote[AR18/6] :narrator[Lyudmila] :color[#fff] <p><span style="color: #00CCFF">10 seconds.</span></p>
+
+:sprites[Erma/6/] :remote[] :narrator[Erma] :color[#fff] <p>...Is your real name Lyudmila?</p>
+
+:sprites[AR18/6/position,通讯框] :remote[AR18/6] :narrator[Lyudmila] :color[#fff] <p><span style="color: #00CCFF">...It's a name I have given myself.</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. </p>
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With that, Lyudmila terminates the transmission. </p>
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She listens to the pattering of rain outside the door, then she lowers her head and sighs.</p>
+
+:classes[!fade-in] :sprites[AR18/6/position,同时置暗] :remote[] :narrator[Instructor Я] :color[#fff] <p>...Do you regret this?</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[Lyudmila] :color[#fff] <p><span style="color: #66CDAA">You suck at telling jokes.</span></p>
+
+:sprites[AR18/6/position,同时置暗] :remote[] :narrator[Instructor Я] :color[#fff] <p>You're the field commander now, so this is your choice, whether you lose or win.</p>
+
+:sprites[AR18/6/position] :remote[] :narrator[Lyudmila] :color[#fff] <p><span style="color: #66CDAA">It's OUR choice, Instructor Я. </span> </p>
+
+:sprites[AR18/6/position] :remote[] :narrator[Lyudmila] :color[#fff] <p><span style="color: #66CDAA">...Because we are one.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2022summer_vipseat.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Amb_Rain_0.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Carriage F01, Intercontinental Railway train "Future".</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After taking in the fleeing passengers, the already cramped space becomes even more packed. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That unpleasant exchange at the door, in particular, has clearly divided the carriage into two camps. Dr. Rugosa is caught in between the original occupants and the later arrivals as they stare daggers at each other.</p>
+
+:sprites[NPC-Doctor/2/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Despite being sandwiched between the two parties, Rugosa seems almost oblivious to the tension.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Doctor/2/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>Clean her wounds.</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Yes, doctor.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He is entirely focused on the girl lying on the table. Much of her exposed skin shows small-scale silicification... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Fortunately, it's not very deep. Unfortunately, the harsh environment and her already frail constitution have caused complications that might kill her before ELID does.</p>
+
+:sprites[NPC-Doctor/2/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lucas wipes the sweat from Dr. Rugosa's forehead.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom—! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The firelight outside the window suddenly flickers, and a massive explosion comes from the other side of the door, which makes all the passengers shudder. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Those ruthless killers are still sweeping the train.</p>
+
+:sprites[/0/] :remote[] :narrator[Well-Dressed Woman] :color[#fff] <p>...What's in it for you to work so hard on saving her?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A woman from among the crowd watches Rugosa work and ventures a nervous question.</p>
+
+:sprites[NPC-Doctor/2/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, Dr. Rugosa's hands do not falter in the least because of the approaching shadow.</p>
+
+:sprites[NPC-Doctor/2/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>This girl's only family is a droid that none of you would even bother to look in the eye. </p>
+
+:sprites[NPC-Doctor/2/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>Right now, he is doing his best to fix the train's emergency systems.</p>
+
+:sprites[/0/] :remote[] :narrator[Rosita] :color[#fff] <p>Ugh...</p>
+
+:sprites[NPC-Doctor/2/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>If HE hasn't given up yet, then how could I?</p>
+
+:sprites[/0/] :remote[] :narrator[Well-Dressed Woman] :color[#fff] <p>...He's a droid. Protecting us is his job.</p>
+
+:sprites[NPC-Doctor/2/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>And I'm a doctor. Saving people is MY job.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After muttering deliriously for some time, Rosita's labored breathing gradually eases up.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rugosa checks her temperature with the back of his hand, and he, too, sighs in relief.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whum—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just then, the darkened carriage is suddenly bathed in the light again. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This sudden surprise banishes the dark clouds hanging over everyone's head. The passengers, who were all so glum just a second ago, all look up and around in a daze.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>It's not yet time to give up.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dr. Rugosa's deep and sonorous voice fills the room.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>...The dawn will come soon.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Muttering to himself, the doctor pulls a blanket over Rosita. He looks up at the tightly-shut carriage door.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The rest is up to you, Madam Instructor.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:se[] /audio/se/AVG_Amb_Rain_0.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Captain Ivan raises an eyebrow as he looks down at the corpse before him. </p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Danil's eyes are wide, like his death had completely taken him by surprise.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Captain Ivan] :color[#fff] <p>Dump the corpses here. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Captain Ivan] :color[#fff] <p>We just witnessed an in-fighting among the Sakharovs, tut-tut.</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[Soldier A] :color[#fff] <p>Yes, sir.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As he looks at the relit train in the distance, Captain Ivan picks up his communicator and makes a call.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The call connects.</p>
+
+:sprites[/0/] :remote[] :narrator[Captain Ivan] :color[#fff] <p>We have swept through 21 carriages so far. </p>
+
+:sprites[/0/] :remote[] :narrator[Captain Ivan] :color[#fff] <p>Should we continue?</p>
+
+:sprites[NPC-Tareus/3/通讯框] :remote[NPC-Tareus/3] :narrator[Tareus] :color[#fff] <p><span style="color: #00CCFF">Proceed.</span> </p>
+
+:sprites[NPC-Tareus/3/通讯框] :remote[NPC-Tareus/3] :narrator[Tareus] :color[#fff] <p><span style="color: #00CCFF">You are too inefficient.</span></p>
+
+:sprites[NPC-Tareus/3/同时置暗] :remote[NPC-Tareus/3] :narrator[Captain Ivan] :color[#fff] <p>Then grant us permission to use heavy weapons.</p>
+
+:sprites[NPC-Tareus/3/通讯框] :remote[NPC-Tareus/3] :narrator[Tareus] :color[#fff] <p><span style="color: #00CCFF">Permission granted, but wait until I eliminate this target.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tareus' cold, robotic voice rings with authority.</p>
+
+:sprites[/0/] :remote[] :narrator[Captain Ivan] :color[#fff] <p>Roger.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The transmission ends.</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[Soldier] :color[#fff] <p>Captain...</p>
+
+:sprites[/0/] :remote[] :narrator[Captain Ivan] :color[#fff] <p>Wait a little longer.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ivan hands the communicator to the adjutant beside him, then puts his hands behind his back and gazes at the train in the distance. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, he raises his head.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The rain has stopped.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

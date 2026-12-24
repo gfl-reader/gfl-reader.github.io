@@ -1,0 +1,262 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BossJustice\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/bossjustice/BossJustice.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-5\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-5/BOSS-6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-6\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-6/Destroyer.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-11\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-11/BOSS-11.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/bg-sewer.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_21Winter_Ink_Drop.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_Eurocity_Stop.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/images/background/2022saros_spotlight.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Jet_Speedup.m4a\", \"/images/background/19winter_lab.png\", \"/audio/se/AVG_fall_into_water.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/AVG_20Winter_Gate_Close.m4a\", \"/audio/se/AVG_Steam_Train.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/images/background/2022winter_tunnel.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:se[] /audio/se/AVG_21Winter_Ink_Drop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Drip... Drip... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The light grows dimmer as the slope continues downward. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The mist condenses on the surface of the overhead pipes and drips on the ground.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+:se[] /audio/se/AVG_Jet_Speedup.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A short distance beyond the staircase landing, the darkened lights shine once again. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Noisy machinery hums on both sides, and the dark, broad path seems to lead to an even deeper space beyond. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cool wind blows out continuously from the depths, carefully controlling the temperature of this half-enclosed area.</p>
+
+:classes[!fade-in] :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>We've finished scanning the internals of the machinery. It's just like what Squad Daybreak said; this is radiation-cleansing equipment. </p>
+
+:classes[!fade-in] :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>The two pipes in the middle running overhead are ventilation ducts, and the thinner ones beside them are energy conduits.</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Their footsteps echo through the corridor. The camera keeps moving forward, showing more of the same.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, a pair of double doors come into view.</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>What should we do? Should we check inside or continue downwards?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>......</p>
+
+- <p>Check the left door.</p>
+
+  `branch = 1`
+
+- <p>Head down the slope.</p>
+
+  `branch = 2`
+
+- <p>Check the right door.</p>
+
+  `branch = 3`
+
+`branch = 0`
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/m_avg_labyrinth.m4a
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is a sturdy metal door. The passcode locks seem to be controlled via the central system.</p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[Dreamer's Voice] :color[#fff] <p>Want me to give it a blast? Or do you want to try your luck?</p>
+
+`branch == 0 or branch == 1` :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>...Don't tell me it's 0000 or 1111?</p>
+
+`branch == 0 or branch == 1` :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>According to Mercury's information, it is indeed 0000.</p>
+
+`branch == 0 or branch == 1` :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Please enter the code.</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. The door opens.</p>
+
+`branch == 0 or branch == 1` :classes[blank !fade-in] :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Wait, seriously?! Do these Nytos really have such weak opsec?!</p>
+
+:background[] :classes[!night] /images/background/2022winter_tunnel.png
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a sealed room behind the door, as well as a control panel with a row of switches on it.</p>
+
+`branch == 0 or branch == 1` :classes[!fade-in] :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>What do these switches do?</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Judge's Voice] :color[#fff] <p>Wait, don't touch—</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dreamer casually flicks one and Judge immediately flips it back down.</p>
+
+:se[] /audio/se/AVG_BaseDoor_Close.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk! The room seems to shake.</p>
+
+`branch == 0 or branch == 1` :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Laaaaame!</p>
+
+`branch == 0 or branch == 1` :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>Look what I found!</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The camera turns to the control panel. On a nearby monitor, a blonde woman explains how to operate the surrounding facilities in perfect Interlingua. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>According to the operator, the lower levels of the platform area can be moved around. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is followed by a composite CGI video clip of two towers soaring into the heavens. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After the video ends, it loops around to the beginning, and the viewpoint pans from a vast city toward the twin towers under a bright blue sky, surrounded by trees, grass and flying birds, which make it look like a forested holiday resort. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two towers have a Relics Agency logo on them; this is clearly pre-WWIII footage.</p>
+
+`branch == 0 or branch == 1` :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Wait... So this building can fly? Seriously?</p>
+
+`branch == 0 or branch == 1` :sprites[BOSS-11/0/同时置暗] :remote[] :narrator[Judge's Voice] :color[#fff] <p>Why, are you planning to fall down with the tower once backup arrives?</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+`branch == 0 or branch == 1` :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>...Ahhh, I can't be bothered to wait for backup! I'm flipping the switch already!</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, nothing happens.</p>
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 1` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+`branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+`branch == 0 or branch == 2` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The air is getting more chilly and humid. As the lights grow brighter, the lines on the ground also become more distinct.</p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+`branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Is this... some kind of underground transport passage?</p>
+
+`branch == 0 or branch == 2` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a thick square column nearby, which grows wider the higher it gets until its flared top connects to that of another column—a design that is often used in construction to support vast weights. </p>
+
+`branch == 0 or branch == 2` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There's no doubt that these load-bearing columns were first laid down when the structure was first built.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, this underground area seems to have been designed in a pre-WWIII industrial style, in contrast to Paradeus' usual white decor. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a logo shaped like a blue globe on the outermost wall, but the paint has started to flake off.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Dreamer's Voice] :color[#fff] <p>This logo...</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Judge's Voice] :color[#fff] <p>It belongs to the Relics Agency from before WWIII. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Judge's Voice] :color[#fff] <p>That was when a Relics research craze swept the world and all governments built their own Relic research centers, each grander than the last. My guess is that this was from that era. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Judge's Voice] :color[#fff] <p>After that, WWIII broke out, interest in Relics waned, and it became a dump for wartime waste before being completely abandoned.</p>
+
+:se[] /audio/se/AVG_Camera_Focus.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The camera shifts again, shaking slightly as the Doll doing the filming walks forward.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Judge's Voice] :color[#fff] <p>I'm picking up movement. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Judge's Voice] :color[#fff] <p>Everyone, stay alert, and activate sonic sensors.</p>
+
+:se[] /audio/se/AVG_Steam_Train.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>(Rumble)</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Although the static is quite loud, the audio from the footage is still clearly audible—it sounds like a railway train rolling down a set of tracks.</p>
+
+:se[] /audio/se/AVG_Eurocity_Stop.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After turning a corner, a set of neat railway tracks suddenly comes into view. </p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An unmanned 12-car train pulls into the station, the cargo bed loaded with a pile of boxes the size of a small mountain.</p>
+
+`branch == 0 or branch == 2` :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>Two of them are filled with luxury supplies... Tsk, what's this, Norwegian lobsters and French wine? And the ones in the back are filled with metal ingots and some parts... </p>
+
+`branch == 0 or branch == 2` :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>And here I was wondering how they got all this crap to a godforsaken place like this. Turns out there was literally an underground shipping route.</p>
+
+`branch == 0 or branch == 2` :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>The outward bound trains are here. Come take a look.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Three trains are parked in the railyard, their bodies covered in a thick coating of dust.</p>
+
+`branch == 0 or branch == 2` :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Still, it looks like they haven't been driven out in a long time. </p>
+
+`branch == 0 or branch == 2` :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Should we follow the line and keep checking?</p>
+
+`branch == 0 or branch == 2` :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>According to our scans, the lines head out of the Dead Sea. </p>
+
+`branch == 0 or branch == 2` :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Our mission is to investigate Avernus, so let's go.</p>
+
+`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 2` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/m_avg_labyrinth.m4a
+
+:se[] /audio/se/AVG_20Winter_Gate_Close.m4a
+
+`branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Creeeak... </p>
+
+`branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The hidden door opens without much effort.</p>
+
+`branch == 0 or branch == 3` :classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:se[] /audio/se/AVG_fall_into_water.m4a
+
+`branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A humid stench smacks them in the face. Filthy water spills out of the transparent pool in the depths of the room and covers the ground. </p>
+
+`branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Above the pool, the wastewater pipes are still spewing all kinds of rubbish, as well as mangled Nyto corpses. </p>
+
+`branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beyond the two glass walls on either side of the room are a series of workbenches, used for sorting the incoming materials—dead plants, fragmented Collapse crystals, mechanical parts...</p>
+
+`branch == 0 or branch == 3` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It would seem this is Paradeus' "waste processing plant", used for sorting and recycling the refuse from above. </p>
+
+`branch == 0 or branch == 3` :classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>What cannot be salvaged here is dumped onto a conveyor belt and thrown into a fissure deep beneath the ground.</p>
+
+`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 3` :classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sensitive site exploitation completed.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

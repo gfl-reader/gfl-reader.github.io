@@ -1,0 +1,338 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ninja\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/npc-ninja/Pic_Ninja_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Fans\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-fans/Pic_Fans.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Sakura\", \"sprites\": [{\"name\": \"10\", \"url\": \"/images/npc-sakura/Pic_Sakura_D_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MizunoAi\", \"sprites\": [{\"name\": \"8\", \"url\": \"/images/npc-mizunoai/Pic_MizunoAi_D_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Junko\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/npc-junko/Pic_Junko_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Saki\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/npc-saki/Pic_Saki_D_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tae\", \"sprites\": [{\"name\": \"8\", \"url\": \"/images/npc-tae/Pic_Tae_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Lily\", \"sprites\": [{\"name\": \"10\", \"url\": \"/images/npc-lily/Pic_Lily_D.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"12\", \"url\": \"/images/npc-lily/Pic_Lily_D_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Yugiri\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_D_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_D_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/2023saga_failure.png\", \"/audio/se/AVG_Crowd.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Bar_Cheering_V2.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/bgm/GF_Emotional_Without_Chorus_loop.m4a\", \"/audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a\", \"/audio/bgm/BGM_Saga_AVG_Live_Bad.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_bedroom.png\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/se/AVG_Bite.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/images/background/2023saga_revengelive_a.png\", \"/audio/bgm/BGM_Truth.m4a\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Saga_AVG_Day.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_revengelive_a.png
+
+:audio[] /audio/bgm/BGM_Saga_AVG_Day.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...15 minutes before the show. </p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You've already made it to the seat reserved for you in the auditorium. You get an excellent view of the stage from this seat—it is easily the best spot to watch Franchouchou's performance. </p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Of course, it would have been a much better experience if you were not sandwiched between two familiar figures.</p>
+
+:classes[!fade-in] :sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>Are you confident about Franchouchou's performance tonight?</p>
+
+:sprites[NPC-Ninja/5/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Yeah... They'll be alright.</p>
+
+:sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>I've been looking forward to this for so long...</p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Anti-fans will always find fault in even the most outstanding performance. </p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Not to mention this is Franchouchou, who has invited Late Night Café and Gray Tree for guest appearances. The Coffee Lovers and Gray Tree fans will definitely be here to cause trouble!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...It won't come to that.</p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Wanna bet?</p>
+
+:sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Bet what?</p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>You give me 10 yen for every boo from the audience tonight! </p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>If there isn't a single boo throughout the entire concert, I'll give you 10,000 yen!</p>
+
+:sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>How tempting. I'm also in.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Alright, I'll be expecting a transfer of 10,000 yen from you then!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Saga_AVG_Live_Bad.m4a
+
+:se[] /audio/se/AVG_20Winter_Bar_Cheering_V2.m4a
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The lights in the auditorium slowly dim. It looks like the show is about to begin.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You raise your neon fan sign confidently...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_failure.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two hours later. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You have lost about 67,700,000 yen in total.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Production Assistant] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Franchouchou girls' features are twisted in pain and humiliation. Your own face is probably no better. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You have never been one to give up easily... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But right now, you'd rather be a speck of dust on the floor than a person.</p>
+
+:se[] /audio/se/AVG_Crowd.m4a
+
+:sprites[/0/] :remote[] :narrator[Audience] :color[#fff] <p><span style="font-size: 1.0em">Off with you! You call that a dance?! And you're way off key!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p>Ugh... We're so sorry!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You open your mouth, but your objections die in your throat. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You really can't argue with that considering the absolute fiasco Franchouchou's performance has been.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The masked girl with silver hair slowly turns toward you with a dumbfounded expression.</p>
+
+:sprites[/0/] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Are these... alien impersonators or something?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Maybe...</p>
+
+:sprites[/0/] :remote[] :narrator[Production Assistant] :color[#fff] <p><span style="font-size: 1.0em">What... what kind of lousy manager are you?!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I...</p>
+
+:se[] /audio/se/AVG_Crowd.m4a
+
+:sprites[/0/] :remote[] :narrator[Audience] :color[#fff] <p><span style="font-size: 1.0em">Get the hell off the stage!!!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The outraged crowd slings insult after insult. Yugiri tries her best to soothe a sobbing Sakura and Lily even though she can barely hold herself together.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meanwhile, Ai and Junko, both fighting to remain calm, are holding back a furious Saki.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_BaseDoor_Close.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The stagehand lowers the curtain to contain the commotion...</p>
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:classes[!fade-in] :sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>...That's it?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[NPC-Ninja/5/position,scale,shake] :remote[] :narrator[Production Assistant] :color[#fff] <p>Franchouchou's fate depended on this performance! </p>
+
+:sprites[NPC-Ninja/5/position,scale,shake] :remote[] :narrator[Production Assistant] :color[#fff] <p><span style="font-size: 1.0em">They will never recover from this train wreck!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smack! A Franchouchou fan sign thrown from who knows which direction hits you squarely.</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sign has been viciously smashed, and Franchouhou's smiling faces are no longer lit up.</p>
+
+:sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>... </p>
+
+:sprites[NPC-Ninja/5/position,scale] :remote[] :narrator[Production Assistant] :color[#fff] <p>I gotta go.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The production assistant disappears in the crowd without a backward glance.</p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>He looked totally heartbroken.</p>
+
+:sprites[NPC-Fans/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...He must be very disappointed.</p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>I just don't understand. </p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>They were spectacular in the face-off against Gray Tree, so where did it go wrong?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You replay the last few days in your mind. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>From the very beginning, you did not consider Franchouchou's training as a problem to be taken seriously. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You just helped them practice their intonation and rhythm occasionally, and once you saw that they could beat Gray Tree, you grew complacent and forgot all about their training...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>How did this happen...?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You thought Franchouchou's training was no different than the paperwork sitting on your desk in the command center. If you leave it there for long enough, someone will end up sorting it out for you. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But you forgot that this is not the Griffin base, and you don't have a diligent adjutant who does your work for you.</p>
+
+:sprites[NPC-Fans/0/position,scale] :remote[] :narrator[Die-Hard Fan] :color[#fff] <p>Go to the backstage to comfort them. I feel sorry for them.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Right...</p>
+
+:se[] /audio/se/AVG_Crowd.m4a
+
+:sprites[/0/] :remote[] :narrator[Audience] :color[#fff] <p><span style="font-size: 1.0em">REFUND! REFUND! REFUND!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You push your way through the crowd, almost hysterically. You dare not listen too closely to their angry mutters or meet their eyes.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bedroom.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the VVVIP's dressing room. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You shuffle into the room with heavy feet and are immediately greeted by a cloud of bleak misery. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Franchouchou girls have already removed their makeup and are weeping quietly on the couch.</p>
+
+:audio[] /audio/bgm/GF_Emotional_Without_Chorus_loop.m4a
+
+:classes[!fade-in] :sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p>Commander... we... </p>
+
+:classes[!fade-in] :sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p>We screwed up the show...</p>
+
+:sprites[NPC-MizunoAi/8/position,scale] :remote[] :narrator[Ai Mizuno] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Don't cry... You're still young. You will still have lots of opportunities...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You make a futile attempt to comfort them with empty words as you slump down next to them.</p>
+
+:sprites[NPC-Junko/7/position,scale] :remote[] :narrator[Junko Konno] :color[#fff] <p>Our fans must be terribly disappointed...</p>
+
+:sprites[NPC-Saki/11/position,scale] :remote[] :narrator[Saki Nikaido] :color[#fff] <p>Stop moping! Yes, we screwed up this time, but next time, we'll show everyone what we're made of!</p>
+
+:se[] /audio/se/AVG_Bite.m4a
+
+:sprites[NPC-Tae/8/position,scale] :remote[] :narrator[Tae Yamada] :color[#fff] <p>Munch... munch... (She is munching on some dried shredded squid dejectedly.)</p>
+
+:sprites[NPC-Lily/10/position,scale] :remote[] :narrator[Lily Hoshikawa] :color[#fff] <p>Would anyone even come to our shows again...?</p>
+
+:sprites[NPC-Yugiri/7/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>As long as we persevere, someone will stop and watch us shine.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The air grows still and silent once again. You can hear the suppressed sobs. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You desperately want to say something, but deep down, you know that nothing you say will change anything. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All you can do is live with the guilt that you did not give Franchouchou's training the attention and dedication it deserved.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm sorry...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is the second time you've apologized to them. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But unlike the first time, when you were full of determination to start over, this time you feel utterly hopeless.</p>
+
+:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[Sakura Minamoto] :color[#fff] <p>It wasn't your fault...</p>
+
+:sprites[NPC-Junko/7/position,scale] :remote[] :narrator[Junko Konno] :color[#fff] <p>Commander, please don't blame yourself...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Warm hands cover yours. Even now, they still trust you.</p>
+
+:sprites[NPC-Yugiri/8/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Don't cry...</p>
+
+:sprites[NPC-Lily/12/position,scale,shake] :remote[] :narrator[Lily Hoshikawa] :color[#fff] <p>Commander is making Lily cry...!</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The girls surround you and envelop you in a silent but firm embrace. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You can feel their hot tears and woeful sighs on your skin.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You can't help but close your eyes, hoping to escape from this moment of despair...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the dark, there are no tears, no empty bravado. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is nothing there. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You stand in the dark for some time before you realize something doesn't seem quite right.</p>
+
+:se[] /audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Splash... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The waves strike the hull of the boat rhythmically. The salty sea air is laced with a barely noticeable tinge of floral fragrance.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Where am I?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A vaguely familiar voice speaks up from behind you.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>You ruined the show for those kids.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I...</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>If you could do this all over again, would you still let it end like this?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>The wheel of fate has started to turn again.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Do I still have a chance? Can I really start over?</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>It has been set in motion since long ago. It will not stop now.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The boat suddenly surges forward at high speed. You can hear the sound of its bow cutting through the surface of the sea...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/bg-dorm.png
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You open your eyes and find yourself lying on the cold floor.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Your mind is blank. You feel like you have had a very long dream, but you cannot recall anything about it. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The television screen is still showing the selection menu of the same game. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #FFFF00">"Please select your preference from the following options."</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What is this all about...?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You're suddenly overcome by a terrible headache. You get up to look for some painkillers, so you do not notice... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p> The cursor has taken the liberty to pick out an option for you.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Card_Reader.m4a
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. </p>
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The wheel of fate starts spinning again.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

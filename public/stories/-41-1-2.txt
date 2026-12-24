@@ -1,0 +1,582 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AngeStreet\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-angestreet/NPC-AngeStreet.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-PasserbyM\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-passerbym/NPC-PasserbyM.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/an94/pic_AN94_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/rpk16/pic_RPK16_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ak12/AK12_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ak12/AK12_laugh.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15/pic_AK15.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Jason\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-jason/pic_NPC-Jason_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Morridow\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/images/background/bg-wall.png\", \"/audio/se/Rope.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/images/background/2019summer_12.png\", \"/images/background/bg-slum.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wall.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bremen Suburbs, Germany.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bremen is an important city within the decontaminated zone in East Germany. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Since WWIII, the government has implemented many policies aimed at preserving the city's diversity and promoting continuous development, which has attracted a large influx of immigrants. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The government initially proposed different schemes to address this issue, but the city's limited resources simply cannot cope with the excess population, so a significant floating population is forced to reside in the refugee camps, struggling to make ends meet. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>These refugees displaced from contaminated zones are desperate for land on which to survive, and the local government has clearly underestimated their desperation. Even to this day, many homeless refugees still flock to Bremen to take their chances.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The border entrance is teeming with people. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Not everyone gets to become a resident of Bremen - even a simple shack in the refugee settlement is extremely hard to come by. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All immigrants, refugee or not, have to undergo vigorous vetting procedures just to enter Bremen. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Those who do not carry a travel pass issued by the government will not be allowed to travel to the other side of the quarantine wall, even if they have crossed the quarantine belt.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>...</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-PasserbyM/0/] :remote[] :narrator[Refugee] :color[#fff] <p>...Oh, sorry for bumping into you.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-PasserbyM/0/] :remote[] :narrator[Angelia] :color[#fff] <p>That's alright. Please go ahead.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-PasserbyM/0/] :remote[] :narrator[Refugee] :color[#fff] <p>M-May I?</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Sure. </p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I'm waiting for someone.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Angelia's voice is unusually gentle.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Angelia has been standing at the checkpoint under the scorching sun for 15 minutes, all the while letting people from behind take her place in the queue. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is dressed like a destitute beggar and wrapped up thoroughly to cover up her ghastly scars. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She does not wish to attract any kind of attention. Fortunately, her appearance is not all that uncommon even in this summer heat. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>People in this day and age have all sorts of reasons to obscure their bodies.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>(...Only two left?)</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The queue at the checkpoint is not moving very quickly, but it is moving nonetheless. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The crowd hasn't been deliberately organized, but everything is proceeding in an orderly fashion, which is a sign of competent management. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The people around Ange have come and gone. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Which makes the two men loitering like her all the more conspicuous.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>(They don't seem to be armed... Are they not taking me seriously?) </p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>(Or are firearms just hard to conceal in a place like this?)</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange raises her arm and knocks on the railings next to her. The clang is drowned out by the bustling crowd and her odd gesture has gone unnoticed. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But the men that she has her eyes on are visibly unnerved by the "signal" that they think she just sent, and their wandering gaze zeros in on her at the same time, even if just for an instant.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>...Good morning.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange meets their eyes. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two men flinch and look away at the same time - the worst mistake to make when following someone is to arouse the target's suspicion; that's basic stalking technique, and it is this conditioned reflex that Ange is exploiting.</p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The moment they shift their gaze, Ange immediately pulls down her hood and ducks into the crowd. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It only takes the blink of an eye for her stalkers to realize their target has disappeared from sight, but for an agent as experienced as Ange, this tiny amount of time is more than enough.</p>
+
+:sprites[/0/] :remote[] :narrator[Agent A] :color[#fff] <p>Crap!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Realizing their serious blunder, the men waste no time and spring into action immediately. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, the noisy and tightly-packed crowd poses a challenging obstacle. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even the well-trained agents cannot pass through them easily.</p>
+
+:sprites[/0/] :remote[] :narrator[Agent A] :color[#fff] <p>We've lost her!</p>
+
+:sprites[/0/] :remote[] :narrator[Agent B] :color[#fff] <p>Split up! </p>
+
+:sprites[/0/] :remote[] :narrator[Agent B] :color[#fff] <p>We've got to find her! Don't let her enter the city!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Bremen soldiers standing guard at the checkpoint do not seem to have noticed the small commotion. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is good news for both Ange and her unwelcomed pursuers, since none of them wants the situation to get out of hand. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As if by some kind of tacit agreement, both sides are doing their best to keep a low profile even though tension is running extremely high.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>(...Which means...) </p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>(They're not from the city then?)</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That makes sense - if they were from Bremen, they could have waited until she was inside the city. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange knows that the entire world is watching her every move, and yet she has put herself in danger once again. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She's just reckless like that.</p>
+
+:sprites[/0/] :remote[] :narrator[Agent A] :color[#fff] <p>Where the hell did she go... </p>
+
+:sprites[/0/] :remote[] :narrator[Agent A] :color[#fff] <p>Urk!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>One of the agents is searching in the crowd when a pair of powerful arms lock around his neck. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Swifty, silently, and completely oblivious to his assailant's deadly presence, he is overcome almost instantaneously.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[Agent A] :color[#fff] <p>Hm! Hnng!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Unable to even make a sound, his face flushes like a tomato about to burst. In a few seconds, he loses consciousness and collapses onto the ground.</p>
+
+:sprites[/0/] :remote[] :narrator[Child Refugee] :color[#fff] <p>...??</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>...Hush.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange smiles at the gawking child and gestures for him to keep quiet. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The boy, with snot dangling from his nose, turns and runs back to his mother. He keeps looking back at Ange, but his mother simply urges him to keep up with the crowd.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The incident seems to have gone largely unnoticed. Even if there are witnesses, nobody would stop for this. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It does not affect their livelihood, after all.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>By the time the other agent realizes that he has lost contact with his colleague, Ange has once again vanished among the flock of refugees.</p>
+
+:sprites[/0/] :remote[] :narrator[Agent B] :color[#fff] <p>Schneider! </p>
+
+:sprites[/0/] :remote[] :narrator[Agent B] :color[#fff] <p>Verdammt... This woman is as slippery as an eel!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A sudden thought sends chills running down his spine. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They are meant to be the hunters, but the tables have turned in just a few short minutes. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is utterly inconceivable to him.</p>
+
+:sprites[/0/] :remote[] :narrator[Agent B] :color[#fff] <p>I thought she was just some stupid bitch who's dumb enough to come alone. </p>
+
+:sprites[/0/] :remote[] :narrator[Agent B] :color[#fff] <p>Turns out she's no joke... Scheiße! She's totally toying with us!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cursing is not going to solve his problem. Right now, it's imperative that he finds this damnable woman from within the crowd. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The traffic is hindering his movements; it shouldn't be any different for her.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He is also an elite who has survived hellish training. He could have easily subdued her if he could just get a little closer... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That is how it should have played out.</p>
+
+:sprites[/0/] :remote[] :narrator[Agent B] :color[#fff] <p>Hng!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The agent finally breaks free from the crowd. Just as he is about to turn the corner... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A punch lands squarely on the bridge of his nose.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>What a joke. You're too careless. You should always be prepared for your target to counterattack, you know?</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Agent B] :color[#fff] <p>D-Dammit!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The indignant agent retaliates, but Ange dodges his blow nonchalantly.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Who are you? Who sent you?</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Agent B] :color[#fff] <p>Cut the crap and go to hell!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ignoring his threat, Ange seizes the opportunity and delivers a heavy blow to the man's face with a crescent kick. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The kick sends his shades flying and knocks the agent down before he can even gasp.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange lowers her leg and inspects the man, who is lying in a crumpled pile on the ground. Once she is certain that he is out cold, she lets herself relax a little.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Just two? This is too easy.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[Agent C] :color[#fff] <p>Arms in the air.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>...Have I missed something? </p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>And here I was just wondering.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as Ange is about to stand up, a third man comes out of nowhere and points a pistol straight at her.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I thought you didn't think firearms would be necessary.</p>
+
+:sprites[/0/] :remote[] :narrator[Agent C] :color[#fff] <p>We clearly underestimated you. </p>
+
+:sprites[/0/] :remote[] :narrator[Agent C] :color[#fff] <p>It would be wise for you to come quietly with me.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Really? </p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I believe it would be wise for YOU to just leave quietly.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange retorts, completely unperturbed.</p>
+
+:sprites[/0/] :remote[] :narrator[Agent C] :color[#fff] <p>I don't think so.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>You will when you wake up.</p>
+
+:sprites[/0/] :remote[] :narrator[Agent C] :color[#fff] <p>Wha—?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man takes a blow in the back of his neck. Ange swears she could hear the crack of broken bone. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Without even a chance to pull the trigger, the agent topples over.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange looks placidly at her partners, who have approached without a sound.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I hope he's not dead.</p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>I held back.</p>
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Hm, somehow I don't think this gentleman's spine agrees. </p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Oh, what a shame. He's still breathing.</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[Angelia] :color[#fff] <p>Drag him into the alley back there. Get the other two as well.</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>What would you have done if we hadn't shown up in time? </p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Why didn't you let us stay with you? Don't you know it's very dangerous to split up even for just a few minutes?</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[Angelia] :color[#fff] <p>If I were him, I'd have been relieved that you hadn't shown up in time. After all, he wouldn't have had to stay so long in the hospital if I had taken him down myself.</p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>Miss Ange wants to eliminate the spies who have been following her before we enter the city, that's why she had to bait them into revealing themselves. </p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>They wouldn't have fallen for it if we had been with her.</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Not that they're very professional, seeing that they fell for it at all. </p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>I expected more from the Germans.</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[Angelia] :color[#fff] <p>They don't seem to be sent by the government, and they're too weak to be Paradeus. </p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[Angelia] :color[#fff] <p>It's probably just some random gang messing about. We shouldn't waste time on such amateurs. </p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[Angelia] :color[#fff] <p>Still, we weren't actually followed by that many people, so I suppose our disguises are working pretty well.</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Is this why you've split the team up?</p>
+
+:sprites[AN94/11/position|RPK16/7/position] :remote[] :narrator[AN-94] :color[#fff] <p>Though I am a bit puzzled by the grouping...</p>
+
+:sprites[AN94/11/position|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Oh? Got something against me, dear Antje?</p>
+
+:sprites[AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>...S-Stop pulling my leg, Renate.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I'm asking you to be sisters because it's easier to disguise the two of you as civilians entering the city. </p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>This is Germany; we're not here on holiday. </p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>We must keep a low profile on this mission.</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>That's true; those two stick out like sore thumbs even in civilian clothing. </p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Is that also why you've given us weird-ass names?</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[Angelia] :color[#fff] <p>Are they weird? </p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[Angelia] :color[#fff] <p>I think they suit you.</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>So Miss 94 is "gracious" and I'm "reborn"? </p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Your way of naming people sure is straightforward.</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[Angelia] :color[#fff] <p>Remember to address each other by your aliases once you're in.</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Shouldn't we wait for the two who look like actual sisters?</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>You'll see when we get inside.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With the nuisance taken care of, the reunited trio join the crowd once again and enter the town leading into Bremen. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The quarantine wall towers above the huddling slipshod buildings. Residents of this town sometimes look up and watch as large metal birds soar through the sky, directly across the satellite town and into Bremen.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-slum.png
+
+:classes[fade-in !blank] :sprites[AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>We're through. </p>
+
+:classes[fade-in !blank] :sprites[AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>Where is our informant?</p>
+
+:classes[!fade-in] :sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[Angelia] :color[#fff] <p>We'll meet him after we rendezvous with Lucia and Erwin. </p>
+
+:classes[!fade-in] :sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[Angelia] :color[#fff] <p>Now that we're in Bremen, we should be safe for the time being.</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>You mean 12 and 15? I just can't get used to these names.</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[Angelia] :color[#fff] <p>You'll get used to them soon enough.</p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>This is the first time I've visited East Germany. </p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>I didn't expect it to be like this.</p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[Angelia] :color[#fff] <p>Getting a sense of novelty? </p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[Angelia] :color[#fff] <p>Things aren't really that different from back home.</p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>Hm... You're right. </p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>Most of the refugees at the checkpoint will only get to live in this satellite town.</p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[Angelia] :color[#fff] <p>Even so, it's more than they could hope for. </p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[Angelia] :color[#fff] <p>It certainly beats living in fear and being doused in radiation out in the Yellow Zone. </p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[Angelia] :color[#fff] <p>It's the same for people everywhere.</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>I'm surprised you two are in the mood for idle chatter. Don't you think we're standing out a bit too much? </p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Also, we've been here for a while, but there's no sign of Erwin or Lucia. </p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Are you sure they actually know where we're meeting up?</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[Angelia] :color[#fff] <p>Yes, they simply haven't arrived.</p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>Then maybe we should've waited before coming in? </p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>It's a lot of trouble crossing the quarantine belt without your papers, not to mention that they're Dolls.</p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[Angelia] :color[#fff] <p>Relax, 94, they'll be fine. </p>
+
+:sprites[NPC-AngeStreet/0/|AN94/11/position] :remote[] :narrator[Angelia] :color[#fff] <p>Also, it's about time.</p>
+
+:sprites[AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>About time?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2019summer_12.png
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange glances at her watch. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>By then, the trio have made their way to a large open field. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is a piece of undeveloped land between the quarantine belt and the satellite town.</p>
+
+:background[] :classes[!night] /images/background/2019summer_12.png
+
+:classes[!fade-in] :sprites[RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>An open space, but I'm not seeing any paths. </p>
+
+:classes[!fade-in] :sprites[RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Oh, I know. 12 and 15 are gonna pop out from underground?</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[Angelia] :color[#fff] <p>Guess again.</p>
+
+:sprites[NPC-AngeStreet/0/|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>...Oh, now I see.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK-16 seems to have come to some kind of realization.</p>
+
+:sprites[RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>No wonder you put them on the same team.</p>
+
+:sprites[AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>W-What do you mean?</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>There they are.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange looks up in the other direction. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A freighter plane is approaching Bremen from the horizon. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In their field of vision, the small black dot gradually grows into a rumbling aircraft. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Its silhouette blocks out the sunlight. Ange gazes at it with squinted eyes. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The plane becomes larger and larger as it descends, until they can clearly see the landing gear being lowered.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange keeps staring wordlessly at the sky. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All of a sudden, a small object is ejected from the rear of the plane. The object enlarges rapidly and it soon becomes apparent that it's a crate about the size of a car.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a loud, dull clang, the crate lands heavily not far from Ange. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The empty weedy field now sports an additional crater.</p>
+
+:sprites[/0/] :remote[] :narrator[Angelia] :color[#fff] <p>They've arrived.</p>
+
+:sprites[AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>Huh?</p>
+
+:se[] /audio/se/AVG_door_storehouse.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange walks up to the crate and disengages the locking mechanism. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The crate opens on the side and two white-haired Dolls roll out from within.</p>
+
+:sprites[AN94/11/position] :remote[] :narrator[AN-94] :color[#fff] <p>12...Lucia, are you alright?</p>
+
+:sprites[AK12/2/position|AN94/11/position] :remote[] :narrator[AK-12] :color[#fff] <p>My head...felt like it was going to come right off.</p>
+
+:sprites[AK12/2/position|NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>The landing site is only off by 4.75m. The delivery crew is really professional.</p>
+
+:sprites[AK12/2/position|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>So this is how you made it across the border. </p>
+
+:sprites[AK12/2/position|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Hahahaha... I'm sorry, but this is hilarious. </p>
+
+:sprites[AK12/2/position|RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>I can't believe you actually agreed to this. What obliging subordinates you are.</p>
+
+:sprites[AK15/0/|RPK16/7/position] :remote[] :narrator[AK-15] :color[#fff] <p>...It is efficient.</p>
+
+:sprites[AK12/2/position|RPK16/7/position] :remote[] :narrator[AK-12] :color[#fff] <p>I don't mind being cooped up in a crate for hours. </p>
+
+:sprites[AK12/2/position|RPK16/7/position] :remote[] :narrator[AK-12] :color[#fff] <p>But at least equip the crate with a parachute for the landing, for goodness sake.</p>
+
+:sprites[AK12/2/position|NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>We can't have anyone snapping pictures of it. Besides, you're the one who came up with this plan· </p>
+
+:sprites[AK12/2/position|NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>"AK-15 and I have no chance of slipping in unnoticed." </p>
+
+:sprites[AK12/2/position|NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>"So rather than crossing the border on foot, it's better if we go by plane." </p>
+
+:sprites[AK12/2/position|NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>That's what you said.</p>
+
+:sprites[AK12/2/position|NPC-AngeStreet/0/] :remote[] :narrator[AK-12] :color[#fff] <p>This wasn't exactly how I planned to disembark from the plane.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>It worked out just fine in the end. </p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Your weapons and comms equipment all survived the fall, right?</p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>We stashed them in the buffer container before setting off. They appear to be undamaged, but I will double-check.</p>
+
+:sprites[RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>It couldn't have been easy to smuggle you aboard a plane even if you're in a crate. </p>
+
+:sprites[RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>So who was the kind benefactor that made such arrangements for us? </p>
+
+:sprites[RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Since everybody is present, isn't it about time you spilled the beans?</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Do I really have to spell it out?</p>
+
+:sprites[RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Oh? I honestly don't remember meeting anyone with such influence.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wall.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside the quarantine wall.</p>
+
+:classes[!fade-in] :sprites[RPK16/7/position] :remote[] :narrator[RPK-16] :color[#fff] <p>I honestly don't remember meeting anyone with such influence.</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>What's going on? </p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>Am I to be greeted by an insult on arrival?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The person here to pick up Angelia and co. is none other than K, who returned to his home country after concluding his intelligence mission at the submarine base. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is also thanks to K that Ange carries a travel pass issued by the East German government.</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Cut the crap. </p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>How are the preparations?</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>The safe house is ready, and I've sorted out your fake IDs. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>Still, I've never met someone who's so damn brazen when asking for a favor...</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Right now, there are enough people who want to do me favors to form a queue from here all the way to St. Petersburg. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Not to mention you owe me one.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>What a pain in the ass. And here I thought we were allies.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[Angelia] :color[#fff] <p>That was in the past. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[Angelia] :color[#fff] <p>We've agreed that the East German government won't meddle in our operations. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[Angelia] :color[#fff] <p>That naturally means that you should also keep your nose out of our business.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>I know, but I have my own obligations. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>On a personal level, I don't mind helping you, but this is Germany, and I'm in charge of national security here. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>It is my duty—and well within my right—to know what you're up to.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[Angelia] :color[#fff] <p>Humph... Surely you could guess even if I didn't say anything? </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[Angelia] :color[#fff] <p>My objective here is no big secret.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>"Investigate Paradeus." We have a common objective. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>Since we've already been conducting the investigation for a while, your best option would be to collaborate with us.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[Angelia] :color[#fff] <p>I don't need any collaborators. What if you're also working for William?</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>If I were, you wouldn't have left the submarine base alive. </p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>C'mon, don't be so belligerent at our reunion. Let me introduce you to some new friends.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K leads Ange and her Dolls through the wall into Bremen proper. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A black sedan is parked on one side of the road. It seems to have been waiting for a while. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>By the car stands a charming-looking woman. She waves warmly at K and his guests.</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[???] :color[#fff] <p>Oh, over here!</p>
+
+:sprites[NPC-AngeStreet/0/] :remote[] :narrator[Angelia] :color[#fff] <p>That's one of your so-called new friends?</p>
+
+:sprites[NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>I'm sure you'll get along just fine.</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[???] :color[#fff] <p>It's been a while, Herr Schwaben. </p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[???] :color[#fff] <p>Thank you for your work in Paldiski.</p>
+
+:sprites[NPC-Jason/2/|NPC-Morridow/0/] :remote[] :narrator[K] :color[#fff] <p>Just doing my job. </p>
+
+:sprites[NPC-Jason/2/|NPC-Morridow/0/] :remote[] :narrator[K] :color[#fff] <p>Here, introductions are in order. This is Angelia.</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[???] :color[#fff] <p>Oh hello, Frau Angelia! Fancy some candy?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The woman fishes out a packet of candy from her handbag and passes one to Ange. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange accepts the candy but seems to have no intention of eating it.</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[Morridow] :color[#fff] <p>I am Morridow Voigt, Chairwoman Ulrich's secretary. </p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Just call me Morridow.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Morridow/0/] :remote[] :narrator[Angelia] :color[#fff] <p>...Ulrich? </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Morridow/0/] :remote[] :narrator[Angelia] :color[#fff] <p>THE Ulrich in Belgrade?</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>Yes, the very same.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[Angelia] :color[#fff] <p>What has this got to do with her?</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>To put it simply, her assistance was indispensable in getting you here. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>Before we bring you to the safe house, you have to meet her. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Jason/2/] :remote[] :narrator[K] :color[#fff] <p>It is her request.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Morridow/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Precisely. Please get in, Frau Ange. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Morridow/0/] :remote[] :narrator[Morridow] :color[#fff] <p>No need to be afraid, it will be just a simple meeting!</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Morridow/0/] :remote[] :narrator[Angelia] :color[#fff] <p>... </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Morridow/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Your car doesn't look big enough for all of us.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Morridow/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Herr K will escort all your Dolls to the safe house first. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Morridow/0/] :remote[] :narrator[Morridow] :color[#fff] <p>The Chairwoman only has business with you.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Morridow/0/] :remote[] :narrator[Angelia] :color[#fff] <p>I see. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Morridow/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Renate, go with Erwin and Antje. </p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Morridow/0/] :remote[] :narrator[Angelia] :color[#fff] <p>Lucia, get in the car.</p>
+
+:sprites[NPC-AngeStreet/0/|NPC-Morridow/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Huh? The Chairwoman would only like to...</p>
+
+:sprites[AK12/4/position|NPC-Morridow/0/] :remote[] :narrator[AK-12] :color[#fff] <p>I'm coming, end of story. Let's be friends, Miss Morridow.</p>
+
+:sprites[AK12/4/position|NPC-Morridow/0/] :remote[] :narrator[Morridow] :color[#fff] <p>...I understand. </p>
+
+:sprites[AK12/4/position|NPC-Morridow/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Then if you'd please.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

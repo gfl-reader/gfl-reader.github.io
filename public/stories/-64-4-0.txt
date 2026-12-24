@@ -1,0 +1,738 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Suzuka\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-suzuka/pic_Suzuka_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Purin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-purin/pic_Purin_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-purin/pic_Purin_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-purin/pic_Purin_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-HK433\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-hk433/pic_HK443_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-hk433/pic_HK443_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-hk433/pic_HK443_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-hk433/pic_HK443_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-hk433/pic_HK443_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PDW\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/pdw/pic_PDW.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"WA2000\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/wa2000/pic_WA2000.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/images/background/2022saros_seasurface_b.png\", \"/audio/bgm/BGM_Scar_Morichongfeng.m4a\", \"/audio/bgm/BGM_23SF_Main.m4a\", \"/images/background/2023sac_motoko_b.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_21Winter_Subway.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_21Winter_FT_Heel.m4a\", \"/images/background/562.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Wheelchair.m4a\", \"/images/background/2023sac_motoko_a.png\", \"/audio/bgm/BGM_SAC2045_Utopia.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/images/background/2022summer_trainstation.png\", \"/audio/se/AVG_Applause.m4a\", \"/images/background/2023sac_retiredlive.png\", \"/audio/bgm/GF_22W_BGM_3.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022summer_trainstation.png
+
+:se[] /audio/se/AVG_21Winter_Subway.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The next day, at the metro station in Sector 2Z64.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Compared to yesterday, the Commander is now more accustomed to being in a virtual world.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But the first sight that greets them the moment they get off the train is still the same irksome face.</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_3.m4a
+
+:classes[!fade-in] :sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>You came early, Commander.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Did you not sleep well last night?</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>I can see that you have a lot of questions. Feel free to ask them. I'll answer them if I'm in the mood.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Why me? You could have just...</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Eliminated you? Haha, that's true.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>But you are special—at least to these Dolls, who have been given the important task of constructing this realm.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>It's fascinating, isn't it? They don't remember anything about you.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>But when they are around you their neural clouds are inexplicably calm and stable.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>If you can stay with them, we won't have to take other measures to keep trying to stabilize their neural clouds.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>You want to use me as a shepherd.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Take it however you want.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I won't let you get your way.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>The fact that I'm being so transparent about our plans shows that I'm confident.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Let's talk about something more immediate.</p>
+
+:se[] /audio/se/AVG_Applause.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mizukane claps her hands as if to summon somebody.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Along with No. 390, a new temporary guide will also be accompanying you on your tour today.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>You don't seem very interested? You were just asking me where your companions were so desperately yesterday...</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Boys? Purin?</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Boys hasn't cleared her thought inspection yet. She will only be granted entry to Sector 2Z64 when she passes the inspection.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Then it must be Purin...</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Bingo.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a smile, Mizukane slowly joins the crowd. The Commander can detect a hint of mockery in her eyes.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>I'll leave you to it then, Commander.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Enjoy your day, and I hope you'll like the gift we've prepared for you.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_FT_Heel.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mizukane disappears amidst the busy crowd in an instant, like a hermit crab burrowing into the sand.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as the Commander sighs in relief, a hand taps their shoulder lightly.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Hey, Commander.</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Purin! Are you okay?</p>
+
+:audio[] /audio/bgm/BGM_SAC2045_Utopia.m4a
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I'm fine.</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Did they do anything to you? What about Boys?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>They didn't do anything to me, so don't worry. Boys is fine as well.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin gives the Commander one of her characteristic cheerful winks.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even though Purin has now appeared before them safe and sound, the Commander still feels a little uneasy.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But they cannot quite put a finger on why.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Let's go! I hear they've prepared a generous gift for you!</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Let's go check it out!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Uh, hold on.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Not bothering to wait for the Commander's answer, Purin just grabs their arm and starts running.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023sac_retiredlive.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In an unknown area in Sector 2Z64.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Cherry blossoms are not currently in season, but in this virtual world, the blooming of flowers is not restricted by climate.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At this moment, cherry blossoms are in full bloom on both sides of the road. They are blooming so ferociously that it is as if they would never see the light of day again if they didn't show off their very best now.</p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin waves her hand, and a warm breeze blows a cherry blossom petal over. The petal lands lightly on the Commander's hair like a souvenir.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What is this place?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>A newly developed area, probably for commercial use.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>It's a pretty neat idea to open a little shop among these perpetually blooming cherry blossom trees!</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Open a little shop? What do you mean?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Hm, I'm guessing they're worried you'd get restless, so they thought of something for you to do.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>That's just ridiculous!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>They've taken everything from me, now they throw me a bone just to keep me busy?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin makes no response to the Commander's anger. She simply shrugs and smiles.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Like a naughty kitten that pushes her owner's favorite cup off the table while staring them down.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Don't be angry, Commander. They don't mean to offend you.</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Purin, what on earth happened to you...?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Nothing. We had a bit of a disagreement when we first met, but it's all good now!</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Don't you think things have turned out pretty well, Commander?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander has a hard time associating the Purin standing before them with the girl they met before.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She was so angry when she first heard about what they had gone through...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Alright, stop sulking, and let's go check out your gift!</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>By the way, No. 390 will also be coming~</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No. 390... Did you call her No. 390?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>No. 390! Over here!</p>
+
+:sprites[NPC-HK433/0/position,gradientshow] :remote[] :narrator[No. 390] :color[#fff] <p>I'm here.</p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amidst the cherry blossom petals dancing across the sky, the wary and slightly anxious face comes into the Commander's view again.</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[No. 390] :color[#fff] <p>Hello, Commander. After some careful reflection, I must admit that the service I provided yesterday as your guide was not up to standard.</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[No. 390] :color[#fff] <p>I will try my best to give you a better experience today. Please give me another chance.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 390 bows slightly and holds out a hand to the Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[No. 390] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Just shake her hand already~ Don't keep us waiting all day!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Looks like she won't move until her handshake is accepted.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander reaches out to shake No. 390's hand.</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>Thank you for your trust. I will not let you down.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>That's better.</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023sac_retiredlive.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 390 takes a few steps forward and points at the empty storefront by the road.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[NPC-HK433/0/position] :remote[] :narrator[No. 390] :color[#fff] <p>Commander, this is a store that Sector 2Z64 has prepared for you.</p>
+
+:classes[!fade-in] :sprites[NPC-HK433/0/position] :remote[] :narrator[No. 390] :color[#fff] <p>Since its specific purpose hasn't been decided yet, the signboard and interior decoration are still blank and empty.</p>
+
+:classes[!fade-in] :sprites[NPC-HK433/0/position] :remote[] :narrator[No. 390] :color[#fff] <p>Do you have any ideas?</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>No, I didn't come here to open a shop...</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>I see. Then please tell me your plans.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander turns to meet No. 390, clear eyes with mixed feelings.</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>Don't worry about anything. Please just go ahead and tell me.</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>Helping you open a shop that's to your liking is my mission today.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Whatever. It can be anything.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander never quite knows how to deal with this Doll, who is extremely serious about everything.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Judging by your career track record, the most suitable type of shop for you to run is...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p><span style="font-size: 1.0em">A general agency that takes all kinds of odd jobs!</span></p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[No. 390] :color[#fff] <p>I think... I see what Miss Esaki is getting at...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What exactly do you mean...?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the time that it takes the Commander to sit down on a chair and lets out a sigh, No. 390 has already cleaned up the shop and found its empty signboard...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Anything Goes".</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 390 prints out the words carefully on the signboard and hangs it up at the most eye-catching spot outside the shop.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Mm! Very nice!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What are you doing?</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[No. 390] :color[#fff] <p>Making adjustments to the operations of the shop according to your wishes.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander stares at the signboard and sighs, but then it occurs to them that they should let her do what she wants and just stay out of her way.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Then do whatever jobs that come your way. I'll be running a promotional campaign for you~</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Wait!</p>
+
+:sprites[NPC-Purin/0/position,scale] :remote[] :narrator[Purin Esaki] :color[#fff] <p><span style="font-size: 1.0em">New store opening! New store opening!</span></p>
+
+:sprites[NPC-Purin/0/position,scale] :remote[] :narrator[Purin Esaki] :color[#fff] <p><span style="font-size: 1.0em">Taking all sorts of odd jobs! Just make your request!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Purin?!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Purin bounds further and further away, the Commander makes to go after her, but No. 390 blocks their way.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[No. 390] :color[#fff] <p>Please don't interrupt Miss Esaki while she works. Without a promotional campaign, nobody would know about the opening of your new business.</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>But I didn't even want this to begin with!</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[No. 390] :color[#fff] <p>Then what is it that you want?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander knows full well that No. 390 is simply asking what they want regarding the business, but that does not stop their mind from wandering...</p>
+
+:background[] :classes[!night] /images/background/2023sac_retiredlive.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Once, the thought did cross the Commander's mind... when they saw the trenches littered with Doll carcasses, when they realized there's no going back to the familiar base in Area S09...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander did once dream of taking the Dolls somewhere they could live a more simple and quiet life.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_23SF_Main.m4a
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[fade-in !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Heh, I have returned in triumph! Look, I've brought a customer with me!</p>
+
+:classes[!fade-in] :sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>Hello.</p>
+
+:sprites[PDW/0/position,scale] :remote[] :narrator[No. 203] :color[#fff] <p>...Does this shop really take any job?!</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>Yes, No. 203.</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>This is the shop owner.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No, wait. Let me hear...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[PDW/0/position,scale] :remote[] :narrator[No. 203] :color[#fff] <p><span style="font-size: 1.0em">Please help me! Uh...</span></p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>The shop owner is known as the Commander.</p>
+
+:sprites[PDW/0/position,scale] :remote[] :narrator[No. 203] :color[#fff] <p>Commander, please help me find Pett!</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Go on!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander suddenly feels like they are losing the plot and forgetting which universe they are in.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>For a second, they almost think they have returned to the command room at the Area S09 base, where Honey Badger often came stumbling in begging for help.</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[No. 390] :color[#fff] <p>Please calm down and describe Pett's physical appearance and the circumstances when you last saw her.</p>
+
+:sprites[PDW/0/position,scale] :remote[] :narrator[No. 203] :color[#fff] <p>Oh, right. Pett is a black-and-white—</p>
+
+:sprites[PDW/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Honey badger. She's a honey badger...</p>
+
+:sprites[PDW/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Has she climbed over the wall and run away again?</p>
+
+:sprites[PDW/0/position,scale,shake] :remote[] :narrator[No. 203] :color[#fff] <p>How did you know?! You're amazing!</p>
+
+:sprites[PDW/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Someone eating a lollipop probably passed by the wall and drew her attention.</p>
+
+:sprites[PDW/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>There's a large chance this person has pink hair...</p>
+
+:sprites[PDW/0/position,scale] :remote[] :narrator[No. 203] :color[#fff] <p>Oh! Now that you mention it, I haven't seen No. 028 today! I'm gonna ask her about this!</p>
+
+:sprites[PDW/0/position,scale] :remote[] :narrator[No. 203] :color[#fff] <p>Thank you so much for your help, Commander!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 203 gives them a hasty wave and rushes off.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Oh, your first job went very well.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Wait here. I'll go find more customers for you!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[No. 390] :color[#fff] <p>Crap!</p>
+
+:sprites[NPC-HK433/4/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What's wrong?</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[No. 390] :color[#fff] <p>We forgot to ask for payment...</p>
+
+:sprites[NPC-HK433/3/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-HK433/3/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>That's fine. Think of it as part of the promotional campaign to gain more popularity on our first day.</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[No. 390] :color[#fff] <p>Commander...</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[No. 390] :color[#fff] <p>I thought you were very against the idea of running this shop...</p>
+
+:sprites[NPC-HK433/4/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>If you knew, why did you work so hard on this thankless mission?</p>
+
+:sprites[NPC-HK433/3/position] :remote[] :narrator[No. 390] :color[#fff] <p>That's because—</p>
+
+:sprites[NPC-HK433/3/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>That's because an elite should always carry out her missions to the best of her ability.</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[No. 390] :color[#fff] <p>How did you know...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before the Commander can even answer, someone is already tugging on their sleeve.</p>
+
+:sprites[WA2000/0/position,scale] :remote[] :narrator[No. 048] :color[#fff] <p>Hello, I heard from Miss Esaki over there that this was a new shop that would take any kind of job...</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>Hello, No. 48. How can we help you?</p>
+
+:sprites[WA2000/0/position,scale] :remote[] :narrator[No. 048] :color[#fff] <p>...</p>
+
+:sprites[WA2000/0/position,scale] :remote[] :narrator[No. 048] :color[#fff] <p>To tell you the truth, I have been working to improve my cooking skills lately, but nobody wants to try my cooking.</p>
+
+:sprites[WA2000/0/position,scale] :remote[] :narrator[No. 048] :color[#fff] <p>So I don't really know how to get better...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Wait, I can't take this—</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>I understand. You would like us to be your critics, is that right?</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>Leave that to us! We will definitely give you our unbiased feedback.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No, this really isn't...!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-HK433/1/position,scale,shake] :remote[] :narrator[No. 390] :color[#fff] <p>We can totally do this.</p>
+
+:sprites[WA2000/0/position,scale] :remote[] :narrator[No. 048] :color[#fff] <p>Thank you. I've brought my cooking with me.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander tries to turn and flee while No. 048 is still taking out her lunchbox, but No. 390 catches them.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>An elite should always carry out their missions to the best of their ability.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2023sac_retiredlive.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Several hours later.</p>
+
+:se[] /audio/se/AVG_BaseDoor_Close.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander finally has a chance to catch a break. They immediately lock up the shop and call it a day.</p>
+
+:audio[] /audio/bgm/BGM_SAC2045_Utopia.m4a
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I didn't expect it to be such hard work! I'm pooped!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>And whose fault is this...?</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>Thanks for the hard work today!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...And to you.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander leans against their desk weakly. They are starting to hate how physical sensations are rendered so realistically in this simulated world.</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>I still need to submit a report back at the office, so I'll take my leave now.</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>Miss Esaki, Commander, please have a good rest.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Right.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>You too~</p>
+
+:sprites[NPC-HK433/1/position] :remote[] :narrator[No. 390] :color[#fff] <p>...See you tomorrow, Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 390's lithe figure disappears through the gap of the half-closed door.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The world is once again silent. The Commander turns to look at Purin, who is just standing there.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Hm? What?</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Now it's just you and me. Don't you think you owe me an explanation?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Huh...? What explanation?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>About your attitude.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>My attitude...?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in memories !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I know many things have happened that you find difficult to accept, but!</p>
+
+:classes[!night fade-in memories !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I'll stay and help you solve your problems!</p>
+
+:classes[!night fade-in memories !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>...</p>
+
+:classes[!night fade-in memories !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I swear I'll put a stop to their evil plan, bring your Dolls back to you, and get home as a hero!</p>
+
+:classes[!night fade-in memories !blank] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I won't let them get their way using AI again...</p>
+
+:classes[blank !memories !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2023sac_retiredlive.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You came to stop Shimamura and Mizukane, so why are you now on their side?</p>
+
+:classes[!fade-in] :sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>You misunderstood me.</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Misunderstood you?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>What I've always wanted is to make the world a better place with no more darkness.</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>And you think you can do that here?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Yes, I do believe it.</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>You must be thinking I've gone crazy, but Commander, you also had a lot of fun today, didn't you?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Compared to the ruthless battlefield, where one wrong move could have dire consequences, a peaceful and ordinary life is much more precious, don't you think?</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>But that doesn't mean we should escape to the virtual world...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Does it even matter?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>To me, even the Griffin base is just a virtual world that I entered via a network connection, but I still care about you, who is from that world.</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Now, now. I know this is quite the conundrum.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>While you puzzle it out, try to experience more of Sector 2Z64. You may end up finding an answer.</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...I'll log off for now.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Sure. I'm going too. Goodnight~</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin jumps to pat the Commander on the head, and then she leaves the street.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2023sac_retiredlive.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Alone on the quiet street, the Commander is suddenly awash with memories of what transpired here in this tiny shop during the day.</p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They ended up toiling through the entire afternoon.</p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The shop was bursting with Dolls who came with all kinds of bizarre requests.</p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A Doll wanted critique on her poetry; another wanted someone to keep her company while she completed her daily workout; a Doll needed aid in capturing a cat that she accused of being an extraterrestrial spy...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Is this really what I want?</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No, something still feels off.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This superficial illusion of peace and goodness is like a heavily embroidered rug that hides all sorts of filth...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Pause.m4a
+
+:classes[!night] :sprites[NPC-Suzuka/0/position,scale] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Humans can never quite figure out what it is that they really want until they are confronted with the question.</p>
+
+:background[] :classes[night] /images/background/2023sac_retiredlive.png
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A ghostly voice whispers into the Commander's ear, making them almost fall out of their chair.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What are you doing here?</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>To see if you had a better experience today. No. 390 cares a great deal about your feedback, after all.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Looks like you're gradually getting used to life in Sector 2Z64 now that you're surrounded by familiar faces.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Please leave. I'm about to log out.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Won't you reconsider our offer?</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>What you experience with the simulated cyberbrain may feel very realistic, but as time goes by, your sensory input will deteriorate.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>With a cyberbrain, you won't have this problem.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I know.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Also, I've warned you before, but I must remind you again—</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>If you do something stupid and die here, you won't be able to return here ever again.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Wow, so scary.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>I'm not joking, Commander. Treasure the opportunity that you've been given.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>To achieve something great in a new world or to keep struggling in an old world in shambles. The choice is yours.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suzuka Mizukane pauses at the door.</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>By the way, in case you're not aware... Sector 2Z64 is a virtual world, but if a Doll meets her demise here...</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>Her consciousness will not be able to return to her body. Essentially, she will die.</p>
+
+:sprites[NPC-Suzuka/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Is that a threat?</p>
+
+:sprites[NPC-Suzuka/0/position] :remote[] :narrator[Suzuka Mizukane] :color[#fff] <p>A threat... or a gentle reminder. Again, the choice is yours.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mizukane vanishes without a trace as eerily as she has appeared.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Leaning weakly against the desk, the Commander is now covered in cold sweat. The warm and fuzzy feeling of bathing in a hot spring that they had just a minute ago is completely gone.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The superficial peace and goodness has been stripped away, revealing the evil treachery underneath the heavy rug.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/562.png
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>This isn't the utopia that Persica promised at all. It is nothing more than a puppet theater.</p>
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>With the so-called Big Brother pulling the strings of everything...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But what about the joyful laughter all around? The world is not real, but the laughter, which the Commander hasn't heard in a long time, is very much real.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>If such a world truly exists—a world with eternal peace, happy people, and ordinary days... Even if none of it is real; even if it is artificial and contrived, so what?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Will you lie down on the beautiful rug and go to sleep... or flip it over to reveal the truth it is hiding?</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander unclenches their fists and tries their best to ignore the sense of unease weighing on their mind.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But this feeling that something isn't quite right just won't let them go. It slowly rises from the bottom of their feet up to their chest, like a warm current that threatens to drown them, even though it feels harmless.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As if in response to their unsettled emotions, the leaves outside the building suddenly start rustling.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Who's there?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander opens the door, but nobody is outside.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Mizukane? Or is it Purin?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What are you up to now?</p>
+
+:se[] /audio/se/AVG_Wheelchair.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>(Tinkling sound)</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A wine bottle rolls in through the door.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>If they're not mistaken, it's the same bottle that they downed last night.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>A wine bottle? I thought alcohol was banned here?</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Are you already thinking like one of them, Commander?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023sac_motoko_b.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Scar_Morichongfeng.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the cherry tree outside the door stands a familiar woman.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Calling her familiar may be a bit strange; after all, the Commander has never exchanged a single word with her so far.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But she has been silently observing the entire process of the Commander's transformation.</p>
+
+:sprites[/0/] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Should I say, "Pleasure to meet you?" Should I even bother with this kind of pointless pleasantries?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>That won't be necessary. I know who you are. Motoko Kusanagi, Purin Esaki's superior.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Purin did say... she sent you a distress call.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>She even prepared your prosthetics. I've been using them as Dummies while waiting for you to establish a connection. I thought...</p>
+
+:sprites[/0/] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>I have indeed received a distress call. In her message, she asked us to help a poor soul who had lost everything.</p>
+
+:background[] :classes[!night] /images/background/2023sac_motoko_a.png
+
+:sprites[/0/] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>It took a lot of work following the clues to get here. We first had to work through some serious defenses and carry the unconscious poor soul back into the base, but after some investigation, we realized the poor soul was having so much fun in the virtual world they weren't missing home at all.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>So what now?</p>
+
+:sprites[/0/] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Should I just go and forget all about this?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2022saros_seasurface_b.png
+
+:se[] /audio/se/Heartbeat.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Blub, blub, blub...</p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The warm water has already passed the Commander's neck. Like a gentle, boneless hand, it caresses their cheeks, coaxing them to sink deeper into the water...</p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Should they succumb to this warm embrace, or should they raise their head and breathe in the cold air of reality?</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No, please don't go.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It takes the Commander all of their willpower, but they rise from the enticing warmth and expose themselves to the bone-chilling cold.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Save me.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

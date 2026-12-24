@@ -1,0 +1,806 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Sinia\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-sinia/NPC-Sinia_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"33\", \"url\": \"/images/npc-ange/NPC-ange_teenager_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"37\", \"url\": \"/images/npc-ange/NPC-ange_teenager_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"36\", \"url\": \"/images/npc-ange/NPC-ange_teenager_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Laplace\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-laplace/NPC-Laplace_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-laplace/NPC-Laplace_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-laplace/NPC-Laplace_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Pamzan\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ahmin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-ahmin/NPC-Ahmin_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_2022Saros_button.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Bell_CountDown.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/bgm/2023_springact_tower_battle.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Rifle.m4a\", \"/images/background/bg-temporarybase.png\", \"/audio/se/Select.m4a\", \"/audio/bgm/GF_21summer_battle_3.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Broken_Glass.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Tinnitus.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/images/background/2023slow_beslan_city_day.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Highcut.m4a\", \"/audio/se/AVG_2022Saros_SCARH3.m4a\", \"/audio/se/AVG_2023Slow_WN_Whistle.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Bullte_Ricochet.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_2022Saros_Gunpast.m4a\", \"/images/background/2023slow_lecturetheatre.png\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_beslan_city_day.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beslan High School No. 1.</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's snowing again. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia's breaths turn into white puffs of vapor.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_lecturetheatre.png
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She jogs up to the classroom door. She is routinely ten minutes early out of self-discipline as the class captain. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, the classroom is utterly empty today. It is so quiet Xenia can only hear her own breathing.</p>
+
+:classes[!fade-in] :sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>... </p>
+
+:classes[!fade-in] :sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>Looks like everyone has made their decision.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She takes out her communicator.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p><span style="color: #00CCFF">I'm in position. No sign of the target yet.</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep.</p>
+
+:sprites[/0/] :remote[] :narrator["Eternal Flame" Mission Member] :color[#fff] <p><span style="color: #00CCFF">Copy that. Stick to the plan.</span> </p>
+
+:sprites[/0/] :remote[] :narrator["Eternal Flame" Mission Member] :color[#fff] <p><span style="color: #00CCFF">Today, we will bring judgment upon the sinners.</span></p>
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thump, thump, thump. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia's heart is racing. This is the first time she is taking part in an operation like this. As soon as she sits down, she mentally walks herself through what is about to happen...</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>... </p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>Once Meitner comes in, I'll accost her, then I'll storm out of the classroom. </p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>I'll lock the front door from the outside. </p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>Then before she catches on, I'll run to the back door and lock that too. </p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>When it's all done, I'll signal you. </p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>That's the plan. Over.</p>
+
+:sprites[NPC-Sinia/0/position,同时置暗] :remote[] :narrator["Eternal Flame" Mission Member] :color[#fff] <p><span style="color: #00CCFF">Precisely... Leave the rest to us.</span></p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>But what exactly are you planning to do after that?</p>
+
+:sprites[/0/] :remote[] :narrator["Eternal Flame" Mission Member] :color[#fff] <p><span style="color: #00CCFF">...Blood for blood.</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clatter. The door opens.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia drops her communicator into her drawer.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>...Good morning, Miss Meitner!</p>
+
+:sprites[NPC-Ange/33/position,gradientshow] :remote[] :narrator[Anna] :color[#fff] <p>Hm?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The one who just came in isn't Martha, but Anna with her school bag.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p><span style="font-size: 1.0em">Anna?!</span></p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia jumps to her feet in shock.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>What are you doing here?!</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...Coming to class.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna heads straight toward her own seat, sits down, and shoves her school bag into her desk drawer. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She rests her arms on the desk, ready to lower her head for a nap. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia walks over to her quickly.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>You need to leave. Now.</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...Is it a school holiday today?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia lowers her voice.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p><span style="font-size: 0.5em">...Didn't you get the notification about Operation Eternal Flame?</span></p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>I didn't understand any of it.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>... </p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>Hey, don't you have family in the Guard Regiment...? You could've just asked him... </p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>In any case... Just go!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna frowns at the mention of the Guard Regiment.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>I don't know him!</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia doesn't know what to say. She snatches Anna's school bag as she starts to panic.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>You cannot stay here. </p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>...Go home!</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna's demeanor changes dramatically when Xenia grabs her bag. She shoves her away.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">Don't touch my bag!</span></p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The classroom door is suddenly flung open.</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>...</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With several textbooks under one arm and a steaming hot beverage in the other hand, Martha strolls into the classroom leisurely. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She gazes briefly at the two girls, then scans the empty classroom.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>...Just the two of you showed up for class? </p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Eh, it doesn't matter. I got paid. </p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Guess it's your lucky day.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ring, ring, ring... The class bell chimes. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia has no choice but to shut up and return to her seat.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Today, we'll be talking about crystal structures...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p><span style="color: #00CCFF">The target is here, but... Anna, our classmate, is also in the classroom.</span></p>
+
+:sprites[NPC-Sinia/0/position,同时置暗] :remote[] :narrator["Eternal Flame" Mission Member] :color[#fff] <p><span style="color: #00CCFF">Take her with you.</span></p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p><span style="color: #00CCFF">The class has already started. I'm afraid that's impossible.</span></p>
+
+:sprites[NPC-Sinia/0/position,同时置暗] :remote[] :narrator["Eternal Flame" Mission Member] :color[#fff] <p><span style="color: #00CCFF">...Then find some cover.</span> </p>
+
+:sprites[NPC-Sinia/0/position,同时置暗] :remote[] :narrator["Eternal Flame" Mission Member] :color[#fff] <p><span style="color: #00CCFF">Your best bet is a corner with some kind of obstacle that can shield you.</span></p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p><span style="color: #00CCFF">What?</span></p>
+
+:sprites[NPC-Sinia/0/position,同时置暗] :remote[] :narrator["Eternal Flame" Mission Member] :color[#fff] <p><span style="color: #00CCFF">Stand clear of the amerikos.</span></p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p><span style="color: #00CCFF">...Understood.</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia exchanges messages with her contact via her communicator discreetly under her desk while trying to keep Martha from noticing what she is doing. The effort is enough to make her sweat profusely after just a short time.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the podium, Martha has already started her lecture. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Off the podium, Anna is dozing on her desk. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meanwhile, Xenia is counting the minutes anxiously. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The world seems to have split into two on and off the podium. The teacher and the students occupy the same space, but it's almost as if they can't see each other.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:classes[!fade-in] :sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>The relationship between matter and properties is an important subject of study in various disciplines such as physics, chemistry, materials science, and molecular biology. </p>
+
+:classes[!fade-in] :sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Between crystals and amorphous crystals, there is a kind of "quasicrystal" material. There are always exceptions beyond the theorems. We can only discover and deduce some of their characteristics, but not the other way around...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia checks the time and looks out the window. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Other than a little girl playing by herself, there is not a single glimpse of any student in the schoolyard in the distance.</p>
+
+:se[] /audio/se/AVG_Bell_CountDown.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tick, tock. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tick, tock. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The clock is digital, but Xenia can almost hear the ticking of a clock hand in her head. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She looks out the window again. This time, even the playing girl has disappeared. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the frigid winds, the silent campus is filled with an ominous sense of foreboding.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>When on earth...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!!! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A loud noise comes from the corridor.</p>
+
+:audio[] /audio/bgm/2023_springact_tower_battle.m4a
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The classroom door is kicked open.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A bullet hits the podium, deterring Martha from reaching for the drawer. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The intruder is a fully armed youth who looks no older than 13 or 14.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He stomps toward the podium and presses his gun firmly against Martha's head.</p>
+
+:sprites[/0/] :remote[] :narrator[Youth Aged 13 or 14] :color[#fff] <p><span style="font-size: 1.0em">Go to hell, pindos!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the face of the gun resting on her forehead, Martha simply smirks.</p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>What about the two kids? What are you gonna do with them?</p>
+
+:sprites[NPC-Laplace/1/同时置暗] :remote[] :narrator[Youth Aged 13 or 14] :color[#fff] <p>...We won't shoot our own.</p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>Oh? Your... own...?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She glances at her two students with a mocking smile. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then she states the identity of the youth threatening her.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>You're in the Beslan Guard Regiment.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The youth blanches in shock. His apprehension starts to show on his face.</p>
+
+:sprites[/0/] :remote[] :narrator[Youth Aged 13 or 14] :color[#fff] <p>How did you know?</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His gun hand is shaking uncontrollably. He presses the muzzle even more forcefully against Martha's head as he questions her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha eyes this youth who probably isn't even half her age, who currently has his finger on the trigger and whose forehead is dripping with sweat, and just shrugs.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>...The standard of Beslan's militia really boggles the mind.</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Slam!</p>
+
+:sprites[/0/] :remote[] :narrator[Youth Aged 13 or 14] :color[#fff] <p>Don't move!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The woman clearly isn't going to comply. The boy squeezes his eyes shut and pulls the trigger.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bullet hits the ceiling.</p>
+
+:audio[] /audio/bgm/GF_21summer_battle_3.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Within the next second, the tables are turned.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The youth is now pinned to the floor, and the gun that he was wielding is now in Martha's hand.</p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>You're not even comfortable with holding a gun, and you have the nerve to use it? </p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>You'd just be donating supplies to your enemies on the battlefield, you know.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The youth's eyes widen as he struggles desperately. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No matter how hard he tries to break free, he soon realizes that his head is the only thing that can barely move.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His gaze falls on the girl standing to the side.</p>
+
+:sprites[/0/] :remote[] :narrator[Youth Aged 13 or 14] :color[#fff] <p><span style="font-size: 1.0em">X-Xenia! Do something!</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia jumps at her name. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She shoots a nervous and confused glance at the boy.</p>
+
+:sprites[/0/] :remote[] :narrator[Youth Aged 13 or 14] :color[#fff] <p><span style="font-size: 1.0em">Help me! Hurry... We just have to stall till the others get here...</span></p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>Pfft... How pathetic.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha raps the youth's head with her knuckles.</p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>What, wanted to play the hero but didn't entertain the possibility that you could die? </p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>Are you so desperate to be cannon fodder? </p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>Should I just give you what you want?</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sound of the safety being turned off on a gun. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia, Martha, and the immobilized youth all look toward its point of origin.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...Let him go.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In her hands is an MP-443.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>Anna, w-why do you have a pistol? </p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>No wonder you never let anyone touch your bag...</p>
+
+:sprites[NPC-Laplace/4/] :remote[] :narrator[Martha] :color[#fff] <p>Tsk... </p>
+
+:sprites[NPC-Laplace/4/] :remote[] :narrator[Martha] :color[#fff] <p>Folks in Beslan sure are tough. </p>
+
+:sprites[NPC-Laplace/4/] :remote[] :narrator[Martha] :color[#fff] <p>I'm just an ordinary physics teacher at an ordinary school, so why am I expected to have the skills of a Spetsnaz? </p>
+
+:sprites[NPC-Laplace/4/] :remote[] :narrator[Martha] :color[#fff] <p>This is really pissing me off.</p>
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Paying absolutely no mind to Anna, Martha pulls the trigger and shoots the boy on the ground without hesitation. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The boy's eyes widen, as if he still can't process what just happened. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next second, the severe pain on his thigh registers in his brain. A splatter of blood blooms on the leg of his pants like a flower. Only then does he let out a blood-curdling scream.</p>
+
+:sprites[/0/] :remote[] :narrator[Youth Aged 13 or 14] :color[#fff] <p><span style="font-size: 1.2em">AAAAAAAAARGHHH!!!!</span></p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>Tsk, you're loud.</p>
+
+:sprites[NPC-Laplace/4/] :remote[] :narrator[Martha] :color[#fff] <p>Oh, shut up. It's just a graze.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha lets go of the boy writhing on the floor and gets to her feet. She rolls her wrists and turns to face Xenia and Anna. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia can clearly smell the gunpowder on Martha's pistol.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>Anna, shoot her!</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p><span style="font-size: 1.0em">Anna!</span></p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...Shut up... </p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>Don't order me around!</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia grabs Anna's hand and pulls the trigger forcefully.</p>
+
+:se[] /audio/se/AVG_2022Saros_button.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clack. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The firing pin definitely engaged, but the cartridge isn't ejected from the muzzle.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Ange/37/position,shake] :remote[] :narrator[Anna] :color[#fff] <p>Don't touch my gun!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha, utterly unruffled, twirls her own pistol casually and eyes Xenia and Anna.</p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>Why don't you two show some initiative? Go find some rope and tie yourselves up.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Or would you like some help—</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud, thud, thud... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A series of rapid footsteps come from the corridor.</p>
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha raises her gun and fires a decisive shot at the door.</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[Screaming Youth] :color[#fff] <p><span style="font-size: 1.0em">Argh!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The boy at the door cries out and collapses on the floor before he can even make it into the classroom. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The collaborator behind him immediately raises his weapon and lays down a round of burst-fire, but dares not enter the classroom.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang!</p>
+
+:sprites[/0/] :remote[] :narrator[Collaborator] :color[#fff] <p><span style="font-size: 1.0em">Иди нахуй, блять! </span></p>
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha's gunshot is the only response to this provocation.</p>
+
+:sprites[NPC-Laplace/4/] :remote[] :narrator[Martha] :color[#fff] <p>...Tsk. </p>
+
+:sprites[NPC-Laplace/4/] :remote[] :narrator[Martha] :color[#fff] <p>If my Russian weren't so bad, I'd also be cussing.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha weighs her pistol. She glances at Anna and the MP-443 in her hand.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>You know what you are? </p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>A rat that somehow managed to starve to death in a larder.</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She kicks Anna in the shin. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then she hits Anna's wrist with a knifehand strike.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clatter. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The MP-443 falls into Martha's hand.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>Sheesh, fully loaded, huh.</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna stumbles and crumples to the floor. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She growls with indignation.</p>
+
+:sprites[NPC-Ange/36/position,shake] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">That's my gun!</span></p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>Is it?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha can't help but snicker.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>You don't pay attention in class, and you don't know how to assemble a gun properly.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_2022Saros_SCARH3.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha takes the MP-443 apart and reassembles it quickly. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then she shoves it into her pocket.</p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>I won't thank you. </p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>This is the price you pay for pointing a gun at your teacher.</p>
+
+:sprites[NPC-Ange/37/position,shake] :remote[] :narrator[Anna] :color[#fff] <p><span style="font-size: 1.0em">Give it back!!!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha ignores Anna.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She scans the classroom sharply like a hawk.</p>
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha chambers a round and fires another shot at the classroom door.</p>
+
+:se[] /audio/se/AVG_2022Saros_Gunpast.m4a
+
+:sprites[/0/] :remote[] :narrator[Armed Collaborator Outside the Door] :color[#fff] <p><span style="font-size: 1.0em">Ugh!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The person who just tried to peer inside the classroom almost took a bullet right in the face. He shrinks back immediately and calls for reinforcement.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha takes out an object wrapped in old newspaper from the drawer of the podium and throws it forcefully towards the door in a parabola.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>...Tsk, could be more accurate.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She raises her pistol.</p>
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The gunshot rings out. The bullet flies out of the barrel and hits the target that has been flung. Smoke spews forth, and in just an instant...</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>Huh?!</p>
+
+:sprites[/0/] :remote[] :narrator[Xenia] :color[#fff] <p>Argh!</p>
+
+:se[] /audio/se/AVG_Tinnitus.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A piercing white light erupts, taking Anna and Xenia by surprise and blinding them. They cover their eyes and shriek in pain.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_lecturetheatre.png
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While their vision is impaired, Xenia hears Martha run out of the classroom. Then come more gunshots and cries from the Guard Regiment members outside the door.</p>
+
+:sprites[NPC-Ange/37/position,shake] :remote[] :narrator[Anna] :color[#fff] <p>Don't... you dare run away... Give me back... my gun!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna blinks furiously as her vision starts to return gradually. She tries to keep her watering eyes open and stumbles towards the door to go after Martha.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia grabs her by the sleeve and pulls her back.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>The Guard Regiment is carrying out Operation "Eternal Flame" today! </p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>They're all armed! </p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>So don't go running around like that! You'll get hurt!</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>But she took my gun!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna jerks her sleeve free.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>That's the only thing they'd left me... </p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>I won't let anyone take it from me...</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna wipes away her falling tears and runs off in pursuit of Martha.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_beslan_city_day.png
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night_Highcut.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A troop of fully armed Guard Regiment members are stationed at the entrance just outside the main building of the school. They stand guard solemnly, determined not to let even a single fly through.</p>
+
+:se[] /audio/se/AVG_Broken_Glass.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crash!</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All of a sudden, the sound of glass being smashed comes from above their heads, drawing their attention. They immediately spread out in formation and stand at attention, ready to confront the threat.</p>
+
+:se[] /audio/se/AVG_Pause.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The corpse of a middle-aged man falls from above and crashes heavily onto the ground. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The deceased man, whose face is frozen in an expression of wide-eyed shock, can just about be identified as Professor Madison Byron, a researcher from America who worked at the school. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He is covered in wounds; it's plain to see that he was horribly tortured before he died.  </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Once it becomes clear that it is not an enemy attack, the guards relax and start shouting angrily upstairs.</p>
+
+:sprites[/0/] :remote[] :narrator[Guard Regiment Member] :color[#fff] <p><span style="font-size: 1.0em">Hey! Stop vandalizing school property!</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A series of footsteps can be heard.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A Guard Regiment member spots Anna exiting the building and aims his weapon straight at her head.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>Have you seen a woman armed with an MP-443?</p>
+
+:sprites[NPC-Ange/37/position,同时置暗] :remote[] :narrator[Guard Regiment Member] :color[#fff] <p>... </p>
+
+:sprites[NPC-Ange/37/position,同时置暗] :remote[] :narrator[Guard Regiment Member] :color[#fff] <p>I should be the one asking questions. Which grade are you in?</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...Looks like she didn't come this way.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna turns away promptly.</p>
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A bullet lands next to her feet.</p>
+
+:sprites[/0/] :remote[] :narrator[Guard Regiment Member] :color[#fff] <p>Hey, I'm talking to you!</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna marches on without a backward glance. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Finding the woman and getting back her gun matters more than her own life.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Guard Regiment member curses and is about to fire another shot.</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[???] :color[#fff] <p>She isn't a foreigner.</p>
+
+:sprites[/0/] :remote[] :narrator[Guard Regiment Member] :color[#fff] <p>Hm? </p>
+
+:sprites[/0/] :remote[] :narrator[Guard Regiment Member] :color[#fff] <p>Ramzan...</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>That's the brat that my old man picked off some street, the one I've told you about. </p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>She might as well be mute.</p>
+
+:sprites[/0/] :remote[] :narrator[Guard Regiment Member] :color[#fff] <p>Ahem, fine. </p>
+
+:sprites[/0/] :remote[] :narrator[Guard Regiment Member] :color[#fff] <p>But you should really go tell her to stop running around the campus at a time like this. She could get hurt.</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Not my business.</p>
+
+:se[] /audio/se/AVG_2023Slow_WN_Whistle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan huffs and changes his mind after some thought.</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>...You know what? Fine. I'll do it for my old man and brother's sake.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a sigh, he strides off after Anna.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-temporarybase.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Near the schoolyard. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna sprints down the path, followed by Ramzan, who is rolling his eyes.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...How is that woman so damn fast...</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>...Hey, brat.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>I'm gonna walk you to the school entrance. Just get your ass back home. </p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Don't get yourself killed without even knowing what killed you.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna squeezes her eyes shut for a moment, then pretending she didn't hear Ramzan, she continues to run towards the schoolyard.</p>
+
+:sprites[NPC-Pamzan/2/] :remote[] :narrator[Ramzan] :color[#fff] <p><span style="font-size: 1.0em">You stop right there!</span></p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She still doesn't stop.</p>
+
+:sprites[NPC-Pamzan/2/] :remote[] :narrator[Ramzan] :color[#fff] <p>Goddammit! Are you asking me to beat your ass?</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A gunshot rings out. Ramzan freezes in surprise before looking down to check his own gun, which is holstered on his belt.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Pamzan/1/] :remote[] :narrator[Ramzan] :color[#fff] <p>That wasn't me.</p>
+
+:sprites[NPC-Pamzan/2/] :remote[] :narrator[Ramzan] :color[#fff] <p>Wait! Where are you going?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna dashes towards where the shot was fired. She heard it—an MP-443. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HER MP-443!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She reaches a corner... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The schoolyard is just round the corner... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But Anna's eyes widen as she takes in the scene that comes into view. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha is indeed in the schoolyard. She is shielding a little girl that looks about six or seven while pointing her gun at the Guard Regiment troops. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But what strikes her as the oddest is...</p>
+
+:classes[!fade-in] :sprites[NPC-Ange/36/position] :remote[] :narrator[Anna] :color[#fff] <p>Brother...</p>
+
+:sprites[NPC-Ahmin/0/] :remote[] :narrator[Armin] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Armin has planted himself in front of Martha. He is half surrounded by Guard Regiment members who are all armed with lethal weapons.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna charges in without a second thought.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

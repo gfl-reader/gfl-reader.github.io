@@ -1,0 +1,520 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Motoko\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-motoko/pic_Motoko_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-HK433\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-hk433/pic_HK443_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-hk433/pic_HK443_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-hk433/pic_HK443_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-BoysAntiTank\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-boysantitank/pic_BoysAntiTank_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-QBU191\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-qbu191/pic_QBU191_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-qbu191/pic_QBU191_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Purin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-purin/pic_Purin_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-purin/pic_Purin_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-purin/pic_Purin_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-purin/pic_Purin_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Batou\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-batou/pic_Batou_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-batou/pic_Batou_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_whitenoise.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_2022_Summer_AVG_2.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/bgm/GF_EV6_G&K_pt3.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2021white_rednet3d.png\", \"/images/background/2022saros_spotlight.png\", \"/images/background/2023sac_jailphoto.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/images/background/2021white_jail.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/bgm/GF_EV6_Motor_Loop.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_rednet3d.png
+
+:audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Within Purin's mental domain.</p>
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander is painfully aware that Purin has the absolute advantage in here.</p>
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To avoid taking unnecessary casualties in a direct confrontation, the Commander decides to spread out their forces.</p>
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But even so, the situation is inevitably tilting in Purin's favor...</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>How long are you going to keep running, Commander?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hiding behind the temporary barricade that 433 and QBU-191 built using redundant data, the Commander watches Purin cautiously from a distance.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Major, do you copy?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Motoko/0/通讯框] :remote[NPC-Motoko/0] :narrator[Motoko Kusanagi] :color[#fff] <p><span style="color: #00CCFF">The signal is still pretty clear. Good thing the encrypted channel is still working.</span></p>
+
+:sprites[NPC-Motoko/0/通讯框,同时置暗] :remote[NPC-Motoko/0] :narrator[Commander] :color[#fff] <p>How are things on your end?</p>
+
+:sprites[NPC-Motoko/0/通讯框] :remote[NPC-Motoko/0] :narrator[Motoko Kusanagi] :color[#fff] <p><span style="color: #00CCFF">You're the one she's after, so we're relatively safe for now.</span></p>
+
+:sprites[NPC-Motoko/0/通讯框] :remote[NPC-Motoko/0] :narrator[Motoko Kusanagi] :color[#fff] <p><span style="color: #00CCFF">Should we come over to give you a hand? It'll take us about five minutes to reach you.</span></p>
+
+:sprites[NPC-Motoko/0/通讯框,同时置暗] :remote[NPC-Motoko/0] :narrator[Commander] :color[#fff] <p>Let's regroup first. She's got too much firepower. We haven't been able to find an opening yet, so I advise against moving in now.</p>
+
+:sprites[NPC-Motoko/0/通讯框] :remote[NPC-Motoko/0] :narrator[Motoko Kusanagi] :color[#fff] <p><span style="color: #00CCFF">Understood.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After ending the call, the Commander realizes that Purin is nowhere to be seen.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Where has she gone?</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>She went in the Major and Batou's direction. They'll probably miss each other.</p>
+
+:sprites[NPC-HK433/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Okay, keep an eye on her movement.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Boys, you still good?</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>I'm fine; I've finished most of the repairs.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Commander, an unknown signal tried to establish communication with me a few minutes ago...</p>
+
+:sprites[NPC-BoysAntiTank/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Was it the Major?</p>
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>Or could it be Purin trying to pinpoint our location?</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Probably neither. The signal originated from outside the domain.</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU-191] :color[#fff] <p>I can't really think of anyone who'd try to contact Boys at a time like this...</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU-191] :color[#fff] <p>Commander, should we set up a connection?</p>
+
+:sprites[NPC-QBU191/1/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Do it.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Boys, keep up your defenses. If anything seems off, sever the link immediately.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Understood.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under everyone's watchful gaze, Boys sets up the connection.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Who is this?</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzt...</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a short burst of static, a soft, breathy voice whispers from the other end of the line.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Commander, it's me.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander has no trouble recognizing the voice.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In fact, the Commander is feeling uncertain because they recognize the voice.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>And you are?</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">That doesn't matter. What matters is that I promised I'd fight by your side till the very end.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Commander, you need to get away from the barricade right now!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What?!</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With no time to think, the Commander drags the Dolls away from the temporary barricade out of pure reflex.</p>
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A wave of heat rushes toward the Commander from behind.</p>
+
+:audio[] /audio/bgm/GF_EV6_Motor_Loop.m4a
+
+:sprites[NPC-HK433/2/position] :remote[] :narrator[433] :color[#fff] <p>Commander!</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU-191] :color[#fff] <p>Watch out!</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I knew you'd be here!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Run!</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Run straight ahead; you'll then find cover at your two o'clock in 30 meters!</span></p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>...Who are you, really?</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">I don't have time to explain! Just do as I say!</span></p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Commander, she will fall apart if you separate the data from her core AI!</span></p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU-191] :color[#fff] <p>You mean bombarding the AI in her neural cloud with a massive flow of data to take up the original data's bandwidth?</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Yes. You'd better hurry...</span></p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Commander, what should we do?</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[433] :color[#fff] <p>To generate such a vast amount of data, the three of us will have to attack her neural cloud simultaneously. We may even need some help from the Major and Batou...</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[433] :color[#fff] <p>But that'll leave no one to protect the Commander!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! With the threat of death approaching fast from behind, the Commander can only keep running.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Reason cautions against trusting the voice in the comms channel completely, but their body seems to be moving with a will of its own.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The physical strain and inner turmoil combined are causing the Commander's heart to pound heavily in their chest.</p>
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Trust me, Commander. I've never lied to you!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Do as she says.</p>
+
+:sprites[NPC-HK433/4/position] :remote[] :narrator[433] :color[#fff] <p>Commander?</p>
+
+:sprites[NPC-HK433/4/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I'll cover you.</p>
+
+:sprites[NPC-HK433/4/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>This will at least buy us enough time for the Major and Batou to get here.</p>
+
+:sprites[NPC-BoysAntiTank/2/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Commander...</p>
+
+:sprites[NPC-QBU191/1/position] :remote[] :narrator[QBU-191] :color[#fff] <p>We'll try to end this quickly.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After making sure the Dolls are hidden behind cover, the Commander dashes away in the opposite direction on their own.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Commander, thank you for trusting me.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>There you are!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander turns to peek at Purin, who is gaining on them, as they tear through the completely open area.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander lures Purin to corner them.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Data flows rapidly through her fingers. The Commander has no doubt the torrent of data will easily overcome them in their current state of exhaustion.</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Why do you keep running?</p>
+
+:sprites[NPC-Purin/1/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt3.m4a
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Is staying here such an ordeal for you?!</p>
+
+:sprites[NPC-Purin/1/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander takes in their surroundings and suddenly chuckles.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Do you remember the first time we met?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I was running around the base like a lunatic, searching for my Dolls.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>And you were running after me, trying to comfort me and help me figure out what to do.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>How is it any different this time?</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I'm also trying to catch up with you to convince you to calm down and make the right decision.</p>
+
+:sprites[NPC-Purin/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Telling someone to pull themselves together and telling them to make a decision based on what you want are two completely different things.</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>...I simply don't want you to return to a reality that is filled with darkness and endless despair.</p>
+
+:sprites[NPC-Purin/1/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What about you? What did you choose to do when you were confronted with dark reality?</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I came here and found a pure sanctuary untouched by darkness.</p>
+
+:sprites[NPC-Purin/1/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>No, you are not one to run away from reality.</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>If reality cannot be changed, what's wrong with running from it?!</p>
+
+:se[] /audio/se/AVG_Grey_Hand_Mech.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Growing tired of the Commander's obstinacy, Purin waves her hand and binds the Commander to the spot.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander makes no attempt to struggle. They just gaze at Purin calmly as she draws closer.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Batou told me you were once pushed into the darkest abyss, but you did not despair; you climbed back out yourself.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>All because of a small cup of—</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>What?</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Pudding.</span></p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Mr. Batou treated me to pudding and told me to live a good life.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>So it's really you.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p><span style="color: #00CCFF">Commander, just hang in there a little longer. We're almost done—</span></p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>You're still obsessing over the difference between what is real and what isn't...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin's stern face suddenly twists into a cruel smile.</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>But that's okay. Once you undergo the cyberbrain conversion and forget—</p>
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The instantaneous attack almost blows Purin's entire body apart.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her smile evaporates and is replaced by terror. She looks toward the source of the attack—</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Impossible! This can't be—</p>
+
+:sprites[NPC-Purin/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Commander, are you behind this?!</p>
+
+:sprites[NPC-Purin/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Yes.</p>
+
+:sprites[NPC-Purin/3/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>...How could you do this to me?!</p>
+
+:sprites[NPC-Purin/3/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>It was me who helped you find the Dolls! It was also me who gave you a place you belong in Sector 2Z64!</p>
+
+:sprites[NPC-Purin/3/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>It was Purin who did these things for me.</p>
+
+:sprites[NPC-Purin/3/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>What are you talking about...</p>
+
+:se[] /audio/se/AVG_Grey_Hand_Mech.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander breaks free from their ineffective bindings and walks over to the heavily damaged Purin.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I don't tend to lower my guard and put my trust in strangers, but strangely enough, I do trust Purin.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Probably because she was the only one who stayed by my side when I woke up in the utterly empty base.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Or maybe it's because she was hellbent on helping me carry out the plan to take back everything, even if the plan was insane; even if there's nothing in it for her.</p>
+
+:sprites[NPC-Purin/3/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Then why are you doing this to me?</p>
+
+:sprites[NPC-Purin/3/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Because the Purin I know is a strong and tenacious person who never runs away. No matter what obstacles are in her way, she just charges at them head on...</p>
+
+:sprites[NPC-Purin/3/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>And if she trips and falls, she just eats some pudding and finds hope again.</p>
+
+:sprites[NPC-Purin/3/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>But not you. You are nothing but a delusional phantom that skulks in falsehood.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Purin" cowers on the floor and reaches out to grasp at the Commander.</p>
+
+:sprites[NPC-HK433/0/通讯框] :remote[NPC-HK433/0] :narrator[433] :color[#fff] <p><span style="color: #00CCFF">Commander, our attack was effective!</span></p>
+
+:sprites[NPC-HK433/0/通讯框,同时置暗] :remote[NPC-HK433/0] :narrator[Commander] :color[#fff] <p>Yes, I can see that. It was most timely.</p>
+
+:sprites[NPC-HK433/0/通讯框] :remote[NPC-HK433/0] :narrator[433] :color[#fff] <p><span style="color: #00CCFF">Should we initiate another attack?</span></p>
+
+:sprites[NPC-HK433/0/通讯框,同时置暗] :remote[NPC-HK433/0] :narrator[Commander] :color[#fff] <p>There's no need for that. Leave the rest to me.</p>
+
+:sprites[NPC-Purin/3/position] :remote[] :narrator[Purin Esaki?] :color[#fff] <p>Commander, save me...</p>
+
+:sprites[NPC-Purin/3/position] :remote[] :narrator[Purin Esaki?] :color[#fff] <p>There are so many things I want to do... I want to run that little shop with you, eat pudding with you...</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander raises their gun.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You don't even understand what the pudding stands for.</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her body dissolves into formless data and eventually disappears.</p>
+
+:background[] :classes[!night] /images/background/2021white_jail.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With the illusion dispelled, the Commander returns to the cell where Boys was being held captive.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...That was close.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Thank you.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander taps their communicator, but nothing comes through from the other end.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Purin?!</p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud! The Commander hears something hit the floor behind them.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They whirl around and find a petite girl lying by their feet.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Purin!</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Commander...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You actually meant it when you said you'd always be by my side...</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>...Did I come in useful?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yes... Don't talk. I'll contact the Major now.</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Commander... I heard everything you just said...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>When we get back to the Griffin base, let's have some pudding together.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Sure.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>But save your strength for now.</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Okay...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin closes her eyes quietly in the Commander's arms.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Major rushes down the corridor of the prison.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Major!</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Commander, are you alright?</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I'm fine, but Purin...</p>
+
+:classes[blank] :sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>Let me have a look.</p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At a home where the lights are off and it is pitch dark.</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_2.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The small room is like a forgotten laundry basket in the corner—messy and giving off a terrible smell.</p>
+
+:sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin stands before the half-closed door but seems reluctant to open it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She knows full well that there's nothing behind the door.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But whenever she finds herself on the verge of despair, she always ends up back in this place.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She feels like a ghost trapped in a labyrinth.</p>
+
+:sprites[NPC-Purin/3/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Dad, Mom, Sis...</p>
+
+:sprites[NPC-Purin/3/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>You must've gone somewhere far, far away, while I'm still stuck here.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It hurts everywhere. The fight with Takashi Shimamura has left her severely injured. She finally escaped with great difficulty, but she can't move anymore.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is utterly helpless as her mind drifts back to this place.</p>
+
+:sprites[NPC-Purin/3/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Someone is still waiting for me...</p>
+
+:background[] :classes[!night] /images/background/2023sac_jailphoto.png
+
+……
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her mind feels like a glacier thawing gradually in scorching sunlight... becoming one with the ocean.</p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I trust you.</p>
+
+:classes[!fade-in] :sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Don't underestimate me. I've still got plenty of tricks up my sleeve...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin conjures up 2Z64's AI, which she has extracted from the data. Right now, it is lying quietly next to her, just a harmless orb of light.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>I'm staking it all on you...</p>
+
+:background[] :classes[!night] /images/background/2021white_jail.png
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...A moment later.</p>
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Major unplugs her data cable.</p>
+
+:classes[!fade-in] :sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>How reckless.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>What happened?</p>
+
+:sprites[NPC-Batou/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Why did she have a doppelgänger?</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>The Purin who led you into Sector 2Z64 was a fake that Big Brother had forged using Purin's data in the virtual world.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>His motive was obvious—to turn you into a puppet that they can string around Sector 2Z64.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Then while Purin was gone—</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>I'll go into the specifics when this is all over.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Major interrupts the Commander before they can ask more questions.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin opens her eyes and gets to her feet. She seems to have recovered some of her strength.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Thank you, Major. I'm feeling much better.</p>
+
+:sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Sorry for causing you trouble again...</p>
+
+:sprites[NPC-Batou/2/] :remote[] :narrator[Batou] :color[#fff] <p>There's nothing wrong with doing what you think is right.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Agreed!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin walks up to the Commander.</p>
+
+:sprites[NPC-Purin/2/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Commander, so you've made up your mind.</p>
+
+:sprites[NPC-Purin/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Yes. I've decided to carry on with the plan, rescue the Dolls, and remove their memory seal.</p>
+
+:sprites[NPC-Purin/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Then I'll listen properly to what they have to say.</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Very well. Now that you have the resolve, I'll be with you every step of the way!</p>
+
+:sprites[NPC-HK433/0/position] :remote[] :narrator[433] :color[#fff] <p>...</p>
+
+:sprites[NPC-Purin/0/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Don't worry, 433. It's really me!</p>
+
+:sprites[NPC-QBU191/0/position] :remote[] :narrator[QBU-191] :color[#fff] <p>You're certainly quite different from the Miss Purin who had been giving me orders. So you're the real deal.</p>
+
+:sprites[NPC-BoysAntiTank/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>Is it really you?</p>
+
+:sprites[NPC-Purin/1/position] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Hm... Guess I can only prove it with this!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Purin pulls up a photo on her tablet.</p>
+
+:background[] :classes[!night] /images/background/2023sac_jailphoto.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The faces of four girls are shown clearly in the photo.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[433] :color[#fff] <p>We had this taken when...</p>
+
+:sprites[/0/] :remote[] :narrator[QBU-191] :color[#fff] <p>Feels a bit funny seeing this again.</p>
+
+:sprites[/0/] :remote[] :narrator[Boys AT Rifle] :color[#fff] <p>But we're finally all back together.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>Yes, we're all back together again!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Purin Esaki] :color[#fff] <p>But this time, we're going to succeed!</p>
+
+:background[] :classes[!night] /images/background/2021white_jail.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander circles around the Dolls and Purin, who are all buzzing with excitement, and makes their way to the Major and Batou.</p>
+
+:classes[!fade-in] :sprites[NPC-Motoko/0/position] :remote[] :narrator[Motoko Kusanagi] :color[#fff] <p>The situation hasn't really changed. We stick to the plan.</p>
+
+:sprites[NPC-Motoko/0/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Right, I'm ready.</p>
+
+:sprites[NPC-Batou/0/] :remote[] :narrator[Batou] :color[#fff] <p>The most crucial part of the plan is all on you.</p>
+
+:sprites[NPC-Batou/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>No problem. For the sake of everything, I will not fail.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander looks up at the Dolls, but then their tablet suddenly chimes.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is a message sent a few hours ago.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sender was Purin Esaki.</p>

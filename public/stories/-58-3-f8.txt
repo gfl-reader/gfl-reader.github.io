@@ -1,0 +1,306 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-SCR\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-scr/NPC-SCR_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-scr/NPC-SCR_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-scr/NPC-SCR_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Contender\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/contender/pic_Contender.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M26MASS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m26mass/pic_M26MASS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-SCAR-L\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-scar-l/NPC-SCAR-L_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M82A1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m82a1/pic_M82A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BossJustice\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/bossjustice/BossJustice.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR18\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ar18/AR18_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ar15mod/AR15Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ar15mod/AR15Mod_微笑.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/ar15mod/pic_AR15Mod_8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Nyto\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/nyto/Nyto_black.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G11Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/g11mod/pic_G11Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Erma\", \"sprites\": [{\"name\": \"13\", \"url\": \"/images/erma/pic_Erma_NPC_14.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"15\", \"url\": \"/images/erma/pic_Erma_NPC_16.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow_laugh.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MorridowNew\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-morridownew/NPC-MorridowNew_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/images/background/2022saros_seasurface_b.png\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/2022winter_tower_inside_e.png\", \"/audio/bgm/GF_EV5_BattleL1.m4a\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/17xh-networld.png\", \"/audio/bgm/GF_EV9_Intermission.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On the spiral staircase, Eastern Tower, Avernus.</p>
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:classes[!fade-in] :sprites[NPC-SCR/2/通讯框] :remote[NPC-SCR/2] :narrator[SCR] :color[#fff] <p><span style="color: #00CCFF">Clear!</span></p>
+
+:sprites[NPC-SCR/2/通讯框|Contender/0/通讯框] :remote[NPC-SCR/2|Contender/0] :narrator[Contender] :color[#fff] <p><span style="color: #00CCFF">Clear!</span></p>
+
+:sprites[NPC-SCR/2/通讯框|M26MASS/0/position,通讯框] :remote[NPC-SCR/2|M26MASS/0] :narrator[M26MASS] :color[#fff] <p><span style="color: #00CCFF">No hostiles spotted!</span></p>
+
+:sprites[NPC-SCR/2/通讯框|M26MASS/0/position,通讯框] :remote[NPC-SCR/2|M26MASS/0] :narrator[SCR] :color[#fff] <p><span style="color: #00CCFF">Why are there fewer enemies the higher we go?</span></p>
+
+:sprites[NPC-SCR/2/通讯框|NPC-SCAR-L/0/] :remote[NPC-SCR/2] :narrator[Aliana] :color[#fff] <p>Position check.</p>
+
+:sprites[NPC-SCR/0/通讯框|NPC-SCAR-L/0/] :remote[NPC-SCR/0] :narrator[SCR] :color[#fff] <p><span style="color: #00CCFF">Level 69.</span></p>
+
+:sprites[NPC-SCR/0/通讯框|Contender/0/通讯框] :remote[NPC-SCR/0|Contender/0] :narrator[Contender] :color[#fff] <p><span style="color: #00CCFF">Level 68.</span></p>
+
+:sprites[NPC-SCR/0/通讯框|M26MASS/0/position,通讯框] :remote[NPC-SCR/0|M26MASS/0] :narrator[M26MASS] :color[#fff] <p><span style="color: #00CCFF">Level 69.</span></p>
+
+:sprites[NPC-SCR/0/|M82A1/0/通讯框] :remote[NPC-SCR/0|M82A1/0] :narrator[M82A1] :color[#fff] <p><span style="color: #00CCFF">Level 65.</span></p>
+
+:sprites[NPC-SCR/0/|NPC-SCAR-L/0/] :remote[NPC-SCR/0] :narrator[Aliana] :color[#fff] <p>...Hold position. Find cover immediately.</p>
+
+:sprites[NPC-SCR/4/通讯框|NPC-SCAR-L/0/] :remote[NPC-SCR/4] :narrator[SCR] :color[#fff] <p><span style="color: #00CCFF">Why is there such a big difference when we're all together?</span> </p>
+
+:sprites[NPC-SCR/4/通讯框|NPC-SCAR-L/0/] :remote[NPC-SCR/4] :narrator[SCR] :color[#fff] <p><span style="color: #00CCFF">Leader, what's your position?</span></p>
+
+:classes[blank] :sprites[NPC-SCR/0/通讯框|NPC-SCAR-L/0/] :remote[NPC-SCR/0] :narrator[Aliana] :color[#fff] <p>...My locator puts me at level 70. </p>
+
+:classes[blank] :sprites[NPC-SCR/0/通讯框|NPC-SCAR-L/0/] :remote[NPC-SCR/0] :narrator[Aliana] :color[#fff] <p>We need electronic support.</p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Inside the Muromets Conference Room.</p>
+
+:classes[!fade-in] :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Fe56-D has disarmed the Western Tower. They encountered practically no resistance. </p>
+
+:classes[!fade-in] :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Team C is moving up to assist Daybreak. They've also activated the sensitive site exploitation system to search for the mission objective.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Daybreak is working their way up the Eastern Tower and just made contact with Bramedb.</p>
+
+:sprites[AR18/2/通讯框|NPC-SCAR-L/0/] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">Were there any losses?</span></p>
+
+:sprites[AR18/2/position,通讯框|NPC-SCAR-L/0/] :remote[AR18/2] :narrator[Aliana] :color[#fff] <p>Team B lost two people, but Daybreak can still fight.</p>
+
+:sprites[AR18/2/通讯框|NPC-SCAR-L/0/] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">Understood.</span></p>
+
+:sprites[AR18/2/通讯框|NPC-SCAR-L/0/] :remote[AR18/2] :narrator[Aliana] :color[#fff] <p>Also, we're having a problem with our positioning.</p>
+
+:sprites[AR18/2/通讯框|NPC-SCAR-L/0/] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">I'm not picking up any signal issues.</span></p>
+
+:sprites[AR18/2/通讯框|NPC-SCAR-L/0/] :remote[AR18/2] :narrator[Aliana] :color[#fff] <p>We can't identify the cause. Requesting Taraxacum to help provide signal stability and positioning.</p>
+
+:sprites[AR18/2/通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">Commander, Daybreak is requesting Taraxacum's assistance.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">Granted, but you must guarantee Taraxacum's safety.</span></p>
+
+:classes[blank] :sprites[AR15Mod/0/通讯框] :remote[AR15Mod/0] :narrator[ST AR-15] :color[#fff] <p><span style="color: #00CCFF">Understood.</span></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On the spiral staircase, Eastern Tower, Avernus.</p>
+
+:classes[!fade-in] :sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>Big Sister, we're picking up enemy signals.</p>
+
+:sprites[NytoWhite/0/position|Nyto/1/] :remote[] :narrator[White Nyto] :color[#fff] <p>Find them.</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>They are—</p>
+
+:audio[] /audio/bgm/GF_EV5_BattleL1.m4a
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before she can finish, the black-clad girl suddenly collapses in front of the white Nyto. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The white Nyto looks up in shock and finds a pair of eyes staring coldly back at her from the darkness...</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The last Nyto hits the ground, and the stairs are silent again.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>All enemies eliminated.</p>
+
+:sprites[G11Mod/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>Hm... No more enemies.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Copy.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Taraxacum spreads out, and ST AR-15 verifies that everyone is present.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Taraxacum has arrived at the designated location.</p>
+
+:sprites[AR15Mod/0/|NPC-SCAR-L/0/通讯框] :remote[NPC-SCAR-L/0] :narrator[Aliana] :color[#fff] <p><span style="color: #00CCFF">Copy that.</span></p>
+
+:sprites[AR15Mod/5/|NPC-SCAR-L/0/] :remote[NPC-SCAR-L/0] :narrator[ST AR-15] :color[#fff] <p>... </p>
+
+:sprites[AR15Mod/5/|NPC-SCAR-L/0/] :remote[NPC-SCAR-L/0] :narrator[ST AR-15] :color[#fff] <p>Daybreak? Are your signals still being disrupted?</p>
+
+:sprites[AR15Mod/5/|NPC-SCAR-L/0/通讯框] :remote[NPC-SCAR-L/0] :narrator[Aliana] :color[#fff] <p><span style="color: #00CCFF">Yes, and the disruption is getting worse.</span> </p>
+
+:sprites[AR15Mod/5/|NPC-SCAR-L/0/通讯框] :remote[NPC-SCAR-L/0] :narrator[Aliana] :color[#fff] <p><span style="color: #00CCFF">We're standing next to each other, but our positional readings show us as over 10 floors apart.</span></p>
+
+:sprites[AR15Mod/5/|Erma/13/position,通讯框] :remote[Erma/13] :narrator[Erma] :color[#fff] <p><span style="color: #00CCFF">Mercury requests the current coordinates for Daybreak and Taraxacum.</span></p>
+
+:sprites[AR15Mod/0/|Erma/13/] :remote[Erma/13] :narrator[ST AR-15] :color[#fff] <p>Already shared.</p>
+
+:sprites[AR15Mod/0/|Erma/15/position,通讯框] :remote[Erma/15] :narrator[Erma] :color[#fff] <p><span style="color: #00CCFF">I can definitely tell there's some kind of disruption going on, but the cause is unclear for the moment. All I can do is request that the field tech team provide assistance.</span></p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Roger that. Dandelion?</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>I can feel a massive energy fluctuation. </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>But we'll need to keep looking.</p>
+
+:sprites[Erma/13/position,通讯框] :remote[Erma/13] :narrator[Erma] :color[#fff] <p><span style="color: #00CCFF">Understood. I'll send you the location of several regions of concentrated disruption.</span></p>
+
+:classes[blank] :sprites[AR15Mod/3/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Alright, let's move on. </p>
+
+:classes[blank] :sprites[AR15Mod/3/] :remote[] :narrator[ST AR-15] :color[#fff] <p>45 and 416, protect Dandelion. Gr G11, cover me as I advance.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The squad moves swiftly and silently as they ascend the winding stairs. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They encounter practically zero enemies beyond the ones they met when they first arrived.</p>
+
+:classes[!fade-in] :sprites[G11Mod/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>This place is huge... Aren't there more accurate maps of it?</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>We're lucky to have even just a rough map.</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_1.m4a
+
+:background[] :classes[!night] /images/background/2022saros_seasurface_b.png
+
+……
+
+:background[] :classes[!night] /images/background/2022winter_tower_inside_e.png
+
+…………
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>Do you see that?</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>See what?</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>It's an iceberg.</p>
+
+:sprites[G11Mod/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>Nope, nothing like that. </p>
+
+:sprites[G11Mod/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>We're still in Avernus...</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>Yes, I'm seeing an iceberg in Avernus. </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>Someone's calling out to me... They are calling me... Nimogen.</p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[Dandelion] :color[#fff] <p>...Now that's a familiar feeling.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 immediately signals for everyone to stop.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Do you see that?</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>I don't even hear anything, let alone see anything.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>I think it's something only Dandelion can see.</p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[Dandelion] :color[#fff] <p>I feel drawn to it... </p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[Dandelion] :color[#fff] <p>That beautiful iceberg gleaming in the sunlight...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion's eyes grow unfocused as she stares blankly into the distance.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Gr G11, 416, watch our surroundings. </p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>45, come over to Dandelion with me.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Time to work, Gr G11.</p>
+
+:sprites[G11Mod/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>Kay...</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>45, how far away are we from the signal disruption zone?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>We're already inside it.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Then we've got no choice but to carry on. According to the plan, we'll encounter Daybreak and Fe56 along the way.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Their conversation is interrupted by nearby gunfire.</p>
+
+:sprites[AR15Mod/8/] :remote[] :narrator[ST AR-15] :color[#fff] <p>What's wrong?! 416!</p>
+
+:sprites[HK416Mod/0/|AR15Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Gr G11, fall back! </p>
+
+:sprites[HK416Mod/0/|AR15Mod/0/] :remote[] :narrator[416] :color[#fff] <p>15, we've got hostiles coming at us!</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Break the connection now, Dandelion!</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>...</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Dandelion!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>15!</p>
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A dark shadow descends out of the air and lands on the staircase. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her movements are light, graceful, and almost soundless, but she emanates an oppressive aura that fills the air around her.</p>
+
+:sprites[NPC-MorridowNew/1/] :remote[] :narrator[Morridow] :color[#fff] <p>It's been a while. I see you lot haven't changed at all.</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>416, Gr G11, get back here now! Prepare for battle!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the blink of an eye, Morridow has already closed in on Dandelion.</p>
+
+:sprites[NPC-MorridowNew/1/] :remote[] :narrator[Morridow] :color[#fff] <p>Someone seems to have followed Nimogen's mind to a place they should not have gone.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Gr G11, covering fire!</p>
+
+:sprites[G11Mod/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>Got it!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A storm of bullets drives Morridow back, and she lands lightly on the ground.</p>
+
+:sprites[NPC-MorridowNew/1/] :remote[] :narrator[Morridow] :color[#fff] <p>You were lucky enough to beat me last time, but I won't let you off this time.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Dandelion! Get out of there now... </p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>45, you and Gr G11 cover her. 416 and I will—</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Squeeze... Dandelion suddenly grabs ST AR-15's arm.</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>That wasn't an iceberg... It was a barrier preventing me from entering that lake. </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>As silent as the sea, yet utterly impregnable... </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>I wanted to enter, but could not.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Please tell me you understood that, 15.</p>
+
+:sprites[AR15Mod/3/] :remote[] :narrator[ST AR-15] :color[#fff] <p>... </p>
+
+:sprites[AR15Mod/3/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Did you access the network of this place? Did you sense the consciousness of Paradeus or something?</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>"Only through connection did I finally understand that I could not become she who was expected." </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>"But her choice to accept all of us, to abandon her wish to become perfect was also what I wanted." </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>"The flowers of despair are about to bloom. There is little time."</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>I don't care how important that's supposed to be. I need you to cover me, ST AR-15!</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Got it!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 shakes off Dandelion's hand and catches up with 416.</p>
+
+:sprites[NPC-MorridowNew/1/] :remote[] :narrator[Morridow] :color[#fff] <p>I have a suggestion— </p>
+
+:sprites[NPC-MorridowNew/1/] :remote[] :narrator[Morridow] :color[#fff] <p>Don't try to resist those pathetic minds. The more of them you kill, the stronger they become... </p>
+
+:sprites[NPC-MorridowNew/1/] :remote[] :narrator[Morridow] :color[#fff] <p>Until they devour every last one of you Dolls.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Get ready for battle! </p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Hailing all Muromets units! Taraxacum has engaged the enemy. It's Morridow! Requesting reinforcements!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

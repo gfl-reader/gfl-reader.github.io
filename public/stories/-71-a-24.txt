@@ -1,0 +1,774 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ump9mod/pic_UMP9Mod_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ump9mod/pic_UMP9Mod_helpness.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ump9mod/pic_UMP9Mod_dislike.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/ump9mod/pic_UMP9Mod_sad.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ump9mod/pic_UMP9Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G11Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/g11mod/pic_G11Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nemhran\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-nemhran/NPC-Nemhran_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Lunasia\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/BGM_ev2408_BeeCatcher.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_EV6_SF_pt3.m4a\", \"/audio/se/AVG_21Winter_OperatingDisc_Drop.m4a\", \"/images/background/whitenet.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Broken_Glass.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/202408_room.png\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/bgm/GF_EV5_BattleL2.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_ev2408_DanceWithDeath.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_2022Saros_SCARL4.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/2021summer_securitybureau.png\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/2022saros_database.png\", \"/audio/se/RunStep.m4a\", \"/images/background/2022saros_artsectorcorridor.png\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_ev2408_LoveStory.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_artsectorcorridor.png
+
+:audio[] /audio/bgm/GF_EV5_BattleL2.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Deep within the Bee Sting System.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Data blocks keep falling away and raining down on this virtual space that has transformed into a library.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>The Bee Sting System has refreshed its password ahead of schedule!</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>All access authorizations are being overwritten!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>416? What's your situation?</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzt. Only a faint noise can be heard through the comms line.</p>
+
+:se[] /audio/se/Battlefield.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rumble... The ceiling starts quaking, crumbling, and the last corner where they are hiding will soon be exposed.</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>45, we've got to go now or it'll be too late!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 looks at the intelligence file that's almost within her grasp. The decryption progress bar is still stuck at 72%.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>9, buy me 20 seconds.</p>
+
+:sprites[UMP9Mod/4/shake] :remote[] :narrator[UMP9] :color[#fff] <p>20 seconds?! We'll also get washed away by the data torrent!</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ignoring UMP9's attempt to stop her, UMP45 resumes her effort in cracking the code.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP9 has no choice but to do whatever she can to slow down the spread of overwritten data.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But with the application of the new password, there is no stopping the rapid onslaught...</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>45, we're seriously running out of time!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the horizon of the digital space, a heavy downpour quickly erodes whatever is left.</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p><span style="font-size: 1.0em">45!!!</span></p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Done.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 quickly stows away the intelligence file that she has finally acquired and grabs UMP9 without a backward glance.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The last corner in the library rocks and sinks amidst the torrent of data like a broken raft.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Withdrawing back to Level II.</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/whitenet.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Like a world buried in heavy snow, the sunken library is no more.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even though the Dolls are safely back within their neural space, UMP9 is still in shock.</p>
+
+:sprites[UMP9Mod/5/] :remote[] :narrator[UMP9] :color[#fff] <p>45, another 0.5 seconds and we would've been goners!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Relax, we made it.</p>
+
+:sprites[UMP9Mod/2/] :remote[] :narrator[UMP9] :color[#fff] <p>But why didn't 416 warn us? Even now, there's still no...</p>
+
+:audio[] /audio/bgm/GF_EV6_SF_pt3.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP9 grumbles as she starts preparing for their return to the real world, but she freezes when she registers what she's seeing.</p>
+
+:sprites[UMP9Mod/2/] :remote[] :narrator[UMP9] :color[#fff] <p>45, what's this place...?</p>
+
+:sprites[UMP9Mod/2/] :remote[] :narrator[UMP9] :color[#fff] <p>Why is it all white? Our Level II didn't use to look like this, did it?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...</p>
+
+:sprites[UMP9Mod/2/] :remote[] :narrator[UMP9] :color[#fff] <p>Did 416 upgrade the system?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 tries to contact 416 again.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before the line connects, a familiar voice shouts from the distance.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[HK416Mod/0/shake] :remote[] :narrator[416] :color[#fff] <p><span style="font-size: 1.0em">45!!! RUN!!!</span></p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...!</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzt... A white sphere of light comes flying this way.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The brilliant light hurtles straight toward UMP45 and UMP9 with no signs of stopping—</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
+
+:sprites[UMP9Mod/4/shake] :remote[] :narrator[UMP9] :color[#fff] <p>What the heck was that?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Having barely dodged the attack, the two Dolls look incredulously in the direction it had come from.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416 is dashing toward them with Gr G11 in tow, pursued by a white-clad woman hovering in mid-air.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 and UMP9 immediately open fire in unison to cover their retreat.</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>What is going on?! Where did that woman come from?!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>We got hacked!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>That woman looks like big trouble. She fits the description of the unit "Nemhran", who appeared in Avernus.</p>
+
+:sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>So she's the one who wiped out Squad Nitrogen single-handedly...?</p>
+
+:sprites[G11Mod/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>Ugh...</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>We don't stand a chance against her; we've got to get out.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>The location of our frames is still hidden. We must escape from Level II before she finds it.</p>
+
+:se[] /audio/se/AVG_2022Saros_SCARL4.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416 inserts a new magazine into her weapon.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Gr G11 and I will cover you. Try to find a decryption point.</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Got it.</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Make it quick.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>416...</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>What is it?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>You will indeed make a great squad leader.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Tsk.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Is this really the time?!</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416 drags Gr G11 off to draw Nemhran away...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/whitenet.png
+
+:audio[] /audio/bgm/BGM_ev2408_DanceWithDeath.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>From the moment 416 realized they'd been hacked, she has noticed the white-lipped python that is always lurking in the corner.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It appears in every corner they flee to, but never attacks. It just flicks its tongue leisurely, as if just passing by.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But 416's instincts tell her that it's not that simple.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In electronic warfare, the visualization of every single object consumes processing power, so objects never appear for no reason.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This white-lipped python is on a mission.</p>
+
+:classes[!fade-in] :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:sprites[G11Mod/0/shake] :remote[] :narrator[Gr G11] :color[#fff] <p>Whoa! That women just teleported!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>This is her domain, after all. As long as she has the computational capacity, she can literally do anything.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ignoring the python for now, 416 focuses her attention on fighting the woman dressed in white.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She outclasses them in speed, agility, and power. They have no other choice but to keep a safe distance away from her.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Pump those legs! Don't stop!</p>
+
+:sprites[G11Mod/0/shake] :remote[] :narrator[Gr G11] :color[#fff] <p>Ugh... I can't keep this up!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Get on!</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416 pulls Gr G11 onto her back without hesitation.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>You handle the shooting!</p>
+
+:sprites[G11Mod/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>On it!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>45! Any luck?!</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Give me another 37 seconds.</span></p>
+
+:sprites[HK416Mod/0/|UMP9Mod/4/通讯框] :remote[UMP9Mod/4] :narrator[UMP9] :color[#fff] <p><span style="color: #00CCFF">Hang in there, guys!</span></p>
+
+:sprites[HK416Mod/0/|G11Mod/0/shake] :remote[] :narrator[Gr G11] :color[#fff] <p>Ughhhh... Hurry up! I'm about to be electrocuted!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...Copy that.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Swish...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Light powder drifts through the air.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seeing that a thunderstorm is coming, 416 picks up the pace as she flees with Gr G11.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Out of the corner of her eye, she catches a glimpse of the white-lipped python, still hovering leisurely in a nook.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But in the blink of an eye, it disappears.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Taking advantage of her momentary distraction, a grenade blows up and sends them flying.</p>
+
+:sprites[G11Mod/0/shake] :remote[] :narrator[Gr G11] :color[#fff] <p>Argh!</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416 breaks her fall with several rolls, then without stopping for even a second, she pulls Gr G11 up and resumes her sprint.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They are pelted with grenades from behind.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p><span style="font-size: 1.0em">45!!!</span></p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">It's done. Logging out.</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Get Gr G11 out first. She can't take any more of this.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>I'll go last.</p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Got it.</span></p>
+
+:sprites[G11Mod/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>Ugh...</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gr G11 moans as she dematerializes in 416's arms.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Now that she has logged out successfully, 416 can finally go all out.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Come on then!</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416 vaults over an obstacle constructed with data and fires to slow down the white-clad woman.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hiss...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sound of a snake flicking its tongue.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's that white-lipped python again.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is the first time it has appeared so close to her.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416 immediately switches her aim and fires at it, but it simply twists its body nimbly and avoids all the bullets.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">416, prepare to log out.</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Acknowledged.</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Almost immediately, the python strikes and sinks its teeth into 416's arm.</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_database.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Are you okay?</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After escaping from Level II, 416 checks the site where the python has bitten her.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is no sign of any bite.</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>What's wrong? Is your arm injured?</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>I'm fine! Now let's get the hell out of here!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>I've already sent AR-18 all the information we found in the Bee Sting System. She said she could work out the coordinates.</p>
+
+:sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Then we completed the mission!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>We're charging five times our standard rate this time.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Of course.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bringing along the unconscious Gr G11, the Dolls of Squad 404 disappear into the messy room.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_securitybureau.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"If you say in the first act that there is a rifle hanging on the wall, in the second or third act it absolutely must go off."</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While watching Squad 404's retreat on the monitor, Nemhran narrows her eyes and lightly taps 416's face with her slender fingertip.</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>Bang.</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[Ashley] :color[#fff] <p>Why did you let her go, Sister Nemhran?</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>Who says I let her go?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nemhran pulls her hand away from the monitor and picks up a wine glass instead.</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>It's just not time for the rifle to go off yet.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Broken_Glass.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clang.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sound of something made of glass hitting the floor.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then a cool sensation seeps into the hand.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_room.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_ev2408_LoveStory.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Did I wake you?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What happened?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander finds themselves lying on the floor of yet another unfamiliar room.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To their side, Lunasia is cleaning up the knocked-over glass awkwardly with one hand. Iced water has been spilled all over the floor.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Can you let go now?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Huh?</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander looks up in bemusement and is surprised to find that they have been gripping Lunasia's hand tightly.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After finally extricating herself, Lunasia rubs her clearly red and swollen hand.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>You had my hand in a vice-like grip all night, so I couldn't leave.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Sorry...</p>
+
+:sprites[NPC-Lunasia/2/] :remote[] :narrator[Lunasia] :color[#fff] <p>No need to apologize. I actually slept pretty well even though I was forced to sleep on the floor next to you.</p>
+
+:sprites[NPC-Lunasia/2/] :remote[] :narrator[Lunasia] :color[#fff] <p>I even had a nice dream...</p>
+
+:sprites[NPC-Lunasia/2/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What dream?</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>It's a secret~</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Like a lazy cat, Lunasia tilts her head to one side and sizes up the Commander with narrowed eyes.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>According to my memory, this frame hasn't slept in a long time.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>There's probably something about you that puts people at ease.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>In exchange, you should also give me something that would put me at ease.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>What do you want?</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>The truth.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Hm?</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Why are you moving me around in circles?</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>We've been at the same place all along, haven't we?</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia takes a deep breath, then she lets out a soft chuckle.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>How did you find out?</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>The sounds.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>They're very realistic, but all the ambient noise was audio simulation.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>The church bells, the choirs, the planes taking off at the airport... They all had an obvious loop point.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Judging from how far the sounds were coming from, we must've been moving around in the same building.</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia] :color[#fff] <p>As expected of the Commander.</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Why though?</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Because it's fun.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>I like wasting your time like this.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>William doesn't intend to see me at all, does he?</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>You're probably right. After all, he managed to achieve everything he wants without having to use you.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>So... your life is now in my hands.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>You will have to live the way I want you to live.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>This could go on for a week, a month, a year, a decade... maybe even a lifetime.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>I do wonder what you'll be like in ten years' time. Will you still be as rebellious as you are now?</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>But one thing I do know for sure—in ten years' time, all your Dolls will be little more than spare parts.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>You may be able to find chunks of them in the second-hand market.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Why aren't you saying anything?</p>
+
+:sprites[NPC-Lunasia/2/] :remote[] :narrator[Lunasia] :color[#fff] <p>Oh, you must be hungry.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia walks over to the table with a smile. She takes out a loaf of bread and starts cutting it up into slices.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Oh dear, how could they be so careless?</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>I clearly told them to prepare a bread knife, so why have they left me a dagger instead?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia deliberately holds up the dagger to inspect it. The sharp glint of the unsheathed blade pierces the Commander's eyes.</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia] :color[#fff] <p>It'd be very dangerous if the prisoner got hold of it.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia returns to the Commander's side with the dagger in her hand.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>In exchange for the peaceful sleep you have given me, you can have this dagger.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>You can kill me and escape.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>We are now in the White Zone in Frankfurt. The security is very tight out there. You will run into the patrolling guards the moment you get out. Once you tell them about the ordeal you've suffered, you will be escorted to safety.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>The White Zone?</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Oh right, aren't you worried about your Dolls on the Elmo?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia points at the surveillance camera with the blinking light.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>They've already tracked you down. Get out of here and you'll see them very soon.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I'm not going to do that.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>If you're concerned about the explosives I'm carrying inside my frame, I was just messing with you.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>That's not why I'm not doing it.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The dagger is pressed right up against the Commander's neck.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The smile has completely evaporated from Lunasia's face. Her cold eyes glint as sharply as the dagger in her hand.</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia] :color[#fff] <p>If you refuse to obey, I'll kill you.</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia] :color[#fff] <p>To be honest, I've grown tired of you.</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Go ahead.</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>Are you testing me?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yep.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia's pupils contract in anger. The cold blade slices open the Commander's skin, but it goes no further than that...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_OperatingDisc_Drop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clang.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia drops the dagger. She stands up and pushes open the door.</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>Get out.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>Get out of here before I regret it!</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander rises wordlessly. After taking a long look at Lunasia, they leave the room.</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the footsteps recede into the distance, Lunasia slumps down to the floor.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tap, tap, tap.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The footsteps have returned to the door.</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>Why did you turn back?</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander is standing at the door with a blanket folded over their arm.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They walk up to Lunasia, put the cuffs that have been their restraint for the last few days around her wrists, then place the blanket over her head...</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_ev2408_BeeCatcher.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-Lunasia/4/shake] :remote[] :narrator[Lunasia] :color[#fff] <p>What are you doing?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the sudden darkness, the terrified Lunasia is picked up off her feet.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Taking my revenge.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander heads out the door again with Lunasia in their arms.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[NPC-Lunasia/4/shake] :remote[] :narrator[Lunasia] :color[#fff] <p>Are you mad?! You could've left on your own!</p>
+
+:sprites[NPC-Lunasia/4/shake] :remote[] :narrator[Lunasia] :color[#fff] <p>William could locate and catch you through me, have you not considered that?!</p>
+
+:sprites[NPC-Lunasia/4/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I caught William once, I can catch him a second time.</p>
+
+:sprites[NPC-Lunasia/4/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>But next time, I will just kill him and be done with it...</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>Don't be a fool. Return to your precious Elmo.</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>Do you seriously think you're a savior? You are nothing. You can't protect anything.</p>
+
+:sprites[NPC-Lunasia/4/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...You're absolutely right.</p>
+
+:sprites[NPC-Lunasia/4/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I once met a young woman. I just promised her a safe haven, and she trusted me completely.</p>
+
+:sprites[NPC-Lunasia/4/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>She died right before my eyes, and I was utterly helpless.</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/4/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I vowed then and there that I would not let this happen ever again...</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>...Machlian?</p>
+
+:sprites[NPC-Lunasia/4/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>She died so long ago, but you're still thinking about her?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander can hear the mockery in Lunasia's chuckle.</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>If... I tell you I can revive Machlian...</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>Would you agree to it?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander is immediately wary.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia presses her lips against the Commander's ear.</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia] :color[#fff] <p>Say... if Machlian resides within Morridow's body, can you accept that?</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia] :color[#fff] <p>Just like me with this body. Can you accept it?</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>It doesn't matter whether I accept it or not. You don't have a choice either way.</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>From now on, you are my prisoner.</p>
+
+:sprites[NPC-Lunasia/4/] :remote[] :narrator[Lunasia] :color[#fff] <p>...</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Carrying Lunasia, the Commander runs out toward the light...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

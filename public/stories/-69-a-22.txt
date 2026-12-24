@@ -1,0 +1,948 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-DemonLaplace\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-demonlaplace/Pic_DemonLaplace_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15tarot/pic_AR15Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m16a1tarot/Pic_M16A1Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4a1tarot/Pic_M4A1Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ro635tarot/Pic_RO635Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/m4a1mod/M4A1Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/m4a1mod/pic_M4A1Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/m4a1mod/M4A1Mod_悲伤.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-lnxy\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-lnxy/NPC_lnxy.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Narciss\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/narciss/Narciss(2).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Morridow\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ar15mod/AR15Mod_无奈.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ar15mod/AR15Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/ro635mod/pic_RO635Mod_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_EV6_90w_pt3.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/202406_darknessgarden.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_2022Saros_button.m4a\", \"/audio/se/AVG_Power_Down.m4a\", \"/images/background/6cg-ar15a.png\", \"/audio/bgm/BGM_AuguriesofInnocence.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/audio/bgm/GF_21winter_song.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/images/background/black.png\", \"/images/background/202404_summergarden.png\", \"/audio/se/AVG_Slap.m4a\", \"/images/background/2021white_galatea_old.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/cg10-1-2.png\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_bridge.png\", \"/audio/se/AVG_2022Saros_SCARL4.m4a\", \"/audio/bgm/BGM_23S_Expedition_Story.m4a\", \"/audio/se/AVG_Mechanical.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/bgm/BGM_TheUniverse-TheWheelofFortune.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/images/background/2022winter_nitrogenteam.png\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/se/AVG_Bell.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/2021white_dandelion.png\", \"/images/background/6cg-ar15b.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202406_darknessgarden.png
+
+:audio[] /audio/bgm/BGM_TheUniverse-TheWheelofFortune.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzt... Pzzzt...</p>
+
+:sprites[NPC-DemonLaplace/0/position,shake] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>I can't believe... I failed...</p>
+
+:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The spherical barrier around Laplace's Demon pops like a bubble, creating little sparks that fizzle in the air. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her body falls apart block by block. She looks almost like a pile of toy parts from a distance.</p>
+
+:sprites[NPC-DemonLaplace/0/position,shake] :remote[] :narrator[Laplace's Demon] :color[#fff] <p><span style="font-size: 1.0em">Hehehehe... Hahahahaha!</span> </p>
+
+:sprites[NPC-DemonLaplace/0/position,shake] :remote[] :narrator[Laplace's Demon] :color[#fff] <p><span style="font-size: 1.0em">I failed! I failed!</span></p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>Have they lost their mind?</p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The scalding barrel of a gun smacks Laplace's Demon hard on the head, leaving an ugly dent.</p>
+
+:sprites[NPC-DemonLaplace/0/position,shake] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Hahahaha... Lady Lunasia has finally shown herself! </p>
+
+:sprites[NPC-DemonLaplace/0/position,shake] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>She has returned! I have witnessed this miracle with my own eyes! I really am the all-knowing, all-powerful Laplace's Demon!</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>M4, you're saying she's not a servant of God, but an imposter?</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>Yes... That's what the voice is telling me...</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>That would be Lady Lunasia. </p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Fine, I'll admit it—I AM an imposter. </p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Here, do you want to see what this place is actually like?</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crack. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A small rift starts spreading from the palm of her hand.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A white ball of string suddenly rolls down and traces a beautiful doorway in front of the winding staircase.</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>The servant of God is an irresponsible bastard who only cares about having fun. </p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>But I'm not like that. I'm very hardworking.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[M4A1Tarot/0/position,shake] :remote[] :narrator[M4A1] :color[#fff] <p>Why... can't I move?</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[RO635Tarot/0/position,shake] :remote[] :narrator[RO635] :color[#fff] <p>Neither can I.</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>...</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Relax. I can't move either.</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>...What's the meaning of this?</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>I'm just a steward, while you are all vessels that facilitate Lady Lunasia's awakening. </p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Only a complete vessel will be able to host Lady Lunasia. </p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Who is Lady Lunasia? M4A1, you know the answer to that perfectly well, no? She is inside you.</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>...You lied to us!</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>I didn't. </p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>I would never deceive you.</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Lady Lunasia, please allow me to offer my power for your birth.</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Heheh... You are running out of time... </p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>I really... look forward... to...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Power_Down.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the mechanical whirring finally comes to a stop, Laplace's Demon also grows still and lifeless.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_nitrogenteam.png
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A beam of pale white light pierces through the clouds and shines down from above.</p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p></p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p>...Who are you?</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[???] :color[#fff] <p>You should know. </p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[???] :color[#fff] <p>We are both Lunasia.</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Is this... my fate?</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Maybe, maybe not. </p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>The choice is yours.</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>I thought you'd have a lot of questions for me.</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>I had thought the same before I met you.</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>So will you help me?</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Help you?</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Hand over everything to me. Your memories, your emotions, all your data... </p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Your soul and your life.</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>But that would leave me with nothing, wouldn't it?</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>...That's true. </p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>You will become a part of me and fill in the final missing puzzle piece to "Lunasia's" existence.</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+
+:sprites[M4A1Mod/0/|NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Time is static here. Take as much time as you need to consider it.</p>
+
+:sprites[M4A1Mod/3/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Give me a reason why I'd do this.</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>A reason?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia holds out her hands. Thousands of threads flow from her fingers like a river network, interweaving and crisscrossing across the desolate land...</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>What's this?!</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>These are the threads of all lives in this world. </p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>They intertwine, entangle, separate, break...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia picks up one of the broken threads.</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>I have no control over where these threads go, because the choice is not mine. </p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>What I can do is give them another chance to flow.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia places the other end of the thread in M4's palm. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The moment it makes contact, a cool and firm sensation wraps around M4's hand. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then it suddenly disappears. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Leaving only pure white and eternal silence.</p>
+
+:se[] /audio/se/AVG_Mechanical.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_galatea_old.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_EV6_90w_pt3.m4a
+
+:se[] /audio/se/Battlefield.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Paradeus forces batter the AR Team's fragile defenses like the rising tide. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow stands within the Commander's sight. Beside her, Machlian's cold body lies rumpled on the ground like a rag. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander glares at Morridow with burning hatred. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, there is nothing they can do.</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[Narciss/2/] :remote[] :narrator[Narciss] :color[#fff] <p>How dare you hurt me so badly! </p>
+
+:sprites[Narciss/2/] :remote[] :narrator[Narciss] :color[#fff] <p>Big Sis! Can I kill them all? I can kill them all, right?!</p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>Yes, you may. </p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>Nimogen must be kept alive, but you can kill the rest and do whatever you want with them.</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...That really pisses me off.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 takes out her pistol, her other hand holding her combat knife in a reverse grip.</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Even if I have to die, I'm going to wipe that smile off her face.</p>
+
+:se[] /audio/se/Battlefield.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The AR Team's steadfast resistance has almost wiped out the Paradeus forces. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, Narciss and Morridow still stand in their way, like two mighty peaks that cannot be scaled. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls have pushed their bodies to the limit. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They stand in front of the Commander and Dandelion, their bodies covered in fresh blood.</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzt... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is still no response from the communicator.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Do you regret going on this mission with me?</p>
+
+:sprites[RO635Mod/5/] :remote[] :narrator[RO635] :color[#fff] <p>Carrying out missions under your command has been the greatest honor of my life, Commander.</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>I, on the other hand, regret not having a few more drinks with you, Commander.</p>
+
+:sprites[M4 SOPMOD IIMod/2/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>I... I want to see M4 and M16 again!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander gazes at the overwhelming number of Paradeus reinforcements, as well as Morridow and Narciss, who stand among them.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Even if we die here... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You will never succeed. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>There is no path for Paradeus which does not end in its destruction. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...I'll see you in Hell.</p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>What a talker. I can see why Frau Ange likes you.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow sneers disdainfully.</p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>Your corpses will be buried here, relegated to the dust of history along with everything in this place, and nobody will even remember you. </p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>You are garbage that has been cast off by the times, ants ground to bits under the wheel of Paradeus. </p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>...Your sacrifice will be meaningless, just like that of my foolish big sister.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Mechanical.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_nitrogenteam.png
+
+:audio[] /audio/bgm/BGM_AuguriesofInnocence.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>The Commander... and the AR Team... </p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>They seem to be severely injured.</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>That's right. The Commander's thread will break here.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia points at the threat in M4's hand.</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Do something! Don't let it break!</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>That is indeed something we can do.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia gazes quietly at M4.</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Only by becoming Lunasia will we be able to reconnect broken threads.</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4's tears suddenly start falling.</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>There's no need to be so sad. I can give you a chance to try.</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>...What do you mean?</p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>We can try to... merge for a bit. </p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>If you change your mind, we will separate again after a while. </p>
+
+:sprites[M4A1Mod/4/|NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>And I'll keep waiting for you here.</p>
+
+:sprites[M4A1Mod/3/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Do you not have any feelings?</p>
+
+:sprites[M4A1Mod/3/|NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>I used to, but that was a very long time ago.</p>
+
+:sprites[M4A1Mod/3/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>... </p>
+
+:sprites[M4A1Mod/3/|NPC-lnxy/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Everyone thinks you are the only hope of saving the world.</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>I have never been anything of that sort. </p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>It's been you all along. </p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Because I don't care about anything. </p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Only someone who cares would choose to save the world.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4 takes Lunasia's hand.</p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>I want to give it a try.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Mechanical.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bridge.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>Everything you've done is meaningless! </p>
+
+:sprites[NPC-Morridow/4/] :remote[] :narrator[Morridow] :color[#fff] <p>Just like Machlian's death!</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Morridow plants a foot on Machlian's face.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander clenches their fists, unable to hold their wrath back anymore.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It is NOT—</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>It is not meaningless.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A resolute voice sonorously interrupts Morridow's derisive laughter and the Commander's angry reply.</p>
+
+:background[] :classes[!night] /images/background/2021white_dandelion.png
+
+:audio[] /audio/bgm/GF_21winter_song.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion raises her head. The light in her eyes has returned, but there is a different color to them.</p>
+
+:sprites[/0/] :remote[] :narrator["Dandelion"] :color[#fff] <p>Nobody's sacrifice is without value. </p>
+
+:sprites[/0/] :remote[] :narrator["Dandelion"] :color[#fff] <p>Because by relinquishing their lives, they will be giving the living something even more precious.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Dande...lion?</p>
+
+:sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Oh come on, are you still pulling that crap at a time like this? </p>
+
+:sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>I don't care how much immunity—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Furious, ST AR-15 whirls around to glare at Dandelion, but the moment their eyes meet, all her angry words die in her throat. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She looks into those familiar eyes and whispers in a quivering voice.</p>
+
+:sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>M... M4.</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>What?!</p>
+
+:sprites[/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Dandelion... M4?</p>
+
+:sprites[/0/] :remote[] :narrator[Narciss] :color[#fff] <p>Enough with the charade!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Exasperated by "Dandelion's" interruption, Narciss commands all her floating blades to pivot and take aim at the Commander.</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...!</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator["Dandelion"] :color[#fff] <p>...Don't worry, Commander.</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whum... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As "Dandelion" reassures the Commander calmly, time seems to come to a halt around them. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The swarm of flying blades hang in mid-air, fixed in place like a scene from a video cassette with a cut tape.</p>
+
+:sprites[/0/] :remote[] :narrator[Narciss] :color[#fff] <p>W-What?!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Is that you... M4?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>I'm back.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_nitrogenteam.png
+
+:se[] /audio/se/AVG_Mechanical.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Time flows onward until M4 is back where she started. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She stares at the thread in Lunasia's hand in a daze. It has merely been extended a little and is almost at its end again...</p>
+
+:sprites[M4A1Mod/3/] :remote[] :narrator[M4A1] :color[#fff] <p>...Were the changes I made meaningless?</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>I did say it was just a try. </p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>To achieve the result you desire, you will have to try again and again and again.</p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p></p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p>...Alright, I will keep trying. I will merge with you. </p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p>I will hand over my memories, my feelings, all my data... </p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p>My soul and my life. </p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p>I'm giving them all to you.</p>
+
+:sprites[NPC-lnxy/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Very well. Then you should get to work.</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_23S_Expedition_Story.m4a
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>...Why am I here again?</p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>...I think I'm starting to understand.</p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>Me too.</p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>Same here.</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>What do you mean? What do you understand?</p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>We all witnessed your conversation with Lunasia. </p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>Now we have a thorough understanding of everything that's happening, as well as what Leinad Kcaj wants us to do.</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>...What are you talking about? Who is Leinad Kcaj?</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 averts her gaze. M4 notices something odd about RO and ST AR-15.</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>RO, 15... </p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>You're hiding something from me, aren't you?</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 meets M4's gaze.</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>M4, do you still remember? </p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>In your memory, the only ones who entered the Starfish System underneath the submarine base were you, 16, and Elisa...</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>... </p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>Then how did you get here?</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>In the world that we abandoned, "Lunasia" died, and they are the three remaining members of the AR Team, right?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ST AR-15 turns away in silence and squeezes her eyes close with a pained expression.</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>What...? You...</p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>RO, ST AR-15, and SOP-II are the AR Team from another world line. </p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>They came here to save us and the Commander.</p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>In their world line, I died at the Paldiski Submarine Base, while you returned from the Starfish System and fought alongside the Commander in Frankfurt.</p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>We failed... </p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>We're so sorry we couldn't save you or the Commander. </p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>Coming here is our last chance.</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO feels a lump in the back of her throat. It is making it very hard to breathe.</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>You're aware that I'm not the M4 you know, so why are you still so hellbent on saving me?</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>...</p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>You may not be our M4, but you're still our hope of salvation.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO takes M4's hand gently and wipes away M4's tears as she once did.</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>Our world may be beyond salvation, but if the AR Team from some other world can still move forward with hope... </p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>If the Commander can stay alive, and M4 won't perish on the battlefield, then...</p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>Our actions will mean something.</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>It's time to make up your mind, M4.</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>...We are finally reunited after so much hardship...</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>...Why don't we just die together here?</p>
+
+:se[] /audio/se/AVG_Slap.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smack. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A crisp slap in the face.</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_2.m4a
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>16...</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Anybody can say something this selfish, but not you. You are carrying everyone's hope. </p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>You must be strong. You must keep moving forward and reach the destination that's out of our reach.</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_2022Saros_SCARL4.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 places her weapon in M4's hands.</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>We have traveled through time and all kinds of obstacles to be by your side. </p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>You must remember our wish.</p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>But then you'll all cease to exist... </p>
+
+:sprites[M4A1Tarot/0/position|M16A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>What's the point in a world where only I remain?!</p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>But there will be a world that won't end in destruction like all other worlds, a world that will be reborn. </p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>In that world, SOP-II will still be bouncing around tearing things apart, the Commander will still be toiling away at the base... </p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>And we will also be up to our usual business...</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>Perhaps the fate of countless worlds is already sealed, but as long as one world keeps the hope alive, then we will have succeeded. </p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>This is why we came here in the first place.</p>
+
+:sprites[M4A1Tarot/0/position|RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>The AR Team is the AR Team, wherever it is.</p>
+
+:sprites[M4A1Tarot/0/position,shake] :remote[] :narrator[M4A1] :color[#fff] <p>Why... why must I bear all this suffering...?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With tears streaming down her face, M4 raises the gun.</p>
+
+:audio[] /audio/bgm/BGM_23S_Expedition_Story.m4a
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>I know... I know which is the most rational and correct course of action... </p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>But I don't want to make this choice... I don't want to lose you... I don't want to be on my own...</p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>We have never left you, M4. We have always been by your side.</p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>15...</p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>...Shoot. </p>
+
+:sprites[M4A1Tarot/0/position|AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>For the sake of all that you cherish.</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/6cg-ar15b.png
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Who... are you?</p>
+
+:sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Me...? </p>
+
+:sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>I'm here to pick you up.</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Pick me up? ...For what?</p>
+
+:sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Just how dumb are you... </p>
+
+:sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>To bring you to meet the others. </p>
+
+:sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Your friends. They're waiting for you.</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Friends? </p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>No one matches the definition of "friend" in my memory module. </p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Does that mean... I have no friends yet?</p>
+
+:sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>In that case, I'm your first friend.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>15...</p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>... </p>
+
+:sprites[AR15Tarot/0/position] :remote[] :narrator[ST AR-15] :color[#fff] <p>If you don't do it, I'll do it myself.</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>No... I'll make my own decision...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/6cg-ar15a.png
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>M4A1... I have finally paid off what I owe you, haven't I? </p>
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>That is my final wish. With that, I no longer owe this world anything, right? </p>
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>But I can't stop thinking about how you'll burst into tears when you see me, the wimp that you are... </p>
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...I've been under the command of such a spineless weakling all this time... Seriously, how many times have you dragged me down? </p>
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>I really should hate you, shouldn't I...?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her tightly pursed lips tremble slightly as the emotions she has been fighting to suppress overwhelm her.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4 lowers the gun and dares not look in the direction she just fired.</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>I've had enough... How much more pain... must I bear?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 stands next to M4 wordlessly.</p>
+
+:se[] /audio/se/AVG_2022Saros_button.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO disables the safety on her weapon and aims for her own neural core.</p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>M4, I would've wanted you to do the honors, but if you can't bring yourself to do it... </p>
+
+:sprites[RO635Tarot/0/position] :remote[] :narrator[RO635] :color[#fff] <p>I don't mind ending it myself.</p>
+
+:sprites[M4A1Tarot/0/position] :remote[] :narrator[M4A1] :color[#fff] <p>RO!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO gazes silently at M4.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even though M4 knows the RO that she knows is still fighting in the real world, she can still feel a deep sense of trust and familiarity in these eyes.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/cg10-1-2.png
+
+:classes[memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>RO...? </p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>RO, are you there?!</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>I told you I'd be back. </p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>You can't see me, but I know you're here!</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Why... why are you still here? I'm... already like this...</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>I don't care what you've become, M4A1. This is my mission.</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>But... we've only known each other for a few hours...</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>This is why I was created in the first place! </p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>I was created... to save you at this very moment!</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>This shouldn't be what you live for... </p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Your purpose isn't even derived from your own free will!</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>So what? </p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>At least right now, I'm happy. I'm happy to have met you and the AR Team.</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Don't you understand? You're designed to feel that way! All T-Dolls are.</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>I can live with that! Why does it matter if my feelings are artificial or not?! </p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>At the very least... I'm doing my best for what I believe is good... </p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>My feelings might not be my own, but my smile is genuine!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>...!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>AR-15 wanted me to save you. M16 wants me to save you. So does SOP-II as well as the Commander! </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>M4A1... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>I might not be acting out of my own free will, but I'm doing this because everyone is counting on me. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>Even if you don't believe me, at least believe those who have always supported you. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p>C'mon, take my hand. Let's go back together...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:classes[!memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4 grabs RO's hand and takes the gun away from her.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO lets out a contented smile and closes her eyes calmly...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>RO... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>I'm sorry for forgetting... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>I promised we would never be parted again. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>I promised we would remain together... in victory and defeat.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4 falls on her knees in quiet anguish. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 is still standing by her side.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Why... why me... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Why do you always leave me behind...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Because you're special. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Because every member of the AR Team exists for you—every last one of us... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 buries this cruel answer deep in her heart and simply smiles mirthlessly.</p>
+
+:audio[] /audio/bgm/GF_21winter_song.m4a
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>I'm still here. </p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>M4, I'm always here.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rustle... The golden sand dune hanging upside down is about to flow down through the crevice.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Don't go, M16!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4 grasps the hem of M16's coat feebly.</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>I want to save you, but you're all leaving one after the other...</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>We never left. </p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>They traveled across time and space—across worlds—to be by your side.</p>
+
+:sprites[M16A1Tarot/0/position,同时置暗] :remote[] :narrator[M4A1] :color[#fff] <p>I know... That's why I'm... so scared... </p>
+
+:sprites[M16A1Tarot/0/position,同时置暗] :remote[] :narrator[M4A1] :color[#fff] <p>I'm scared of letting everyone's effort go to waste... </p>
+
+:sprites[M16A1Tarot/0/position,同时置暗] :remote[] :narrator[M4A1] :color[#fff] <p>I'm not sure if I can do it, 16. I've already lost my way once...</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>On your feet.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 pulls the despaired M4 off the ground.</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Don't be afraid. Just find your courage and keep moving forward. </p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>No matter how things are going to end, I will come and find you. </p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Maybe the M16 from this world can no longer gain access to this place, but another M16 will definitely come for you.</p>
+
+:sprites[M16A1Tarot/0/position,同时置暗] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>M4A1... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>No matter what I'll turn into... wait for me.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_summergarden.png
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>You're so cruel, M16A1... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>You're always the same, every single time...</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Then hate me all you want.</p>
+
+:sprites[M16A1Tarot/0/position,同时置暗] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Bell.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dong... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bell in the garden tolls all of a sudden.</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Hurry. The Commander is running out of time.</p>
+
+:sprites[M16A1Tarot/0/position,同时置暗] :remote[] :narrator[M4A1] :color[#fff] <p>Right...</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4 raises the gun in her hand and presses the muzzle against M16's neural core.</p>
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Remember your promise. I will be waiting for you.</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Sure. Wait for me.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 smiles softly.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

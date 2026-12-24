@@ -1,0 +1,740 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Nyto\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/nyto/Nyto_black.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Embla_RPK\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc_embla_rpk/NPC_Embla_RPK_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc_embla_rpk/NPC_Embla_RPK_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AK12Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94mod/pic_AN94Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15mod/AK15MOD_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ak15mod/AK15MOD_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ak15mod/AK15MOD_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ak15mod/AK15MOD_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nemhran\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-nemhran/NPC-Nemhran_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MorridowNew\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-morridownew/NPC-MorridowNew_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/images/background/202407_opera_b.png\", \"/images/background/202407_rpk_tv_a.png\", \"/audio/se/Battlefield.m4a\", \"/images/background/2022saros_cybercitystreet.png\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/202407_ak12_tv.png\", \"/audio/bgm/GF_MAP7_BGM.m4a\", \"/audio/se/AVG_The_Division_Grenade.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/images/background/202407_embla.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Si.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Hume_ImFutue_Main.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_22W_SFX_chant.m4a\", \"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/images/background/202407_rpk_tv_c.png\", \"/images/background/bg-theatre.png\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/images/background/19winter_inbg_2.png\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/202407_opera_a.png\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/images/background/202407_rpk_tv_b.png\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_opera_b.png
+
+:audio[] /audio/bgm/GF_MAP7_BGM.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Gunfire.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The cacophony of gunshots, metal colliding, and explosions turns this place, which should have nothing to do with violence, into a site of devastation. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The auditorium is filled with silent corpses, but there is still seemingly no end to the battle.</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[Graff] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Graff bears Embla's instructions in mind as she retreats to the backstage studio amidst the chaos. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There she finds the control panels for the stage lights, sound, and set.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She establishes contact with the leaders of Team "Bramedb" and Team "Morridow".</p>
+
+:sprites[Nyto/1/通讯框] :remote[Nyto/1] :narrator[Leader of Team "Bramedb"] :color[#fff] <p><span style="color: #00CCFF">...Sister Graff.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[Nyto/1/通讯框] :remote[Nyto/1] :narrator[Leader of Team "Morridow"] :color[#fff] <p><span style="color: #00CCFF">Please give us our orders soon. Things really aren't looking good.</span></p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[Graff] :color[#fff] <p>Follow Sister Embla's plan and leave the opera house when Act Three begins. </p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[Graff] :color[#fff] <p>Change into your Halloween costumes and rush into the crowd. Then find the designated location and set off the fireworks to liven things up for Sister Embla's party.</p>
+
+:sprites[Nyto/1/通讯框] :remote[Nyto/1] :narrator[Leader of Team "Bramedb"] :color[#fff] <p><span style="color: #00CCFF">Copy that.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[Nyto/1/通讯框] :remote[Nyto/1] :narrator[Leader of Team "Morridow"] :color[#fff] <p><span style="color: #00CCFF">Understood.</span></p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[Graff] :color[#fff] <p>Team "Nemhran"... make sure you buy us as much time as you can. Also... </p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[Graff] :color[#fff] <p>You'll need to raise the curtains on Act Three.</p>
+
+:sprites[Nyto/1/通讯框] :remote[Nyto/1] :narrator[Leader of Team "Nemhran"] :color[#fff] <p><span style="color: #00CCFF">...Will do.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Graff checks the time. The real Sister Bramedb has already hacked the media's networks. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All she has to do is listen to the background music, and when it comes to that one beat... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Press the button.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Out on the streets in Frankfurt.</p>
+
+:background[] :classes[!night] /images/background/2022saros_cybercitystreet.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam!</p>
+
+:audio[] /audio/bgm/m_avg_labyrinth.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The cap flies off a well-shaken bottle of beer. The bubbly fluid shoots into the sky in a burst of malty aroma.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is a night of revelry... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A night of screams... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A night of indulgence...</p>
+
+:sprites[/0/] :remote[] :narrator[Girl in an Imp Costume] :color[#fff] <p>Trick or treat!</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A glamorously dressed vampiress takes out a fistful of colorful sweets from her handbag and drops them into the impish little girl's basket.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then she pulls out a pack of blood jelly, which is really a mixture of strawberry syrup and ketchup. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crimson, sweet, and refreshing.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several white specks falls onto the "blood bag".</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Vampiress] :color[#fff] <p>Oh, it's snowing.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She feels the sudden impact of being hit in the head by a hard object. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crimson fluid drenches her hand.</p>
+
+:sprites[/0/] :remote[] :narrator[Vampiress] :color[#fff] <p>Huh? Is the pack broken?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her vision is also obscured in a blood-red haze. Then comes the pain—</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The vampiress collapses on the ground.</p>
+
+:se[] /audio/se/AVG_Pause.m4a
+
+:sprites[/0/] :remote[] :narrator[Girl in an Imp Costume] :color[#fff] <p>Aaaaaaahhhh!!!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Battlefield.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Explosions and gunshots erupt, sending the crowd scurrying in all directions...</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Halloween video clip stops playing on the large display screen in the square.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/GF_22W_SFX_chant.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The screen goes dark like it's broken, and only the sound of a chorus can be heard.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Through me you pass into the city of woe, </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through me you pass into eternal pain, </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through me among the people lost for aye.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Justice the founder of my fabric mov'd, </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To rear me was the task of power divine, </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Supremest wisdom, and primeval love. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before me things create were none, save things eternal, </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And eternal I endure.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Love led us to one life. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Love led us to one death.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Snowflakes flutter across the square, juxtaposing with the crimson on the ground in a cold and gruesome image.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-theatre.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The rich and colorful symphony is accompanied by downy artificial snow, which flutters around the person in the middle of the stage. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Standing at center stage, Embla seems extremely out of place with her surroundings.</p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>Now we are already again at the end of our wits, where the understanding of you men runs wild. </p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>Why didst thou enter into fellowship with us, if thou canst not carry it out? </p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>Wilt fly, and art not secure against dizziness? </p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>Did we thrust ourselves upon thee, or thou thyself upon us?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_opera_a.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A followspot shines upon Embla. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She can sense AK-12's presence even if she cannot see her.</p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>Rescue her? </p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>Who was it that plunged her into ruin? I, or thou? </p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>I will convey thee there; I will becloud the jailer's senses—get possession of the key... </p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>And lead her forth with human hand!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla reaches into the folds of her long skirts and reveals a bloodstained pistol pinned to herself. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is the MP-443 that used to be Angelia's sidearm.</p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>Though reluctant we part, no ball on earth may dance eternal. </p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>Now let Act Three—Mephistopheles' Sacrifice—begin!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! Embla raises the MP-433 and pulls the trigger, firing a bullet into the auditorium.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Snap. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Right on cue, all the lights go out in the hall.</p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But darkness is no obstacle to AK-12's Eye of the Snow Wolf.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/bg-theatre.png
+
+:audio[] /audio/bgm/GF_22W_BGM_3.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She can clearly see all the curtains coming down on the stage, and the number of combat units still active on the battlefield shows no sign of dwindling.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">12, do you need support?</span></p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">...No, I still have the situation under control.</span> </p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Go give 15 a hand.</span></p>
+
+:sprites[AK15MOD/0/通讯框] :remote[AK15MOD/0] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">...I'm doing perfectly fine.</span></p>
+
+:se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep-beep-beep!</p>
+
+:se[] /audio/se/AVG_door_storehouse.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An alarm starts blaring sharply, then several barriers are raised within the theater.</p>
+
+:sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">The fire alarm got triggered... What are these?</span></p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Fire barriers in the Alte Oper...</span> </p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Stay where you are and don't move.</span></p>
+
+:sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">What did you just say? We're getting separated!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the barriers continue to rise, a few Nytos near AN-94 block her from trying to vault over them.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">12, get out of there!</span></p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">...I just intercepted the next phase of their plan.</span> </p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">They have altered their objective—they're planning to create a commotion in the crowd outside so that a Nyto can detonate a bomb.</span> </p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">94, 15, change of plans. Wipe out all the Nytos you see.</span></p>
+
+:sprites[AK15MOD/0/通讯框] :remote[AK15MOD/0] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">...What?</span></p>
+
+:sprites[NPC-AK12Mod/2/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">You heard me—eliminate all Nytos to neutralize the bomb, stat.</span></p>
+
+:sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">Are you planning to take her on all by yourself...?</span></p>
+
+:sprites[AK15MOD/3/通讯框] :remote[AK15MOD/3] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Yes.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The silence in the comms channel lasts only a few short seconds, but it feels incredibly long.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">Alright.</span></p>
+
+:sprites[AK15MOD/4/通讯框] :remote[AK15MOD/4] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">...I demand an explanation.</span></p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">Remember that game we once played?</span> </p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">It was also a snowy Halloween.</span> </p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">In that game of "Find the Ghost", the word you got was "Ange", wasn't it?</span></p>
+
+:sprites[AK15MOD/0/通讯框] :remote[AK15MOD/0] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">...Yes, but how is that relevant?</span></p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">...I also got "Ange".</span> </p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">I'll explain everything once this is all over.</span></p>
+
+:sprites[AK15MOD/5/通讯框] :remote[AK15MOD/5] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">...We agreed I'll be the one to end her.</span></p>
+
+:sprites[NPC-AK12Mod/0/stealth] :remote[] :narrator[AK-12] :color[#fff] <p><span style="color: #00CCFF">It is my duty as the "Alpha Wolf".</span></p>
+
+:sprites[AK15MOD/0/通讯框] :remote[AK15MOD/0] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">15...</span> </p>
+
+:sprites[AN94MOD/0/通讯框] :remote[AN94MOD/0] :narrator[AN-94] :color[#fff] <p><span style="color: #00CCFF">You've already questioned her once. She won't give you the answers you seek.</span></p>
+
+:sprites[AK15MOD/3/通讯框] :remote[AK15MOD/3] :narrator[AK-15] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang!</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 and AK-15 start making for the exit of the Alte Oper.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With the withdrawal of the two DEFY members, the spacious and battered theater grows still and quiet again. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All that's left in here are several erect fire barriers, Embla, who is nowhere to be seen, and AK-12, who is lurking in the shadows.</p>
+
+:audio[] /audio/bgm/BGM_Si.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The curtains are drawn once more.</p>
+
+:background[] :classes[!night] /images/background/bg-theatre.png
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Snap—a followspot shines upon the stage. </p>
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla is captured in a harsh beam of light.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>The Devil was but an angel once, and angels, in their time, shall fall to devilry. </p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>The barter of the human soul drifts upon the tides of desire, rising and sinking with its restless waves. </p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>My companion, you ask whither we now tread— </p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>My journey ends here, this day, in this very hour, for my return lies in the eternal now.</p>
+
+:se[] /audio/se/AVG_The_Division_Grenade.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla's eyes glisten as she sings with great emotion, paying no heed to the few spherical objects lobbed at the stage.</p>
+
+:sprites[NPC_Embla_RPK/3/] :remote[] :narrator[Embla] :color[#fff] <p>And you—nowhere may you go, for this world has long since cast us out, leaving no place for our weary souls to dwe—</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before Embla can finish her final phrase, a 5.45x39mm round tears through the air and hits her in the chest—where her neural cloud would have been.</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Almost at the same time, Embla raises her pistol and fires several successive shots in the direction of her attacker. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She seems to have hit something... or maybe not.</p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Following her gunshots, the chandelier shatters into a million pieces that rain down on the auditorium in a crystalline cascade. Then finally, like a rose pulverized by a rainstorm, the entire light fixture crashes to the floor— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla lifts her face toward the sky with a radiant and expectant smile, completely oblivious to the red that has spilled all over her dress...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! Boom! The fragmentation grenades thrown onto the stage explode simultaneously, pushing the opera to its climax.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[NPC-AK12Mod/3/gradientshow,stealth] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_TalesofTheBlackFreighter.m4a
+
+:classes[!fade-in] :sprites[NPC-AK12Mod/3/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>You will meet your end today. Right now.</p>
+
+:sprites[NPC_Embla_RPK/5/shake] :remote[] :narrator[Embla] :color[#fff] <p>I have been waiting for this moment the whole time.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Water_Drip.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through the thick, billowing smoke, AK-12 draws her sidearm and walks up to Embla on the stage.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She shoves its muzzle right against Embla's forehead.</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>...I really can't stand you.</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>That's only natural. You SHOULD hate me. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>After all, I'm neither as useful as 15 nor as obedient as 94.</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>And yet, you still transferred something as important as the command authorization of Task Force DEFY to me. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Have you been regretting this decision day and night since you left Avernus?</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>That's right. Even now... </p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>I still don't understand your actions.</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>That can't be true, AK-12. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>You understand what I'm trying to achieve better than anyone else.</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Don't be ridiculous.</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Because what you're about to do... and what I'm doing... </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>...Are one and the same. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>We are walking down the same path, 12.</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>I'm not like you. </p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>I will never make a deal with the Devil.</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Just as Ange was not like Shaw. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Ange didn't mind getting her own hands dirty. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>So that you can maintain your moral high ground.</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Save it. Your sophistry doesn't work on me.</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Really?</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>94 and 15 have been lured away by your little diversion. </p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Feel free to continue.</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>That just shows how well you know me, doesn't it? </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>So, are you ready? </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>This final ending scene can't be performed solo.</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>One of the reasons I still walk this earth...</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>...Is to kill you.</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Hm, that expression is on point, 12. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>It is absolutely perfect for this stage... this performance... this dramatic stand-off between you and me.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>I don't think I've ever seen you so angry.</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Bit of a shame that Ange never got to see it.</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Back then... why did you take my neural cloud? </p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>...Why did you betray Ange...?</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Haven't you figured it out already? </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>I was given orders by the Earl even before we went to Bremen— </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>To infiltrate Avernus and bring back Paradeus' secrets.</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>That's not the answer.</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>There really is no deceiving you.</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>During that game, you were the "ghost". </p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Your word was "Shaw".</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla smiles.</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>AK-12, out of everyone in Task Force DEFY, you really are the one who knows me best. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>I would love nothing more than to chat with you a little longer, but our time is sadly running out. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Now, let's finish this little Easter egg I've placed in the play—the real climax of the show...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Pandora".</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_cybercitystreet.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Large display screen, Roemerberg, Frankfurt District.</p>
+
+:audio[] /audio/bgm/GF_22W_SFX_chant.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Through me you pass into the city of woe, </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through me you pass into eternal pain, </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Through me among the people lost for aye.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Justice the founder of my fabric mov'd, </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>To rear me was the task of power divine, </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Supremest wisdom, and primeval love. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before me things create were none, save things eternal, </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And eternal I endure.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Love led us to one life. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Love led us to one death.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The repeating chant comes to an end.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_rpk_tv_b.png
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzt... The large screen flickers back to life.</p>
+
+:audio[] /audio/bgm/BGM_Hume_ImFutue_Main.m4a
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Good evening, ladies and gentlemen, and Happy Halloween. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Please indulge me as I play a little Halloween trick.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla smiles. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The smile can be seen not only in Roemerberg, but also on the large display screen in the Roemer itself. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As well as on the feed of all major television broadcasting stations.</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Allow me to introduce myself—I am Angelia, a special agent of the Neo-Soviet Union. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>I am also RPK-16, a tactical Doll created by Doctor Samantha Shaw.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_rpk_tv_c.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>But now, I have decided to name myself Embla Petrovskaya.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_rpk_tv_a.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Because I have been reborn.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>And I have gained immortality.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_inbg_2.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>...Good, she has completed our mission. </p>
+
+:classes[!fade-in] :sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>The moment is finally upon us.</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>Something's not right! Look, she's bleeding!</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>...Haven't Task Force DEFY been drawn away...?</p>
+
+:sprites[NPC-MorridowNew/0/] :remote[] :narrator[Morridow] :color[#fff] <p>One of them stayed behind.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_embla.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>I have a face that will never be ravaged by age... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>A constitution far superior to an ordinary human's... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>And a heart that is forever young.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Embla's serene smile never wavers even though her body is drenched in blood. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Blood pumping from her heart.</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>...The technology that has made me thus... </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>...Came from the Relics. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>It is truly a miracle.</p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>It was I who killed Shaw. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>It was also I who killed Angelia. </p>
+
+:sprites[/0/] :remote[] :narrator[Embla] :color[#fff] <p>Because they were opposed to introducing such great technology to the world.</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Because they knew that the Relics are a gift from the Devil. </p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>They are "Pandora's Box", whose opening would be the original sin that leads to the fall of man.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A gunshot rings out, and a fountain of blood spurts out of the woman named Embla.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_ak12_tv.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The camera wobbles and shifts until it focuses on another blood-soaked face.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>...The desire to steal fire was man's original sin.</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>This is AK-12, a tactical Doll created by Samantha Shaw. </p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>These are Shaw's last words—</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzt... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An audio recording starts playing...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">I'm against using Relic technology of any sort. It will inevitably become the weapon that humanity uses to bring about its own demise.</span> </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">The sad thing is... I'm a human myself.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

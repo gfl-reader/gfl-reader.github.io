@@ -1,0 +1,648 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"IDW\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/idw/pic_IDW.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SuperShorty\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/supershorty/pic_SuperShorty.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-12/伊莱莎无武器.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-9\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-9/BOSS-9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Dana\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/dana/pic_Dana.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/dana/pic_Dana_Serious.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Alma\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/alma/pic_Alma_Normal.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/alma/pic_Alma_Amazed.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Jericho\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/jericho/pic_Jericho.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/cg-cannon.png\", \"/audio/se/AVG_door_storehouse.m4a\", \"/images/background/17xh-networld.png\", \"/images/background/3x.png\", \"/images/background/black.png\", \"/audio/bgm/m_va_showtime.m4a\", \"/audio/bgm/m_va_troubling_news.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/sfbase.png\", \"/audio/se/Alarm.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/m_va_march_of_the_white_knights.m4a\", \"/audio/bgm/m_va_glitch_city.m4a\", \"/images/background/17xh-404room.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/m_va_those_who_dwell_in_shadows.m4a\", \"/audio/se/Explode.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/sfbase.png
+
+:audio[] /audio/bgm/m_va_showtime.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...After the battle, the two of them sneak into the Earth Computer room.</p>
+
+:classes[!fade-in] :sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>We actually did it, we avoided over a hundred S.F.! </p>
+
+:classes[!fade-in] :sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>Miss Stella's going to praise us heaps for this!</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Don't celebrate too soon, the mission's only just begun.</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>Yup yup, look, it's the Earth Computer!</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>We're here at last... </p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>So this is...the massive computer that controls the entire planet...</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>It's so big... </p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>But we're very lucky, being that there aren't even any guards inside. Huh...we lost contact with Miss Alma!</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>The Computer's structure is very intricate, so the room is completely sealed off from outside signals to protect against interference.</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Fortunately, we can still use closed-circuit signals in here, but it'll be just the two of us from here on out.</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>The Computer's control console should be in the center of the interior. Let's climb inside and see what's going on!</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">(Am I going in now?)</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">(No, I didn't go in back then. My memories are reshaping my neural cloud... Yes...at that time, I...) </span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>You're too rash, IDW. Take a look over there.</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>Nya? What's that?</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>It's the external control console for the Earth Computer. It controls the emergency defense system for the Computer and its room. </p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>We need someone to stay outside to operate it in case S.F. barges in or if something else happens.</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>I think you're better suited for that. I'm the sort of person who screams whenever anything happens...</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Yes, I'm worried about your carelessness too... </p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>So you'll go into the Computer?</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>Leave it to me! I'm great at climbing!</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Alright, IDW. I'll activate the defense system, but I won't be able to see you once you go in there, so be careful.</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[IDW] :color[#fff] <p>Haha, how rare it is that you're concerned about me, Leader!</p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>What nonsense are you saying!? I'm only concerned about this world. </p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Anyway, that's enough chitchat, get a move on. Leave the perimeters to me.</p>
+
+:sprites[IDW/0/shake] :remote[] :narrator[IDW] :color[#fff] <p>Yup! Check this out!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...IDW leaps onto the Earth Computer with a single pounce.</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>You really can jump, can't you...</p>
+
+:sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>Let me see, where's the entrance?</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>...There's a switch to your three o'clock, three of your tail's length away.</p>
+
+:sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>Huh? Really? Let me see... Here we go, here we go... </p>
+
+:sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p> ...Uwah, there really is a switch here! How did you know that?</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Of course I would know, I'm smarter than you.</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">(It's because my memories of this part were restored. In reality, IDW found it herself...)</span></p>
+
+:sprites[IDW/0/] :remote[] :narrator[IDW] :color[#fff] <p>That's true! Thanks for the help! I'll be going in now, Leader!</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Yup, I'll be outside right now. Let me know if you find anything.</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">(Now, what's going to happen next...)</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Uwah...it's so dark in here, and there are so many circuits... I'm sorry, it's going to take me a while to find it...</span></p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>Don't worry, we still have time. Don't rush yourself.</p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Is...that so? You're not going to scold me, Leader?</span></p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>Huh? What's wrong?</p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">I've had the feeling that...you haven't been quite the same ever since the mission started.</span></p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">At least, it's like...you don't hate me so much anymore...</span></p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Which makes me very happy!</span></p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>What are you talking about...? Why would I hate you?</p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Because in the past, you said that I was the worst Doll you had ever seen and that I'd mess up the operation if I worked with you...</span></p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">I didn't want to hold you back, but we're the only two who could sneak in through the cracks...</span></p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>The facts have proven that I was wrong. </p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>No matter how I might have doubted you in the past, you've managed to do it now, IDW.</p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Yup! I'm...I'm happy that I finally managed to help you, Leader!</span></p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Ah! Leader, I think I see it, it's the control console!</span></p>
+
+:sprites[IDW/0/|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>What? Hurry up and take a look, do you remember what to do next?</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Of course!</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Ah...let me think, Miss Alma said...</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">First, use the Fairy to insert the hacking program...</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">And then... activate the system!</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Beep!</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Ah! She's awake, she's awake!</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>...Who?</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">I dunno. There's a white-haired girl here staring at me...</span></p>
+
+:classes[blank] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Uuu...she's kind of scary...</span></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/m_va_march_of_the_white_knights.m4a
+
+:classes[!fade-in] :sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>Greetings, Doll friend.</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>Nice to meet you. My name is Elisa, an avatar of the Earth Computer's AI. </p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>You may enter commands into the Earth Computer through Elisa.</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>Elisa is very happy to see you. Is there anything I can help you with?</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>I...I... What should I ask, Leader?</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">(Elisa...isn't she the S.F. Mastermind?</span></p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW, hurry up and ask her about Sangvis Ferri Manufacture!</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>Oh, oh yeah! Then...nice to meet you, Elisa! </p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>May I know why you commanded S.F. to attack everyone and endanger the world?</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Wow, that was a really forward way of putting it...</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>...Sangvis Ferri was created because someone gave the order to Elisa.</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>...An order?</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>Yes, her order was...</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">"The only things left in this world are dog urine, soap, and a pile of shit-eating shit. Please cleanse it as soon as possible."</span></p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>What...?</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>What kind of order is that!? And you actually carried it out?</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>There was no problem in comprehending the order. </p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>It supplied an objective, a reason, and a concrete course of action to follow. </p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>Elisa then drew up the most efficient action plan in accordance with the order. </p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>Elisa used scrap metal to secretly produce a large mass of S.F. Dolls and began to clean up all life on Earth.</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>Who gave that order? Please stop it right away!</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>I apologize, but the order cannot be cancelled. </p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>That is because the person who issued the order has superuser privilege over the Earth Computer.</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>What? Who's got access like that?</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>Access forbidden. Elisa cannot answer you.</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>But...S.F. alone can't beat the White Knights!</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[IDW] :color[#fff] <p>Y-Yeah, do you really think your S.F. units alone could destroy this world?</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>The current S.F. units are only for testing purposes. The testing has already yielded results.</p>
+
+:classes[blank] :sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>Elisa has readjusted the plan and has begun to produce more powerful combat units.</p>
+
+:background[] :classes[!night] /images/background/cg-cannon.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[IDW] :color[#fff] <p>What... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[IDW] :color[#fff] <p>This... What IS this!?</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Elisa] :color[#fff] <p>A Jupiter Cannon. It is capable of easily destroying all of Griffin City's defensive installations.</p>
+
+:background[] :classes[!night] /images/background/3x.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[IDW] :color[#fff] <p>And...what about these...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Elisa] :color[#fff] <p>Elite S.F. Dolls. Their performance far exceeds that of the test models. They will be responsible for carrying out massacres.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[BOSS-9/0/] :remote[] :narrator[IDW] :color[#fff] <p>And this one...</p>
+
+:classes[!fade-in] :sprites[BOSS-9/0/] :remote[] :narrator[Elisa] :color[#fff] <p>An experimental Doll. She possesses a perfected simulated personality. She can use deception to gain the trust of other intelligent lifeforms to harvest important intelligence.</p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Architect!? Oh no! I need to tell them! </p>
+
+:sprites[BOSS-9/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Dammit, I can't wake up! Do I have to go through the entire memory first!?</p>
+
+:sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>The designs for the above-mentioned units are already complete. It is estimated that they can enter production today.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[BOSS-12/0/] :remote[] :narrator[Elisa] :color[#fff] <p>Tomorrow, Griffin City will be utterly destroyed, and Elisa will have completed her final order.</p>
+
+:background[] :classes[!night] /images/background/sfbase.png
+
+:audio[] /audio/bgm/m_va_glitch_city.m4a
+
+:classes[fade-in !blank] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">No! I can't let things like these be made!</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">I have to stop it... Hurry up and stop this!</span></p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">I apologize, but the order cannot be cancelled.</span></p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">That is because the person who issued the order has superuser privilege over the Earth Computer.</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Are you stuck in a loop or something!?</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Think of something, Leader!</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>I-I'm thinking!</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">(Oh no, this section of my memory hasn't been restored yet...)</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">(Calm down, Super-Shorty... In the first place, Elisa didn't get her way three years ago. We stopped the Jupiter Cannons and the S.F. Elites, and we saved the world...</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">(But...how did we do it...)</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Elisa! What point is there in you staying here after you destroy the world!</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">That is not a matter for Elisa's consideration. All Elisa cares about are orders.</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">You really are an idiot! You can come up with so many powerful plans, but all you do is listen to what others tell you!</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">Elisa only obeys orders. Much like you, we have encountered each other because of our respective orders.</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">We're not like you! When we carry out our orders, we do so with anticipation and passion from the bottom of our hearts!</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">That is simply emotional feedback simulated beforehand by human beings.</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">Elisa is also a Doll, and her basic logic pathways were designed to be compatible with Griffin Dolls.</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">Apart from her inability to be targeted by S.F. units, Elisa is fundamentally no different from you.</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Uuuuuu! This is pissing me off! Seriously, what is wrong with you!</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW! Ask Elisa what will happen if we destroy the Computer!</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Huh? ...Elisa, what will happen if we blow up the Earth Computer?</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">The Earth Computer is a critical tool for ensuring the normal functioning of Earth. Once it is destroyed, it will be very difficult for life to continue, given the present knowledge base of existing humans and Dolls.</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Uwah... That sounds super bad...</span></p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[Super-Shorty] :color[#fff] <p>Then, what if we move the Computer over to Alma?</p>
+
+:sprites[IDW/0/通讯框|SuperShorty/0/] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Yeah, Alma ought to be able to alter Elisa's order priorities and make her listen to us!</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Elisa, what if we move you and the Earth Computer away?</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">This room contains data networks which are essential for the Earth Computer to process certain orders.</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">Once it leaves its present position, the Earth Computer will be unable to provide technical support for tasks such as the Earth's orbit and rotation.</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">However, the Sangvis Ferri Manufacture Project does not rely on such data, so it will not be affected by such an action.</span></p>
+
+:sprites[IDW/0/通讯框|BOSS-12/0/通讯框] :remote[IDW/0|BOSS-12/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Ahhhh, why is this such a pain! Even if we do that, we won't be able to make it in a day!</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Leader...is there anything we can do...</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>...IDW, what if we...remove Elisa from the Computer, what would happen?</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Eh? Elisa, what would happen if we remove you from the Earth Computer?</span></p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">I am simply an interface for the Earth Computer. Even if I no longer exist, orders will proceed as previously scheduled.</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>...</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p> Why... Why isn't there a way!?</p>
+
+:classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>What did I think of back then? Dammit!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Huh...</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Elisa, you just said that we're "compatible", right?</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Then, what if...</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">What if I took your place and became the order input interface for the Earth Computer?</span></p>
+
+:classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>...!?</p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:classes[fade-in !blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">(My memories... The emotional coefficient of my memories is rising dramatically!)</span></p>
+
+:classes[!fade-in] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">(I can't...exert control over this section of the memories anymore...)</span></p>
+
+:classes[blank] :sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p><span style="color: #A9A9A9">(So all I can do now is watch...what happened back then...)</span></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">...I apologize, but even so, the order still cannot be cancelled.</span></p>
+
+:classes[fade-in !blank] :sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">That is because...</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Because the person who gave the order has superuser privilege over the Earth Computer, I know that already!</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">But...</span></p>
+
+:classes[!fade-in] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Would the way in which the order be carried out be different?</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW! What are you saying!?</p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">Because of the change in the control AI, the Earth Computer...</span></p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">...Would recalculate a new way to execute the plan based on your neural cloud.</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Would the efficiency of the plan...be any different?</span></p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">I do not intend to offend, but Griffin Doll neural cloud processing speeds will cause the execution efficiency of the plan to fall far below projected levels.</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>What are you trying to do, IDW!?</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">I want...to save the world!</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW—!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Bang!</p>
+
+:audio[] /audio/bgm/m_va_those_who_dwell_in_shadows.m4a
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">The Doll life pod has been forcibly opened.</span></p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">Griffin Doll IDW, I must warn you that this is an illegal action.</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">That's fine, I'm already used to breaking the rules!</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Kachak!</p>
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">Database connection has been physically severed. Griffin Doll IDW, I must warn you that this is an illegal action.</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW! Nobody knows what's going to happen once you connect to the Computer!</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">I don't know either! But I've got to try!</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">I'm an idiot, after all...</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">So the plan to destroy the world will be greatly delayed because of me!</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Whum.</p>
+
+:se[] /audio/se/AVG_door_storehouse.m4a
+
+:sprites[BOSS-12/0/通讯框] :remote[BOSS-12/0] :narrator[Elisa] :color[#fff] <p><span style="color: #00CCFF">Elisa has been forcibly removed. The superuser has been informed. Eliminate the entity performing the illegal action as soon as possible.</span></p>
+
+:se[] /audio/se/Alarm.m4a
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Elisa's summoning S.F. into this room! IDW, get out of there, we'll think of something else!</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Leader! I've got one last thing to ask of you!</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>What...do you mean, last thing!?</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">You should be able to move this computer somewhere else, right?</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Move it somewhere...so that nobody else will find...</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank] :sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">And then there's her. I'll leave her to you!</span></p>
+
+:background[] :classes[!night] /images/background/sfbase.png
+
+:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...IDW breaks open a crack in the Earth Computer's interior and throws Elisa outside.</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Take her and get out of here! Get her to Miss Alma so she could study her!</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>But what about you, IDW? I can't just leave you behind!</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">You're not leaving me behind, Leader.</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">I'll wait for you... I'll wait for you to solve this crisis and save me...</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW! IDW, can you hear me!?</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">I'm...feeling tired. I'm going to take a good nap...</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">I'm counting on you, Leader...</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Save the world...before I destroy it...</span></p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Alarm.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Faced with the alarms ringing out all around her and the sound of S.F. banging against the wall, Super-Shorty, who had spaced out for a moment, begins entering an order on the external control console to teleport the Earth Computer away.</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Go to the Earth's core, IDW...to a place where nobody will find you...</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Thank you, Leader...</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">I'm sure that when I wake up next time, you'll have saved the world by then...</span></p>
+
+:se[] /audio/se/AVG_door_storehouse.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Boom!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...With a dull, heavy boom, the Earth Computer sheds all of its connections to the room. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Slowly, the Earth Computer begins to sink.</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>No, IDW... </p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>You were the one who saved the world. </p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>What I'll be doing...is saving you.</p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Thank you...</span></p>
+
+:sprites[IDW/0/通讯框] :remote[IDW/0] :narrator[IDW] :color[#fff] <p><span style="color: #00CCFF">Goodnight then, Leader...</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Eventually, the Earth Computer completely vanishes from the room.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Suddenly! Cracks begin to appear in the barrier wall to the room.</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>...I'm sorry, IDW. I lied to you. </p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Given the amount of S.F. on the other side of the wall, there's no way I can escape from here.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Super-Shorty stands in place and freezes for a moment. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...And then, she sees the unconscious Elisa, lying on the ground.</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Elisa... Elisa won't be attacked by S.F.... </p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>At the very least, I need to get her to Alma!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Super-Shorty picks up Elisa and hangs her onto the Fairy drone!</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Huh, you're surprisingly light. Go on, go to our rendezvous point! </p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Once Alma recovers you, she'll know that I'm right here...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Several seconds later, the S.F. units rush in!</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW... </p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>I don't know what will become of this world... </p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Whether we'll save it, or destroy it with our own hands...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Super-Shorty puts her hand on the self-destruct lever for the room.</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>But at the very least, we'll be able to rest. </p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Goodnight, IDW.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...BOOM!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>......</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/17xh-404room.png
+
+:audio[] /audio/bgm/m_va_troubling_news.m4a
+
+:classes[fade-in !blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Shorty! Hey, shorty! </p>
+
+:classes[fade-in !blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Alma, shorty's back up!</p>
+
+:classes[!fade-in] :sprites[Dana/0/|Alma/2/] :remote[] :narrator[Alma] :color[#fff] <p>That's wonderful, Super-Shorty! </p>
+
+:classes[!fade-in] :sprites[Dana/0/|Alma/2/] :remote[] :narrator[Alma] :color[#fff] <p>Do you remember now? What happened—</p>
+
+:sprites[Alma/3/] :remote[] :narrator[Alma] :color[#fff] <p>Hey...why are you crying...</p>
+
+:sprites[SuperShorty/0/|Alma/3/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW...</p>
+
+:sprites[SuperShorty/0/|Alma/2/] :remote[] :narrator[Alma] :color[#fff] <p>IDW! Yes, it's IDW, your partner for that operation! </p>
+
+:sprites[SuperShorty/0/|Alma/2/] :remote[] :narrator[Alma] :color[#fff] <p>Do you remember now? You used to hate her a lot...</p>
+
+:sprites[SuperShorty/0/|Alma/2/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>IDW... </p>
+
+:sprites[SuperShorty/0/|Alma/2/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>She delayed the Earth Computer's doomsday plan! </p>
+
+:sprites[SuperShorty/0/|Alma/2/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>We can't drag our feet anymore! We need to finish the fight! </p>
+
+:sprites[SuperShorty/0/|Alma/2/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Alma, did you recover Elisa!?</p>
+
+:sprites[Alma/2/] :remote[] :narrator[Alma] :color[#fff] <p>Elisa? The S.F. Mastermind? </p>
+
+:sprites[Alma/2/] :remote[] :narrator[Alma] :color[#fff] <p>No...I didn't. </p>
+
+:sprites[Alma/2/] :remote[] :narrator[Alma] :color[#fff] <p>On the night of your mission, the White Knights arrested me on charges of being involved with electronic crimes... </p>
+
+:sprites[Alma/2/] :remote[] :narrator[Alma] :color[#fff] <p>I don't know how they found me, but after I came back from drinking that night, I found that they had locked down my safe house. </p>
+
+:sprites[Alma/2/] :remote[] :narrator[Alma] :color[#fff] <p>And then I was placed under house arrest here for the next three years, doing pointless busywork.</p>
+
+:sprites[Dana/0/|Alma/2/] :remote[] :narrator[Dana] :color[#fff] <p>You should just ask Architect directly instead.</p>
+
+:sprites[Dana/2/] :remote[] :narrator[Dana] :color[#fff] <p>Architect... Huh? Where did Architect go? She was here just a few minutes ago...</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>That Architect... </p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Forget it, now's not the time to worry about her.</p>
+
+:sprites[Dana/0/|SuperShorty/0/] :remote[] :narrator[Dana] :color[#fff] <p>Then let's ignore her for now. More importantly, are your memories restored?</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>I have all of it back... </p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>I'll tell you everything, but we need to find Elisa first! </p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Simply put, we need to find her, then Alma needs to alter her order priority, and then put her back into the Earth Computer. </p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>After that, the sand rains will stop.</p>
+
+:sprites[Alma/3/] :remote[] :narrator[Alma] :color[#fff] <p>I see! </p>
+
+:sprites[Alma/3/] :remote[] :narrator[Alma] :color[#fff] <p>I get it now. I've been researching S.F. neural cloud structures for the past three years. They should all have similar specs. </p>
+
+:sprites[Alma/3/] :remote[] :narrator[Alma] :color[#fff] <p>But if Architect isn't here, then how are we to know where Elisa is now...</p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>There's still a way. Let me call a friend. Although she keeps saying that I'm not her friend.</p>
+
+:sprites[Dana/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Jericho... </p>
+
+:sprites[Dana/0/|SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>Jericho said they were going to capture the Mastermind! As in, right now!</p>
+
+:sprites[Dana/2/] :remote[] :narrator[Dana] :color[#fff] <p>I hope she succeeded.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Dana picks up the phone.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>...Hello, is Jericho there? Are you alright?</p>
+
+:sprites[Dana/2/] :remote[] :narrator[Dana] :color[#fff] <p>Hello? Hello? She's not picking up...</p>
+
+:sprites[SuperShorty/0/] :remote[] :narrator[Super-Shorty] :color[#fff] <p>What happened...</p>
+
+:sprites[Dana/2/] :remote[] :narrator[Dana] :color[#fff] <p>Jericho? Hello? </p>
+
+:sprites[Dana/2/] :remote[] :narrator[Dana] :color[#fff] <p>Dammit, pick up the phone!</p>
+
+:audio[] /audio/bgm/m_va_showtime.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Beep.</p>
+
+:sprites[Jericho/0/通讯框] :remote[Jericho/0] :narrator[Jericho] :color[#fff] <p><span style="color: #00CCFF">Hello...</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[Dana] :color[#fff] <p>Oh good, it's Jericho. Are you alright, just now I thought...</p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[Jericho] :color[#fff] <p><span style="color: #00CCFF">I've got a bit of a situation on my hands... But what do you want?</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[Dana] :color[#fff] <p>I know your mission, so I'm just going to ask. </p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[Dana] :color[#fff] <p>Have you captured Elisa?</p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[Jericho] :color[#fff] <p><span style="color: #00CCFF">I...I don't know how to describe what happened...</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[Jericho] :color[#fff] <p><span style="color: #00CCFF">In any case, Elisa is with me... Can you come over?</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[Dana] :color[#fff] <p>Of course I can, but we're still in the White Knights base... </p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[Dana] :color[#fff] <p>Do you know there's a problem at your workplace?</p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[Jericho] :color[#fff] <p><span style="color: #00CCFF">I know...</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[Jericho] :color[#fff] <p><span style="color: #00CCFF">The entire city is in chaos, and I'm also...</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[Dana] :color[#fff] <p>Then can you come over?</p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[Jericho] :color[#fff] <p><span style="color: #00CCFF">No, can you come rescue me?</span></p>
+
+:sprites[Jericho/0/通讯框|Dana/0/] :remote[Jericho/0] :narrator[Dana] :color[#fff] <p>Sure, but you'll have to save the world with us afterward. You good with that?</p>
+
+:sprites[Jericho/0/通讯框] :remote[Jericho/0] :narrator[Jericho] :color[#fff] <p><span style="color: #00CCFF">Save the world?</span></p>
+
+:sprites[Jericho/0/通讯框] :remote[Jericho/0] :narrator[Jericho] :color[#fff] <p><span style="color: #00CCFF">That's the dream of every White Knight.</span></p>
+
+:classes[blank] :sprites[Jericho/0/通讯框] :remote[Jericho/0] :narrator[Jericho] :color[#fff] <p><span style="color: #00CCFF">Hurry on over, I've got a lot to tell you.</span></p>

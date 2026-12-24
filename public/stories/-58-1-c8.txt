@@ -1,0 +1,758 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Pamzan\", \"sprites\": [{\"name\": \"12\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_12.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_13.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_10.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"11\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_11.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-pamzan/NPC-Pamzan_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"19\", \"url\": \"/images/npc-ange/NPC-ange_jobless_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"22\", \"url\": \"/images/npc-ange/NPC-ange_jobless_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"20\", \"url\": \"/images/npc-ange/NPC-ange_jobless_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"21\", \"url\": \"/images/npc-ange/NPC-ange_jobless_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"33\", \"url\": \"/images/npc-ange/NPC-ange_teenager_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"34\", \"url\": \"/images/npc-ange/NPC-ange_teenager_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"36\", \"url\": \"/images/npc-ange/NPC-ange_teenager_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"37\", \"url\": \"/images/npc-ange/NPC-ange_teenager_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"35\", \"url\": \"/images/npc-ange/NPC-ange_teenager_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"23\", \"url\": \"/images/npc-ange/NPC-ange_student_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"24\", \"url\": \"/images/npc-ange/NPC-ange_student_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ahmin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-ahmin/NPC-Ahmin_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-ahmin/NPC-Ahmin_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Sana\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-sana/NPC-Sana_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-sana/NPC-Sana_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-sana/NPC-Sana_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Laplace\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-laplace/NPC-Laplace_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/an94/AN94_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/an94/pic_AN94.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ak12/AK12_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ak12/pic_AK12.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_EV4_Map3.m4a\", \"/images/background/2023slow_lastwords_c.png\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_2022Saros_button.m4a\", \"/images/background/2023slow_operation_c.png\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/images/background/2023slow_drillground.png\", \"/images/background/雪地.png\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/images/background/冰湖.png\", \"/images/background/black.png\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/bgm/GF_EV6_SF_pt3.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/bg-kitchen.png\", \"/audio/bgm/GF_EV6_G&K_pt3.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022saros_mansionlobby.png\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_pistol_finalshot_sup.m4a\", \"/images/background/metro.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/2023slow_lastwords_b.png\", \"/images/background/2023slow_lastwords_a.png\", \"/audio/se/AVG_bigglassbreak.m4a\", \"/images/background/2023slow_lecturetheatre.png\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2023slow_lastwords_c.png
+
+:audio[] /audio/bgm/GF_EV4_Map3.m4a
+
+:classes[fade-in night !blank] :sprites[NPC-Pamzan/12/position] :remote[] :narrator[Ganglati] :color[#fff] <p>Haha...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He lets out a low and maniacal laugh. He is out of ammunition. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Facing him directly, Ange's weapon is still aimed at him, but her trembling finger hovers hesitantly on the trigger.</p>
+
+:sprites[NPC-Pamzan/12/position] :remote[] :narrator[Ganglati] :color[#fff] <p>Why don't you shoot? I'm quite certain you still have one last round.</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/12/position] :remote[] :narrator[Ange] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/12/position] :remote[] :narrator[Ganglati] :color[#fff] <p>Or are you saving it for yourself?</p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/12/position] :remote[] :narrator[Ange] :color[#fff] <p>Tell me—what really happened? </p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/12/position] :remote[] :narrator[Ange] :color[#fff] <p>What the hell happened to you?</p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/13/position] :remote[] :narrator[Ganglati] :color[#fff] <p>You have no right to ask! </p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/13/position] :remote[] :narrator[Ganglati] :color[#fff] <p>You're the one responsible for this entire tragedy! Both Armin and Sana died at your hands...</p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/13/position] :remote[] :narrator[Ange] :color[#fff] <p>What are you talking about? </p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/13/position] :remote[] :narrator[Ange] :color[#fff] <p>Have you forgotten what happened in Beslan?!</p>
+
+:classes[blank] :sprites[NPC-Pamzan/13/position] :remote[] :narrator[Ganglati] :color[#fff] <p>Never! </p>
+
+:classes[blank] :sprites[NPC-Pamzan/13/position] :remote[] :narrator[Ganglati] :color[#fff] <p>It was in Beslan that you shot them... and killed them...</p>
+
+:background[] :classes[!night] /images/background/2023slow_lecturetheatre.png
+
+:classes[!night fade-in !blank] :sprites[NPC-Ahmin/0/] :remote[] :narrator[Armin] :color[#fff] <p>Ange... Why?</p>
+
+:classes[!fade-in] :sprites[NPC-Sana/3/position] :remote[] :narrator[Sana] :color[#fff] <p>Ange, can you not point the gun at me? I'm scared...</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Despite Armin and Sana's pleas, Ange refuses to lower her gun.</p>
+
+:sprites[/0/] :remote[] :narrator[Ganglati] :color[#fff] <p>What are you doing?! Put down your gun!</p>
+
+:sprites[NPC-Ange/20/] :remote[] :narrator[Ange] :color[#fff] <p>...</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ganglati cries out furiously, but Ange simply turns and snickers.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang!</p>
+
+:background[] :classes[night] /images/background/2023slow_lastwords_c.png
+
+:classes[fade-in night !blank] :sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ganglati] :color[#fff] <p>I'm gonna kill you! I'm gonna kill you this instant!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Fueled by his rage, he throws away his now useless firearm and charges at Ange.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange immediately rolls behind a piece of obstacle.</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>I didn't shoot them... I could never fire at them...</p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[Ganglati] :color[#fff] <p><span style="font-size: 1.0em">Die! Die! Die!</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With rage surging in his veins, he raises his knife and charges at Ange with reckless abandon—</p>
+
+:background[] :classes[!night] /images/background/bg-kitchen.png
+
+:classes[!night fade-in !blank] :sprites[NPC-Sana/1/position] :remote[] :narrator[Sana] :color[#fff] <p>What's taking Teacher so long?</p>
+
+:classes[!fade-in] :sprites[NPC-Ahmin/1/] :remote[] :narrator[Armin] :color[#fff] <p>She'll be here very soon. Why don't you have some milk first? It'll get cold if you leave it.</p>
+
+:sprites[NPC-Sana/3/position] :remote[] :narrator[Sana] :color[#fff] <p>I don't like milk! You drink it for me!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The warm milk is pushed up to his face.</p>
+
+:sprites[/0/] :remote[] :narrator[Ganglati] :color[#fff] <p>No, Sana. If Teacher finds out you didn't drink your milk when she gets here, she won't take you to fun places.</p>
+
+:sprites[NPC-Sana/4/position] :remote[] :narrator[Sana] :color[#fff] <p>...That won't do. Humph! You guys are so unhelpful!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under Armin's and his watchful gaze, Sana drinks up all the milk.</p>
+
+:background[] :classes[night] /images/background/2023slow_lastwords_c.png
+
+:classes[fade-in night !blank] :sprites[NPC-Pamzan/13/position] :remote[] :narrator[Ganglati] :color[#fff] <p>Sana was so young... when you killed her... </p>
+
+:classes[fade-in night !blank] :sprites[NPC-Pamzan/13/position] :remote[] :narrator[Ganglati] :color[#fff] <p>She was so innocent... </p>
+
+:classes[fade-in night !blank] :sprites[NPC-Pamzan/13/position] :remote[] :narrator[Ganglati] :color[#fff] <p>Why did she have to die, but not you?!</p>
+
+:classes[!fade-in] :sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>Ganglati... </p>
+
+:classes[!fade-in] :sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>Is that really your name?! </p>
+
+:classes[!fade-in] :sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>...Try to recall your real name!</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His face contorts with wrath. He lets out a primal scream and throws himself at Ange behind her cover.</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ganglati (?)] :color[#fff] <p>Let me kill you... here and now!!!</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He raises his knife as he laughs maniacally—</p>
+
+:background[] :classes[!night] /images/background/雪地.png
+
+:se[] /audio/se/AVG_pistol_finalshot_sup.m4a
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A small yellow bird falls, its head buried in the knee-deep snow.</p>
+
+:classes[!fade-in] :sprites[NPC-Sana/3/position] :remote[] :narrator[Sana] :color[#fff] <p>Wuaaaah... I... I killed it...</p>
+
+:sprites[NPC-Sana/3/position,同时置暗] :remote[] :narrator[Ganglati] :color[#fff] <p>Don't cry... Sana...</p>
+
+:sprites[NPC-Sana/3/position] :remote[] :narrator[Sana] :color[#fff] <p>(Sobs) I didn't mean to do it... </p>
+
+:sprites[NPC-Sana/3/position] :remote[] :narrator[Sana] :color[#fff] <p>I didn't want to kill the bird...</p>
+
+:sprites[NPC-Sana/3/position,同时置暗] :remote[] :narrator[Ganglati] :color[#fff] <p>I know... You just wanted to play a let's-pretend shooting game with me... Don't cry...</p>
+
+:sprites[NPC-Sana/3/position] :remote[] :narrator[Sana] :color[#fff] <p>But I killed it by accident... (Sobs)</p>
+
+:sprites[NPC-Sana/3/position,同时置暗] :remote[] :narrator[Ganglati] :color[#fff] <p>There, there. Dry your tears. We'll go find Teacher. She'll think of something.</p>
+
+:sprites[NPC-Sana/4/position] :remote[] :narrator[Sana] :color[#fff] <p>...R-really?</p>
+
+:sprites[NPC-Sana/4/position,同时置暗] :remote[] :narrator[Ganglati] :color[#fff] <p>Yeah, she saved me, so I'm sure she can save a little bird too.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After wiping away the tears on Sana's face, Ganglati takes her hand and leads her further out into the snowy field...</p>
+
+:background[] :classes[night] /images/background/2023slow_lastwords_c.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in night !blank] :sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ganglati (?)] :color[#fff] <p>Sana was just a little girl... who'd cry and cry because she killed a bird without meaning to...</p>
+
+:classes[!fade-in] :sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>...</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ganglati (?)] :color[#fff] <p>How could you... kill such a girl?! </p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ganglati (?)] :color[#fff] <p>She was my only little sister... The little sister that Armin and I vowed to protect together...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He grabs Ange by the throat and lifts her off the floor. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange's face is deathly pale. Her right leg is gone from below the knee; blood is spewing from the open wound.</p>
+
+:audio[] /audio/bgm/GF_EV6_SF_pt3.m4a
+
+:sprites[NPC-Ange/21/] :remote[] :narrator[Ange] :color[#fff] <p>...I didn't cry.</p>
+
+:sprites[NPC-Ange/21/|NPC-Pamzan/10/position] :remote[] :narrator[Ganglati (?)] :color[#fff] <p>What?</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/10/position] :remote[] :narrator[Ange] :color[#fff] <p>When that bird fell, I didn't cry.</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/10/position] :remote[] :narrator[Ganglati (?)] :color[#fff] <p>What did you say?</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/10/position] :remote[] :narrator[Ange] :color[#fff] <p>You... </p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/10/position] :remote[] :narrator[Ange] :color[#fff] <p>You picked up the dead bird... </p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/10/position] :remote[] :narrator[Ange] :color[#fff] <p>And lied to me, saying you shot it deliberately...</p>
+
+:sprites[NPC-Ange/19/|NPC-Pamzan/10/position] :remote[] :narrator[Ganglati (?)] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/10/position] :remote[] :narrator[Ange] :color[#fff] <p>Back then, I believed you, and I genuinely thought you were an absolute bastard... </p>
+
+:sprites[NPC-Ange/22/|NPC-Pamzan/10/position] :remote[] :narrator[Ange] :color[#fff] <p>I hit you...</p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[Ganglati (?)] :color[#fff] <p>Shut up! What the hell are you talking about?!!</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange's eyes become bloodshot. She writhes desperately, trying to free her windpipe from his hands and steal a breath, but her struggle only makes him tighten his grip.</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>Ramzan, let go...</p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[Ganglati (?)] :color[#fff] <p><span style="font-size: 1.0em">Shut up! Shut up! Shut up!</span></p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>You are Ramzan... </p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>Not... Ganglati...</p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[Ganglati (?)] :color[#fff] <p>My name is Ganglati!!! </p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[Ganglati (?)] :color[#fff] <p>Don't call me by that other -</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>RAM... ZAN...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She pulls the trigger...</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bullet grazes his temple, blowing off the device that had come loose earlier.</p>
+
+:sprites[NPC-Pamzan/11/position] :remote[] :narrator[Ganglati (?)] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pling... </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the device falls to the floor, a cacophony of sound crashes into his mind like a tsunami.</p>
+
+:background[] :classes[!night] /images/background/雪地.png
+
+:se[] /audio/se/AVG_pistol_finalshot_sup.m4a
+
+:classes[!night fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:classes[!night fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A small yellow bird falls, its head buried in the knee-deep snow.</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night.m4a
+
+:classes[!fade-in] :sprites[NPC-Ange/33/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Pamzan/1/] :remote[] :narrator[Ramzan] :color[#fff] <p>Oh, the bird fell...</p>
+
+:sprites[NPC-Ange/34/] :remote[] :narrator[Anna] :color[#fff] <p>I think... I might have hit it...</p>
+
+:sprites[NPC-Pamzan/1/] :remote[] :narrator[Ramzan] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna goes pale. She bites her lips as guilt threatens to overwhelm her.</p>
+
+:sprites[NPC-Pamzan/2/] :remote[] :narrator[Ramzan] :color[#fff] <p>... </p>
+
+:sprites[NPC-Pamzan/2/] :remote[] :narrator[Ramzan] :color[#fff] <p>Aren't you full of yourself!</p>
+
+:sprites[NPC-Ange/36/] :remote[] :narrator[Anna] :color[#fff] <p>What?</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>It was me! As if you could shoot so accurately!</p>
+
+:sprites[NPC-Ange/37/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>I only hit it because I've been taking aim carefully for ages! </p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Why would I wanna play let's-pretend shooting games with you? You're such a lousy shot, it's more fun to shoot birds on my own!</p>
+
+:sprites[NPC-Ange/37/] :remote[] :narrator[Anna] :color[#fff] <p>...Is that true?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna's pale face darkens.</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Yeah, what of it?!</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna responds to Ramzan's mean gibes with a sucker punch. </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two are locked in a scuffle until their elder brother comes along and breaks up the fight, just like many afternoons in their childhood.</p>
+
+:background[] :classes[!night] /images/background/2023slow_lastwords_c.png
+
+:classes[fade-in !memories !blank] :sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>...Anna?</p>
+
+:classes[!fade-in] :sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He loosens his grip in a daze. Anna falls to the floor.</p>
+
+:sprites[NPC-Pamzan/10/position,shake] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>This can't be... This is a trick! </p>
+
+:sprites[NPC-Pamzan/10/position,shake] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>I don't believe it! </p>
+
+:sprites[NPC-Pamzan/10/position,shake] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>It wasn't Anna... It was Sana...</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>That time... I wanted to beat you in our game so much... </p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>I secretly took out half of the rounds in your toy gun before we headed out...</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>By the time we reached the birch wood, you'd already used them all up...</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/20/] :remote[] :narrator[Ange] :color[#fff] <p>Ramzan, you are Ramzan...</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! He strikes the floor with his knife frantically.</p>
+
+:sprites[NPC-Pamzan/11/position] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>I'm not... I'm not Ramzan... </p>
+
+:sprites[NPC-Pamzan/11/position] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>I am Ganglati! I have been freed from the thrall of Death and returned!</p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>Teacher granted me a new life! She would never deceive me!</p>
+
+:classes[blank] :sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>Captain Ramzan, we are siblings... </p>
+
+:classes[blank] :sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>We... fought together... side-by-side... </p>
+
+:classes[blank] :sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>I... watched you die...</p>
+
+:background[] :classes[!night] /images/background/2022saros_mansionlobby.png
+
+:classes[blank fade-in memories !blank] :sprites[NPC-Laplace/6/] :remote[] :narrator[Laplace] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/2023slow_lastwords_c.png
+
+:classes[!memories fade-in] :sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ramzan (?)] :color[#fff] <p><span style="font-size: 1.0em">Lies! You're lying!!!</span></p>
+
+:classes[!fade-in] :sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>...You're already... dead... </p>
+
+:classes[!fade-in] :sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>You are now... a monster...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! He flings the obstacle next to Ange off the rooftop. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange, now on the verge of death, is lying by his feet.</p>
+
+:sprites[NPC-Pamzan/12/position] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>Monster?</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>Ramzan... </p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>I will not allow... </p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>No... How could you allow yourself... </p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>To live in this pitiful state...</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>For Sana... </p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>For Armin... </p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>No... Sana? Anna?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna closes her eyes, fighting back tears.</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>Brother...</p>
+
+:sprites[NPC-Pamzan/11/position,shake] :remote[] :narrator[Ramzan (?)] :color[#fff] <p>...What?</p>
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt3.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna's pallid face overlaps with the youthful face in his memory...</p>
+
+:background[] :classes[!night] /images/background/冰湖.png
+
+:classes[fade-in memories !blank] :sprites[NPC-Ange/33/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[NPC-Pamzan/1/] :remote[] :narrator[Ramzan] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two are standing in the snow outside a small cabin, staring at each other blankly. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan eyes this little girl who seems to have appeared out of nowhere in bemusement. She is small and lean and wearing a uniform that's clearly not warm enough in this weather. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her eyes are flat and dull. She seems to be looking at Ramzan, or maybe she is looking right through him at something far away.</p>
+
+:sprites[NPC-Pamzan/1/] :remote[] :narrator[Ramzan] :color[#fff] <p>Who are you?</p>
+
+:sprites[NPC-Ange/33/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rustle... Someone trudges through the snow behind him—it is his brother with a cloak draped over his arm. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Armin runs up to the girl and wraps the cloak around her.</p>
+
+:sprites[NPC-Ahmin/0/] :remote[] :narrator[Armin] :color[#fff] <p>Ramzan, don't just stand there. Get inside and prepare some hot water and food.</p>
+
+:sprites[NPC-Pamzan/1/] :remote[] :narrator[Ramzan] :color[#fff] <p>What's the meaning of this?</p>
+
+:sprites[NPC-Ahmin/0/] :remote[] :narrator[Armin] :color[#fff] <p>This is Anna. From now on, she'll be our little sister.</p>
+
+:sprites[NPC-Pamzan/3/] :remote[] :narrator[Ramzan] :color[#fff] <p>...I don't want a little sister!</p>
+
+:classes[blank] :sprites[NPC-Ahmin/0/] :remote[] :narrator[Armin] :color[#fff] <p>Hey, don't be a brat now! </p>
+
+:classes[blank] :sprites[NPC-Ahmin/0/] :remote[] :narrator[Armin] :color[#fff] <p>Like it or not, Anna is our little sister from now on, and we must protect her together, got that?!</p>
+
+:background[] :classes[!night] /images/background/bg-kitchen.png
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in memories] :sprites[NPC-Ahmin/1/] :remote[] :narrator[Armin] :color[#fff] <p>Anna, have some milk. It's freshly warmed up.</p>
+
+:sprites[NPC-Ange/35/] :remote[] :narrator[Anna] :color[#fff] <p>Thank you.</p>
+
+:sprites[NPC-Pamzan/2/] :remote[] :narrator[Ramzan] :color[#fff] <p>Where are you going?</p>
+
+:sprites[NPC-Ange/33/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Pamzan/2/] :remote[] :narrator[Ramzan] :color[#fff] <p>You're meeting up with Martha Meitner again, aren't you?!</p>
+
+:sprites[NPC-Ange/33/] :remote[] :narrator[Anna] :color[#fff] <p>None of your business.</p>
+
+:se[] /audio/se/AVG_bigglassbreak.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam! Ramzan knocks the cup of milk out of Anna's hand angrily.</p>
+
+:sprites[NPC-Ahmin/0/] :remote[] :narrator[Armin] :color[#fff] <p>Ramzan! What are you doing?!</p>
+
+:sprites[NPC-Ange/33/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Pamzan/2/] :remote[] :narrator[Ramzan] :color[#fff] <p>I forbid you from seeing that bastard! She's a pindos!</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna ignores him. She picks up her school bag and leaves the cabin in a hurry.</p>
+
+:background[] :classes[!night] /images/background/2023slow_lecturetheatre.png
+
+:classes[fade-in !blank] :sprites[NPC-Ange/33/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[NPC-Pamzan/3/] :remote[] :narrator[Ramzan] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just like when they first met, the two are standing across from each other wordlessly, this time in a ravaged classroom. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bloodstains on the floor have dried, but they haven't been cleaned up. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They are both staring at the same puddle of blood...</p>
+
+:sprites[NPC-Pamzan/3/] :remote[] :narrator[Ramzan] :color[#fff] <p>... </p>
+
+:sprites[NPC-Pamzan/3/] :remote[] :narrator[Ramzan] :color[#fff] <p>At least it was quick.</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[Ramzan] :color[#fff] <p>I looked at the body. The bullet went right through his brain. It was instant and painless.</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[Ramzan] :color[#fff] <p>He was lucky compared to the others. Do you know how many died today at Beslan High School? </p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[Ramzan] :color[#fff] <p>Some got shot, others got trampled, and there were those who held on for a long time before finally dying in pain...</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[Ramzan] :color[#fff] <p>So Armin had it easy...</p>
+
+:sprites[NPC-Ange/33/|NPC-Pamzan/3/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/34/] :remote[] :narrator[Anna] :color[#fff] <p>Then why are you crying?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan is doing everything he can to swallow his sobs, but they still rack his body against his will.</p>
+
+:sprites[NPC-Ange/34/] :remote[] :narrator[Anna] :color[#fff] <p>Ramzan...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna steps toward Ramzan stiffly.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She pulls him gently into her arms and strokes his back.</p>
+
+:classes[blank] :sprites[NPC-Ange/34/] :remote[] :narrator[Anna] :color[#fff] <p>This... is how Armin would comfort us, isn't it?</p>
+
+:background[] :classes[!night] /images/background/2023slow_drillground.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan recognizes her immediately even in the uniform.</p>
+
+:classes[!fade-in] :sprites[NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/23/|NPC-Pamzan/4/] :remote[] :narrator[Anna] :color[#fff] <p>...Ramzan?</p>
+
+:sprites[NPC-Ange/23/|NPC-Pamzan/4/] :remote[] :narrator[Ramzan] :color[#fff] <p>What are you doing here?</p>
+
+:sprites[NPC-Ange/23/|NPC-Pamzan/4/] :remote[] :narrator[Anna] :color[#fff] <p>I enlisted as well.</p>
+
+:sprites[NPC-Ange/23/|NPC-Pamzan/6/] :remote[] :narrator[Ramzan] :color[#fff] <p>I explicitly forbade you from enlisting! I told you to stay home!</p>
+
+:sprites[NPC-Ange/24/|NPC-Pamzan/6/] :remote[] :narrator[Anna] :color[#fff] <p>You forbade me from doing many things.</p>
+
+:sprites[NPC-Ange/24/|NPC-Pamzan/6/] :remote[] :narrator[Ramzan] :color[#fff] <p>You never listen to me! What's wrong with living out your days in peace back at home?!</p>
+
+:sprites[NPC-Ange/24/|NPC-Pamzan/6/] :remote[] :narrator[Anna] :color[#fff] <p>You have no right to interfere with my life.</p>
+
+:sprites[NPC-Pamzan/6/] :remote[] :narrator[Ramzan] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna turns and stalks off after giving him a cold salute. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan gazes at her back and is struck by how unfamiliar it looks. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The little sister he is trying so desperately to protect is determined to break free from under his wing.</p>
+
+:classes[blank] :sprites[NPC-Pamzan/5/] :remote[] :narrator[Ramzan] :color[#fff] <p>Armin... If you were still here, what would you do?</p>
+
+:background[] :classes[!night] /images/background/2023slow_lastwords_c.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His right temple is pierced by another sharp pain. He can hear the sound of a building collapsing in his head.</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night.m4a
+
+:classes[!fade-in] :sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ramzan] :color[#fff] <p>Anna... You're Anna...</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan smiles wanly and looks down at his blood-soaked hands.</p>
+
+:sprites[NPC-Pamzan/13/position] :remote[] :narrator[Ramzan] :color[#fff] <p>There's no going back...</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A series of bullets land by his feet, forcing him to back away from Ange. The Wolf Pack has made it.</p>
+
+:sprites[NPC-Pamzan/10/position] :remote[] :narrator[Ramzan] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>No... Wait...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange tries with all her might to prop herself up, but her voice is too weak for the Wolf Pack to hear her from where they are. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan suddenly bursts out laughing. He walks over to the edge of the rooftop, all the while chuckling flatly... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He grins at Anna again—the same sly grin from when he lied to Anna all those years ago.</p>
+
+:sprites[NPC-Pamzan/12/position] :remote[] :narrator[Ramzan] :color[#fff] <p>Tsk... Call me brother one last time...</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>Bastard... Ramzan... You're a bastard...</p>
+
+:sprites[NPC-Pamzan/12/position] :remote[] :narrator[Ramzan] :color[#fff] <p>If you're scared, just close your eyes.</p>
+
+:sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>F*ck off...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He takes another step closer to the edge...</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>...No... Come back...</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh—he picks up the empty gun and points it at Ange.</p>
+
+:classes[blank] :sprites[NPC-Pamzan/12/position] :remote[] :narrator[Ramzan] :color[#fff] <p>Look this way, Anna!</p>
+
+:background[] :classes[!night] /images/background/雪地.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...While Armin is away fetching his coat, Ramzan secretly aims his toy gun at Anna again.</p>
+
+:classes[!fade-in] :sprites[NPC-Pamzan/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Over here, Anna!</p>
+
+:sprites[NPC-Ange/33/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna turns her head and looks at Ramzan coldly. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang! He pulls the trigger on his toy gun, and several plastic rounds land by Ange's feet.</p>
+
+:sprites[NPC-Pamzan/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Hey, why didn't you run? No fun!</p>
+
+:sprites[NPC-Ange/35/] :remote[] :narrator[Anna] :color[#fff] <p>...The one who should be running... is you.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna fishes out a pebble wrapped in snow from her pocket and throws it accurately at Ramzan's hand...</p>
+
+:background[] :classes[!night] /images/background/2023slow_lastwords_a.png
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Alright, just this once, I'll do my job as an elder brother.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p>...I will avenge you... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p>I swear... I swear I'll avenge you...</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Ha, even if I tell you not to, you wouldn't listen. </p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Doesn't matter. That's just who you are—a baby sister who's always a pain in the ass and who never does as I say.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He is still smiling at Ange.</p>
+
+:sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p>Ramzan...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He remembers now. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He died in that operation. He sacrificed his own life to snatch her back from the maw of Death. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After all, he promised Armin he would protect their little sister.</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He finally remembers. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna threw herself over him and bawled. Her warm tears fell on his face, his hands... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He can now recall that warmth.</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>I genuinely thought I had clawed my way from Abaddon back into the world of the living, but I never actually got out.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan holds out a hand to Ange with a gentle smile, just like he did at her graduation prom.</p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>I need to go. </p>
+
+:sprites[/0/] :remote[] :narrator[Ramzan] :color[#fff] <p>Anna, I'll be waiting for you on the other side.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Ange] :color[#fff] <p>...You won't have to wait too long...</p>
+
+:background[] :classes[!night] /images/background/2023slow_lastwords_b.png
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A gust of wind blows by... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan lets the dawn gust sweep him off the rooftop and into the bottomless abyss.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[NPC-Ange/22/] :remote[] :narrator[Ange] :color[#fff] <p>Brother...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ramzan disappears from view as Ange cries out faintly. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dawn breaks on the horizon, bringing forth a surge of light. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The pearly white light spreads toward the darkness, expelling it.</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_2.m4a
+
+:sprites[AN94/2/position] :remote[] :narrator[AN-94] :color[#fff] <p>Ange! You... you've lost a lot of blood... </p>
+
+:sprites[AN94/2/position] :remote[] :narrator[AN-94] :color[#fff] <p>You require immediate medical treatment!</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 helps Ange up apprehensively and tries to staunch the bleeding.</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>12...</p>
+
+:sprites[AK12/2/position] :remote[] :narrator[AK-12] :color[#fff] <p>I'm here.</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>Blow up this place.</p>
+
+:sprites[AN94/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>It would certainly be my pleasure, but why?</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>From now on, there is no more Ramzan or Anna. </p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>There is no more Ganglati or Commander Angelia either.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Ending your vendetta with a bang? Never took you for a romantic.</p>
+
+:classes[blank] :sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/metro.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94 hoists Ange up on her back and leaves the precarious building. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 promptly sets the explosives and catches up with them.</p>
+
+:classes[!fade-in] :sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>I'm guessing you'll want to trigger the detonation yourself?</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>Yes. Give me the detonator.</p>
+
+:sprites[AN94/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>...</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>On top of the names you just listed off, I think we should bury one more here.</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[Ange] :color[#fff] <p>What?</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>"Wolf Pack". It's such an irksome name. </p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>Hearing it always reminds me of an unsavory character.</p>
+
+:sprites[AN94/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>Do you mean...</p>
+
+:sprites[NPC-Ange/20/] :remote[] :narrator[Ange] :color[#fff] <p>Then let's go with DEFY.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange closes her eyes and slowly rests her head on AN-94 shoulder.</p>
+
+:sprites[NPC-Ange/21/] :remote[] :narrator[Ange] :color[#fff] <p>From this day on, we will be walking down a path of darkness, leaving the light behind. </p>
+
+:sprites[NPC-Ange/21/] :remote[] :narrator[Ange] :color[#fff] <p>We will defy the rules and dogmas of the world and do as we please.</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK-12] :color[#fff] <p>...DEFY? I like it.</p>
+
+:sprites[AN94/0/position] :remote[] :narrator[AN-94] :color[#fff] <p>I have no objections.</p>
+
+:se[] /audio/se/AVG_2022Saros_button.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange smiles. Then she pushes the button on the detonator...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Explo_Distance.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM...</p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is my gift to you. </p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Good. It did the job and set my wrath ablaze. </p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Abaddon, I shall await you in Hell. </p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Laplace's Demon, I will dispatch you with my own hands, in my own way.</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:se[] /audio/se/AVG_Rain_Heavy.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_operation_c.png
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[????] :color[#fff] <p>No matter how many times you lose your memory, no matter how the people around you present themselves, you never change your mind. </p>
+
+:sprites[/0/] :remote[] :narrator[????] :color[#fff] <p>I expect nothing less from my student.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>You don't seem to know her well enough.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[????] :color[#fff] <p>It's a pity, but that's how it is with humans. You think you know someone very well when, in fact, you don't know them at all. Fortunately, we now have all the time in the world.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dear Meitner, I did not expect to hear from you again after so long. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is both heartening and saddening, but our friendship is now tainted... </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Your strength, courage, and tenacity still shine through brightly. You are still as passionate and indomitable as you've always been. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, you have gone down the wrong path. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>We are no longer fellow travelers sharing the same adventure. I'm sorry, but I must decline to participate in this project. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I still miss our days at Hopkins University. </p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Blackwell, Berlin, 2058.</p>

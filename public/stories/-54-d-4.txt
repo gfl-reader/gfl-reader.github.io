@@ -1,0 +1,336 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-TD_Boy\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-td_boy/NPC-TD_Boy_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-td_boy/NPC-TD_Boy_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Doctor\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-doctor/NPC-Doctor_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR18\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ar18/AR18_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-TD_Worker\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-td_worker/NPC-TD_Worker_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-td_worker/NPC-TD_Worker_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/bgm/GF_EV6_G&K_pt3.m4a\", \"/images/background/2022summer_firstclass.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Station_Bell.m4a\", \"/images/background/2021white_institute.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/images/background/2022summer_doctor_b.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022summer_firstclass.png
+
+:audio[] /audio/bgm/GF_Daily02_loop.m4a
+
+:se[] /audio/se/AVG_Station_Bell.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Belorussky Railway Station, Moscow. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lucas helps Dr. Rugosa into the first-class carriage of the Future.</p>
+
+:se[] /audio/se/AVG_BaseDoor_Close.m4a
+
+:classes[!fade-in] :sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Doctor, the free clinic isn't over yet. Is it a good idea for us to go back early? </p>
+
+:classes[!fade-in] :sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>If the Galatea Corporation learns that you didn't stick to the contract, wouldn't they blame you for it...?</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>My dear Lucas, you'll help cover for me, won't you?</p>
+
+:sprites[NPC-TD_Boy/1/] :remote[] :narrator[Lucas] :color[#fff] <p>...Understood, Doctor. I'll think of something.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dr. Rugosa tousles Lucas' hair and sighs heavily.</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Why are you sighing?</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>I was just thinking about those refugees... They didn't get a chance to be treated in the end...</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Doctor...</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>Sometimes, I can't help but wonder... If I had stuck to my guns at first, would things have turned out any different?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dr. Rugosa feels his little assistant's concerned gaze on him, and he chuckles quietly.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>Look at me, talking nonsense again...</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tap, tap—following a series of steady footsteps, a woman appears beside him. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After checking her ticket information, she takes a seat opposite Dr. Rugosa.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[AR18/2/position] :remote[] :narrator[Lyudmila] :color[#fff] <p>Hello, I'm Lyudmila.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>Eugene Rugosa, but you can call me Dr. Rugosa.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After that brief introduction, the carriage falls silent again.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lucas takes out a blanket and covers the doctor with it. Secure in its warm embrace, the doctor drifts off into sleep...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_institute.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In a silent lab. </p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While Dr. Rugosa is quietly preparing for the experiment, Lucas comes up to him.</p>
+
+:classes[!fade-in] :sprites[NPC-TD_Boy/1/] :remote[] :narrator[Lucas] :color[#fff] <p>Doctor, the test subjects for today are here.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>Mm, send them in.</p>
+
+:sprites[NPC-TD_Boy/1/] :remote[] :narrator[Lucas] :color[#fff] <p>Alright.</p>
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lucas opens the door and ushers in a short little girl.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[NPC-TD_Boy/1/] :remote[] :narrator[Lucas] :color[#fff] <p>Antonina, aged 10, 120cm tall, weighing 30 kilograms.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>She's eligible. Send her to the back.</p>
+
+:sprites[NPC-TD_Boy/1/] :remote[] :narrator[Lucas] :color[#fff] <p>Yes, Doctor.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Next... Rosita, aged 11...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lucas suddenly stops his examination and turns to the doctor.</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Dr. Rugosa, this girl doesn't match her information. There's something wrong with her eyes.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The doctor walks up to the girl. She stares straight ahead with her clear, empty eyes and does not react to the doctor's movements. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She's blind, the doctor thinks with a tinge of regret. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She was plunged into hell before she could see the good in this world.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>...Nevermind, let's not waste any time. If her other organs are fine, then send her in.</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Alright.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Half an hour later.</p>
+
+:classes[!fade-in] :sprites[NPC-TD_Boy/1/] :remote[] :narrator[Lucas] :color[#fff] <p>Doctor, we've processed all the test subjects.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>Alright. I'm going to begin the experiment. Wait for me outside.</p>
+
+:sprites[NPC-TD_Boy/1/] :remote[] :narrator[Lucas] :color[#fff] <p>I can help too.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>No, go outside.</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>...Yes, Doctor.</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lucas' shoulders droop as he leaves the lab. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dr. Rugosa is adamant about this. He doesn't want Lucas to see the experimental procedure.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>Begin log. The test subject files have all been uploaded. Now...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dr. Rugosa looks at the children sleeping peacefully inside the room and lets out a small sigh.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>We proceed with the experiment.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_institute.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several hours later.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dr. Rugosa has taken off his surgical mask and gloves and is cleaning off the leftover bloodstains on his body.</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Doctor, the orderlies have already cleared away the experimental subjects.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>Good.</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>They also said that one of the experimental subjects wasn't dead yet. They would like you to take care of it...</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>... </p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>Got it.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dr. Rugosa puts his bloodstained gloves back on and heads to the room where the test subjects are stored. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's that girl. She's curled up into a ball and trembling in a corner.</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Doctor, do you want me to do it?</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rugosa looks into the girl's empty eyes, and after a brief silence, he turns to Lucas.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>Give her two sleeping pills.</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Are you sure, Doctor? Two sleeping pills won't be fatal...</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>I know. Just do as I say.</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Yes, Doctor.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After taking one last look at the girl, Dr. Rugosa leaves the lab.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dr. Rugosa thought that would be the last time he ever sees the girl. </p>
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But here on this train, he once again encounters the girl with the clear eyes. </p>
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This time, perhaps, he can save her... </p>
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dr. Rugosa can't help but hope.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022summer_firstclass.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The serum gradually vanishes into the needle, and Rosita's face relaxes visibly. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside the clamorous carriage, the doctor kneels beside Rosita as his mind wanders...</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_2.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Passenger A] :color[#fff] <p>Doctor, you must have more serum, right?</p>
+
+:sprites[/0/] :remote[] :narrator[Passenger B] :color[#fff] <p>Hand over the rest!</p>
+
+:sprites[/0/] :remote[] :narrator[Passenger C] :color[#fff] <p>We need serum too! Give it to me!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The primitive, greedy survival instinct starts stirring in the heart of the surrounding passengers.</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>I don't have any more. That was the last dose.</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[Passenger A] :color[#fff] <p><span style="font-size: 1.0em">LIAR!!!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Passenger B] :color[#fff] <p><span style="font-size: 1.0em">Hand it over! Now!</span></p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Please calm down. The doctor only had a single tube of serum with him...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lucas tries his best to keep the passengers back, but they soon have the doctor surrounded.</p>
+
+:sprites[/0/] :remote[] :narrator[Passenger C] :color[#fff] <p>Since you're being so damn stubborn, then we have nothing to discuss, old man!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022summer_doctor_b.png
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a "shing", the man in the lead pulls out a knife and closes in menacingly, like a hungry wolf. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Soon, the others all gather around the doctor with their weapons out...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Doctor!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p><span style="font-size: 1.0em">PUT THE KNIFE DOWN!</span></p>
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt3.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Dr. Rugosa confronts the savage passengers, he recalls the way Lucas—his son—collapsed before him all those years ago... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But as the notion of failure rears its ugly head, Dr. Rugosa immediately beats it back down. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He knows he has nowhere to run now—Even if he's afraid, he still has to protect his last hope. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dr. Rugosa grits his teeth and stands his ground...</p>
+
+:sprites[/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>I won't let anything be taken from me ever again!</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dr. Rugosa spreads his arms to plant himself firmly in front of Lucas and Rosita.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022summer_firstclass.png
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang— </p>
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as a knife is about to pierce Dr. Rugosa's flesh, someone kicks the door open—</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A massive figure charges through the airtight blockade in just a second.</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[NPC-TD_Worker/2/] :remote[] :narrator[Pavel] :color[#fff] <p>Get lost! All of you, get lost!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pavel swings the spanner in his hands, clearing a safe space for Dr. Rugosa.</p>
+
+:sprites[NPC-TD_Worker/2/] :remote[] :narrator[Pavel] :color[#fff] <p>Rosita... Is she alright?</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>I injected the serum. Her condition has stabilized.</p>
+
+:sprites[NPC-TD_Worker/0/] :remote[] :narrator[Pavel] :color[#fff] <p>Thank goodness... </p>
+
+:sprites[NPC-TD_Worker/0/] :remote[] :narrator[Pavel] :color[#fff] <p>Thank you.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dr. Rugosa returns to Rosita's side. Her breathing is calm and regular. The serum seems to be working.</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Doctor, are you hurt?</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>... </p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>No, I'm fine.</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Then... why are you crying?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Confused, Dr. Rugosa touches his cheek and feels a cool dampness through his glove. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He had not cried since his son's death.</p>
+
+:sprites[NPC-TD_Boy/0/] :remote[] :narrator[Lucas] :color[#fff] <p>Doctor?</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>I... I saved a life.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lucas blinks as he waits for the doctor to explain himself. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But Dr. Rugosa simply keeps muttering to himself—</p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>I saved a life... </p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>... </p>
+
+:sprites[NPC-Doctor/0/] :remote[] :narrator[Doctor Rugosa] :color[#fff] <p>Turns out... all I've ever wanted is the gratification of saving lives...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

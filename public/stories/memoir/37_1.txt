@@ -1,0 +1,232 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-kalin/版娘-1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-kalin/版娘.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-kalin/版娘-3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M14\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m14/pic_M14.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M9\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m9/pic_M9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1928A1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m1928a1/pic_M1928A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1911\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m1911/pic_M1911.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M21\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m21/pic_M21.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/工厂背景avg.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/bgm/home_formation_factory.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/images/background/bg-dorm.png\", \"/images/background/bg_base.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the T-Doll Repair Bay at Griffin.</p>
+
+:audio[] /audio/bgm/home_formation_factory.m4a
+
+:classes[!fade-in] :sprites[NPC-Kalin/1/] :remote[] :narrator[Kalin] :color[#fff] <p>Phew, all done!</p>
+
+:sprites[NPC-Kalin/0/] :remote[] :narrator[Kalin] :color[#fff] <p>You can come out now, M14.</p>
+
+:sprites[NPC-Kalin/0/] :remote[] :narrator[M14] :color[#fff] <p>Okay, we're coming out!</p>
+
+:sprites[M14/0/|NPC-Kalin/0/] :remote[] :narrator[M14] :color[#fff] <p>Thank you so much, Miss Kalin!</p>
+
+:sprites[M14/0/|NPC-Kalin/0/] :remote[] :narrator[Kalin] :color[#fff] <p>Heheh, you're welcome. Just be more careful next time. </p>
+
+:sprites[M14/0/|NPC-Kalin/0/] :remote[] :narrator[Kalin] :color[#fff] <p>Actually, you seem to be coming for repairs pretty frequently these days...</p>
+
+:sprites[M14/0/] :remote[] :narrator[M14] :color[#fff] <p>Sorry to have caused any trouble, but we'll watch it in the future! </p>
+
+:sprites[M14/0/] :remote[] :narrator[M14] :color[#fff] <p>We'll be off now. Thanks again, Miss Kalin!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M14 gives Kalin a deep bow, then bounces away.</p>
+
+:classes[blank] :sprites[NPC-Kalin/3/] :remote[] :narrator[Kalin] :color[#fff] <p>...Will she really watch it? </p>
+
+:classes[blank] :sprites[NPC-Kalin/3/] :remote[] :narrator[Kalin] :color[#fff] <p>Sigh, never mind. I'll leave this to whoever wants to worry about it.</p>
+
+:background[] :classes[!night] /images/background/bg-dorm.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In a Griffin dorm.</p>
+
+:classes[!fade-in] :sprites[M14/0/] :remote[] :narrator[M14] :color[#fff] <p>Hmm, why is the dorm completely empty...? </p>
+
+:classes[!fade-in] :sprites[M14/0/] :remote[] :narrator[M14] :color[#fff] <p>Where is everybody?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>OUTTA MY WAAAAAY!!</p>
+
+:sprites[M14/0/] :remote[] :narrator[M14] :color[#fff] <p>Huh?</p>
+
+:sprites[M14/0/] :remote[] :narrator[M14] :color[#fff] <p>WHOA!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A T-Doll crashes right into M14 from behind. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M14 turns and sees M9 with a large box in her arms, stumbling to regain her balance.</p>
+
+:sprites[M9/0/shake] :remote[] :narrator[M9] :color[#fff] <p>Ouch, that hurt! I told you to get outta my way! </p>
+
+:sprites[M9/0/shake] :remote[] :narrator[M9] :color[#fff] <p>...Hmm? If it isn't M14. I remember you coming back in two halves last time. Didn't think you'd get out of the repair bay so soon.</p>
+
+:sprites[M14/0/|M9/0/] :remote[] :narrator[M14] :color[#fff] <p>All thanks to Miss Kalin, we're strong as an ox! </p>
+
+:sprites[M14/0/|M9/0/] :remote[] :narrator[M14] :color[#fff] <p>By the way, why isn't anybody in the dorm?</p>
+
+:sprites[M14/0/|M9/0/] :remote[] :narrator[M9] :color[#fff] <p>Why else? They've all left on a mission.</p>
+
+:sprites[M14/0/|M9/0/] :remote[] :narrator[M14] :color[#fff] <p>Mission? But we weren't notified.</p>
+
+:sprites[M9/0/] :remote[] :narrator[M9] :color[#fff] <p>Of course you weren't notified lying around in a repair bay. </p>
+
+:sprites[M9/0/] :remote[] :narrator[M9] :color[#fff] <p>Right, I've got no time to chat. Our leader is still waiting for my rations.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M9 jogs off with the box.</p>
+
+:classes[blank] :sprites[M14/0/] :remote[] :narrator[M14] :color[#fff] <p>We didn't even know there's a mission... </p>
+
+:classes[blank] :sprites[M14/0/] :remote[] :narrator[M14] :color[#fff] <p>We can't miss out on it! We'll go look for our squad leader now!</p>
+
+:background[] :classes[!night] /images/background/bg_base.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the entrance of the Griffin Base.</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[!fade-in] :sprites[M14/0/] :remote[] :narrator[M14] :color[#fff] <p>Thompson! Thompsooooon!</p>
+
+:sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>M14? Why are you here? </p>
+
+:sprites[M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>I'm pretty sure I didn't recruit you on this mission.</p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[M14] :color[#fff] <p>There IS a new mission, right? Bring us along!</p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>No.</p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[M14] :color[#fff] <p>Huh? Why?</p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Have you counted how many times you've entered the repair bay in the last two weeks?</p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[M14] :color[#fff] <p>One...two...three...four...oh! Five times!</p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Yeah. That's also the exact number of times we engaged enemy units in battle on our missions in the last two weeks.</p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[M14] :color[#fff] <p>Well...we-we'll do our best not to get hurt!</p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>It's true that loss is inevitable in battle. </p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>But that doesn't mean you can run amok recklessly in a fight. </p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>If you can't promise you won't do that, then don't bother to come. I don't have the luxury to spare manpower on taking care of you if you're badly injured.</p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[M14] :color[#fff] <p>But...but we're also part of the team! </p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[M14] :color[#fff] <p>We really want to be of help on the field!</p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Do I have to spell it out? You're the one being helped on the field right now.</p>
+
+:sprites[M14/0/shake|M1928A1/0/] :remote[] :narrator[M14] :color[#fff] <p>Oh...</p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>If you really want to be helpful, just stay put at the base. </p>
+
+:sprites[M14/0/|M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Run some logistics if you're bored. Both we and Kalin would be very grateful.</p>
+
+:sprites[M14/0/] :remote[] :narrator[M14] :color[#fff] <p>We...understand.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M14 trudges off miserably.</p>
+
+:sprites[M1911/0/] :remote[] :narrator[M1911] :color[#fff] <p>Wasn't that a bit too much, Thompson?</p>
+
+:sprites[M1911/0/|M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>It's about time she calmed down and thought things through. Idiots with nothing but keenness will only end up dead here. </p>
+
+:sprites[M1911/0/|M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>Metal scrap lying limp on the ground can never see the sights from high above... True victory belongs to the last person standing.</p>
+
+:sprites[M1911/0/|M1928A1/0/] :remote[] :narrator[M1911] :color[#fff] <p>You're right. </p>
+
+:sprites[M1911/0/|M1928A1/0/] :remote[] :narrator[M1911] :color[#fff] <p>But we can't just shelf her indefinitely. We gotta think of a way to help her with her condition.</p>
+
+:classes[blank] :sprites[M1911/0/|M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>She'll have help. </p>
+
+:classes[blank] :sprites[M1911/0/|M1928A1/0/] :remote[] :narrator[Thompson] :color[#fff] <p>We have no shortage of keen idiots here.</p>
+
+:background[] :classes[!night] /images/background/bg-dorm.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the Griffin dorm.</p>
+
+:audio[] /audio/bgm/GF_Daily02_loop.m4a
+
+:classes[!fade-in] :sprites[M21/0/] :remote[] :narrator[M21] :color[#fff] <p>Why are you sitting here all alone, M14?</p>
+
+:sprites[M14/0/] :remote[] :narrator[M14] :color[#fff] <p>M21... </p>
+
+:sprites[M14/0/] :remote[] :narrator[M14] :color[#fff] <p>You're not on the mission either?</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>This mission doesn't require sniper support so I'm on break. </p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>What is it though? You look like the loan sharks are here to get you.</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>Thompson doesn't want us on missions...</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>Huh? Why is that?</p>
+
+:classes[blank] :sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>Because...</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M14 repeats what Thompson said.</p>
+
+:classes[!fade-in] :sprites[M21/0/] :remote[] :narrator[M21] :color[#fff] <p>Oh... </p>
+
+:classes[!fade-in] :sprites[M21/0/] :remote[] :narrator[M21] :color[#fff] <p>Don't be too upset. I'm sure Thompson is only concerned about your safety...</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>But we don't want to be left behind on our own... </p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>We want to fight side by side with our teammates! We don't wanna lose to anyone!</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>You're not left behind on your own... I'm here with you, aren't I?</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>But you'll leave as well when you have a mission... </p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>But we...we'll never get that chance again...</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>Ah... Then we have to make the most of the time we spend together now... </p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>Right, wanna hear a joke?</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>Will Thompson take us on missions after hearing it?</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>Uh, well... Uh...haha...</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>We want to grow stronger... </p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>We want to be strong enough so Thompson won't think we're a deadweight!</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>Then...let me think... </p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>You can't improve just sitting around... Why don't you ask Miss Kalin if there's any work you can help her with?</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>What?</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>Even running logistics is a kind of training! </p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>I'm sure everyone will be very glad to see a heap of supplies when they come back from the mission!</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>Logistics, huh... </p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>But we still want to be part of the fight.</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>You'll have to win Thompson's recognition before that though.</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>Then how can we win her recognition?</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>If you can't join them in battle, you'll have to prove your mettle some other way! </p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>There is a lot of work to do around the base, and you're always full of energy. You can do this, M14!</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>Hmm...you have a point. Then we'll give it a go! </p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>Thanks a lot, M21!</p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>Heheh, don't mention it. </p>
+
+:sprites[M14/0/|M21/0/] :remote[] :narrator[M21] :color[#fff] <p>We're sisters. Don't hesitate to come to me for anything.</p>
+
+:classes[blank] :sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>We'll be off then! </p>
+
+:classes[blank] :sprites[M14/0/|M21/0/] :remote[] :narrator[M14] :color[#fff] <p>We'll definitely convince Thompson to take us onto the battlefield again!</p>

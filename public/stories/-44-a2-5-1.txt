@@ -1,0 +1,624 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AngeDamage\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Light\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-light/NPC-Light(0).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-light/NPC-Light(2).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-light/NPC-Light(3).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-light/NPC-Light(1).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"15\", \"url\": \"/images/ak12/AK12(15).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"16\", \"url\": \"/images/ak12/AK12(16).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"18\", \"url\": \"/images/ak12/AK12(18).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"17\", \"url\": \"/images/ak12/AK12(17).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/rpk16/pic_RPK16_eyes4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/rpk16/pic_RPK16_eyes5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/rpk16/pic_RPK16_eyes3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/rpk16/pic_RPK16.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Nyto\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/nyto/Nyto_black.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/bg7-3.png\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/white.png\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_Broken_Glass.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/2020summeroffice.png\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV6_SF_pt1.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_21Winter_Error.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/bg7-3.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At Ange's accommodation in Berlin. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's deep into the night, still two or three hours away from daybreak. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange and her subordinates are in varying states of disheveledness, but they have finally made it back. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>From the moment they left the storage facility, Light has been following Ange without a word. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He silently escorts Ange, who is just as silent, all the way to the safe house.</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[Ange] :color[#fff] <p>...</p>
+
+:sprites[NPC-Light/0/] :remote[] :narrator[Light] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He shadows Ange's footsteps until they reach Ange's door. The other Stasi members have returned to their original posts, but Light seems intent on staying. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange comes to a halt in front of her door.</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[Ange] :color[#fff] <p>This will do.</p>
+
+:sprites[NPC-Light/0/] :remote[] :narrator[Light] :color[#fff] <p>I will be staying here tonight—in the room next door.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Light sidesteps Ange's pointed remark expressionlessly.</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[Ange] :color[#fff] <p>What, worried that I'll go blow up another warehouse?</p>
+
+:sprites[NPC-AngeDamage/0/|NPC-Light/0/] :remote[] :narrator[Light] :color[#fff] <p>Not at all. </p>
+
+:sprites[NPC-AngeDamage/0/|NPC-Light/0/] :remote[] :narrator[Light] :color[#fff] <p>It's just that my elder sister has already gone to bed and I do not wish to disturb her.</p>
+
+:sprites[NPC-AngeDamage/0/|NPC-Light/0/] :remote[] :narrator[Ange] :color[#fff] <p>Oh? You have a sister? Is she also in the Stasi?</p>
+
+:sprites[NPC-AngeDamage/0/|NPC-Light/0/] :remote[] :narrator[Light] :color[#fff] <p>...No, she's a reporter.</p>
+
+:sprites[NPC-AngeDamage/0/|NPC-Light/0/] :remote[] :narrator[Ange] :color[#fff] <p>A reporter?</p>
+
+:sprites[NPC-Light/0/] :remote[] :narrator[Light] :color[#fff] <p>Indeed.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange gazes at Light, her hand still resting on the door handle. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Light returns her gaze evenly. He doesn't plan on letting Ange out of his sight until she has entered through the door. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Considering what just happened...Ange has nothing to say about that. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She pauses for a long while before finally letting go of the door handle. She leans on her elbow against the door and decides to clear the air.</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[Ange] :color[#fff] <p>Look, I'm really sorry about tonight. </p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[Ange] :color[#fff] <p>I acted without permission and caused you trouble.</p>
+
+:sprites[NPC-Light/2/] :remote[] :narrator[Light] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Light blinks—he is not expecting this at all. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Angelia doesn't strike him...as someone who would ever apologize.</p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>No...it's alright. </p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>I know you don't trust me. That's completely understandable. </p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>I know what you've been through in Bremen. </p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>Paradeus has already infiltrated the top strata of German politics, now even Gray has proved to be unscrupulous. </p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>I cannot fault you for being cautious under such circumstances.</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange raps her knuckles against the door while pondering what to say in response. Honestly, Light is not wrong about her—she isn't one to apologize. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is not particularly good at it, but looking at this young man, she believes she owes him this much.</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[Ange] :color[#fff] <p>When that young woman first joined me, she was just like you. </p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[Ange] :color[#fff] <p>Young, eager, ambitious. You remind too much of her.</p>
+
+:sprites[NPC-AngeDamage/0/|NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>...But I will never go against you or try to take your life on a plane.</p>
+
+:sprites[NPC-AngeDamage/0/|NPC-Light/3/] :remote[] :narrator[Ange] :color[#fff] <p>Haha. </p>
+
+:sprites[NPC-AngeDamage/0/|NPC-Light/3/] :remote[] :narrator[Ange] :color[#fff] <p>What, so you're a good boy?</p>
+
+:sprites[NPC-AngeDamage/0/|NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>I don't think I'm particularly good. </p>
+
+:sprites[NPC-AngeDamage/0/|NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>I often make my sister angry. To her, I'm a rebellious baby brother.</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[Ange] :color[#fff] <p>It's not always a bad thing to be a rebel. However, you shouldn't rebel just for the sake of it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange grabs hold of the door handle again.</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[Ange] :color[#fff] <p>You saved us today. Thank you. </p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[Ange] :color[#fff] <p>However, I will not stop relying on my judgment.</p>
+
+:sprites[NPC-AngeDamage/0/|NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>I do have faith in your judgment. </p>
+
+:sprites[NPC-AngeDamage/0/|NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>If you require my services, please just ask.</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[Ange] :color[#fff] <p>Now go get some rest. We have much to do tomorrow.</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange enters her room.</p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>Goodnight, Miss Ange.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seeing that Ange is safely inside her room, Light turns around and is ready to retire himself. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the silent corridor, the overhead lamp seems dimmer than usual.</p>
+
+:sprites[NPC-Light/0/] :remote[] :narrator[Light] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His Stasi colleagues are standing guard on the first and second floors. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This building has always been the accommodation of important foreign dignitaries, so the higher floors are almost never staffed. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Right now, apart from Ange and her Dolls, it's completely empty. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's only normal that it's quiet.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Light grasps the handle on his own door and gently turns the lock. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...However, he can't shake off this odd feeling. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is something unusual...about this silence today.</p>
+
+:sprites[NPC-Light/2/] :remote[] :narrator[Light] :color[#fff] <p>Miss An—!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Light turns around in alarm and finds a figure towering over him.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[Paradeus Soldier] :color[#fff] <p>—!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2020summeroffice.png
+
+:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Once inside her room, Ange isn't at all surprised to find AK-12 sitting next to the window.</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>How unlike you to have a heart-to-heart with the young man. </p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>I'm almost touched.</p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[Ange] :color[#fff] <p>Shouldn't you be standing guard outside with the others?</p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>I'm wounded and deserve some rest. </p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>Besides, I have a feeling you'd want to talk.</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[Ange] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange walks around AK-12 and draws the curtains before sitting down on the chair next to the bed.</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>You're too tense.</p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[Ange] :color[#fff] <p>Are you my psychotherapist now? I thought only RPK was into this sort of thing.</p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>I've studied up on analyzing human body language. </p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>You've always avoided windows, but you didn't tend to deliberately sit facing the door when we're around.</p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[Ange] :color[#fff] <p>...I can't tell if I'm in Berlin or Paradeus' den anymore. </p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[Ange] :color[#fff] <p>Perhaps there's no distinction between the two.</p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>You need help, Ange. </p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>You can't topple Paradeus single-handedly. </p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>I'm not trying to put in a good word for the whelp, but he was referred to us by J and K. </p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>And if it hadn't been for him today, we would've met our end then and there.</p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[Ange] :color[#fff] <p>I know... Light can be trusted, that much I can tell. </p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[Ange] :color[#fff] <p>But as I've said before, his trustworthiness is moot because as long as there's a single spy working under him, I can't possibly let him in on our entire plan. </p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[Ange] :color[#fff] <p>Unless he ditches everyone else.</p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>Worst case, you still have us. We may be called "DEFY", but we will never betray you. </p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>Oh, there's the Griffin Commander as well.</p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[Ange] :color[#fff] <p>...I'll give the matter of Light some more thought.</p>
+
+:sprites[NPC-AngeDamage/0/|AK12/16/position] :remote[] :narrator[AK-12] :color[#fff] <p>That's more like it. That's the Ange I know.</p>
+
+:sprites[NPC-AngeDamage/0/|AK12/16/position] :remote[] :narrator[Ange] :color[#fff] <p>Compared to Bremen, we have a much clearer objective this time. </p>
+
+:sprites[NPC-AngeDamage/0/|AK12/16/position] :remote[] :narrator[Ange] :color[#fff] <p>I'm confident that we'll be able to find out William's plan by going after Gray. </p>
+
+:sprites[NPC-AngeDamage/0/|AK12/16/position] :remote[] :narrator[Ange] :color[#fff] <p>This woman is the key.</p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>We mustn't let her succeed, no matter what she's after.</p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[Ange] :color[#fff] <p>...Indeed, we mustn't. </p>
+
+:sprites[NPC-AngeDamage/0/|AK12/15/position] :remote[] :narrator[Ange] :color[#fff] <p>We cannot let him put his terrorist attack into action.</p>
+
+:sprites[AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>Speaking of which, I was just going to ask if you...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 stops abruptly mid-sentence.</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[Ange] :color[#fff] <p>...12?</p>
+
+:sprites[AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>Enemy attack.</p>
+
+:audio[] /audio/bgm/GF_EV6_SF_pt1.m4a
+
+:se[] /audio/se/AVG_Broken_Glass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crack!</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[AK12/17/position] :remote[] :narrator[AK-12] :color[#fff] <p>Ange, get down!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang bang bang!! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The window covered by the curtains is suddenly smashed by the massive intruder. Ange reflexively rolls across the bed to the other side and draws her pistol behind cover.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But AK-12 has already swiftly slit the throat of the intruder.</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clang...</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>A projectile!</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>(Wheezes) </p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>Goddammit... Tear gas...</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While Ange is scrambling to find a towel, her door is kicked open. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 trains her rifle on the door and is just about to pull the trigger...</p>
+
+:sprites[NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>Miss Ange! </p>
+
+:sprites[NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>(Coughs)</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But it turns out to be Light, who is also on high alert. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His face splattered with blood, he is holding a small knife in one hand and a pistol in the other.</p>
+
+:sprites[NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>Miss Ange, we have to move! </p>
+
+:sprites[NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>We're under attack!</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>Oh, I'm not blind.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange spots the corpse of a Paradeus soldier lying just outside her door. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And the one that AK-12 has just disposed of... She's seen these units before. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Paradeus Strelets. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dammit... She should've seen this coming. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That woman won't let her off the hook just like that.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meanwhile, gunshots ring out around the corner down the corridor. Light retreats into Ange's room.</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>Where's RPK and the others?!</p>
+
+:sprites[AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>I'm trying to reach them...</p>
+
+:se[] /audio/se/AVG_21Winter_Error.m4a
+
+:sprites[AK12/18/position,delay] :remote[] :narrator[AK-12] :color[#fff] <p>Damn! Signal is being jammed!</p>
+
+:sprites[NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>Same here. I can't call for support at all, and the alarm has been disabled.</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>Looks like I pissed her off big time.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange tuts and reloads her pistol.</p>
+
+:sprites[NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>They aren't exactly being subtle about it, so even if comms are down, people will soon notice the commotion. </p>
+
+:sprites[NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>We'll just have to hold out until reinforcements arrive!</p>
+
+:sprites[AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>...I'm afraid that's not true.</p>
+
+:sprites[NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>What?</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crackle...</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>Incendiary bombs. </p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>They're planning to burn me to death.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Heat comes crashing in from down the corridor. AK-12 tears off the curtains and watches out for possible attacks from outside the window.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She also hears the sound of crossfires coming from the lower floors.</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>Crap... The other agents are pinned down too...</p>
+
+:sprites[NPC-AngeDamage/3/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>This bit of heat is nothing to me. </p>
+
+:sprites[NPC-AngeDamage/3/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>But if you're dead, there's no point for me to live, is there?</p>
+
+:sprites[NPC-AngeDamage/3/|AK12/15/position] :remote[] :narrator[Ange] :color[#fff] <p>At this rate... </p>
+
+:sprites[NPC-AngeDamage/3/|AK12/15/position] :remote[] :narrator[Ange] :color[#fff] <p>In a matter of minutes, I'll either die of severe burns or hypoxia.</p>
+
+:sprites[NPC-AngeDamage/3/|NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>I don't think you'll run out of oxygen, the window is open, after all... Hold on. </p>
+
+:sprites[NPC-AngeDamage/3/|NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>Can't you escape through the window?</p>
+
+:sprites[NPC-AngeDamage/3/|NPC-Light/1/] :remote[] :narrator[Ange] :color[#fff] <p>Just in case your brain got smoked, might I remind you that we're on the eighth floor?</p>
+
+:sprites[NPC-AngeDamage/3/|NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>But if Miss AK-12 carries you, she can make it down a floor or two with the help of some tools, right?</p>
+
+:sprites[NPC-AngeDamage/3/|NPC-Light/1/] :remote[] :narrator[Ange] :color[#fff] <p>What about you?</p>
+
+:sprites[NPC-AngeDamage/3/|NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>They're here for you. If you get out, they'll go after you. </p>
+
+:sprites[NPC-AngeDamage/3/|NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>I can make my own way out.</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>Good idea. Unfortunately, I'm currently in no shape to execute such acrobatics. </p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>I think our enemies know that.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 grabs a glass off the table and tosses it out through the window.</p>
+
+:se[] /audio/se/AVG_Broken_Glass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the darkness of the night sky, the delicate glass explodes into smithereens.</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>Ange will be dead the moment she pokes her head out.</p>
+
+:sprites[NPC-AngeDamage/1/] :remote[] :narrator[Ange] :color[#fff] <p>Then we'll have to run the gauntlet down the corridor. </p>
+
+:sprites[NPC-AngeDamage/1/] :remote[] :narrator[Ange] :color[#fff] <p>We must try to break through their blockade before the fire spreads up here.</p>
+
+:sprites[NPC-AngeDamage/1/|NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>Understood. Miss AK-12 and I will spearhead our escape!</p>
+
+:sprites[NPC-AngeDamage/3/|NPC-Light/1/] :remote[] :narrator[Ange] :color[#fff] <p>Are you mad? It'll take them less than two seconds to vaporize you!</p>
+
+:sprites[NPC-AngeDamage/3/|NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>Which means I'll have a second! </p>
+
+:sprites[NPC-AngeDamage/3/|NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>Your safety is our priority here, Miss Ange!</p>
+
+:sprites[NPC-AngeDamage/3/|NPC-Light/1/] :remote[] :narrator[Ange] :color[#fff] <p>Don't be ridiculous!</p>
+
+:sprites[NPC-AngeDamage/3/|AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>Wait, stop bickering! </p>
+
+:sprites[NPC-AngeDamage/3/|AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>Something's down there!</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>What—?!</p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While Ange and Light are still arguing, they sense a massive impact underneath their feet. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The cracking concrete starts falling under gravity's pull, then the two humans follow suit before they can react.</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>(Coughs)</p>
+
+:sprites[AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>What the hell?! Couldn't you think of a better idea?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the split second before landing, AK-12 grabs Ange and cushions her fall with her own body. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her already damaged body produces an ominous crack. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Still in a daze, Ange hears AK-12's exasperated gripe, followed by another familiar voice.</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>To tell the truth, dear 12, no, I honestly couldn't. </p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>They've cut off all access to the eighth floor. Besides, the fire is spreading quickly and I can't risk having Ange use the fire escape.</p>
+
+:sprites[NPC-AngeDamage/3/|RPK16/4/] :remote[] :narrator[Ange] :color[#fff] <p>...RPK? Where are 15 and 94?</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>There are Nytos and Paradeus death squads in the lower levels as well. </p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>They're good at sneak attacks, which makes them rather tricky even for 15 and 94 together. </p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>I reckoned those could be a diversion so I came up on my own, and sure enough.</p>
+
+:sprites[NPC-Light/2/] :remote[] :narrator[Light] :color[#fff] <p>Ugh...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Light grips his foot and lets out a groan.</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>Light?! Are you alright?</p>
+
+:sprites[NPC-Light/2/] :remote[] :narrator[Light] :color[#fff] <p>Uh... I'm not sure.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rat-tat-tat...</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>I'd love to apologize, but this isn't really the time. </p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>It's the quickest way I can think of to get you out. </p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>The only drawback is how much attention it draws.</p>
+
+:sprites[AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>The ONLY drawback? You're too lenient about your own tactic.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[NPC-Light/2/] :remote[] :narrator[Light] :color[#fff] <p>Ugh...!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Light bites back the pain and gets to his feet. He stumbles immediately and collapses on the rubble again.</p>
+
+:sprites[NPC-AngeDamage/1/] :remote[] :narrator[Ange] :color[#fff] <p>You don't look okay at all.</p>
+
+:sprites[NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>I'm fi... No, you're right. I'm not fine. </p>
+
+:sprites[NPC-Light/1/] :remote[] :narrator[Light] :color[#fff] <p>I must've twisted my ankle.</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>Uh-oh.</p>
+
+:sprites[NPC-AngeDamage/1/] :remote[] :narrator[Ange] :color[#fff] <p>...Can you walk?</p>
+
+:sprites[NPC-AngeDamage/1/|NPC-Light/2/] :remote[] :narrator[Light] :color[#fff] <p>I can, but...I can't go with you. </p>
+
+:sprites[NPC-AngeDamage/1/|NPC-Light/2/] :remote[] :narrator[Light] :color[#fff] <p>I'll just slow you down. </p>
+
+:sprites[NPC-AngeDamage/1/|NPC-Light/2/] :remote[] :narrator[Light] :color[#fff] <p>Let's split up.</p>
+
+:sprites[NPC-AngeDamage/3/|NPC-Light/2/] :remote[] :narrator[Ange] :color[#fff] <p>What are you talking about? I might as well be sending you to your death!</p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>Don't worry, it'll take more than that to kill me. After all, I'm the Stasi's "rising star". </p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>Besides, their target is you, so they'll most likely just ignore me.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Light flashes Ange a dazzling grin, though Ange has little patience for his charm under these circumstances.</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>You can dream of being a hero when you're actually asleep. </p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>I'm not leaving you behind.</p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>I'd like to say the same to you, Miss Ange. This isn't the time for nonsensical sleep-talking. </p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>We don't have much time.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As if to lend weight to Light's statement, Paradeus fires more shots.</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[Black Nyto] :color[#fff] <p>Target located. Execute extermination.</p>
+
+:sprites[AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>Here they come.</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>Dammit... Not giving us even a breather. </p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>They're hell-bent on killing me.</p>
+
+:sprites[NPC-Light/2/] :remote[] :narrator[Light] :color[#fff] <p>They have squads guarding the other end of the passage. They'll just pin us down if we force our way through.</p>
+
+:sprites[AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>...If we're to get Ange out of here... </p>
+
+:sprites[AK12/18/position] :remote[] :narrator[AK-12] :color[#fff] <p>Someone will have to draw their fire.</p>
+
+:sprites[RPK16/4/|AK12/18/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Oh my, then I suppose it's time for our great squad leader to shine.</p>
+
+:sprites[RPK16/4/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>That's right.</p>
+
+:sprites[RPK16/3/|AK12/15/position] :remote[] :narrator[RPK-16] :color[#fff] <p>...Wait, you're being serious?</p>
+
+:sprites[RPK16/3/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>It is the only way.</p>
+
+:sprites[RPK16/3/|AK12/15/position] :remote[] :narrator[RPK-16] :color[#fff] <p>In your current state? </p>
+
+:sprites[RPK16/3/|AK12/15/position] :remote[] :narrator[RPK-16] :color[#fff] <p>You do know how that'll end for you, right?</p>
+
+:sprites[RPK16/3/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>I'm not an idiot like you. </p>
+
+:sprites[RPK16/3/|AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>Of course I know.</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>It isn't a bad idea, at least you won't be here to boss me around while we're in Berlin. </p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>Though Ange will probably get lonely, don't you think?</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>You want to cover our retreat? </p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>No way. I have no spare bodies for you right now!</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>I'm smarter than the two of you combined. </p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>If I say there's no other way, there is no other way. </p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>Ange, I've told you many times—you must prioritize your own life. </p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>Don't get yourself killed because of a Doll.</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>There are battlefields more worthy of your sacrifice.</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[Ange] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>RPK.</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>Hm? ...What are you sending me? Command authorizations? </p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>I'm the new squad leader?</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>For now. </p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>If anything happens to Ange, I don't give a damn about what Shaw has got to say. </p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>I will make you wish you could access your own base code.</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>...I am terribly flattered.</p>
+
+:sprites[NPC-Light/2/] :remote[] :narrator[Light] :color[#fff] <p>Miss AK-12 and I will draw the enemies in different directions. </p>
+
+:sprites[NPC-Light/2/] :remote[] :narrator[Light] :color[#fff] <p>Once you make it out, the pressure on us will lessen immediately. </p>
+
+:sprites[NPC-Light/2/] :remote[] :narrator[Light] :color[#fff] <p>If you want us to survive, flee as fast as you can.</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[Ange] :color[#fff] <p>But...</p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>Don't worry, I'll be fine. </p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>With Miss AK-12 drawing most of their fire, I'll do my best to stay alive.</p>
+
+:sprites[RPK16/3/] :remote[] :narrator[RPK-16] :color[#fff] <p>Save your breath, Ange. </p>
+
+:sprites[RPK16/3/] :remote[] :narrator[RPK-16] :color[#fff] <p>Look, they're volunteering as tributes. </p>
+
+:sprites[RPK16/3/] :remote[] :narrator[RPK-16] :color[#fff] <p>Besides, even I can't think of a better way.</p>
+
+:sprites[NPC-AngeDamage/2/|RPK16/3/] :remote[] :narrator[Ange] :color[#fff] <p>...</p>
+
+:sprites[NPC-AngeDamage/2/|RPK16/5/] :remote[] :narrator[RPK-16] :color[#fff] <p>...I will get you safely to 15 and 94.</p>
+
+:sprites[NPC-AngeDamage/1/] :remote[] :narrator[Ange] :color[#fff] <p>Fine. Let's go.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ange sets her jaw and takes one last look at AK-12, who's bracing herself against the corner, and Light, who's sitting on a pile of rubble covered in dust but still smiling at her, before finally turning away and taking off with RPK-16.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Light/3/] :remote[] :narrator[Light] :color[#fff] <p>Miss AK-12, take my ammo.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Light tosses all his remaining magazines and micro-explosives to AK-12.</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>What about you? </p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>They say people speak kindly as their death draws near. You're not planning to die here with me, are you?</p>
+
+:sprites[NPC-Light/3/|AK12/15/position] :remote[] :narrator[Light] :color[#fff] <p>Of course not. I've simply come to the conclusion that I have a better chance of survival if you have these. </p>
+
+:sprites[NPC-Light/3/|AK12/15/position] :remote[] :narrator[Light] :color[#fff] <p>I'm just going to sit right here. As long as Frau Ange makes it out or reinforcements arrive, they won't waste any effort on me.</p>
+
+:sprites[NPC-Light/3/|AK12/16/position] :remote[] :narrator[AK-12] :color[#fff] <p>I see. You've got a decent head on your shoulders. </p>
+
+:sprites[NPC-Light/3/|AK12/16/position] :remote[] :narrator[AK-12] :color[#fff] <p>Still, I might just sign off for a while.</p>
+
+:sprites[NPC-Light/3/|AK12/16/position] :remote[] :narrator[Light] :color[#fff] <p>...May we meet again in a brave new world, Miss AK-12.</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK-12] :color[#fff] <p>Cut the crap.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12 jams a fully-loaded magazine into the mag well of her rifle and racks the action deftly.</p>
+
+:sprites[AK12/17/position] :remote[] :narrator[AK-12] :color[#fff] <p>Time to show those Paradeus brats... </p>
+
+:sprites[AK12/17/position] :remote[] :narrator[AK-12] :color[#fff] <p>What a true Tactical Doll is made of.</p>
+
+:background[] :classes[!night] /images/background/white.png
+
+:classes[blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

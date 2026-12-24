@@ -1,0 +1,742 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Laplace\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-laplace/NPC-Laplace_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-laplace/NPC-Laplace_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Sinia\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-sinia/NPC-Sinia_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"37\", \"url\": \"/images/npc-ange/NPC-ange_teenager_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"33\", \"url\": \"/images/npc-ange/NPC-ange_teenager_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"36\", \"url\": \"/images/npc-ange/NPC-ange_teenager_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"35\", \"url\": \"/images/npc-ange/NPC-ange_teenager_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Sana\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-sana/NPC-Sana_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-sana/NPC-Sana_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-sana/NPC-Sana_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-sana/NPC-Sana_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-sana/NPC-Sana_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/2023slow_teacher-student_c.png\", \"/images/background/2023slow_operation_c.png\", \"/images/background/2023slow_record.png\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Bullet_Hit_Wall.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/2020summeroffice.png\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/m_wv_scenario.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_Rain_Heavy.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/2022_white_valentine_BGM2.m4a\", \"/images/background/2023slow_teacher-student_a.png\", \"/audio/bgm/BGM_23S_Winter_Night_Bayan_Version.m4a\", \"/images/background/2023slow_lecturetheatre.png\", \"/audio/se/AVG_Knock.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/se/AVG_2023Slow_WN_Phonograph_Disc.m4a\", \"/audio/se/AVG_Zipper.m4a\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_lecturetheatre.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grade 7 Classroom, Beslan High School No. 1.</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It has been several days since the Eternal Flame Incident. There are now fewer students in the classroom, but other than that, little has changed. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Such is the nature of time. It always smooths everything out before anyone takes notice. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At least in appearance.</p>
+
+:se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Riiiiing... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The class bell chimes.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha Meitner walks into the classroom.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Today we'll be talking about chapter 5, solving critical equations. </p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>How to calculate a critical point if it isn't given.</p>
+
+:sprites[/0/] :remote[] :narrator[Chattering Student] :color[#fff] <p>Ha, what business does someone who harms students have being a teacher?</p>
+
+:sprites[/0/] :remote[] :narrator[Chattering Student] :color[#fff] <p>Yeah, I'm surprised she has the gall to show up in the classroom.</p>
+
+:sprites[/0/] :remote[] :narrator[Chattering Student] :color[#fff] <p>Have you heard? Even her daughter got expelled from school.</p>
+
+:sprites[/0/] :remote[] :narrator[Chattering Student] :color[#fff] <p>If she knows what's good for her, she'd just screw off already.</p>
+
+:sprites[/0/] :remote[] :narrator[Chattering Student] :color[#fff] <p>What the hell is the principal thinking...?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At this point, Martha Meitner is no longer a teacher in the students' eyes. She is simply an American who brings suffering upon their compatriots and a source of controversy. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The students' brazen protests grow louder and louder.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is the sound of a pistol slide being racked. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha fishes a pistol out from the drawer of her podium.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's as if someone has suddenly pressed a mute button on the classroom.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha aims the weapon at Xenia.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Stand up.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia has no choice but to obey.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Scared?</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>... </p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>This is a school. You are a teacher. </p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>You cannot raise a hand against students.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Tsk. </p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Then tell me, which school rule allows a student to raise a hand against a teacher?</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha's gaze sweeps over all the students in the classroom. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then she pulls the trigger.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Poom.</p>
+
+:sprites[/0/] :remote[] :narrator[Students] :color[#fff] <p><span style="font-size: 1.0em">Aaaaaah! Xenia!</span></p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Wall.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Plop.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Xenia feels something bounce off her forehead. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It falls on the floor. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She can't help but look down. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's a small, white, cylindrical object.</p>
+
+:sprites[NPC-Sinia/0/position] :remote[] :narrator[Xenia] :color[#fff] <p>...That's not a bullet. You...</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_1.m4a
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>Teachers these days don't like writing on the blackboard. </p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>That's why you've never seen this thing before. </p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>Back when I was in school, students who didn't pay attention in class would get chalk thrown at them.</p>
+
+:sprites[/0/] :remote[] :narrator[Students] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>I don't give a damn what you lot think. </p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>But when I'm giving a lecture, keep your mouths shut.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The only response Martha gets is silence, but she does not care. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Keeping her modified chalk gun raised, she scans each and every student in the classroom with her sharp gaze. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The faces are either calm, frightened, scornful, or angry. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But one particular face... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...is devoid of emotion.</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Poom. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The gun ejects another piece of chalk.</p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Wall.m4a
+
+:sprites[NPC-Ange/37/position,shake] :remote[] :narrator[Anna] :color[#fff] <p>...!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna, who has been dozing in her seat, suddenly feels a pain on her head. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She looks around in confusion.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>If you can't be bothered to listen, then don't. </p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Go stand in the teachers' office until the end of this class.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020summeroffice.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Teachers' office, Beslan High School No. 1.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The teachers' office is generally unoccupied during the day, but it is as cluttered as a junkyard. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Books, exam papers, and teaching equipment are scattered all over. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna finds a relatively empty spot to stand and prepares to stare at the ceiling and zone out for a while.</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>... </p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>Hm, 30 minutes to go. </p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>I may have to practice sleeping while standing.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna leans back slightly against a wall.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk, thunk, thunk...</p>
+
+:sprites[NPC-Ange/36/position] :remote[] :narrator[Anna] :color[#fff] <p>What was that?</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk, thunk, thunk... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Something in a pile of miscellaneous objects is making a sound. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Some sort of dull knocking.</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...What is it?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She walks toward the pile.</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk, thunk, thunk... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sound grows louder. Upon closer inspection, Anna finds a door behind the clutter. The sign indicates that it is a storage room.</p>
+
+:se[] /audio/se/AVG_Knock.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She approaches the door and knocks on it.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Let me out...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Someone spoke!</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna hauls away the obstacles blocking the door and pulls on the door handle.</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A little girl stumbles out of the storage room.</p>
+
+:sprites[NPC-Ange/36/position] :remote[] :narrator[Anna] :color[#fff] <p>Aren't you...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha Meitner's daughter?</p>
+
+:audio[] /audio/bgm/m_wv_scenario.m4a
+
+:sprites[NPC-Sana/4/position] :remote[] :narrator[Little Girl] :color[#fff] <p>(Sobs)</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The delicate girl has thrown her arms around Anna. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pushing her away doesn't feel right, but Anna can't just let this go on either. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She has never taken care of any children. In fact, she herself is still a child.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>Why are you crying...</p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/4/position] :remote[] :narrator[Little Girl] :color[#fff] <p>So dark... I'm scared... (Sobs)</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/4/position] :remote[] :narrator[Anna] :color[#fff] <p>Then whine about it to your mom. That woman is a real piece of work.</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/4/position] :remote[] :narrator[Little Girl] :color[#fff] <p>No...</p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/4/position] :remote[] :narrator[Anna] :color[#fff] <p>You're such a crybaby; even the dogs in the streets would want to bully you.</p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/4/position] :remote[] :narrator[Little Girl] :color[#fff] <p>No... The nice boy and you... You don't bully me.</p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/4/position] :remote[] :narrator[Anna] :color[#fff] <p>... </p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/4/position] :remote[] :narrator[Anna] :color[#fff] <p>Let go of me.</p>
+
+:sprites[NPC-Sana/4/position] :remote[] :narrator[Little Girl] :color[#fff] <p>No.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The girl buries her face into Anna's chest, smearing tears and snot all over her.</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>... </p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p><span style="color: #A9A9A9">Whatever. I'm not too fussed about being clean anyway.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After crying for a while, the girl finally calms down.</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>Hey.</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/2/position] :remote[] :narrator[Little Girl] :color[#fff] <p>Are you talking to me?</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/2/position] :remote[] :narrator[Anna] :color[#fff] <p>Who else?</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/2/position] :remote[] :narrator[Little Girl] :color[#fff] <p>My name is Sana.</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>Oh. What are you doing here?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tears start welling up in Sana's eyes again.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>Don't! </p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>If you cry, I'll go fetch your mom this instant.</p>
+
+:sprites[NPC-Sana/4/position] :remote[] :narrator[Sana] :color[#fff] <p>...Urk.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sana wants to cry, but she doesn't dare.</p>
+
+:sprites[NPC-Sana/1/position] :remote[] :narrator[Sana] :color[#fff] <p>Mama... Mama doesn't let me play outside.</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[Anna] :color[#fff] <p>...Then don't.</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[Sana] :color[#fff] <p>But I don't want to stay in the dark room.</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[Anna] :color[#fff] <p>Who locked you in there?</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[Sana] :color[#fff] <p>...Mama.</p>
+
+:sprites[NPC-Ange/36/position|NPC-Sana/1/position] :remote[] :narrator[Anna] :color[#fff] <p>Huh??</p>
+
+:sprites[NPC-Ange/36/position|NPC-Sana/1/position] :remote[] :narrator[Sana] :color[#fff] <p>She doesn't let me follow her around.</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>... </p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>So she's also like that.</p>
+
+:sprites[NPC-Sana/1/position] :remote[] :narrator[Sana] :color[#fff] <p>Hm?</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[Anna] :color[#fff] <p>My mom was the same. </p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[Anna] :color[#fff] <p>When I was little and she had to work overtime, she'd put me in the washing machine.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Ange/33/position|NPC-Sana/0/position] :remote[] :narrator[Sana] :color[#fff] <p>Pffft... </p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/0/position] :remote[] :narrator[Sana] :color[#fff] <p>My mom never did that.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...What's so funny? Being locked inside a dark room isn't much better.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sana pouts.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>Don't cry!</p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/1/position] :remote[] :narrator[Sana] :color[#fff] <p>Okay... </p>
+
+:sprites[NPC-Ange/37/position|NPC-Sana/1/position] :remote[] :narrator[Sana] :color[#fff] <p>Mama never plays with me.</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[Anna] :color[#fff] <p>Neither did mine.</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[Sana] :color[#fff] <p>She never puts me to sleep.</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[Anna] :color[#fff] <p>Neither did mine.</p>
+
+:sprites[NPC-Ange/33/position|NPC-Sana/1/position] :remote[] :narrator[Sana] :color[#fff] <p>She...</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>Alright, alright, don't turn this into a competition. </p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>And get down already! </p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>You're heavy!</p>
+
+:sprites[NPC-Sana/1/position] :remote[] :narrator[Sana] :color[#fff] <p>Oh...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sana takes two steps back.</p>
+
+:sprites[NPC-Sana/0/position] :remote[] :narrator[Sana] :color[#fff] <p>Have you come to play with me?</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...No.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the thought of her reason for being here, Anna can't help but pinch Sana's cheek.</p>
+
+:sprites[NPC-Ange/35/position] :remote[] :narrator[Anna] :color[#fff] <p>It's all your mom's fault, so I blame you too.</p>
+
+:sprites[NPC-Sana/4/position] :remote[] :narrator[Sana] :color[#fff] <p>Ow-ow-ow...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna pinches pretty hard.</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>If she had never come, none of this would've happened. </p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Riiiing... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The recess bell rings, followed by the sound of a frenzied stampede. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The recess bell signals liberation for students.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha returns to the teachers' office, only to find Sana sitting on her own chair, kicking her little legs. Martha frowns.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Sana, how did you get out?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Sana/3/position] :remote[] :narrator[Sana] :color[#fff] <p>...Humph.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha goes up to Sana and looks her over carefully. She is not hurt. Then she spots a sticky note stuck haphazardly on her desk.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"If you have the time to lecture others, maybe you should spend more time with your daughter instead."</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_teacher-student_c.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Library, Beslan High School No. 1.</p>
+
+:audio[] /audio/bgm/2022_white_valentine_BGM2.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna returns to the library once again. This time, instead of heading towards the bookshelves, she makes a beeline for the librarian.</p>
+
+:sprites[/0/] :remote[] :narrator[Librarian] :color[#fff] <p>Read the rules.</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>Right.</p>
+
+:sprites[NPC-Ange/33/position,同时置暗] :remote[] :narrator[Librarian] :color[#fff] <p>...This is the fine. Swipe your card there.</p>
+
+:sprites[NPC-Ange/36/position] :remote[] :narrator[Anna] :color[#fff] <p>...Isn't it supposed to be ten times the original price?</p>
+
+:sprites[NPC-Ange/36/position,同时置暗] :remote[] :narrator[Librarian] :color[#fff] <p>...Think about the price index back then and the price index these days. </p>
+
+:sprites[NPC-Ange/36/position,同时置暗] :remote[] :narrator[Librarian] :color[#fff] <p>Inflation, get it?</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>…Oh. </p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p><span style="color: #A9A9A9">There goes two months of pocket money.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna walks up to the card machine dejectedly.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A hand blocks the card slot. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna looks up. It's that woman again.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Take this and return it to the library.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha holds out a brand new copy of "Roadside Picnic"—the 1972 edition.</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>If you don't, I'll report you. </p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>For stealing from the library.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...Why are you helping me?</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>I told you. I don't like owing people. </p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>This is your payment for babysitting Sana.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...Do you measure everything with money?</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Martha] :color[#fff] <p>It's simpler that way.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Take it. Or should I report you?</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Zipper.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna takes the book. She then opens her school bag, takes out the old battered copy, and places the new copy inside.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>...</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...I'm buying it.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Anna returns to the librarian with the old copy of "Roadside Picnic".</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...I found it.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Ange/33/position,同时置暗] :remote[] :narrator[Librarian] :color[#fff] <p>...Oh. Be more careful next time!</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>Okay.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The matter has been resolved, and it's time for Anna to go home. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But something seems to be bothering her.</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p><span style="color: #A9A9A9">It's not like I care about her. I just feel sorry for Sana.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She strolls down the aisle through rows and rows of bookshelves. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>If this were Moscow, the bookshelves would have long since been replaced with metal ones, as there libraries whose bookshelves had collapsed under the weight of their heavy books. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But Beslan is just a small town, so things haven't changed since the day they were built. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The wooden bookshelves are covered in scratches, and half of the lights above the shelves are off to conserve energy. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the dim light, Anna glimpses the familiar figure again.</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...I really think you should spend more time with her. </p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>If you die, your daughter will be really upset. </p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>And in this day and age, death is all too commonplace.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Martha turns to glance at Anna. Her eyes are filled with quiet disdain.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Are you talking about Sana or yourself?</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>What do you mean?</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>Let me guess—the gun was your dad's, and the book was your mom's?</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/36/position] :remote[] :narrator[Anna] :color[#fff] <p>...!</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/36/position] :remote[] :narrator[Martha] :color[#fff] <p>Just so we're clear, I didn't look you up deliberately. </p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/36/position] :remote[] :narrator[Martha] :color[#fff] <p>As a teacher, it's compulsory for me to read my students' files.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>...If you don't plan on reading the book, there's no point in keeping it.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>The same goes for your gun. If you don't assemble it properly, it's just a useless piece of junk.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...I just want them to stay the same.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>Nothing can stay the same forever.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Martha] :color[#fff] <p>Pages turn yellow; cartridges rust. </p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Martha] :color[#fff] <p>Even you won't stay 15 forever. What makes you think things can stay the same?</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...I can just die. </p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>If I die now, I'll always be 15.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Laplace/1/|NPC-Ange/37/position] :remote[] :narrator[Martha] :color[#fff] <p>Pfft... </p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/37/position] :remote[] :narrator[Martha] :color[#fff] <p>You want to die? </p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/37/position] :remote[] :narrator[Martha] :color[#fff] <p>Hardly surprising. Most people are pretty suicidal these days.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>Don't lecture me about how to live!</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Then don't lecture me about how to be a mother.</p>
+
+:sprites[NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...It was stupid of me to care.</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night.m4a
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Martha] :color[#fff] <p>If I were your mom, you'd make me tear out my hair.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>If I were your daughter, you'd make ME tear out my hair.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Martha] :color[#fff] <p>... </p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Martha] :color[#fff] <p>Pffft... You're such a strange kid.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>You're no better yourself.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Martha] :color[#fff] <p>Be grateful for the fact that you can grieve. That is a luxury in and of itself.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>Stop being so hoity-toity.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/37/position] :remote[] :narrator[Martha] :color[#fff] <p>Did you also talk like this to your parents?</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...No, I didn't talk to them.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>So now you regret it?</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>You only learn how to be a parent when you have a child. You don't learn how to be a parent and THEN have a child. </p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>...By the time I realized I made for a poor mother, I was already one.</p>
+
+:sprites[NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Life is full of misfortunes. A single moment can render everything else meaningless. </p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>But that's just because your world is still too small.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>You have a new family now, don't you? </p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>Armin is a good brother.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...It's far more likely for you to be enemies than friends.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>True... </p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>So why are you here wasting your time talking to an "enemy"?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...Do you love Sana?</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>... </p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>Why do you ask?</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>Everyone said I had a happy family, and what happened was simply unfortunate. </p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>But there are many things that I'm not so sure about.</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/0/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>I think they loved their career more than me.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>Pfft. Who's to say you won't end up being the same in the future?</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>Let's make a bet.</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>What kind of bet?</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night_Bayan_Version.m4a
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[Martha] :color[#fff] <p>I bet you'll be an adventurer when you grow up.</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/33/position] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>Human history is a large roller coaster that goes up and down endlessly. The passengers riding the roller coaster wear different clothes, bring along different luggage, and speak in different jargon. </p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>The way I see it, what sets each passenger apart is how they behave on this mysterious journey. </p>
+
+:sprites[NPC-Laplace/1/] :remote[] :narrator[Martha] :color[#fff] <p>Only an adventurer has the courage to enjoy the ride.</p>
+
+:sprites[NPC-Laplace/1/|NPC-Ange/37/position] :remote[] :narrator[Anna] :color[#fff] <p>...Speak plainly.</p>
+
+:sprites[NPC-Laplace/0/] :remote[] :narrator[Martha] :color[#fff] <p>...Good thing I'm not your Russian teacher.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the dim light above a bookshelf, two people who aren't exactly friends are sitting side by side... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Reading a book that is neither a recent hit nor a classic.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_teacher-student_a.png
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Martha] :color[#fff] <p>...In 500 years, the squabbles between the East and the West will be as pointless as the Wars of the Roses. Who are we to think we can end it all?</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Martha] :color[#fff] <p>When the planet is rendered arid by an artificial poison, the very air is contaminated, and humans are getting sick and dying in spades, I do not see how the human spirit, which is so dependent on the wellbeing of our flesh, can cherish freedom, respect others' rights, and realize its greatest potential—love.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[Martha] :color[#fff] <p>When all human morality, our very sense of good and evil, is utterly lost, I do not see any hope in saving humanity.</p>
+
+:background[] :classes[!night] /images/background/2023slow_teacher-student_a.png
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>The Wars of the Roses?</p>
+
+:sprites[/0/] :remote[] :narrator[Martha] :color[#fff] <p>At least read some Shakespeare.</p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>My mother was a Russian teacher.</p>
+
+:sprites[/0/] :remote[] :narrator[Martha] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>But in my old school, a teacher's kid can never be a straight-A student. My fate was practically sealed.</p>
+
+:sprites[/0/] :remote[] :narrator[Martha] :color[#fff] <p>Don't worry. Your mom wouldn't blame you.</p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>Why?</p>
+
+:sprites[/0/] :remote[] :narrator[Martha] :color[#fff] <p>As a Russian teacher, she must've known since day one that you have zero literary talent.</p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[Anna] :color[#fff] <p>Do I not have any talent at all?</p>
+
+:sprites[/0/] :remote[] :narrator[Martha] :color[#fff] <p>...You have good shooting form.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_teacher-student_c.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I'm planning to leave this place with Sana. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then it'll be really hard for us to talk, no? </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>We'll have to use codenames. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hm... Then you're Laplace's Demon, a monster of science. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ha! Then you're Abaddon, the Angel of Death.</p>
+
+:se[] /audio/se/AVG_Rain_Heavy.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_operation_c.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[????] :color[#fff] <p>No matter how many times you lose your memory, no matter how the people around you present themselves, you never change your mind. </p>
+
+:sprites[/0/] :remote[] :narrator[????] :color[#fff] <p>I expected nothing less from my student.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>You don't seem to know her well enough.</p>
+
+:sprites[/0/] :remote[] :narrator[????] :color[#fff] <p>I'm very sorry, but the time we spent as teacher and student was far too short.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_record.png
+
+:se[] /audio/se/AVG_2023Slow_WN_Phonograph_Disc.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dear Meitner, I went to the Millions of Roses again. They've stocked some new records. I'll go pick some out later and send them over. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As I busy myself with work every day, I often find myself reminiscing about the time we spent traveling after we graduated, about the joy of exploring different countries. We met people from different cultures with different ways of thinking—such interesting days those were. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>By the way, word has it that Germany is about to experience a new technological boom. Apparently, a very capable and talented man is about to take over an important post. I wonder if you've heard of the name Rudolf von Oberstein. If this intrigues you, do try to get in touch with him. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Blackwell, Berlin, 2051.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

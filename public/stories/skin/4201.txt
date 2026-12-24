@@ -1,0 +1,404 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"JS9mm\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/js9mm/pic_JS9mm_4204.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"DP12\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/dp12/pic_DP12_4201.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-PasserbyM\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-passerbym/NPC-PasserbyM.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-PasserbyF\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-passerbyf/NPC-PasserbyF.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-dinnernoman.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/images/background/bg-corridor.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/audio/bgm/home_formation_factory.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/AVG_tele_connect.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-dinnernoman.png
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[fade-in !blank] :sprites[JS9mm/2/通讯框] :remote[JS9mm/2] :narrator[JS9] :color[#fff] <p><span style="color: #00CCFF">Attention everyone, we're opening the doors now!</span></p>
+
+:classes[!fade-in] :sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[DP-12] :color[#fff] <p>I haven't finished setting up yet and they're already letting the guests in...</p>
+
+:classes[!fade-in] :sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[DP-12] :color[#fff] <p>Now where should I put this big cabinet?</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[JS9] :color[#fff] <p><span style="color: #00CCFF">Sorry, DP-12. Do you have something that needs putting away?</span></p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[JS9] :color[#fff] <p><span style="color: #00CCFF">I'll come over in a bit to help you, so please hang in there!</span></p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[DP-12] :color[#fff] <p>I'll be fine, just leave this place to me.</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[DP-12] :color[#fff] <p>Relax, JS9.</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[JS9] :color[#fff] <p><span style="color: #00CCFF">Is my anxiety so apparent?</span></p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[DP-12] :color[#fff] <p>It's quite obvious to me, at the very least.</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[JS9] :color[#fff] <p><span style="color: #00CCFF">Maybe I'm not cut out for this...</span></p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[DP-12] :color[#fff] <p>We'll only know that once this mission is over.</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[DP-12] :color[#fff] <p>Until then, do the best you can. I'll be with you too.</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[JS9] :color[#fff] <p><span style="color: #00CCFF">Alright... I feel a little more at ease now.</span></p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[JS9] :color[#fff] <p><span style="color: #00CCFF">See you later!</span></p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[JS9mm/2] :narrator[DP-12] :color[#fff] <p>See you later, JS9.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[DP12/2/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">End of transmission.</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Alright, now what should I do with this huge cabinet...</p>
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>Huh, the decor in this section is pretty decent! But the way the bed faces the mirror is terrible feng shui!</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Pardon me, but we haven't finished setting up yet. That mirror is meant to be on the other side. Are you interested?</p>
+
+:sprites[NPC-PasserbyM/0/shake|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>Huh? It's not set... s-set-set...</p>
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Is something the matter?</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>You seem to have something stuck in your throat, would you like some water?</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>(Coughs heavily)</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>Thank you, you saved me! Well, truth to be told, it's nothing much...</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>You mentioned something about feng shui, you must be quite invested in the layout of your new home.</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>Ah...you could tell?</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Surely all visitors who come to look at furniture expo have that thought in mind, am I wrong?</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>Mm, yes! I did have that on my mind... And your part of the exhibit is completely at odds with the principles of feng shui!</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>You...er...</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Is there something about me that makes you uncomfortable?</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>...I can't speak while looking at you.</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>May I know why?</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Things won't be resolved unless you make yourself clear.</p>
+
+:sprites[/0/] :remote[] :narrator[Passerby 2] :color[#fff] <p>Whoa, that salesgirl is so pretty...</p>
+
+:sprites[/0/] :remote[] :narrator[Passerby 3] :color[#fff] <p>Yeah, she looks way better than the furniture...</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>...</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>In any case, uh, that's because, er...</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Are you staring at my face?</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>... </p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>You do look very beautiful.</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Hehe, why, thank you.</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>I apologize for any negligence in my work. Would you like to look at it again after I've corrected the mistakes?</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>(Groans) You're actually bowing... A-alright then, I'll let it slide. In any case, please fix it quickly!</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[] :narrator[JS9] :color[#fff] <p>Sorry I'm late, DP-12...huh? Why's that person running off like that? </p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[] :narrator[JS9] :color[#fff] <p>And is he having a nosebleed?</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>I think so? It must be hard to have to come out shopping even when you're ill.</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[] :narrator[JS9] :color[#fff] <p>I don't understand why humans push themselves like that. So these items haven't been set up yet?</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Yeah, it's mainly this big cabinet here. I honestly have no idea where it should go.</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[] :narrator[JS9] :color[#fff] <p>Ah, this one goes against the wall. After that, leave a gap about this size away from the bed... That way you can open the cabinet door all the way, and you'll also have an easy time picking out the clothes you want to wear the next day because it's close to the bed.</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[] :narrator[JS9] :color[#fff] <p>However, that means you'll have to change the position of the mirror...</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>How about putting the mirror inside the cabinet door?</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[] :narrator[JS9] :color[#fff] <p>Oh! That would work... You sure know a lot about how to arrange furniture, DP-12.</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>I simply value aesthetics and sensibility. </p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Thank you for your input, JS9. You helped me out a lot.</p>
+
+:sprites[JS9mm/2/|DP12/2/] :remote[] :narrator[JS9] :color[#fff] <p>You're making me blush... Don't mention it! I'd better go.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Alright, don't tire yourself out too much.</p>
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:classes[blank] :sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>After DP-12 sends off JS9, the crowds who had recently dispersed gather round again.</p>
+
+:classes[blank] :sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>For some reason, the furniture is selling extremely fast, and few of the customers even bother to haggle.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>DP-12's display area is soon cleaned out.</p>
+
+:classes[!fade-in] :sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p><span style="color: #A9A9A9">I still can't sell off this big cabinet...</span></p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Customer] :color[#fff] <p>What are you thinking about? Please continue with your pitch! It's quite interesting, I'd like to hear the rest of it.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Very well. The canopy bed you purchased might be newly made, but the design is vintage. Its workmanship is exquisite and the production cost was anything but cheap. The fact that you can afford one implies your family must be quite well-off.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Customer] :color[#fff] <p>Hehe, but of course.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>While it is a bed, it is practically a room in its own right, which is why we displayed it outside. However, that is not the only reason. Canopy beds like these...</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[???] :color[#fff] <p>Waaaaahhhhhh—</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p><span style="color: #A9A9A9">Do you...hear that?</span></p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[???] :color[#fff] <p>Mama— Mama... </p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[???] :color[#fff] <p>Where... (sobs) ...are you, I'm scared... (sniffles)</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p><span style="color: #A9A9A9">It's not just my imagination... A child is crying.</span></p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Customer] :color[#fff] <p>Well, what about canopy beds? Go on.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>My apologies... I think I heard a child crying. Excuse me for a moment.</p>
+
+:classes[blank] :sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Customer] :color[#fff] <p>Huh, so there is.</p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:audio[] /audio/bgm/GF_Daily02_loop.m4a
+
+:classes[fade-in !blank] :sprites[DP12/2/] :remote[] :narrator[] :color[#fff] <p>DP-12 strides quickly into the crowd, trying to track down the source of the muffled crying with her sense of hearing.</p>
+
+:classes[!fade-in] :sprites[DP12/2/] :remote[] :narrator[???] :color[#fff] <p>Mama... </p>
+
+:classes[!fade-in] :sprites[DP12/2/] :remote[] :narrator[???] :color[#fff] <p>What should I do... (sobs)</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p><span style="color: #A9A9A9">Hello there.</span></p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Did you get separated from your mom?</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>...</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Don't worry, I'm not a bad person.</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>(Sniffles)</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Oh dear, look at that. You must have had a hard time waiting on your own.</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>Mama said...not to talk to strangers...</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Mm, Mama is right.</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>But I mean you no harm. See, I work over there. Your teacher must have taught you to ask the staff for help if you run into trouble, right?</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>Yeah...</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>In that case, do you need help, little one?</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>Yeah... I-I lost my mom...</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Oh my. How long has it been since you last saw her?</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>I don't know... I don't have a watch on...</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>...I'm scared.</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>There there, no need to be afraid. My counter over there is spacious and well-lit, so it's very eye-catching. Shall we go there and wait for your mom to find you?</p>
+
+:classes[blank] :sprites[DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>Okie...</p>
+
+:background[] :classes[!night] /images/background/bg-dinnernoman.png
+
+:classes[fade-in !blank] :sprites[NPC-PasserbyF/0/] :remote[] :narrator[Customer] :color[#fff] <p>Goodness, is this your child?</p>
+
+:classes[!fade-in] :sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Surely you jest, how could that be? This child was separated from his mother. It would be safer for him to wait here than in a crowd.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>...</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Don't pull at the ribbon, dear. What's the matter, still scared?</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Customer] :color[#fff] <p>He's being very brave! If I were separated from my mom at that age, I'm sure I'd ignore everyone and bawl until my mom came to hug me.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Oh my...then you HAVE been very brave. </p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Would you like a hug?</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>That's okay...</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>I'm just, I'm just scared Mama will leave without finding me...</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>That won't happen. I'm sure your mom is looking for you right now. But you see, the venue's so huge so it'll take a while for her to find you, don't you think?</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>Yeah...</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Then sit tight and wait for her here.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Moms are amazing, you know? They can find you wherever you are.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>Yeah! Mama's amazing!</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Customer] :color[#fff] <p>You're good with children.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>I wouldn't go that far.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>I just hope his mother comes soon. Children only feel truly at ease when they're with their families.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Customer] :color[#fff] <p>So, what's the story behind this canopy bed?</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>Canopy bed?</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Yes, that's what it's called.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>It's so big...</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>When technology wasn't as developed as it is now, it would take three years to make a bed like this. Each design had to be carefully carved into the frame, which naturally made the production cost quite significant. </p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Wealthy families in Southern China would make these beds as dowries and also as a blessing for their daughters' weddings.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Of course, in the present day, canopy beds aren't just dowries. They also serve as storybooks.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>Storybooks?</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Oh yes. Take for example these carvings over here. Do you know what they are?</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>There's a sword, a gourd, flowers, and...</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Customer] :color[#fff] <p>A flute.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Excellent, you recognized it. </p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>These carvings are known as the "Hidden Eight Immortals". By invoking the personal items of the Eight Immortals, the bed becomes a symbol of good fortune.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>See, this flower basket represents the Immortal called Han Xiangzi.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>Who's Han Xiangzi?</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Customer] :color[#fff] <p>The name sounds familiar, is he some kind of divinity?</p>
+
+:classes[blank] :sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Correct. He was...</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As time passes, the number of people stopping to listen to the story steadily increases.</p>
+
+:classes[!fade-in] :sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>...That's when Han Xiangzi's uncle finally realized that his nephew's poem was actually describing the very scene before his eyes.</p>
+
+:classes[!fade-in] :sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>And that is the story of Han Xiangzi of the Eight Immortals.</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Everyone] :color[#fff] <p>Wow...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[Broadcast] :color[#fff] <p>Ming Ming, Ming Ming, please come to Display Booth 1 if you can hear this, your mother is looking for you.</p>
+
+:audio[] /audio/bgm/home_formation_factory.m4a
+
+:sprites[/0/] :remote[] :narrator[Child] :color[#fff] <p>Ah! It's Mama!</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>See? She found a way to find you after all.</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>B-but...where's Display Booth 1?</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>This way. You see that red carpet over there? Just follow it and you'll be at Display Booth 1.</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Child] :color[#fff] <p>I see my Mama!</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Off you go.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The child jumps off the bench and starts running, then he suddenly turns around and gives DP-12 a firm hug.</p>
+
+:sprites[/0/] :remote[] :narrator[Child] :color[#fff] <p>Thank you!</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Oh my... You're welcome.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[Customer] :color[#fff] <p>Well, the movers have arrived to transport the bed, so I'd better be going. Thank you for the riveting tale.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>You're too kind. Do come again.</p>
+
+:sprites[NPC-PasserbyF/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p><span style="color: #A9A9A9">Whew... I can finally take a little break now, right?</span></p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>Uh, excuse me...but is there more to that story you were telling just now?</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Do you like folk tales?</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>I'm curious about that He Xiangu lady. You're a brilliant storyteller!</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Thank you. If you want to hear more about her, I'll...</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passing Kids] :color[#fff] <p>We want to listen too!</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Oh dear... It seems my audience is bigger than I expected.</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[] :color[#fff] <p>Just then, her gaze falls on the cabinet that's been left behind.</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>In that case, let's play a little game, shall we? </p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Anyone who's brave enough can climb inside this cabinet, where I'll tell you a ghost story. </p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Whoever isn't scared out of the cabinet by the time we're finished will win a 25% discount coupon that's usable anywhere in this expo. However, there can only be one winner and the coupon is given out on a first come, first served basis.</p>
+
+:sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[Passerby] :color[#fff] <p>25% off?! And I can use it anywhere?</p>
+
+:classes[blank] :sprites[NPC-PasserbyM/0/|DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Anywhere at all. How about it, anyone up for a challenge?</p>
+
+:background[] :classes[night] /images/background/bg-dinnernoman.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Whew... The expo is still in full swing...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Just as well, I'll go see what everyone is doing.</p>
+
+:sprites[/0/] :remote[] :narrator[Customer] :color[#fff] <p>Eeeeeeeeeep! I give up, I give up!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What's going on?</p>
+
+:sprites[/0/] :remote[] :narrator[Customer 2] :color[#fff] <p>I give up too, let me out...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">Is it a terrorist attack? No, it's coming from DP-12's display...</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #A9A9A9">Let's go take a look.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Customer 3] :color[#fff] <p>Ahhh, I can't take it anymore! I give up, let me out! I need to catch my breath...</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>What a shame, nobody managed to last until the end.</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Does anybody else want to give it a try?</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Commander] :color[#fff] <p>...DP-12? Are you hosting some kind of event?</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Customer 3] :color[#fff] <p>Do you want to try your luck? Better not, it's way too scary. I couldn't take it after just a little bit...</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Commander] :color[#fff] <p>Scary?</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>It's a test of courage.</p>
+
+:sprites[DP12/2/] :remote[] :narrator[] :color[#fff] <p>DP-12 gestures at the cabinet with the open doors behind her as she explains.</p>
+
+:sprites[DP12/2/] :remote[] :narrator[] :color[#fff] <p>While the cabinet isn't too deep, the darkness within is as dreadful as an endless void.</p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Well, Commander? </p>
+
+:sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>I have lots of stories to tell you.</p>
+
+:sprites[DP12/2/] :remote[] :narrator[Commander] :color[#fff] <p>...I'll pass, I need to start wrapping up the expo. Don't go overboard with this, DP-12!</p>
+
+:classes[blank] :sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>Oh my, what a shame.</p>
+
+:classes[blank] :sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>However, I'm sure I'll have many more opportunities in the future, so I'll let you off for now...</p>
+
+:classes[blank] :sprites[DP12/2/] :remote[] :narrator[DP-12] :color[#fff] <p>In the meantime, I should think about how to sell off this cabinet...</p>

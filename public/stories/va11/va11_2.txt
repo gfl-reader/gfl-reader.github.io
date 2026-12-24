@@ -1,0 +1,510 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Dana\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/dana/pic_Dana.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/dana/pic_Dana_Smile.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"K2\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/k2/pic_K2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"TMP\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/tmp/pic_TMP.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Jill\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/jill/pic_Jill_Talk.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AEK999\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/aek999/pic_AEK999.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/m_va_shine_spark.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/images/background/va11_bar.png\", \"/audio/bgm/m_va_snowfall.m4a\", \"/audio/bgm/m_va_where_do_i_go_from_here_.m4a\", \"/audio/bgm/m_va_youve_got_me.m4a\", \"/audio/bgm/m_va_welcome_to_va11_hall_a.m4a\", \"/audio/bgm/m_va_drive_me_wild.m4a\", \"/audio/bgm/m_va_your_love_is_a_drug.m4a\", \"/audio/bgm/m_va_hopes_and_dreams.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/va11_bar.png
+
+:audio[] /audio/bgm/m_va_hopes_and_dreams.m4a
+
+:classes[fade-in !blank] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Good evening, Jill.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Good evening, Boss— </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Cough cough)...! </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>You...(cough)...bought a bucket of spicy fried chicken again?</p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Ah, sorry about that, is the smell too strong? </p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>I'd better enjoy this in my office, then. </p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Alright, back to work with you. Also, you'd better get a Griffin Doll to come over tonight, or else you can kiss Gillian's bonus goodbye.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Fine, fine (cough)...leave it to me.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(I'm sorry, Gillian...but I'm actually more curious about what excuse she'll use to give me a bonus tonight if she doesn't get her wish.) </p>
+
+- <p>Welcome To Va-11 Hall-A</p>
+
+  `branch = 1`
+
+- <p>Your Love is a Drug</p>
+
+  `branch = 2`
+
+- <p>Where Do I Go From Here</p>
+
+  `branch = 3`
+
+:audio[] /audio/bgm/m_va_welcome_to_va11_hall_a.m4a
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/m_va_your_love_is_a_drug.m4a
+
+`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/m_va_where_do_i_go_from_here_.m4a
+
+`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/va11_bar.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Time to mix drinks and change lives. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Welcome to Valhalla.</p>
+
+:classes[!fade-in] :sprites[K2/0/] :remote[] :narrator[???] :color[#fff] <p>Good evening.</p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>How... How do you do...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Good evening, ladies. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p> (There sure is a huge contrast in the way these two customers are dressed.) </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>...It looks like you're Dolls from Griffin too?</p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[K2] :color[#fff] <p>My name's K2, she's TMP. </p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[K2] :color[#fff] <p>Are you Miss Jill?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Yes, it looks like I've become famous in Griffin overnight. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I'm guessing that this is all thanks to *Kira* Miki's hard work. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p> (Dammit, looks like I won't be able to see the Boss thinking hard about a reason to give me a bonus tonight.)</p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[K2] :color[#fff] <p>Our original reason for coming here was because *Kira* Miki had come here. </p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[K2] :color[#fff] <p>But if that was all, we might have just left after taking a picture at the entrance.</p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>I... I was planning to do that...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>In that case, if you're willing to spend, I can provide a bit of proof.</p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[K2] :color[#fff] <p>We were planning to have a drink in the first place. </p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[K2] :color[#fff] <p>I'd like a Bloom Light. What about you, TMP?</p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>I...I want a...uh...</p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[K2] :color[#fff] <p>Order whatever you want. I told you, this is my treat.</p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>I...let me think...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I'll make Miss K2's drink first, then.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Let's make a Bloom Light for this Doll who's dressed like a K-pop idol but whose tone is as soft as a sea sponge.)</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p></p>
+
+- <p>Mix Bloom Light</p>
+
+  `branch = 1`
+
+- <p>Mix Bleeding Jane or Marsblast</p>
+
+  `branch = 2`
+
+`branch == 0 or branch == 1` :sprites[K2/0/|TMP/0/] :remote[] :narrator[K2] :color[#fff] <p>Ah...it really does taste like what the magazines say!</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I'm honored.</p>
+
+`branch == 0 or branch == 2` :sprites[K2/0/|TMP/0/] :remote[] :narrator[K2] :color[#fff] <p>Hm...it's not quite what I expected. </p>
+
+`branch == 0 or branch == 2` :sprites[K2/0/|TMP/0/] :remote[] :narrator[K2] :color[#fff] <p>But I do like this spicy sensation.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(So she does like this taste after all.)</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Alright, I won't leave you hanging. Please have a look at this. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>You should have seen this glass the moment you entered, but I just put it under the counter lest the spicy powder from the Boss' spicy chicken bucket got it dirty.</p>
+
+:audio[] /audio/bgm/m_va_shine_spark.m4a
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[K2] :color[#fff] <p>I love spicy chicken wings! Wait...this glass... </p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[K2] :color[#fff] <p>Ah! This is *Kira* Miki's signature! Quick, TMP, come look!</p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Uuuuu—! It really is her autograph! </p>
+
+:sprites[K2/0/|TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>"For Jill. Never lose your star."</p>
+
+:sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>Oh god, I'm so jealous! </p>
+
+:sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>I would have taken it by force if she hadn't written "For Jill" on it!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Let me amend my previous statement; she's a Doll who's dressed like a K-pop idol and whose tone is as soft as a sea sponge, but she's more dangerous than M870...)</p>
+
+:sprites[/0/] :remote[] :narrator[Dana] :color[#fff] <p>I heard someone talking about using force!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>We were discussing international politics, Boss!</p>
+
+:sprites[/0/] :remote[] :narrator[Dana] :color[#fff] <p>You've watched too many anime, Jill!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(It's not like I could have watched more than you...)</p>
+
+:sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>Quick, tell me, what is *Kira* Miki like?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I've said this many times to many people already. I'll need to make a recording and play it next time. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>She's a friendly and graceful person, just like what you see on stage.</p>
+
+:sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>That's wonderful... </p>
+
+:sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>Sometimes I get worried that the idols I chase aren't how they appear, or if they're just puppets of the record agency, you get what I mean?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I can understand, but I'd advise you not to get so hung up on this. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Idols are just a product in an idealized package, and there's bound to be many entanglements in reality behind their manufacture.</p>
+
+:sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>I understand, it's like a totem of sorts, a sort of spiritual trust. </p>
+
+:sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>But there are times when I worry if *Kira* Miki enjoys the process of this commercialization from the bottom of her heart.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I don't know much about idols, but I can assure you that based on what I've seen and heard, she really does like her job, and she's proud of every fan she has. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Although, rather than fans, she'd rather you call yourselves "ardent admirers of *Kira* Miki's music".</p>
+
+:sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>Yup yup, I know! </p>
+
+:sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>God, TMP, just listen to this! *Kira* Miki really is the best!</p>
+
+:sprites[Dana/0/|K2/0/] :remote[] :narrator[Dana] :color[#fff] <p>I think I heard someone talking about *Kira* Miki.</p>
+
+:sprites[Dana/0/|K2/0/] :remote[] :narrator[K2] :color[#fff] <p>Are you a fan of hers too?</p>
+
+:sprites[Dana/0/|K2/0/] :remote[] :narrator[Dana] :color[#fff] <p>Not really, I just have a good impression of that Lilim. </p>
+
+:sprites[Dana/0/|K2/0/] :remote[] :narrator[Dana] :color[#fff] <p>Wait a minute...are you Griffin Dolls? </p>
+
+:sprites[Dana/0/|K2/0/] :remote[] :narrator[Dana] :color[#fff] <p>Jill! I can't believe you were talking to them for so long without telling me!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I have to go step by step, Boss. They're our customers, not UFOs passing in the night.</p>
+
+:sprites[Dana/0/|K2/0/] :remote[] :narrator[Dana] :color[#fff] <p>Alright, at least there's a chance now. </p>
+
+:sprites[Dana/0/|K2/0/] :remote[] :narrator[Dana] :color[#fff] <p>Good evening, ladies, my name's Dana. I'm the boss here.</p>
+
+:sprites[Dana/0/|K2/0/] :remote[] :narrator[K2] :color[#fff] <p>Good evening, Boss Dana. </p>
+
+:sprites[Dana/0/|K2/0/] :remote[] :narrator[K2] :color[#fff] <p>...Do I smell spicy fried chicken?</p>
+
+:sprites[Dana/0/|K2/0/] :remote[] :narrator[Dana] :color[#fff] <p>That's right, do you like fried chicken? </p>
+
+:sprites[Dana/0/|K2/0/] :remote[] :narrator[Dana] :color[#fff] <p>It's from the best fried chicken place in Glitch City. I ordered a lot; want to try some?</p>
+
+:sprites[Dana/0/|K2/0/] :remote[] :narrator[K2] :color[#fff] <p>I would like to try some. Don't mind if I do, then.</p>
+
+:sprites[Dana/0/|K2/0/] :remote[] :narrator[Dana] :color[#fff] <p>Come to my office. Poor little Jill can't take spicy stuff, how unfortunate for her.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[Jill/2/position] :remote[] :narrator[Jill] :color[#fff] <p>I don't think not being able to finish an entire can of anti-wolf pepper spray counts as not being able to handle spicy stuff. </p>
+
+:sprites[Jill/2/position] :remote[] :narrator[Jill] :color[#fff] <p>Alright, they're in her office now. That actually makes me a little jealous...</p>
+
+:audio[] /audio/bgm/m_va_youve_got_me.m4a
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p> (I almost forgot that she's a Doll who can talk, and not a tent with cat ears...) </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Er...have you thought of what you want yet, Miss TMP?</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Um...I want... </p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>A...Bad Touch...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Pfffft... </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Ah, sorry, one Bad Touch, coming up.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(I can't believe this shy Doll who's all covered up actually ordered a Bad Touch, I shouldn't laugh out loud...)</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p></p>
+
+- <p>Mix Bad Touch</p>
+
+  `branch = 1`
+
+`branch == 0 or branch == 1` :sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Wow! </p>
+
+`branch == 0 or branch == 1` :sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>This is intense! Is this really a Bad Touch?</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>That's exactly what it is.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Here's a Bad Touch, hang on to it.</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Is this really a Bad Touch?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>You can take it to be verified by the BTC, and if it's even a little off then I'll pay you with Fore.</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Who's Fore?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>My cat.</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Um...it tastes good...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Thank you, I'm glad to hear that.</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>So this signature...is real?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Of course it is.</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Um...of course...you'd say it is.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Then why did you ask?</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>I'm reading your expression...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Don't tell me... You've been reading my face from the start?</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Yes...civilian Dolls all have their own little functions, and my observations...take a long time. </p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>You don't look like...you're lying...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>That "look like" part is unnecessary. I would never lie about things like that.</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>I'm sorry, I just get suspicious easily... Suspicious of anything unfamiliar.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>That's fine, I heard someone say that Doll personalities and preferences are set before they're rolled out of the factory, and that they're very hard to change afterwards. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Were you designed that way too?</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Um...no, that came later. Or rather... </p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Right now, for these few days... </p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>My factory settings are...more tuned towards delusions...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Delusions?</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>My neural cloud works especially fast when it's processing orders that aren't related to my main tasks.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I'm a little curious, what kind of customers request Dolls with...lower processing efficiency?</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>That's because Dolls weren't made for high-speed calculations, but to imitate human beings. </p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Machines are concerned with efficiency. Wasting time is a human characteristic...don't you think?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>After summing up my time in school I would have to give it a double thumbs up. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Then why have you become so...skeptical?</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Do you know of...electric monks?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I've only read of them in stories.</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Do you remember what an electric monk is?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Right, just like how electric fans substitute for hand fans and computers are substitutes for our brains, electric monks substitute for our belief. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>They use subjective logic to convince us about what we want.</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Someone already made a practical implementation of that technology, although...it's not very useful.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>So you're saying...things like that can be used to help me believe certain things?</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Yes, to be precise...it's a brainwashing machine that's custom-made to your personal specifications. </p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>If you're too busy or too smart...you'll need one.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Then I need an electric monk, stat, to convince me that the color of the new wall paper I bought goes with that of the kotatsu... </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Although what does this have to do with you?</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>My job in this city...is to test out an anti-electric monk. </p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>I'm supposed to see if the effects of an electric monk on a user can be negated in a safer and more lifestyle-friendly way... </p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>At that time, I just thought of making use of my neural cloud's strengths...so I applied to be fitted with an "anti-electric monk" module...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(I'm guessing that would be called an "electro-bar module") </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>And then you became an avowed skeptic?</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>At first, I started wondering if the oxygen was poisoned, if tomorrow morning's alarm clock would really get me up, if humanity's first and last moon landings were faked, and if dinosaur fossils were real... </p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>These few days, when I see any topics that need discussion, I'm immediately filled with doubt... </p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>But fortunately...these are the last two days of the test, and I'll be able to get my payment soon...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>TMP, are you sure you can make it? </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>It sounds like you're having trouble thinking... No, thinking itself is the problem.</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>I'll follow K2 around for the next two days... She'll take care of me and ensure I don't do anything stupid.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Your team leader looks like she's good at taking care of people.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>K2 is the best team leader... My teammates are also good too.</p>
+
+:audio[] /audio/bgm/m_va_drive_me_wild.m4a
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[???] :color[#fff] <p>I heard someone praising me!</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[TMP] :color[#fff] <p>AEK! You're here!</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Good evening, TMP . </p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Ahhh...I'm parched, give me something to drink. </p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Hello Miss Bartender, can I have a Pile Driver?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>No problem.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Let's give the punk girl who just barged in a Pile Driver.) </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p></p>
+
+- <p>Mix Piledriver</p>
+
+  `branch = 1`
+
+`branch == 0 or branch == 1` :sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Mm! This taste— it's so cool! TMP, come try some!</p>
+
+`branch == 0 or branch == 1` :sprites[TMP/0/|AEK999/0/] :remote[] :narrator[TMP] :color[#fff] <p>Ngg... Uwah! It's too strong!</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>It's much gentler than a real pile-driving machine.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>So, how should I address you, AEK?</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>My full name is AEK-999, but AEK works. </p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Although, I'd prefer to have everyone call me 999, it's cooler that way.</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[TMP] :color[#fff] <p>That's too much of a mouthful, AEK!</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>But that makes it cool!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Then I think the coolest thing on earth would be the name of the bald editor of the Augmented Eye that I served.) </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Miss AEK, I think I heard the sound of a bike engine just now. Did you drive one here?</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Yup. I tried to lean it far away from the door. It won't interfere with your business, will it?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>No, it's not like anyone comes here anyway.</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[TMP] :color[#fff] <p>Do you do bike-racing?</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>I went to the Motor District, but I couldn't find that... </p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>"Christmas Love", was that her name?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Christine Love. I think she's been busy developing a new game recently, so she doesn't go outside much.</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>What! Then why am I even in this city!?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Aren't you here on company business...)</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[TMP] :color[#fff] <p>So you came straight here...and didn't do anything else?</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Of course not, I played around with a few bikers. </p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>But the web said that the "Death Lane" was closed these past few days, so all I could do was do a couple of laps in an abandoned district. </p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>My opponents and the track were all boring, like going to a pizza place that was famous on the web and then finding out that they only had fries because they ran out of flour.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I'm sorry, but there were deaths on the GATE Highway — in other words, the "Death Lane" in question — due to illegal racing, so it's been locked down ever since. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Most of the biker gang leaders were arrested too, so you're only going to meet those easy-going bike lovers there.</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Bike lovers...sound as stupid as "rock and roll fans". </p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>People who are into that sort of thing should address each other as "killers"!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Then you'd only be able to hold future rock and roll concerts in supermax prisons.) </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>In any case, Miss AEK, you may have had some expectations before coming to Glitch City. However, I regret to say that for the most part, this is a law-abiding city.</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>I understand. After all, for humans, you only live once.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Then...do Dolls risk their lives purely to chase thrills?</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>They don't normally. After all, our lives and our body belong to Griffin. </p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Rather than death itself, what's scarier is being forcibly resurrected after dying and facing demotion, a pay cut, and a disciplinary hearing, right?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>It sounds like being unable to completely die isn't necessarily a good thing.</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>To certain Dolls, yes, that might not be a good thing. </p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>As for me, I haven't lived enough yet, and this world is filled with cool things that I need to discover.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>To a human...that sounds a little negative.</p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Negative? </p>
+
+:sprites[TMP/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>I'll have you know that I'm a good girl who hands in her tests early!</p>
+
+:sprites[K2/0/|AEK999/0/] :remote[] :narrator[K2] :color[#fff] <p>AEK, quit spouting your delusions. As long as you can't reach higher notes than M950A, you will never be cool enough.</p>
+
+:sprites[K2/0/|AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>Hey, Leader! What happened to your mouth, were you eating hot wings again?</p>
+
+:sprites[K2/0/|AEK999/0/] :remote[] :narrator[K2] :color[#fff] <p>Yup, could you tell? I drank a lot of ice water.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Miss K2, you don't look like you're good with spicy stuff.</p>
+
+:sprites[K2/0/|Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>She gave up halfway through the first piece. </p>
+
+:sprites[K2/0/|Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>And here I thought I'd found an opponent, but her courage was admirable.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Then why did you two spend so long in there?</p>
+
+:sprites[K2/0/|Dana/0/] :remote[] :narrator[K2] :color[#fff] <p>We wanted to reach a mutual understanding with each other about a lot of things — in particular, regarding the management of one's subordinates.</p>
+
+:sprites[Jill/2/position] :remote[] :narrator[Jill] :color[#fff] <p>(The first half of that sentence could very easily be misunderstood... If only Dorothy were here.)</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Mutual...understanding...!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Looks like we have a cat-eared Dorothy here already.)</p>
+
+:sprites[K2/0/] :remote[] :narrator[K2] :color[#fff] <p>It's getting late, we should be heading back. Jill, Dana, I'm glad to have met you.</p>
+
+:sprites[TMP/0/] :remote[] :narrator[TMP] :color[#fff] <p>Thank you for hearing me out...Jill.</p>
+
+:classes[blank] :sprites[AEK999/0/] :remote[] :narrator[AEK-999] :color[#fff] <p>I'll come again, and not just for the "Death Track"!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/m_va_snowfall.m4a
+
+:classes[!fade-in] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Wow, so those were Griffin Dolls.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>What do you think about them?</p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>They're not quite like Lilims. They're more..."Griffin".</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>You only met one.</p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>That's why I can only describe them as being "Griffin", just like how you're very "Jill".</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I'm Jill, very Jill. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>It sounds like some kind of advertisement for a low-end trendy brand. Your name would be more stylish, Boss.</p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Alright, ten points for ass-kissing. Want a break, Jill?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Sure, but I won't help you eat those spicy wings.</p>
+
+:sprites[Dana/3/] :remote[] :narrator[Dana] :color[#fff] <p>That's another ten points off. Go out back and reflect on your actions, Jill.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Got it, Boss.</p>

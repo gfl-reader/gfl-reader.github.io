@@ -1,0 +1,606 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"ART556\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/art556/pic_ART556.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"P7\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/p7/pic_P7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump9mod/pic_UMP9Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ump9mod/pic_UMP9Mod_dislike.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"VectorAgent\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/vectoragent/pic_VectorAgent.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Dima\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-dima/NPC-Dima(1).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/hk416/pic_HK416_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Vector\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/vector/pic_Vector.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PP90\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/pp90/pic_PP90.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"8\", \"url\": \"/images/npc-kalin/版娘-8.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_xDivision_Scene2.m4a\", \"/images/background/2020tctdsnow.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/bgm/GF_xDivision_Scene3.m4a\", \"/audio/bgm/GF_xDivision_Battle1.m4a\", \"/images/background/black.png\", \"/images/background/2020tctdkalin1.png\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2020summeroffice.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_The_Division_ISAC_On.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_The_Division_ISAC_Off.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/images/background/2020tctdsnow1.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/Explode.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020tctdsnow.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...<下雪></下雪></p>
+
+:audio[] /audio/bgm/GF_xDivision_Battle1.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The previously raging blizzard soon settles down and the night dyes the city in a dark navy blue. There is a brief scream, and a swathe of brilliant orange blazes up at the origin of the sound.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Flames spew forth with a "fwoom", melting every snowflake they touch.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A pair of black-faced, petite figures rush out of the smoke left in its wake. They're trying to flee this danger zone as quickly as possible, but...</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Ehhh?! Why is there a dead end here?!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Because we ran the wrong way just now!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Eeeeeep! That big guy's coming this way!</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Oh no, we're doomed!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Fwoooom!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The flames billowing forth from the Cleaner fill every corner of the cramped blind alley.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, when the flames finally recede, there's a conspicuous lack of scorched targets.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2020summeroffice.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...<火焰销毁></火焰销毁></p>
+
+:classes[!fade-in] :sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Wow, that was close!</p>
+
+:classes[!fade-in] :sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>It wasn't real fire, but seeing it spray toward us was really scary!！</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>For a moment I thought I could feel my neural cloud overloading.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Good thing you can climb into these small buildings through the windows, so we didn't have to experience that for real. However...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>P7 places her index finger over her lips to indicate that they should be quiet. After that, they can hear their massive opponent walking outside with slow and purposeful steps, as well as the sounds of rustling fabric as he vaults through a window.</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>So that window...was just big enough for him to enter too?</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>It doesn't matter! We can escape as long as we can open the main door!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[P7/0/shake] :remote[] :narrator[P7] :color[#fff] <p>...Huh? </p>
+
+:sprites[P7/0/shake] :remote[] :narrator[P7] :color[#fff] <p>Hey! T-the door's locked!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Locked?!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Uh, let's head upstairs first, there might be enough space to avoid him on the second floor!</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Ah, wait for me...</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>...Hm?</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Why did you stop all of a sudden?</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>The door leading upstairs...is also locked.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Ehhhhhhhh?!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>We're totally screwed now.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Is this the end?</p>
+
+:sprites[ART556/0/position,delay] :remote[] :narrator[ART556] :color[#fff] <p>...Well, it's not like we don't have a way out of this.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Do you have a plan?!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>You stay here and draw his fire. How about that?</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Ehhhhh?! In a place like this?!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Relax, it won't take long. I'll go find the Boss and come back right away to save you.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Really?</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>I never lie, you know!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>...Alright, then. I believe you, so come back quick.</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Hehehe, just wait there for my good news—</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[ART556/0/position,shake] :remote[] :narrator[ART556] :color[#fff] <p>Ehhhhhhh?! A f-f-flashbang?!</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Hee hee hee~ </p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Kids might fall for that, but you think it'd work on me? Dorks like you are the best sort of bait. So long—</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[P7/0/shake] :remote[] :narrator[P7] :color[#fff] <p>Uwaaahhh!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as P7 is about to leave, another flashbang goes off under her feet. She stumbles backward and collapses onto ART556.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The footsteps from downstairs draw closer and closer. They can hear hard leather soles trudging on the wooden floorboards in a slow and even rhythm.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the same time, the two Dolls have finally come to their senses and gotten back to their feet, pulling out all their various hidden explosives.</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Hehe, so you came prepared.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>I could say the same about you as well.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Well, no matter how this turns out, it was nice knowing you.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>That said, it's time to settle this, right here and now!</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p><span style="font-size: 1.1em">COME ON!</span></p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p><span style="font-size: 1.1em">BRING IT ON!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The pair throw all their explosives at the opposition, and just before the glare of the explosions scrambles their vision, the two of them see the same thing—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Cleaner, who was charging out to attack them, magnificently catches the explosives with their body.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOOOM!!!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After the thunderous explosions, their huge attacker, who was still radiating menace just a moment ago, rolls back down the stairs.</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>...</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>It...</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>It...?</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>It worked!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Ah... Ahhhhhh!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>That's right, that was our plan, wasn't it?</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Of course, of course!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>It was so perfect that even that big lug couldn't see through it!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Yeah! Ahahahaha!</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Ahahahahaha—!</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>...Okay, let's go re-arm ourselves.</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Yep...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>P7 and ART556 are united again by their bizarre battle, but they are in no mood to resume their game of cops and robbers after that emotional roller coaster.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>What had once been a wild ride of seizing loot has now ended due to them losing their way.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020tctdsnow.png
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>—Not too long ago, on the roof of the New York Public Library.</p>
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Three Dolls that have been hiding in the shadows have just finished enjoying the farce that unfolded inside the library.<下雪></下雪></p>
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:classes[!fade-in] :sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Ahahahaha! A hot-blooded "NY cop" on one end and a gentle "pacifist" on the other.</p>
+
+:classes[!fade-in] :sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>The two of them clashing was more entertaining than I expected.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>It was only average by the standards of free theater, though.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:sprites[HK416Mod/0/|UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Still scowling, 416?</p>
+
+:sprites[HK416Mod/0/|UMP9Mod/0/] :remote[] :narrator[416] :color[#fff] <p>We have done NOTHING but hunker down here watching other people fight ever since the battle began.</p>
+
+:sprites[HK416Mod/0/|UMP9Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Is this your "sure-win" plan in action?</p>
+
+:sprites[HK416Mod/0/|UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Aw come on, you threw that flashbang just now, didn't you?</p>
+
+:sprites[HK416Mod/0/|UMP9Mod/0/] :remote[] :narrator[416] :color[#fff] <p>That doesn't mean I'm okay with dawdling up here with you.</p>
+
+:sprites[HK416Mod/0/|UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>I didn't expect this of you, 416. So you had your sights on the money all along?</p>
+
+:sprites[HK416Mod/0/|UMP9Mod/0/] :remote[] :narrator[416] :color[#fff] <p>I didn't even want to take part in the first place, but since I'm here, I might as well put in some effort.</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>But of course. However, I think we ought to recover some useful items from our opposition before we enter the Dark Zone.</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/] :remote[] :narrator[416] :color[#fff] <p>We could have obtained all their supplies if we had attacked just now!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Attack them? It's more fun to watch them run around like headless chickens for the sake of a little resource grab.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Once they've worn themselves out, we can reap the harvest. Their supplies will be as good as ours.</p>
+
+:se[] /audio/se/AVG_The_Division_ISAC_On.m4a
+
+:sprites[/0/] :remote[] :narrator[System] :color[#fff] <p>An Agent has entered the Dark Zone.</p>
+
+:se[] /audio/se/AVG_The_Division_ISAC_Off.m4a
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Oi, you saw the notification, right?</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Ja.</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Tsk, this is a waste of time.</p>
+
+:sprites[HK416Mod/0/|UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Hey, 416, where are you going?</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Looking for supplies.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>You can take your time watching other people. </p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Once I take first place, I'll come back and see if you're still around.</p>
+
+:sprites[UMP9Mod/2/] :remote[] :narrator[UMP9] :color[#fff] <p>Oh... She's gone.</p>
+
+:sprites[UMP9Mod/2/] :remote[] :narrator[UMP9] :color[#fff] <p>She seems really intent on taking the prize by herself. Are we really going to just keep observing, 45?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>416 is serious about everything she does. All she wants to do is end the game quickly.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Still, we've already lost Gr G11, so we can't afford to be stretched any thinner. In that case, let's follow her.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Who knows, we might run into something interesting along the way.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020tctdsnow.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Long after the farce in the NYPL has ended, and after UMP45 and UMP9 have followed 416 off the roof, the two lost midgets run up to the building—</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Ah! We're at the library, 556!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>I'm sure they're not here anymore. Didn't you see the notification just now? I'm guessing it was the Boss and 94.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>So they've entered the...what do you call it, the Dark Zone?</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>It's pretty likely. You can tell from the map that we're very close to the Dark Zone. If we head over there now, we might still be able to catch up with them.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Wait a minute, we haven't explored the area ahead yet, and if we run into enemies again...</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>As if we'd run into enemies on every single route. You're being paranoid.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>B-but I just saw a sign on the road saying something about a Last Man Battalion camp up ahead...</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Hey, wait up!</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>We've got no time to waste...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Eeeeek—?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ART556 has completely dismissed P7's concerns, but then a bullet whistles through the air past her ear.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She stops abruptly in her tracks and rolls behind a raised flowerbed. When P7 catches up, the two of them see a horde of heavily-armed enemies swarming towards them.</p>
+
+:audio[] /audio/bgm/GF_xDivision_Battle1.m4a
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>This...this is an enemy stronghold!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>So what, we can always double back— Aaaaahhhhhh!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Why are there enemies behind us too...? No, wait, have we been surrounded?!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>I TOLD you we should have stopped!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Well, there's no point saying that now. Anyway, it doesn't look like we'll be able to handle the enemies with just the two of us.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Jeez. It's just a game, but I'm getting a really strong sense of déjà vu from this.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>I know right, the feeling that you're going to have to re-download yourself from a neural cloud backup?</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>While I know that isn't possible here... It really feels like it's going to happen! I hate it!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>But that's not a problem, right? We can always play another round.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Of course it's a problem. Whether or not we can get back to such a good position again is one thing, but it would be a shame to go when we've got so many unused items in our backpacks!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>And here I was thinking you were attached to our fire-forged friendship.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>We have one?</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>We should, right? I mean, we've come this far together!</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Well, if we do, I was hoping you'd use it to take a bullet or three for me.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>What a coincidence, I was thinking the exact same thing.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>...</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>...</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>You know, if it wasn't because we had a mutual enemy to deal with, I'd like to see which of us was better.</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>You took the words right out of my mouth!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The pair's argument is soon drowned out by the sound of gunfire.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The onslaught of the LMB forces is ceaseless, and even the greatest efforts of P7 and ART556 combined cannot stem the tide.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, ART556 and P7 hear gunshots coming from outside the combat zone.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The LMB forces collapse one after the other, just as P7 and ART556 had hoped. Before long, the enemies closing in on them have been utterly eliminated.</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>P-P7?</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[P7] :color[#fff] <p>Yeah, I see it.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>It must be the Boss! She came back to save us!</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Look, over there!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They look in the direction P7 is pointing at, and they can see a figure slowly advancing towards them, cloaked by the wind and snow.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ART556 and P7 happily jump out of their cover and run towards the figure, but as they draw closer, the silhouette resolving into clarity does not match that of M870's.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They slowly grind to a halt and watch as the figure walks up to them.</p>
+
+:sprites[VectorAgent/0/] :remote[] :narrator[???] :color[#fff] <p>Are you alright?</p>
+
+:audio[] /audio/bgm/GF_xDivision_Scene2.m4a
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Vivi? It's Vivi! 556, Vivi saved us!</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Is-is that really you, Vivi?! Thank goodness! We didn't know you were playing too!</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Speaking of which, what's with that outfit of yours...?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[Dima] :color[#fff] <p><span style="color: #00CCFF">Looks like you're alright, Agents.</span></p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Dima! Where the hell were you?! We got into so much crap because you didn't warn us!</p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[Dima] :color[#fff] <p><span style="color: #00CCFF">I've brought a new agent, haven't I? That should help a little, right?</span></p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>What do you mean "a little"? If Vivi teams up with us, winning will be a cinch!</p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[Dima] :color[#fff] <p><span style="color: #00CCFF">Is she really that amazing?</span></p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[Dima] :color[#fff] <p><span style="color: #00CCFF">Looks like I backed the right horse, then.</span></p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>This NPC keeps saying weird things, doesn't she? </p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Right, Vivi, let's team up. You can't just leave us to face the enemy alone on such a cold night, can you?</p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[Dima] :color[#fff] <p><span style="color: #00CCFF">Don't you two already have a team?</span></p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Silence, NPC!</p>
+
+:sprites[VectorAgent/0/|ART556/0/position] :remote[] :narrator[Vector?] :color[#fff] <p>Sorry, but I prefer to work alone.</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>(Sighs) Well, that's a shame. If you were willing to join us, I'm sure we could give those "criminals" a good smackdown.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>...Obey...</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Huh, did you guys hear that?</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Sounded like...a radio transmission.</p>
+
+:sprites[P7/0/|ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Did you say something just now, Dima?</p>
+
+:sprites[NPC-Dima/1/通讯框|ART556/0/position] :remote[NPC-Dima/1] :narrator[Dima] :color[#fff] <p><span style="color: #00CCFF">No...</span></p>
+
+:sprites[VectorAgent/0/|ART556/0/position] :remote[] :narrator[Vector?] :color[#fff] <p>Hang on, take cover!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Eeehhhhhh?! W-what now?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Whoa, why are the three of us squeezing behind the same piece of cover?!</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>...Must...obey.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>If you refuse...</p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[Dima] :color[#fff] <p><span style="color: #00CCFF">...!</span></p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[Dima] :color[#fff] <p><span style="color: #00CCFF">This is bad, it's... You guys...hurry up and...!</span></p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>It's who? Hey, did the signal cut out?</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Seriously, at a time like this...mmmmppph!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as ART556 is about to launch into a round of complaints, Vector claps a hand over her mouth. Outside the cover, another figure steps off the road and approaches them.</p>
+
+:audio[] /audio/bgm/GF_xDivision_Scene3.m4a
+
+:sprites[HK416/6/] :remote[] :narrator[???] :color[#fff] <p>...</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p><span style="font-size: 0.7em">Who-who's that?</span></p>
+
+:sprites[VectorAgent/0/|P7/0/] :remote[] :narrator[Vector?] :color[#fff] <p>The enemy.</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Th-the enemy?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the obscured trio watch on, the "enemy" comes to a halt, and after a brief pause, she suddenly turns to look in their direction.</p>
+
+:sprites[/0/] :remote[] :narrator[ART-556&P7] :color[#fff] <p>—!!!</p>
+
+:sprites[VectorAgent/0/] :remote[] :narrator[Vector?] :color[#fff] <p>Ssshhh!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Vector gestures for her two companions to keep quiet, then glances over again. The opposition's gaze has already shifted elsewhere.</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>(Pants) That scared the crap out of me!</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Vivi, she's a Doll, right?</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>She looks weird, though.</p>
+
+:sprites[VectorAgent/0/] :remote[] :narrator[Vector?] :color[#fff] <p>Not weird. Dangerous.</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Dangerous, you say? </p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>She's alone. If the three of us charge at her together, we might be able to...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Vector shakes her head and interrupts ART556.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>More footsteps can be heard from behind the cover — nearly ten men dressed like agents step into view from behind the enemy.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They are all heavily armed and armored, and the watches on their wrists glow with a blood-red light.</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Th-there are so many of them?!</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>G-good thing Vivi stopped us. Otherwise...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ART556 doesn't dare imagine themselves being surrounded again.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It seems the enemies beyond have not yet discovered their presence. After a short while, they depart as a group.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the sound of footsteps fades into the distance, ART556 and P7 finally breathe a sigh of relief.</p>
+
+:sprites[HK416/6/] :remote[] :narrator[???] :color[#fff] <p>Must...obey...</p>
+
+:sprites[ART556/0/position] :remote[] :narrator[ART556] :color[#fff] <p>Whoa!</p>
+
+:sprites[P7/0/] :remote[] :narrator[P7] :color[#fff] <p>Eeeeep!</p>
+
+:sprites[VectorAgent/0/] :remote[] :narrator[Vector?] :color[#fff] <p>...!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Having completely let down their guard, ART556 and P7 almost jump out of their skins when the voice speaks again from behind them.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>By the time they turn around to look, the enemies have already had the three of them completely surrounded.</p>
+
+:sprites[HK416/6/] :remote[] :narrator[???] :color[#fff] <p>Join us, and build a new order.</p>
+
+:sprites[HK416/6/] :remote[] :narrator[???] :color[#fff] <p>Or else...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[HK416/6/] :remote[] :narrator[???] :color[#fff] <p>...You will die.<火焰销毁></火焰销毁></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[PP-90] :color[#fff] <p>V-Vivi?!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020tctdsnow1.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...<下雪></下雪></p>
+
+:audio[] /audio/bgm/GF_xDivision_Scene2.m4a
+
+:classes[!fade-in] :sprites[Vector/0/] :remote[] :narrator[Vector] :color[#fff] <p>What's wrong?</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[PP-90] :color[#fff] <p>A battle seems to have taken place here. Some things were dropped on the ground.</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[Vector] :color[#fff] <p>I guess they must be left behind by eliminated players... Looks like two players died here.</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[PP-90] :color[#fff] <p>D-don't tell me they were ambushed? W-what if they've got their eyes on us too...? </p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[PP-90] :color[#fff] <p>Vivi, maybe we should meet up with R93 and K5, don't you think?</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[Vector] :color[#fff] <p>You can go look for them on your own...</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[PP-90] :color[#fff] <p>Then forget it, I feel safer with you than I do with them, Vivi!</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[Vector] :color[#fff] <p>(Sighs) Why must you stick to me like glue, anyway...</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[Vector] :color[#fff] <p>Speaking of which, why do you think the winner of this fight didn't take anything from them, considering supplies are so hard to find now?</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[PP-90] :color[#fff] <p>That's because everything here is ammo and weapons, I think.</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[PP-90] :color[#fff] <p>I get the feeling food and water are what people really need right now.</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[Vector] :color[#fff] <p>...We need ammo too. Take it all, we'll go search somewhere else.</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[PP-90] :color[#fff] <p>Hm, ISAC just said that I'm starving. I don't really feel it, but does that mean I'm going to die if this keeps up?</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[Vector] :color[#fff] <p>I think you still have a can of rations left. Might as well have it since you're hungry.</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[PP-90] :color[#fff] <p>Um... No!</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[PP-90] :color[#fff] <p>I won't touch it unless I absolutely have to!</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[Vector] :color[#fff] <p>I'm actually quite impressed by your self-control.</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[PP-90] :color[#fff] <p>Ehehehe~ Vivi praised me~!</p>
+
+:sprites[Vector/0/|PP90/0/] :remote[] :narrator[Vector] :color[#fff] <p>...Our body temperatures are falling. Let's get a move on, we need to find more supplies ASAP.</p>
+
+:sprites[PP90/0/] :remote[] :narrator[PP-90] :color[#fff] <p>Uh, wait for me!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Upon further examination of the area, they conclude that there are no more present threats. All players have most likely moved on already after scouring the place clean of supplies.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>PP-90 collects the ammunition before following Vector to their next destination — Grand Central Station.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...<火焰销毁></火焰销毁></p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/8/] :remote[] :narrator[Kalina] :color[#fff] <p>Now who could have seen that coming?</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/8/] :remote[] :narrator[Kalina] :color[#fff] <p>In a stunning reversal, Squad M870 went through an unexpected twist!</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/8/] :remote[] :narrator[Kalina] :color[#fff] <p>During the face-off with Springfield, a mysterious third party threw the scene into chaos, but they ended up getting nothing out of the confusion.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020tctdkalin1.png
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Doll A] :color[#fff] <p>Squad Springfield had a real close call just now.</p>
+
+:sprites[/0/] :remote[] :narrator[Doll B] :color[#fff] <p>But the adventures of ART556 and P7 after that were pretty fun. They managed to take out an enemy even when fighting with each other!</p>
+
+:sprites[/0/] :remote[] :narrator[Doll A] :color[#fff] <p>Didn't SKS die the same way before?</p>
+
+:sprites[/0/] :remote[] :narrator[SKS] :color[#fff] <p>What, talking about me?</p>
+
+:sprites[/0/] :remote[] :narrator[Doll B] :color[#fff] <p>Wow, you reek of vodka...</p>
+
+:sprites[/0/] :remote[] :narrator[SKS] :color[#fff] <p>What do you mean I reek? I didn't even drink that much!</p>
+
+:sprites[/0/] :remote[] :narrator[Doll A] :color[#fff] <p>Then do you remember how you died?</p>
+
+:sprites[/0/] :remote[] :narrator[SKS] :color[#fff] <p>Er... I didn't see anything before I...</p>
+
+:sprites[/0/] :remote[] :narrator[Doll A] :color[#fff] <p>So you DID drink too much.</p>
+
+:sprites[/0/] :remote[] :narrator[Doll B] :color[#fff] <p>Yeah, she's so unreliable, I guess I shouldn't support Squad AK-47 anymore...</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[SKS] :color[#fff] <p>Say what?! Of COURSE you should support them! Whyever not?!</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[SKS] :color[#fff] <p>We're going to win for sure! Everything will get better once AK-47 goes on the offensive!</p>
+
+:sprites[/0/] :remote[] :narrator[Doll A] :color[#fff] <p>Aaaah! SKS is going berserk!</p>
+
+:sprites[/0/] :remote[] :narrator[Doll B] :color[#fff] <p>Quick, someone pin her down!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

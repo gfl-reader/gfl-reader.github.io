@@ -1,0 +1,708 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"CBJMS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/cbjms/pic_CBJMS.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/cbjms/pic_CBJMS_3503.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/cbjms/pic_CBJMS_3503_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Z62\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/z62/pic_Z62_3507.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SPS\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/sps/pic_SPS_3506.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"4type\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/4type/pic_4type_3505_D.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/4type/pic_4type_3505.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Lewis\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/lewis/pic_Lewis_3502.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Type88\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/type88/pic_Type88_3504_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/black.png\", \"/images/background/bg-beach.png\", \"/audio/se/AVG_Punch.m4a\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/images/background/作战室avg.png\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/bg-beachnight.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In the command room.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander is reading the latest combat report. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A Doll comes barging in.</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[CBJMS/0/] :remote[] :narrator[C-MS] :color[#fff] <p>Commander, come and have a water gun battle with me!</p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[Commander] :color[#fff] <p>Oh, C-MS. What's this sudden interest in water guns?</p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[C-MS] :color[#fff] <p>Gee, summer is almost over! You know what that means? </p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[C-MS] :color[#fff] <p>If we don't play with water guns now we'll have to wait till next year!</p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[Commander] :color[#fff] <p>Oh right, summer is almost over... </p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[Commander] :color[#fff] <p>You have a point, C-MS.</p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[C-MS] :color[#fff] <p>Heheh, then—</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>Commander, may I come in?</p>
+
+:sprites[CBJMS/0/|Z62/2/] :remote[] :narrator[Commander] :color[#fff] <p>You already did... </p>
+
+:sprites[CBJMS/0/|Z62/2/] :remote[] :narrator[Commander] :color[#fff] <p>What is it?</p>
+
+:sprites[CBJMS/0/|Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>I would like your help in choosing a swimsuit. What do you think about this one?</p>
+
+:sprites[CBJMS/0/|Z62/2/] :remote[] :narrator[C-MS] :color[#fff] <p>(...I came first, you know.) </p>
+
+:sprites[CBJMS/0/|Z62/2/] :remote[] :narrator[C-MS] :color[#fff] <p>(...!) </p>
+
+:sprites[CBJMS/0/|Z62/2/] :remote[] :narrator[C-MS] :color[#fff] <p>(I never paid attention, but damn, she's got things to show off...)</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[CBJMS/0/|SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>Is anybody in? I'm coming in! </p>
+
+:sprites[CBJMS/0/|SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>Hmm? Things look quite lively in here. </p>
+
+:sprites[CBJMS/0/|SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>Commander, I've just sent you the security plans for the location.</p>
+
+:sprites[CBJMS/0/|SPS/2/] :remote[] :narrator[C-MS] :color[#fff] <p>(...How do they just keep coming? I was here first!) </p>
+
+:sprites[CBJMS/0/|SPS/2/] :remote[] :narrator[C-MS] :color[#fff] <p>(This one's got a nice figure too... I also want to... Never mind.) </p>
+
+:sprites[CBJMS/0/|SPS/2/] :remote[] :narrator[C-MS] :color[#fff] <p>Hey, how come you're in a swimsuit as well?</p>
+
+:sprites[CBJMS/0/|SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>Didn't Kalina tell you? We're about to go searching for mermaids.</p>
+
+:sprites[CBJMS/0/|SPS/2/] :remote[] :narrator[C-MS] :color[#fff] <p>Oh, that... I thought it was a scam. </p>
+
+:sprites[CBJMS/0/|SPS/2/] :remote[] :narrator[C-MS] :color[#fff] <p>After all, that woman is always eyeing my bonus pay...</p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[Commander] :color[#fff] <p>Don't let Kalina hear that... </p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[Commander] :color[#fff] <p>Z-62, I'll help you with your swimsuit when I have time. </p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[Commander] :color[#fff] <p>And thanks for the security plan, Serdyukov. </p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[Commander] :color[#fff] <p>I looked through it briefly and it seemed okay. I'll give you more detailed feedback later.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>C-MS glowers at the other two Dolls.</p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[Commander] :color[#fff] <p>C-MS, I like your idea about the water gun battle. Maybe you can organize it on the beach.</p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[C-MS] :color[#fff] <p>... </p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[C-MS] :color[#fff] <p>Right.</p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[Commander] :color[#fff] <p>Why are you so indifferent all of a sudden...?</p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[C-MS] :color[#fff] <p>... </p>
+
+:sprites[CBJMS/0/] :remote[] :narrator[C-MS] :color[#fff] <p>...Humph, I'm going!</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Huh...?</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[C-MS] :color[#fff] <p>The Commander addressed the girls in the swimsuits first! </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[C-MS] :color[#fff] <p>Even though I outrank them and had been waiting for an answer before they were even there...! </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[C-MS] :color[#fff] <p>Those bastards...with their dirty tricks... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[C-MS] :color[#fff] <p>Fine, I'm gonna drop the pretense as a pure and chaste Doll! I also have a swimsuit! </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[C-MS] :color[#fff] <p>...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[C-MS] :color[#fff] <p>N-no, this is way too embarrassing... </p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[C-MS] :color[#fff] <p>Dammit! I can't wear this!</p>
+
+:background[] :classes[!night] /images/background/bg-beach.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The mermaid investigation has commenced.</p>
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:classes[!fade-in] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>(Darn, I ended up wearing it...)</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>That swimsuit really suits you. </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>But the jacket seems a bit oversized. Should I come with you to pick one that fits you better? </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>That'll make it easier to move around.</p>
+
+:sprites[CBJMS/4/shake] :remote[] :narrator[C-MS] :color[#fff] <p>...N-none of your business! </p>
+
+:sprites[CBJMS/4/shake] :remote[] :narrator[C-MS] :color[#fff] <p>More importantly, how dare you put me on the reserve team?! </p>
+
+:sprites[CBJMS/4/shake] :remote[] :narrator[C-MS] :color[#fff] <p>I'm the boss, so shouldn't I be giving out orders on the beach chair?!</p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[Z-62] :color[#fff] <p><span style="font-size: 0.7em">Um, C-MS...</span></p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Whatever. Since you're my trusty subordinate, I guess I'll humor you for now.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander chuckles helplessly and hands C-MS and Z-62 a set of commands.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>What's this...?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Your job is to help out the other teams. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Unexpected things tend to happen very often in investigations, which makes the reserve team the most indispensable. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>If you two run into any trouble, feel free and come to me.</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p><span style="font-size: 0.7em">R-right...</span></p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Fine, I suppose I'm the only one who can handle such an important job. </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Wait, you said "you two"...? There's someone else on the team?</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>...She's standing right next to you.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>C-MS looks around and finally notices the dainty Doll standing next to her.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Oh...</p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[Z-62] :color[#fff] <p>...Hello, C-MS.</p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Nice to meet you, new subordinate of mine.</p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>C-MS, you met Z-62 back in the command room.</p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Did I?</p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>If you think of her as your subordinate, at least remember her face...</p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[Z-62] :color[#fff] <p>It's okay, we have time to get to know each other... </p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[Z-62] :color[#fff] <p><span style="font-size: 0.7em">After all, I know I don't make much of an impression...</span></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Then the arrangement is settled.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>C-MS, take Z-62 around and keep an eye out for anyone who needs help. </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>That's it, now start your mission.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Tsk, ordering me around as if I were the subordinate... How presumptuous. </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>You'd better give me a shoulder massage when I'm back!</p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[Z-62] :color[#fff] <p>Um...the Commander is already gone...</p>
+
+:classes[blank] :sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>What?!</p>
+
+:classes[fade-in !blank] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>The Commander asked us to help people out, but nobody seems to need any help. </p>
+
+:classes[fade-in !blank] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>So why don't we have a water gun battle instead, New Subordinate?</p>
+
+:classes[!fade-in] :sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[Z-62] :color[#fff] <p>... </p>
+
+:classes[!fade-in] :sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[Z-62] :color[#fff] <p>"Many years later, as he faced the firing squad, Colonel Aureliano Buendía was to..."</p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Hello?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Curious, C-MS leans over to take a closer look at Z-62's book.</p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>You have the habit of reading novels out loud?</p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[Z-62] :color[#fff] <p>No, it's just that I never managed to finish this one, so I thought if I... </p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[Z-62] :color[#fff] <p>Whoa!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Z-62 snaps the book shut in panic.</p>
+
+:sprites[Z62/2/|CBJMS/4/] :remote[] :narrator[Z-62] :color[#fff] <p>C...C-MS, is something the matter?</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Don't tell me you're slacking off...?</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>No...I'm not... </p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>I just want to finish this book soon...</p>
+
+:sprites[CBJMS/4/|Z62/2/] :remote[] :narrator[C-MS] :color[#fff] <p>This won't do. If the Commander finds out you're slacking...</p>
+
+:sprites[CBJMS/4/|Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>...Eep!</p>
+
+:sprites[CBJMS/4/|Z62/2/] :remote[] :narrator[C-MS] :color[#fff] <p>You don't want that, do you? </p>
+
+:sprites[CBJMS/4/|Z62/2/] :remote[] :narrator[C-MS] :color[#fff] <p>Then from now on, do exactly as I say.</p>
+
+:sprites[CBJMS/4/|Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>But...</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Where's your answer?</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>YES, SIR!</p>
+
+:classes[blank] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p><span style="color: #A9A9A9">(Heheh, easy-peasy... Free labor, acquired!)</span></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An hour later...</p>
+
+:background[] :classes[!night] /images/background/bg-beach.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Z-62 is about to return to C-MS.</p>
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[C-MS] :color[#fff] <p><span style="color: #00CCFF">Well?</span></p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[Z-62] :color[#fff] <p>The mint-flavored ones are sold out...</p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[C-MS] :color[#fff] <p><span style="color: #00CCFF">How...could that be?!</span> </p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[C-MS] :color[#fff] <p><span style="color: #00CCFF">So this one I'm having is the last one they had?</span></p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[Z-62] :color[#fff] <p>Surely you've had enough... It's already the 20th... </p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[Z-62] :color[#fff] <p>The shop owner probably recognizes me already...</p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[C-MS] :color[#fff] <p><span style="color: #00CCFF">Alright, alright.</span> </p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[C-MS] :color[#fff] <p><span style="color: #00CCFF">Take a break for now and prepare for your next job.</span></p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[Z-62] :color[#fff] <p>I have a question... </p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[Z-62] :color[#fff] <p>Um...well... Does what I've been doing...help in the search for mermaids?</p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[C-MS] :color[#fff] <p><span style="color: #00CCFF">Of course. Buying popsicles was a test to see how good you are at conducting searches.</span> </p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[C-MS] :color[#fff] <p><span style="color: #00CCFF">Now...the investigation truly begins.</span></p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[Z-62] :color[#fff] <p>S-so...the thing from before...</p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[C-MS] :color[#fff] <p><span style="color: #00CCFF">What thing?</span></p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[Z-62] :color[#fff] <p>You know...the thing...about me slacking off...?</p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[C-MS] :color[#fff] <p><span style="color: #00CCFF">You slacked off?</span></p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[Z-62] :color[#fff] <p>So it's already deleted from her neural cloud...</p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[C-MS] :color[#fff] <p><span style="color: #00CCFF">No idea what you're talking about.</span> </p>
+
+:sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[C-MS] :color[#fff] <p><span style="color: #00CCFF">Keep up the good work and you'll become an outstanding subordinate.</span> <span style="color: #00CCFF">As your next task...bring me a local watermelon.</span></p>
+
+:classes[blank] :sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[Z-62] :color[#fff] <p>R-roger that! </p>
+
+:classes[blank] :sprites[Z62/2/|CBJMS/4/通讯框] :remote[CBJMS/4] :narrator[Z-62] :color[#fff] <p><span style="color: #A9A9A9">(This is the first time someone's had such high hopes for me... I have to work hard!)</span></p>
+
+:classes[fade-in !blank] :sprites[CBJMS/4/bin] :remote[CBJMS/4] :narrator[C-MS] :color[#fff] <p>(Come to think of it, what's her name again...?) </p>
+
+:classes[fade-in !blank] :sprites[CBJMS/4/bin] :remote[CBJMS/4] :narrator[C-MS] :color[#fff] <p>(Phew...never mind, I'm getting sleepy.)</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Soon afterwards, a groggy C-MS receives a transmission from Z-62.</p>
+
+:background[] :classes[!night] /images/background/bg-beach.png
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[fade-in !blank] :sprites[Z62/2/通讯框] :remote[Z62/2] :narrator[Z-62] :color[#fff] <p><span style="color: #00CCFF">Um...I've bought the watermelon.</span> </p>
+
+:classes[fade-in !blank] :sprites[Z62/2/通讯框] :remote[Z62/2] :narrator[Z-62] :color[#fff] <p><span style="color: #00CCFF">Is there anything else you'd like me to do?</span></p>
+
+:classes[!fade-in] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Zzz...</p>
+
+:sprites[Z62/2/通讯框] :remote[Z62/2] :narrator[Z-62] :color[#fff] <p><span style="color: #00CCFF">C-MS?</span></p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>The watermelon...zzz...is only good...zzz...if it's chilled...zzz...</p>
+
+:classes[blank] :sprites[Z62/2/通讯框] :remote[Z62/2] :narrator[Z-62] :color[#fff] <p><span style="color: #00CCFF">Huh? Ch-chilled watermelon? Okay... Um, C-MS, where are you now?</span> </p>
+
+:classes[blank] :sprites[Z62/2/通讯框] :remote[Z62/2] :narrator[Z-62] :color[#fff] <p><span style="color: #00CCFF">Huh? Hello? C-MS...?</span></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[C-MS] :color[#fff] <p>...ZzzzZzzz...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/bg-beach.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Why, you...</p>
+
+:classes[!fade-in] :sprites[CBJMS/4/眨眼] :remote[] :narrator[C-MS] :color[#fff] <p>... </p>
+
+:classes[!fade-in] :sprites[CBJMS/4/眨眼] :remote[] :narrator[C-MS] :color[#fff] <p>Ugh...five more minutes...</p>
+
+:audio[] /audio/bgm/GF_Daily02_loop.m4a
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>...Commander?</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Commander, what are you doing here?!</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>So you're finally awake. </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>I can't believe the capable C-MS I know would actually abandon her mission and snooze here on her own.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>...N-no, that's not true! </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>It's just really boring here!</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>...Didn't you say you wanted a water gun battle? If you're done with your job, then go and have some fun with the others.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Humph, I was just about to do that.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click, click, click. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A message comes through the Commander's communicator.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>Actually, I just received a request for help from another team. </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>Why don't you go in my place?</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>No, I want to play with water guns.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>You can play all you want after the mission... </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>Right, take Z-62 along with you as well.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>(How dare a mere subordinate give me orders... Just you watch as I complete this mission in flying colors...)</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>C-MS?</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Alright! </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>I'm going!</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>I was going to come with you too, but there's something else I must attend to right now. </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[Commander] :color[#fff] <p>I'll spend some time with you when I'm back.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Humph, don't forget the shoulder massage... </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>... </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Gone again! </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Never mind. I'll see what the others want first.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Say, who's Z-62 again?</p>
+
+:classes[fade-in !blank] :sprites[4type/3/] :remote[] :narrator[4 Shiki] :color[#fff] <p>It's over! It's all over. </p>
+
+:classes[fade-in !blank] :sprites[4type/3/] :remote[] :narrator[4 Shiki] :color[#fff] <p>Oh dearie... Our manuscript...</p>
+
+:classes[!fade-in] :sprites[CBJMS/4/|4type/3/] :remote[] :narrator[C-MS] :color[#fff] <p>Hey, did you send the message?</p>
+
+:sprites[CBJMS/4/|4type/3/] :remote[] :narrator[4 Shiki] :color[#fff] <p>Help is here! </p>
+
+:sprites[CBJMS/4/|4type/3/] :remote[] :narrator[4 Shiki] :color[#fff] <p>C-MS! Let me explain the situation...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...4 Shiki spends ten minutes ranting non-stop.</p>
+
+:sprites[CBJMS/4/|4type/3/] :remote[] :narrator[C-MS] :color[#fff] <p>Your drafts all got soaked? That's a shame.</p>
+
+:sprites[CBJMS/4/|4type/3/] :remote[] :narrator[4 Shiki] :color[#fff] <p>What am I going to do now...?</p>
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>(Slowly draws her water gun) Yeah, I wonder.</p>
+
+:sprites[4type/3/] :remote[] :narrator[4 Shiki] :color[#fff] <p>What...what's wrong? Why art thou taking out thy gun? Did we do something wrong?</p>
+
+:sprites[CBJMS/4/|4type/3/] :remote[] :narrator[C-MS] :color[#fff] <p>You kept talking about your manga, which means...you haven't been searching for the mermaid, have you?</p>
+
+:sprites[CBJMS/4/|4type/3/] :remote[] :narrator[4 Shiki] :color[#fff] <p>Huh? Well...</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>You've gone astray, 4 Shiki. </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>...It is my duty to put you back on track.</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A gunshot. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>4 Shiki collapses in a puddle of water. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>C-MS squats down and smacks her softly on the face but gets no reaction.</p>
+
+:classes[blank] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>It actually scared this Doll so much she just passed out. </p>
+
+:classes[blank] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>This gunshot simulator MDR recommended is pretty good.</p>
+
+:classes[fade-in !blank] :sprites[Lewis/2/] :remote[] :narrator[Lewis] :color[#fff] <p>What do you think about this sunscreen?</p>
+
+:classes[!fade-in] :sprites[CBJMS/4/|Lewis/2/] :remote[] :narrator[C-MS] :color[#fff] <p>It works pretty well. </p>
+
+:classes[!fade-in] :sprites[CBJMS/4/|Lewis/2/] :remote[] :narrator[C-MS] :color[#fff] <p>But you asked me to come all this way to put sunscreen on you?</p>
+
+:sprites[CBJMS/4/|Lewis/2/] :remote[] :narrator[Lewis] :color[#fff] <p>Yeah, actually, I was going to ask the Commander. </p>
+
+:sprites[CBJMS/4/|Lewis/2/] :remote[] :narrator[Lewis] :color[#fff] <p>After all, there are so many spots I can't reach on my own.</p>
+
+:sprites[CBJMS/4/|Lewis/2/] :remote[] :narrator[C-MS] :color[#fff] <p>You want the Commander to do such things...? What about your mission?</p>
+
+:sprites[CBJMS/4/|Lewis/2/] :remote[] :narrator[Lewis] :color[#fff] <p>Physical appeal is a Doll's best advantage, you know? </p>
+
+:sprites[CBJMS/4/|Lewis/2/] :remote[] :narrator[Lewis] :color[#fff] <p>The mermaid can wait.</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[CBJMS/4/] :remote[] :narrator[] :color[#fff] <p>Bang, another gunshot. </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[] :color[#fff] <p>Lewis also collapses in a puddle of water. C-MS blows lightly at the muzzle of her water gun.</p>
+
+:classes[blank] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Even Lewis has fallen to depravity. </p>
+
+:classes[blank] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Now let me see, who's next?</p>
+
+:classes[fade-in !blank] :sprites[SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>QJY-88, hang in there! The Commander will be here soon!</p>
+
+:classes[!fade-in] :sprites[Type88/5/] :remote[] :narrator[QJY-88] :color[#fff] <p>Hmm...</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>The Commander isn't coming.</p>
+
+:sprites[SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>Wha—!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang, the gunshot...didn't happen. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Only a squirt of droplets hit Serdyukov in the face.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Huh? Is it out of battery?</p>
+
+:sprites[CBJMS/4/|SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>C-MS...you're the one that's been causing trouble, aren't you?</p>
+
+:sprites[CBJMS/4/|SPS/2/] :remote[] :narrator[C-MS] :color[#fff] <p>N-no, I just want to play...I mean, help you guys.</p>
+
+:sprites[CBJMS/4/|SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>Didn't you just say you wanted to play? </p>
+
+:sprites[CBJMS/4/|SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>Madam Sakamoto, get her!</p>
+
+:sprites[CBJMS/4/|SPS/2/] :remote[] :narrator[C-MS] :color[#fff] <p>Madam what? Who's that?</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Whoaaaaaaaa what's going on?! Ahhhhh!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A crow lunges at C-MS's face.</p>
+
+:sprites[SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>I can always count on my capable partner, Madam Sakamoto.</p>
+
+:sprites[CBJMS/4/|SPS/2/] :remote[] :narrator[C-MS] :color[#fff] <p>I'm sorry, okay? Please let me go?</p>
+
+:sprites[CBJMS/4/|SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>Nope, you're coming with me to apologize to everyone.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>... </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Humph, now's the time—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>C-MS throws out her unfinished popsicle, drawing Madam Sakamoto's attention away.</p>
+
+:sprites[SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>Hey!</p>
+
+:classes[blank] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Smell ya lateeer!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[4type/2/通讯框] :remote[4type/2] :narrator[4 Shiki] :color[#fff] <p><span style="color: #00CCFF">No sign of thee in the west.</span></p>
+
+:classes[!fade-in] :sprites[Lewis/2/通讯框] :remote[Lewis/2] :narrator[Lewis] :color[#fff] <p><span style="color: #00CCFF">No sign of her in the east either.</span></p>
+
+:classes[blank] :sprites[SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>She must be hiding from me. Just you wait... </p>
+
+:classes[blank] :sprites[SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>I'm going to catch you.</p>
+
+:background[] :classes[!night] /images/background/bg-beachnight.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In a small villa by the sea.</p>
+
+:classes[!fade-in] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Finally, a place to hide... </p>
+
+:classes[!fade-in] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>How did things turn out like this? </p>
+
+:classes[!fade-in] :sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>I just wanted to help them correct their disobedient ways, gee...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All of a sudden, C-MS hears a set of fast-approaching footsteps.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Who's there?!</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>It's me, C-MS.</p>
+
+:sprites[CBJMS/4/|Z62/2/] :remote[] :narrator[C-MS] :color[#fff] <p>You are...? </p>
+
+:sprites[CBJMS/4/|Z62/2/] :remote[] :narrator[C-MS] :color[#fff] <p>Never mind, whoever you are, just help me look outside and see if Serdyukov is gone.</p>
+
+:sprites[Z62/2/] :remote[] :narrator[] :color[#fff] <p>Z-62 sighs.</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>Fine... </p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>Give me the water gun.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Hmm? Why?</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>That's your "murder weapon", isn't it? </p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>I'm going to draw Serdyukov away with it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Z-62 pushes her glasses up her nose at the end of that sentence.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>I see, I see! </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Take it. But the gunshot simulator seems to be out of battery, so it's just a regular water gun now.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Z-62 takes the water gun. She considers what C-MS just said for a second, and her lips curl up into a faint smile.</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>In other words... No one would find out even if I shoot you with it, right?</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Yeah. </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>... </p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Huh?</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>Remember my name! I am Z-62! </p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>You keep calling me your subordinate, but what kind of good-for-nothing boss would leave their subordinate in the sea for an entire day?! </p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>Stupid C-MS!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Squirt, squirt, squirt. Z-62 keeps shooting at C-MS, each drizzle of water hitting her smack in between her eyes.</p>
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>H...help...!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>C-MS runs out from the villa and right into⁠—</p>
+
+:sprites[SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>Finally, gotcha.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[CBJMS/4/] :remote[] :narrator[C-MS] :color[#fff] <p>Eep...!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>C-MS cowers on the ground with her head buried in her arms.</p>
+
+:audio[] /audio/bgm/GF_Memorial.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>C-MS, you really shouldn't have done that. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>You could've simply helped everyone.</p>
+
+:classes[!fade-in] :sprites[CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>They all looked like they were playing around! And they all have such nice figures!</p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[Commander] :color[#fff] <p>Why, you...</p>
+
+:sprites[SPS/2/] :remote[] :narrator[Serdyukov] :color[#fff] <p>Commander, just leave her here to reflect on her own behavior.</p>
+
+:sprites[4type/2/|SPS/2/] :remote[] :narrator[4 Shiki] :color[#fff] <p>We agree with Serdyukov. </p>
+
+:sprites[4type/2/|SPS/2/] :remote[] :narrator[4 Shiki] :color[#fff] <p>Oh yes, Commander... There are only a few slices of watermelon left...so...</p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[Commander] :color[#fff] <p>Yeah, I'll go cut some more.</p>
+
+:sprites[4type/2/] :remote[] :narrator[4 Shiki] :color[#fff] <p>How shameful. We wouldn't have to trouble you if our hands were as nimble as a human's.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It's fine, I brought you all here to wind down and relax anyways. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Besides, you have your own mission.</p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[Commander] :color[#fff] <p>C-MS, think long and hard about what you have done. </p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[Commander] :color[#fff] <p>If you behave, I might give you some watermelon later.</p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>...Humph!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Once the Commander and the others have left, Z-62 sneaks over with two slices of watermelon.</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>C-MS...</p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>What now?</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>I have some watermelon here. Want a slice?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>C-MS mumbles a ‘yes' and takes it.</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>Are you angry, C-MS?</p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>Huh? Why would I be angry?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Z-62 smiles at her reply.</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>Well... </p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>I only did that because I want you to remember me... </p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>After all, as you said, I'm your subordinate.</p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>Pff. Pfft...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>C-MS spits out a few watermelon seeds by her feet.</p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>This watermelon has a lot of seeds. </p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>But it tastes pretty good. Thanks.</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>So... </p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>You don't mind at all...? I suppose I worry too much... </p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>Actually, I'm very happy to be on the same team as you today. </p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>Because...no one has ever given me so many orders... </p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>I'll go get you more watermelon.</p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>Hmm... What did you say? </p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>Hmm? She's gone already?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>C-MS, have you been reflecting on your behavior? I've brought you some watermelon. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Hmm? All these seeds on the ground... Did someone sneak you some?</p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>It's that girl. What's her name again...?</p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[Z62/2/|CBJMS/5/] :remote[] :narrator[Z-62] :color[#fff] <p>C-MS...what did you just say...?</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clang... The pearly white fruit platter and the crimson watermelon slide off Z-62's hands. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Everything falls onto the ground with a crash.</p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>...W-what is it? Did I say something wrong?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A sudden breeze blows past, rustling the leaves in the trees.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I was going to tell you to treasure this day... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>But it looks like I don't need to.</p>
+
+:sprites[CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>Hey, w-why are you taking out your gun?!</p>
+
+:sprites[Z62/2/|CBJMS/5/] :remote[] :narrator[Z-62] :color[#fff] <p>My name is Z-62... My name is Z-62... My name is Z-62...</p>
+
+:sprites[Z62/2/|CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>Commander, save me! She's making a scary face!</p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>Listen well – I am Z! Sixty! Two! </p>
+
+:sprites[Z62/2/] :remote[] :narrator[Z-62] :color[#fff] <p>Can you still not remember my name?!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[CBJMS/5/] :remote[] :narrator[C-MS] :color[#fff] <p>My bad, my bad...!</p>
+
+:audio[] /audio/bgm/GF_Daily02_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the clear moonlight, the sound of C-MS and Z-62's bickering fills the entire beach. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander gazes upon this precious scene...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I just hope they can always be happy like this, although such peaceful days...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander silently makes a promise... </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even though it is uncertain when they will get to experience this summertime bliss again... </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>If they will ever get to experience it again at all.</p>

@@ -1,0 +1,774 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Rhino\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/rhino/pic_Rhino.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SP9\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sp9/pic_SP9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"QBZ191\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/qbz191/pic_QBZ191.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/qbz191/QBZ191_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nemhran\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-nemhran/NPC-Nemhran_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9Mod\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ump9mod/pic_UMP9Mod_dislike.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ump9mod/pic_UMP9Mod_angry.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1BOSS\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Beak\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/beak/Beak.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16_Nyto\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/rpk16_nyto/pic_RPK16_Nyto_LL.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/2022winter_redareab.png\", \"/audio/se/AVG_The_Division_Machine_Gun_Tower_Shooting.m4a\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_EV6_SF_pt3.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_bridge.png\", \"/images/background/19winter_lab.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Bullte_Ricochet.m4a\", \"/audio/bgm/GF_EV5_Boss.m4a\", \"/audio/se/AVG_Gatling_gun.m4a\", \"/audio/se/AVG_bigglassbreak.m4a\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/bgm/GF_EV6_SF_pt2.m4a\", \"/audio/se/Explode.m4a\", \"/images/background/2022winter_tower_inside_w.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bridge.png
+
+:audio[] /audio/bgm/GF_EV5_Boss.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bangbangbang!!!</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh!</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Target is airborne again! </p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>What the hell?! </p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>She can fly?!</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>No. 9, suppressive fire!</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Flapping her long wings, Nemhran leaps effortlessly up into the air. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her movements are so agile the three Dolls all struggle to take aim.</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Countless speckles of what looks like starlight waft through the air with each flutter of her wings.</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[Rhino/0/shake] :remote[] :narrator[Rhino] :color[#fff] <p>Ugh... Argh!!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rhino suddenly lets out a cry in pain and cradles her head, halting her attack.</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>No. 2?!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>...A cyber attack. No. 9, maintain suppressive fire. </p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>1 and 2, keep your distance!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mona raises her weapon and directs a barrage at Nemhran, who is gliding through the air. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The micro-electronic disruptors she ejects keep assaulting Mona's neural cloud, but she isn't as weak as she used to be.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!!</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!!!</p>
+
+:sprites[Rhino/0/shake] :remote[] :narrator[Rhino] :color[#fff] <p>Ugh!!</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>Crap! Correction—they are also explosives!</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>—!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There are no obstacles to give them any cover on the bridge. They are sitting ducks to the Nyto circling above them.</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rolling up to Rhino, Mona throws a smoke grenade and shields Rhino with her own body.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Sorry... Mona. </p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>I'm slowing the team down.</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>It's not your fault, so calm down. </p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Focus on fighting her interference... You can do it.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 9 tosses her only spare amplifier to Rhino.</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>Take this signal amplifier! It will stabilize your own signal and negate the enemy's interference.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Thank you for lending me your bunny ear, No. 9...</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>...</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>Watch out! she's swooping in!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bangbangbang!!! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 9 raises her weapon without hesitation.</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Wait, No. 9! </p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Don't waste your ammo! That's a decoy!</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just before she pulls the trigger, Nemhran's figure flickers, then vanishes into thin air.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>What the heck is that...?!</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[No. 9] :color[#fff] <p>...Optical camouflage.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 9 mutters in disbelief.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Here she comes again! Dodge!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nemhran re-emerges once more in the air.</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Countless small feathers with a metallic glint come raining down again with every nonchalant beat of her wings.</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Tsk!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>What is it this time? EM interference? Electrocution? Explosion?</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mona bites her lip and lifts her weapon with her back against Rhino.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bangbangbang!!</p>
+
+:sprites[QBZ191/2/] :remote[] :narrator[No. 9] :color[#fff] <p>Mona, we could use some help here!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No. 9 grits her teeth and tries to take aim, but she simply cannot keep up with the figure flitting through the air.</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Don't rush!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Watching the Nyto soaring back and forth, Mona's heart sinks. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Not only can she fly, she can also become invisible for short periods of time through optical camouflage. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>These micro-electronic components she's ejecting are multifunctional. From what they have seen so far, they can be used as jammers, tasers, and explosives.</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Mona, we can't break through!</p>
+
+:sprites[QBZ191/2/] :remote[] :narrator[No. 9] :color[#fff] <p>We're roast ducks being cooked on a spit right now!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mona's neural cloud is racing. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Our attacks seem completely ineffective against her. Throughout the fight, they've been toyed with one-sidedly. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But... why?</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's been five whole minutes, but why has she still not killed them? </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Maybe... it's not that she doesn't want to, but because she can't?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>...Nitrogen to Umbrella! Nitrogen to Umbrella!</p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Umbrella copies!</span></p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>We are being pinned down by the unknown high-ranking Nyto mentioned in the intel. </p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>We are completely at her mercy... but we haven't taken any fatal damage yet. </p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>My guess is... she may not be capable of making lethal attacks.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The explosion on the ground is clearly discernible even from great heights.</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>...Maybe we should link up with Ferrum? </p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>If we work together, we may be able to last longer.</p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Hold on...!</span> </p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">According to the information you sent... Nemhran mostly plays the role of support and interference.</span> </p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">You could probably take her on when she's alone, but once she pairs up with Narciss... I dare not imagine how you'd fare against the two of them.</span></p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>...!</p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">It actually works to our advantage that they're separated.</span> </p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">We only lasted this long because we've been keeping them busy.</span> </p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Don't give away this advantage... If a Nyto capable of both physical and EW attacks work together with Narciss...</span> </p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">We won't stand a chance even with two more companies.</span></p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>...You're right. </p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>We would be wiped out in one fell swoop.</p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Which is why... you must do the opposite, Nitrogen.</span> </p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">You must keep her at the bridge at all costs.</span></p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>I understand...</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[Nemhran] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mona looks up and meets Nemhran's contemptuous gaze.</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>...Slow her down.</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Small feathers fall like heavy snow and explode all around the Dolls.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[QBZ191/2/] :remote[] :narrator[No. 9] :color[#fff] <p><span style="font-size: 1.0em">Now we're roast ducks being garnished with caramelized sugar!</span></p>
+
+:sprites[Rhino/0/] :remote[] :narrator[Rhino] :color[#fff] <p>Are we really leaving the search completely to Umbrella?</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>This is the only thing we can do right now.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mona raises her weapon and steels herself.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Mona] :color[#fff] <p>Have faith in RO.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Operation Aeneas. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 1 - 100% complete. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 2 - 100% complete. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 3 - 40% complete. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 4 - 20% complete. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 5 - Plan C in progress.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_redareab.png
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the outpost near Avernus.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[System] :color[#fff] <p>Team Nitrogen - Offline.</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">We've lost Team Nitrogen's signals.</span></p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...I'm trying to boost the comms. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>They're currently in an area with particularly strong interference.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[UMP9Mod/2/position] :remote[] :narrator[UMP9] :color[#fff] <p>45...</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Hush, 9. You need rest.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under the constant hum of the apparatus, the feeble UMP9 straightens up with great difficulty. Next to her, UMP45 is anxiously trying to stabilize the conference room's network.</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hummmmm...</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Are you kidding me... We spent so much on this set of equipment. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Can't it take a little strain?</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hummmmmmmmm...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As if in protest of UMP45's complaint, the electrical hum gradually grows louder.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her fingers freeze when she suddenly realizes... it isn't because of a problem with the signal reception that the equipment is making this noise.</p>
+
+:sprites[UMP9Mod/4/position] :remote[] :narrator[UMP9] :color[#fff] <p>...45!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP9 has also come to the same realization. She musters whatever strength she can. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That sound... is coming from outside.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">...45?</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Keeping herself carefully behind cover, UMP45 starts scanning for the source of the noise with her eyes.</p>
+
+:se[] /audio/se/AVG_Jet_Passby.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hummmmmm... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several aircraft fly past at low altitudes and are circling around the area just above them. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A number of trucks carrying Paradeus forces are also slowly approaching from the distance.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...We've been discovered, Umbrella.</p>
+
+:sprites[UMP45Mod/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">What?!</span></p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>How much longer do you need?</p>
+
+:sprites[UMP45Mod/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">...Not too long, Unicorn.</span> </p>
+
+:sprites[UMP45Mod/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Our support will be here soon. She will take the Western Tower while we search the Eastern Tower.</span> </p>
+
+:sprites[UMP45Mod/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">This will be over very soon.</span></p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Good grief...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 knows exactly what RO635 means. She looks up at UMP9 in front of her... She has already picked up her weapon.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>I will do my best to buy you more time, RO. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>That said... Even if we give it our all, and by "all," I mean our lives, I doubt we can keep them busy for too long. Do you understand that?</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">...Understood.</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Targets detected. </p>
+
+:classes[fade-in !blank] :sprites[NytoWhite/0/position] :remote[] :narrator[White Nyto] :color[#fff] <p>Intruders identified⁠—UMP45, UMP9.</p>
+
+:classes[!fade-in] :sprites[UMP9Mod/4/position,shake] :remote[] :narrator[UMP9] :color[#fff] <p>45!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...Tsk!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rumble...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">...We'll search the Eastern Tower. The Western Tower is yours.</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>...Understood.</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">There's a high-ranking Nyto that we haven't been able to capture over there...</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>...Bramedb.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 mutters with a sneer.</p>
+
+:sprites[M16A1BOSS/3/] :remote[] :narrator[M16A1] :color[#fff] <p>I never thought I'd ever run into someone with the nerve to screw with me via electronic warfare.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">You're our only hope... This is our last chance.</span> </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">Please... Ferrum, Unicorn, and Nitrogen won't last much longer.</span></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_inside_w.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A familiar figure suddenly joins M16 on the silent spiral staircase. M16 glances at her companion.</p>
+
+:classes[!fade-in] :sprites[Beak/0/] :remote[] :narrator[Beak] :color[#fff] <p>...What are you looking at me for? </p>
+
+:classes[!fade-in] :sprites[Beak/0/] :remote[] :narrator[Beak] :color[#fff] <p>This place is creeping me out... I'm covered in goosebumps.</p>
+
+:sprites[Beak/0/|M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>...Let's pick up the pace. </p>
+
+:sprites[Beak/0/|M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>The faster we finish the job, the sooner we'll be out of here.</p>
+
+:sprites[Beak/0/|M16A1BOSS/2/] :remote[] :narrator[Beak] :color[#fff] <p>Don't you have anything useful to say?</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>Let me think... Alright. </p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>Since we're short on time, we should split up. </p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>I want you to check out these areas.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Without pausing to let Beak speak, M16 pulls out a map and marks out certain areas for her.</p>
+
+:sprites[Beak/0/] :remote[] :narrator[Beak] :color[#fff] <p>...Don't tell me you're worried I'd fall under her control.</p>
+
+:sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>I mean, it would be a problem if I had to take on two instead of one.</p>
+
+:sprites[Beak/0/] :remote[] :narrator[Beak] :color[#fff] <p>Tsk... You're always so full of yourself.</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a smirk, M16 leaves a very disgruntled Beak behind. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But even though Beak clicks her tongue in annoyance, she still stays behind obediently and watches as M16 takes off.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Like a black specter, M16's figure is gradually swallowed by the shadow as she strolls into the tower.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Card_Reader.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Task Force Aeneas registration complete - Black Box.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_inside_w.png
+
+:audio[] /audio/bgm/GF_22W_BGM_3.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the entrance of the Western Tower, Avernus.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With another loud gunshot, another black Nyto hits the metal floor.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clang.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>An empty shell bounces off the ground, and a boot steps on the Nyto's corpse as the Doll flits up the spiral staircase. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is in a hurry, as evident in her quick pace.</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_ElecSpace.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep, beep! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The moment M16 rounds the corner, the unnerving alarm goes off.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Soon, all the alarms in the entire Western Tower start blaring... The cacophony is headache-inducing.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!!!!</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>I hate this accompaniment.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She destroys all the alarms, along with the lights in the corridor. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Only the lab in the very center remains illuminated.</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzzt... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That one light flickers as if in mockery. Then comes a torrent of electronic interference.</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 stands rooted to the spot in silence. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the corridor where all is still, an invisible battle has begun.</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzt...</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>...Tsk.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her opponent is an expert in electronic warfare. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After crossing swords briefly, M16 is even more certain of that. Still, when initiating an attack from that kind of distance, if she can't gain a decisive upper hand, then the damage she does will only be negligible.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 raises her weapon and advances slowly. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Even she knows very little about Bramedb.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But no matter what, she cannot leave an EW specialist at large.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pzzt... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>According to the intel she has, Bramedb is highly skilled in electronic warfare, but she doesn't have much physical combat capability. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the very least, while she was fighting Statesec and the Commander, her performance wasn't anything extraordinary. Her previous encounter with Bramedb at the abandoned plant also leads her to the same conclusion.</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #A9A9A9">I find it hard to believe she would operate on her own...</span> </p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #A9A9A9">But the defenses I have come across so far are almost pathetic.</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She does not fear her enemy, but that doesn't mean she underestimates them. </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bramedb is no fool... If she isn't putting up much resistance, then she must be up to something.</p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Water_Drip.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Drip... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside the lab, the dripping of water seeping through the ceiling is clearly audible. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 is on high alert, watching out for Bramedb's attack, which could come anytime.</p>
+
+:classes[!fade-in] :sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #A9A9A9">How would you do this...</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is just contemplating the possibilities when she freezes in her tracks because of an unexpected sight.</p>
+
+:audio[] /audio/bgm/GF_EV6_SF_pt3.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She gazes at the open door at the end of the long corridor through the sight of her rifle.</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tap. The figure dressed in white is completely exposed. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She appears before M16 just like that, all alone, brazenly, and starts strolling up towards her.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The figure slowly walks to the entrance of the lab and puts herself on full display with the light shining from behind her.</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16's trigger finger twitches involuntarily.</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>Impossible... How could it be you?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dressed in a white gown, RPK-16 comes to a stop and studies M16 with a hint of a smile.</p>
+
+:sprites[RPK16_Nyto/0/position,gradientshow] :remote[] :narrator[RPK-16] :color[#fff] <p>Everything is possible. Never say never.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK-16 stands before M16. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She smiles casually as if meeting an old friend. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Here she is, armed with her machine gun, her long gauzy dress dragging on the floor. She is all by herself in the middle of the lab, with an experiment module filled with medical formulation bubbling behind her.</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>You mustn't go any further, M16. You should stay here.</p>
+
+:sprites[RPK16_Nyto/0/position|M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>You're not the one I'm looking for.</p>
+
+:sprites[RPK16_Nyto/0/position|M16A1BOSS/4/] :remote[] :narrator[RPK-16] :color[#fff] <p>But you're the one I've been waiting for.</p>
+
+:sprites[M16A1BOSS/3/] :remote[] :narrator[M16A1] :color[#fff] <p>Well, sorry.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!</p>
+
+:audio[] /audio/bgm/GF_EV6_SF_pt2.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 destroys the door with a grenade and kicks it down. Then with her weapon raised, she enters the lab.</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>They will only keep a single Griffin Doll. </p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>All the remaining ones will be executed. If you stay here, you can have the spot, you know?</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>That's not my plan. </p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>Also, don't act all familiar. We haven't even met before, have we?</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>We have... You're simply not aware of it. I have met you many times before.</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 eyes RPK-16 in silence. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...If Paradeus ever get their hands on M4, is this what they will do to her as well?</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>Oh?</p>
+
+:se[] /audio/se/AVG_Gatling_gun.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 pulls the trigger, and bullets spray forth, smashing the medical containers along with the large lab equipment.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK-16 vaults through the air gracefully and returns fire from behind the metal lab bench.</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>—!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16A1's performance in battle is certainly outstanding. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Although the specifications of her body are slightly inferior to the Dolls on Task Force DEFY, her wealth of combat experience more than makes up for it.</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>You've got some skills!</p>
+
+:se[] /audio/se/AVG_bigglassbreak.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The confined lab cannot withstand the fight. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Spilled chemicals volatilize and mix, producing a nauseating odor.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They are both on tight schedules. M16 can't afford to waste any more time on RPK-16. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But she cannot get to the door on the other side without going past her.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh!</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clack.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Upon assessing each other's situation, they spring into action simultaneously.</p>
+
+:se[] /audio/se/AVG_ElecSpace.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep!!</p>
+
+:se[] /audio/se/AVG_door_storehouse.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the warning klaxon blares, a heavy metal gate starts coming down, blocking entry to the staircase leading to the upper levels.</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>—!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The gate isn't closing particularly fast, but M16 won't be able to slip through before it shuts. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is tempted to leave RPK-16 behind and just run for it, but she can almost sense the ominous threat that once overcame an AA-02 Sinner piloted by the Soviets. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Leaving her back vulnerable to RPK-16 is far too dangerous.</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The metal gate is now completely down, and silence fills the small lab. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 looks coldly at RPK-16, who is all smiles. That's when she notices that RPK-16's body seems to be under some kind of restraint.</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>Don't waste my time...</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK-16] :color[#fff] <p>You won't want to go back, M16, I promise.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This will be their last conversation before the fight begins in earnest. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK-16's body is anchored to a spot on the ground via a long cable, and M16 is less than 15 meters away from her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She has an overwhelming advantage in either a gunfight or close-quarters combat.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She makes a choice but changes her mind very quickly.</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #A9A9A9">...Force field.</span></p>
+
+:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16's bullet is immobilized mid-air by an invisible barrier.</p>
+
+:se[] /audio/se/AVG_The_Division_Machine_Gun_Tower_Shooting.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meanwhile, RPK-16 lifts her machine gun and unleashes a barrage on M16.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Forced to evade the line of fire, M16 dives behind cover.</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #A9A9A9">...</span></p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Is this what it means to be on one's "home turf"? </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There are extended fortifications that RPK-16 can utilize freely. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just the force field that came out of nowhere alone is making the fight a lot harder. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...It's been a really long time since she last ran into such trouble.</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #A9A9A9">...CQC it is.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is confident that she can quickly subdue her opponent once she's closed the distance. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The question is, how does she do that?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Operation Aeneas. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 1 - 100% complete. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 2 - Part 1, unexpected development, situation unknown. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 3 - Part 6, unexpected development. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 4 - 40% complete. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Phase 5 - unexpected development.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

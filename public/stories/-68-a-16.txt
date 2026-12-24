@@ -1,0 +1,754 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Maid\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-maid/pic_NPC_Maid_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Erma\", \"sprites\": [{\"name\": \"28\", \"url\": \"/images/erma/pic_Erma_NPC_29.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"27\", \"url\": \"/images/erma/pic_Erma_NPC_28.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"26\", \"url\": \"/images/erma/pic_Erma_NPC_27.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"30\", \"url\": \"/images/erma/pic_Erma_NPC_31.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"31\", \"url\": \"/images/erma/pic_Erma_NPC_32.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"25\", \"url\": \"/images/erma/pic_Erma_NPC_26.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Stevens520\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_PP90\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc_pp90/pic_NPC_PP90_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc_pp90/pic_NPC_PP90_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc_pp90/pic_NPC_PP90_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/images/background/2022saros_seasurface_b.png\", \"/images/background/2022winter_williamroom.png\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/2023_springact_tower_battle.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_2.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_23SF_zonghe_3.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Camera_Focus.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/images/background/guncglake.png\", \"/images/background/单挑.png\", \"/audio/bgm/BGM_Hume_ImFutue_Main.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_4.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_fall_into_water.m4a\", \"/images/background/2022winter_chesskingteam.png\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/bgm/BGM_Hume_ImFutue_Full.m4a\", \"/audio/se/AVG_splash_water.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/images/background/2021white_safehouse.png\", \"/audio/se/AVG_bigglassbreak.m4a\", \"/audio/se/AVG_Bubble.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_Scene_Transfer.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/单挑.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Outside the Great Palace, the Summer Garden.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma dashes through the darkness, heedless of her surroundings, until she reaches the entrance of the Great Palace.</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_2.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She is searching for the door when she feels Natalie's hand on her shoulder.</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Lady 0, why the long face?</p>
+
+:sprites[Erma/28/position|NPC-Maid/1/] :remote[] :narrator[Erma] :color[#fff] <p>I'm not Lady 0. </p>
+
+:sprites[Erma/28/position|NPC-Maid/1/] :remote[] :narrator[Erma] :color[#fff] <p>I'm Erma.</p>
+
+:sprites[Erma/28/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>As you wish, Lady Erma.</p>
+
+:sprites[Erma/27/position|NPC-Maid/1/] :remote[] :narrator[Erma] :color[#fff] <p>I want to leave this place.</p>
+
+:sprites[Erma/27/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Lady Erma, once the Great Palace is activated, you cannot leave unless it shuts down on its own.</p>
+
+:sprites[Erma/28/position] :remote[] :narrator[Erma] :color[#fff] <p>I don't care. I'm leaving. Right now.</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Natalie smiles at Erma's tantrum and offers her some honey water and pastries.</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>You have a long journey ahead of you. Please fill your belly and rest up before you set off.</p>
+
+:sprites[Erma/26/position] :remote[] :narrator[Erma] :color[#fff] <p>...I'll take a few bites since you're being so understanding.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Natalie's smile is as perfect and kind as ever.</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Lady Erma, why have you come here?</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>... </p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p><span style="color: #00CCFF">For the Commander...</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tears well up in Erma's eyes. She puts down her glass of sweet honey water.</p>
+
+:sprites[Erma/28/position] :remote[] :narrator[Erma] :color[#fff] <p>I've been wandering on my own for a very long time, until I encountered my new companions and a purpose. </p>
+
+:sprites[Erma/28/position] :remote[] :narrator[Erma] :color[#fff] <p>But it just dawned on me that nobody actually cared much about me.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Natalie continues to smile.</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Then what do you want to do, Lady Erma?</p>
+
+:sprites[Erma/28/position] :remote[] :narrator[Erma] :color[#fff] <p>I wanted to... save the Commander and my companions. </p>
+
+:sprites[Erma/28/position] :remote[] :narrator[Erma] :color[#fff] <p>But now I just want to get out of here and return to my wandering. </p>
+
+:sprites[Erma/28/position] :remote[] :narrator[Erma] :color[#fff] <p>I've had enough of trying to please everyone. They can hate me all they want!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma's sobs contradict her bitter words.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Natalie produces a handkerchief and dabs it lightly on Erma's face.</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Lady Erma. </p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>It pains me to see you feeling so wretched. Why don't we play a prank together?</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>In fact, what do you think of destroying this world together?</p>
+
+:sprites[Erma/30/position] :remote[] :narrator[Erma] :color[#fff] <p>...Huh?</p>
+
+:sprites[Erma/30/position/1/] :remote[] :narrator[Natalie] :color[#fff] <p>If the most important person is not around anymore, the world has no meaning, right? </p>
+
+:sprites[Erma/30/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Instead of bearing this unfathomable pain all alone, wouldn't it be much easier if it is shared equally by everyone? </p>
+
+:sprites[Erma/30/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Why don't we all disappear?</p>
+
+:sprites[Erma/30/position|NPC-Maid/1/] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Is that what you're thinking, Lady Erma?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma shakes her head uncomprehendingly.</p>
+
+:sprites[Erma/31/position] :remote[] :narrator[Erma] :color[#fff] <p>No, that hasn't crossed my mind at all.</p>
+
+:sprites[Erma/31/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Really? That's a shame. </p>
+
+:sprites[Erma/31/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>One of the earlier Lady Ermas had such thoughts.</p>
+
+:sprites[Erma/31/position|NPC-Maid/1/] :remote[] :narrator[Erma] :color[#fff] <p>... </p>
+
+:sprites[Erma/31/position|NPC-Maid/1/] :remote[] :narrator[Erma] :color[#fff] <p>Do you also want me to be her?</p>
+
+:sprites[Erma/31/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Who you are doesn't matter to me, Lady Erma.</p>
+
+:sprites[Erma/31/position] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>The Natalie in the present is just the Natalie at a certain point in time. </p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Human or Doll, we can only express how we are feeling at the present moment.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Natalie bends down and picks up her serving tray. In Erma's eyes, her figure leaves streaks of shadows behind her, like animation frames.</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>These memories and data are all so clear in your eyes. </p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>So whether you wish to save or destroy this place, you have my full support.</p>
+
+:sprites[Erma/30/position] :remote[] :narrator[Erma] :color[#fff] <p>... </p>
+
+:sprites[Erma/30/position] :remote[] :narrator[Erma] :color[#fff] <p>What about the original Natalie?</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>...Like Lady Erma, she has lost some very important memories. </p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>But while Lady Erma's amnesia is genuine, the original Natalie was just pretending—masquerading as an ordinary maid.</p>
+
+:sprites[Erma/30/position|NPC-Maid/1/] :remote[] :narrator[Erma] :color[#fff] <p>Do you remember then?</p>
+
+:sprites[Erma/30/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Of course I do, but none of that matters.</p>
+
+:sprites[Erma/30/position|NPC-Maid/1/] :remote[] :narrator[Erma] :color[#fff] <p>Why?</p>
+
+:sprites[Erma/30/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>If a person only has one painful experience in her life... </p>
+
+:sprites[Erma/30/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>She will never forget it. The pain will be etched forever in her heart.</p>
+
+:sprites[Erma/30/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>But if a person has lived through countless pain and suffering... </p>
+
+:sprites[Erma/30/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Then she will be more impervious to pain. She will lose the capacity to love as well as to hate. </p>
+
+:sprites[Erma/30/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>She will be numb to it all.</p>
+
+:sprites[Erma/30/position] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>So the ability to forget is not necessarily a bad thing, Lady Erma.</p>
+
+:sprites[Erma/31/position|NPC-Maid/1/] :remote[] :narrator[Erma] :color[#fff] <p>... </p>
+
+:sprites[Erma/31/position|NPC-Maid/1/] :remote[] :narrator[Erma] :color[#fff] <p>Who are you, really?</p>
+
+:sprites[Erma/31/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Would you like to take a guess?</p>
+
+:sprites[Erma/31/position|NPC-Maid/1/] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[Erma/31/position|NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>How about a hint, Lady Erma?</p>
+
+:sprites[Erma/27/position|NPC-Maid/1/] :remote[] :narrator[Erma] :color[#fff] <p>I've had too many people and things thrown in my face today. </p>
+
+:sprites[Erma/27/position|NPC-Maid/1/] :remote[] :narrator[Erma] :color[#fff] <p>I can't really process it all.</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Natalie] :color[#fff] <p>Then I'll just tell you...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[Reinette] :color[#fff] <p><span style="font-size: 1.0em">ERMAAAAA!!!</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tap-tap-tap...</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Reinette's footsteps come thundering from behind, then Erma feels herself getting dragged aside.</p>
+
+:audio[] /audio/bgm/BGM_Hume_ImFutue_Full.m4a
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>...I've figured out who Natalie is.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/30/position] :remote[] :narrator[Erma] :color[#fff] <p>...Why have you come after me?</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/30/position] :remote[] :narrator[Reinette] :color[#fff] <p>I brought you here, so I'm responsible for you.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>Well, I want to leave.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/27/position] :remote[] :narrator[Reinette] :color[#fff] <p>I know, I'm trying to get you out.</p>
+
+:sprites[NPC_Stevens520/1/position/27/position] :remote[] :narrator[Erma] :color[#fff] <p>It's all your fault!</p>
+
+:sprites[NPC_Stevens520/1/position/27/position] :remote[] :narrator[Reinette] :color[#fff] <p>...Yes, it's all my fault. </p>
+
+:sprites[NPC_Stevens520/1/position/27/position] :remote[] :narrator[Reinette] :color[#fff] <p>I didn't expect things to turn out like this.</p>
+
+:sprites[NPC_Stevens520/1/position/27/position] :remote[] :narrator[Erma] :color[#fff] <p>...I don't want to be with you. </p>
+
+:sprites[NPC_Stevens520/1/position/27/position] :remote[] :narrator[Erma] :color[#fff] <p>I want to go back to AR-18.</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>...I'm sorry.</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>Louder!</p>
+
+:se[] /audio/se/AVG_Scene_Transfer.m4a
+
+:sprites[NPC_Stevens520/1/position,scale] :remote[] :narrator[Reinette] :color[#fff] <p><span style="font-size: 1.0em">I'M SORRY.</span></p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>Humph.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Natalie stands quietly to the side, watching the two Dolls with a gentle smile—the very picture of an ordinary maid.</p>
+
+:sprites[Erma/25/position] :remote[] :narrator[Erma] :color[#fff] <p>You may now return to the subject.</p>
+
+:sprites[NPC_Stevens520/1/position/25/position] :remote[] :narrator[Reinette] :color[#fff] <p>I think I know who Natalie is. </p>
+
+:sprites[NPC_Stevens520/1/position/25/position] :remote[] :narrator[Reinette] :color[#fff] <p>The Doctor would only keep his own Dolls around him. </p>
+
+:sprites[NPC_Stevens520/1/position/25/position] :remote[] :narrator[Reinette] :color[#fff] <p>With one exception.</p>
+
+:sprites[NPC_Stevens520/1/position/30/position] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[NPC_Stevens520/1/position/30/position] :remote[] :narrator[Reinette] :color[#fff] <p>A human with whom he didn't know what to do. </p>
+
+:sprites[NPC_Stevens520/1/position/30/position] :remote[] :narrator[Reinette] :color[#fff] <p>A human that didn't serve him, rather, one that served us.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/30/position] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>Catherine. </p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>You are Catherine Ponzi.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Natalie's perfect smile does not falter.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But the name on her badge quietly morphs from "Natalie" to "Catherine Ponzi".</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>As expected of Lady 9.</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>Why... I'd understand if you'd just changed your hairstyle, but why put on a completely different persona?</p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Then let me change back to a face more familiar to you... </p>
+
+:sprites[NPC-Maid/1/] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>The best thing about being in the virtual Summer Garden is the ability to change your appearance with just a snap of your fingers, don't you think?</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The maid standing before them is replaced... by a younger, more vivacious woman. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A woman who was present in the anchor points they had visited earlier.</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_4.m4a
+
+:classes[!fade-in] :sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>You have both forgotten many things. </p>
+
+:classes[!fade-in] :sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>But I honestly don't see it as a bad thing.</p>
+
+:sprites[Erma/27/position|NPC_PP90/3/position] :remote[] :narrator[Erma] :color[#fff] <p>So what on earth happened here?</p>
+
+:sprites[Erma/27/position|NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>You can't always succeed on your first try, Lady Erma. </p>
+
+:sprites[Erma/27/position|NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Which is why Doctor Hume created more than one of you.</p>
+
+:sprites[Erma/25/position] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>We are already aware of the connection between Doctor Hume and the Fox Sisterhood, but why did you stay in the Summer Garden?</p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>That's a very long story.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Catherine walks over to a small table in the corner and pulls out two chairs for Erma and Reinette.</p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>After Maggie died, Doctor Hume followed her instructions and found me, who was utterly lost without Maggie. </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>He brought me with him to Moscow, where he worked for some secret organization. </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>I don't know what he was working on exactly. All I know is that the organization he was working for started falling apart, and he regained his freedom.</p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>It's miraculous how Doctor Hume never seemed to change no matter what terrible things had happened in the world.</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>Mother was close to immortal...</p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Yes, and he never stopped working on Project "Pilot Whale". </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>I once asked him what exactly was Project "Pilot Whale". </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>He told me it was the future of humankind—genuine "immortality".</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>Why do humans pursue immortality?</p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>As Dolls, you probably can't conceptualize what immortality means to humans. </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Everlasting life is a real miracle to us. </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>I was overjoyed back then.</p>
+
+:sprites[Erma/30/position] :remote[] :narrator[Erma] :color[#fff] <p>You also wanted this miracle?</p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Yes. </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>He promised me that Maggie would come back if his research was a success.</p>
+
+:sprites[Erma/25/position] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[Reinette] :color[#fff] <p>...</p>
+
+:sprites[NPC_PP90/4/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>But... he failed. </p>
+
+:sprites[NPC_PP90/4/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Again and again. Again and again. We'd lost count how many times. </p>
+
+:sprites[NPC_PP90/4/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Only after meeting genuinely gifted people did I realize he... just got lucky.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Catherine lets out a sigh of melancholy.</p>
+
+:sprites[NPC_PP90/4/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>He had unbelievable luck and talent that did not live up to such luck. </p>
+
+:sprites[NPC_PP90/4/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>So he shared all his research materials.</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/4/position] :remote[] :narrator[Reinette] :color[#fff] <p>"Human Intelligence Research"...</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Until someone else succeeded. That's when I finally found out what he'd been trying to achieve... </p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>He said he could die happy now that he knew it worked.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Reinette] :color[#fff] <p>You've only been talking about his research. What about us?</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>What about you?</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Reinette] :color[#fff] <p>We are his precious creations. Did he not have any plans for where we'd go?</p>
+
+:audio[] /audio/bgm/BGM_Hume_ImFutue_Main.m4a
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>...Did I not make myself clear? </p>
+
+:sprites[NPC_Stevens520/1/position/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>You think a man as absentminded as that would bother making arrangements that didn't concern him?</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>...</p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>He... didn't leave any inheritance for you to discover. </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>He never even thought about anything outside of Project "Pilot Whale". </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>He didn't care about the sisters in the Sisterhood or his friends. </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>He considered his life work completed the moment he set eyes on the "Spring", which was born out of "GRCh38".</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Reinette] :color[#fff] <p>...So?</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>So we got left behind. </p>
+
+:sprites[NPC_Stevens520/1/position/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>We didn't matter to him. </p>
+
+:sprites[NPC_Stevens520/1/position/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>He didn't spare us even a thought.</p>
+
+:sprites[NPC_Stevens520/1/position/3/position] :remote[] :narrator[Reinette] :color[#fff] <p>...He didn't want to resurrect himself?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/4/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>...The world is chaos. </p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/4/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Countless people toiled in search of an answer, only to realize that nobody actually cared about the answer. </p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/4/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Funny, isn't it?</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/4/position] :remote[] :narrator[Reinette] :color[#fff] <p>...What you mean is... he wasn't at all concerned about what he left behind. </p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/4/position] :remote[] :narrator[Reinette] :color[#fff] <p>They could just sit here where he left them, or someone could take them for all he cared. </p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/4/position] :remote[] :narrator[Reinette] :color[#fff] <p>In fact, not only did he not care about us, he didn't really care about himself either.</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Indeed. He cared for no one. </p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>That included himself.</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Reinette] :color[#fff] <p>... </p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Reinette] :color[#fff] <p>Then why did you bring us here?</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>...Me? </p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>I'm just living up to my name as a professional con artist.</p>
+
+:sprites[NPC_Stevens520/1/position|NPC_PP90/3/position] :remote[] :narrator[Reinette] :color[#fff] <p>...What do you mean?</p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Project "Horn of Hope" can come true.</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>Does something that can come true still count as a con?</p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>A truth that can be proven but can never be reached. </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Doesn't that make the perfect con?</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>I'll never understand how the human brain works.</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>Do you also want me to become one with that weirdo King?</p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Well, the two of you becoming one actually forms the key that would open the "Spring". </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Every time you lose your memory was just a data upload. </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>The data, all was saved right here in the Summer Garden, with "Her Majesty the King". </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>She doesn't have your freedom, but she bears all of your pain and suffering.</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>... </p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>This technology of splitting a being into two halves... rings a bell... </p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>Aliana... Amaris... </p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>Maggie said that the latest edition of Arthur Hume's "Human Intelligence Research" was sold to a woman. Who was she?</p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>She went by the name...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Scene_Transfer.m4a
+
+:sprites[NPC_PP90/0/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Laplace.</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_23SF_zonghe_3.m4a
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Reinette jumps to her feet and draws her weapon in a rage—</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While Catherine is evading the bullets, Reinette grabs Erma by the hand and dashes out of the room.</p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>Without the King's permission, nobody can leave the Great Palace while it's online! </p>
+
+:sprites[NPC_PP90/3/position] :remote[] :narrator[Catherine Ponzi] :color[#fff] <p>There's no escape in the Summer Garden.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>You are not trapping us in here!</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/31/position] :remote[] :narrator[Erma] :color[#fff] <p>Reinette, it's a dead end ahead.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/31/position] :remote[] :narrator[Reinette] :color[#fff] <p>I know! I'm trying to find another way!</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/31/position] :remote[] :narrator[Erma] :color[#fff] <p>Reinette, something's coming after us.</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>...I'll deal with them!</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Reinette shoves Erma forward and turns to open fire at their pursuers coming from behind.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang!</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She makes short work of the mechanical guards of the Summer Palace, but footsteps of more pursuers can already be heard from down the hallway.</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>This way.</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>Right.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2021white_safehouse.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Camera_Focus.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma turns off all the lights. They can hear the disordered footsteps coming from outside of this silent room.</p>
+
+:classes[!fade-in] :sprites[Erma/25/position] :remote[] :narrator[Erma] :color[#fff] <p>Where do we go now?</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/25/position] :remote[] :narrator[Reinette] :color[#fff] <p>...I don't know. </p>
+
+:sprites[NPC_Stevens520/1/position|Erma/25/position] :remote[] :narrator[Reinette] :color[#fff] <p>But we must get out of the Summer Garden. Otherwise...</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>They'll catch me and force me to become one with the King?</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/27/position] :remote[] :narrator[Reinette] :color[#fff] <p>... </p>
+
+:sprites[NPC_Stevens520/1/position|Erma/27/position] :remote[] :narrator[Reinette] :color[#fff] <p>I'm sorry. I dragged you into this. It's all my fault.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/30/position] :remote[] :narrator[Erma] :color[#fff] <p>No point in saying such things now.</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_2.m4a
+
+:sprites[NPC_Stevens520/1/position|Erma/30/position] :remote[] :narrator[Reinette] :color[#fff] <p>I will get you out of here, I promise.</p>
+
+:sprites[Erma/25/position] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma says nothing.</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>You're angry with me; I totally understand. You can do whatever you want with me once we escape this place.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/25/position] :remote[] :narrator[Erma] :color[#fff] <p>I've made up my mind.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/25/position] :remote[] :narrator[Reinette] :color[#fff] <p>What?</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/25/position] :remote[] :narrator[Erma] :color[#fff] <p>There's something I want to do.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/25/position] :remote[] :narrator[Reinette] :color[#fff] <p>What... do you want to do?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>I want to put an end to all of this. The Summer Garden, this Spring thingamajig, this me, that me, this you, that you. </p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>All these freaking plans, immortality, everything can go to hell! </p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>I want my own life back! I want to live a life that's entirely my own!</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>...</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>I'm the highest administrator here anyway. I have the authority to make that decision.</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Reinette lets out a low chuckle.</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[Reinette] :color[#fff] <p>You're right, you can make any decision you want.</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crack...</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:se[] /audio/se/AVG_bigglassbreak.m4a
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The key in Erma's hand shatters in a million pieces, and the room dissolves into nothingness.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_chesskingteam.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>They're catching up.</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>Yeah.</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Using her remaining keys, Erma opens up new spaces and takes off with Reinette.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_williamroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crack. Crack. Crack... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The keys shatter one after another as spaces also disintegrate. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma and Reinette keep defeating and shaking off their pursuers and escaping into new spaces. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Until...</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>This is the last key.</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>Right.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A name is etched on the key—"Arthur Hume".</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma grips the key lightly and focuses her thoughts...</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crack. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>One final crack resounds through the virtual world.</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/guncglake.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>...</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/2023_springact_tower_battle.m4a
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>We're still in the Summer Garden.</p>
+
+:sprites[Erma/31/position] :remote[] :narrator[Erma] :color[#fff] <p>Why aren't we out yet? I've already destroyed all the anchor points.</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>Yeah, there's nowhere for us to run.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the barren wasteland that used to be a garden, two dried-up fountains stand before them. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>One bears a nameplate with "Nadia" engraved on it, while the other reads "Lunasia".</p>
+
+:classes[!fade-in] :sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>Where do these two fountains lead?</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>I don't know.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma brushes the nameplates gently with her fingers. The fountain labeled "Nadia" starts flowing again, but the one labeled "Lunasia" remains lifeless.</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>I can activate the Nadia fountain.</p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[Reinette] :color[#fff] <p>I don't recommend barging into these fountains that Doctor Hume put here. </p>
+
+:sprites[NPC_Stevens520/0/position] :remote[] :narrator[Reinette] :color[#fff] <p>They must hold unspeakable secrets to be so carefully hidden.</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This space has been discovered.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Countless pursuers have amassed at the entrance.</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>Let's go! There's too many of them!</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>No.</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/27/position] :remote[] :narrator[Reinette] :color[#fff] <p><span style="font-size: 1.0em">Erma!</span></p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>We've got not other choice. Get in. </p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>If we can go through, we'll be able to come back!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma grabs Reinette's hand and the two Dolls plunge into the fountain named "Nadia".</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_fall_into_water.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2022saros_seasurface_b.png
+
+:classes[fade-in night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls keep sinking in the cold, blue water.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_seasurface_b.png
+
+:se[] /audio/se/AVG_Bubble.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC_Stevens520/0/position] :remote[] :narrator[Reinette] :color[#fff] <p>Where are we?</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_2.m4a
+
+:sprites[Erma/30/position] :remote[] :narrator[Erma] :color[#fff] <p>...This feels kinda familiar.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The water below their feet rolls and riles into a maelstrom, the center of which looks like the bloody maw of a gigantic beast. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It drags all the water towards it. The Dolls sink like heavy rocks.</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>The whirlpool is sucking us in! </p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[Reinette] :color[#fff] <p>We need to swim back to the surface!</p>
+
+:sprites[Erma/27/position] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The powerful currents are determined to pull them towards the center of the vortex. No matter how desperately Reinette and Erma try to swim upward, they cannot break free from the undertow.</p>
+
+:se[] /audio/se/AVG_Bubble.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma looks up, but finds no blue sky above. Instead, her vision is filled with a blinding light. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Like layers upon layers of overlapping crystals, this frigid cage of ice looms above their heads.</p>
+
+:sprites[Erma/30/position] :remote[] :narrator[Erma] :color[#fff] <p>I know what this place is...</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/30/position] :remote[] :narrator[Reinette] :color[#fff] <p>What?</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/30/position] :remote[] :narrator[Erma] :color[#fff] <p>...This is the Lake of Cognition in Avernus. </p>
+
+:sprites[NPC_Stevens520/1/position|Erma/30/position] :remote[] :narrator[Erma] :color[#fff] <p>According to Aliana's final message... </p>
+
+:sprites[NPC_Stevens520/1/position|Erma/30/position] :remote[] :narrator[Erma] :color[#fff] <p>This is where the memories, emotions, and personality constructs of all the people who got turned into Nytos are stored...</p>
+
+:sprites[NPC_Stevens520/1/position|Erma/30/position] :remote[] :narrator[Reinette] :color[#fff] <p>...</p>
+
+:sprites[Erma/31/position] :remote[] :narrator[Erma] :color[#fff] <p>Why... why is this place connected to the bottom of the Summer Garden?!</p>
+
+:se[] /audio/se/AVG_splash_water.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As Erma mutters in dismay, the large whirlpool clutches onto their ankles.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -1,0 +1,138 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"XM8\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/xm8/pic_XM8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G36\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/g36/pic_G36.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PSG1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/psg1/pic_PSG1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-kalin/版娘-2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-kalin/版娘-6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-kalin/版娘-1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/bg-contaminatedzone.png\", \"/images/background/bg-sanatorium.png\", \"/audio/se/Gunfight.m4a\", \"/images/background/作战室avg.png\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/audio/se/Gunkill.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-contaminatedzone.png
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>By a run-down building in the contamination zone.</p>
+
+:classes[!fade-in] :sprites[XM8/0/] :remote[] :narrator[XM8] :color[#fff] <p>Gr G36, do you copy?! I can't hold off much longer here! What should I do?!</p>
+
+:sprites[XM8/0/|G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>Enemy fire is too heavy... Let's retreat for now!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Warning! Enemy long-ranged assault units moving into position! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>ETA 12 seconds...</p>
+
+:sprites[PSG1/0/|G36/0/] :remote[] :narrator[Gr PSG-1] :color[#fff] <p>Hold on! I can get a clear shot in a sec!</p>
+
+:sprites[PSG1/0/|G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>I repeat, Gr PSG-1! Retreat now!</p>
+
+:sprites[G36/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[XM8/0/|G36/0/] :remote[] :narrator[XM8] :color[#fff] <p>Gr PSG-1 is playing deaf! </p>
+
+:sprites[XM8/0/|G36/0/] :remote[] :narrator[XM8] :color[#fff] <p>Your words aren't taken seriously on the field, Gr G36!</p>
+
+:classes[blank] :sprites[XM8/0/|G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>...</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meanwhile. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...BANG!</p>
+
+:se[] /audio/se/Gunkill.m4a
+
+:classes[!fade-in] :sprites[PSG1/0/] :remote[] :narrator[Gr PSG-1] :color[#fff] <p>Headshot. Retreating now...</p>
+
+:sprites[PSG1/0/] :remote[] :narrator[???] :color[#fff] <p>Get down!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[PSG1/0/] :remote[] :narrator[Gr PSG-1] :color[#fff] <p>...?!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[fade-in] :sprites[XM8/0/通讯框] :remote[XM8/0] :narrator[XM8] :color[#fff] <p>Well...that's the story, Miss Kalina. </p>
+
+:classes[fade-in] :sprites[XM8/0/通讯框] :remote[XM8/0] :narrator[XM8] :color[#fff] <p>The others are mostly fine, but our squad leader... She's in a pretty bad state.</p>
+
+:classes[!fade-in] :sprites[XM8/0/|NPC-Kalin/2/] :remote[XM8/0] :narrator[Kalin] :color[#fff] <p>I see... Did the retreat go smoothly?</p>
+
+:sprites[XM8/0/|NPC-Kalin/2/] :remote[XM8/0] :narrator[XM8] :color[#fff] <p>Thanks to Gr PSG-1's shot, we didn't have to worry about being pursued by their ground units. </p>
+
+:sprites[XM8/0/|NPC-Kalin/2/] :remote[XM8/0] :narrator[XM8] :color[#fff] <p>See you around, Miss Kalina.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/bg-sanatorium.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Three hours later, at the Repair Bay.</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[!fade-in] :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalin] :color[#fff] <p>Things aren't looking good... In this weather, it'll take at least three days for the parts to arrive at the temporary base.</p>
+
+:sprites[NPC-Kalin/4/|G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>Miss Kalina...?</p>
+
+:sprites[NPC-Kalin/2/shake|G36/0/] :remote[] :narrator[Kalin] :color[#fff] <p>Ah, is your reactivation sequence complete?</p>
+
+:sprites[NPC-Kalin/2/|G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>Yes. Good morning.</p>
+
+:sprites[NPC-Kalin/4/|G36/0/] :remote[] :narrator[Kalin] :color[#fff] <p>Ahaha, morning...</p>
+
+:sprites[NPC-Kalin/4/|G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>Is something wrong? You seem rather troubled. </p>
+
+:sprites[NPC-Kalin/4/|G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>If there is anything I can do to help, please...</p>
+
+:sprites[NPC-Kalin/4/|G36/0/] :remote[] :narrator[Kalin] :color[#fff] <p>Thing is, Gr G36... You're gonna have to stay here at the base for the next two days.</p>
+
+:sprites[NPC-Kalin/4/|G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>Is that a tactical request?</p>
+
+:sprites[NPC-Kalin/4/|G36/0/] :remote[] :narrator[Kalin] :color[#fff] <p>You can say that. </p>
+
+:sprites[NPC-Kalin/4/|G36/0/] :remote[] :narrator[Kalin] :color[#fff] <p>You may be able to move your arms just fine, but your left arm can't take any stress for the time being.</p>
+
+:sprites[NPC-Kalin/4/|G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>...Not even holding my weapon?</p>
+
+:sprites[NPC-Kalin/6/|G36/0/] :remote[] :narrator[Kalin] :color[#fff] <p>That's right. The joints in your left arm are missing several screws. It's a miracle you can still move it. </p>
+
+:sprites[NPC-Kalin/6/|G36/0/] :remote[] :narrator[Kalin] :color[#fff] <p>The weather is terrible right now. You'll have to wait for the parts to get here in a few days before we can repair your arm or give you a new body...</p>
+
+:sprites[NPC-Kalin/6/|G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>Is that so...? My head also feels lighter.</p>
+
+:sprites[NPC-Kalin/6/|G36/0/] :remote[] :narrator[Kalin] :color[#fff] <p>Yeah... Your braid was shot off along with your arm. </p>
+
+:sprites[NPC-Kalin/6/|G36/0/] :remote[] :narrator[Kalin] :color[#fff] <p>You had to retreat on short notice so your teammates couldn't recover the damaged parts.</p>
+
+:sprites[NPC-Kalin/6/|G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>I understand... </p>
+
+:sprites[NPC-Kalin/6/|G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>I cannot be of much help out there, but at least I will not slow others down now...</p>
+
+:sprites[NPC-Kalin/6/|G36/0/] :remote[] :narrator[Kalin] :color[#fff] <p>...The Commander asked you to take it easy.</p>
+
+:sprites[NPC-Kalin/6/|G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>Understood... I will obey the order.</p>
+
+:sprites[NPC-Kalin/1/|G36/0/] :remote[] :narrator[Kalin] :color[#fff] <p>Then take a good rest. I'll be off.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[G36/0/] :remote[] :narrator[] :color[#fff] <p>See you, Miss Kalina. Please do not over-exert yourself either.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina closes the door behind her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gr G36 stares at her weapon leaning against her bed. She tries to pick it up slowly with her left arm. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The joints screech and groan with difficulty. The gun twitches, but remains where it is.</p>
+
+:classes[blank] :sprites[G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>The maximum weight capacity is at 3kg. Looks like I will be out of action for a while... </p>
+
+:classes[blank] :sprites[G36/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>Still, at least I can do something other than fighting...</p>

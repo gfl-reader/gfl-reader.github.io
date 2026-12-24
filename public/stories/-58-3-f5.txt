@@ -1,0 +1,590 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Narciss\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/narciss/Narciss(2).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/narciss/Narciss(3).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-11\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-11/BOSS-11.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-6\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-6/Destroyer.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-5\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-5/BOSS-6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BossJustice\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/bossjustice/BossJustice.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-4\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-4/Intruder.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-2\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-2/Excutioner.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-SCAR-L\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-scar-l/NPC-SCAR-L_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M26MASS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m26mass/pic_M26MASS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Contender\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/contender/pic_Contender.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M82A1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m82a1/pic_M82A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-SCR\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-scr/NPC-SCR_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-scr/NPC-SCR_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M60\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m60/pic_M60.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M249SAW\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m249saw/pic_M249SAW.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-grig\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-grig/NPC-grig.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bramedb\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-bramedb/NPC-Bramedb_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-bramedb/NPC-Bramedb_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Gunfire.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/images/background/2022winter_tower.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/2022winter_grey.png\", \"/audio/se/AVG_2022Saros_SCARL1.m4a\", \"/audio/bgm/GF_21summer_avg_Reunion.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_21summer_battle_3.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_2022Saros_SCARL3.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/2022winter_base.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/GF_21summer_avg_SecretAgent.m4a\", \"/audio/se/AVG_Walk.m4a\", \"/audio/se/AVG_Amb_Rain_0.m4a\", \"/audio/se/AVG_Bullte_Ricochet.m4a\", \"/images/background/rednet.png\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/images/background/2022winter_tower_inside_w.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_base.png
+
+:se[] /audio/se/AVG_Amb_Rain_0.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On the platform outside the Western Tower, Avernus.</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sound of gunfire recedes, revealing the devastated battlefield littered with corpses.</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh... Swish... Narciss is missing both her legs, but she still tries in vain to fire off her floating blades... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even though she's running on empty.</p>
+
+:sprites[Narciss/2/shake,speaker] :remote[] :narrator[] :color[#fff] <p>I'll kill you! I'll squish you like bugs! I'll crush you!</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dreamer plants a foot on her face, not bothering to hide the cruel smile on her face.</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>I'm the one who's crushing you underfoot like a bug, though.</p>
+
+:sprites[Narciss/2/speaker] :remote[] :narrator[] :color[#fff] <p>Kill you!!! Ugh... I'll kill you!</p>
+
+:sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>Shut up already! My ears are bleeding!</p>
+
+:sprites[Narciss/3/shake,speaker] :remote[] :narrator[] :color[#fff] <p>Ahhhhmmmffff—</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dreamer exerts a bit of force and shoves Narciss' face into the dirt. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Nyto is choking on the sheer terror of losing both her legs and her vision.</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>Just finish her off already.</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Fine. We still have other things to do... </p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>You do it, Destroyer.</p>
+
+:sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>Okay.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Destroyer takes aim at the trembling Narciss.</p>
+
+:sprites[Narciss/3/speaker] :remote[] :narrator[] :color[#fff] <p>No... Don't...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the very last moment of her life, her mind is blank. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There are no happy memories she can revisit, nobody special to her whose words she can recall, just an expanse of empty, black nothingness inside her mind. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her tears soak into the dirt...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I don't... want to die...</p>
+
+:sprites[/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Remember that feeling, because that's what you deserve as "trash".</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I'm not trash... I'm not...</p>
+
+:sprites[/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>Oh, and by the way, this one is for the two of them.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kaboom—</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_base.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_22W_BGM_3.m4a
+
+:classes[!fade-in] :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>Judge, we've found Architect and Gager.</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Alright. Team D's assembled too.</p>
+
+:sprites[BOSS-4/0/] :remote[] :narrator[Intruder] :color[#fff] <p>Most of the firebases in the Western Tower were deserted. Cleanup was surprisingly easy.</p>
+
+:sprites[BOSS-2/0/] :remote[] :narrator[Executioner] :color[#fff] <p>Kinda lame, if you ask me.</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>... </p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Don't forget our mission.</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Judge opens the channel to Muromets.</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>This is Fe56. Team D has finished clearing out all the firebases in the Western Tower. Team C will continue wiping out the remaining units on the platform. </p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>The wind on the platform is blowing due south, and Collapse particle density is highest at 7 o'clock, while the rain will help with camouflage. You should be able to approach the Eastern Tower following Plan B.</p>
+
+:sprites[NPC-SCAR-L/0/通讯框] :remote[NPC-SCAR-L/0] :narrator[Aliana] :color[#fff] <p><span style="color: #00CCFF">Daybreak copies. Moving out now.</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Eastern Tower Main Hall, Avernus.</p>
+
+:se[] /audio/se/AVG_Gunfire.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rumble... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The storm rages on outside. The sounds of the rain and gunfire mix together into a hasty beat.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[SCR] :color[#fff] <p>This is Team B. We've breached the north gate.</p>
+
+:sprites[/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Team A will proceed. Cover us, Team B.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The door is blown open.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Squad Daybreak surges in. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under their concentrated fire, several Nytos who didn't withdraw in time collapse by the corner.</p>
+
+:sprites[M26MASS/0/position] :remote[] :narrator[M26-MASS] :color[#fff] <p>Left flank clear.</p>
+
+:sprites[Contender/0/] :remote[] :narrator[Contender] :color[#fff] <p>Right flank clear.</p>
+
+:sprites[M82A1/0/] :remote[] :narrator[M82A1] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M82A1 peers at the corner of the eastern staircase quietly.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A Nyto suddenly collapses.</p>
+
+:sprites[M82A1/0/] :remote[] :narrator[M82A1] :color[#fff] <p>No ambushes, confirmed.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...Stay alert.</p>
+
+:se[] /audio/se/AVG_Walk.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After signaling to her team members to keep their eyes peeled, Aliana raises her gun and ventures further into the hall by herself.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Inside the silent hall, the only thing visible is the headless goddess statue pointing her sword at the sky, as though she were challenging fate.</p>
+
+:sprites[Contender/0/] :remote[] :narrator[Contender] :color[#fff] <p>Judging by the map, this seems to be their prayer hall.</p>
+
+:sprites[M26MASS/0/position] :remote[] :narrator[M26-MASS] :color[#fff] <p>Leader, should we keep going?</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Hang on. Let Team B go in first.</p>
+
+:sprites[NPC-SCR/0/] :remote[] :narrator[SCR] :color[#fff] <p>Roger.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Aliana signals the rest of the team to follow her, and Team B moves in under SCR's direction.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Team B, head to the second floor. </p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Cover them, M82A1.</p>
+
+:sprites[M82A1/0/] :remote[] :narrator[M82A1] :color[#fff] <p>Roger.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_inside_w.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Team B's caution increases as they go down the dark corridor. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M82A1 and Team A follow close behind them. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After reaching a new floor, SCR signals to the rest of the team to report in.</p>
+
+:sprites[M60/0/position] :remote[] :narrator[M60] :color[#fff] <p>No enemies sighted.</p>
+
+:sprites[M249SAW/0/] :remote[] :narrator[M249SAW] :color[#fff] <p>All clear.</p>
+
+:sprites[NPC-SCR/0/] :remote[] :narrator[SCR] :color[#fff] <p>Area clear. Proceed forward.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Team A, moving up.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh... Something shifts in the darkness, then a body hits the floor.</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_SecretAgent.m4a
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Aliana gestures again, indicating that the team should huddle up and watch their surroundings.</p>
+
+:sprites[NPC-SCR/0/] :remote[] :narrator[SCR] :color[#fff] <p>M60's signal vanished...</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>I know.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A melee weapon, wielded by an extremely fast and agile killer. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's Grig. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Having deduced the identity of the enemy, Aliana breaks away from the huddle and ventures into the darkness.</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh! As expected, the killer strikes again.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>M82A1.</p>
+
+:sprites[M82A1/0/] :remote[] :narrator[M82A1] :color[#fff] <p>Sniper ready.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! The bullet makes a beeline for the killer, leaving her no choice but to pull back and deflect it with her blade.</p>
+
+:se[] /audio/se/AVG_2022Saros_SCARL3.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! Aliana quickly takes advantage of this opening and fires on her.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The killer in white vanishes into the darkness again. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Aliana raises a hand, gesturing for everyone to stay put.</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shing! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A flash of light cuts through the darkness, scything down on Squad Daybreak. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a gesture from Aliana, they break apart with crisp fluidity while shooting back at Grig.</p>
+
+:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! Grig deflects all the bullets fired at her before returning to the darkness once again.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Go on the offensive. This isn't getting us anywhere.</p>
+
+:sprites[NPC-SCR/0/] :remote[] :narrator[SCR] :color[#fff] <p>Roger!</p>
+
+:sprites[M82A1/0/] :remote[] :narrator[M82A1] :color[#fff] <p>I'm picking up more than one enemy.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...</p>
+
+:sprites[NPC-SCR/0/] :remote[] :narrator[SCR] :color[#fff] <p>Leader, FF M249 SAW is gone...</p>
+
+:sprites[Contender/0/] :remote[] :narrator[Contender] :color[#fff] <p>What?! But she was just—</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Keep calm. </p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Check her position.</p>
+
+:sprites[M82A1/0/] :remote[] :narrator[M82A1] :color[#fff] <p>Her signal's gone offline.</p>
+
+:sprites[NPC-SCR/0/] :remote[] :narrator[SCR] :color[#fff] <p>...</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>It's Bramedb. </p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Check everyone's status once every three minutes. We keep moving.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Aliana sounds as composed as ever. Squad Daybreak follows her directions and advances further into the depths of the hall...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>...Looks like we have some tough opponents on our hands. </p>
+
+:classes[!fade-in] :sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>My attacks were ineffective against them.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig coldly wipes away the blood on herself.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>You can get lost if you're useless here.</p>
+
+:sprites[NPC-Bramedb/4/] :remote[] :narrator[Bramedb] :color[#fff] <p>Aw, don't get mad. I'll try something else on her.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>Shh... They're here!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig fades into the darkness again and vanishes in the blink of an eye. Bramedb pauses for a moment, then she leisurely follows.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_inside_w.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Level 4, Eastern Tower, Avernus.</p>
+
+:sprites[NPC-SCR/0/] :remote[] :narrator[SCR] :color[#fff] <p>Clear!</p>
+
+:sprites[Contender/0/] :remote[] :narrator[Contender] :color[#fff] <p>Clear!</p>
+
+:sprites[M26MASS/0/position] :remote[] :narrator[M26-MASS] :color[#fff] <p>No hostiles spotted!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Once everyone else is in position, Aliana slowly ascends the stairs while M82A1 covers her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her footsteps echo throughout the spiral staircase, triggering ripples of unease. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Once it is certain that the floors above and below are safe, Aliana briefly lowers her gun.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Clear.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>...Teehee.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The eerie giggle sends her back on alert immediately.</p>
+
+:audio[] /audio/bgm/m_avg_labyrinth.m4a
+
+:sprites[NPC-SCR/0/] :remote[] :narrator[SCR] :color[#fff] <p>...What's wrong, Leader?</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Aliana calmly gestures to her teammates to keep away and stay vigilant.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>You aren't like them.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>You have many, many hidden stories. Oh, all those sad stories.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>You remind me of a poem, actually... </p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>"In BC we were too young..." </p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>"In AD we were too old..."</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Aliana whirls around and finds an unfamiliar white-haired woman standing behind her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's Bramedb from the intel report.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/rednet.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>"And nobody saw..." </p>
+
+:classes[!fade-in] :sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>"That one truly beautiful smile..."</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>When did you pull me into Level II, Bramedb?</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>You noticed? </p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Still, there's no point in asking. After all, you'll be staying here.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...And what about yourself?</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>I'll be keeping you company, of course. Otherwise you'd be so lonely here by yourself.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>You took less time to hack in here than I expected.</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Now why don't you seem worried at all?</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Ten more seconds.</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Hm?</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Three... </p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Two... </p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>One...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/GF_21summer_battle_3.m4a
+
+:se[] /audio/se/AVG_2022Saros_SCARL3.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Heavy gunfire sweeps toward Bramedb's hiding place, forcing her to dive for cover. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the same time, Aliana's eyes snap open, and she joins in on the suppressive fire directed at Bramedb.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_inside_w.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>...You really are a troublesome Doll. </p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>I'm actually getting a little intrigued. </p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>I wonder how lovely you'll look when you start to panic.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Keep your distance from her, M26.</p>
+
+:sprites[M26MASS/0/position] :remote[] :narrator[M26-MASS] :color[#fff] <p>Roger.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M26-MASS turns and leaps down the stairs.</p>
+
+:se[] /audio/se/AVG_2022Saros_SCARL3.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She continues raking fire over the floor above.</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shing! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A blade flashes through the air again. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bramedb disappears in the blink of an eye.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_1.m4a
+
+:classes[!fade-in] :sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Oh dear, to think I messed up...</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig dumps the wounded Bramedb on the ground.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>Retreat. I'll take care of this place.</p>
+
+:sprites[NPC-grig/0/|NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Retreat? There's no way you can hold this place by yourself.</p>
+
+:sprites[NPC-grig/0/|NPC-Bramedb/3/] :remote[] :narrator[Grig] :color[#fff] <p>She asked us to delay them. I can do that.</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Gray must have sheltered you quite heavily if you're still this naïve.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig's face instantly darkens, like the sky just before a storm. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bramedb pretends she didn't notice and continues speaking.</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Come to think of it, Gray was just like this right before she went into that battle.</p>
+
+:sprites[NPC-grig/0/|NPC-Bramedb/3/] :remote[] :narrator[Grig] :color[#fff] <p>... </p>
+
+:sprites[NPC-grig/0/|NPC-Bramedb/3/] :remote[] :narrator[Grig] :color[#fff] <p>Gray... Back then, did she face two opponents like this by herself?</p>
+
+:sprites[NPC-grig/0/|NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Oh yes, and at first the battle was still fairly even. </p>
+
+:sprites[NPC-grig/0/|NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>But later on, her injuries started affecting her movements and slowing her down. </p>
+
+:sprites[NPC-grig/0/|NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Then they scented her weakness, like hyenas smelling blood...</p>
+
+:sprites[NPC-grig/0/|NPC-Bramedb/3/] :remote[] :narrator[Grig] :color[#fff] <p>Enough.</p>
+
+:sprites[NPC-grig/0/|NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Oh, I'm sorry. I forgot you're still grieving.</p>
+
+:sprites[NPC-grig/0/|NPC-Bramedb/3/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[NPC-grig/0/|NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>Oh yes, what were you saying again? Retreat?</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>Don't try to rile me up pointlessly. </p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>I'm leaving. Stay or follow, it's up to you.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig sheathes her sword and prepares to leave. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bramedb quickly blocks her path. Gazing at Grig's impassive face, she grits her teeth and sighs.</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>You leave me with no choice...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_grey.png
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Bramedb] :color[#fff] <p>Did you see that?</p>
+
+:sprites[/0/] :remote[] :narrator[Bramedb] :color[#fff] <p>Do you still remember how Gray fell? </p>
+
+:sprites[/0/] :remote[] :narrator[Bramedb] :color[#fff] <p>Falling from such a high place...</p>
+
+:sprites[/0/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Bramedb] :color[#fff] <p>She must have been so scared...</p>
+
+:sprites[/0/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Bramedb] :color[#fff] <p>Yet she still put up a brave front and kept comforting you... until the goddess' sword ran her through...</p>
+
+:sprites[/0/] :remote[] :narrator[Grig] :color[#fff] <p>I couldn't catch up to her... I'm trash, I couldn't save her...</p>
+
+:sprites[/0/] :remote[] :narrator[Bramedb] :color[#fff] <p>But that's alright, you can still avenge Gray. Your enemies are right here...</p>
+
+:sprites[/0/] :remote[] :narrator[Grig] :color[#fff] <p>...I'll kill them.</p>
+
+:sprites[/0/] :remote[] :narrator[Bramedb] :color[#fff] <p>Yes, kill them all. </p>
+
+:sprites[/0/] :remote[] :narrator[Bramedb] :color[#fff] <p>Give them a taste of Gray's suffering even if it costs you your life! Kill them all!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Grig feels as if she is sinking into the water. The sounds of the outside world gradually fade away. Phantasmal aquatic weeds coil around her, entangling her... choking her...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_inside_w.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[M82A1/0/] :remote[] :narrator[M82A1] :color[#fff] <p>The enemies have gone silent.</p>
+
+:sprites[NPC-SCR/0/] :remote[] :narrator[SCR] :color[#fff] <p>Did they retreat?</p>
+
+:se[] /audio/se/AVG_2022Saros_SCARL1.m4a
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Don't relax just yet. Keep moving forward.</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Reunion.m4a
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whum... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A blinding arc suddenly cuts through the air, startling everyone into taking several steps back.</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[Grig] :color[#fff] <p>...</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_2022Saros_SCARL3.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! A burst of bullets stitch their way through Grig's afterimages. None of them connect.</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Something's not right.</p>
+
+:sprites[NPC-SCR/4/] :remote[] :narrator[SCR] :color[#fff] <p>She... she's way faster than before!</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[Aliana] :color[#fff] <p>Change in mission objective—eliminate the enemy unit "Grig".</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

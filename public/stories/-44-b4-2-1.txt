@@ -1,0 +1,332 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"VP1915\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/vp1915/pic_VP1915.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Fedorov\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/fedorov/pic_Fedorov.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Derringer\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/derringer/pic_Derringer.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Kolibri\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/kolibri/pic_Kolibri.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Savage99\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/savage99/pic_Savage99.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump9mod/pic_UMP9Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ump9mod/pic_UMP9Mod_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/ump9mod/pic_UMP9Mod_sad.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G11Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/g11mod/pic_G11Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/m_avg_labyrinth.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/black.png\", \"/images/background/bg-sewer.png\", \"/images/background/19winter_lab.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/images/background/2021white_factoryold.png\", \"/images/background/2021white_factory_old.png\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/se/AVG_tele_connect.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_factoryold.png
+
+:audio[] /audio/bgm/GF_EV4_Map2.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several minutes ago, at the entrance.</p>
+
+:classes[!fade-in] :sprites[VP1915/0/] :remote[] :narrator[Perosa] :color[#fff] <p>Commander? Commander!</p>
+
+:sprites[Fedorov/0/] :remote[] :narrator[Fedorov] :color[#fff] <p>Still no luck?</p>
+
+:sprites[VP1915/0/] :remote[] :narrator[Perosa] :color[#fff] <p>Derringer?</p>
+
+:sprites[Derringer/0/] :remote[] :narrator[Derringer] :color[#fff] <p>Can't connect to them. It's like a different dimension in there; none of the signals we send can get inside.</p>
+
+:sprites[Kolibri/0/] :remote[] :narrator[Kolibri] :color[#fff] <p>Same with my electronic hummingbirds. I lose my connection once they go a certain distance past the entrance. </p>
+
+:sprites[Kolibri/0/] :remote[] :narrator[Kolibri] :color[#fff] <p>There's no way to scout down there!</p>
+
+:sprites[VP1915/0/] :remote[] :narrator[Perosa] :color[#fff] <p>...Something's wrong.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Perosa takes out another communicator.</p>
+
+:sprites[VP1915/0/] :remote[] :narrator[Perosa] :color[#fff] <p>Squad Griffin to 404. </p>
+
+:sprites[VP1915/0/] :remote[] :narrator[Perosa] :color[#fff] <p>Miss 45, do you copy?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[VP1915/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">We hear you, we hear you...</span> </p>
+
+:sprites[VP1915/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">We're trying to contact them too.</span> </p>
+
+:sprites[VP1915/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">It isn't just the Commander; we can't get through to the AR Team or Dandelion either.</span></p>
+
+:sprites[VP1915/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[Perosa] :color[#fff] <p>There must be some kind of super high output signal jammer inside the plant. </p>
+
+:sprites[VP1915/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[Perosa] :color[#fff] <p>This is a trap; the Commander and the others must be in some kind of trouble.</p>
+
+:sprites[Savage99/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[Savage] :color[#fff] <p>Should we mount a rescue? But how are we going to find them if we can't use comms?</p>
+
+:sprites[VP1915/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[Perosa] :color[#fff] <p>...I have a way. </p>
+
+:sprites[VP1915/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[Perosa] :color[#fff] <p>But we absolutely need to deal with that jammer.</p>
+
+:sprites[VP1915/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">Leave that to us.</span></p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">You take your people and meet up with the Commander.</span></p>
+
+:sprites[VP1915/0/] :remote[] :narrator[Perosa] :color[#fff] <p>...Alright, then we're leaving it to you.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The transmission cuts off.</p>
+
+:classes[blank] :sprites[VP1915/0/] :remote[] :narrator[Perosa] :color[#fff] <p>...Squad Griffin, let's go!</p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 terminates the call and raises her gun, then kicks open the duct cover in front of her.</p>
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Let's go, time to work.</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Why aren't we going in with Squad Griffin?</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>We've been given different tasks. </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Because we're good at different things.</p>
+
+:sprites[UMP9Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>So what are we going to do?</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>We're going to find a way to restore comms to the interior—that's the best support we can provide. </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>I'm sure that's also what the Commander wants us to sort out.</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Did the Commander anticipate a signal jam before they went in?</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Why would the Commander not think of it? </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>This is an underground base. If the Commander or I had to set up an ambush here, disabling comms would be the first step in any plan we devised. </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Why do you think the Commander have us lurking in the shadow? </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>In preparation for something like this, of course.</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>I understand. In that case, I have another question. </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Why not use the doors?</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>According to the map Dandelion shared with us, the ecology sector is below us. </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>The shortest route to the control room passes through it. </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>While there's no guarantee that the jamming gear is operated from the control room, heading for the control room sure beats buzzing around like a headless fly, right?</p>
+
+:sprites[UMP9Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Good thing these holes are big enough that we can clearly see what's going on down there!</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Stay alert. We don't know what monsters are waiting for us.</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>If you want to talk, then talk, don't hit your teammates on the head.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Gr G11, your case...</p>
+
+:sprites[G11Mod/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>It fits! Just barely, but it fits!</p>
+
+:classes[blank] :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...Eh, whatever. </p>
+
+:classes[blank] :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>I get a headache just looking at it.</p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Squad 404 passes through the ventilation duct.</p>
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[!fade-in] :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...This place stinks. </p>
+
+:classes[!fade-in] :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>It's worse than the submarine base. </p>
+
+:classes[!fade-in] :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Does Paradeus like playing with corpses so much?</p>
+
+:sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Just like a zombie game!</p>
+
+:sprites[G11Mod/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>Zombies?! Are there mutant zombies?!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Who knows? ♪</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Cut the crap, what's all this talk about zombies...? </p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>How could there possibly be ELIDs in a place like this?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Scrape... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sound of fingernails scratching a hard surface comes out of nowhere and interrupts 416.</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>No way...</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Shhhh...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>45 raises her gun and heads toward the electronic hatch.</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The hatch slowly opens, and Squad 404 has an unobstructed view of the entire ecology sector.</p>
+
+:background[] :classes[!night] /images/background/2021white_factory_old.png
+
+:classes[fade-in !blank] :sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>They're all...</p>
+
+:classes[!fade-in] :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/m_avg_labyrinth.m4a
+
+:sprites[G11Mod/0/shake] :remote[] :narrator[Gr G11] :color[#fff] <p>ZOMBIES!!!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Calm down. Right, someone, go plug her in.</p>
+
+:sprites[G11Mod/0/shake] :remote[] :narrator[Gr G11] :color[#fff] <p>Don't waste my precious battery on a place like this!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>What are these?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>... </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...They're successive generations of Paradeus' creations.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The ecology sector is filled with rows and rows of glass tanks. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The deformed girls floating in formalin look like they died not long ago.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...</p>
+
+:sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>45...</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Careful, 45.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>45 follows the scratching sound to a tank in the corner. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The girl in there is a monster that's half-human, half-machine. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A massive mechanical limb extends from her deformed spine... The fragile human spinal column clearly cannot bear the weight of the heavy cybernetic appendage. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The girl's eyes are glazed and unfocused. Powered by leftover electricity and driven by her human instincts, she scratches robotically at the glass.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...</p>
+
+:sprites[G11Mod/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>Is she still alive...?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>What difference does it make once you got turned into that?</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 takes aim at the girl.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After the explosion of fluid and sharp fragments, the girl is finally silent.</p>
+
+:classes[blank] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Sweet dreams, stranger.</p>
+
+:classes[fade-in !blank] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Now we can work in peace.</p>
+
+:classes[!fade-in] :sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>The things in this ecology sector...</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Looks like they're a series of failed specimens of Paradeus research. </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>They were simply kept here because they had value as representative examples.</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>... </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>These are just a part of them?</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Oh yes. Who knows how many generations they've been through already? </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Anna's case would have been an exception among exceptions. And while this is a bit unfair to her... </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>She is, in fact, easily the luckiest of the lot.</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Relax. Save that look of disgust. </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...This is just the beginning. </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Who knows what other monsters we'll encounter here?</p>
+
+:sprites[UMP9Mod/6/|HK416Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>I'm so going to overthink whenever I have to shoot Paradeus units from now on...</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Think of it as setting them free from this wretched existence. That should take the weight off your conscience. </p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>And that's precisely what we're doing. Of course, you could ask their opinions if you could return their brains to normal.</p>
+
+:sprites[UMP9Mod/6/|HK416Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Eeek... I think I'll pass.</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>I'm not picking up any signals nearby.</p>
+
+:sprites[UMP45Mod/0/|HK416Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>We'll be heading into a signal dead zone from here on in.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>It's a lot like that jamming system in Tallinn used by the Isomers.</p>
+
+:sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>I can't believe they're jamming in such a large radius...</p>
+
+:sprites[G11Mod/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>This feels like a good place for a nap.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gr G11 leans against one of those miniature devices which seem to be everywhere and sleepily rubs her eyes.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Could you sleep on your box instead? Why do you have to sleep on this?</p>
+
+:sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>Now that you mention it, what the hell are these devices for? </p>
+
+:sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>They're everywhere... And they don't look like emergency lights to me.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...Let's open them up and find out.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 puts down her gun and walks up to Gr G11, where she opens the casing of the small device. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thus exposed, the device reveals a dense network of circuitry.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...This is definitely not what you'd find in emergency lighting. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>I've never seen circuitry like this before.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Let me see.</p>
+
+:sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Huh... You're right, this IS new... </p>
+
+:sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>How does it work?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...Wait a minute.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 brings it up to her face and studies it closely.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Look at this part—doesn't it look like one of those Nyto inhibitors we saw in the sub base?</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>Wait a minute... Don't tell me...</p>
+
+:sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>So this is an enhanced version of that? </p>
+
+:sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Ah, I got it! This dev board over here...is an amplifier. </p>
+
+:sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>It's emitting a suppression signal!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>So did Paradeus scatter these things all over to jam our comms?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>No...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 narrows her eyes.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>They were never meant to jam our comms. Actually, I don't think they care at all whether we can use our comms. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>These things...were designed to muzzle "a specific person".</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP9's and 416's eyes widen in alarm as the realization sinks in.</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>You don't mean...</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Not being able to send or receive signals or running with comms offline is no big deal for us. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>At most, it would mildly affect our combat effectiveness and coordination. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>They wouldn't have invested all these resources just to do that. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>But there is someone...who becomes as useless as a brick if she can't connect to networks.</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>...Miss Dandelion?!</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[416] :color[#fff] <p>They're going after Dandelion!</p>
+
+:classes[blank] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>We need to move fast. </p>
+
+:classes[blank] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>If this net is meant to catch that little lady, then all our previous intel is unreliable. </p>
+
+:classes[blank] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>416, hook Gr G11 up. </p>
+
+:classes[blank] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...The ambush forces here are probably even more outrageous than you can imagine.</p>

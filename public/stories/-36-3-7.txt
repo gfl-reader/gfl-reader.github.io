@@ -1,0 +1,214 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Webley\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/webley/pic_Webley.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/webley/pic_Webley_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"INSAS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/insas/pic_INSAS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"06TypeSMG\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/06typesmg/pic_06TypeSMG.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"m82\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m82/pic_M82.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/rpk16/pic_RPK16.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15/pic_AK15.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Yegor\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-yegor/NPC-YegorArm4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Soldier\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-soldier/NPC-YegorArm3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4a1mod/pic_M4A1Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ro635/pic_RO635.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/MachineGunBurst.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/Explode.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/images/background/bg-wildbattle.png\", \"/audio/bgm/m_avg_tension.m4a\", \"/audio/bgm/BGM_Battle.m4a\", \"/audio/bgm/BGM_Sad.m4a\", \"/images/background/19winter_door_close.png\", \"/audio/se/AVG_amb_wilderness.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:audio[] /audio/bgm/BGM_Battle.m4a
+
+:se[] /audio/se/Battlefield.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The rear guard team has taken massive damage from the Military's heavy bombardments.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[!fade-in] :sprites[Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>Wounded Dolls, get to cover and repair yourselves on the spot! Other Dolls, provide cover fire! </p>
+
+:classes[!fade-in] :sprites[Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>INSAS, how are you?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[INSAS/0/通讯框|Webley/0/] :remote[INSAS/0] :narrator[INSAS] :color[#fff] <p><span style="color: #00CCFF">Hmph, mind yourself, don't...</span></p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[Webley/0/] :remote[] :narrator[] :color[#fff] <p>Boom—</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>INSAS?</p>
+
+:sprites[06TypeSMG/0/] :remote[] :narrator[] :color[#fff] <p>CF-05 shakes her head.</p>
+
+:sprites[06TypeSMG/0/|Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>... </p>
+
+:sprites[06TypeSMG/0/|Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>Keep firing! Don't stop moving!</p>
+
+:sprites[06TypeSMG/0/|Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>Valmet, why are you still here? </p>
+
+:sprites[06TypeSMG/0/|Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>Parts are falling off your body! Didn't I tell you to go repair yourself?!</p>
+
+:sprites[m82/0/|Webley/0/] :remote[] :narrator[M82] :color[#fff] <p>Save it, Leader. I know you're trying to trick me into resting so you can hold "slacking off in battle" over me as leverage in the future...</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[m82/0/|Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>...</p>
+
+:sprites[06TypeSMG/0/|Webley/0/] :remote[] :narrator[CF-05] :color[#fff] <p>Hi~ Does anyone still have ammo? I'm out!</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[06TypeSMG/0/|Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>Here's the last box... Take it!</p>
+
+:sprites[m82/0/|Webley/0/] :remote[] :narrator[M82] :color[#fff] <p>I'm out too...</p>
+
+:sprites[Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>That's it then...</p>
+
+:sprites[06TypeSMG/0/] :remote[] :narrator[CF-05] :color[#fff] <p>Don't give up so soon, girls! Since we gave the Commander our word, we have to fight to the very last moment!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/MachineGunBurst.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The battered rear guard team fires the last of their ammunition.</p>
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:sprites[Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>Everyone, gather round.</p>
+
+:sprites[m82/0/] :remote[] :narrator[M82] :color[#fff] <p>What is it, Leader?</p>
+
+:sprites[m82/0/|Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>Take this. They're explosives I secretly brought along. </p>
+
+:sprites[m82/0/|Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>You know how to use them, right?</p>
+
+:sprites[m82/0/|Webley/0/] :remote[] :narrator[M82] :color[#fff] <p>Of course.</p>
+
+:sprites[06TypeSMG/0/|Webley/0/] :remote[] :narrator[CF-05] :color[#fff] <p>We just need to stick the detonator in, right?</p>
+
+:sprites[06TypeSMG/0/|Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>Alright. Go hide in a crater and wait for the enemy to come. Any last words?</p>
+
+:sprites[m82/0/|Webley/0/] :remote[] :narrator[M82] :color[#fff] <p>What, you mean I can take a paid vacation now?</p>
+
+:sprites[06TypeSMG/0/|Webley/0/] :remote[] :narrator[CF-05] :color[#fff] <p>Got any rations? I want something spicy.</p>
+
+:sprites[06TypeSMG/0/|Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>I can't believe you're in the mood to joke around at a time like this. Looks like your tears are just a lie.</p>
+
+:sprites[06TypeSMG/0/] :remote[] :narrator[CF-05] :color[#fff] <p>Says you, even though your eyes are red.</p>
+
+:sprites[m82/0/] :remote[] :narrator[M82] :color[#fff] <p>Ha! Aren't you also trembling yourself, Leader?</p>
+
+:sprites[Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>Ahem, well, that aside, I think I'll steal the Commander's words. </p>
+
+:sprites[Webley/0/] :remote[] :narrator[Webley] :color[#fff] <p>It has been an honor to fight by your side.</p>
+
+:sprites[m82/0/] :remote[] :narrator[M82] :color[#fff] <p>As if that needed to be said.</p>
+
+:se[] /audio/se/AVG_amb_wilderness.m4a
+
+:sprites[06TypeSMG/0/] :remote[] :narrator[CF-05] :color[#fff] <p>Treat me to hotpot when we get back.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two of them run to a distant trench, and their enemies soon catch up with them.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They don't need to estimate the distance between themselves and the enemy, because right now...they're close enough to hear the footsteps of the enemy's mechanical feet.</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A pair of explosions follow shortly afterwards, and Webley sighs.</p>
+
+:classes[blank] :sprites[Webley/1/] :remote[] :narrator[Webley] :color[#fff] <p>Send him victorious, happy and glorious, long to reign over us, God save the King!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A third explosion rings out.</p>
+
+:background[] :classes[!night] /images/background/19winter_door_close.png
+
+:audio[] /audio/bgm/BGM_Sad.m4a
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the quarantine wall, at an observation point.</p>
+
+:classes[!fade-in] :sprites[RPK16/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>The rear guard force has been overrun.</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[RPK16/0/|AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>Shall we detonate?</p>
+
+:sprites[RPK16/0/|AK15/0/] :remote[] :narrator[RPK-16] :color[#fff] <p>All the Dolls are inside the base, Commander. Give the order.</p>
+
+:sprites[RPK16/0/|AK15/0/] :remote[] :narrator[Commander] :color[#fff] <p>Do it. Blow the damn thing to hell.</p>
+
+:sprites[AK15/0/] :remote[] :narrator[AK-15] :color[#fff] <p>Received.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The demolished base entrance is covered in layer upon layer of rubble. It has been completely destroyed.</p>
+
+:classes[fade-in !blank] :sprites[NPC-Yegor/4/] :remote[] :narrator[Yegor] :color[#fff] <p>Terra to Hematite. What is your progress? Over.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[NPC-Yegor/4/|NPC-Soldier/0/通讯框] :remote[NPC-Soldier/0] :narrator[Military Officer] :color[#fff] <p><span style="color: #00CCFF">Hematite copies. We've broken through their defense line. The Griffin remnants have destroyed the base entrance. We're searching for another entry point.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[NPC-Yegor/4/|NPC-Soldier/0/] :remote[NPC-Soldier/0] :narrator[Yegor] :color[#fff] <p>Humph. Futile death throes. </p>
+
+:sprites[NPC-Yegor/4/|NPC-Soldier/0/] :remote[NPC-Soldier/0] :narrator[Yegor] :color[#fff] <p>Terra to Quartz, sitrep.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Yegor/4/|NPC-Soldier/0/通讯框] :remote[NPC-Soldier/0] :narrator[Military Officer] :color[#fff] <p><span style="color: #00CCFF">We've destroyed the shore gun. The enemy can no longer carry out fire support.</span></p>
+
+:sprites[NPC-Yegor/4/|NPC-Soldier/0/通讯框] :remote[NPC-Soldier/0] :narrator[Military Officer] :color[#fff] <p><span style="color: #00CCFF">Requesting permission to halt the attack. We've taken excessive casualties. We'll enter the base through the breach in the quarantine wall once we send our wounded to the rear.</span></p>
+
+:sprites[NPC-Yegor/4/|NPC-Soldier/0/] :remote[NPC-Soldier/0] :narrator[Yegor] :color[#fff] <p>Permission denied! Enter the quarantine wall immediately! We must take control of the base as soon as possible!</p>
+
+:classes[blank] :sprites[NPC-Yegor/4/|NPC-Soldier/0/通讯框] :remote[NPC-Soldier/0] :narrator[Military Officer] :color[#fff] <p><span style="color: #00CCFF">...</span></p>
+
+:classes[blank] :sprites[NPC-Yegor/4/|NPC-Soldier/0/通讯框] :remote[NPC-Soldier/0] :narrator[Military Officer] :color[#fff] <p><span style="color: #00CCFF">Understood, we're moving out now.</span></p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the AR Team's end.</p>
+
+:audio[] /audio/bgm/m_avg_tension.m4a
+
+:classes[!fade-in] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>The enemy attack seems to have slowed. Let's hurry back to the base and meet up with the Commander.</p>
+
+:sprites[M4A1Mod/0/|AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>But their armored units are still on the perimeter. Even if we rendezvous with them, we might end up getting wiped out together.</p>
+
+:sprites[M4A1Mod/0/|RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>Still, we can't stay here and wait to be killed.</p>
+
+:sprites[M4A1Mod/0/|M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>That's right! Even if we're finished, we need to take a few of the bad guys down with us!</p>
+
+:sprites[M4A1Mod/0/|M4 SOPMOD IIMod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Dandelion, there are too many Military armored units for us to handle. We're on the way back to the base.</p>
+
+:sprites[M4A1Mod/0/|M4 SOPMOD IIMod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>How are things with the Commander?</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[M4A1Mod/0/|NytoIsomer/3/通讯框] :remote[NytoIsomer/3] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">Griffin has withdrawn to the interior of the base. They have blown up the southern entrance and the Military is unable to fire on them for the time being.</span></p>
+
+:sprites[M4A1Mod/0/|NytoIsomer/3/通讯框] :remote[NytoIsomer/3] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">However, your position is extremely dangerous. The Military's main forces are on their way to rendezvous with the armored units on your side.</span></p>
+
+:sprites[M4A1Mod/0/|NytoIsomer/3/] :remote[NytoIsomer/3] :narrator[M4A1] :color[#fff] <p>I see them already...</p>
+
+:sprites[M4A1Mod/0/|NytoIsomer/3/] :remote[NytoIsomer/3] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">You haven't been discovered yet. Avoid those Military units and come to the north entrance. I will meet you there.</span></p>
+
+:sprites[M4A1Mod/0/|NytoIsomer/3/] :remote[NytoIsomer/3] :narrator[M4A1] :color[#fff] <p>The Military will surely attack again once they link up. What can we do about that?</p>
+
+:sprites[M4A1Mod/0/|NytoIsomer/3/] :remote[NytoIsomer/3] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">If you trust me, I do have a suggestion.</span></p>
+
+:sprites[M4A1Mod/0/|NytoIsomer/3/] :remote[NytoIsomer/3] :narrator[M4A1] :color[#fff] <p>What do you suggest?</p>
+
+:sprites[M4A1Mod/0/|NytoIsomer/3/] :remote[NytoIsomer/3] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">First, you will have to reach my position. I have already marked a route for you. </span></p>
+
+:sprites[M4A1Mod/0/|NytoIsomer/3/] :remote[NytoIsomer/3] :narrator[Dandelion] :color[#fff] <p><span style="color: #00CCFF">Once you reach me, I will explain what to do next.</span></p>
+
+:classes[blank] :sprites[M4A1Mod/0/|NytoIsomer/3/] :remote[NytoIsomer/3] :narrator[M4A1] :color[#fff] <p>... </p>
+
+:classes[blank] :sprites[M4A1Mod/0/|NytoIsomer/3/] :remote[NytoIsomer/3] :narrator[M4A1] :color[#fff] <p>We will avoid the Military and regroup with you. M4 out.</p>

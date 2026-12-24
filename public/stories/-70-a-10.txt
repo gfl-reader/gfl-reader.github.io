@@ -1,0 +1,864 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15mod/AK15MOD_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ak15mod/AK15MOD_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/ak15mod/AK15MOD_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bodyguard1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-bodyguard1/NPC-Bodyguard1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Keven\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-keven/pic_NPC-Keven_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/npc-keven/pic_NPC-Keven_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-keven/pic_NPC-Keven_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/npc-keven/pic_NPC-Keven_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/npc-keven/pic_NPC-Keven_10.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Jason\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-jason/pic_NPC-Jason_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-jason/pic_NPC-Jason_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-jason/pic_NPC-Jason_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PPQ\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ppq/pic_PPQ.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-SCAR-H\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-scar-h/NPC-SCAR-H_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Sterling\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sterling/pic_Sterling.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-maya\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-maya/NPC-Maya_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-maya/NPC-Maya_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-maya/NPC-Maya_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Persica\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-persica/pic_NPC-Persica_T.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-persica/pic_NPC-Persica.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Helian\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-helian/pic_NPC-Helian.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-helian/pic_NPC-Helian_T.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kyruger\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-kyruger/pic_NPC-Kyruger.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Enter.m4a\", \"/images/background/2022winter_study.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/202407_ctussr3.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/2023_springact_tower_battle.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_21winter_battle_1.m4a\", \"/images/background/bg-corridor.png\", \"/audio/bgm/BGM_Hume_FourAdventures.m4a\", \"/images/background/202407_drf_a.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/images/background/2020summeroffice.png\", \"/images/background/202407_ctussr2.png\", \"/audio/se/AVG_20_Winter_TVnews_Cut.m4a\", \"/audio/bgm/BGM_Hume_ImFutue_Main.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_bedroom.png\", \"/audio/bgm/GF_Swim_Marnie.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/images/background/2021summer_securitybureau.png\", \"/images/background/2022saros_database.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Alarm_Distance.m4a\", \"/audio/se/AVG_21Winter_Click_Keyboard.m4a\", \"/audio/se/AVG_Scene_Transfer.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_database.png
+
+:audio[] /audio/bgm/2023_springact_tower_battle.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Temporary Paradeus base.</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Squelch. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 pulls her knife out of a Nyto's corpse and takes a look around. She seems to have eliminated all enemies in sight. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The ravaged room is utterly silent after the recent massacre.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yet, AK-15 remains on her guard as she scans her surroundings with her knife held at the ready. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Since the moment she broke down the door and wiped out all enemies in her way, she has not encountered a single high-level Nyto.</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She sheaths her knife and raises her gun instead as she heads deeper. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She cannot tell if there is an ambush in the silent base. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Unlike Paradeus' other specially constructed bases with their recognizable architecture, this is simply a makeshift one converted from an existing building.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020summeroffice.png
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam!</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 kicks a door open and storms into the room. She warily sweeps the interior from side to side with the muzzle of her gun.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>This is the final room, but it is also empty. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Save for all the mangled human corpses littered across the floor.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 lowers her gun and bends down to study the corpses.</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They haven't been dead for longer than an hour. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Paradeus unleashed a bloodbath within their own base? </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Why?</p>
+
+:se[] /audio/se/AVG_Alarm_Distance.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As AK-15's brow furrows in thought, an ear-splitting siren suddenly goes off from beyond the door.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She promptly moves out of sight while making sure she can still keep tabs on the situation outside.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Listen up, whoever's in there! The police has the place surrounded! </p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Lay down your arms and don't put up any pointless struggle!</p>
+
+:sprites[AK15MOD/5/] :remote[] :narrator[AK-15] :color[#fff] <p>Tsk.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15 immediately realizes how this would look— </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In an abandoned base filled with heaps of Nyto and human corpses is a lone T-Doll...</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Outside the window, the police siren is still flashing. An officer has turned on his bodycam and is saying something into his headset. AK-15 listens intently.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[Frankfurt Police] :color[#fff] <p>We've arrived at the scene. Yes, the gray building... </p>
+
+:sprites[/0/] :remote[] :narrator[Frankfurt Police] :color[#fff] <p>Nobody answered the door... No sight of any Dolls... Are you certain this was a Doll attack? </p>
+
+:sprites[/0/] :remote[] :narrator[Frankfurt Police] :color[#fff] <p>...What the hell is going on?</p>
+
+:sprites[/0/] :remote[] :narrator[Police Doll] :color[#fff] <p>Sir, the scan hasn't picked up any bio signs! No, wait! Unknown Doll signal detected!</p>
+
+:sprites[/0/] :remote[] :narrator[Frankfurt Police] :color[#fff] <p>Seal off all the exits!</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh! The police officers and Dolls all draw their weapons as they quickly encircle the building on all sides.</p>
+
+:sprites[AK15MOD/6/] :remote[] :narrator[AK-15] :color[#fff] <p>...!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The police Dolls approach with their blast shields.</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Fwoom! Then comes the sound of them breaking through the door. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Do not expose your identity in Frankfurt," so AK-12 has warned her gravely.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Using her Eye of the Snow Wolf, AK-15 zeroes in on a weak point in the blockade and makes a hasty escape under the cover of darkness.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_ctussr2.png
+
+:se[] /audio/se/AVG_20_Winter_TVnews_Cut.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Moscow TV] :color[#fff] <p><span style="color: #00CCFF">...Latest news from Moscow TV.</span> </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Moscow TV] :color[#fff] <p><span style="color: #00CCFF">The primary cause of the railway accident concerning the EN440-13M train "Future" is still currently unclear. The government has urged the German operating company to conduct a third-party investigation and provide an explanation to the families of the deceased passengers as soon as possible.</span> </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Moscow TV] :color[#fff] <p><span style="color: #00CCFF">Officials have visited the hospital to express their concern and condolences. Here is an interview with some of the affected family relatives—</span></p>
+
+:sprites[/0/] :remote[] :narrator[Weeping Woman] :color[#fff] <p><span style="color: #00CCFF">They were going on a vacation to Berlin. They originally planned to go by plane.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Weeping Woman] :color[#fff] <p><span style="color: #00CCFF">It was their sales staff who stopped my children's father at the airport entrance and gave him a flyer.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Weeping Woman] :color[#fff] <p><span style="color: #00CCFF">Now not only my husband, but even my children are missing...</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Weeping Woman] :color[#fff] <p><span style="color: #00CCFF">I just want to see the bodies, why is that so difficult?</span></p>
+
+:sprites[/0/] :remote[] :narrator[Angry Man] :color[#fff] <p><span style="color: #00CCFF">The tickets were supposed to include insurance, but now they're making new excuses every day.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Angry Man] :color[#fff] <p><span style="color: #00CCFF">The passengers disappeared in Germany, but they're telling me the the incident did not occur in Germany.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Angry Man] :color[#fff] <p><span style="color: #00CCFF">They're asking me to provide proof? How am I supposed to? Is the government not going to help at all?</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_study.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The interview footage disappears from the screen as it is turned off. Two haggard-looking men are seated across each other.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>...Can we come up with a solution within the day?</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>We've already missed the deadline of the golden 48 hours in PR crisis management.</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>I don't blame you. Even I only found out about the disaster from the news. </p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>By the time we got word of what happened and gathered enough information, time had already run out! So tell me, what else can we do?</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>...Not issuing a statement is out of the question; this is an international incident. </p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>An apology is necessary, but the question is who's going to take the fall. </p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>I'm afraid that's not up to our company to decide.</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>I know, but the brass still hasn't made their stance known. </p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>No matter how you cut it, we are definitely to blame. </p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>But we have to keep business coming, and the route has to continue running. How this incident is handled will directly affect our bid next year.</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>My suggestion is to mourn the victims and then tactfully distance ourselves from the incident. After all, the Vory perpetrators were all Soviets. </p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>We pledge to conduct more rigorous identity checks on passengers in the future, and we urge the Neo-Soviet Union to implement a more accurate identity verification system to ensure the safety of everyone's life and property. </p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>...The draft of the compensation will probably look something like this.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh. A sheet of paper is slid across the table to the manager.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>We deeply apologize for the explosion that occurred on the EN440-13M train "Future" in the early hours of October 20th. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Our company will do its utmost to redress the situation and issue compensation. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Passengers who departed on their own during the rescue and evacuation process may contact us at any time if they feel unwell afterwards, and we will bear the corresponding treatment costs. Once again, we offer our most sincere apologies.</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>No, if they ever develop any chronic illnesses in the future, they can just blame it on breathing the air in the contamination zone. That's too risky for us.</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>Then what if we don't mention anything about issuing compensation and just declare that our jurisdiction does not cover routes which operate beyond our borders? </p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>We can re-emphasize that there were no problems with the train's safety inspection reports within our own territory.</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>That won't do either! It'd make us look weak and incompetent! </p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>Not to mention it'd affect our other international routes.</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>In that case, should we invoke force majeure...?</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>Financial loss is inevitable, but are you so desperate to lose your own head?</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>Then what am I supposed to write?! You tell me!</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>Calm down... Let me think. </p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>Do we have any subsidiaries that involve Soviet companies?</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>Yes, there's a company that manufactures the glass used in train carriages and one that makes steering wheels.</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>Hm, then blame it on the glass. Say we discovered a problem with the quality of the glass while investigating the cause of the incident. </p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>In order to prevent such problems, we will re-evaluate our QA standards and offer our deepest apologies. Then throw out some vague compensation criteria.</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>Right.</p>
+
+:se[] /audio/se/AVG_21Winter_Click_Keyboard.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The PR director rubs his eyes, which are ringed with dark circles, and starts typing away on his keyboard again.</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>The most important point is that the "Future" train is absolutely safe, and both governments have done their best. </p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>Nobody wanted this to happen, but it's the Soviet company who dropped the ball; our only fault was that our QA standards were too lax. You understand?</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company PR Director] :color[#fff] <p>Got it. Take a look at this version...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The door is suddenly flung open, and several men in black come charging in.</p>
+
+:audio[] /audio/bgm/GF_21winter_battle_1.m4a
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Black-Clad Officer] :color[#fff] <p>All of you! Drop what you're doing right now and put your hands behind your head!</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>...Who are you?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The leader produces his identification.</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Black-Clad Officer] :color[#fff] <p>Police. </p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Black-Clad Officer] :color[#fff] <p>Take everyone in the company away and log all their data. Set up the machines to copy their Dolls' memories.</p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>What's going on?! </p>
+
+:sprites[/0/] :remote[] :narrator[Railway Operating Company Manager] :color[#fff] <p>There must be some mistake. Our boss is a valued member of the Socialist Unity Party...</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Black-Clad Officer] :color[#fff] <p>Sirs, please cooperate. Put your hands behind your head and move toward the door slowly.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The black-clad men filing into the office soon have the situation completely under their control.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls that follow them in promptly start packing up and scanning all the documents in the office. They also haul away a stack of information on the train's passengers, as well as the CCTV monitors.</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Black-Clad Officer] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>One of the black-clad men walks up to the desk where the manager and the PR director were racking their brains just a minute ago. It is covered in stacks of information concerning the train.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He picks up the passenger manifest sitting on top of a pile—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seat F02-A02, male, age 32, first class—partial remains found. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seat F15-E56, male, age 21, second class—survival confirmed. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seat F17-E57, female, age 19, second class—partial remains found. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_Swim_Marnie.m4a
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The aroma of instant coffee tantalizes J's senses, and the look on K's face is as innocuous as ever.</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>Herr K.</p>
+
+:sprites[NPC-Keven/6/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>Hm?</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>I have a problem... Uh, it's not actually my problem... </p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>I have a friend who's recently been having some trouble...</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>Oh? Tell me about it.</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>So this friend of mine has recently landed his dream job... </p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>But his mentor, uh, I mean, his superior...</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>What about his superior?</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>...His superior is very nice to him... </p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>She'd have lunch with my friend at the cafeteria, show him where the conference room is, and even organize his invoices for him...</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>Then what's the problem?</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>The problem is she's too nice...</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>What do you mean too nice?</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>His superior is widely known to be a cold and ruthless woman among his colleagues. </p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>But isn't it a bit odd that she's so nice and gentle to a fresh grad like him? </p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>She even treats him to a meal every single month.</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>Hm, so?</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/4/position] :remote[] :narrator[J] :color[#fff] <p>My friend is worried because he doesn't want to get into an office romance, but at the same time, he doesn't want to ruin his relationship with his superior.</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>Ah... I get it...</p>
+
+:sprites[NPC-Keven/6/|NPC-Jason/4/position] :remote[] :narrator[J] :color[#fff] <p>You understand what I mean, Herr K?</p>
+
+:sprites[NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>You suspect Q has a crush on you.</p>
+
+:sprites[NPC-Keven/9/shake] :remote[] :narrator[J] :color[#fff] <p>Ack!!!</p>
+
+:sprites[NPC-Keven/9/] :remote[] :narrator[J] :color[#fff] <p><span style="font-size: 0.5em">Please keep it down, Herr K! I don't wish to tarnish Frau Q's reputation. I just want to resolve this peacefully...</span></p>
+
+:sprites[NPC-Keven/13/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>This would indeed tarnish her reputation if word got out.</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>Frau Q is a lovely person. I don't want to hurt her...</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[K] :color[#fff] <p>So you want to tactfully reject her... without hurting her feelings?</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/2/position] :remote[] :narrator[J] :color[#fff] <p>Yeah...</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/3/position] :remote[] :narrator[K] :color[#fff] <p>That's simple. We're agents whose lives are always on the line, so whatever we have to do, we make it quick. </p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/3/position] :remote[] :narrator[K] :color[#fff] <p>Which is why I suggest you just talk to her and clear the air.</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/3/] :remote[] :narrator[J] :color[#fff] <p>Won't that be too direct...?</p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>Not at all. Q is a strong woman. I'm sure she can take your rejection in stride and maintain her friendship with you. </p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>But only if you're honest with her about what you think. </p>
+
+:sprites[NPC-Keven/10/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>Starting from the moment you realized she had feelings for you.</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/4/] :remote[] :narrator[J] :color[#fff] <p>You have a point, Herr K.</p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>Q will be here for a meeting in 15 minutes. </p>
+
+:sprites[NPC-Keven/7/|NPC-Jason/4/position] :remote[] :narrator[K] :color[#fff] <p>She always arrives early, so take this opportunity to talk it out.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>...Right! </p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>Thank you, Herr K.</p>
+
+:sprites[NPC-Jason/3/position] :remote[] :narrator[K] :color[#fff] <p>Don't mention it.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>I'm going in then...</p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p><span style="color: #FF0000">No... don't go in there...</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Scene_Transfer.m4a
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p><span style="font-size: 1.0em"><span style="color: #FF0000">Don't! Go! In! There!</span></span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_securitybureau.png
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[fade-in !memories !blank] :sprites[NPC-Keven/9/shake] :remote[] :narrator[J] :color[#fff] <p><span style="font-size: 1.0em">Aaaaaaah!!!</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J's eyes snap open as he jolts awake from his nightmare. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Everyone in the conference room stares at him.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Hume_FourAdventures.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Stasi Headquarters, Frankfurt.</p>
+
+:classes[!fade-in] :sprites[PPQ/0/] :remote[] :narrator[Brigitte] :color[#fff] <p>Agent J, it's disrespectful enough to fall asleep while others are toiling away. </p>
+
+:classes[!fade-in] :sprites[PPQ/0/] :remote[] :narrator[Brigitte] :color[#fff] <p>You even have the nerve to talk in your sleep?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J looks blearily at Amaris, Sterling, and Brigitte, who are organizing files and documents in the office, then darts a glance at Q, who is nonchalantly sipping her coffee off to the side.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seeing the cause of his nightmare, J can only try to shrug it off. He flips through the pages of something on his desk absentmindedly.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>"'Future's Dining Carriage Business Authorization Plan"... I didn't know selling lunchboxes on intercontinental trains is so profitable. </p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>But what does this have to do with Paradeus?</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>...Sorry, that's for me to read. Please look through this one.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The document is snatched out of his hand and replaced with another one.</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[Sterling] :color[#fff] <p>It's a copy of the statements given by employees of the company, signed by the head of operations, train attendant, barkeeper, etc.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J flips through the document quickly.</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>According to both the barkeeper and the attendant, black market transactions are carried out on the train from time to time, but neither of them are aware of the specifics. They only know that the proprietor of the black market is generous with the profit shares. </p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>No wonder they've been able to stay under the radar for so long.</p>
+
+:sprites[PPQ/0/] :remote[] :narrator[Brigitte] :color[#fff] <p>But the black market trade on board was disrupted because of the robbery perpetrated by the Vory. </p>
+
+:sprites[PPQ/0/] :remote[] :narrator[Brigitte] :color[#fff] <p>I'm kinda skeptical... It's all too much of a coincidence.</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[Sterling] :color[#fff] <p>If you know anything about how things work in the Neo-Soviet Union, you'll arrive at the opposite conclusion. </p>
+
+:sprites[Sterling/0/] :remote[] :narrator[Sterling] :color[#fff] <p>To the Vory v Zakone, fighting is second nature.</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Is this all the information we have on the black market trade?</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>The preliminary investigation report mentions that all black market transaction data is stored in a certain Doll's neural cloud, but the Dolls involved in this particular transaction were all taken in by the Commander of Griffin. </p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>Has the Commander supplied any information about them?</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[Sterling] :color[#fff] <p>...Yes, but it's just vague and general information you get in regular Doll profiles.</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[Sterling] :color[#fff] <p>Maggie Ponzi, bartender. </p>
+
+:sprites[Sterling/0/] :remote[] :narrator[Sterling] :color[#fff] <p>Catherine Ponzi, real estate agent. </p>
+
+:sprites[Sterling/0/] :remote[] :narrator[Sterling] :color[#fff] <p>Erma Hume, freelance writer. You get the idea.</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>... </p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>Why did they even bother?!</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Sterling makes photocopies of another document and distributes them to everyone present.</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>What's this? Their transaction ledger and how they split their profits?</p>
+
+:sprites[NPC-Keven/9/] :remote[] :narrator[J] :color[#fff] <p>Holy crap, even the train attendant got 30 ounces of Sardis gold from this!</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[Sterling] :color[#fff] <p>Here's the black market's sales catalog. </p>
+
+:sprites[Sterling/0/] :remote[] :narrator[Sterling] :color[#fff] <p>...A volume of "Faust" is priced at 200,000 Sardis gold? Isn't that a massive rip-off?</p>
+
+:sprites[NPC-Keven/10/] :remote[] :narrator[J] :color[#fff] <p>...You know woefully little about money laundering in the art world.</p>
+
+:sprites[PPQ/0/] :remote[] :narrator[Brigitte] :color[#fff] <p>I see! What about this? </p>
+
+:sprites[PPQ/0/] :remote[] :narrator[Brigitte] :color[#fff] <p>"Human Intelligence Research (17th Edition)"—why is this worth so much?</p>
+
+:sprites[NPC-Keven/10/] :remote[] :narrator[J] :color[#fff] <p>Probably another way of laundering money.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J skims through the catalog and tosses it aside. Amaris picks it up with a dazed look on her face.</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>...This book...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Q, who hasn't said a word so far, suddenly puts down her coffee and stands up.</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>Keep the catalog and take the rest of the stuff to Department 12 for intel analysis. </p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>J and Amaris stay, everyone else out.</p>
+
+:sprites[Sterling/0/] :remote[] :narrator[Sterling] :color[#fff] <p>Yes, ma'am!</p>
+
+:sprites[PPQ/0/] :remote[] :narrator[Brigitte] :color[#fff] <p>We'll make the delivery right away!</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After the two Dolls leave and close the door behind them, Q sits down across J and Amaris.</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>Amaris, finish your sentence.</p>
+
+:audio[] /audio/bgm/BGM_Hume_ImFutue_Main.m4a
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>...If my memory serves me right, in Project NGAD, this document was among the reference materials for the inception of "Daybreak". </p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>However, I don't know its content. </p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>I believe it was the 16th edition back then.</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>Thank you, Amaris. You can sign off for the day.</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Yes, ma'am.</p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amaris leaves the conference room.</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>Now you see why we're handling this mission for the Neo-Soviet Union and why we have to let this Doll enter the Stasi.</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>...Daybreak and Capita, Shaw and Hume, the kind of tech that the Commander is dealing with... </p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>It's all connected somehow. </p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>But what's that got to do with us?</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>...As your mentor, let me teach you something.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Q pushes aside the stacks of paper on the desk between them.</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>In 1892, inspired by a dust explosion in a flour mill, a German engineer called Diesel conceived the idea of compressing air in a cylinder to increase its temperature beyond the fuel's auto-ignition temperature, then injecting fuel into the cylinder under high pressure to ignite the air. </p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>In 1897, he successfully developed the compression ignition engine, which opened up a new path for the development of internal combustion engines.</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[J] :color[#fff] <p>...Okaaaaay, internal combustion engines. You're gonna start from the history of train engines?</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>The creation of the compression ignition engine aroused great interest in the global mechanical industry. The engine was later named the diesel engine after its inventor. </p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>Even the fuel is now called diesel.</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[J] :color[#fff] <p>...</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>Diesel engines were first used in stationary generators in 1898. They became the power source for merchant ships in 1903 and were installed on warships in 1904. Then in 1913, the first diesel-powered internal combustion locomotive was built... </p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>The First World War broke out, which was also a war of internal combustion engines.</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[J] :color[#fff] <p>...</p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>"What has the tech got to do with us?" you ask. </p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>There you have it. </p>
+
+:sprites[NPC-Keven/6/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>When Diesel refined the internal combustion engine in 1897, he never dreamed that his invention would be used for war rather than as simple train engines.</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>It hasn't even been two decades since WWIII ended. What do you think WWIV is going to look like?</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>... </p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>You mean it'd be a war of Dolls.</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>Sometimes I seriously want to tell the brass that they should just lock up all the scientists.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-maya/1/] :remote[] :narrator[Q] :color[#fff] <p>Just kidding.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>Not funny at all. </p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>Why are you saying all this? </p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>I don't think we're friendly enough for idle chit-chat.</p>
+
+:sprites[NPC-Keven/7/|NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>I'm reminding you to keep the Commander at arm's length. </p>
+
+:sprites[NPC-Keven/7/|NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>We take different stands on certain issues. </p>
+
+:sprites[NPC-Keven/7/|NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>As a mentor, I'm just giving my student one last piece of advice.</p>
+
+:sprites[NPC-Keven/7/|NPC-maya/2/] :remote[] :narrator[J] :color[#fff] <p>... </p>
+
+:sprites[NPC-Keven/7/|NPC-maya/2/] :remote[] :narrator[J] :color[#fff] <p>Why the concern for me?</p>
+
+:sprites[NPC-Keven/7/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>These are dangerous times. I don't want your personal actions to get escalated to the higher-ups. </p>
+
+:sprites[NPC-Keven/7/|NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>That's how Internal Affairs lost their influence.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>...And how Romy rose to power?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seeing the disdain on J's face, Q simply smiles.</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>And that's why you still have a job, while some middle-aged former Internal Affairs official is now unemployed and living off social benefits at home.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_ctussr3.png
+
+:se[] /audio/se/AVG_20_Winter_TVnews_Cut.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Moscow TV] :color[#fff] <p><span style="color: #00CCFF">...Breaking news.</span> </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Moscow TV] :color[#fff] <p><span style="color: #00CCFF">A fire broke out at Khovrinskaya Hospital in Khovrino in northern Moscow. Local firefighters were dispatched immediately.</span> </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Moscow TV] :color[#fff] <p><span style="color: #00CCFF">The fire allegedly originated in the underground morgue of Khovrinskaya Hospital, and many bodies stored in the morgue have been damaged.</span> </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Moscow TV] :color[#fff] <p><span style="color: #00CCFF">When inspecting the scene, hospital officials and the police discovered the remains of Dr. Samantha Shaw, who had been missing for a long time.</span> </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Moscow TV] :color[#fff] <p><span style="color: #00CCFF">Police investigations are now underway.</span></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_drf_a.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Deutscher Rundfunk] :color[#fff] <p><span style="color: #00CCFF">A fire broke out in Khovrinskaya Hospital in northern Moscow, causing damage to many bodies stored in the morgue.</span> </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Deutscher Rundfunk] :color[#fff] <p><span style="color: #00CCFF">The remains of Dr. Samantha Shaw, who had long been missing, were discovered at the scene.</span> </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Deutscher Rundfunk] :color[#fff] <p><span style="color: #00CCFF">Dr. Samantha Shaw was a renowned Doll scientist in the Neo-Soviet Union who held the patents for many cutting-edge technologies and had made great contributions to the development of Dolls.</span> </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Deutscher Rundfunk] :color[#fff] <p><span style="color: #00CCFF">Moscow police are investigating the incident, and this station will be following the story closely.</span></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bedroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The news program keeps playing in the otherwise quiet luxury hotel room.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica turns off the television. The remote control slides out of her limp hand.</p>
+
+:audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>No way. This can't be true. Can that woman even die? </p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>She's a Cossack AND a Slav! Someone who plays bowling with Goliaths! </p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>How could she have died secretly in a hospital on the outskirts of Moscow?!</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>Calm down. I've made you coffee...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica accepts the coffee with trembling hands and downs it in one gulp.</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>It's a lie. It's got to be a lie. The real Shaw must still be locked up somewhere. What if the police believe they've really found her and call off the search?! </p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>Helian, we've got to write to their search unit right now! They mustn't be fooled!</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica boots up her computer and starts typing rapidly on the keyboard.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Helian grips her hands.</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>You'd better sit down. Take it easy...</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>I'm afraid it's true, Persica. The police has matched the body's DNA with Shaw's. </p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>There's no mistake—it's her.</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>...</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>Mr. Kryuger...</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>I wish I could reassure you and tell you it's all a lie. </p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[Kryuger] :color[#fff] <p>But death is written in stone, and the living can only come to terms with it and move on.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica drifts back to her workstation and runs a search on her computer in silence. Helian puts down a new cup of coffee next to her.</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>...Persica, are you alright?</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>...I'm just looking through my communication logs with Shaw.</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Enter.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Rows upon rows of log entries appear on the screen. Persica sorts them into different categories based on their timestamps and subjects.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She drags the page back to the top and starts scrolling through them slowly... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The sense of self-importance they had for being accepted to the Zhukovsky Air Force Engineering Academy together, their euphoria over a breakthrough while testing the first-gen autonomous Dolls, the torment of encountering a bottleneck in the research project she was leading... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Like opening a dusty photo album, all these long-buried memories come alive again.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her gaze lingers on the message she sent Shaw asking for her help when she ran into an insurmountable problem during M4A1's creation process. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Despite her vehement opposition to modeling a neural cloud on human brain slices, Shaw still generously offered her help when she asked for it...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica's hand suddenly freezes.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Hang on.</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>What is it?</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica pulls up the record of the brain slices used in developing M4A1 as well as the data she has on Sangvis Ferri and Nytos...</p>
+
+:audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>...The frameworks... share... a similarity... </p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>It's the same...</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>What have you found?</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>Someone already knew the outcome before I even created M4A1... </p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>My creating the AR Team might have been part of a conspiracy to begin with...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica's eyes darken.</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>If this is all a massive conspiracy... </p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>Then... she might actually be dead.</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>...My condolences.</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>...I did sometimes wonder how that scary Slavic woman would go out.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica picks up her cup of coffee again and gulps down half of it.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Back at Zhukovsky, everyone else treated me like a little girl. </p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>But not her.</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[Helian] :color[#fff] <p>Were you very good friends?</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Huh, not at all. </p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>She treated me like a crackpot.</p>
+
+:sprites[NPC-Helian/3/|NPC-Persica/0/] :remote[] :narrator[Helian] :color[#fff] <p>...</p>
+
+:sprites[NPC-Helian/3/|NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>I never cared who came second after me in class. </p>
+
+:sprites[NPC-Helian/3/|NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>But she made quite an impression on me.</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[Helian] :color[#fff] <p>Why?</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Academic achievements meant nothing to her. </p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>As a scientist, she never really yearned for the unknown. She was more like an artisan.</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[Helian] :color[#fff] <p>...</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>A Doll was no different than an axe in her eyes, I think.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>But her one true love had always been planes.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Persica points at the photograph of Shaw standing in front of an aircraft on the screen. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She still had a jaunty smile on her face back then.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>I'd always thought she'd join the air force and die in some plane crash. </p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>That seemed more like her style. </p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Something like flying a plane deep behind enemy lines all by herself, shooting down five enemy planes, then crashing herself into a cliff to avoid being taken prisoner...</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[Helian] :color[#fff] <p>...</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/] :remote[] :narrator[Persica] :color[#fff] <p>But she ended up turning into a mystery—who would've thought?</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/] :remote[] :narrator[Helian] :color[#fff] <p>Persica, I have a feeling... </p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/] :remote[] :narrator[Helian] :color[#fff] <p>Shaw's death would become a catalyst. </p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/3/] :remote[] :narrator[Helian] :color[#fff] <p>A spark that ignites this precarious powder keg.</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Huh? That Slavic woman would never be involved in such nasty, convoluted business.</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[Helian] :color[#fff] <p>...There's no shortage of opportunists in this world who would use any excuse as a pretext to push their own agenda.</p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>...That would be an insult to her. </p>
+
+:sprites[NPC-Helian/0/|NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>She was one of the few genuinely upfront and guileless people left in the world.</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Aggravating for sure, but not detestable.</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[Helian] :color[#fff] <p>Like Ange?</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[Persica] :color[#fff] <p>Yeah, like Ange.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

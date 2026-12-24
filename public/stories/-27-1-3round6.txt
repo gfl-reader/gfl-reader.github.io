@@ -1,0 +1,224 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"9\", \"url\": \"/images/npc-kalin/版娘Armor.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Havel\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-havel/NPC-Havel.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Zielinski\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-zielinski/NPC-Zielinski.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-corridor.png\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/images/background/作战室avg.png\", \"/audio/bgm/BGM_Truth.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the end, I successfully return to Kalina's side. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While I have no idea where on earth the hospital is, I know the girls are by my side, and so...</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/9/] :remote[] :narrator[Kalin] :color[#fff] <p>Commander—!</p>
+
+:classes[blank] :sprites[NPC-Kalin/9/] :remote[] :narrator[] :color[#fff] <p><span style="color: #A9A9A9">This big hug tells me the nightmarish mission is finally over.</span></p>
+
+:classes[blank] :sprites[NPC-Kalin/9/] :remote[] :narrator[] :color[#fff] <p><span style="color: #A9A9A9">And that I'm home at last.</span></p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The next day, I board the transport with Kalina and arrive at our new base. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Of course, the T-Dolls of Squad 404 have vanished during the night once again. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I don't know when we'll meet again, and perhaps they don't care, but I'll remember them.</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/9/] :remote[] :narrator[Kalin] :color[#fff] <p>Welcome to the new Griffin base, Commander. </p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/9/] :remote[] :narrator[Kalin] :color[#fff] <p>We have a brand-new office and facilities now, thanks to a certain unknown sponsor.</p>
+
+:sprites[NPC-Kalin/9/] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
+
+- <p>Your new clothes look really cool, Kalina! </p>
+
+  `branch = 1`
+
+- <p>Who are they, and why were they willing to do so much for us? </p>
+
+  `branch = 2`
+
+- <p>How are Mr. Kryuger and Miss Helian?</p>
+
+  `branch = 3`
+
+`branch == 0 or branch == 1` :sprites[NPC-Kalin/9/] :remote[] :narrator[Kalin] :color[#fff] <p>Really? They're operational essentials. I've been working hard and I've learned a lot this time. </p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Kalin/9/] :remote[] :narrator[Kalin] :color[#fff] <p>The Dolls and I spent a long time getting used to the new base. Now it's your turn.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Kalin/9/] :remote[] :narrator[Kalin] :color[#fff] <p>I'm not sure, but Miss Persica also put a great deal of effort into rebuilding Griffin. </p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Kalin/9/] :remote[] :narrator[Kalin] :color[#fff] <p>At the same time, we're going to be facing a lot of new work, so be ready to get right back to work, Commander.</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/9/] :remote[] :narrator[Kalin] :color[#fff] <p>Uh...we'll talk about it later. Mr. Havier has a slightly better understanding of the matter. </p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/9/] :remote[] :narrator[Kalin] :color[#fff] <p>I don't believe that...the news was telling the truth...</p>
+
+:sprites[NPC-Havel/0/|NPC-Kalin/9/] :remote[] :narrator[Havier] :color[#fff] <p>Ah...good morning, Griffin's most reliable Commander! </p>
+
+:sprites[NPC-Havel/0/|NPC-Kalin/9/] :remote[] :narrator[Havier] :color[#fff] <p>Of course, this was hardly a surprise to me. Miss Kalina told me you'd be coming an hour ago, so I've been waiting here for a long time.</p>
+
+:sprites[NPC-Havel/0/|NPC-Kalin/9/] :remote[] :narrator[Kalin] :color[#fff] <p>Mr. Havier, we just returned to the base. After the recent ordeal, the commander needs rest...</p>
+
+:sprites[NPC-Havel/0/|NPC-Kalin/9/] :remote[] :narrator[Havier] :color[#fff] <p>Of course, of course, but I must still insist on taking up some of your time. I just need a few minutes, in order to keep the promise I made to "those people".</p>
+
+:sprites[NPC-Havel/0/|NPC-Kalin/9/] :remote[] :narrator[Kalin] :color[#fff] <p>"Those people?"</p>
+
+:classes[blank] :sprites[NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>They're big clients of Griffin, and we have to close this deal! Come, this won't take long.</p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Havier ignores Kalina's protests and drags me down a long hallway and to the command room.</p>
+
+:classes[!fade-in] :sprites[NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>Congratulations on surviving...even though it was painful. </p>
+
+:classes[!fade-in] :sprites[NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>But you should know that we won't have time to rest. </p>
+
+:classes[!fade-in] :sprites[NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>By the way, do you like the new base? That's right, I'm your mysterious sponsor, but nobody else needs to know. We'll be dealing with a lot of secrets from now on, and the fewer people who know, the better.</p>
+
+:sprites[NPC-Havel/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+- <p>Do we have a new job? </p>
+
+  `branch = 1`
+
+- <p>Who are "those people"? </p>
+
+  `branch = 2`
+
+- <p>Does this have something to do with Ange?</p>
+
+  `branch = 3`
+
+`branch == 0 or branch == 1` :sprites[NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>Oh yes. We're facing a new situation, new enemies, and taking on new work. </p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>Commander, we need to face this together. Trust me. Only then will you and all of Griffin have a way out of this.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>They're from the Bureau of State Security, Ange's bosses. You know what I'm about to say, right?</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>Keen instincts indeed. I expected nothing less of the trump card which even Kryuger valued so highly.</p>
+
+:sprites[NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>I'll be honest with you. Someone from the Bureau of State Security wants to see you. </p>
+
+:sprites[NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>Normally, an appointment with Statesec would be bad news. </p>
+
+:sprites[NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>However, what awaits you now...might be worse. </p>
+
+:sprites[NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>Do you know why, dear Commander?</p>
+
+:sprites[NPC-Havel/0/] :remote[] :narrator[] :color[#fff] <p>Havier doesn't wait for me to answer before knocking on the door.</p>
+
+:classes[blank] :sprites[NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>Because the person who wants to see you is the director of the bureau himself.</p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The door opens, we enter, and I see him...</p>
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:classes[!fade-in] :sprites[NPC-Zielinski/0/] :remote[] :narrator[] :color[#fff] <p>The Director of the Bureau of State Security, Zelinsky.</p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>Mr. Zelinsky! See, this is the commander, the hope of Griffin and IOP!</p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[] :color[#fff] <p>...Zelinsky sizes me up in under a second. The look in his eyes is no kinder than the Nytos.</p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>Griffin Commander, I trust Havier has already introduced me. Let's skip the formalities and get down to business. </p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>While we were gathering information, we discovered a massive data transfer between the terminal of one of our agents - let's call her "Ange" for now - and Griffin's database. When we looked further into it, we discovered that it was Ange herself who had made that transmission. </p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>We surmise that this data transfer contains a great deal of classified information. Do you know what this implies?</p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
+
+- <p>We both had no choice at the time. </p>
+
+  `-- Cosmetic question: both answers receive the same reply.`
+
+- <p>I don't know what classified information is involved, nor do I care.</p>
+
+  `-- Cosmetic question: both answers receive the same reply.`
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>None of that matters. What matters is that right now, I have the authority to put you in front of a firing squad. That won't be an issue for me, from either a legal or technical perspective.</p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>Ah...but you won't do that, Zelinsky. Am I right? </p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>Don't worry, Commander. He's been doing this job for far too long and lost his sense of humor. Plus, he takes pleasure in scaring people.</p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>This is no mere threat, Commander. My job has presented me with countless such choices and I have always made them without hesitation. </p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>The reason why you are still alive is because we have been observing you. </p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>I know you survived the operation against all odds and kept those secrets. </p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>You have displayed courage, intelligence and willpower, which makes you quite valuable to us. You should serve our country and other, higher causes.</p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
+
+- <p>Is there a higher cause than one's country? </p>
+
+  `branch = 1`
+
+- <p>I don't have a choice, do I? </p>
+
+  `branch = 2`
+
+- <p>I don't care as long as I can stay in Griffin.</p>
+
+  `branch = 3`
+
+`branch == 0 or branch == 1` :sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>Soon you will see and understand. You and I will end up making history.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>You can choose to refuse, and we will wipe everything away. It will be as though nothing had ever happened. </p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>Of course, that includes the fact that you were rescued...</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>Oh, you will stay in Griffin. Your job will not change, only some of your clients.</p>
+
+:sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Havier] :color[#fff] <p>I think...we should get on to the topic at hand, Zelinsky.</p>
+
+:classes[blank] :sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>I will be entrusting you with a new job, in the name of the Bureau of State Security. Of course, this is clandestine work, and we will also pay you appropriately and supply you with the information you need. </p>
+
+:classes[blank] :sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>If you can live up to our expectations, perhaps Griffin's reputation as a "terrorist organization" can be scrubbed away. I trust you are also concerned about the safety of a certain someone who is currently in jail in order to protect you. </p>
+
+:classes[blank] :sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>...Yes, your eyes tell me that you've already accepted my proposal. </p>
+
+:classes[blank] :sprites[NPC-Zielinski/0/|NPC-Havel/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>Now then, Commander. I will tell you what your first assignment is.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I think I already know what he is going to say...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>The Agent - Second Class codenamed "Angelia" of the Bureau for State Security has betrayed us. She has taken valuable information and Statesec Dolls with her in defiance of orders and vanished without a trace. </p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>This is a Code Red security threat. You know what your new job is. </p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>Investigate her, find her, prove you're still useful to us, then we will decide what you will do next. </p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>Of course, that's not all, Commander. </p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>I know you've already seen all that classified information about OGAS, the Mastermind, and the Military's plan - your work is far from over. </p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Zelinsky] :color[#fff] <p>Commander, this is a whole new set of opportunities waiting for you, but it could also be...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...I know, it could also be just a whole new level of hell. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...I leave the room ten minutes later.</p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The conversation was supposed to have lasted longer, but Havier said I needed rest. </p>
+
+:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And yes, I really do need a rest. </p>
+
+:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But some things can't be wiped away... </p>
+
+:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I have made up many stories, but there are truths which I will never know, unless... </p>
+
+:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Unless I unearth them with my own hands.</p>

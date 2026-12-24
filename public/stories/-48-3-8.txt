@@ -1,0 +1,340 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bodyguard1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-bodyguard1/NPC-Bodyguard1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Hopps\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-hopps/pic_NPC-Hopps_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bodyguard2\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-bodyguard2/NPC-Bodyguard2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Keven\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-keven/pic_NPC_Kevin_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Jason\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-jason/NPC-Jason.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SP9\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sp9/pic_SP9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bramedb\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-bramedb/NPC-Bramedb_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_alarm.m4a\", \"/images/background/2021summer_jk_apartment1.png\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_Sniper_Glass_Break.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-cybercity.png\", \"/audio/bgm/GF_21summer_avg_Crisis.m4a\", \"/images/background/2021white_berlin.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/images/background/bg-dorm.png\", \"/audio/bgm/GF_21summer_avg_SecretAgent.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/2021summer_jk_apartment2.png\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/Explode.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-cybercity.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!!!!</p>
+
+:se[] /audio/se/AVG_alarm.m4a
+
+:classes[!fade-in] :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Bodyguard] :color[#fff] <p>?! </p>
+
+:classes[!fade-in] :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Bodyguard] :color[#fff] <p>Alarm! Alarm! </p>
+
+:classes[!fade-in] :sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Bodyguard] :color[#fff] <p>Explosives detected in Sector B! Calling for backup!</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Bodyguard] :color[#fff] <p>Activate the backup power supply! Stay alert! Keep the clients calm! </p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Bodyguard] :color[#fff] <p>Get the bomb squad over here!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-dorm.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man stands in front of the floor-to-ceiling window, silently watching the commotion on the ground floor. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Perhaps he's being paranoid, or perhaps not. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Any abnormality is enough to make him nervous until the job is complete. After all, he's already failed once.</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Knock knock.</p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[???] :color[#fff] <p>Who is it?</p>
+
+:sprites[/0/] :remote[] :narrator[Voice from Outside the Door] :color[#fff] <p>Sir, there's been an explosion on the first floor. </p>
+
+:sprites[/0/] :remote[] :narrator[Voice from Outside the Door] :color[#fff] <p>We need to ensure all our residents are safe. </p>
+
+:sprites[/0/] :remote[] :narrator[Voice from Outside the Door] :color[#fff] <p>Would you mind opening the door?</p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[???] :color[#fff] <p>I'm fine.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man picks up his handgun from the coffee table.</p>
+
+:sprites[/0/] :remote[] :narrator[Voice from Outside the Door] :color[#fff] <p>Please open the door so that we can confirm your safety.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With his gun behind his back, the man slowly approaches the main door...</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a muscular, hulking security guard standing outside the door. At this range, he can easily kill the man if he tries anything unusual.</p>
+
+:sprites[NPC-Bodyguard2/0/] :remote[] :narrator[Bodyguard] :color[#fff] <p>...</p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[???] :color[#fff] <p>...Is there anything else?</p>
+
+:sprites[NPC-Bodyguard2/0/] :remote[] :narrator[Bodyguard] :color[#fff] <p>No, our apologies. It's just that the brass want us to do door-to-door checks. </p>
+
+:sprites[NPC-Bodyguard2/0/] :remote[] :narrator[Bodyguard] :color[#fff] <p>Sorry to disturb you. Have a good day.</p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[???] :color[#fff] <p>Don't bother me again if there's nothing else.</p>
+
+:sprites[NPC-Bodyguard2/0/] :remote[] :narrator[Bodyguard] :color[#fff] <p>Yes, sir. Once again, our apologies.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud. The door closes, and the room is silent again.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-dorm.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The man slowly returns to the living room, where he stands in front of the window once again. The commotion is still going on, and he can make out the outlines of fire engines in the distance.</p>
+
+:se[] /audio/se/Select.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Freeze.</p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[???] :color[#fff] <p>...!</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Umruss, you are suspected of endangering the safety of the State. Do not resist, and cooperate with our investigation!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_jk_apartment1.png
+
+:audio[] /audio/bgm/GF_21summer_avg_SecretAgent.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The two Stasi agents appear soundlessly from behind the man. When he turns around, they both exclaim in surprise.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[J] :color[#fff] <p>...It's you?!</p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>...This is not funny at all.</p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p>Umruss... Hopps... </p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p>I see...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J mutters to himself as he glares at the tall man in front of him.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...Stasi.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hopps' face darkens.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Endangering national security? Do you no longer need proof when framing people for crimes now?</p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p>You know if there's proof or not.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>You set off that explosion down there, didn't you? </p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>The fact that you had to draw off security like that means you are operating under limited authority. </p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Which means you have no right to arrest me, and what you're doing now is illegally trespassing on private property. </p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...You don't think this is the last century, do you?</p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>Where did you send that cargo?</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...I see. </p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>This isn't something the Stasi ought to be interfering in.</p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>Unfortunately, we DO have to interfere when they're used for terrorist activities.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>You think that's enough to shake me?</p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>At the very least, I think you are not in full possession of the facts. </p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>Things are far more complicated than you understand.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...And what makes you say that?</p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>I read your file. You once worked for the GIP. They have nothing to do with Galatea... </p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>I don't know why they got you out of jail or why they made you do this. Going by your previous experiences alone, I believe what you know is very limited.</p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p>They used you again, du volltrottel.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Surely there must be a limit to how arrogant you can be, Stasi. </p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>What I do and who I do it for are none of your business, and I certainly have no obligation to tell you.</p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p>I can shoot you right now if you don't tell the truth. </p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p>So many people have died in Berlin already that nobody's going to blame me for killing a murderer's accomplice.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>The futility of your anger makes it all the more laughable.</p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>...Iaso's Boxes.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Hm?</p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>The cargo you were transporting are biochemical weapons called Iaso's Boxes. </p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>Several dozen small-scale terrorist attacks have taken place in and around Berlin over the past few months. Those were the weapons used during those incidents.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>The weapons I transported have nothing to do with terrorist attacks.</p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p>Oh, don't give me any of that! Did your client tell you they were going to use those weapons as fertilizer? </p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p>Wake the hell up! There's only one reason they were made, which is to KILL people! Transporting biochemical weapons makes you an accomplice to the murder of German citizens! </p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p>You were mouthing off about protecting the State the last time we met, is this how you're going to do it?</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>For the first time in the conversation, Hopps falls silent.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Do you have proof of this?</p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>...You can choose not to believe us. </p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>But if you refuse to cooperate with us, then the price will be the lives of several million Berlin citizens.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hopps turns his back to the two men. He looks down over the Berlin skyline, and falls silent once again.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>I don't know the ultimate destination of that cargo.</p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p>What?!</p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>...Are you willing to cooperate with us?</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>Terrorist attacks and political movements are different. They differ in their original intentions. </p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>I will not do anything that will jeopardize the future of our people. Everything I do is for the State.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...I hate traitors more than anything.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just then, Hopps' communicator suddenly rings.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...Hello? </p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...Yes, well done. </p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...Stay there, watch their movements.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After that terse exchange, he hangs up.</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>The cargo is being sent to Berlin Airport right now. That's where the job they assigned me ends. </p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>However, I've arranged for my people to lie in wait and keep an eye on the movement of the weapons. Soon we will know what they're doing.</p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p>So you already planned for this?</p>
+
+:sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...I knew they didn't choose me to do this for no reason.</p>
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>Berlin Airport... For safety's sake, let's get this information—</p>
+
+:background[] :classes[!night] /images/background/2021summer_jk_apartment2.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Sniper_Glass_Break.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The glass in front of Hopps' shatters as the sound of a gunshot fills the air. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hopps' expression changes immediately.</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Crisis.m4a
+
+:sprites[/0/] :remote[] :narrator[K] :color[#fff] <p>—Sniper! Get to cover!</p>
+
+:sprites[/0/] :remote[] :narrator[J] :color[#fff] <p>Scheiße!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K swiftly ducks behind the sofa. Meanwhile, J's eyes widen and he lunges at Hopps, who has crumpled to the ground.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-dorm.png
+
+:classes[fade-in !blank] :sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>Who was it? </p>
+
+:classes[fade-in !blank] :sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>Who asked you to send that cargo?! </p>
+
+:classes[fade-in !blank] :sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>A name! Give me a name!</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Hopps] :color[#fff] <p>...Medb...</p>
+
+:sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>...Medb? As in Queen Medb? </p>
+
+:sprites[NPC-Keven/4/] :remote[] :narrator[J] :color[#fff] <p>Is it a codename? A woman? Is it a woman? Hey!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hopps' eyes go wide. His chest has long since been soaked in the blood geysering from it. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He is no longer breathing.</p>
+
+:sprites[NPC-Jason/0/] :remote[] :narrator[K] :color[#fff] <p>J! We have to go now! The security guards will be here any moment!</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Jason/0/] :remote[] :narrator[K] :color[#fff] <p>Mona!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-cybercity.png
+
+:classes[fade-in !blank] :sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>I've pinpointed the sniper's location, I'm now in pursuit!</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_berlin.png
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:background[] :classes[!night] /images/background/2021white_berlin.png
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Stop right there!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The black shadow leaps from building to building, and Mona is having a hard time keeping up with her. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's unbelievable... She's an elite Doll, but it's taken her so long just to close the distance between the two of them. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There's no way her quarry is human.</p>
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>...!</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>You just don't know when to back off, do you? Women who don't know their place aren't popular with men, you know.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The tall woman suddenly comes to a halt. Mona stops as well, and the two of them face off on the roof as the cold wind blows.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>Drop your weapon! You're coming with me!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mona takes aim at the beautiful woman in front of her.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[SP9/0/] :remote[] :narrator[Mona] :color[#fff] <p>You...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The strength drains out of Mona's arms, and her weapon falls from her limp fingers. Her vision gradually grays out and darkens. All she can do is watch as the woman slowly approaches, but her limbs refuse to respond. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...It all happens in an instant.</p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>What a shame... </p>
+
+:sprites[NPC-Bramedb/3/] :remote[] :narrator[Bramedb] :color[#fff] <p>If you weren't a Doll, I might consider dating you.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thud. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mona collapses like a puppet whose strings have been cut.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

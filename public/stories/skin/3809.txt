@@ -1,0 +1,816 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"97typeS\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/97types/pic_97typeS_3807.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MAB38\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mab38/pic_MAB38.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"CETME556\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/cetme556/pic_CETME556.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/cetme556/pic_CETME556_3809.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MG3\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/mg3/pic_MG3_3806.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MP40\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mp40/pic_MP40.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"KSVK\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ksvk/pic_KSVK_3805.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-kalin/版娘.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/m_avg_casual.m4a\", \"/images/background/树林.png\", \"/images/background/bg-corridor.png\", \"/images/background/black.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/audio/bgm/BGM_War.m4a\", \"/audio/bgm/m_avg_hope.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/images/background/机场.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/bg-corridor.png
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...On the eve of Halloween.</p>
+
+:classes[!fade-in] :sprites[97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>Now recruiting, now recruiting! A test of courage is about to begin, the first one in who knows how long! </p>
+
+:classes[!fade-in] :sprites[97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>Is there anyone who wants to sign up as security staff?!</p>
+
+:sprites[MAB38/0/|97typeS/2/position] :remote[] :narrator[M38] :color[#fff] <p>Uh...can I sign up for the test of courage itself?</p>
+
+:sprites[MAB38/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>Ah, the player group is all filled up! </p>
+
+:sprites[MAB38/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>But being security's quite fun too. You get to see all kinds of things happening between various people! </p>
+
+:sprites[MAB38/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>How about it, why not be part of the security team?</p>
+
+:sprites[MAB38/0/|97typeS/2/position] :remote[] :narrator[M38] :color[#fff] <p>...No, it's okay, I'm sure I couldn't handle it...</p>
+
+:sprites[MAB38/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>Aw, how do you know if you don't even try...?</p>
+
+:sprites[97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>C'mon, don't run off so fast...</p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Model L] :color[#fff] <p>... </p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Are you recruiting people?</p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>Oh? If it isn't the lovely Model L! </p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>I'm sorry, but the player group for the test of courage is all filled up.</p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Aren't there openings in the security team?</p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>Hm? You actually want to work security? </p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>Are you sure? You like to play, don't you?</p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Since when did I give you that impression...</p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>Hehe, so you're saying that you're playful when you're not in front of me, then?</p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Model L] :color[#fff] <p>No, I'm not interested in anything other than my mission and my orders.</p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>Hm...mm?  </p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>You seem a bit weird today?</p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Model L] :color[#fff] <p>What do you mean?</p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>Let me think...</p>
+
+:sprites[97typeS/2/position] :remote[] :narrator[] :color[#fff] <p>Hawk turns around and thinks for a while...</p>
+
+:sprites[97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>Well, usually your reply would be, "W-what's wrong with having a little fun when I'm not on mission?!"</p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Model L] :color[#fff] <p>...You're the weird one.</p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>Alright, alright, maybe you were too tired from your last expedition. </p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>I've already sent the job description and the details for the security position to you.</p>
+
+:sprites[CETME556/0/|97typeS/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Yes, received.</p>
+
+:sprites[97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>See you later, then.</p>
+
+:classes[blank] :sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Yeah, see you.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several days later...</p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:classes[fade-in night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the night of the Halloween test of courage.</p>
+
+:classes[!fade-in] :sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Oh hey, so you're working with me, Model L. </p>
+
+:classes[!fade-in] :sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>I didn't expect you to be back so soon.</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>Are you...MG3...?</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Haha, you almost couldn't recognize me, huh?</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>Indeed, if I hadn't checked your ID signal...</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Hey! Are you saying I have no distinguishing features beyond my ID signal?!</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>Then why not come over in your usual outfit?</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Aw, how often does Halloween come by? Dressing up every now and then is fun.</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>We're not here to have fun. Keep an eye on your surroundings.</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Alright, alright. That said...</p>
+
+:sprites[MG3/4/] :remote[] :narrator[] :color[#fff] <p>MG3 stretches forcefully.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Nothing's happening anyway—</p>
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[blank fade-in !blank] :sprites[MP40/0/] :remote[] :narrator[MP40] :color[#fff] <p>Ugh... Why...is this happening?!</p>
+
+:classes[fade-in] :sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Hey, Model L, did you hear that?</p>
+
+:classes[!fade-in] :sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>Yes, analyzing... Target identified, it's MP40's signal. </p>
+
+:classes[!fade-in] :sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>Follow me, I know her coordinates!</p>
+
+:classes[blank] :sprites[MG3/4/] :remote[] :narrator[] :color[#fff] <p>MG3 grunts in approval and rushes over to MP40's position along with Model L.</p>
+
+:classes[fade-in !blank] :sprites[MP40/0/] :remote[] :narrator[MP40] :color[#fff] <p>(Whimpers)</p>
+
+:classes[!fade-in] :sprites[MG3/4/|MP40/0/] :remote[] :narrator[MG3] :color[#fff] <p>Are you alright? What happened?</p>
+
+:sprites[MG3/4/|MP40/0/] :remote[] :narrator[MP40] :color[#fff] <p>My precious candy... Someone stole it!</p>
+
+:sprites[CETME556/0/|MP40/0/] :remote[] :narrator[Model L] :color[#fff] <p>Was the culprit a Doll?</p>
+
+:sprites[CETME556/0/|MP40/0/] :remote[] :narrator[MP40] :color[#fff] <p>I didn't see who it was...but she had a very big hat!</p>
+
+:sprites[MG3/4/|MP40/0/] :remote[] :narrator[MG3] :color[#fff] <p>Aw, that's no help at all. </p>
+
+:sprites[MG3/4/|MP40/0/] :remote[] :narrator[MG3] :color[#fff] <p>There are tons of Dolls with hats today.</p>
+
+:sprites[MG3/4/|MP40/0/] :remote[] :narrator[MP40] :color[#fff] <p>Please, help me... Th-the Commander gave it to me.</p>
+
+:sprites[MG3/4/|MP40/0/] :remote[] :narrator[MG3] :color[#fff] <p>Well, no wonder. I was wondering why you were suddenly so into candy...</p>
+
+:sprites[MP40/0/] :remote[] :narrator[MP40] :color[#fff] <p>(Sniffles)</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[CETME556/0/] :remote[] :narrator[] :color[#fff] <p>Model L suddenly lets out a sigh from where she's been investigating on the sidelines.</p>
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>MG3, head to these coordinates. </p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Go and capture FF FNC.</p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Huh? </p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>We can't just look for someone wearing a hat to take the fall just because we don't have any leads.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[] :color[#fff] <p>Model L picks up a chocolate wrapper from the ground and holds it up to MG3's face.</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>This...this is...</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>It's a wrapper from the chocolates that FNC is always eating. </p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>If this isn't enough to get her to confess to her crimes, then hand it to the Commander to test the saliva on the wrapper.</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>I see.</p>
+
+:classes[blank] :sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Alright! Leave the catching to me!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In less than an hour, MG3 has seized FNC and returned the candy to MP40. </p>
+
+:classes[!night fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After that, Model L and MG3 solve many other problems caused by Dolls.</p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[fade-in night] :sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>...Phew. We sure did a lot of running tonight. Let's take a break so I can catch my breath.</p>
+
+:classes[!fade-in] :sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>Yeah... I'm starting to feel a little tired too.</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Haha, good thing I've got Model L as my teammate. You're as reliable as always.</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>You don't have to lick my boots. I don't care about anything that isn't related to the mission or my orders.</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Huh? You sound different from your usual self.</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>Even you think so...? How am I different? </p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>I've always considered my mission and my orders as my top priorities.</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Hm... Now that I think about it, that does seem to be the case. </p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Sorry, maybe I was just imagining things.</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>...Today might be Halloween, but everyone's being a bit too lively tonight, don't you think?</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Well, it IS a festive event. It's times like these when you put your troubles aside and just run around and have as much fun as you can. </p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>The joy you experience during the festival can serve as the motivation to help you overcome your difficulties the next day, and in all the days to come.</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>I'm guessing you're the kind of Doll who only starts writing your mission logs right before the debriefing, right?</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Hahaha, you caught me.</p>
+
+:classes[blank] :sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>After all, yesterday I...</p>
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Ah—! What the heck is this?!</p>
+
+:classes[fade-in] :sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Looks like there's another Doll in distress.</p>
+
+:classes[!fade-in] :sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>This is a pretty tough job. We don't even have time to chat.</p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Let's head out!</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Do you know where to go?</p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>That sounded like M870's, I remember how she chased me down on a motorbike and gave me a ticket for running on a motorway before... </p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>So I can recognize her voice anywhere. She must be a participant in the test of courage too, and I know exactly where she'd be!</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>...That statement is wrong on so many levels, I don't know which one to start with.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Ow—! Mayday! Mayday!</p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Looks like there's no time to rant about her; there's yet another Doll in trouble!</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Was that M870 again? </p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>It sounded like the same voice.</p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>It did sound like her...but it's also vaguely different. </p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Aw, I'm not too sure myself, but I think that voice came from the other direction.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Really now... There sure are a lot of Dolls in trouble tonight. </p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>You head over to M870's side. I'll handle the other one.</p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Got it. I'll send the coordinates to you. </p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Be careful when moving alone.</p>
+
+:classes[blank] :sprites[CETME556/0/] :remote[] :narrator[] :color[#fff] <p>Model L nods and heads the other way.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The cries for help keep coming, as though they were beckoning Model L.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ten minutes later... </p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Model L finally reaches the location of the person crying for help, only to find...</p>
+
+:background[] :classes[night] /images/background/bg-corridor.png
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:classes[fade-in night !blank] :sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Y-you're...</p>
+
+:classes[!fade-in] :sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>Hm?</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[] :color[#fff] <p>Model L frowns and glares at KSVK.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>That is because there is a Doll collapsed at KSVK's feet.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>That's...P90 on the ground!</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #A9A9A9">So that was you... I can't believe you're still imitating others at a time like this.</span></p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>Yeah...she accidentally passed out so I'm taking care of her.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Really? You don't look like you're taking care of her. </p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Rather...you look like you attacked her!</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>Now why would you think that? Shouldn't we all get along since we're both Griffin Dolls?</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>The precondition for getting along with you is...that you're actually a friend.</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>Have I offended you in some way? I can't believe you're doubting my very identity.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Could you show me your left hand?</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>Hm? That's part of my Halloween costume; taking it off would be very troublesome.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>I'm not talking about your costume. Today is Halloween, and there might be someone out there disguising themselves as another Doll as some kind of practical joke... </p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Show me your left hand. If you're the real KSVK, your left hand will definitely—</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Ugh...!</p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, Model L's vision flashes.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A fist slams into Model L's lower abdomen. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>By the time she realizes that, she is already on the ground.</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>I didn't expect you to be so perceptive, Miss Model L.</p>
+
+:sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>(Groans) As I thought, you're not KSVK!</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>Come see for yourself if I am KSVK or not.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>KSVK unwraps the bandages on her left arm. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It looks just like how Model L remembers it.</p>
+
+:sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>How could this be...? Your left arm's the same as KSVK's... </p>
+
+:sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>But KSVK would never attack a friend!</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>Don't worry, I didn't do anything to her... I merely "paid her back".</p>
+
+:sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>Payback?</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>Her karate chop from earlier HURT, by the way.</p>
+
+:sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>And am I going to receive some of your payback too?</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[] :color[#fff] <p>KSVK shakes her head.</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>I have no grudge against you, but for a minute there, I was worried you would ruin my plan. </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>Looks like I was worried for nothing.</p>
+
+:sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>What are you talking about...?</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>It's not even a problem now, because you— </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>You aren't the real Model L either, which is why you sensed the abnormality in me so quickly.</p>
+
+:sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>Enough nonsense! Who ARE you?!</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK] :color[#fff] <p>No need to worry, I'll tell you everything.</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Let me introduce myself. </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>What would be the easiest way for you to understand this? Oh yes, you can consider me KSVK's Dummy.</p>
+
+:sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>...!</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Judging by that look on your face, I'm guessing you don't believe that a Dummy could have a will of its own. </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>But there are exceptions to everything... If the mainframe lost consciousness, wouldn't a backup Dummy become the mainframe?</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[] :color[#fff] <p>Model L struggles to lift herself up and slowly gets to her feet.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Impossible... I've never heard of a program like that before.</p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Oh, don't be so silly. That's just a guess on my part. </p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>As for why I would make such a guess? </p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Naturally, it's because my main body has lost consciousness.</p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[Model L] :color[#fff] <p>Take your nonsense back. </p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[Model L] :color[#fff] <p>Something's wrong with you, KSVK's Dummy, because yesterday, KSVK and I were just—</p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #A9A9A9">What's happening?</span></p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>What did I do with you yesterday? </p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Let me guess...you can't remember?</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>That's strange...</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #A9A9A9">What's wrong? My memories of yesterday are a blur...</span></p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Why don't you try recalling the day before yesterday, or the day before that?</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>...</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Nothing comes to mind? Then let me tell you the truth.</p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[] :color[#fff] <p>KSVK's Dummy sidles up to Model L...</p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[Model L] :color[#fff] <p>You... What do you mean...? </p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[Model L] :color[#fff] <p>The real Model L is on an expedition and won't be back for another couple of days...? </p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[Model L] :color[#fff] <p>No, it can't be...</p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>There's no way I could be wrong about this. The only memories in my neural cloud that I'm absolutely certain are correct are those from yesterday. </p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>I was the last one who said goodbye to you, although I passed out 3 hours later.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>What expedition are you talking about?! I won't believe your nonsense!</p>
+
+:classes[blank] :sprites[CETME556/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, Model L seems to remember something...and she takes a couple of steps back.</p>
+
+:background[] :classes[night] /images/background/bg-corridor.png
+
+:classes[fade-in night !blank] :sprites[97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>You seem a bit weird today?</p>
+
+:classes[blank !fade-in] :sprites[97typeS/2/position] :remote[] :narrator[Type 97S] :color[#fff] <p>Alright, alright, maybe you were too tired from your last expedition.</p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:classes[blank night fade-in !blank] :sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Oh hey, so you're working with me, Model L. </p>
+
+:classes[blank night fade-in !blank] :sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>I didn't expect you to be back so soon.</p>
+
+:background[] :classes[night] /images/background/bg-corridor.png
+
+:classes[!night fade-in night] :sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>So I did go on a expedition...? Which means that right now, I'm...</p>
+
+:classes[!fade-in] :sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Looks like you still don't understand. Then let me tell you a defining difference between Dummies and their originals.</p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[Model L] :color[#fff] <p>...!</p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Namely, they don't care about "things that aren't their mission or orders".</p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[Model L] :color[#fff] <p>What?!</p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>In human terms, they would lack a soul, I think? After all, a Dummies' purpose is to carry out orders. </p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Which means, you're nothing more than a Dummy yourself. </p>
+
+:sprites[CETME556/0/|KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>But I'm not the same. I'm the Chosen One, the child of destiny.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Enough of your bullcrap! I won't believe it!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Model L raises her gun.</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>So you're pointing your gun at me? </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Very well. Go ahead and shoot.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>KSVK! Don't take a joke too far!</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>If you still don't believe me, then shoot me!</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[CETME556/0/] :remote[] :narrator[] :color[#fff] <p>Model L squeezes her trigger.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #A9A9A9">There must be something wrong with KSVK's neural cloud. We'll be able to fully repair her as long as I don't damage her core.</span></p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Sorry, KSVK, but I'm protecting Halloween tonight!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! —Or at least, that was what should have happened. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Model L finds that she is unable to pull the trigger.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>But...but why?</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Ahahahahaha! </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>You can't open fire without the mainframe's permission. Admit it, you're just a Dummy.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>What... </p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>I... </p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Am I really a Dummy?</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>You weren't chosen by destiny. I realized that when I touched you just now. </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Poor Model L. All you have is a Dummy's authorizations.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>What... Why... </p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>How, how could this be...</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Open your eyes and SEE. There can only be one child of destiny. </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>You can keep trying to stop me, if you still believe that you're the real Model L.</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[] :color[#fff] <p>KSVK's Dummy turns her back on Model L and begins cracking the code to the control room.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>...What are you doing?!</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>I'm going to spice up Halloween.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>You!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Model L tries to stop her, but finds herself unable to move.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #A9A9A9">What... Why is this happening?</span></p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #A9A9A9">Is it because I've realized that I'm just a Dummy?</span></p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #00CCFF">Mainframe program anomaly detected. Deactivating operational privileges.</span></p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Dammit! So she told me all of that to shut me down?!</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Just give up. You are like me; we are both malfunctioning Dummies. </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>But I was chosen by destiny, while you...are nothing more than fortune's fool.</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[] :color[#fff] <p>Model L's error correction functions have already been activated, and her systems are being shut down one after the other. </p>
+
+:sprites[CETME556/0/] :remote[] :narrator[] :color[#fff] <p>In the end, she can't even glare at KSVK any more...</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her vision starts turning white...</p>
+
+:classes[blank] :sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #A9A9A9">So I was never Model L to begin with...</span></p>
+
+:classes[blank] :sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #A9A9A9">I'm just a malfunctioning Dummy...a bug...</span></p>
+
+:classes[blank] :sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #A9A9A9">And how can a bug stop another bug...?</span></p>
+
+:background[] :classes[night] /images/background/bg-corridor.png
+
+:audio[] /audio/bgm/BGM_War.m4a
+
+:classes[fade-in night !blank] :sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>...Even so.</p>
+
+:classes[!fade-in] :sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Even so, I am STILL a member of Griffin! </p>
+
+:classes[!fade-in] :sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>At the very least, I have to...</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Urrrrgh...!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Another punch connects with Model L's body.</p>
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>I can't believe you can still move even in such a state. </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>I can't afford to let a moment's carelessness upset the grand plan. </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Now please, do your part as a malfunctioning Dummy and wait to be picked up.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>...</p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several hours later, at the finishing line of the test of courage.</p>
+
+:classes[!fade-in] :sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Now that I've collected data on all the Dolls, I can begin the upload.</p>
+
+:classes[!fade-in] :sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p><span style="color: #00CCFF">System Message - Data Uploading. Estimated time to completion - 3 minutes.</span></p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Humph. You kept calling yourself a child of destiny, but you were nothing more than a plaything for destiny yourself. </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Your mainframe is truly pathetic, KS—</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>That's enough!</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>—!</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[] :color[#fff] <p>KSVK's Dummy looks around, trying to locate the person who just spoke.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the next moment, KSVK's Dummy stares into the shadows of the grove, at the flash of silver—</p>
+
+:audio[] /audio/bgm/m_avg_hope.m4a
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>I'll put a stop to you.</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Tsk... This Dummy again? </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>What can you do? Do you think you can stop me just because you changed clothes?</p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Quite the opposite; the ONLY thing I can do is stop you.</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Humph, ridiculous—</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Blam! The report of a rifle echoes forth. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A massive flare blasts the night apart and in the next moment...a bullet grazes KSVK's cheek.</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>W-what?! You can shoot? </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>But how...Dummies shouldn't be able to open fire without orders from their mainframe!</p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>I'll repeat myself - the only thing I can do is stop you. </p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>The Commander gave me a special order; put down KSVK's rogue Dummy. </p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Even if it's just for this brief moment, I'm the real Model L.</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>...! </p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>You actually contacted the Commander while on the verge of shutdown?!</p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>I won't let you use KSVK's face for your villainy any longer.</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Model L loads three rounds, each with a different tip, into her magazine.</p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>Pretty talk for something that's not even a Doll...!</p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>So what? My strength exists for the Commander! </p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>I shall punish you in place of the real KSVK! </p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Miracles don't come out of nothing; they only emerge in the split second where lives collide!</p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p><span style="font-size: 1.2em">DARK PURGATORY SLASH!</span></p>
+
+:sprites[KSVK/4/] :remote[] :narrator[KSVK's Dummy] :color[#fff] <p>—!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bullet hits KSVK in the chest and she immediately passes out.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in !blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Commander, I've succeeded in immobilizing KSVK's Dummy. </p>
+
+:classes[!night fade-in !blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>The custom-made silver bullets were effective and did not damage her bodily functions.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">Well done. I'll send someone over to pick her up.</span></p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Commander, what's my next mission?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">Go meet up with MG3, and if there's nothing special going on, that'll be all.</span></p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Understood.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...30 minutes later.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Why can't I connect? The performance of Griffin Dolls is just terrible.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the same time, Model L and MG3 meet at the entrance of the test of courage.</p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:classes[fade-in night !blank] :sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Oh my, you've changed into a new outfit after just a few hours apart. Don't tell me your some kind of impostor</p>
+
+:classes[!fade-in] :sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>How rude! </p>
+
+:classes[!fade-in] :sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>Besides, I do dress up from time to time.</p>
+
+:sprites[CETME556/2/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Hahahaha, the way you try to cover up your feelings is just like you.</p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #A9A9A9">Just like Model L, huh...</span></p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>No, I've always been me. You must be imagining things...</p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>Um, maybe it's because this outfit makes my boobs look smaller.</p>
+
+:sprites[CETME556/2/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Eh?! I'm suddenly really jealous now...</p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>Speaking of which , did anything special happen on your end?</p>
+
+:classes[blank] :sprites[CETME556/2/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Yeah, but it's a long story...</p>
+
+:classes[fade-in !blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>... </p>
+
+:classes[fade-in !blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>I see, a lot happened to you too. </p>
+
+:classes[fade-in !blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>And thanks to you, the Commander's safe.</p>
+
+:classes[!fade-in] :sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>That said, I still kind of want to get rid of these annoying things... </p>
+
+:classes[!fade-in] :sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p> (Sighs) Isn't there a way to enlarge things when they need to be big and shrink them down when they need to be small? </p>
+
+:classes[!fade-in] :sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Something like the bubble gum 95 and the others eat.</p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>... </p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>Hahahaha, how could there be such a thing? It'd pop on contact.</p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Hehe...you're finally laughing. </p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>That's the real you.</p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>Hm? ...What do you mean by that?</p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>I mean, you shouldn't keep pushing yourself. You're ready to keel over any minute, right? </p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Our work for the day is over. Let's go back.</p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>So it's over, huh... But I...</p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Aw, no need to be shy. I'll carry you back! </p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Don't hesitate when you can rely on your friends. Come on!</p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>...MG3. </p>
+
+:sprites[CETME556/2/position|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #A9A9A9">I...</span></p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[] :color[#fff] <p>Model L backs up a couple of steps, as though she's remembering something.</p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>...No, there's something else I have to do.</p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Huh?</p>
+
+:sprites[MG3/4/] :remote[] :narrator[] :color[#fff] <p>MG3 takes a few seconds to respond with a sigh.</p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Alright then, your eyes tell me you're deadly serious. </p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Then I'll go report to the Commander first. </p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>See you later.</p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Yeah...see you...later.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Model L watches MG3 leave, then she heads into a corner. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>This place should do. Beginning neural cloud upload.</p>
+
+:classes[blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #00CCFF">System Message - Data Uploading. Independent operation order terminated. Estimated time to standby mode - 5 minutes.</span></p>
+
+:classes[blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>I'm sorry, MG3...but the autonomous operations permission that the Commander gave me is about to end.</p>
+
+:classes[blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Therefore...I can't go back with you, and I certainly can't rely on you...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>After all, I'm not Model L. I'm just one of her Dummies...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>So I'll record the day's events in her neural cloud in order for the real Model L to rely on you.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>...That's also why I'm wearing this mask, so I can hide my identity to the very end.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>If I get the chance...I'd like to go on a test of courage with everyone.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p>Still, it's nothing to get sentimental about. After all, I'm sure the real Model L will fulfill that wish some day.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Model L] :color[#fff] <p><span style="color: #00CCFF">System Message - Neural cloud upload complete. Terminating autonomous operation mode.</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Doll on Recovery Duty] :color[#fff] <p>Commander, we've found Model L's Dummy. Please give us the order to execute a forced shutdown. </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Doll on Recovery Duty] :color[#fff] <p>...Understood, doing so now.</p>
+
+:background[] :classes[night] /images/background/bg-corridor.png
+
+:audio[] /audio/bgm/GF_Daily02_loop.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Several days later.</p>
+
+:classes[!fade-in] :sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>MG3, let's run a test of courage!</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Didn't we have one a few days ago? You and I were in charge of security that night!</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>So run another one!</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>But why?</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>Aw, just play along! Let's go, MG3!</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>But Halloween's over... </p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Wait, don't tell me you didn't attend back then just so you could run another one?!</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[Model L] :color[#fff] <p>That wasn't me, I didn't go for it!</p>
+
+:sprites[CETME556/0/|MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>...Say what?</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Come on, come on!</p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>W-what's going on...?</p>
+
+:sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>You seem confused.</p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Of course I am. </p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Ah! Model L...there's two of you?!</p>
+
+:sprites[CETME556/0/] :remote[] :narrator[Model L] :color[#fff] <p>Hehe, I'll tell you the rest during the test of courage!</p>
+
+:sprites[MG3/4/] :remote[] :narrator[MG3] :color[#fff] <p>Wait, don't pull my... At least don't pull me by the strap!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And so, MG3 is dragged off by the two Model Ls. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They do not notice the Commander and Kalina watching over them from afar.</p>
+
+:sprites[NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Hehe, you sure are generous, Commander. You even spent your bonus to let that girl stay active. </p>
+
+:sprites[NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>Even so, she can only remain active for the duration of this Halloween.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>That's fine. Time goes by in the blink of an eye, both for us and for them.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>As long as...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in blank !blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>As long as we can make bonds and memories during that "blink"... </p>
+
+:classes[!night fade-in blank !blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Then that "blink" will never truly disappear. </p>
+
+:classes[!night fade-in blank !blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Thank you, Commander...thank you for believing in someone like me... </p>
+
+:classes[!night fade-in blank !blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>My Halloween's not over yet... So next up... </p>
+
+:classes[!night fade-in blank !blank] :sprites[CETME556/2/position] :remote[] :narrator[Model L] :color[#fff] <p>Model L, MG3, let's begin the test of courage!</p>

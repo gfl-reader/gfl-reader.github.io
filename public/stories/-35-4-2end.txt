@@ -1,0 +1,270 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-7\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-7/BOSS-7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-6\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-6/Destroyer.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-kalin/版娘-7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"KP31\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/kp31/pic_KP31_310.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G11\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/g11/pic_G11_1602.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/19christmas_2.png\", \"/images/background/雪地.png\", \"/audio/bgm/m_19christmas_avg.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_Memorial.m4a\", \"/images/background/19christmas_3.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/bg-temporarybase.png\", \"/images/background/bg-djmaxlight.png\", \"/images/background/作战室avg.png\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/images/background/bg-dorm.png\", \"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/background/bg-barxmas.png\", \"/audio/se/AVG_tele_connect.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19christmas_2.png
+
+:audio[] /audio/bgm/GF_Daily02_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In the Griffin base, outside Architect's room. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A Dinergate rushes in and jumps onto the desk before pushing the present it's been entrusted with through the supply port. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It runs off right after that, as though it has sensed the angry cries in the distance. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Architect curiously picks up the gift and examines it...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Haha, you really do have a gift for me every year, my dear Lady Knight. </p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Unfortunately, I won't be able to give you a present in return this year either... </p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Architect] :color[#fff] <p>Still, Merry Christmas...</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Behind a shady corner near the Griffin base.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[BOSS-7/0/通讯框] :remote[BOSS-7/0] :narrator[Gager] :color[#fff] <p><span style="color: #00CCFF">My plan succeeded, I'm heading over to the rendezvous point to wait for you.</span> </p>
+
+:classes[!fade-in] :sprites[BOSS-7/0/通讯框] :remote[BOSS-7/0] :narrator[Gager] :color[#fff] <p><span style="color: #00CCFF">You've got 10 minutes to show up.</span></p>
+
+:sprites[BOSS-6/0/|BOSS-7/0/通讯框] :remote[BOSS-7/0] :narrator[Destroyer] :color[#fff] <p>What? Your plan succeeded?! </p>
+
+:sprites[BOSS-6/0/|BOSS-7/0/通讯框] :remote[BOSS-7/0] :narrator[Destroyer] :color[#fff] <p>Wait a minute, I've lost contact with all my Dinergates...</p>
+
+:sprites[BOSS-6/0/|BOSS-7/0/通讯框] :remote[BOSS-7/0] :narrator[Gager] :color[#fff] <p><span style="color: #00CCFF">An expected outcome.</span></p>
+
+:sprites[BOSS-7/0/通讯框] :remote[BOSS-7/0] :narrator[Gager] :color[#fff] <p><span style="color: #00CCFF">Hurry up and fall back. Griffin will find you if you stay there, and I trust you don't want to end up keeping that idiot company.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The transmission ends.</p>
+
+:sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>B-but...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Destroyer glances back and forth between the jet-black screen of her radar sensor and her chronometer.</p>
+
+:audio[] /audio/bgm/GF_Memorial.m4a
+
+:sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>Ughhh... What should I do? </p>
+
+:sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>I'm out of time, and I don't have anything to show for a day's worth of hard work...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Destroyer flops down on the ground and starts crying loudly.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Is someone crying?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Destroyer hurriedly shushes herself and burrows into the nearest patch of vegetation.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She can hear the Commander's footsteps slowly approaching...</p>
+
+:classes[!fade-in] :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>Oh no... Is Griffin going to capture me too...? </p>
+
+:classes[!fade-in] :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>I don't want to humiliate myself like Architect... </p>
+
+:classes[!fade-in] :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>If Dreamer finds out, she'll make fun of me for years... </p>
+
+:classes[!fade-in] :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>I might as well just blow myself up...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander's footsteps stop in front of a trembling bush that bulges in a strange way before smiling tiredly.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Ahem. While I don't know where you're from, you sound like you haven't gotten a present. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>As it happens, I have an extra one on me, so I'll leave it here. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Merry Christmas.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Destroyer's eyes seem to blaze in the darkness, and she charges at the voice's source with a speed she's never shown before...</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Bonk—" </p>
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Destroyer's hard forehead collides with the Commander's chin, as the latter is kneeling in front of the bush...</p>
+
+:classes[!fade-in] :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>M-Merry Christmas!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>While the Commander is still dazed from the collision, Destroyer takes advantage of this and speeds off with present in hand.</p>
+
+:background[] :classes[night] /images/background/bg-temporarybase.png
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At the rendezvous point.</p>
+
+:classes[!fade-in] :sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>And here I was thinking I wouldn't see you until after we captured the Griffin base.</p>
+
+:sprites[BOSS-6/0/|BOSS-7/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>You should save your vivid imagination for making up an excuse to give to Agent.</p>
+
+:sprites[BOSS-6/0/|BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>... </p>
+
+:sprites[BOSS-6/0/|BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>So you managed to get that present you wanted so badly in the end? </p>
+
+:sprites[BOSS-6/0/|BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>Let's go.</p>
+
+:sprites[BOSS-6/0/|BOSS-7/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>Yeah, but if we go back empty-handed after expending all these resources, won't Agent...</p>
+
+:sprites[BOSS-6/0/|BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>Don't worry.</p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>Besides, you won't remember anything once you wake up.</p>
+
+:classes[blank] :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>...</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Near the Griffin base. The stricken Commander spends a long time in a daze before finally managing to get up.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Which base was that Doll from, anyway? </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Why does it feel like the whole world is out to get me today...</p>
+
+:audio[] /audio/bgm/m_19christmas_avg.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the commander was halfway through muttering to himself, he hears Springfield call out from behind.</p>
+
+:sprites[/0/] :remote[] :narrator[Springfield] :color[#fff] <p>Commander?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Hm?</p>
+
+:background[] :classes[!night] /images/background/19christmas_3.png
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander looks back and sees the T-Dolls all assembled in a lively gathering, with several of them under the Christmas tree—</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Springfield] :color[#fff] <p>Aren't you going to join us at the party? Everyone's waiting for you.</p>
+
+:sprites[/0/] :remote[] :narrator[FAL] :color[#fff] <p>Thanks for the scarf, Commander! </p>
+
+:sprites[/0/] :remote[] :narrator[FAL] :color[#fff] <p>I like it a lot; I didn't expect you to have such good taste...</p>
+
+:sprites[/0/] :remote[] :narrator[Gr G36] :color[#fff] <p>Look, Commander! I love this—</p>
+
+:sprites[/0/] :remote[] :narrator[SVD] :color[#fff] <p>Don't move around, FAL. I'll cut off the tag for you.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander smiles, then winces in pain before walking back to the others while cradling a swollen jaw.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Alright, I'm coming.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>THE END.</p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Inside the Command Center. </p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina is double-checking the details of the base repair expenses with HQ.</p>
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:classes[!fade-in] :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p> Mm, bill it to Area S09's Commander. </p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>Yes, it's still the same account.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After putting down the phone, Kalina looks outside at the Commander, who's heading towards the base, and sighs from the bottom of her heart.</p>
+
+:sprites[NPC-Kalin/7/黑屏1] :remote[] :narrator[Kalina] :color[#fff] <p>Sorry about this, Commander...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>THE REAL END.</p>
+
+:background[] :classes[!night] /images/background/bg-barxmas.png
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At the lively Griffin base party. </p>
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As everyone is engrossed in opening and showing their presents off to each other, a sinister silhouette approaches the DVD player, which is currently looping some chill Christmas carols.</p>
+
+:classes[!fade-in] :sprites[KP31/2/] :remote[] :narrator[Suomi] :color[#fff] <p>I can't believe they're playing something so plain and boring even though it's Christmas. </p>
+
+:classes[!fade-in] :sprites[KP31/2/] :remote[] :narrator[Suomi] :color[#fff] <p>A big event like this deserves music that's just as grand and spectacular!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suomi pulls out a death metal album with a black CD case from inside her coat, then gently slides it into the DVD player. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As she turns the volume all the way up and presses the play button, she can't help but whisper to herself—</p>
+
+:classes[blank] :sprites[KP31/2/] :remote[] :narrator[Suomi] :color[#fff] <p>Fire—!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>THE REAL REAL END</p>
+
+:background[] :classes[night] /images/background/bg-dorm.png
+
+:classes[fade-in night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...An explosion jolts Gr G11 awake from her dreams.</p>
+
+:classes[!fade-in] :sprites[G11/6/] :remote[] :narrator[Gr G11] :color[#fff] <p>Ugh... What's going on?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gr G11 rubs her eyes and climbs off the bed.</p>
+
+:sprites[G11/6/] :remote[] :narrator[Gr G11] :color[#fff] <p>Whoa— Where am I?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gr G11 squints and looks around.</p>
+
+:sprites[G11/6/] :remote[] :narrator[Gr G11] :color[#fff] <p>Um... isn't this the Commander's room? </p>
+
+:sprites[G11/6/] :remote[] :narrator[Gr G11] :color[#fff] <p>Why am I sleeping here?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gr G11's eyes are drawn to the bill displayed on the monitor.</p>
+
+:sprites[G11/6/] :remote[] :narrator[Gr G11] :color[#fff] <p>What a long string of numbers... That's a lot of money! </p>
+
+:sprites[G11/6/] :remote[] :narrator[Gr G11] :color[#fff] <p>That scary UMP45... Did she sell me to the Commander at last?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The abrupt sound of hasty footsteps outside the door startles Gr G11 so much she squeals and tries to flee through the window, only to crash into a warm embrace.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[416] :color[#fff] <p><span style="color: #87CEFA">Where are you running, Gr G11?! You almost knocked me down!</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>Where did you guys go (sobs)—</p>
+
+:sprites[/0/] :remote[] :narrator[UMP9] :color[#fff] <p><span style="color: #FFA500">Hahaha, don't cry, take a look at this!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gr G11 rubs her eyes and sees an out-of-print Undersea Zombie King action figure from "The Flying Dead"!</p>
+
+:sprites[/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>Wooowww—</p>
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="color: #8B4513">This piece of merch costs as much as you'd make in ten lifetimes of working for me, not counting inflation and collectors' value. Which means, Gr G11—</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gr G11 doesn't wait for UMP45 to finish before she climbs onto 416's back.</p>
+
+:sprites[/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>I know, I'll follow you forever...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As everyone laughs, Gr G11 clings to 416's back, delighted with the figure in her hands...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Gr G11] :color[#fff] <p>Merry Christmas... Hehe...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>THE REAL REAL REAL END.</p>
+
+:background[] :classes[!night] /images/background/bg-djmaxlight.png
+
+:audio[] /audio/bgm/GF_Daily02_loop.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>There really isn't anything else, Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>You can stop tapping now.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>We're going to go celebrate Christmas—</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Merry Christmas, dearest Commander!</p>

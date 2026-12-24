@@ -1,0 +1,128 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-7\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-7/BOSS-7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-9\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-9/BOSS-9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SOPII\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/sopii/SOPII_T.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/sopii/SOPII_SAD.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m16/M16A1_T.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ro635/pic_RO635.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ro635/pic_RO635_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1887\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m1887/pic_M1887.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/雪地.png\", \"/images/background/冰湖.png\", \"/audio/se/Battlefield.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/audio/bgm/GUN_CineTense_loop.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/Alarm.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/雪地.png
+
+:audio[] /audio/bgm/GUN_CineTense_loop.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Battlefield.m4a
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>Hey! Architect, where are you aiming? </p>
+
+:sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>Griffin T-Dolls are running all over the place! Where is your artillery?!</p>
+
+:sprites[BOSS-9/0/通讯框|BOSS-7/0/] :remote[BOSS-9/0] :narrator[Architect] :color[#fff] <p>Arghhhhhh I'm having a hard time over here too! The black shirts have cut off my power supply again! </p>
+
+:sprites[BOSS-9/0/通讯框|BOSS-7/0/] :remote[BOSS-9/0] :narrator[Architect] :color[#fff] <p>My forces can't guard all the power sources so my cannons are only functioning at half capacity! Come help me out!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[BOSS-9/0/|BOSS-7/0/] :remote[BOSS-9/0] :narrator[Gager] :color[#fff] <p>If I come back to base, all our important outposts will be taken by Griffin. </p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/] :remote[BOSS-9/0] :narrator[Gager] :color[#fff] <p>I'll send you some of my troops to guard the auxiliary power supply.</p>
+
+:se[] /audio/se/Battlefield.m4a
+
+:sprites[BOSS-9/0/|BOSS-7/0/] :remote[BOSS-9/0] :narrator[Architect] :color[#fff] <p>Arghhhhhh can't I just come out and fight them myself?!</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[BOSS-9/0/|BOSS-7/0/] :remote[BOSS-9/0] :narrator[Gager] :color[#fff] <p>You're too dumb. If you head out, you'll definitely be surrounded. </p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/] :remote[BOSS-9/0] :narrator[Gager] :color[#fff] <p>Stay in the base and blow up any T-Doll that runs past you! </p>
+
+:sprites[BOSS-9/0/|BOSS-7/0/] :remote[BOSS-9/0] :narrator[Gager] :color[#fff] <p>Leave everything outside to me...</p>
+
+:se[] /audio/se/Battlefield.m4a
+
+:sprites[BOSS-9/0/] :remote[BOSS-9/0] :narrator[Architect] :color[#fff] <p>Gager... </p>
+
+:sprites[BOSS-9/0/] :remote[BOSS-9/0] :narrator[Architect] :color[#fff] <p>B-Be safe! </p>
+
+:sprites[BOSS-9/0/] :remote[BOSS-9/0] :narrator[Architect] :color[#fff] <p>Make sure you come back alive! Do you hear-</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Connection broken.</p>
+
+:classes[blank] :sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>Architect? </p>
+
+:classes[blank] :sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>Calling Architect! Do you copy?! </p>
+
+:classes[blank] :sprites[BOSS-7/0/] :remote[] :narrator[Gager] :color[#fff] <p>Even comms are down... Could it be 404's doing...?</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>I was going to let them be, but looks like I was too soft... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>I will never surpass Dreamer if I keep wavering... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>I must be more brutal! More deranged!</p>
+
+:se[] /audio/se/Alarm.m4a
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>All troops heed my order! Change of objective! Abandon previous plan of capture! </p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[Gager] :color[#fff] <p>From now on, kill every non-AR Team T-Doll on sight!</p>
+
+:background[] :classes[!night] /images/background/冰湖.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meanwhile.</p>
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[!fade-in] :sprites[SOPII/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>RO, looks like Squad 404's move is working!</p>
+
+:sprites[M16/3/] :remote[] :narrator[M16A1] :color[#fff] <p>It's our turn. </p>
+
+:sprites[M16/3/] :remote[] :narrator[M16A1] :color[#fff] <p>Let's infiltrate the base and open the gateway now.</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>...</p>
+
+:sprites[M1887/0/通讯框|RO635/0/] :remote[M1887/0] :narrator[M1887] :color[#fff] <p>Calling RO. Gager's attack is getting more ferocious. </p>
+
+:sprites[M1887/0/通讯框|RO635/0/] :remote[M1887/0] :narrator[M1887] :color[#fff] <p>Can we retreat now?</p>
+
+:sprites[M1887/0/|RO635/0/] :remote[M1887/0] :narrator[RO635] :color[#fff] <p>Not yet, M1887... </p>
+
+:sprites[M1887/0/|RO635/0/] :remote[M1887/0] :narrator[RO635] :color[#fff] <p>Not even close...</p>
+
+:sprites[M1887/0/|RO635/0/] :remote[M1887/0] :narrator[M1887] :color[#fff] <p>But we might not be able to keep this up for long.</p>
+
+:sprites[M1887/0/|RO635/0/] :remote[M1887/0] :narrator[RO635] :color[#fff] <p>It would actually be more dangerous if you do.</p>
+
+:sprites[M1887/0/|RO635/0/] :remote[M1887/0] :narrator[M1887] :color[#fff] <p>What?</p>
+
+:sprites[RO635/4/] :remote[] :narrator[RO635] :color[#fff] <p>Everyone, a slight change of plan. </p>
+
+:sprites[RO635/4/] :remote[] :narrator[RO635] :color[#fff] <p>Please keep engaging the two Ringleaders.</p>
+
+:sprites[M16/3/] :remote[] :narrator[M16A1] :color[#fff] <p>Where are we going, RO?</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>A communication outpost. I'm leaving it to you to get in touch with Helian, M16.</p>
+
+:sprites[SOPII/2/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>But...Helian's rescue party is too big! They won't make it here in time!</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>Then what if...</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>What if we ask the Commander to come first?</p>
+
+:sprites[M16/3/] :remote[] :narrator[M16A1] :color[#fff] <p>... </p>
+
+:sprites[M16/3/] :remote[] :narrator[M16A1] :color[#fff] <p>The weather condition and the Sangvis blockades on the way all pose considerable risks to the vanguard...</p>
+
+:classes[blank] :sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>That's not the point, M16, SOP II... </p>
+
+:classes[blank] :sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>If it were M4, she would trust her commander, wouldn't she?</p>

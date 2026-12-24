@@ -1,0 +1,74 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m4a1/M4A1_T.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/m4a1/M4A1_SAD.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Persica\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/npc-persica/pic_NPC-Persica_8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/npc-persica/pic_NPC-Persica_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/npc-persica/pic_NPC-Persica_10.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/npc-persica/pic_NPC-Persica_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SOPII\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sopii/pic_M4 SOPMOD II.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/sopii/SOPII_T.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/sopii/SOPII_SAD.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15/pic_AR15.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/images/background/17xh-shootingrange.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/se/AVG_tele_connect.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-shootingrange.png
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[fade-in !blank] :sprites[M4A1/3/] :remote[] :narrator[M4A1] :color[#fff] <p>Miss Persica, we have completed the mission as instructed. </p>
+
+:classes[fade-in !blank] :sprites[M4A1/3/] :remote[] :narrator[M4A1] :color[#fff] <p>Please provide further directions.</p>
+
+:classes[!fade-in] :sprites[NPC-Persica/11/通讯框] :remote[NPC-Persica/11] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">You girls have been mumbling in the back for a while now. What were you chatting about?</span></p>
+
+:sprites[NPC-Persica/9/|M4A1/2/] :remote[NPC-Persica/9] :narrator[M4A1] :color[#fff] <p>...</p>
+
+:sprites[NPC-Persica/9/|SOPII/0/] :remote[NPC-Persica/9] :narrator[M4 SOPMOD II] :color[#fff] <p>About what's for dinner!</p>
+
+:sprites[NPC-Persica/9/|AR15/0/] :remote[NPC-Persica/9] :narrator[AR15] :color[#fff] <p>We had some disagreements about operational procedures, but they were resolved through discussions.</p>
+
+:sprites[NPC-Persica/9/] :remote[NPC-Persica/9] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">I see...</span></p>
+
+:sprites[NPC-Persica/9/] :remote[NPC-Persica/9] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">I thought you girls had figured it out already...</span></p>
+
+:sprites[AR15/0/] :remote[] :narrator[AR15] :color[#fff] <p>...</p>
+
+:sprites[M4A1/3/] :remote[] :narrator[M4A1] :color[#fff] <p>Miss Persica, if you'll excuse me, I'd like to know—</p>
+
+:sprites[NPC-Persica/9/通讯框|M4A1/3/] :remote[NPC-Persica/9] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">Why was Operation Viper used as the template for this experiment?</span></p>
+
+:sprites[NPC-Persica/9/|M4A1/3/] :remote[NPC-Persica/9] :narrator[M4A1] :color[#fff] <p>Yes. Please clarify.</p>
+
+:sprites[NPC-Persica/13/|M4A1/3/] :remote[NPC-Persica/13] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">Well... About that... </span></p>
+
+:sprites[NPC-Persica/13/|AR15/0/] :remote[NPC-Persica/13] :narrator[AR15] :color[#fff] <p>It's for?</p>
+
+:sprites[NPC-Persica/13/] :remote[NPC-Persica/13] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">...It's a secret.</span></p>
+
+:sprites[SOPII/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>Come on?! You can't just leave us hanging like that!</p>
+
+:sprites[NPC-Persica/10/通讯框|SOPII/3/] :remote[NPC-Persica/10] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">Heheh. If you so desperately want to know, wait until the experiment's completion so you can ask me yourself in my lab. </span></p>
+
+:sprites[NPC-Persica/10/|M4A1/3/] :remote[NPC-Persica/10] :narrator[M4A1] :color[#fff] <p>But...</p>
+
+:sprites[NPC-Persica/10/通讯框|M4A1/3/] :remote[NPC-Persica/10] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">While the experiment is indeed based on data from Operation Viper, you aren't allowed to slack off and just copy your previous behavioral logic.</span></p>
+
+:sprites[NPC-Persica/10/通讯框|M4A1/3/] :remote[NPC-Persica/10] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">I need your most authentic data to recreate the state you were in during that mission. So give me your best!</span></p>
+
+:sprites[NPC-Persica/10/|M4A1/3/] :remote[NPC-Persica/10] :narrator[M4A1] :color[#fff] <p>Yes! We'll take it seriously.</p>
+
+:sprites[NPC-Persica/10/] :remote[NPC-Persica/10] :narrator[Persica] :color[#fff] <p><span style="color: #00CCFF">Good kitties. Time for a break, the next round will start in fifteen minutes.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[AR15/0/] :remote[] :narrator[AR15] :color[#fff] <p>...</p>
+
+:sprites[AR15/0/] :remote[] :narrator[AR15] :color[#fff] <p>She ended up saying nothing after all.</p>
+
+:sprites[M4A1/2/] :remote[] :narrator[M4A1] :color[#fff] <p>Miss Persica has always been like this... </p>
+
+:sprites[M4A1/2/] :remote[] :narrator[M4A1] :color[#fff] <p>Looks like we have no choice but to complete the mission as instructed, so—</p>
+
+:sprites[SOPII/2/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>What should we get for dinner?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

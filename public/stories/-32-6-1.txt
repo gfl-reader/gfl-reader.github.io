@@ -1,0 +1,414 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Dorothy\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/dorothy/pic_Dorothy.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/dorothy/pic_Dorothy_Cry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/dorothy/pic_Dorothy_Shy.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/dorothy/pic_Dorothy_Sad.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/dorothy/pic_Dorothy_Smile.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/dorothy/pic_Dorothy_Fear.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Stella\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/stella/pic_Stella.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/stella/pic_Stella_Angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/stella/pic_Stella_Smile.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Sei\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sei/pic_SEI.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/sei/pic_SEI_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/sei/pic_SEI_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/sei/pic_SEI_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bodyguard1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-bodyguard1/NPC-Bodyguard1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Jason\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-jason/NPC-Jason.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"WA2000\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/wa2000/pic_WA2000.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MP5\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mp5/pic_MP5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MP446\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mp446/pic_MP446.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bodyguard2\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-bodyguard2/NPC-Bodyguard2.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/bg-corridor.png\", \"/images/background/black.png\", \"/images/background/bg7-3.png\", \"/audio/se/Runstep.m4a\", \"/images/background/bg-cybercity.png\", \"/audio/se/AVG_door_storehouse.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/m_va_showtime.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/m_va_digital_drive.m4a\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/bgm/m_va_follow_the_trail.m4a\", \"/audio/bgm/m_va_troubling_news.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/bgm/m_va_hopes_and_dreams.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/bg-corridor.png
+
+:audio[] /audio/bgm/m_va_showtime.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>I... </p>
+
+:classes[!fade-in] :sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Where am I... </p>
+
+:classes[!fade-in] :sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>And... </p>
+
+:classes[!fade-in] :sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>What am I doing...</p>
+
+:sprites[Dorothy/2/shake] :remote[] :narrator[Dorothy] :color[#fff] <p>Uwah! Why are my legs moving on their own! </p>
+
+:sprites[Dorothy/2/shake] :remote[] :narrator[Dorothy] :color[#fff] <p>Where is this place! What am I doing!?</p>
+
+:sprites[Stella/0/|Dorothy/2/] :remote[] :narrator[Stella] :color[#fff] <p>Keep it down, the White Knight mechs are about to find us! Focus on running! Hurry!</p>
+
+:sprites[Stella/0/|Dorothy/2/] :remote[] :narrator[Dorothy] :color[#fff] <p>Stella??</p>
+
+:sprites[Stella/0/|Dorothy/2/] :remote[] :narrator[Dorothy] :color[#fff] <p>What happened? Wasn't my mind taken over by my big sister?</p>
+
+:sprites[Stella/0/|Dorothy/2/] :remote[] :narrator[Stella] :color[#fff] <p>Anna suddenly released her control over you. I took advantage of the opportunity to hack into you and take over your body!</p>
+
+:sprites[Stella/2/|Dorothy/2/] :remote[] :narrator[Stella] :color[#fff] <p>...Dorothy, what's with you?</p>
+
+:sprites[Stella/0/|Dorothy/5/] :remote[] :narrator[Dorothy] :color[#fff] <p>I-It's nothing...</p>
+
+:sprites[Stella/0/|Dorothy/5/] :remote[] :narrator[Dorothy] :color[#fff] <p>I just feel like...I...I've...been...</p>
+
+:sprites[Stella/2/|Dorothy/5/] :remote[] :narrator[Stella] :color[#fff] <p>I don't know what happened on Anna's side of things, but this might be our only chance to escape.</p>
+
+:sprites[Stella/0/|Dorothy/5/] :remote[] :narrator[Dorothy] :color[#fff] <p>Hacking...control... </p>
+
+:sprites[Stella/0/|Dorothy/5/] :remote[] :narrator[Dorothy] :color[#fff] <p>To think...you could actually do something like this...</p>
+
+:sprites[Stella/2/|Dorothy/5/] :remote[] :narrator[Stella] :color[#fff] <p>Dorothy...? </p>
+
+:sprites[Stella/2/|Dorothy/5/] :remote[] :narrator[Stella] :color[#fff] <p>You don't look quite right. I'm sorry if I hacked you for too long; it might have damaged your neural cloud. </p>
+
+:sprites[Stella/2/|Dorothy/5/] :remote[] :narrator[Stella] :color[#fff] <p>I'll help you clear your cache afterward and cool off your overheated modules—</p>
+
+:sprites[Dorothy/5/shake] :remote[] :narrator[Dorothy] :color[#fff] <p>Uwaaahhh!—! </p>
+
+:sprites[Dorothy/5/shake] :remote[] :narrator[Dorothy] :color[#fff] <p>I can't take it anymore—!</p>
+
+:se[] /audio/se/Runstep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Dorothy suddenly breaks into a sprint!</p>
+
+:sprites[Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>Dorothy, wait! There's a—!</p>
+
+:sprites[Dorothy/5/] :remote[] :narrator[Dorothy] :color[#fff] <p>Hack me, Stella! Hack me hard like you've never hacked me before!!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Thump!</p>
+
+:sprites[Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>Er...Dorothy? Are you alright?</p>
+
+:sprites[Stella/2/|Dorothy/2/] :remote[] :narrator[Dorothy] :color[#fff] <p>Uuu... </p>
+
+:sprites[Stella/2/|Dorothy/2/] :remote[] :narrator[Dorothy] :color[#fff] <p>I ran into a wall, I need to do a self-test...</p>
+
+:sprites[Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>Get up quick, the White Knights are still behind us!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Stella looks at the wall ahead of them.</p>
+
+:sprites[Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>...Dammit! Why is this a dead end? </p>
+
+:sprites[Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>I've seen the blueprint, there should be a path here...</p>
+
+:sprites[Stella/2/] :remote[] :narrator[???] :color[#fff] <p>That's because there is a secret tunnel here.</p>
+
+:sprites[Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>!? There's a voice from behind the wall... </p>
+
+:sprites[Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>And this voice is... </p>
+
+:sprites[Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>Sei! Is that you, Sei!?</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The wall in front of Stella slowly opens up, and a female White Knight emerges.</p>
+
+:sprites[Sei/0/] :remote[] :narrator[Sei] :color[#fff] <p>Long time no see, Stella.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[Sei/0/|Stella/0/] :remote[] :narrator[] :color[#fff] <p>...Stella freezes for a moment, then rushes up to hug Sei.</p>
+
+:sprites[Sei/0/|Stella/3/] :remote[] :narrator[Stella] :color[#fff] <p>Ah... </p>
+
+:sprites[Sei/0/|Stella/3/] :remote[] :narrator[Stella] :color[#fff] <p>Why are you... </p>
+
+:sprites[Sei/0/|Stella/3/] :remote[] :narrator[Stella] :color[#fff] <p>It's like...I'm in a dream... </p>
+
+:sprites[Sei/0/|Stella/3/] :remote[] :narrator[Stella] :color[#fff] <p>I feel like I could die right now with no regrets.</p>
+
+:sprites[Sei/4/|Stella/3/] :remote[] :narrator[Sei] :color[#fff] <p>(Laughs) Then I'd have come all this way for nothing, Stella.</p>
+
+:sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Uuu...I'm awake.</p>
+
+:sprites[Dorothy/5/] :remote[] :narrator[Dorothy] :color[#fff] <p>What are you doing, honeys! We'd best get out of here!</p>
+
+:classes[blank] :sprites[Sei/2/] :remote[] :narrator[Sei] :color[#fff] <p>Hello, Prime Minister Dorothy. </p>
+
+:classes[blank] :sprites[Sei/2/] :remote[] :narrator[Sei] :color[#fff] <p>I'm Sei P. Asagiri of Unit 765, the Blitzkrieg Corps, at your service.</p>
+
+:background[] :classes[!night] /images/background/bg7-3.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!night fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Sei drags the two of them into the secret tunnel and closes the door.</p>
+
+:audio[] /audio/bgm/m_va_follow_the_trail.m4a
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The three of them head downwards through the dark passage.</p>
+
+:sprites[Stella/3/] :remote[] :narrator[Stella] :color[#fff] <p>Thank goodness you came, Sei, I didn't think you'd...</p>
+
+:sprites[Sei/0/|Stella/3/] :remote[] :narrator[Sei] :color[#fff] <p>I heard all sorts of things along the way. About Prime Minister Dorothy, Anna, and you, Stella. </p>
+
+:sprites[Sei/0/|Stella/3/] :remote[] :narrator[Sei] :color[#fff] <p>Then I rushed all the way here, and it seems I made it just in time.</p>
+
+:sprites[Sei/0/|Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>There was actually a secret tunnel here? Even I didn't know about it!</p>
+
+:sprites[Sei/0/|Dorothy/0/] :remote[] :narrator[Sei] :color[#fff] <p>This is a secret escape tunnel of the White Knights. Only Captain-level members are authorized to use it. </p>
+
+:sprites[Sei/0/|Dorothy/0/] :remote[] :narrator[Sei] :color[#fff] <p>Let's keep going. We'll be able to leave through the HQ's back door within about ten minutes.</p>
+
+:sprites[Sei/0/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>But you're only a Vice-Captain, and a human at that.</p>
+
+:sprites[Sei/0/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>Yes, but Captain Jericho gave me the authorization anyway. </p>
+
+:sprites[Sei/0/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>She said that natives needed it more, because we only lived once.</p>
+
+:sprites[Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>Sei... </p>
+
+:sprites[Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>What happened to Jericho?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Sei sighs.</p>
+
+:sprites[Sei/3/] :remote[] :narrator[Sei] :color[#fff] <p>Stella, I can't believe you're asking how she is after you made me do something like that...</p>
+
+:sprites[Sei/3/|Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>I'm sorry, but... </p>
+
+:sprites[Sei/3/|Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>What I mean is...Dolls' neural clouds can be backed up... </p>
+
+:sprites[Sei/3/|Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>And if you just... It would be like it never happened...</p>
+
+:sprites[Sei/3/|Stella/2/] :remote[] :narrator[Sei] :color[#fff] <p>I can't just pretend that it never happened, Stella! </p>
+
+:sprites[Sei/3/|Stella/2/] :remote[] :narrator[Sei] :color[#fff] <p>Look at what you made me do! Jericho might forget, but what about me? I'll remember this forever!</p>
+
+:sprites[Sei/3/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>I'm sorry for getting you involved in this... </p>
+
+:sprites[Sei/3/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>I can try to fix it, like say, memory erasure surgery...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[Sei/2/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>I didn't kill Jericho.</p>
+
+:audio[] /audio/bgm/m_va_hopes_and_dreams.m4a
+
+:sprites[Sei/2/|Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>What?</p>
+
+:sprites[Sei/0/|Stella/2/] :remote[] :narrator[Sei] :color[#fff] <p>What happened was that she was hoping that I'd kill her, so I'd feel better about it. </p>
+
+:sprites[Sei/0/|Stella/2/] :remote[] :narrator[Sei] :color[#fff] <p>I missed my first shot, and then, I just couldn't...finish the job. </p>
+
+:sprites[Sei/0/|Stella/2/] :remote[] :narrator[Sei] :color[#fff] <p>I left her outside, where she could call for help... I believe that she'll survive, and I believe that after this, she'll be on our side.</p>
+
+:sprites[Sei/0/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>I understand...and it doesn't matter now, anyway. </p>
+
+:sprites[Sei/0/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>My original plan...was to use the Parapluie virus to take control of all the Griffin Dolls and then overthrow Dorothy to root out Anna, which would solve everything.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[Sei/0/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>How did you become...the supreme leader of S.F.?</p>
+
+:audio[] /audio/bgm/m_va_troubling_news.m4a
+
+:sprites[Sei/0/|Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>I once asked Alma...the best hacker on Earth, to look into S.F....</p>
+
+:sprites[Sei/0/|Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>And then on the night when we were supposed to make an exchange, Alma was secretly arrested by the White Knights, which got me worried...</p>
+
+:sprites[Dorothy/2/shake|Stella/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>I didn't know about that! It must have been my sister... She must have done it...</p>
+
+:sprites[Dorothy/2/|Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>And so I stuck to the arrangement with Alma and went to the place where the Dolls who had gone on the mission would make the trade. </p>
+
+:sprites[Dorothy/2/|Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>In the end, I didn't find Super-Shorty or IDW, but they still finished their mission... </p>
+
+:sprites[Dorothy/2/|Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>...They had delivered the body of the S.F. Mastermind, Elisa, to the meeting point.</p>
+
+:sprites[Dorothy/2/|Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>I didn't want to let their sacrifices be in vain, so I studied Elisa's internal structure and extracted her S.F. module for my own use. </p>
+
+:sprites[Dorothy/2/|Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>And then I kept on researching the truth on S.F., the Earth Computer, and Anna...</p>
+
+:sprites[Sei/2/|Stella/2/] :remote[] :narrator[Sei] :color[#fff] <p>That certainly sounds like you, Stella.</p>
+
+:sprites[Sei/2/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>I once swore an oath that I would pay any price to save Griffin City... </p>
+
+:sprites[Sei/2/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>But now the situation is completely out of control. It's nothing like what I imagined...</p>
+
+:sprites[Sei/2/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>You can't control everything, Stella. </p>
+
+:sprites[Sei/2/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>You've been like that ever since you were young, and while you are considerate of others, a lot of times...you're too harsh. </p>
+
+:sprites[Sei/2/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>You're overly rational, and you keep thinking that you have to bear the entire burden by yourself, which is why you keep overlooking how others feel...</p>
+
+:sprites[Sei/2/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>Because I've always thought...it would be a rational and correct course of action as long as it turns out for the best and the cost is acceptable.</p>
+
+:sprites[Sei/2/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>Perhaps you're right, but you can't be right all the time. You can't rely solely on yourself. </p>
+
+:sprites[Sei/2/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>A lot of times, trust is more reliable than orders.</p>
+
+:sprites[Dorothy/0/|Stella/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>That's right! If you had discussed things with me beforehand, both of us would have ended up in a better situation, at the very least.</p>
+
+:sprites[Dorothy/0/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>B-But I did do something useful, right!? </p>
+
+:sprites[Dorothy/0/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>At least I managed to find Anna, the last boss of this entire matter, right?</p>
+
+:sprites[Dorothy/4/|Stella/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Yeah, you did, but where is she now?</p>
+
+:sprites[Dorothy/4/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>That's the problem, but I don't believe there's anyone in this world who doesn't exist.</p>
+
+:sprites[Sei/4/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>(Laughs) Is that some kind of tongue-twister? </p>
+
+:sprites[Sei/4/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>But you might be right, Stella. You're the smartest human I've ever met. Surely you must have some clue, right?</p>
+
+:sprites[Sei/4/|Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>I can't be sure....</p>
+
+:sprites[Sei/4/|Stella/2/] :remote[] :narrator[Stella] :color[#fff] <p>Our enemy this time is completely beyond my frame of reference. She might actually be a "god"...</p>
+
+:sprites[Sei/3/|Stella/2/] :remote[] :narrator[Sei] :color[#fff] <p>Or she might just be a ghost, but it doesn't matter what she is, Stella. </p>
+
+:sprites[Sei/3/|Stella/2/] :remote[] :narrator[Sei] :color[#fff] <p>Do you still remember what you said to me when I was surrounded by S.F. at the Apollo Trust Bank?</p>
+
+:sprites[Sei/3/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>A person does not lose hope until the bitter end.</p>
+
+:sprites[Sei/4/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>Yeah, and then I jumped off the building and escaped with my life. </p>
+
+:sprites[Sei/4/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>It's not the bitter end yet, Stella.</p>
+
+:sprites[Sei/4/|Stella/3/] :remote[] :narrator[Stella] :color[#fff] <p>That's right... </p>
+
+:sprites[Sei/4/|Stella/3/] :remote[] :narrator[Stella] :color[#fff] <p>You're still with me, so the worst hasn't come to pass yet... I still have hope. </p>
+
+:sprites[Sei/4/|Stella/3/] :remote[] :narrator[Stella] :color[#fff] <p>But this time, I don't think I can rely entirely on myself... </p>
+
+:sprites[Sei/4/|Stella/3/] :remote[] :narrator[Stella] :color[#fff] <p>Dorothy, can you think of anything about your sister? Any kind of clue would help.</p>
+
+:sprites[Dorothy/4/|Stella/3/] :remote[] :narrator[Dorothy] :color[#fff] <p>Hmm... </p>
+
+:sprites[Dorothy/4/|Stella/3/] :remote[] :narrator[Dorothy] :color[#fff] <p>Do you know of the VA-11 bar? It's on a street corner in a residential district.</p>
+
+:sprites[Dorothy/4/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>That bar... I went there a few times after seeing it on *Kira* Miki's blog. What about it?</p>
+
+:sprites[Dorothy/4/|Sei/0/] :remote[] :narrator[Sei] :color[#fff] <p>VA-11 Hall-A??</p>
+
+:sprites[Dorothy/6/|Sei/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>That's right, looks like you've all been there! I've been there a few times myself! </p>
+
+:sprites[Dorothy/6/|Sei/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Anna often mentioned that place... </p>
+
+:sprites[Dorothy/6/|Sei/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>She once said...that it was the beginning of everything.</p>
+
+:sprites[Dorothy/6/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>The beginning of everything? In a civilian district bar? </p>
+
+:sprites[Dorothy/6/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>Is there anything special about it?</p>
+
+:sprites[Sei/0/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>I went there for the first time several hours ago at Captain Jericho's recommendation. </p>
+
+:sprites[Sei/0/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>It was filled with the smell of soap and dog urine, and the boss there was a pretty interesting character, but it's just an ordinary bar. </p>
+
+:sprites[Sei/0/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>Or perhaps...it was more ordinary than an ordinary bar. There were no sexily-dressed bartenders putting on extravagant mixing shows.</p>
+
+:sprites[Sei/0/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>We'll have to check it out. Perhaps something may be hidden there.</p>
+
+:sprites[Sei/3/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>Won't it be dangerous? If Anna ends up being there too...</p>
+
+:sprites[Sei/3/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>It's very likely that Anna won't be there. She just left Dorothy's body a moment ago, and she hasn't tried to take control again so far. I'm sure something must have happened. </p>
+
+:sprites[Sei/3/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>However, you should send a message to Jericho just in case, Sei. Ask her to send Dolls from the White Knights to meet over there.</p>
+
+:sprites[Sei/3/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>Alright, but I'm not sure if she'll agree.</p>
+
+:sprites[Dorothy/4/|Stella/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>All of Griffin City is in a mess now. We're not the only ones who want to save the world. I'm sure everyone must be on the move! </p>
+
+:sprites[Dorothy/4/|Stella/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Of course, if we're heading to that bar, I'm sure there'll be a lot of problems to deal with along the way.</p>
+
+:sprites[Sei/3/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>We'll face those problems real soon. </p>
+
+:sprites[Sei/3/|Stella/0/] :remote[] :narrator[Sei] :color[#fff] <p>Everyone, we're almost at the exit. There may be a dozen mechs waiting for us at the doorway.</p>
+
+:sprites[Sei/3/|Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>Buy me some time. I'll do my best to get more Dolls under my control to help us.</p>
+
+:sprites[Sei/3/|Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>Leave it to Dangerous Dorothy, then! My whole body was remodelled for this moment!</p>
+
+:sprites[Sei/3/|Dorothy/6/] :remote[] :narrator[Sei] :color[#fff] <p>Your hands are MIRD113s... That means...</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[Sei/3/|Dorothy/3/] :remote[] :narrator[Dorothy] :color[#fff] <p>I can fire Class 5 rounds from my fingertips! That's right, this is why I didn't need many bodyguards!</p>
+
+:sprites[Sei/2/] :remote[] :narrator[Sei] :color[#fff] <p>Are you prepared? Get ready!</p>
+
+:background[] :classes[night] /images/background/bg-cybercity.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/m_va_digital_drive.m4a
+
+:se[] /audio/se/AVG_door_storehouse.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Sei raises her weapon and pulls open the exit door of the secret tunnel.</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Bangbang! Bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...And then the three of them see a chaotic melee outside, with the wreckage of White Knight mechs littered all over the ground.</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[Human Bodyguard] :color[#fff] <p>Prime Minister Dorothy, are you alright?</p>
+
+:sprites[NPC-Jason/0/] :remote[] :narrator[Human News Reporter K] :color[#fff] <p>Hey, you guys finally showed up!</p>
+
+:sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>Hahaha, I told you the natives are reliable!</p>
+
+:sprites[Sei/2/|Dorothy/0/] :remote[] :narrator[Sei] :color[#fff] <p>Earlier I asked the humans and the Dolls to buy us time so we could flee the building. </p>
+
+:sprites[Sei/2/|Dorothy/0/] :remote[] :narrator[Sei] :color[#fff] <p>I didn't think...that they had held out for this long.</p>
+
+:sprites[Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>Stella, sometimes people will help you, even without the Parapluie virus.</p>
+
+:sprites[Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>So trust is more reliable than orders, huh...</p>
+
+:sprites[WA2000/0/通讯框] :remote[WA2000/0] :narrator[WA2000] :color[#fff] <p>Hailing Stella. </p>
+
+:sprites[WA2000/0/通讯框] :remote[WA2000/0] :narrator[WA2000] :color[#fff] <p>...To your left.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Bang!</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A bullet pierces a mech rushing up from the side.</p>
+
+:sprites[Stella/0/] :remote[] :narrator[Stella] :color[#fff] <p>Hmph, you haven't run yet?</p>
+
+:sprites[WA2000/0/通讯框] :remote[WA2000/0] :narrator[WA2000] :color[#fff] <p>What are you saying? Who else could afford my services besides you?</p>
+
+:sprites[Stella/3/] :remote[] :narrator[Stella] :color[#fff] <p>I'll pay you double if you survive. </p>
+
+:sprites[Stella/3/] :remote[] :narrator[Stella] :color[#fff] <p>Everyone! We still have a sliver of hope, so please lend me your strength! </p>
+
+:sprites[Stella/3/] :remote[] :narrator[Stella] :color[#fff] <p>But this time, I won't use Parapluie. Instead, I hope you will choose to help us of your own free will!</p>
+
+:sprites[MP5/0/] :remote[] :narrator[Gr MP5] :color[#fff] <p>That...person is...</p>
+
+:sprites[MP446/0/] :remote[] :narrator[Viking] :color[#fff] <p>That's the suspicious native who bumped into Gr MP5! So this is all her doing—</p>
+
+:sprites[Dorothy/2/] :remote[] :narrator[Dorothy] :color[#fff] <p>Everyone in Griffin City! Please hear me out! </p>
+
+:sprites[Dorothy/2/] :remote[] :narrator[Dorothy] :color[#fff] <p>I made many mistakes in the past, and I ran away from many problems. </p>
+
+:sprites[Dorothy/2/] :remote[] :narrator[Dorothy] :color[#fff] <p>The facts have proven that I was wrong, and now I see you, every Doll, every human, every screw, and every living cell!</p>
+
+:sprites[Dorothy/2/] :remote[] :narrator[Dorothy] :color[#fff] <p>I've always known...that someone was pulling the strings behind everything in Griffin City from behind the scenes. </p>
+
+:sprites[Dorothy/2/] :remote[] :narrator[Dorothy] :color[#fff] <p>I thought that you were as cowardly and afraid as I was, that you couldn't handle the truth, so I did my best to hide the secret of this city and tried to tell everyone that all was well...</p>
+
+:sprites[Dorothy/0/] :remote[] :narrator[Dorothy] :color[#fff] <p>But today, you're fighting bravely! I underestimated your courage and the hope in all of your hearts! So...</p>
+
+:sprites[Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>I! The Dorothy Haze that everyone knows and loves! </p>
+
+:sprites[Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>I ask you to help us! For the sake of Griffin City...and Earth's last hope! I ask you to help me fight the cloaked enemy of Griffin City to the very end!</p>
+
+:sprites[MP446/0/] :remote[] :narrator[Viking] :color[#fff] <p>It's Prime Minister Dorothy! She finally came out and said the truth!</p>
+
+:sprites[NPC-Jason/0/] :remote[] :narrator[Human News Reporter K] :color[#fff] <p>Hmph, this is what a Prime Minister should sound like.</p>
+
+:sprites[MP5/0/] :remote[] :narrator[Gr MP5] :color[#fff] <p>W-We'll help too! </p>
+
+:sprites[MP5/0/] :remote[] :narrator[Gr MP5] :color[#fff] <p>Turn your Imprint coefficient up to the max! We'll show them the power of Griffin Dolls!</p>
+
+:sprites[NPC-Bodyguard1/0/shake] :remote[] :narrator[Human Bodyguard] :color[#fff] <p>Ohhhhhhhh!</p>
+
+:sprites[NPC-Bodyguard2/0/shake] :remote[] :narrator[Human Bodyguard] :color[#fff] <p>Our hearts for Dorothy—!</p>
+
+:sprites[Sei/4/] :remote[] :narrator[Sei] :color[#fff] <p>Looks like you've really bolstered the morale.</p>
+
+:sprites[Stella/3/] :remote[] :narrator[Stella] :color[#fff] <p>I have to admit, you all have different ways of doing things from me, but they're all very effective.</p>
+
+:sprites[Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>We have different methods, but we're all trying to achieve the same goal! </p>
+
+:sprites[Dorothy/6/] :remote[] :narrator[Dorothy] :color[#fff] <p>Don't let your guard down. The city's filled with White Knight mechs, and we'll have to fight our way through them!</p>
+
+:classes[blank] :sprites[Sei/4/] :remote[] :narrator[Sei] :color[#fff] <p>Let's go! Our target is the VA-11 bar! I'll lead the way and take us there as soon as possible!</p>

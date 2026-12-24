@@ -1,0 +1,920 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR18\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ar18/AR18_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ar18/AR18_N_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ar18/AR18_N_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ar18/AR18_N_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Erma\", \"sprites\": [{\"name\": \"14\", \"url\": \"/images/erma/pic_Erma_NPC_15.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"17\", \"url\": \"/images/erma/pic_Erma_NPC_18.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/erma/pic_Erma_NPC_14.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"15\", \"url\": \"/images/erma/pic_Erma_NPC_16.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"19\", \"url\": \"/images/erma/pic_Erma_NPC_20.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"20\", \"url\": \"/images/erma/pic_Erma_NPC_21.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"18\", \"url\": \"/images/erma/pic_Erma_NPC_19.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"23\", \"url\": \"/images/erma/pic_Erma_NPC_24.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Griffin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-griffin/NPC-Griffin(0).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-griffin/NPC-Griffin(1).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ump9mod/pic_UMP9Mod_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ump9mod/pic_UMP9Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ump9mod/pic_UMP9Mod_happy.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/ump9mod/pic_UMP9Mod_sad.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP40\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/ump40/pic_UMP40_smile.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ump40/pic_UMP40_lol.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ump40/pic_UMP40_sad.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G11Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/g11mod/pic_G11Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ar15mod/AR15Mod_无奈.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/ro635mod/pic_RO635Mod_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ro635mod/pic_RO635Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ro635mod/pic_RO635Mod_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ro635mod/pic_RO635Mod_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ro635mod/pic_RO635Mod_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow_laugh.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/GF_21summer_avg_Reunion.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/2023slow_towerfall_a.png\", \"/images/background/17xh-networld.png\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_20Winter_Burnfire_Loop.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/images/background/black.png\", \"/images/background/工厂背景avg.png\", \"/audio/bgm/GF_2022_Summer_AVG_2.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/单挑.png\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_20Winter_Doorbell.m4a\", \"/audio/bgm/BGM_23S_Expedition_Story.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_va_addingredient.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/images/background/202404_elmo_blackzone.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dead Sea, Avernus.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_towerfall_a.png
+
+:audio[] /audio/bgm/BGM_23S_Expedition_Story.m4a
+
+:se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Explosions continue to dully rumble on while sharp, intermittent blasts interrupt every so often. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The looming twin towers are engulfed in flames, with charred remains and burning flesh scattered all over. The sight is so gruesome and horrific it practically deserves to be called the Gates of Hell.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_elmo_blackzone.png
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Doorbell.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">"Attention, all personnel of the Elmo—initiating vehicle-wide self-diagnostic. The procedure will be completed at 0425."</span></p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 enters the ops room on board the Elmo just as the broadcast announcement is finished.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>I have come to give you a battlefield report. </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Operation Muromets, whose objective is to destroy Avernus, has concluded. </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>The Western Tower is completely razed, and the Eastern Tower has a damage area of over 65%. </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Its propulsion system is confirmed to be inoperative, and the entire structure will be destroyed in a crash in an hour. </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>All dispatched units have been recalled, and a vehicle-wide self-diagnostic has been initiated on the Elmo.</p>
+
+:sprites[AR18/2/同时置暗,position] :remote[] :narrator[Commander] :color[#fff] <p>What's our withdrawal progress?</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Taraxacum returned to the Elmo five minutes ago and is currently undergoing full-body sterilization and having her wounds treated. </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Fe56, Daybreak, and Umbrella have all entered the safe zone and will arrive at the Elmo in approximately 15 minutes. </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>The sensitive site exploitation system is receiving data which includes all of Avernus' lab records and research reports...</p>
+
+:sprites[AR18/2/同时置暗,position] :remote[] :narrator[Commander] :color[#fff] <p>Good. Once we've got everyone, immediately allocate all available resources on the Elmo to repair our Dolls. </p>
+
+:sprites[AR18/2/同时置暗,position] :remote[] :narrator[Commander] :color[#fff] <p>Take care to preserve the data of the recovered neural clouds.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Understood. </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Meanwhile, Operation Aeneas, whose objective is to rescue Agent Angelia, has failed. </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>However, "Strongarm" has been recovered successfully.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Got it.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Operation Kriemhild overseen by Statesec is also nearing its final stage. They are still circling around in the airspace.</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>We'll leave the subsequent clean-up to them.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Special target codenamed "William" has been captured and is being held in Room 1021.</p>
+
+:sprites[AR18/2/同时置暗,position] :remote[] :narrator[Commander] :color[#fff] <p>Okay.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>That concludes my report on the "Expedition".</p>
+
+:sprites[AR18/2/同时置暗,position] :remote[] :narrator[Commander] :color[#fff] <p>Right. We'll start making our way back after we finish tallying our casualties and gathering the data.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Roger that.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Erma, check the communication logs and keep an eye on the data transfer status. Prepare to reconnect to Griffin's network.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[Erma/14/] :remote[] :narrator[Erma] :color[#fff] <p>Okay. I'm sure everyone will be quite happy to find themselves back on board the Elmo when they open their eyes again.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Taraxacum's sterilization and repairs should be finished by now, so please follow up on that.</p>
+
+:sprites[Erma/14/] :remote[] :narrator[Erma] :color[#fff] <p>No problem.</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma steps lightly out of the ops room, leaving the noisy clattering of keyboard keys and pinging on the comms behind.</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>Sorry, Commander, I'd like to double-check this with you—is the Elmo's autopilot destination still the same as before? Should I keep it as these coordinates on the edge of the "Dead Sea"?</p>
+
+:sprites[AR18/5/同时置暗,position] :remote[] :narrator[Commander] :color[#fff] <p>Yes.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Understood. Once the self-diagnostic is completed in 20 minutes, I will activate the autopilot if everything appears to be in order...</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Beep-beep-beep—the comms system suddenly chirps.</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, a comms request from the Earl.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander is just about to finally relax, but they have no choice but to straighten up again and drain their new cup of coffee in one gulp.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Put him on.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">First of all, I must offer my congratulations.</span> </p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Your unsanctioned action has been retroactively given an official seal of approval, and you have certainly done a wonderful job.</span> </p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">The "Dead Sea" is no longer off-limits, and you've even managed to secure the key target.</span></p>
+
+:sprites[NPC-Griffin/0/同时置暗,通讯框] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>...But we've lost more than we've gained.</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I did tell you to stop, remember?</span></p>
+
+:sprites[NPC-Griffin/0/同时置暗,通讯框] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>No, you had already decided to sacrifice Ange before that.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Death is never the destination. Besides, our lives are not entirely our own.</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">In our long journey, some are bound to leave us behind, while others join us halfway through.</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Be sensible, both for your sake and the sake of Kryuger and those at the base.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>I'm guessing you want me to hand "him" over to you?</p>
+
+:sprites[NPC-Griffin/1/] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">The Stasi's people are waiting on the border just beyond the "Dead Sea".</span> </p>
+
+:sprites[NPC-Griffin/1/] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">It doesn't matter to whom he is handed over. It is simply not up to you to decide his fate.</span> </p>
+
+:sprites[NPC-Griffin/1/] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I thought Kryuger would have made this clear to you.</span> </p>
+
+:sprites[NPC-Griffin/1/] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">You have done your part, now leave the rest to those who can bring an end to this farce.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>What are you planning to do with "him"?</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">...This is not a request, Commander.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Yes, I am aware.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">...You are not without weaknesses.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>I'm also aware of that.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I see you refuse to give up your obstinate ways.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>...All I want is an explanation. </p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Something to justify the blood spilled at my hands.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Not everything has closure or answers.</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">When you live to my age, you will understand that there is only so much we can do.</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">You should not blame yourself for things beyond your capability.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>But if I hand him over to you... </p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>That would make me personally responsible. </p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Especially if eradicating Paradeus for good isn't actually on your agenda.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Avernus crashed and burned right before your eyes, yet you still doubt Paradeus' demise.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>You know full well what I mean!</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Don't let emotions get the better of you, my young friend.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>There was a time I looked up to you, the same way I look up to Mr. Kryuger.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">...</span> </p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I see.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Looks like you've already made your decision.</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I will see you again soon, Commander.</span></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">You... as well as William.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The comms channel falls silent. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nobody wants to speak, but someone has to interrupt.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, we have Statesec on line 2.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>... </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Keep them busy. I need a minute to calm down.</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>...I'm afraid that isn't something I can do. </p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>Please stay strong.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">To hell with being strong!</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p><span style="font-size: 1.0em">I told you I needed a moment!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>For the first time in a very long while, the person on the verge of a breakdown finally loses their composure.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Give me five minutes. No, I'll take just one minute! </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Just let me cool my head alone!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I beg you...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander sinks dejectedly into their chair.</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At that, AR-18 relents and leaves the ops room in silence.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Repair workshop on board the Elmo.</p>
+
+:classes[!fade-in] :sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>Huh? Aren't you supposed to be in the ops room? What are you doing here?</p>
+
+:se[] /audio/se/AVG_20Winter_Doorbell.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">"Self-diagnostic is at 25%, estimated completion time in 15 minutes."</span> </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The vehicle broadcast answers Erma's questions.</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>As you can see, the self-diagnostic is running smoothly, so I've come to check on how the repairs are progressing.</p>
+
+:sprites[AR18/3/position|Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>Well... We've performed basic repairs on Taraxacum and Fe56. </p>
+
+:sprites[AR18/3/position/13/] :remote[] :narrator[Erma] :color[#fff] <p>We still don't have a suitable Doll frame replacement for UMP9, but her core is undamaged and ready for reinstallation. </p>
+
+:sprites[AR18/3/position|Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>Daybreak and Unicorn are still in the queue, and RO says she'll go last.</p>
+
+:sprites[AR18/5/position/13/] :remote[] :narrator[AR-18] :color[#fff] <p>What about Aliana?</p>
+
+:sprites[AR18/5/position/15/] :remote[] :narrator[Erma] :color[#fff] <p>She suffered a neural meltdown. We couldn't retrieve any data...</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>I see.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 spots UMP45 sitting quietly in a corner, staring at UMP9's neural core absentmindedly. She approaches tentatively, trying to discern the Doll's mental state.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>...I'm fine. My neural cloud is stable.</p>
+
+:sprites[AR18/5/position|UMP45Mod/0/] :remote[] :narrator[AR-18] :color[#fff] <p>Are you conversing with 9?</p>
+
+:sprites[AR18/5/position/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Yes, she says she's feeling bored.</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 picks up the cable connecting UMP45 and UMP9's neural core.</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>You need an external data-link to converse with each other?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Well, I'm not the only one she's talking to.</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>Who else?</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 gives a sly chuckle. Instead of answering the question, she just invites AR-18 into the chat room.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>Huh? What are you doing here, AR-18?!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>She's worried about you, apparently. You two go on and have a nice chat.</p>
+
+:sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>Really?! I'm touched...</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 pays no heed to the role she ought to be playing. Her keen gaze locks onto a girl with a casual smile who's sitting off to the side.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>You are?</p>
+
+:sprites[UMP40/3/] :remote[] :narrator[UMP40] :color[#fff] <p>Hello, I am UMP40.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>She's a personality construct based on my former partner; you can call her 40. The real 40 is long gone, obviously.</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>...Hello.</p>
+
+:sprites[UMP9Mod/3/] :remote[] :narrator[UMP9] :color[#fff] <p>Hey, don't just stand there. Come join us~</p>
+
+:sprites[UMP40/4/] :remote[] :narrator[UMP40] :color[#fff] <p>Yeah, where were we?</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>You were discussing how to protect your Doll frames from the elements when carrying out seaside missions. </p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Right, I'll leave you to it. I'm hopping off for a sec.</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>Hey, don't go, 45!</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45's figure disappears in a flash from the chat room that she had set up.</p>
+
+:sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>Humph, 45 is devious as always. She keeps dragging people in here to keep me busy just so she won't have to talk to me.</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>...So you're sisters as well.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 suddenly understands UMP45's sudden eagerness.</p>
+
+:sprites[UMP40/4/] :remote[] :narrator[UMP40] :color[#fff] <p>Haha, it's not true that 45 doesn't want to talk to you. </p>
+
+:sprites[UMP40/4/] :remote[] :narrator[UMP40] :color[#fff] <p>She simply doesn't know how to face you right now.</p>
+
+:sprites[UMP40/4/|UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>Why?</p>
+
+:sprites[UMP40/2/|UMP9Mod/4/] :remote[] :narrator[UMP40] :color[#fff] <p>Because it was a call she made that led to your destruction.</p>
+
+:sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>It's pretty common for T-Dolls to get destroyed. Besides, my neural cloud is perfectly fine... </p>
+
+:sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>She doesn't have to blame herself at all. Don't you agree, AR-18?</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>...Yes.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 starts searching for the exit of the chat room.</p>
+
+:sprites[UMP40/2/] :remote[] :narrator[UMP40] :color[#fff] <p>It took 45 a really long time to pull herself together after you went down.</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>Really...? What did she do when it happened?</p>
+
+:sprites[UMP40/2/] :remote[] :narrator[UMP40] :color[#fff] <p>First, she went berserk and wiped out the remaining enemies. </p>
+
+:sprites[UMP40/2/] :remote[] :narrator[UMP40] :color[#fff] <p>Then she just stared at your remains for a good few minutes.</p>
+
+:sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>45...</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>...</p>
+
+:sprites[UMP40/2/] :remote[] :narrator[UMP40] :color[#fff] <p>When she finally snapped out of it, she extracted your neural core and took measures to keep it safe.</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>Did she say anything when she had my neural core in her hands?</p>
+
+:sprites[UMP40/4/] :remote[] :narrator[UMP40] :color[#fff] <p>Yep, she said—</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Gossiping about me behind my back?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 reappears seemingly out of nowhere. She seems to be embracing UMP40 from behind, but she actually has her in a chokehold.</p>
+
+:sprites[UMP40/4/] :remote[] :narrator[UMP40] :color[#fff] <p>No way.</p>
+
+:sprites[UMP9Mod/3/] :remote[] :narrator[UMP9] :color[#fff] <p>45, you're back!</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Mhmm, and I've even brought two new guests for your little tea party.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>So this is where you guys have been loafing around.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[G11Mod/0/] :remote[] :narrator[G11] :color[#fff] <p>Ugh... Get me a bed, 45...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 seizes this timely opportunity to make her escape.</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>I am not the best conversationalist... Please excuse me.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>Alright, alright. Sorry for bothering you.</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45 opens the door for AR-18 to leave. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP40 extricates herself from the boisterous dogpile and comes up to see her off.</p>
+
+:sprites[UMP40/4/] :remote[] :narrator[UMP40] :color[#fff] <p>Goodbye, AR-18. I hope we'll meet again.</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>Sure. </p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>...Goodbye.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 lets out a sigh of relief and makes to leave Squad 404's space.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>40 doesn't get to meet Dolls from the outside very often.</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>That does seem to be the case.</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>You'll keep this a secret for me, I hope?</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Of course.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/单挑.png
+
+:audio[] /audio/bgm/GF_22W_BGM_2.m4a
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The moment AR-18 pulls open the door of the repair room, she is confronted with an impertinent face in the corridor.</p>
+
+:classes[!fade-in] :sprites[Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>Something seems off about you.</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[AR-18] :color[#fff] <p>...Not at all.</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>Something's totally off. You look positively glum.</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[AR-18] :color[#fff] <p>Nonsense.</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>...Okay, you're actually pretty expressionless, but I can still see you're not happy. </p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>Wasn't Operation Muromets a success? We've knocked Avernus out of the sky, so what's the problem?</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[AR-18] :color[#fff] <p>...I'm afraid the real war is yet to come.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>Huh?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Gazing at Erma's bemused expression, AR-18 realizes that even though they are sisters, it still feels a bit inappropriate to discuss such matters with Erma.</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>Nothing. I blurted that out without thinking.</p>
+
+:sprites[AR18/3/position|Erma/15/] :remote[] :narrator[Erma] :color[#fff] <p>...I have a feeling... </p>
+
+:sprites[AR18/3/position|Erma/15/] :remote[] :narrator[Erma] :color[#fff] <p>That people are not happy because we failed to rescue a certain somebody?</p>
+
+:sprites[AR18/5/position|Erma/15/] :remote[] :narrator[AR-18] :color[#fff] <p>Hm?</p>
+
+:sprites[AR18/5/position|Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>Haven't you noticed? The Dolls coming out of the repair bay are all putting on a brave face.</p>
+
+:sprites[AR18/5/position|Erma/13/] :remote[] :narrator[AR-18] :color[#fff] <p>...I thought you were utterly clueless. </p>
+
+:sprites[AR18/5/position|Erma/13/] :remote[] :narrator[AR-18] :color[#fff] <p>Turns out I'm the clueless one.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>What?</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>...The Commander has lived through so much strife and witnessed so much death and suffering. </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>I thought their heart would have long since rusted and grown cold.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>But I was wrong. </p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>It would seem that I'm the only one who is cold and indifferent.</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>...Probably because you're the "Instructor".</p>
+
+:sprites[AR18/5/position|Erma/19/] :remote[] :narrator[AR-18] :color[#fff] <p>...</p>
+
+:sprites[AR18/5/position|Erma/20/] :remote[] :narrator[Erma] :color[#fff] <p>You're more used to being the "Instructor" than "AR-18". </p>
+
+:sprites[AR18/5/position|Erma/20/] :remote[] :narrator[Erma] :color[#fff] <p>You feel the need to remain calm and collected in the face of everything.</p>
+
+:sprites[AR18/5/position|Erma/20/] :remote[] :narrator[AR-18] :color[#fff] <p>You think so? </p>
+
+:sprites[AR18/5/position|Erma/20/] :remote[] :narrator[AR-18] :color[#fff] <p>...Maggie is the only one who retained her memory of what transpired on the Future. </p>
+
+:sprites[AR18/5/position|Erma/20/] :remote[] :narrator[AR-18] :color[#fff] <p>I find it hard to believe everything she told me... </p>
+
+:sprites[AR18/5/position|Erma/20/] :remote[] :narrator[AR-18] :color[#fff] <p>But I'm starting to agree with her on one point.</p>
+
+:sprites[AR18/5/position|Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>What point?</p>
+
+:sprites[AR18/5/position|Erma/19/] :remote[] :narrator[AR-18] :color[#fff] <p>It's nothing. So how did you discern my emotional state? </p>
+
+:sprites[AR18/5/position|Erma/19/] :remote[] :narrator[AR-18] :color[#fff] <p>Sometimes even I don't know how I feel.</p>
+
+:sprites[Erma/18/] :remote[] :narrator[Erma] :color[#fff] <p>Well... </p>
+
+:sprites[Erma/18/] :remote[] :narrator[Erma] :color[#fff] <p>Ahem, I watched the CCTV feed in the ops room.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>...</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>C'mon, I'm the leader of the signal support team! It's totally normal for me to check it, no?</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[AR-18] :color[#fff] <p>I retract my previous statement.</p>
+
+:sprites[AR18/2/position|Erma/23/] :remote[] :narrator[Erma] :color[#fff] <p>Which one?</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>The statement about agreeing with Maggie.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_elmo_blackzone.png
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The ops room door is quietly opened just a crack, revealing a hand holding a slice of cake.</p>
+
+:sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>Having something sweet might cheer you up!</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Erma, come in.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma pokes her head through the door.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>Are you still angry, Commander?</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>No, I'm not angry with anybody. </p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>If you see AR-18, please give her my apologies. </p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>And please tell her she is free to return to the ops room.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>Oh... You just have to give the Instructor a call and she'll come back right away!</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...I know. </p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>But I still haven't figured out how to apologize to her, so I'll have to trouble you to give me a hand.</p>
+
+:sprites[Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma nods, but she continues to linger by the door.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Can I help you with anything else?</p>
+
+:sprites[Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>I have a question. I know that when a human dies, they are given a funeral.</p>
+
+:sprites[Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>So should we... organize a funeral for Ange?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>No, this isn't the right place to put her gravestone.</p>
+
+:sprites[Erma/15/] :remote[] :narrator[Erma] :color[#fff] <p>I see.</p>
+
+:sprites[Erma/15/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Also, from what I know of her, she'd roll her eyes so hard she'd see her brain if we weep before her grave.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>I gather Ange wasn't someone who needed a funeral then.</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>You're right.</p>
+
+:sprites[Erma/18/] :remote[] :narrator[Erma] :color[#fff] <p>Then... I have another question!</p>
+
+:sprites[Erma/18/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Shoot...</p>
+
+:sprites[Erma/15/] :remote[] :narrator[Erma] :color[#fff] <p>Before I set off, I read a story about a man who went on an arduous journey to pick a magical herb in order to bring his dead mother back to life... </p>
+
+:sprites[Erma/15/] :remote[] :narrator[Erma] :color[#fff] <p>If such a panacea really did exist, would you use it to revive Ange?</p>
+
+:sprites[Erma/15/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>No.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>Huh? I thought you'd say yes.</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Death is the only gift she bequeathed to me. </p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>To snatch life away from Death is for mankind to pay the ultimate price. </p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I won't allow anyone to disturb her eternal rest. I've already paid enough.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>Can death be considered... a gift?</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Yes, a heavy and painful gift. </p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>One to which we must hold on tightly, lest we forget...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander clenches their fist, squeezing Strongarm tightly in their fingers. This is the first time Erma has seen such anguish on a human's face. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But the moment lasts only briefly.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm ready, Erma. Fetch Dandelion for me, please. </p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'm going to meet "him" in person.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>Meet who?</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>The man brought in from Avernus, the one currently being held in room 1021.</p>
+
+:sprites[Erma/13/] :remote[] :narrator[Erma] :color[#fff] <p>Understood.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:se[] /audio/se/AVG_20Winter_Doorbell.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">"Self-diagnostic is at 50%. Estimated completion time in 10 minutes. Signal malfunction caused by exposure to radiation detected in communications system."</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Repair workshop on board the Elmo.</p>
+
+:classes[!fade-in] :sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Here for RO?</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>I've come to see how the repairs are going for all the squads.</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>We're in the middle of fixing up SOP-II. Over 90% of her frame has sustained damage, so the repairs aren't cost effective at all. </p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>However, since there are no suitable spare frames for her at the moment, we can only prioritize restoring her basic functions.</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>What about RO?</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>She took quite a beating herself, but she's giving most of the resources to SOP-II.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>I see. I'll go check on RO.</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Alright.</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 walks up to the repair tank, where a dormant SOP-II is currently undergoing repairs.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>What is it? Are we getting another gig?</p>
+
+:sprites[AR18/2/position|RO635Mod/3/] :remote[] :narrator[AR-18] :color[#fff] <p>Not at the moment. I've just come to see how you're doing.</p>
+
+:sprites[AR18/2/position|RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>I'm okay. I'm ready for battle as long as there's enough ammo.</p>
+
+:sprites[AR18/5/position|RO635Mod/0/] :remote[] :narrator[AR-18] :color[#fff] <p>But the injury on your back...</p>
+
+:sprites[AR18/5/position|RO635Mod/5/] :remote[] :narrator[RO635] :color[#fff] <p>... </p>
+
+:sprites[AR18/5/position|RO635Mod/5/] :remote[] :narrator[RO635] :color[#fff] <p>Oh, it's not a big deal. It won't affect my performance.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>I'll defer to your judgment.</p>
+
+:sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>How's the Commander? Are they resting?</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The door to the repair workshop is suddenly pushed open, and Erma comes walking in.</p>
+
+:sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>Has something happened?</p>
+
+:sprites[Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>The Commander wants to interrogate William and has sent me to fetch Dandelion.</p>
+
+:sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>...Now? Is it safe? The Commander hasn't slept a wink for days. Can't this wait...?</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>I will run another security sweep on our system.</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Right... </p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>Just to be safe, we must station additional personnel during the interrogation. I can—</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bam! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion walks smack into the repair tank as if she's in a trance and crashes to the floor.</p>
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>SOP-II!</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635 rushes past Dandelion to examine the repair tank. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After ensuring that SOP-II's repairs are unhindered, she pulls Dandelion off the floor.</p>
+
+:sprites[Erma/23/] :remote[] :narrator[Erma] :color[#fff] <p>What is she doing?</p>
+
+:sprites[RO635Mod/2/] :remote[] :narrator[RO635] :color[#fff] <p>She's been like this every now and then ever since we withdrew from Avernus. She'd walk right into things as if her visual module were malfunctioning.</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>Is something wrong with her?</p>
+
+:sprites[RO635Mod/2/] :remote[] :narrator[RO635] :color[#fff] <p>I just ran a diagnostic on her, but not only did the Elmo's system not pick up any issues, it even froze for a few seconds...</p>
+
+:sprites[Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>Dandelion! The Commander is asking for you!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Snap!</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_2.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion's voice is exceptionally clear in the dark.</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>Did you hear it?</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>Hear what?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion walks right up to Erma.</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>At the Lake of Cognition. You heard it too, didn't you?</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>No... I didn't hear anything.</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>...Is that so? </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>Well, you'll hear it very soon.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>Dandelion, snap out of it, will you?! </p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>The Commander is asking for you!</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>I know. I'll head over to them now. </p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[Dandelion] :color[#fff] <p>As for you... You'll soon reach the depths of the lake.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>What are you talking about...?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion simply smiles.</p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[Dandelion] :color[#fff] <p>I'll be waiting for you. </p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[Dandelion] :color[#fff] <p>I'll be waiting for you to hand it over to me, Erma. </p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[Dandelion] :color[#fff] <p>But right now, I have a mission to attend to.</p>
+
+:sprites[Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>...</p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[Dandelion] :color[#fff] <p>I must inform the Commander in person.</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Dandelion leaves the room.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 restores the lights inside the room.</p>
+
+:classes[!fade-in] :sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>Her neural cloud doesn't seem very stable. Is she really okay?</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>This isn't exactly unusual for her.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Just let her go. She can take her cuckoo rambling somewhere else.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_elmo_blackzone.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ops room on board the Elmo.</p>
+
+:se[] /audio/se/AVG_20Winter_Doorbell.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Reunion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">"Self-diagnostic is at 95%. Estimated completion time in one minute. The communications system has been fully repaired."</span> </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After checking in on the statuses of Daybreak and the Sangvis Ferri units, AR-18 heads back to the ops room.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, is everything going well? Should I come over?</p>
+
+:sprites[AR18/5/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">Everything is fine. You don't have to come; I've got Dandelion here.</span> </p>
+
+:sprites[AR18/5/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">Have you finished checking up on all the Dolls?</span></p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Yes. The self-diagnostic is also completed. The Elmo's damage level is less than 5%. Should I activate the autopilot?</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p><span style="color: #00CCFF">Go ahead.</span></p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Copy that.</p>
+
+:se[] /audio/se/AVG_Card_Reader.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 turns on the Elmo's vehicle-wide broadcast channel.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Attention, all personnel. Operation Muromets has officially concluded. Please fasten your seatbelt as the Elmo will start cruising on autopilot shortly.</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The door opens, and someone slips in quietly.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 is aware that the person who just entered the room has placed an energy rod on the desk, even though she doesn't look up.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>...Stop moving around. It's not going to be a smooth ride driving through the Black Zone on autopilot.</p>
+
+:sprites[Erma/17/] :remote[] :narrator[Erma] :color[#fff] <p>How did you know it was me?</p>
+
+:sprites[Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>Looks like my stealth mode still isn't much good...</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>...Just sit here. You may fall over if you keep wandering about.</p>
+
+:sprites[Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>Okay.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>I've looked through the comms logs and checked the data transfer.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[Erma/19/] :remote[] :narrator[Erma] :color[#fff] <p>The name list is here.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Right, got it.</p>
+
+:sprites[Erma/23/] :remote[] :narrator[Erma] :color[#fff] <p>Anything else I can do?</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>No.</p>
+
+:sprites[Erma/14/] :remote[] :narrator[Erma] :color[#fff] <p>Then I'll pour you a coffee!</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>No, thank you.</p>
+
+:sprites[Erma/14/] :remote[] :narrator[Erma] :color[#fff] <p>Do you want milk or sugar? I like my hazelnut latte with triple syrup!</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma picks up the coffee pot and pours the brown liquid into a coffee mug.</p>
+
+:sprites[Erma/14/] :remote[] :narrator[Erma] :color[#fff] <p>By the way, this coffee is—</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Erma suddenly collapses to the floor. Fortunately, the coffee pot remains on the desk.</p>
+
+:sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>Oh no...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_elmo_blackzone.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_elmo_blackzone.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 rushes over to determine the situation, but before she can even form a question, her consciousness is detached from her body akin to feeling an electric shock. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>What follows is endless darkness. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A deathly silence engulfs the Elmo in an instant like a thick fog rolling in, drowning out all other noise. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And so in the early hours of October 23rd 2064, the Elmo carries its unconscious passengers as it travels slowly along its plotted course.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

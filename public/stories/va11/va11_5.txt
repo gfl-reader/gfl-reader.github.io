@@ -1,0 +1,506 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Dana\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/dana/pic_Dana.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G28\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/g28/pic_G28.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416/pic_HK416.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/images/background/va11_bar.png\", \"/audio/bgm/m_va_snowfall.m4a\", \"/audio/bgm/m_va_youve_got_me.m4a\", \"/audio/bgm/m_va_welcome_to_va11_hall_a.m4a\", \"/audio/bgm/m_va_hopes_and_dreams.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/va11_bar.png
+
+:audio[] /audio/bgm/m_va_hopes_and_dreams.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Good evening, Boss.</p>
+
+:classes[!fade-in] :sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Hey, Jill. Did you see the news about Griffin?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Which one? Just about everything in The Augmented Eye has been about Griffin these few days.</p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>The Griffin Dolls will be leaving this place in a week.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I saw that. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>But the Prime Minister never said whether or not she would consider them as replacements for the White Knights.</p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Yup. But I'm guessing it's most likely not going to happen.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>The Griffin Dolls caused quite a few problems here, and the technology that made them can't coexist happily with everything in this city. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Although, I heard about other conspiracy theories too.</p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Forget about those rumors, those politicians aren't TV screenwriters. </p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Although, I guess I'll miss them.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Me too. At the very least, their faces made them approachable.</p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>But the White Knights' helmets were really cool. </p>
+
+:sprites[Dana/0/] :remote[] :narrator[Dana] :color[#fff] <p>Alright, ready to work?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Leave it to me, Boss.</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Let's decide how I'll feel today...)</p>
+
+- <p>You've Got Me</p>
+
+  `branch = 1`
+
+- <p>Hopes And Dreams</p>
+
+  `branch = 2`
+
+- <p>Welcome To Va-11 Hall-A</p>
+
+  `branch = 3`
+
+:audio[] /audio/bgm/m_va_youve_got_me.m4a
+
+`branch == 0 or branch == 1` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/m_va_hopes_and_dreams.m4a
+
+`branch == 0 or branch == 2` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/m_va_welcome_to_va11_hall_a.m4a
+
+`branch == 0 or branch == 3` :classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/va11_bar.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Time to mix drinks and change lives.</p>
+
+:classes[!fade-in] :sprites[G28/0/] :remote[] :narrator[???] :color[#fff] <p>Good evening, Miss Bartender!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Good evening, Doll of Griffin. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Wow, her boobs are bigger than Alma's!)</p>
+
+:sprites[G28/0/] :remote[] :narrator[???] :color[#fff] <p>Wow, you could tell who I am at a glance? You must be that Miss Jill, right?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>That's right, I've served about a dozen Griffin Dolls this week.</p>
+
+:sprites[G28/0/] :remote[] :narrator[???] :color[#fff] <p>Haha! This bar's more popular than it looks!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I just don't know why your colleagues all love to come down here. How should I address you?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Call me Gr G28!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Alright, alright, but you don't need to wave your gun around. It'll be taken as a show of force in human society. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>What would you like, Gr G28?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>I want...this! A Frothy Water!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>One Frothy Water, no problem.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Let's make a Frothy Water for this 16 to 9 version of Alma. I thought she would have wanted something stronger.) </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p></p>
+
+- <p>Mix Frothy Water</p>
+
+  `branch = 1`
+
+- <p>Mix Bloom Light or Grizzly Temple or Zen Star</p>
+
+  `branch = 2`
+
+`branch == 0 or branch == 1` :sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Thank you!</p>
+
+`branch == 0 or branch == 2` :sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Is this Frothy Water? It doesn't look quite like what my intel says...</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>It looks just as clear and bland, but I think this is better suited to you.</p>
+
+`branch == 0 or branch == 2` :sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Mm! I looked it up, and my big sister likes this too, so I'll accept this!</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>What?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Ah...is this the taste that big sister likes? Looks like her tastes are surprisingly bland.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Your big sister?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Yes, my big sister. I heard she likes drinks like these in particular.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>...I'm sorry, could you satisfy my curiosity? I'd like to know how a sisterly bond is forged between Griffin Dolls. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I know how Lilims make their lives in this city, but is it different from how you do it in Griffin?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Um...we tend to be...more mechanical about it.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Mechanical?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>I heard that after Lilims are rolled out of the factory, they are educated, trained, and undergo learning in human society, and in the end they can choose and establish their family relationships, is that right?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Pretty much, yes.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Meanwhile, 416 and I were established as sisters ever since we were rolled out, probably because of our Imprinted weapons.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Imprinted weapons? I've heard about them before, but I don't understand.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>That's right, by their specifications, Griffin Dolls count as civilian Dolls, do you get that part?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I know you can't punch through steel slabs like military Dolls, or accurately throw knives into bullseyes from over a hundred meters away.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Yes, and so we are fitted with the Imprint. Simply put, it is a module that increases our effectiveness when using specific weapons. </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>In other words, we are considered Tactical Dolls because of the weapons we hold, and that also decides part of our fate after being rolled out.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>So...your weapon and that of your sister's are related models?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>You're very smart, Miss Jill! </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>That's right! The Gr G28 is also known as the 417; you know what that means, right?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>So you came to this bar...to try the drinks that your sister likes? Why didn't you just come here with her directly?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Unfortunately, my sister isn't that close to me...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I can understand, I have a good friend who can't handle her big sister too.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Um...maybe it's not like that? Our relationship isn't bad. </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>It's just that...our personalities aren't as... </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>When you look at me...you probably think that I'm the cute and lively type, right?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I do feel that way, although I rarely see people evaluate themselves as such.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>That's what my Commander wrote on my evaluation report, and I believe my Commander! </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>But my sister...she's the complete opposite of me. She's distant from everyone in Griffin. </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Her past is also a mystery, and she even went missing for a long time, and nobody knows what she did.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Women are more charming the more mysterious they are; does that apply to Dolls too?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>I don't think that's necessarily the case, at least between colleagues. </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Nobody actually says it, but most of them try to avoid her... </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>But...I'm her little sister, right? I ought to do something for her...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I feel that...drinking what she likes in a bar won't necessarily solve the actual problem.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>I can't think of any other way. Could I have another drink? I'd like a beer...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>That doesn't sound like what your sister would order.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>That's right, this is something that I like, so I'd like to sample the beer here!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Let me just tell you something first, the "beer" we have here isn't actual beer. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>However, I can guarantee it is one of the flagship items on our menu.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Let's give Miss Gr G28 a beer.)</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p></p>
+
+- <p>Mix Beer</p>
+
+  `branch = 1`
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Here, a beer.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>I'll try it!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Good heavens, she chugged it so hard her boobs jiggled.)</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Whew... This beer is great!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Thank you. Even the most hated magazine editor-in-chief in this city can't stop praising it.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Beer is just wonderful... </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>It's kind of hard to give this up and force myself to enjoy the watery drinks that my sister likes...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Gr G28, do you like your sister?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Of course I do! She's my sister, isn't she?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>But there's no rule which states that sisters have to share their preferences.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Hm...but wouldn't it be strange if I didn't like those things? We were together when we were rolled out, after all.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>It's precisely because you were together when you were rolled out; nobody got your permission for that, right? </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>You say that the relationships of Doll sisters are more mechanical, but in truth, I feel that your family relationships are closer to those of humans than Lilims.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I'm sorry, I'm not saying that you shouldn't like your sister. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>It's just...you aren't obliged to like anyone or anything, right?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Hm... </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Then, how does it feel to like someone of your own free will, Miss Jill? </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Is it more enjoyable than being forced to like something?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>...</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Miss Jill?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I don't know... </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I threw away the obligations I had to do what I wanted...but it didn't make me too happy.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Is that so... </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>I'd still like to learn from you.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I'm just a bartender. You pay me, I talk to you. This isn't profound advice on how to live your life correctly, it's just cheap experience. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>But I'll say, "I chose this, I'll bear the consequences for it..." </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>...And I won't run or hide anymore.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Is it bad to let others choose your fate for you?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>No, it's only a matter of whether or not it suits you. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Maybe you like it this way, and I've said too much.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Miss Jill, I think that I like my big sister from the bottom of my heart. </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p> While I know this was already written into my neural cloud, it still makes me happy to see her. </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>But I don't know...if I should like "this" big sister.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>What do you mean?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>Did you know, Miss Jill? </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>My memories in my neural cloud regarding my big sister were once deleted.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>What?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>The missions she went on were extremely clandestine and dangerous, so my superiors made me forget many things about her, including the fact that she even existed, for a while. </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>She came back to Griffin several years ago, and some memories came back, but the rest... I'm sure they can't be recovered... </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>I even wonder if she's the original 416 from my memories...or a different 416 with harmless memories...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I'm sorry, I forgot that Dolls aren't quite like us. What I said just now was pointless...</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>No, Miss Jill. What you said actually made me feel very relieved...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Did it?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>You're right. I've always used "factory settings" to cover up my relationship with my sister, which made me overlook a problem. </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>I like the Dolls called 416, and not that particular 416...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Then do you have your answer now?</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>No, but I want to try! </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>I'll try my best to like this 416 from the bottom of my heart! If I can't, then I'll wait for the next one!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I envy you for having all that time to try it out, but I think what you're doing is right. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Also, you shouldn't just secretly sample the drinks she likes and then fake surprise at sharing tastes with her at your next gathering. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>You should also tell her what you like at the same time, so she can understand you.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>...You're right, Miss Jill! </p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>I should tell 416 that I like beer, and I hope that she can try some too!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Take that step, then. All you need to do now is give her an invitation.</p>
+
+:sprites[G28/0/] :remote[] :narrator[Gr G28] :color[#fff] <p>I'll go look for her right now. Thank you, Miss Jill, I'll bring her with me next time!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I'll be waiting. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Whew... </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I hope I'll be able to take my own advice.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[HK416/0/] :remote[] :narrator[???] :color[#fff] <p>She's finally gone.</p>
+
+:audio[] /audio/bgm/m_va_snowfall.m4a
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>You are... </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Oh...you were listening at the door all this time, weren't you?</p>
+
+:sprites[HK416/0/] :remote[] :narrator[???] :color[#fff] <p>You can tell who I am?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Your weapon looks a bit like hers. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>You're her big sister 416, aren't you?</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>If I were on a mission, you would have been silenced already.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>You heard it all just now. I'm guessing you don't like what she said.</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Gr G28 is very annoying, but she's much smarter than she looks. </p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>I should never have allowed the Commander to return her the memories concerning me.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Things being what they are, can't you just accept her goodwill?</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Mind your own business, bartender.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Chatting is part of my job description. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>So, did you come all this way to intimidate me, or are you my customer?</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Guten Tag? Would you like a drink?</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p><span style="font-size: 0.4em">A beer.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>What?</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>No, I want a Cobalt Velvet.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>You sounded like you wanted a beer just now.</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p><span style="font-size: 1.2em">I SAID I WANTED A BEER!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Fine, fine, no need to be so loud.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(She said she wanted a beer, and then she changed it to a Cobalt Velvet, haha!)</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p></p>
+
+- <p>Mix Beer</p>
+
+  `branch = 1`
+
+- <p>Mix Cobalt Velvet</p>
+
+  `branch = 2`
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Here, darling. A glass of your little sister's favorite beer.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>This is the Cobalt Velvet you wanted. Sorry, but you might regret not ordering your little sister's favorite beer.</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>She's not my little sister, there's no law stating that.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>There's a lot of bullshit in this world controlling us apart from laws. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>You don't get to decide who your little sister is, just like how Gr G28 didn't decide who her big sister is.</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>I never asked her to do that. It's all one-sided on her part.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Then why did you order the beer?</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>I... </p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>I'm just...sampling it...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Fine, we'll take it as an experiment. Feel free to tell me if your sampling yields any fruit.</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Could you just leave me in peace for a bit?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Sure. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>...</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>......</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>...Bartender.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Hm?</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Are human families also this troublesome?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>If you ask me, they're way more troublesome than how it is for you. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Not only can we change, but we can also change a lot. Some of us change ourselves every year, and some of us can stay the same for decades and then suddenly become a different person one day. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>All human relationships are unreliable, and it's much easier for us to go from liking to hating than hating to liking.</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>I want to hate them too. </p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Not just my little sister, but many of my annoying colleagues.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>It looks like you do like them very much.</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>I simply have nowhere to go.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Then you should enjoy it. </p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Do it while they're still by your side. Don't make a decision you'll regret because of a moment of selfishness and weakness.</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>You talk like you're very experienced with this.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>So am I right? You're just running away, aren't you?</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>You're just a little bartender living in a utopia... </p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Do you know how many mechanical monsters I've wiped out over the past decade, how many cruel missions I've completed? I've never ran from that!</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>You're right. I don't know. So why don't you prove it to me?</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>How?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Finish this drink.</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>...Are you serious?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Are you afraid? Your little sister said you could only have sweet and sour drinks.</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>I-I'm just concerned about my health. The jobs I do aren't just trifling patrols.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>But you don't have anything else to do right now, right? Just take it as an experiment, then, how about it?</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(Why did the look in her eyes suddenly change.)</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Bartender, don't tell me you really think I wouldn't dare to consume alcohol?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>What?</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>It's just that I haven't tried it. </p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Or rather...those memories were deleted. </p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>My Commander and colleagues don't want me to recall them, so it's true that I don't know what will happen if I drink alcohol.</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Wait a minute...</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Now that you mention it, I'm suddenly curious, bartender. </p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>Rather than embarrass myself in front of my little sister, why not conduct an experiment here?</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>I think you should wait for me to call my Boss...</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>It's time to take this step—</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(She downed it in one gulp!)</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>...What's wrong, Miss 416?</p>
+
+:sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>(I don't quite like this expression.) </p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[Jill] :color[#fff] <p>Miss 416, you...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[HK416/0/] :remote[] :narrator[416] :color[#fff] <p>...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Thump! </p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>

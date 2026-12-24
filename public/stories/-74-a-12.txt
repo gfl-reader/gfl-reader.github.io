@@ -1,0 +1,758 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Shadowless\", \"sprites\": [{\"name\": \"8\", \"url\": \"/images/npc-shadowless/NPC-Shadowless(8).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-shadowless/NPC-Shadowless(3).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-shadowless/NPC-Shadowless(4).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Hoffmann\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-hoffmann/NPC-Hoffmann_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-maya\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-maya/NPC-Maya_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-People_Female\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-people_female/NPC-People_Female_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-people_female/NPC-People_Female_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-people_female/NPC-People_Female_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nele\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-nele/NPC-Nele_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-nele/NPC-Nele_8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-nele/NPC-Nele_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-nele/NPC-Nele_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-People_Child\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-people_child/NPC-People_Child_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MrsGray\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(1).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Laplace\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/npc-laplace/NPC-Laplace_11.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-SCAR-H\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-scar-h/NPC-SCAR-H_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Stevens520\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR18\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ar18/AR18_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/202412_substation.png\", \"/audio/bgm/BGM_ev2412_2064.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Bomber_Flyby.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/2022winter_ruins.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/images/background/17xh-networld.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/202412_metro.png\", \"/audio/bgm/BGM_ev2412_tranquility.m4a\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/2024ab_operating_room.png\", \"/audio/bgm/GF_21winter_avg_nightbar.m4a\", \"/audio/se/AVG_Cash_register.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/images/background/2019summer_7.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_substation.png
+
+:audio[] /audio/bgm/BGM_ev2412_2064.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...At a power distribution station, Frankfurt. </p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several staff members are rushing from room to room. The chatter on their comms line is constant, with not a moment of silence.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[Staff Member] :color[#fff] <p>Chief, we're receiving multiple reports of power supply issues...</p>
+
+:sprites[/0/] :remote[] :narrator[Chief] :color[#fff] <p>I know. Prioritize the hospitals first, then deal with the rest.</p>
+
+:sprites[/0/] :remote[] :narrator[Staff Member] :color[#fff] <p>Traffic outside is paralyzed, communications are unstable, and the teams sent out to aid the hospitals haven't even reached their destinations yet.</p>
+
+:sprites[/0/] :remote[] :narrator[Chief] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_Bomber_Flyby.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The chief looks out the window at the gray sky and sighs heavily. Just as he is about to issue new orders, he notices his subordinate's eyes widening in shock. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Before he can ask what's wrong—</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom!!!</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The chief, covered in blood, crawls to the communicator and, with his last bit of strength, sends out a distress call.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[Chief] :color[#fff] <p>Requesting support... Ettem Power Distribution Station in Eschborn District under attack, requesting support! </p>
+
+:sprites[/0/] :remote[] :narrator[Chief] :color[#fff] <p>Repeat, Et—</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hot blood surges up his throat, drowning the rest of his words. He collapses in front of the communicator. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>He remains oblivious to the static on the other end of the line.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_ruins.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Near the distribution station. </p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thick black smoke hangs in the air, while small explosions continue to erupt from time to time in the wreckages all around, causing more debris to fall.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shadowless adjusts her microphone and smooths down her hair tousled from rushing to the scene. Before stepping toward the station, she looks back at Falk, who is carrying the camera.</p>
+
+:sprites[NPC-Shadowless/8/] :remote[] :narrator[Shadowless] :color[#fff] <p>You really don't have to come with me. I can use a tripod to get the footage.</p>
+
+:sprites[/0/] :remote[] :narrator[Falk] :color[#fff] <p>I'm doing this by choice. </p>
+
+:sprites[/0/] :remote[] :narrator[Falk] :color[#fff] <p>No more discussion. Let's begin. We have many more sites to cover.</p>
+
+:sprites[NPC-Shadowless/8/] :remote[] :narrator[Shadowless] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Faced with her stubborn colleague, Shadowless can only nod. Then she walks toward the burning building.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Once the camera is in position, Falk signals that filming can begin.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_ruins.png
+
+:classes[!blank fade-in] :sprites[NPC-Shadowless/3/position,scale] :remote[] :narrator[Shadowless] :color[#fff] <p><span style="color: #00CCFF">This is Shadowless from DDR2. Right now, we are standing in front of Ettem Power Distribution Station in the Eschborn District.</span> </p>
+
+:classes[!blank fade-in] :sprites[NPC-Shadowless/3/position,scale] :remote[] :narrator[Shadowless] :color[#fff] <p><span style="color: #00CCFF">Hit by a missile in the latest air raid, the station has ceased operation entirely.</span> </p>
+
+:classes[!blank fade-in] :sprites[NPC-Shadowless/3/position,scale] :remote[] :narrator[Shadowless] :color[#fff] <p><span style="color: #00CCFF">According to workers who escaped, the inside has already turned into a sea of flames. No estimate exists for when it can be repaired.</span> </p>
+
+:classes[!blank fade-in] :sprites[NPC-Shadowless/3/position,scale] :remote[] :narrator[Shadowless] :color[#fff] <p><span style="color: #00CCFF">Additionally, the Arctic Ocean No.1 oil pipeline and several key highways were destroyed in the raid. The Europa Tower has also been leveled. Frankfurt's power, fuel supply, and communications are now in total paralysis.</span> </p>
+
+:classes[!blank fade-in] :sprites[NPC-Shadowless/3/position,scale] :remote[] :narrator[Shadowless] :color[#fff] <p><span style="color: #00CCFF">There are multiple casualties among the staff here. Medical teams and firefighters are urgently needed!</span></p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Crash! A collapsing structure comes crashing down.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Shadowless flinches but holds her ground. She looks resolutely into the camera.</p>
+
+:sprites[NPC-Shadowless/4/position,scale] :remote[] :narrator[Shadowless] :color[#fff] <p><span style="color: #00CCFF">War has brought endless ruin upon Frankfurt. Its flames have touched every civilian's life.</span> </p>
+
+:sprites[NPC-Shadowless/4/position,scale] :remote[] :narrator[Shadowless] :color[#fff] <p><span style="color: #00CCFF">Death and tragedy are upon us once again.</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Stasi special communications channel.</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[!fade-in] :sprites[NPC-Hoffmann/0/通讯框] :remote[NPC-Hoffmann/0] :narrator[Finn Hoffmann] :color[#fff] <p><span style="color: #00CCFF">Initiating remote Stasi conference...</span> </p>
+
+:classes[!fade-in] :sprites[NPC-Hoffmann/0/通讯框] :remote[NPC-Hoffmann/0] :narrator[Finn Hoffmann] :color[#fff] <p><span style="color: #00CCFF">Please check in.</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security A] :color[#fff] <p><span style="color: #00CCFF">Wolfgang present.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security A] :color[#fff] <p><span style="color: #00CCFF">Main Divisions XIX, XX, and Minister's Task Force E on standby.</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security B] :color[#fff] <p><span style="color: #00CCFF">Lotte present.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security B] :color[#fff] <p><span style="color: #00CCFF">Main Divisions I, XXII, and the Central Coordination Group on standby.</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security C] :color[#fff] <p><span style="color: #00CCFF">Dieter present.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security C] :color[#fff] <p><span style="color: #00CCFF">Main Division III, Section 26, and the Armament Department on standby.</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security D] :color[#fff] <p><span style="color: #00CCFF">Hedwig present.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security D] :color[#fff] <p><span style="color: #00CCFF">Foreign Intelligence, External Operations, and the Main Directorate for Reconnaissance on standby.</span></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-maya/0/通讯框] :remote[NPC-maya/0] :narrator[Q] :color[#fff] <p><span style="color: #00CCFF">Natasha present.</span> </p>
+
+:sprites[NPC-maya/0/通讯框] :remote[NPC-maya/0] :narrator[Q] :color[#fff] <p><span style="color: #00CCFF">Sections XII, XIII, and the Covert Operations Department on standby.</span></p>
+
+:sprites[NPC-Hoffmann/0/通讯框] :remote[NPC-Hoffmann/0] :narrator[Finn Hoffmann] :color[#fff] <p><span style="color: #00CCFF">Synchronizing intelligence.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security A] :color[#fff] <p><span style="color: #00CCFF">The Army's Air Defense Forces have received orders from the National Defense Council.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security A] :color[#fff] <p><span style="color: #00CCFF">They are preparing to enter Frankfurt and conduct a full sweep for rebel air units.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security C] :color[#fff] <p><span style="color: #00CCFF">The 10th Armored Division stands ready to move into Frankfurt.</span></p>
+
+:sprites[NPC-maya/0/通讯框] :remote[NPC-maya/0] :narrator[Q] :color[#fff] <p><span style="color: #00CCFF">The weapons previously coded EDDF and others are officially designated "Iaso's Boxes".</span> </p>
+
+:sprites[NPC-maya/0/通讯框] :remote[NPC-maya/0] :narrator[Q] :color[#fff] <p><span style="color: #00CCFF">Current stockpiles are mainly located in Frankfurt, Berlin, and Moscow.</span></p>
+
+:sprites[NPC-Hoffmann/0/通讯框] :remote[NPC-Hoffmann/0] :narrator[Finn Hoffmann] :color[#fff] <p><span style="color: #00CCFF">...Acknowledged. I require a list.</span> </p>
+
+:sprites[NPC-Hoffmann/0/通讯框] :remote[NPC-Hoffmann/0] :narrator[Finn Hoffmann] :color[#fff] <p><span style="color: #00CCFF">Submit it to the State Council under the authority of Main Division I.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security B] :color[#fff] <p><span style="color: #00CCFF">Lotte copies.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security B] :color[#fff] <p><span style="color: #00CCFF">Military counterintelligence records have been uploaded.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security B] :color[#fff] <p><span style="color: #00CCFF">Access rights now granted to Finn and Natasha for review and editing.</span></p>
+
+:sprites[NPC-Hoffmann/0/通讯框] :remote[NPC-Hoffmann/0] :narrator[Finn Hoffmann] :color[#fff] <p><span style="color: #00CCFF">Permissions confirmed.</span> </p>
+
+:sprites[NPC-Hoffmann/0/通讯框] :remote[NPC-Hoffmann/0] :narrator[Finn Hoffmann] :color[#fff] <p><span style="color: #00CCFF">What's the status of the Central Evaluation and Information Group?</span></p>
+
+:sprites[NPC-maya/0/通讯框] :remote[NPC-maya/0] :narrator[Q] :color[#fff] <p><span style="color: #00CCFF">Section XXII has completed backup of the Bee Sting System.</span> </p>
+
+:sprites[NPC-maya/0/通讯框] :remote[NPC-maya/0] :narrator[Q] :color[#fff] <p><span style="color: #00CCFF">Section XIII is processing hidden administrative keys and encrypted files.</span> </p>
+
+:sprites[NPC-maya/0/通讯框] :remote[NPC-maya/0] :narrator[Q] :color[#fff] <p><span style="color: #00CCFF">They'll need roughly another 15 days before they can conduct the first test.</span></p>
+
+:sprites[NPC-Hoffmann/0/通讯框] :remote[NPC-Hoffmann/0] :narrator[Finn Hoffmann] :color[#fff] <p><span style="color: #00CCFF">Let the agents at Covert Operations handle the Iaso's Boxes.</span> </p>
+
+:sprites[NPC-Hoffmann/0/通讯框] :remote[NPC-Hoffmann/0] :narrator[Finn Hoffmann] :color[#fff] <p><span style="color: #00CCFF">Their objective is to match Main Division I's list with the intel on said weapon.</span></p>
+
+:sprites[NPC-maya/0/通讯框] :remote[NPC-maya/0] :narrator[Q] :color[#fff] <p><span style="color: #00CCFF">Covert Operations copies.</span> </p>
+
+:sprites[NPC-maya/0/通讯框] :remote[NPC-maya/0] :narrator[Q] :color[#fff] <p><span style="color: #00CCFF">Military counterintelligence records verified. Based on past performance, we can guarantee at least 60% correlation.</span></p>
+
+:sprites[NPC-Hoffmann/0/通讯框] :remote[NPC-Hoffmann/0] :narrator[Finn Hoffmann] :color[#fff] <p><span style="color: #00CCFF">That's acceptable. The remainder goes to the Foreign Intelligence.</span> </p>
+
+:sprites[NPC-Hoffmann/0/通讯框] :remote[NPC-Hoffmann/0] :narrator[Finn Hoffmann] :color[#fff] <p><span style="color: #00CCFF">Use the list from Covert Operations.</span></p>
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security D] :color[#fff] <p><span style="color: #00CCFF">Foreign Intelligence copies.</span> </p>
+
+:sprites[/0/] :remote[] :narrator[Deputy Minister of State Security D] :color[#fff] <p><span style="color: #00CCFF">We will ensure precise synchronization between political and military intelligence.</span></p>
+
+:sprites[NPC-maya/0/通讯框] :remote[NPC-maya/0] :narrator[Q] :color[#fff] <p><span style="color: #00CCFF">Covert Operations acknowledged.</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The Stasi special communications channel closes.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_metro.png
+
+:audio[] /audio/bgm/BGM_ev2412_tranquility.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Johannes Gutenberg University metro station, Frankfurt.</p>
+
+:se[] /audio/se/Battlefield.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bombs continue to fall, their heavy thunder never ceasing. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hanna lies weak and delirious in Pauline's arms, burning with fever, her forehead hot to the touch. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pauline bites her lip in anxiety. In her rush to flee, she has only brought their ID papers and some cash. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her eyes wander through the demoralized crowd, desperate for hope— </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Until, in the corner, she notices a flash of white. A white coat, stark against the gloom.</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>E-excuse me...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She has to take the chance. Hurrying forward with Hanna, Pauline stops before the woman in the lab coat.</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>I see you're wearing a white coat... Are you a doctor?</p>
+
+:sprites[NPC-Nele/6/] :remote[] :narrator[???] :color[#fff] <p>I...</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>My child's had a fever for days. I meant to take her to the hospital today, but then this happened... </p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>Now she's burning up and won't wake up. I'm worried sick... Please, could you please look at her...?</p>
+
+:sprites[NPC-Nele/6/] :remote[] :narrator[???] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The woman lifts her head. Her face is weary. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She stares back at Pauline uncertainly, glances at Hanna, then falls into long silence. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pauline's anxiety churns.</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>...Hello?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The woman avoids her eyes, her lips quivering vaguely as if she is about to speak—</p>
+
+:se[] /audio/se/AVG_Explo_Distance.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Boom... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Another shell booms overhead.</p>
+
+:sprites[NPC-Nele/7/] :remote[] :narrator[???] :color[#fff] <p>Yes. My hands are a bit dirty. Could you take a pair of medical gloves from my pocket for me?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Relieved, Pauline quickly passes Hanna into her arms. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then she extracts the gloves from the woman's pocket as she has asked.</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>Sorry, Doctor...?</p>
+
+:sprites[NPC-Nele/4/] :remote[] :narrator[Nele] :color[#fff] <p>...Just call me Nele.</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>My name is Pauline. Thank you, Dr. Nele! </p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>Please, take a look at Hanna! </p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>I feel something is very wrong...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele checks Hanna's forehead with the back of her hand, then opens her bag, producing water and a towel to cool her down.</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>Dr. Nele, is there anything I can do?</p>
+
+:sprites[NPC-Nele/4/] :remote[] :narrator[Nele] :color[#fff] <p>...Her name is Hanna, yes? Tell me her age, allergies, and details of her fever.</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>She's four and a half. No allergies. </p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>The fever started this morning, 38.5°C at home. </p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>She could still walk when we left, but after the bombing, she collapsed and hasn't woken since...</p>
+
+:sprites[NPC-Nele/6/] :remote[] :narrator[Nele] :color[#fff] <p>Unconscious, or just sleeping?</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>I'm not sure...</p>
+
+:sprites[NPC-Nele/6/] :remote[] :narrator[Nele] :color[#fff] <p>Has she taken any medicine?</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>No...</p>
+
+:sprites[NPC-Nele/4/] :remote[] :narrator[Nele] :color[#fff] <p>Then try to find someone with paracetamol or ibuprofen. </p>
+
+:sprites[NPC-Nele/4/] :remote[] :narrator[Nele] :color[#fff] <p>And you'll need a large supply of cold water. </p>
+
+:sprites[NPC-Nele/4/] :remote[] :narrator[Nele] :color[#fff] <p>There might be some in the station's infirmary.</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>Got it! I'll ask around.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pauline rushes off into the crowd.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_metro.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Rope.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele wets her towel with the bottled water that Amaris has left her and lays it on Hanna's forehead.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then she carefully places the child on her side, ensuring she won't choke if she vomits.</p>
+
+:sprites[NPC-People_Child/2/] :remote[] :narrator[Hanna] :color[#fff] <p>...Mama...</p>
+
+:sprites[NPC-Nele/4/] :remote[] :narrator[Nele] :color[#fff] <p>Your mama went to find you some medicine. Hang in there, Hanna.</p>
+
+:sprites[NPC-People_Child/2/] :remote[] :narrator[Hanna] :color[#fff] <p>Who... are you...?</p>
+
+:sprites[NPC-Nele/6/] :remote[] :narrator[Nele] :color[#fff] <p>I...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hanna's eyes half-open drowsily.</p>
+
+:sprites[NPC-People_Child/2/] :remote[] :narrator[Hanna] :color[#fff] <p>Doctor...</p>
+
+:sprites[NPC-Nele/4/] :remote[] :narrator[Nele] :color[#fff] <p>...That's right. Does it hurt anywhere?</p>
+
+:sprites[NPC-Nele/4/同时置暗] :remote[] :narrator[Hanna] :color[#fff] <p>Just dizzy... and sleepy...</p>
+
+:sprites[NPC-Nele/4/] :remote[] :narrator[Nele] :color[#fff] <p>Does your stomach hurt? Do you feel like throwing up?</p>
+
+:sprites[NPC-Nele/4/同时置暗] :remote[] :narrator[Hanna] :color[#fff] <p>No...</p>
+
+:sprites[NPC-Nele/4/] :remote[] :narrator[Nele] :color[#fff] <p>Alright. Rest a while. Your mama will be back soon.</p>
+
+:sprites[NPC-People_Child/2/] :remote[] :narrator[Hanna] :color[#fff] <p>Mm... okay...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hanna's small, feverish hand suddenly clasps Nele's fingers. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The unexpected trust pierces something deep in Nele's heart.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Footsteps approach quickly.</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>Doctor Nele!</p>
+
+:sprites[NPC-Nele/6/] :remote[] :narrator[Nele] :color[#fff] <p>Found anything?</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>Yes, several kinds, but I don't know which...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Pauline sets down several boxes of fever reducers. Nele notices more people trailing behind the woman. Her breath quickens instinctively.</p>
+
+:sprites[NPC-Nele/6/] :remote[] :narrator[Nele] :color[#fff] <p>They're...?</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>They heard you're a doctor and came for help.</p>
+
+:sprites[NPC-People_Female/4/] :remote[] :narrator[Team Leader Olivia] :color[#fff] <p>I'm Olivia, leader of the station's maintenance team. </p>
+
+:sprites[NPC-People_Female/4/] :remote[] :narrator[Team Leader Olivia] :color[#fff] <p>With my superior's approval, we can set up a temporary isolation area for the injured. </p>
+
+:sprites[NPC-People_Female/4/] :remote[] :narrator[Team Leader Olivia] :color[#fff] <p>The station will make a broadcast to call for more medics.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele wrings her fingers uneasily.</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>Please, don't be nervous, Dr. Nele. I just came across lots of injured people while looking for medicine. </p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>Someone still helped me even though she was bleeding herself... </p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>I thought it would be great if we had even a small clinic here.</p>
+
+:sprites[NPC-People_Female/4/] :remote[] :narrator[Team Leader Olivia] :color[#fff] <p>We believe it's a good idea. Too many are wounded. It's bad for morale when we're all stuck down here... </p>
+
+:sprites[NPC-People_Female/4/] :remote[] :narrator[Team Leader Olivia] :color[#fff] <p>We need some... tangible hope.</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[Nele] :color[#fff] <p><span style="color: #A9A9A9">Hope...</span></p>
+
+:sprites[NPC-People_Female/4/] :remote[] :narrator[Team Leader Olivia] :color[#fff] <p>Please don't misunderstand. We aren't forcing you. </p>
+
+:sprites[NPC-People_Female/4/] :remote[] :narrator[Team Leader Olivia] :color[#fff] <p>If you choose to help, wonderful. If not...</p>
+
+:sprites[NPC-People_Female/4/] :remote[] :narrator[Team Leader Olivia] :color[#fff] <p>We completely understand. </p>
+
+:sprites[NPC-People_Female/4/] :remote[] :narrator[Team Leader Olivia] :color[#fff] <p>Practicing outside a hospital means carrying all the risk yourself. </p>
+
+:sprites[NPC-People_Female/4/] :remote[] :narrator[Team Leader Olivia] :color[#fff] <p>If something goes wrong, it could damage your career.</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[Nele] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele lowers her head. Hanna's tiny hand is still clinging to her own.</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[Nele] :color[#fff] <p><span style="color: #A9A9A9">I... have nothing left to lose.</span></p>
+
+:sprites[NPC-People_Female/4/] :remote[] :narrator[Team Leader Olivia] :color[#fff] <p>How do you feel about it, Dr. Nele?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-MrsGray/1/] :remote[] :narrator[Gray] :color[#fff] <p>When darkness knocks on your window, remember—you are here to change the world, not to be changed by it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Laplace/11/] :remote[] :narrator[Laplace] :color[#fff] <p>Admit it—when you dissected Gray, you gained knowledge... and joy.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[Gray] :color[#fff] <p>It's not that we choose something because it's right. </p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[Gray] :color[#fff] <p>It becomes right because we chose it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Laplace/11/] :remote[] :narrator[Laplace] :color[#fff] <p>Compared to Gray or William—you're more like me.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_metro.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-People_Female/4/] :remote[] :narrator[Team Leader Olivia] :color[#fff] <p>Dr. Nele, please don't worry. Just tell us what you think.</p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[Nele] :color[#fff] <p>What I think... </p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[Nele] :color[#fff] <p>... </p>
+
+:sprites[NPC-Nele/5/] :remote[] :narrator[Nele] :color[#fff] <p>Deep down, I think...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele gently squeezes Hanna's small hand.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202412_metro.png
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A few minutes later, Amaris rushes back into the metro station and dusts herself off. </p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Compared to when she left, the station is now much quieter and more orderly. </p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But Amaris has no time to spare the crowd a closer look. She strides quickly toward the corner where she has left Nele.</p>
+
+:classes[!fade-in] :sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Nele, the grocery stores in the city are all emptied out. I only managed to pick up some— </p>
+
+:classes[!fade-in] :sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Nele?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>But Nele is not where she is supposed to be.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Nele!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amaris searches the area frantically. Hearing her shouts, a woman holding a child raises her head.</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>Are you looking for Doctor Nele? She's at the temporary medical station.</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Doctor... Nele? Temporary medical station?</p>
+
+:sprites[NPC-People_Female/0/] :remote[] :narrator[Pauline] :color[#fff] <p>It's just over there, near that makeshift shelter made with a nylon sheet.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2024ab_operating_room.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amaris pushes past the long line and slips into the strange little shelter that suddenly appeared out of nowhere in the station. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Several medics are busy among the wounded. Amaris immediately recognizes Nele.</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Nele... what are you doing?</p>
+
+:sprites[NPC-Nele/6/|NPC-SCAR-H/0/] :remote[] :narrator[Nele] :color[#fff] <p>Amaris! You're back...</p>
+
+:sprites[NPC-Nele/6/|NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>...I've brought some cookies and water.</p>
+
+:sprites[NPC-Nele/6/|NPC-SCAR-H/0/] :remote[] :narrator[Nele] :color[#fff] <p>We've set up a temporary medical station to give some help to the wounded here in the metro station.</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>...But you're in pretty bad shape yourself.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amaris looks like she wants to say more. Nele simply gives her a faint smile.</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>You're a good doctor.</p>
+
+:sprites[NPC-Nele/4/|NPC-SCAR-H/0/] :remote[] :narrator[Nele] :color[#fff] <p>And you're an outstanding elite Doll.</p>
+
+:sprites[NPC-Nele/4/|NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>What now, are we supposed to trade compliments?</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[Nele] :color[#fff] <p>No... I'm just thinking... under these circumstance, you probably should be doing something more important. </p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[Nele] :color[#fff] <p>Like... fighting on the frontline.</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>I've fought in many wars already. </p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>And besides, weren't you the one who said... </p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>That this is also a frontline?</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[Nele] :color[#fff] <p>...But with the Nytos gone, you're only stuck doing bodyguard work by my side... </p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[Nele] :color[#fff] <p>Seems like a waste.</p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>A waste? </p>
+
+:sprites[NPC-Nele/5/|NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Miss Nele, I'm just an idle Doll with nothing to do.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Nele/6/] :remote[] :narrator[Nele] :color[#fff] <p>Amaris...</p>
+
+:sprites[NPC-People_Female/3/] :remote[] :narrator[Nurse Marie] :color[#fff] <p>Doctor Nele, Patient 018 is having another seizure!</p>
+
+:sprites[NPC-Nele/6/] :remote[] :narrator[Nele] :color[#fff] <p>I'll be right there!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Amaris hands the food to Nele.</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Go on.</p>
+
+:sprites[NPC-Nele/4/] :remote[] :narrator[Nele] :color[#fff] <p>Okay, we'll talk later.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele hurries away. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Watching her disappear among the crowd, Amaris finds herself dialing a contact she never thought she would.</p>
+
+:audio[] /audio/bgm/GF_21winter_avg_nightbar.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>...Speak.</p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">Amaris?</span> </p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">Gray has already been retrieved. Our collaboration is over. Shouldn't you have returned to the Stasi?</span></p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>In theory, yes, but apparently Germany doesn't agree with me. </p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>Right now, I'm with the good doctor, acting as her bodyguard.</p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">And her bodyguard, Miss Mia, is here working as a medic.</span></p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>And you? Weren't you the one who said you can't do anything?</p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">Please. Having an elite Doll like me serve as bodyguard or medic would be such a waste.</span> </p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">I only agreed to help you last time because AR-18 begged me repeatedly.</span></p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>Oh? I'm surprised an elite Doll has the spare time to pick up calls so quickly. Are you sure you're not bored out of your mind?</p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">Hey, I'm not idle here, you know? I'm maintaining the network!</span> </p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">You, on the other hand—why are you twiddling your thumb, chatting on the phone with me?</span></p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>Bodyguard work involves a lot of standing around doing nothing.</p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">As a WWIII veteran, shouldn't you be out bombing planes right now?</span></p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>I recall you also served in the Soviet military. Shouldn't you also be bombing planes?</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">...That's far too inelegant.</span></p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>Exactly, it's too much hard work. </p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>Doesn't match my persona as a "garbage Doll".</p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">That's your persona?</span></p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>It is. </p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>My mother is dead, my whole family is dead. </p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>Finally no one is pushing me to improve anymore. </p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>Now I can idle away in peace.</p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">You're way too complacent!</span> </p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">My mother's dead too, and so is my whole family.</span> </p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">But I inherited their estate, and I'm still hard at work!</span> </p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">How could the Stasi even allow you to laze around like this?</span></p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Truth is, the Stasi doesn't actually want to pay me.</p>
+
+:se[] /audio/se/AVG_Cash_register.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ding. Amaris's bank account pings with a transaction notification.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Startled, she opens it—Stevens M520 has just transferred her a sum.</p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>What is the meaning of this?</p>
+
+:sprites[NPC_Stevens520/0/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">You're asking me for money, no?</span> </p>
+
+:sprites[NPC_Stevens520/0/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">That's what Erma would say whenever she wanted some pocket money, "Mother never gives me an allowance..."</span></p>
+
+:sprites[NPC_Stevens520/0/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[Amaris] :color[#fff] <p>...</p>
+
+:sprites[NPC_Stevens520/0/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">Anything else you want?</span></p>
+
+:sprites[NPC_Stevens520/0/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[Amaris] :color[#fff] <p>One more thing. As I recall, AR-18 is also a Hume Doll, isn't she? </p>
+
+:sprites[NPC_Stevens520/0/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[Amaris] :color[#fff] <p>You lied to me last time.</p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">...Not exactly.</span> </p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">She just doesn't admit it herself.</span> </p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">And besides... she never asks me for money.</span></p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>Heh. So what's your plan next?</p>
+
+:sprites[NPC_Stevens520/0/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">...To see how things end for the Commander. For Erma's sake.</span></p>
+
+:sprites[NPC_Stevens520/0/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/0] :narrator[Amaris] :color[#fff] <p>I thought it was for AR-18's sake.</p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">...Her too, I suppose. Whatever.</span></p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>Sounds boring.</p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">Exactly. For Dolls like us—wealthy, powerful, and without masters—</span> </p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">The only worthwhile goal left in life is fighting boredom.</span></p>
+
+:sprites[NPC_Stevens520/1/position|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Amaris] :color[#fff] <p>...Tut-tut. Then give me some more money.</p>
+
+:sprites[NPC_Stevens520/1/position,通讯框|NPC-SCAR-H/0/] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">I'm wealthy and powerful, not stupid and wasteful.</span></p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>I'll sell you a tip. J just passed me some intel. </p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>The location of the Iaso's Boxes.</p>
+
+:se[] /audio/se/AVG_Cash_register.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Ding-ding-ding. Amaris smirks as she sees more money arrive in her account.</p>
+
+:sprites[NPC_Stevens520/0/position,通讯框] :remote[NPC_Stevens520/0] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">And the intel?</span></p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>Oh, I forgot to mention—this info was going to the Commander anyway. </p>
+
+:sprites[NPC-SCAR-H/0/] :remote[] :narrator[Amaris] :color[#fff] <p>It's actually free.</p>
+
+:sprites[NPC_Stevens520/1/position,通讯框] :remote[NPC_Stevens520/1] :narrator[Stevens M520] :color[#fff] <p><span style="color: #99CC33">...</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The other side hangs up furiously.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2019summer_7.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Command room.</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 forwards the intel that Amaris provided to the Commander.</p>
+
+:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">Commander, intel from the Stasi indicates that these underground defense facilities may contain Iaso's Boxes.</span> </p>
+
+:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">Amaris can help inspect the section near the Johannes Gutenberg University metro station, but we'll have to send squads to investigate the rest.</span></p>
+
+:sprites[AR18/2/同时置暗,通讯框] :remote[AR18/2] :narrator[Commander] :color[#fff] <p>...Iaso's Boxes? </p>
+
+:sprites[AR18/2/同时置暗,通讯框] :remote[AR18/2] :narrator[Commander] :color[#fff] <p>The bombing above is already so devastating, but Paradeus won't even spare the underground...? </p>
+
+:sprites[AR18/2/同时置暗,通讯框] :remote[AR18/2] :narrator[Commander] :color[#fff] <p>Do we still have any squads available?</p>
+
+:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p><span style="color: #00CCFF">Yes, please take a look.</span></p>
+
+:sprites[AR18/2/同时置暗,通讯框] :remote[AR18/2] :narrator[Commander] :color[#fff] <p>Tell them to get ready and move out immediately.</p>
+
+:sprites[AR18/2/position,通讯框] :remote[AR18/2] :narrator[AR-18] :color[#fff] <p>Yes, Commander.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

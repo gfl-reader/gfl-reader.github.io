@@ -1,0 +1,238 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Yugiri\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/images/background/2023saga_balcony.png\", \"/audio/se/AVG_Yugiri_slap.m4a\", \"/audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a\", \"/audio/bgm/BGM_Saga_AVG_Dusk.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_balcony.png
+
+:audio[] /audio/bgm/BGM_Saga_AVG_Dusk.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_AMB_waves_and_seagulls_oneshot.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...The faint sound of a shamisen has brought you here.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yugiri gazes into the distance, towards the sea that has been dyed red by the setting sun, the plectrum in her hands gently plucking at the strings of her instrument. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You can see a hint of melancholy in her expression from the side.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...Yugiri?</p>
+
+:sprites[NPC-Yugiri/2/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>I'm here, Commander.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She responds quietly, but does not turn to face you.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The shamisen in her hands emits an ethereal melody.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even the setting sun wobbles and falls amid the music.</p>
+
+:sprites[NPC-Yugiri/0/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>I came to Saga by boat. I don't quite remember exactly which direction I came from, but perhaps it was that one.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yugiri raises her hand and points to a place far off in the sea.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Missing home? If you don't mind, I can accompany you back to look around.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, Yugiri shakes her head.</p>
+
+:sprites[NPC-Yugiri/2/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>"Home—a thorny rose."</p>
+
+:sprites[NPC-Yugiri/2/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>"The closer you get to it,"</p>
+
+:sprites[NPC-Yugiri/2/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>"The more it stings you."</p>
+
+:sprites[NPC-Yugiri/2/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I guess that's what they mean when they say you can't go home again.</p>
+
+:sprites[NPC-Yugiri/0/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Even if I did return, it wouldn't be the hometown from my memories. In that case, I might as well let it remain there.</p>
+
+:sprites[NPC-Yugiri/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Yugiri/2/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>It's just that a thought suddenly came to me; someday, you'll have to leave us and return to your original world.</p>
+
+:sprites[NPC-Yugiri/2/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Me?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You look at Yugiri, as plaintive and pitiful as a rain-soaked willow, and you can't help but be honest with your feelings. </p>
+
+- <p>I want to stay. </p>
+
+  `branch = 1`
+
+- <p>I have to go.</p>
+
+  `branch = 2`
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yugiri... Actually, I'd thought about staying in Saga, with everyone...</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yugiri's shoulders tremble. She looks back in surprise, and there are mixed feelings in her tear-filled eyes.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She walks up to you, raises her hand—</p>
+
+:se[] /audio/se/AVG_Yugiri_slap.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Smack—the sound echoes crisply through the air. </p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You clutch your numbed face, so surprised that you cannot even speak. She didn't use much force, but your heart is still hurt.</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Yugiri/1/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Then what about the Griffin base?!</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Yugiri/1/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>What about the dreams you shared with me?! Didn't you say... Didn't say you wanted to be the shining beacon in a brave new world?!</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Yugiri/2/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>What do they count for... What does your promise count for?</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Yugiri/2/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yugiri is more hurt than you are. You think back to that night by the beach, when she took your hand with the utmost solemnity and pledged to support your dream forever.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She sincerely hoped that your wish would come true, even if it meant you would leave her.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nothing could have hurt her more than giving up on it.</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yugiri, I'm sorry, I just...</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Yugiri/2/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Please spare me such weak words.</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Yugiri/2/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I promise you.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Yugiri, I must leave Saga someday, but I will never forget my time here.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yugiri slowly turns around, her smile as brilliant as a flower adorned by raindrops.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She walks toward you, reaches out to you—</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>And you can feel her soft hand encircling yours.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Yugiri/4/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>I know you don't belong here. You ought to be realizing your ambitions in a bigger place than this.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Yugiri/4/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>But just the thought of leaving makes me long for this place.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Yugiri/4/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Don't be sad. Even if we never see each other again, we will always have our precious memories.</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Yugiri/3/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>And I will always pray for you, that luck will favor you.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>There is a sentimental mist in Yugiri's eyes, but she is still smiling as she speaks to you.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You understand her intentions. She wishes, with the utmost sincerity, that you will make the world a better place, and that you will turn the good of which you speak from formless dreams into reality.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even if it means you must leave her.</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Mm. And I'll keep cheering for you too.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yugiri sits on the bench and you sit down beside her.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She holds her shamisen but says no more, and it is then you realize the shamisen she is playing is different from her usual one.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is older and simpler in make.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Did you change instruments?</p>
+
+:sprites[NPC-Yugiri/0/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>This was the shamisen I used when I first learned to play.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her slender fingers caress its form.</p>
+
+:sprites[NPC-Yugiri/0/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>It was made for beginners, so its wood, its leather, its craftsmanship are nothing special.</p>
+
+:sprites[NPC-Yugiri/4/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>But it accompanied me through the darkest and dreariest days of my life, so I decided to keep it.</p>
+
+:sprites[NPC-Yugiri/4/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Although, for the most part, I only take it out for simple maintenance and hardly play on it anymore.</p>
+
+:sprites[NPC-Yugiri/4/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>No wonder I've never seen you use it before. So why did you take it out today?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yugiri hands it to you.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You carefully receive it from her, savoring the feeling of its delicate form in your hands.</p>
+
+:sprites[NPC-Yugiri/4/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Give it a try, Commander.</p>
+
+:sprites[NPC-Yugiri/4/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Alright.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yugiri places the plectrum in your hands, then positions your thumb near its front while your remaining fingers grip its body, leaving only the little finger free to maintain balance.</p>
+
+:sprites[NPC-Yugiri/0/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>And then you lock your wrist like this, turning your entire forearm and using the force from your thumb to pluck the strings in a parallel motion.</p>
+
+:sprites[NPC-Yugiri/0/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Mind that you keep your fingers about a finger's width away from the body of the instrument.</p>
+
+:sprites[NPC-Yugiri/0/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Mm...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Under Yugiri's tutelage, you manage a few awkward notes.</p>
+
+:sprites[NPC-Yugiri/3/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Relax, this isn't like the battles you fought in the Griffin base. You're just playing the shamisen.</p>
+
+:sprites[NPC-Yugiri/3/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>You make it look so easy, but actually holding it and playing it is pretty hard.</p>
+
+:sprites[NPC-Yugiri/4/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Well, you are a beginner after all. It took me a long time to learn it too.</p>
+
+:sprites[NPC-Yugiri/4/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What's that piece you often play? I think you were playing it just now.</p>
+
+:sprites[NPC-Yugiri/0/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>You mean "Dewdrops at Sunset"?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yugiri brings out the tablature for you and then demonstrates a playthrough.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You narrow your eyes and watch closely. It seems simple enough to play, but when you take the shamisen from her and try it, you run into so many issues that it feels like tangled strings.</p>
+
+:sprites[NPC-Yugiri/3/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Relax, go slowly.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yugiri hides her smile with her sleeve and finally frees you from your battle with the shamisen.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>It feels more comforting listening to you play after all.</p>
+
+:sprites[NPC-Yugiri/4/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:sprites[NPC-Yugiri/4/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>If possible, I'd like the sound of the shamisen to accompany you forever.</p>
+
+:sprites[NPC-Yugiri/4/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Yugiri/0/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Actually, I wanted to give you something to remember me by.</p>
+
+:sprites[NPC-Yugiri/4/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>But even after looking, I couldn't find anything that satisfied me, until at last, it appeared before my eyes.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yugiri strokes the shamisen case, her eyes full of tenderness.</p>
+
+:sprites[NPC-Yugiri/2/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>It holds the thoughts I had when I set out on my journey, and my first dreams. It has accompanied me throughout the years.</p>
+
+:sprites[NPC-Yugiri/0/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>It has silently reminded me never to forget my beginnings.</p>
+
+:sprites[NPC-Yugiri/4/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>And now, it is yours.</p>
+
+:sprites[NPC-Yugiri/4/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>But, something so precious...</p>
+
+:sprites[NPC-Yugiri/4/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>I hope, like you said, that you will always remember the thoughts in your heart when you first began your journey and your promise.</p>
+
+:sprites[NPC-Yugiri/0/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Meanwhile, I will wait for the world you dream of to arrive.</p>
+
+:sprites[NPC-Yugiri/4/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>And perhaps, when you play this shamisen, you might think of me...</p>
+
+:sprites[NPC-Yugiri/4/position,scale,同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You clench your fists tightly, but then you realize that no matter how tightly you try to hold on to certain things, you can't stop them from slipping away.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Rather than remembering someone through looking at keepsakes, I'm more used to meeting them face-to-face.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I'll find a way to come back here or to bring you all to me.</p>
+
+:sprites[NPC-Yugiri/3/position,scale] :remote[] :narrator[Yugiri] :color[#fff] <p>Mm. I'll look forward to it.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Yugiri picks up a leaf she's plucked from the corridor. It is speckled with drops of dew, like little stars.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It is a lonesome, yet lovely thing, much like the piece she enjoys playing.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"I know that the world,"</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Is as fleeting as dewdrops," </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Even so,"</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>"Even so."</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>You quietly take her hand. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Even so, even so.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -1,0 +1,570 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Tabuk\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/tabuk/pic_Tabuk.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"VPM5\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/vpm5/pic_VPM5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-kalin/版娘-3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-kalin/版娘-8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-kalin/版娘-1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-kalin/版娘.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-kalin/版娘-2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Px4StormMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/px4stormmod/pic_Px4StormMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Lilyan\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-lilyan/pic_NPC-Lilyan_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_baolan\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc_baolan/NPC_baolan_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc_baolan/NPC_baolan_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc_baolan/NPC_baolan_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc_baolan/NPC_baolan_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-PasserbyM\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-passerbym/NPC-PasserbyM.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Px4Storm\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/px4storm/pic_Px4Storm.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/images/background/2021summer_street.png\", \"/audio/se/AVG_2023Slow_Keyboard_Enter.m4a\", \"/audio/se/AVG_Crowd.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/images/background/black.png\", \"/images/background/工厂背景avg.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/AVG_Rifle.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/m_19summer_elecwar_n.m4a\", \"/audio/se/AVG_brake.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/2020summeroffice.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_2022_Summer_Battle_1.m4a\", \"/audio/bgm/m_wv_scenario.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_20Winter_People_Discussion_Loop.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Car_Skid.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_Zipper.m4a\", \"/audio/se/AVG_20Winter_People_Panic.m4a\", \"/images/background/bg-slum.png\", \"/audio/se/AVG_20Winter_Prison_Door.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_street.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The city awakens, bathed in the morning sun. A vehicle with Griffin's logo slowly pulls off to the side of the street.</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A raggedly clothed pedestrian clutching a piece of stiff rye bread in hand scrutinizes it alarmingly as it passes by.</p>
+
+:sprites[Tabuk/0/] :remote[] :narrator[Tabuk] :color[#fff] <p>I feel so tired. Lack of sleep really causes your eyes to be uneven. Look, one's bigger than the other...</p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>Given what just happened yesterday afternoon, the Commander is probably very paranoid about the situation in the city.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tabuk sighs.</p>
+
+:sprites[Tabuk/0/] :remote[] :narrator[Tabuk] :color[#fff] <p>Doesn't excuse why we're out on patrol this early in the day.</p>
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:sprites[Tabuk/0/] :remote[] :narrator[Tabuk] :color[#fff] <p>Hmm?</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Tabuk suddenly leans towards the rearview mirror.</p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>It's fine, your eyes aren't swollen or uneven.</p>
+
+:sprites[Tabuk/0/] :remote[] :narrator[Tabuk] :color[#fff] <p>No, look—that car at the end of the street!</p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>Eh? They tossed out a person?</p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>Looks be a woman?</p>
+
+:se[] /audio/se/AVG_engine_speedup.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>V-PM5 spins the steering wheel and turns the vehicle around.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_street.png
+
+:se[] /audio/se/AVG_brake.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A short hundred meters away, they find a female collapsed on the side of the road, her clothes ragged, her body bruised, and her face covered by a hood.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The black car that dropped her off is long gone.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Close.m4a
+
+:sprites[Tabuk/0/] :remote[] :narrator[Tabuk] :color[#fff] <p>I'll call an ambulance. V-PM5, check her vitals!</p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>Right. </p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>Eh, no vital signs? Wait— </p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>She's a Doll? And powered down...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>V-PM5 carefully lifts the hood.</p>
+
+:sprites[/0/] :remote[] :narrator[Tabuk/V-PM5] :color[#fff] <p>Px4 Storm?!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:audio[] /audio/bgm/m_19summer_elecwar_n.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the Griffin Base.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In front of the repair pod, Tabuk nudges her glasses.</p>
+
+:sprites[Tabuk/0/] :remote[] :narrator[Tabuk] :color[#fff] <p>Her Neural Upgrade is complete. Why isn't she waking up?</p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>Miss Persica says there are signs of data leaks in her neural core. Could it be...</p>
+
+:sprites[NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>No, it's just a crippling affliction of the "five more minutes of sleep" syndrome.</p>
+
+:sprites[NPC-Kalin/8/] :remote[] :narrator[Kalina] :color[#fff] <p>Px4 Storm, if you don't wake up now, I'll deduct your bonus for the month.</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>No!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Doll in the repair pod suddenly sits up!</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Eh? Why am I...</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[Kalina] :color[#fff] <p>I have good news and bad news. Which one would you like to hear first?</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>The good news is that my Neural Upgrade is complete? The bad news is...</p>
+
+:sprites[NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>No, no. The bad news is that your old body is severely damaged and will require a hefty repair bill. Now, the good news is that—</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[Kalina] :color[#fff] <p>Your new body, tailor-made for the Neural Upgrade, is ready, so you don't have to spend money to fix the old one!</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>...</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Was I involved in some sort of accident?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 Storm scours through her memory data.</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>I remember being on patrol duty in the city at noon, then... the crowd got agitated... and I can't remember the rest.</p>
+
+:sprites[NPC-Kalin/2/] :remote[] :narrator[Kalina] :color[#fff] <p>Do you remember where?</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>It was... at the city's food bank, No. 08.</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[Kalina] :color[#fff] <p>Yet, the place where your signal disappeared is more than two hundred kilometers away.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Kalina briefly recounts how Tabuk and V-PM5 found her on the street.</p>
+
+:sprites[NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>A quick examination confirms that you had 9 hours of memory data wiped before the shutdown. </p>
+
+:sprites[NPC-Kalin/0/] :remote[] :narrator[Kalina] :color[#fff] <p>There were gunshots and knife wounds tattering your body, alongside blunt force trauma; it's clear that you've had a less-than-wonderful encounter.</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>I neither alerted anyone, nor called for help? I didn't even send a message back to Griffin?</p>
+
+:sprites[NPC-Kalin/3/] :remote[] :narrator[Kalina] :color[#fff] <p>According to the mission database and the Commander, you weren't conducting any sort of secret operation either.</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Knowing myself, well... I can probably guess what I was doing at the time—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 Storm suddenly grows pale. She opens her terminal, her fingers scrolling so rapidly they're almost leaving behind afterimages. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Griffin Forums: check, not hacked, and didn't post weird stuff. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Comms: check, call history seems normal, no unknown numbers or strange text messages. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Online wallet: balance...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">ZERO?!</span></p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p><span style="font-size: 1.0em">WHO DID THIS?!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 Storm checks her last transaction record, sees that the entirety of her savings was transferred to someone called "N***". </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Only their initials are visible.</p>
+
+:sprites[NPC-Kalin/2/] :remote[] :narrator[Kalina] :color[#fff] <p>Whew. How much money did you lose?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 reveals the amount which shocks Kalina to the bones.</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>How dare you touch my hard-earned money. YOU. ARE. DEAD!!!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-slum.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>One day ago, at the city's Food Bank No. 08.</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_Battle_1.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It's the middle of the day, the gates are tightly shut, and the surveillance camera's signal light flickers under the eaves of the building. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A sheet of paper is taped on the front door, in bold letters it reads: <span style="font-size: 1.0em">"Rye bread, limited to 500"</span>.</p>
+
+:se[] /audio/se/AVG_20Winter_People_Discussion_Loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The scorching hot sun cooks the asphalt into releasing steaming heat waves, blurring the silhouette of the people standing in a line. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Drops of sweat roll down their anxious, exhausted faces.</p>
+
+:sprites[/0/] :remote[] :narrator[Skinny Man] :color[#fff] <p>What time is it? Open the door! Don't tell me they're horsing around at the bar again!</p>
+
+:sprites[/0/] :remote[] :narrator[Sallow-Skinned Woman] :color[#fff] <p>I'm starving! When are you going to hand out the bread!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The complaints spread like a plague. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the end of the line, a frail old man is sweating heavily, his hands and feet weak, but he dares not let go of his granddaughter's hand, whose lips have grown pale.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Lilyan/0/] :remote[] :narrator[Skinny Little Girl] :color[#fff] <p>Grandpa, it's so hot... I feel dizzy...</p>
+
+:sprites[/0/] :remote[] :narrator[Frail Old Man] :color[#fff] <p>Just hold on a little longer. We'll get food soon.</p>
+
+:sprites[NPC-Lilyan/0/] :remote[] :narrator[Skinny Little Girl] :color[#fff] <p>I don't want to eat wood scraps; I want to eat... that soft, golden bread...</p>
+
+:sprites[/0/] :remote[] :narrator[Frail Old Man] :color[#fff] <p>When your father... comes back home from afar, he'll buy it for you.</p>
+
+:sprites[/0/] :remote[] :narrator[Frail Old Man] :color[#fff] <p>Don't ever let go of my hand, okay?</p>
+
+:sprites[NPC-Lilyan/0/] :remote[] :narrator[Skinny Little Girl] :color[#fff] <p>Yes... </p>
+
+:sprites[NPC-Lilyan/0/] :remote[] :narrator[Skinny Little Girl] :color[#fff] <p>Eh, a beautiful big sister?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A young girl walks up and waits behind the old man. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She's soft-skinned and neatly dressed, merely standing here alone makes her stand out as if a jewel had fallen into a pile of mud.</p>
+
+:sprites[/0/] :remote[] :narrator[Frail Old Man] :color[#fff] <p>Don't gawk around. The upper class might beat you up!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The little girl hides behind her grandfather, poking out half of her dirtied little face to peek around.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>Hey. you...</p>
+
+:se[] /audio/se/AVG_20Winter_Prison_Door.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Just as that clear voice starts speaking—Clang! Creak! The iron gates of the food bank open.</p>
+
+:sprites[/0/] :remote[] :narrator[Sallow-Skinned Woman] :color[#fff] <p>It's open! Grab the bread!</p>
+
+:se[] /audio/se/AVG_Crowd.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The hungry crowd flocks in like a swarm of locusts trying to get their hand on the limited rye bread. No one cares anymore what an "upper class" has to say.</p>
+
+:sprites[NPC-PasserbyM/0/] :remote[] :narrator[Scrawny Man] :color[#fff] <p>Don't push! Ouch!</p>
+
+:sprites[/0/] :remote[] :narrator[Strong Woman] :color[#fff] <p>Get out the way, I got here first!</p>
+
+:se[] /audio/se/AVG_20Winter_People_Panic.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The staff member standing next to the large cardboard box is staggered by the crowd surging in. He tries in vain to halt them but ends up being pushed aside. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>It was like a flock of sardines being packed into a canister. The crowd crushes the barriers and tears apart the cardboard containing the bread; no one dared to fall behind, as doing so meant a day or more of starvation. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The old man and her granddaughter can only manage a few steps before both are shoved to the ground. He tries his best to protect the child as the crowd trample over their bodies. No one cared about them, only the rye bread almost in their grasp.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>Please don't fight— We have plenty—</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>His meager cries are powerless in front of the crowd.</p>
+
+:se[] /audio/se/AVG_Car_Skid.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Skrrrt—Vehicle brakes violently echoed in the distance.</p>
+
+:se[] /audio/se/AVG_Rifle.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the gunshot echoes, most freeze in place as they clasp their heads and ears. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Only those who are on the verge of starvation still hold onto the cardboard box, gnawing at the rye bread stiff enough to knock out their teeth, unwilling to spit it out even though they are choking on it.</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p><span style="font-size: 1.0em">Stand still!!!</span></p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p><span style="font-size: 1.0em">If you want bread, stand still!</span></p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>Are you okay?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The young girl helps the old man up. Fortunately, the little girl is unharmed, albeit frightened and dumbfounded.</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>On the opposite side, a fully equipped T-Doll jumps out of the vehicle with a pistol in hand, followed by her four identical Dummies.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>An emergency has occurred in the city, and as PMCs, we will now enforce policies to maintain order! </p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Whoever wants bread, stand in line. Anyone who grabs and runs will be locked up for three days!</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The four Dummies drive the crowd back into an orderly line. Suddenly, next to the food bank gate, a scrawny man lunges at Px4 Storm.</p>
+
+:sprites[NPC-PasserbyM/0/] :remote[] :narrator[Scrawny Man] :color[#fff] <p>You can lock me up! At least there's food in prison!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Upon hearing about the prospect of being fed, the crowd begins to agitate again.</p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! A crater explodes right next to the man's feet.</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Who told you there's food in prison? There's no food or drink, just hard starvation for three days. Come if you want to try!</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>I am authorized to shoot in the event of a public emergency! </p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Whoever fails to comply with orders will suffer the consequences!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Her usually slick green eyes now shine cold and serious, exuding an intimidating aura. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The vast majority of the crowd chooses to remain rational under the watch of five muzzles.</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Now, I'll pass out the bread. Line up and collect them one by one!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020summeroffice.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the Food Bank Office.</p>
+
+:audio[] /audio/bgm/m_wv_scenario.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Looking at the figure on the monitor with a pistol in one hand and bread in the other, V-PM5 is in awe.</p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>G-good gosh...</p>
+
+:sprites[Tabuk/0/] :remote[] :narrator[Tabuk] :color[#fff] <p>After that incident yesterday, the Commander deployed T-Dolls to all food banks to maintain order. </p>
+
+:sprites[Tabuk/0/] :remote[] :narrator[Tabuk] :color[#fff] <p>If you hadn't fired a warning shot decisively, a more severe accident might have occurred.</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Aha... It was an emergency after all, and I had no choice but to solve the problem professionally and efficiently. </p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>I'm usually a very gentle and kind companion♪</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>...Oi! What's with that skeptical look!</p>
+
+:sprites[Tabuk/0/] :remote[] :narrator[Tabuk] :color[#fff] <p>...Are there any clues pertaining to your lost memory or money here?</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>The most likely way to get my money back is to figure out what happened, from beginning to end! </p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Think about the length of memory that got erased; it's neither 24 hours, nor is it 6 hours. Why did it have to be 9?</p>
+
+:sprites[Tabuk/0/] :remote[] :narrator[Tabuk] :color[#fff] <p>Ah, I see. The start of your memory loss coincides with when you first met that person!</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Exactly~ The act of trying to cover up a piece of information says a lot in its own right.</p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>So have you found a clue?</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Ahem, there's got to be something here waiting to be discovered... </p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Let's play the surveillance footage at 8x speed♪</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Surveillance footage flies by, showing all the rye breads were quickly distributed, leaving empty boxes and greaseproof papers littering the floor. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>However, there were still a dozen people who hadn't received their food. Px4 seemed to say something to the staff, who began to make phone calls. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Then, Px4 seemed to be distracted by something, stared at it for a moment, and walked to the edge of the surveillance.</p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>Hey, look, you just walked into the blind spot of the surveillance, and it looks like you were talking to someone? </p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>Px4 Storm?</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Sorry, I was just calling the bank's customer service. </p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>What did you find? Let me take a look.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-slum.png
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Looking at the dozens of people in front of them and the empty bread boxes, the old man's cloudy eyes shed a single tear.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Frail Old Man] :color[#fff] <p>No more bread, little Nancy will go hungry again... My poor child...</p>
+
+:sprites[NPC-Lilyan/0/] :remote[] :narrator[Skinny Little Girl] :color[#fff] <p>Don't cry, Grandpa. Let's go pick up some trash...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 strides over.</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Don't worry; the food bank is dispatching supplies, and there is more bread coming.</p>
+
+:sprites[NPC_baolan/4/] :remote[] :narrator[??] :color[#fff] <p>Little girl, have a bite of this first. Here you go.</p>
+
+:se[] /audio/se/AVG_Zipper.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The young girl pulls a piece of golden bread out of her backpack and hands it to the little girl.</p>
+
+:sprites[NPC-Lilyan/0/] :remote[] :narrator[Skinny Little Girl] :color[#fff] <p>Gulp...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a moment's hesitation, the old man accepts the bread suspiciously. The little girl, no longer able to hold back her hunger, devours it with her cheeks puffed out, then presents the young girl with an innocent smile.</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Thank you for your act of kindness, Miss.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>An act of kindness? Hah...</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>Hey you, you're a T-Doll from Griffin PMC? Oh, I see. Px4 Storm, security number GK*******.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>You can drive a patrol vehicle and have firearm authorizations. That's pretty fancy.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>I fired those shots to better protect people, not harm them, and Griffin is dedicated to keeping this region safe. </p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Miss, what brings you to a lower-city food bank by yourself? Please stay safe.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>I can't be any safer with Griffin's protection. </p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>Well... since I've met you, I'll choose you, then. I have a commission. Do you want to take it?</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>You can contact Griffin with your needs, and we'll send out the most qualified T-Dolls as per your requirements, Miss.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>I think you're plenty qualified enough.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>...Designating specific Dolls for the task will result in additional charges, I can't recommend such a non-cost-effective option for you.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>I'll be honest. I won't contact Griffin because, for one, I don't have the time to wait for you guys to go through the whole process, and for two, I don't have that kind of money to hire an entire squad. </p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>Besides, it's not that hard to simply drive me to Prague, is it? Would you like to do it?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 Storm glances at the other party; she's neatly dressed with an exquisite outfit, albeit not brand new. However, a roughly crafted jeweled pendant stands out like a sore thumb, as if it's made of plastic.</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Prague is about a 5 hour drive from here. Taking on your commission won't even interfere with my missions tomorrow, but...</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Why? Just to hire a chauffeur? With all due respect, a C-Doll would have sufficed for the job.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>It's about making me feel safe, which you are ten times better at than a C-Doll. If I'm going to spend money to hire someone, why shouldn't I go for the best ones?</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Generally speaking, risk is directly proportional to the benefits. From your description, it seems your trip involves unknown risks?</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>You're thinking too highly of me. I'm just an ordinary girl, what kind of danger can I possibly get myself into?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With that, the young girl quotes a sum that surprises Px4.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>It's up to you to decide on what car to rent, which road to take, just get me safely to Prague. </p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>I must leave today. Deal? Do you accept?</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Relief Station Staff] :color[#fff] <p>The rye bread is here, Miss Safety Officer. Shall we proceed with the distribution?</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Go unpack the boxes first. I'll be right over. </p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Miss, I'm still working. Let me consider what you just said.</p>
+
+:sprites[NPC_baolan/2/] :remote[] :narrator[??] :color[#fff] <p>Ah, speaking of, the food bank doesn't have any requirements for who's eligible, right? Can I get a loaf of rye bread too, please?</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>You?</p>
+
+:sprites[NPC_baolan/2/] :remote[] :narrator[??] :color[#fff] <p>I don't have any cash left for food. I'll just eat that rye bread on our way.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The young girl graciously makes her way to the end of the line.</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020summeroffice.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At the Food Bank Office.</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 presses the pause button.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Surveillance footage is fully zoomed in—They see a pair of hands taking the rye bread from Px4 Storm. Unfortunately, the wide brim of her hat completely obscures the owner's face.</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>This woman with a blue hat...</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>She doesn't look like the kind that can't afford food. Why is she here claiming rye bread? Can't believe I gave her that.</p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>Cashing in on a small opportunity? Falling into hard times?</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Uh, have you girls ever tried that rye bread before?</p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>No, does it taste bad?</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>You might as well be munching on tree bark! It's as hard as a brick, I think it serves better as personal protection gear than food. </p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Trust me, don't try this stuff unless you're going to starve to death.</p>
+
+:sprites[Tabuk/0/] :remote[] :narrator[Tabuk] :color[#fff] <p>It's that bad? You've had it before?</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 pulls a pensive look on her face.</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Some food brings solace, while others only bring harm. </p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p><span style="color: #A9A9A9">Eh? This quote...</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 Storm freezes for a moment as Tabuk stares at the screen, failing to notice the changing expression on her companion's face.</p>
+
+:sprites[Tabuk/0/] :remote[] :narrator[Tabuk] :color[#fff] <p>So why is she claiming rye bread? That's weird.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The footage continues rolling, and soon enough, the sun starts dipping to the west, and the food bank closes with Px4 walking right out of the surveillance feed. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She rewinds the footage, sets it to half speed, and inspects the moment she left carefully.</p>
+
+:sprites[VPM5/0/] :remote[] :narrator[V-PM5] :color[#fff] <p>You... seem to be looking at someone and were walking straight at them too.</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>What time was this? Huh, 1600 hours. Well, my shift should've been over by then. </p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Speaking of which, I looked at the mission briefing I sent back yesterday. Other than work-related stuff, there was no mention of anyone suspicious.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Suddenly, the on-hold music in Px4's call stops, and a sweet voice plays.</p>
+
+:sprites[/0/] :remote[] :narrator[Bank Customer Service] :color[#fff] <p><span style="color: #00CCFF">Hello, dear customer, How can I help you? </span></p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Please help me check my last transaction on this account, with the exact name of the payee.</p>
+
+:sprites[/0/] :remote[] :narrator[Bank Customer Service] :color[#fff] <p><span style="color: #00CCFF">Okay, we are looking up the transaction information for you. Please wait for a moment. </span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-slum.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Outside Food Bank No. 08.</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Enter.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 fills out the mission form, highlighting the risk of hungry crowd gathering and stampede accidents in the remarks, and encloses a recommendation to strengthen patrols and manned guards. Finally, she clicks send.</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Alright, time to call it a day!</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>Hey, you haven't answered me on my commission.</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>There's no way. I can't accept it.</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>What, you think you're being underpaid?</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>At the price you're quoting, Griffin might as well be doing charity. </p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>If we consider it a private errand, then it's pretty substantial, tremendous even for a single T-Doll. However—</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>I only make money that I'm certain of. Since you won't disclose anything, how can I possibly take on your commission?</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>I hate to lie to you, but...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 grins and prepares to leave.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>Wait! </p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>I'll add another 20%!</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>It's not just about the money; taking unknown risks for such a small benefit is—</p>
+
+:sprites[NPC_baolan/0/] :remote[] :narrator[??] :color[#fff] <p>30%!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Px4 continues striding toward her patrol vehicle.</p>
+
+:sprites[NPC_baolan/1/] :remote[] :narrator[??] :color[#fff] <p>Fine! I'm going to Prague to... to meet... someone very important! </p>
+
+:sprites[NPC_baolan/1/] :remote[] :narrator[??] :color[#fff] <p>Though many are strongly against it, I'm old enough to decide for myself what I want to do, don't I? </p>
+
+:sprites[NPC_baolan/1/] :remote[] :narrator[??] :color[#fff] <p>Please, help me.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The young girl steps in front of Px4. Her eyes glistening with tears as they meet. Px4 Storm pauses for a moment.</p>
+
+:sprites[Px4Storm/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Miss Patron, what shall I call you?</p>
+
+:sprites[NPC_baolan/2/] :remote[] :narrator[Nida] :color[#fff] <p>Nida Povna. Just call me Nida.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020summeroffice.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Bank Customer Service] :color[#fff] <p><span style="color: #00CCFF">In the transaction with tail number 9276, the payee is—</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Bank Customer Service] :color[#fff] <p><span style="color: #00CCFF">Nida Povna.</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>Nida Povna...</p>
+
+:sprites[Px4StormMod/0/] :remote[] :narrator[Px4 Storm] :color[#fff] <p>How dare you rip me off? Just you wait!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

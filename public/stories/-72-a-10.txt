@@ -1,0 +1,548 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Romy\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-romy/NPC-Romy_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-romy/NPC-Romy_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-maya\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-maya/NPC-Maya_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-maya/NPC-Maya_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-maya/NPC-Maya_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Hoffmann\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-hoffmann/NPC-Hoffmann_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-hoffmann/NPC-Hoffmann_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR18\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ar18/AR18_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ar18/AR18_N_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ar18/AR18_N_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Griffin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-griffin/NPC-Griffin(0).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-griffin/NPC-Griffin(1).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Keven\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-keven/pic_NPC-Keven_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-keven/pic_NPC-Keven_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/npc-keven/pic_NPC-Keven_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/npc-keven/pic_NPC-Keven_7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"12\", \"url\": \"/images/npc-keven/pic_NPC-Keven_9.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2023slow_recordstore.png\", \"/audio/bgm/BGM_ev2410_LaNuit.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/images/background/2021summer_office.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_21Winter_Click_Keyboard.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/images/background/bg_inner.png\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/BGM_ev2410_MareLunaris.m4a\", \"/images/background/2022winter_bedroom.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_recordstore.png
+
+:audio[] /audio/bgm/BGM_ev2410_LaNuit.m4a
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Inside the bar at Stasi HQ, Wiesbaden District.</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The server bows respectfully and leads the guests into a secluded box.</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>Two non-alcoholic Negronis, please.</p>
+
+:sprites[/0/] :remote[] :narrator[Server] :color[#fff] <p>Yes, ma'am.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The server soon returns with two glasses filled with pink liquid. After putting down the drinks, he leaves the box in silence.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Now that they will no longer be disturbed, Romy picks up her glass and gives it a swirl.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>I hope my order is to your taste, Colonel Felix.</p>
+
+:sprites[NPC-Romy/1/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>Non-alcoholic Negroni. Exactly what I'd expect you to order, Frau Romy.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>You did say once that you like to keep your work and recreation separate, and that you don't drink on the job.</p>
+
+:sprites[NPC-Romy/1/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>So I'm still on the job right now?</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>I'm guessing you don't like any of the bars in the Wiesbaden District.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>Especially one so close to the White Zone.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>This is practically a staff's canteen.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>Since we're having a meeting at what's basically a workplace, we're on the job.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>But at your rank, are you ever NOT on the job?</p>
+
+:sprites[NPC-Romy/1/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>You're just like General Riefenstahl—so thoughtful and always on top of things. Speaking of which, how has the general been doing lately?</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>My father is in pretty good shape. He's taken to going on walks and fishing since he retired. Apart from some old injuries, he's doing great.</p>
+
+:sprites[NPC-Romy/1/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>That's very good to hear. With a daughter like you, I'm sure the general has nothing much to worry about.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>What about you, Colonel? Is there anything that troubles you?</p>
+
+:sprites[NPC-Romy/1/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>I just have to keep the Hugo Eberlein Guard Regiment in check. Other than that, there's nothing else for me to worry about.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>No wonder they say, General Schweinsteiger is the foundation, and you and the sturdiest chunk of granite on that foundation.</p>
+
+:sprites[NPC-Romy/1/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>The Eberlein Guard Regiment remain loyal to the Socialist Unity Party and we accept the leadership of every party chairman.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>I suppose I'm not the first to have heard this.</p>
+
+:sprites[NPC-Romy/1/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>You're obviously not the first to have asked me that question, nor will you be the last.</p>
+
+:sprites[NPC-Romy/1/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>And no matter who comes asking, my answer will always be the same.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>Even if the party falls apart?</p>
+
+:sprites[NPC-Romy/1/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>...Frau Romy, what I'm about to say may sound a bit blunt, but I speak from the heart.</p>
+
+:sprites[NPC-Romy/1/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>I am a natural-born soldier, not a natural-born politician.</p>
+
+:sprites[NPC-Romy/1/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>When the party is in disarray, the Eberlein Guard Regiment is the best holy sword.</p>
+
+:sprites[NPC-Romy/1/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>When the party falls apart, we are the empty crown.</p>
+
+:sprites[NPC-Romy/1/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>You promised General Riefenstahl that you would no longer get involved in military affairs after entering the civil service.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>I am still keeping this promise.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>Right now you're talking to Romy Riefenstahl, Director of the Ministry for State Security, not the daughter of Heinz Riefenstahl.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>Now, what I want to discuss with you is not just the affairs of the SED.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>It has become a national issue concerning the German Democratic Republic itself.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>Regarding the progress of the URNC... I think you and I are both clear that no one can stop history from unfolding.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>Just like slavery, no matter how prominent it once was, it is destined to be left behind in the march of history.</p>
+
+:sprites[/0/] :remote[] :narrator[Felix] :color[#fff] <p>...I have the right to remain silent on this matter.</p>
+
+:sprites[/0/] :remote[] :narrator[Felix] :color[#fff] <p>You should understand that if we join this melee, it won't bring clarity to the situation—only further escalation and destruction.</p>
+
+:sprites[/0/] :remote[] :narrator[Felix] :color[#fff] <p>War is in your interest; for you, it is a bargaining chip.</p>
+
+:sprites[/0/] :remote[] :narrator[Felix] :color[#fff] <p>But for us, war is only about advancing and death.</p>
+
+:sprites[/0/] :remote[] :narrator[Felix] :color[#fff] <p>We cannot stop the war, so we retain the right to sheathe our swords.</p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>I am not a fanatical warmonger.</p>
+
+:sprites[NPC-Romy/0/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>But you have a strong thirst for power.</p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>...Someone with no desire for power wouldn't be the commander of the Hugo Eberlein Guard Regiment.</p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>You seem to be implying that you were forced into this position.</p>
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>But in fact, you know full well that sometimes when you're put in a certain position, the best thing to do is to accumulate enough strength and power to be worthy of that position.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[NPC-Romy/0/] :remote[] :narrator[Romy] :color[#fff] <p>It is a cliff with no way down. Either you climb, or you die.</p>
+
+:sprites[NPC-Romy/0/同时置暗] :remote[] :narrator[Felix] :color[#fff] <p>Sorry, I'm not a bureaucrat—I don't have the gift of eloquence for negotiations.</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Felix drains the content of his glass, then he turns the vessel upside down to show that he hasn't left a single drop.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[Felix] :color[#fff] <p>Looks like I've finished my drink.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Felix rises to his feet and bows slightly in apology.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh—the frame around the large oil painting hanging on the wall behind him suddenly lights up. With a soft mechanical hum, the frame swings off the wall.</p>
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Felix slowly pulls the frame all the way open, revealing an intricately constructed room. A man is sitting inside, drinking on his own.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Felix] :color[#fff] <p><span style="font-size: 1.0em">Secretary Groß?!</span></p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Felix slowly returns to his seat. The man in the hidden chamber stands up and walks over to join them with a smile.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Romy makes her way to the entrance of the box and gestures toward the server in the distance.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>Three Negronis, please.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Three glasses of pink liquid smelling strongly of alcohol are soon served.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Romy picks up her glass with a smile.</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>What's the rush, Colonel Felix...?</p>
+
+:sprites[NPC-Romy/1/] :remote[] :narrator[Romy] :color[#fff] <p>I believe we're just getting started.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_office.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Romy's office.</p>
+
+:se[] /audio/se/AVG_21Winter_Click_Keyboard.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Hoffman checks if all relevant personnel has received and read the notice.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Across the table, Q is leisurely sipping her coffee.</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>The justifications, specific measures, and inspection methods for strengthening the security within the White Zone are all clearly stated.</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>Even the template and procedure for bilateral reporting of the new measures are highlighted.</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>As expected of Herr Hoffmann.</p>
+
+:sprites[NPC-maya/0/|NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>In the past, we only needed to report the access list to the garrison, but there were still plenty of screw-ups. Now we need to report to both the Stasi and the garrison at the same time.</p>
+
+:sprites[NPC-maya/0/|NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>I can't imagine how many mistakes there will be. You can't be too meticulous.</p>
+
+:sprites[NPC-maya/0/|NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>What about you? Any progress on your end?</p>
+
+:sprites[NPC-maya/0/|NPC-Hoffmann/1/] :remote[] :narrator[Q] :color[#fff] <p>Hard to say.</p>
+
+:sprites[NPC-maya/0/|NPC-Hoffmann/1/] :remote[] :narrator[Q] :color[#fff] <p>If your job is to publish a chemistry textbook, then my job is to get students to break down stable salt into sodium ions.</p>
+
+:sprites[NPC-maya/0/|NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>...You could consider using some catalysts.</p>
+
+:sprites[NPC-maya/0/|NPC-Hoffmann/1/] :remote[] :narrator[Q] :color[#fff] <p>Believe me, I've been pouring the stuff in already, but I worked too closely with them in the past. It's kinda difficult to get dirt on them without showing up as a turncoat witness, you know?</p>
+
+:sprites[NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>That's why this task was given to you.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Q puts down her coffee and sits up straight.</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>So you really haven't heard anything about Project Valkyrie?</p>
+
+:sprites[NPC-maya/0/] :remote[] :narrator[Q] :color[#fff] <p>Has it really been scrubbed clean?</p>
+
+:sprites[NPC-maya/0/|NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>...All we know from public knowledge is that it's related to the wife and daughter of Oberstein, the incumbent Minister of Industry and Information Technology, Vice-President of the State Council.</p>
+
+:sprites[NPC-maya/0/|NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>As for the specific report, you can read it for yourself.</p>
+
+:sprites[NPC-maya/0/|NPC-Hoffmann/1/] :remote[] :narrator[Q] :color[#fff] <p>Practically everyone who knows anything about this has gone to Antarctica with the Relics Agency. The information we have could be entirely false.</p>
+
+:sprites[NPC-maya/0/|NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>Sometimes, what we need isn't factual information.</p>
+
+:sprites[NPC-maya/0/|NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>But useful information.</p>
+
+:sprites[NPC-maya/1/] :remote[] :narrator[Q] :color[#fff] <p>...Thanks for the tip.</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After tidying up the documents scattered all over her desk, Q gets up to leave.</p>
+
+:sprites[NPC-Hoffmann/1/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>What about J's disappearance? Is it really no big deal?</p>
+
+:sprites[NPC-maya/2/|NPC-Hoffmann/1/] :remote[] :narrator[Q] :color[#fff] <p>...Since no body has been found, someone will eventually come knocking.</p>
+
+:sprites[NPC-maya/2/|NPC-Hoffmann/1/] :remote[] :narrator[Q] :color[#fff] <p>Don't worry, getting rid of bodies has always been a complicated craft.</p>
+
+:sprites[NPC-maya/2/|NPC-Hoffmann/2/] :remote[] :narrator[Finn Hoffmann] :color[#fff] <p>...Do you think he may have gone back to his hometown? I've been hearing him muttering something about selling pork knuckles back at home.</p>
+
+:sprites[NPC-maya/2/] :remote[] :narrator[Q] :color[#fff] <p>...Herr Hoffmann, thank you for making me laugh for three seconds straight even as I get crushed under a mountain of work.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg_inner.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In the temporary command room.</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. A call request from an encrypted comms channel.</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_3.m4a
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Commander, it's the Earl.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After keeping the communicator on hold for a few more seconds, the Commander nods and gestures for the call to be answered.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Earl.</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I believe the last time we spoke, we still had an ideal mentor-mentee relationship.</span></p>
+
+:sprites[NPC-Griffin/0/同时置暗,通讯框] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>...I once had a lot of respect for you.</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Respect—which implies looking up to me.</span></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Now you have matured to a point where we can speak on equal terms.</span></p>
+
+:sprites[NPC-Griffin/0/同时置暗,通讯框] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>You have met whom you wanted to.</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I'm not getting in touch because I need you—quite the contrary.</span></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Right now, you need me.</span></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I hope ambitious young people can walk a bright and promising path—</span></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">not rush into the White Zone and spark a violent commotion.</span></p>
+
+:sprites[NPC-Griffin/0/同时置暗,通讯框] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Your current situation is no better than when you were trapped in the Black Zone—if anything, it's worse.</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">But even so, I'm still willing to offer you help, just as I did in Avernus.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">It's good for young people to have their own ideas.</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I know you don't agree with some of my decisions, but I've already made significant concessions.</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I know I shouldn't try to keep an eagle bound under my protection.</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I only need to wait—wait for the day when the weary bird returns to its nest.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>...And you believe the time has come.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">There are no eternal enemies, Commander.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Only eternal interests.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">What we went through was merely a small, internal conflict.</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">It wasn't fatal. Our interests are bound together, and our positions are aligned.</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">No matter what happens, G&K stands behind you.</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">That holds true for you, for Kryuger, and for me.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>...Then what's the plan this time?</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">I sent you from the Neo-Soviet Union to Berlin because of Morridow.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Yes, and this mission has revealed to me a glimpse of the real world.</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Young people are always so full of curiosity.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>Will you tell me the truth?</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">No, you must unearth it and find out for yourself. That way, you will find it easier to accept.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">If you wish to find out William's true identity and what he intends to do...</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">You must first get to the bottom of one thing—Project Valkyrie.</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[Commander] :color[#fff] <p>...Maybe I don't even care about the whys and the whats anymore. I just think he needs to pay for everything he's done.</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">The choice is ultimately yours.</span></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">If you want to learn the truth, investigating this is the only way.</span></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">If you want to eliminate him, then I can offer you one last bit of help.</span></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Romy and I aren't exactly close, but the Stasi has already taken one step towards us.</span></p>
+
+:sprites[NPC-Griffin/0/同时置暗,通讯框] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Given your current situation, it would benefit you greatly if you could secure the Stasi's cooperation.</span></p>
+
+:sprites[NPC-Griffin/0/同时置暗,通讯框] :remote[NPC-Griffin/0] :narrator[Commander] :color[#fff] <p>Thank you, Earl.</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[Earl] :color[#fff] <p><span style="color: #00CCFF">Finally, some genuine words from you.</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Click. The Earl terminates the call.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After pondering for a moment in silence, the Commander turns to AR-18.</p>
+
+:audio[] /audio/bgm/BGM_ev2410_MareLunaris.m4a
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>AR-18.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>If you're asking for my opinion...</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>I think you need more information.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>To take on an enemy, you must have a comprehensive understanding of him.</p>
+
+:sprites[AR18/2/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...But this is most certainly a trap.</p>
+
+:sprites[AR18/2/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>He would never have contacted me if this wouldn't benefit him in some way.</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>Perhaps you should think of it from another perspective.</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR-18] :color[#fff] <p>Instead of worrying about how this would benefit him, consider what you want to accomplish and whether this would help.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>What do I want to accomplish?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander unconsciously drums their fingers on the desk. The chaotic rhythm betrays their unease.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>In the very beginning, all I wanted to do was to expel Sangvis Ferri forces so that the Griffin base could operate in a safe and stable environment.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Then I wanted to save the AR Team. I wanted to save Machlian. I wanted to save Ange...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>But now, even I don't know what I want to accomplish. I seem to have been stuck in a quagmire for so long, I no longer remember the days before I stepped into it, and I can't recall where I'm supposed to be headed.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>...</p>
+
+:sprites[AR18/2/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I've led one operation after another, always thinking that the next one would finally reveal the whole truth.</p>
+
+:sprites[AR18/2/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>But with each answer, new mysteries emerge—an endless cycle, as if they'll never be solved.</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>I understand how exhausting it must feel, Commander.</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR-18] :color[#fff] <p>But hesitation and doubt are the last things you can afford on the battlefield. Now is not the time to waver.</p>
+
+:sprites[AR18/5/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I know...</p>
+
+:sprites[AR18/5/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...Maybe I'm just feeling fearful because I'm hitting closer and closer to home.</p>
+
+:sprites[AR18/5/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I know the truth is about to be uncovered, yet somehow, I've started to feel afraid.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR-18 walks up to the Commander and points at the monitor in front of them.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>You have so many shoulders to lean on—don't carry all the weight alone.</p>
+
+:sprites[AR18/2/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>These shoulders that I can lean on are also weaknesses that can be exploited.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>You should think more of yourself.</p>
+
+:sprites[AR18/2/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>You're right. Rather than worrying about others, I really should focus more on myself.</p>
+
+:sprites[AR18/2/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What am I really after on this trip to Germany?</p>
+
+:sprites[AR18/2/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Who am I fighting for? What am I fighting for?</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>It may take you a lifetime to find the answers.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Indeed...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander gets to their feet and pats their own tired cheeks.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>I may feel lost and conflicted, but I will not stop moving forward...</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>AR-18, escort me to Nele's residence.</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>Yes, Commander.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bedroom.png
+
+:classes[!blank fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...In Nele's rented flat.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>J looks as fatigued as the Commander. They stare at each other in silence.</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>Finally remember you have to deal with me, eh, Commander?</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>How are you gonna do this then, Griffin's way or Statesec's way?</p>
+
+:sprites[NPC-Keven/6/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>There's no need for this game of probing between us.</p>
+
+:sprites[NPC-Keven/6/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I'll cut straight to the chase—I need you to help me contact Ms. Romy.</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>...You think you've got the bargaining chip to negotiate with Romy?</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>You have no idea what you're dealing with.</p>
+
+:sprites[NPC-Keven/6/] :remote[] :narrator[J] :color[#fff] <p>And she isn't the only terrifying woman in the Stasi.</p>
+
+:sprites[NPC-Keven/6/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I would like to make a deal, not a declaration of war.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>You're just an ordinary PMC commander.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>Romy is backed by the Socialist Unity Party and the German Democratic Republic.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>To put it plainly, the final boss that you want to fight—the mastermind behind Paradeus—is also part of the Socialist Unity Party.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>No matter how confident you are in your plan, I urge you to just give up.</p>
+
+:sprites[NPC-Keven/7/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>No...</p>
+
+:sprites[NPC-Keven/7/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>When Ms. Romy handed Task Force DEFY's neural cores over to me, I knew... we would work together again.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>...If I remember correctly, hadn't she already helped you back in Avernus?</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>Is it not clear enough? She can't openly antagonize him.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>He is the Vice-Chairman of the Socialist Unity Party... someone who sits in the first three rows.</p>
+
+:sprites[NPC-Keven/7/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>When I first saw Ms. Romy at Paradeus' underground plant that time, I could immediately tell that she is an ambitious person.</p>
+
+:sprites[NPC-Keven/7/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>There's no way she'd be satisfied with her current position.</p>
+
+:sprites[NPC-Keven/7/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...That's why I want to take a gamble.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[NPC-Keven/9/shake] :remote[] :narrator[J] :color[#fff] <p>Have you gone mad?</p>
+
+:sprites[NPC-Keven/9/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>This is what I must do for a small fry like me to survive at the table.</p>
+
+:sprites[NPC-Keven/9/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I am willing to bet that when it comes to dealing with Paradeus, Ms. Romy will take my side.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>...You must have found out already back then... the Stasi was involved in those two production chains.</p>
+
+:sprites[NPC-Keven/7/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Which is why... I must speak to Ms. Romy directly.</p>
+
+:sprites[NPC-Keven/7/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Her path upward allows no room for mistakes, and this is the perfect time to clean up that mess properly.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander tosses a communicator to J.</p>
+
+:sprites[NPC-Keven/10/] :remote[] :narrator[J] :color[#fff] <p>...I just hope you know what you're doing.</p>
+
+:sprites[NPC-Keven/10/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I've never been more clear-headed.</p>
+
+:sprites[NPC-Keven/10/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I have a plan—one that will not only allow you to return to the Stasi without issue, but also help you clean up the shady dealings between your people and Paradeus.</p>
+
+:sprites[NPC-Keven/10/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>And most importantly... I'm going to cut off one of Paradeus' arms and sabotage Project Cocoon.</p>
+
+:sprites[NPC-Keven/7/] :remote[] :narrator[J] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After a brief moment of hesitation, J raises the communicator.</p>
+
+:sprites[NPC-Keven/12/] :remote[] :narrator[J] :color[#fff] <p>I'm going on all in with you, even though I barely have anything left. You'd better be making the right call!</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

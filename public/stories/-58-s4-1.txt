@@ -1,0 +1,82 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BossJustice\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/bossjustice/BossJustice.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-11\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-11/BOSS-11.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-5\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-5/BOSS-6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-6\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-6/Destroyer.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/2023slow_towercorridor.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_towercorridor.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Pzzzt. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Begin recording.</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Team Fe56-C has reached level 56 of the Eastern Tower in Avernus.</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Give me a camera. </p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>This place is too big and I can't even see to the end of the corridor. Staying together would be too inefficient.</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>I want one too. We'll split up into three groups.</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Alright, we need to move to the higher floors ASAP, so this works for me. </p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>That said, make sure you stay safe. We haven't verified if this floor is clear of enemy signal contacts. </p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Remember to check in regularly.</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Relax, it'll be fine.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+- <p>The control center</p>
+
+  `branch = 1`
+
+- <p>The simulation area</p>
+
+  `branch = 2`
+
+- <p>The projection lab area</p>
+
+  `branch = 3`
+
+`branch = 0`
+
+`branch == 0 or branch == 1` :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Since we're splitting up, I'll go check out the eastern end of the corridor with Destroyer.</p>
+
+`branch == 0 or branch == 1` :sprites[BOSS-6/0/] :remote[] :narrator[Destroyer] :color[#fff] <p>I'll protect you!</p>
+
+`branch == 0 or branch == 2` :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>I'll stick to the plan and head to the western end. </p>
+
+`branch == 0 or branch == 2` :sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>We don't know what's over there; I'll contact you if I run into anything.</p>
+
+`branch == 0 or branch == 2` :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>According to Daybreak, there seem to be a lot of still-functional simulation spaces there.</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[Judge] :color[#fff] <p>Understood. Try to stay out of trouble.</p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>So you guys are heading east, you're heading west... I'll just double back, then. </p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>I saw a standalone elevator back there. </p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>There ought to be a second level to this place.</p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>We have no idea what's up there. </p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>None of the circuits I hacked into led upstairs. </p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-11/0/] :remote[] :narrator[Dreamer] :color[#fff] <p>Be careful.</p>
+
+`branch == 0 or branch == 3` :sprites[BOSS-5/0/] :remote[] :narrator[Alchemist] :color[#fff] <p>Don't worry, I'll think on my feet.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>

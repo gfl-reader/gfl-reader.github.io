@@ -1,0 +1,680 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nele\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-nele/NPC-Nele_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-nele/NPC-Nele_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-nele/NPC-Nele_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-nele/NPC-Nele_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"APC556\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/apc556/pic_APC556_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/apc556/pic_APC556_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/apc556/pic_APC556_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/apc556/pic_APC556_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Meyer\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-meyer/NPC-Meyer_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-meyer/NPC-Meyer_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-meyer/NPC-Meyer_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Lunasia\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-lunasia/NPC-Lunasia_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/background/202408_mainz_street_a.png\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/images/background/bg-sewer.png\", \"/audio/se/AVG_Crowd.m4a\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_21Winter_Subway.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/2020summeroffice.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2022winter_bedroom.png\", \"/images/background/bg-sanatorium.png\", \"/audio/se/AVG_Crowd_Run.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/audio/se/AVG_TurnOverCard.m4a\", \"/audio/se/AVG_Zipper.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/images/background/202407_car_a.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/images/background/202408_news.png\", \"/audio/bgm/BGM_ev2408_LoveStory.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:audio[] /audio/bgm/GF_EV6_90w_pt1.m4a
+
+:se[] /audio/se/AVG_21Winter_Subway.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In a slightly rundown metro station in the Altstadt of Frankfurt.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Unlike the usual tiredness and indifference, the passengers waiting on the platform are all brooding with unease and anxiety.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They gather right below the metro station display screen, watching the live broadcast intently.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_news.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p><span style="color: #00CCFF">Welcome to the midday news. We now bring you the latest updates on multiple serious traffic incidents that occurred this morning in the capital, Frankfurt.</span></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p><span style="color: #00CCFF">Between 9 and 11 a.m., three major traffic accidents took place—one on the Bundesautobahn 661, seven kilometers from the Airport District; another at the junction to the Neu-Isenburg District on the A671; and a third near the Airport Garden in the Raunheim District.</span></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p><span style="color: #00CCFF">Preliminary investigations suggest that icy road conditions caused vehicles to skid. So far, at least nine people have been confirmed dead, with 17 others injured, and the death toll continues to rise...</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p><span style="color: #00CCFF">Due to the impact of the "Interim Regulations for Doll Security", police and construction Dolls responsible for on-site cleanup and traffic control have been unable to arrive at the scene, leading to severe traffic congestion.</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p><span style="color: #00CCFF">Frankfurt's emergency medical Dolls have also been completely suspended under the regulations, preventing timely medical assistance for those injured in the crashes.</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Shadowless] :color[#fff] <p><span style="color: #00CCFF">Tragically, among the victims was a pregnant woman on her way to a clinic for delivery. Due to the delay in receiving critical medical care, both the mother and her unborn child have lost their lives...</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_mainz_street_a.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Crowd_Run.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Outside the Children's Hospital of Mainz station along route S8 of the Frankfurt S-Bahn.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Protesters dressed in white coats from all corners of the city have gathered at this cluster of medical facilities that consists of several high-end private hospitals and nursing homes.</p>
+
+:se[] /audio/se/AVG_Crowd.m4a
+
+:sprites[/0/] :remote[] :narrator[Protester A] :color[#fff] <p><span style="font-size: 1.0em">No to restrictions on Dolls! Restore basic medical care!!!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Protester B] :color[#fff] <p><span style="font-size: 1.0em">Defend every citizen's right to seek medical treatment!!!</span></p>
+
+:se[] /audio/se/AVG_Crowd_Run.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Like hundreds of streams merging into a single river, the mighty procession waving flags with the red cross symbol and holding banners advance along the street with unstoppable force, blocking traffic wherever they go.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>They pass the Children's Hospital of Mainz, which is in the same paralyzed state as most hospitals, and head straight for the adjacent building with luxurious architecture—the St. Mary's Sanatorium, which is the top luxury sanatorium in the country famous for "employing only human staff".</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_car_a.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>Mia, just drop me off here.</p>
+
+:classes[!fade-in] :sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>The road is completely blocked by the protesters ahead.</p>
+
+:sprites[NPC-Nele/1/|APC556/2/] :remote[] :narrator[Mia] :color[#fff] <p>...Okay.</p>
+
+:sprites[NPC-Nele/1/|APC556/2/] :remote[] :narrator[Mia] :color[#fff] <p>Before you get off, I must ask you one last time—are you sure you have to do this?</p>
+
+:sprites[NPC-Nele/3/|APC556/2/] :remote[] :narrator[Nele] :color[#fff] <p>You've asked me the same question dozens of times! I've thought it through, and I must seek justice for Professor Gray.</p>
+
+:sprites[NPC-Nele/3/|APC556/2/] :remote[] :narrator[Nele] :color[#fff] <p>And the Commander is the only one who can help me.</p>
+
+:sprites[NPC-Nele/3/|APC556/5/] :remote[] :narrator[Mia] :color[#fff] <p>But this person keeps refusing to see you and only sends their Doll subordinates to deal with you. Can they really be trusted?</p>
+
+:sprites[NPC-Nele/1/|APC556/5/] :remote[] :narrator[Nele] :color[#fff] <p>According to the Instructor, the Commander is busy with something important right now and will see me when they're done.</p>
+
+:sprites[NPC-Nele/1/|APC556/5/] :remote[] :narrator[Mia] :color[#fff] <p>Call me distrustful, but I think she's only humoring you because she really needs your help.</p>
+
+:sprites[NPC-Nele/1/|APC556/5/] :remote[] :narrator[Nele] :color[#fff] <p>Oh, I know they wouldn't have come to me for help if they weren't truly desperate.</p>
+
+:sprites[NPC-Nele/1/|APC556/5/] :remote[] :narrator[Nele] :color[#fff] <p>With such stringent security regulations in place, there's no way for the T-Dolls stuck outside the city to get in.</p>
+
+:sprites[NPC-Nele/1/|APC556/5/] :remote[] :narrator[Nele] :color[#fff] <p>There's no other way, I've got to help them obtain a permit...</p>
+
+:sprites[NPC-Nele/1/|APC556/5/] :remote[] :narrator[Mia] :color[#fff] <p>...If you know what you're doing, I'll shut up.</p>
+
+:sprites[NPC-Nele/0/|APC556/5/] :remote[] :narrator[Nele] :color[#fff] <p>Right, where are the flowers for my cousin? I hope she still likes champagne roses...</p>
+
+:sprites[APC556/2/] :remote[] :narrator[Mia] :color[#fff] <p>They're in the back seat.</p>
+
+:sprites[APC556/2/] :remote[] :narrator[Mia] :color[#fff] <p>Your cousin has always doted on you. I'm sure she'll love whatever you get her.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele picks up the bouquet lying in the back seat with a soft sigh.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>...Now you're making me feel guilty.</p>
+
+:sprites[NPC-Nele/1/|APC556/2/] :remote[] :narrator[Mia] :color[#fff] <p>...</p>
+
+:sprites[NPC-Nele/1/|APC556/2/] :remote[] :narrator[Nele] :color[#fff] <p>Everyone in this family treats me like I don't exist, or they are only nice to my face but make snide comments about me behind my back. Only my cousin has always been genuinely kind to me.</p>
+
+:sprites[NPC-Nele/1/|APC556/2/] :remote[] :narrator[Nele] :color[#fff] <p>If I had a choice, I wouldn't get her involved in this.</p>
+
+:sprites[NPC-Nele/1/|APC556/2/] :remote[] :narrator[Nele] :color[#fff] <p>But right now, she is the only one in the family who is willing to help me...</p>
+
+:sprites[NPC-Nele/1/|APC556/3/] :remote[] :narrator[Mia] :color[#fff] <p>She will understand.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>I hope so...</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele removes her seatbelt and gets out of the car.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_mainz_street_a.png
+
+:se[] /audio/se/AVG_Crowd.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bustling crowd forces her to skirt around the demonstration and move slowly along the wall.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Slogans are bellowed one after another, and pamphlets fall from the sky, landing in front of her from time to time.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Directly above her, the exquisite carved glass windows remain tightly closed, arrogantly shutting out the commotion on the street.</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[Protesters] :color[#fff] <p><span style="font-size: 1.0em">Equal rights to all! We need medical Dolls!!!</span></p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[Protesters] :color[#fff] <p><span style="font-size: 1.0em">Equal rights to all! We need medical Dolls!!!</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>One street away from the sanatorium, the procession is blocked by police holding riot shields.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Like a surging wave hitting a line of dolosse, the two parties clash as their angry shouts overlap and resound through the sky.</p>
+
+:sprites[/0/] :remote[] :narrator[Police] :color[#fff] <p><span style="font-size: 1.0em">No shouting around the hospital!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Police] :color[#fff] <p><span style="font-size: 1.0em">Back off! Back off!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Protester C] :color[#fff] <p><span style="font-size: 1.0em">They need their "peace and quiet", but we need doctors!!!</span></p>
+
+:sprites[/0/] :remote[] :narrator[Protester D] :color[#fff] <p><span style="font-size: 1.0em">YOU back off and scram! Stop sucking up to the rich bastards!</span></p>
+
+:se[] /audio/se/AVG_Combat_Hits.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Thunk! Bam!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The protesters bash the riot shields angrily with their banner poles.</p>
+
+:sprites[NPC-Nele/3/shake] :remote[] :narrator[Nele] :color[#fff] <p>Excuse me! Please let me through!</p>
+
+:sprites[/0/] :remote[] :narrator[Police] :color[#fff] <p>Frau, the sanatorium is temporarily closed to the public. Please take your leave.</p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[Nele] :color[#fff] <p>My cousin is a patient. I'm here to visit her.</p>
+
+:sprites[/0/] :remote[] :narrator[Police] :color[#fff] <p>Please present your ID and visitation permit.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele calmly pulls out a transparent dossier folder and produces all the paperwork needed.</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After inputting the information into the mobile terminal and confirming that Nele is who she claims to be, the police officer signals his colleagues behind him to make way for her.</p>
+
+:sprites[/0/] :remote[] :narrator[Police] :color[#fff] <p>Please come through, Frau.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>Thank you.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The boisterous protests are now behind her, but she can't help but look back.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-sanatorium.png
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[Nurse] :color[#fff] <p>Frau Meyer, your visitor Frau Cornelia Schaefer has arrived.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The nurse leading the way pushes a button, and the perfectly spotless door slowly glides open.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A pleasant breeze blows in her face. Bright sunlight shines through the huge floor-to-ceiling glass windows into every corner of the ward, dazzling Nele for a moment.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The gramophone in the corner is playing Schumann's "Traeumerei" softly, and the air is filled with the fragrance of natural fruits.</p>
+
+:audio[] /audio/bgm/GF_Daily02_loop.m4a
+
+:sprites[NPC-Meyer/1/] :remote[] :narrator[Meyer] :color[#fff] <p>Nele!</p>
+
+:sprites[NPC-Nele/0/] :remote[] :narrator[Nele] :color[#fff] <p>Meyer! Congratulations on your baby! I'm so glad you're both safe!</p>
+
+:sprites[NPC-Meyer/1/] :remote[] :narrator[Meyer] :color[#fff] <p>It's been so long! I missed you to death!</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seeing that her cousin fully intends to climb off the bed, Nele immediately rushes over to embrace her.</p>
+
+:sprites[NPC-Nele/0/] :remote[] :narrator[Nele] :color[#fff] <p>For Christ's sake, please stay in bed for your own good.</p>
+
+:sprites[NPC-Meyer/0/] :remote[] :narrator[Meyer] :color[#fff] <p>Alright, alright. I got a bit too excited there.</p>
+
+:sprites[NPC-Meyer/0/] :remote[] :narrator[Meyer] :color[#fff] <p>I haven't seen you since your graduation...</p>
+
+:sprites[NPC-Nele/0/] :remote[] :narrator[Nele] :color[#fff] <p>It wasn't that long ago.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele pulls a chair toward her cousin's bed and sits down.</p>
+
+:sprites[NPC-Nele/0/] :remote[] :narrator[Nele] :color[#fff] <p>Tell me, how have you been since giving birth? Feeling okay?</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/0/] :remote[] :narrator[Meyer] :color[#fff] <p>I'm perfectly fine.</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/0/] :remote[] :narrator[Meyer] :color[#fff] <p>You, on the other hand, have lost so much weight. And look at that face, all pale and gaunt.</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>I guess I haven't been sleeping very well lately...</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Meyer] :color[#fff] <p>...Because of what happened with Galatea?</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>...</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>Ugh... I've been really paranoid these days. I just can't shake the feeling that someone wants to do me in whenever I'm out and about...</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Meyer] :color[#fff] <p>It's good to be on your guard. It's chaos everywhere these days. Didn't a Doll murder someone a few days ago? It was all over the news.</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Meyer] :color[#fff] <p>It really freaked me out, but thankfully, all the Dolls at home passed the screening.</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>Yeah... People are all terrified. Who wouldn't want a few extra bodyguards watching their back...?</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Meyer] :color[#fff] <p>Did your Doll pass the screening?</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>Mia did, but the others ran into some trouble with the paperwork...</p>
+
+:sprites[NPC-Meyer/2/|NPC-Nele/1/] :remote[] :narrator[Meyer] :color[#fff] <p>That won't do!</p>
+
+:sprites[NPC-Meyer/2/|NPC-Nele/1/] :remote[] :narrator[Meyer] :color[#fff] <p>Where have they sent them off to? I'll get you the permits.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>They're at the temporary camp on the outskirts of the Offenbach District. There are eight of them altogether.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele is feeling more at ease now that the matter with the Griffin Dolls is sorted.</p>
+
+:sprites[NPC-Meyer/1/] :remote[] :narrator[Meyer] :color[#fff] <p>I'm glad you're finally hiring more staff to take care of you, Nele.</p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[Nele] :color[#fff] <p>You have no idea how scary Galatea is...</p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[Nele] :color[#fff] <p>Ever since I escaped from the fire, I've been having nightmares every single night...</p>
+
+:sprites[NPC-Meyer/2/] :remote[] :narrator[Meyer] :color[#fff] <p>Oh, don't even get me started on Galatea!</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meyer takes Nele's hand with a deep, angry frown.</p>
+
+:sprites[NPC-Meyer/2/] :remote[] :narrator[Meyer] :color[#fff] <p>This Professor Gray that you went on and on about turned out to be a monstrous murderer!</p>
+
+:sprites[NPC-Meyer/2/] :remote[] :narrator[Meyer] :color[#fff] <p>And now you got implicated in the whole mess...</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>...</p>
+
+:sprites[NPC-Meyer/2/] :remote[] :narrator[Meyer] :color[#fff] <p>It's such a pity... You're the most studious kid at home...</p>
+
+:sprites[NPC-Meyer/2/] :remote[] :narrator[Meyer] :color[#fff] <p>If it hadn't been for her, your career would've been limitless.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>That's enough, Meyer...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele resists the urge to scream and squeezes her cousin's hand.</p>
+
+:sprites[NPC-Nele/0/] :remote[] :narrator[Nele] :color[#fff] <p>It's more important to look forward, isn't it?</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/0/] :remote[] :narrator[Meyer] :color[#fff] <p>You're absolutely right! So what are your plans?</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/0/] :remote[] :narrator[Nele] :color[#fff] <p>I'm still looking for a job and going to interviews.</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>But the Galatea incident was such a huge scandal, as soon as a potential employer sees that name on my resume...</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Meyer] :color[#fff] <p>Sigh...</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Meyer] :color[#fff] <p>I can't be of much help when it comes to getting you a job... Have you tried contacting Grandfather?</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>I haven't seen him in years since my mom died...</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>He's always looked down on my family anyway.</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Meyer] :color[#fff] <p>Grandfather may have a sharp tongue, but he's been keeping an eye on you the whole time.</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Meyer] :color[#fff] <p>As you know, none of your cousins have the brains for studying. Grandfather had to make donations to fund several buildings for the universities to take us in.</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Meyer] :color[#fff] <p>Only you managed to get in all by yourself, and with a scholarship to boot!</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>...</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Meyer] :color[#fff] <p>Go and visit him when you have time. He's pretty lonely at the sanatorium in the White Zone, so I'm sure he'll agree to see you!</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Meyer] :color[#fff] <p>Ask to see him, sweet-talk him a bit, and he may be able to arrange a job for you.</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/2/] :remote[] :narrator[Nele] :color[#fff] <p>The White Zone...?</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/2/] :remote[] :narrator[Meyer] :color[#fff] <p>Oh right, you've never been. Then it's perfect—take the trip to pay Grandfather a visit and spend some time there for a change of scenery.</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>Alright. Mom did ask me to visit him every now and then before she died. I guess it's time I kept my promise...</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Meyer/0/] :remote[] :narrator[Meyer] :color[#fff] <p>One more thing...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meyer looks Nele carefully up and down.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele squirms uncomfortably under her gaze.</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[Nele] :color[#fff] <p>What's wrong, Meyer?</p>
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:sprites[NPC-Meyer/0/] :remote[] :narrator[Meyer] :color[#fff] <p>Nele, you haven't dated anyone ever, have you?</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[Nele] :color[#fff] <p>Well... I'm not interested in that kind of thing...</p>
+
+:sprites[NPC-Meyer/1/|NPC-Nele/2/] :remote[] :narrator[Meyer] :color[#fff] <p>At your age, you really should be settling down with a nice man and starting your own family.</p>
+
+:sprites[NPC-Meyer/1/|NPC-Nele/2/] :remote[] :narrator[Meyer] :color[#fff] <p>What if I introduce some of them to you tomorrow? I've recently met a professor at the University of Heidelberg. The postgrads working for him—</p>
+
+:sprites[NPC-Meyer/1/|NPC-Nele/2/shake] :remote[] :narrator[Nele] :color[#fff] <p>Wait! Have you forgotten the fact that you literally just gave birth?!</p>
+
+:sprites[NPC-Meyer/1/|NPC-Nele/2/shake] :remote[] :narrator[Nele] :color[#fff] <p>You should be focusing on your own health and your little one.</p>
+
+:sprites[NPC-Meyer/1/|NPC-Nele/2/shake] :remote[] :narrator[Nele] :color[#fff] <p>My love life is hardly urgent, so just wait till you're fully recovered and discharged from hospital...</p>
+
+:sprites[NPC-Meyer/1/|NPC-Nele/2/] :remote[] :narrator[Meyer] :color[#fff] <p>And how long is that going to take...? Oh, right!</p>
+
+:sprites[NPC-Meyer/1/|NPC-Nele/2/] :remote[] :narrator[Meyer] :color[#fff] <p>I can't go myself, but I can get my friend to help out.</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[Nele] :color[#fff] <p>Th-there really is no need for that, Meyer!</p>
+
+:sprites[NPC-Meyer/1/] :remote[] :narrator[Meyer] :color[#fff] <p>This, you can totally count on me. Go see my friend tomorrow. We're pretty close. She used to be a movie star and is now married to the Minister of Health—a man promoted by Grandfather.</p>
+
+:sprites[NPC-Meyer/1/] :remote[] :narrator[Meyer] :color[#fff] <p>Which works out perfectly, because she can arrange a meeting with Grandfather for you.</p>
+
+:se[] /audio/se/AVG_Zipper.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_TurnOverCard.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Meyer rummages through her handbag and shoves a card into Nele's hand.</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[Nele] :color[#fff] <p>"Frau Hebe"... Do people still use paper business cards these days?</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/2/] :remote[] :narrator[Meyer] :color[#fff] <p>You haven't heard of Hebe? She's a super famous actress! During the craze for remakes of the old classics, she was the most sought-after female lead.</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/2/] :remote[] :narrator[Meyer] :color[#fff] <p>She is such a retro belle, and she does actually look like she's just stepped out of an old movie. She loves all things vintage and retro.</p>
+
+:sprites[NPC-Meyer/0/|NPC-Nele/2/] :remote[] :narrator[Nele] :color[#fff] <p>Meyer... I'm sure she's got better things to do. Why bother her over something so trivial...?</p>
+
+:sprites[NPC-Meyer/0/] :remote[] :narrator[Meyer] :color[#fff] <p>Don't you fret, I'll obviously return the favor in the future.</p>
+
+:sprites[NPC-Meyer/0/] :remote[] :narrator[Meyer] :color[#fff] <p>Besides, the Ministry of Health has hired a lot of young college graduates with whom you should have plenty to talk about.</p>
+
+:sprites[NPC-Meyer/0/] :remote[] :narrator[Meyer] :color[#fff] <p>I'll ask her to keep an eye out for any boyfriend material.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele sighs quietly to herself, but immediately plasters on a sweet, obliging smile.</p>
+
+:sprites[NPC-Nele/0/] :remote[] :narrator[Nele] :color[#fff] <p>Alright then...</p>
+
+:sprites[NPC-Nele/0/] :remote[] :narrator[Nele] :color[#fff] <p>I really don't know how to thank you, Meyer...</p>
+
+:sprites[NPC-Meyer/1/] :remote[] :narrator[Meyer] :color[#fff] <p>Don't be such a stranger.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele hugs her cousin tightly.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The joy of achieving her aim and the guilt of using her cousin are both evident on her face.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p></p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p><span style="color: #A9A9A9">Commander... I've completed the first step of the plan.</span></p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p><span style="color: #A9A9A9">...Will you really keep your promise and come to see me?</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020summeroffice.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_ev2408_LoveStory.m4a
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Clatter.</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>At around dusk, Lunasia finally returns to the room.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Have you missed me, Commander?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander opens their bleary eyes. They clearly have not slept very well with their wrists and ankles still shackled.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Am I being moved again?</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Not yet.</p>
+
+:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia removes the Commander's restraints.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Aren't you worried that I might run for it? The Kaiserdom is on a busy street.</p>
+
+:sprites[NPC-Lunasia/2/] :remote[] :narrator[Lunasia] :color[#fff] <p>Not at all. Bill has placed a bomb in my chest. It'll go off if you stray over 50 meters away from me.</p>
+
+:sprites[NPC-Lunasia/2/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/2/] :remote[] :narrator[Lunasia] :color[#fff] <p>Besides, everyone knows that the Commander will never leave their companion behind and run off on their own.</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander shakes out their numb limbs and pours themselves a glass of wine at the table.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Commander, do you go to church?</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>What do you think?</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>I have no memory of you being religious.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I don't believe in God, alright.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Why?</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Because every time I find myself in a desperate situation, it is always myself and my Dolls who get me out of it.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Where was God when I needed him? If he actually existed, why did he put me through all this dark ordeal?</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>But you are sitting here and drinking wine because of divine will.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Out of countless threads of life, the Fates have seized yours, spun it longer and longer, and that's how you managed to come all this way.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Can't you feel it? They are watching you with mercy even now.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander catches their own reflection in Lunasia's eyes as they slowly sip their wine.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>I can tell from your eyes that you're feeling nostalgic about something.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>The way you talked reminded me of Dandelion.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>I kept teasing her for being a windbag, but now I actually kind of miss it.</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander puts down their glass and looks at the girl somberly.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Lunasia, let's try to escape together.</p>
+
+:sprites[NPC-Lunasia/2/] :remote[] :narrator[Lunasia] :color[#fff] <p>Why should I escape?</p>
+
+:sprites[NPC-Lunasia/2/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...Why are you here?</p>
+
+:sprites[NPC-Lunasia/0/] :remote[] :narrator[Lunasia] :color[#fff] <p>Because Bill put me in charge here.</p>
+
+:sprites[NPC-Lunasia/0/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/2/] :remote[] :narrator[Lunasia] :color[#fff] <p>Tell me, why should I escape?</p>
+
+:sprites[/0/] :remote[] :narrator[Commander] :color[#fff] <p>Because you're not the "elder sister" that William wants.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Lunasia's eyes darken again.</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>If you were, you wouldn't be here.</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>William went to all that trouble to revive his "sister", why would he leave her here all by herself?</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia] :color[#fff] <p>...</p>
+
+:sprites[NPC-Lunasia/1/] :remote[] :narrator[Lunasia] :color[#fff] <p>I just have to get certain parts of me removed, and Bill will want to see me again, just like he used to.</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...If it were so easy, it would've been done long ago, no?</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>Unfortunately, while you are Lunasia, you are also Dandelion and M4.</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>...The M4 who made me a promise.</p>
+
+:sprites[NPC-Lunasia/1/同时置暗] :remote[] :narrator[Commander] :color[#fff] <p>They would never agree to be excised so easily!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[NPC-Lunasia/4/shake] :remote[] :narrator[Lunasia] :color[#fff] <p><span style="font-size: 1.0em">Shut up!</span></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Zipper.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Whoosh.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The world is once again plunged into darkness.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Commander chuckles humorlessly to themselves as they embark on yet another journey into the unknown.</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bedroom.png
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Clatter.</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele opens the door to her hotel room, and Mia immediately comes up to greet her.</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[!fade-in] :sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>I'm back.</p>
+
+:sprites[NPC-Nele/1/|APC556/3/] :remote[] :narrator[Mia] :color[#fff] <p>How did it go, Nele?</p>
+
+:sprites[NPC-Nele/1/|APC556/3/] :remote[] :narrator[Nele] :color[#fff] <p>Hm... Meyer got all the permits sorted.</p>
+
+:sprites[NPC-Nele/1/|APC556/3/] :remote[] :narrator[Nele] :color[#fff] <p>Here, hand them over to the Instructor later.</p>
+
+:sprites[APC556/3/] :remote[] :narrator[Mia] :color[#fff] <p>Okay.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mia takes the permits and puts them away carefully.</p>
+
+:sprites[APC556/2/] :remote[] :narrator[Mia] :color[#fff] <p>You don't look very happy?</p>
+
+:sprites[NPC-Nele/1/|APC556/2/] :remote[] :narrator[Nele] :color[#fff] <p>Ugh, Meyer also told me to visit my grandfather in the White Zone. She thinks he can give me a job or something.</p>
+
+:sprites[NPC-Nele/1/|APC556/3/] :remote[] :narrator[Mia] :color[#fff] <p>...Herr Vogt is a bit harsh on you, but I don't think he will refuse to do you a favor.</p>
+
+:sprites[NPC-Nele/3/|APC556/3/] :remote[] :narrator[Nele] :color[#fff] <p>I'm not going there to beg him for a favor. I'm just paying him a visit out of respect for my mom's dying wish.</p>
+
+:sprites[NPC-Nele/3/|APC556/2/] :remote[] :narrator[Mia] :color[#fff] <p>So what's troubling you?</p>
+
+:sprites[NPC-Nele/1/|APC556/2/] :remote[] :narrator[Nele] :color[#fff] <p>Uh...</p>
+
+:sprites[NPC-Nele/1/|APC556/2/] :remote[] :narrator[Nele] :color[#fff] <p>Meyer asked me to visit her friend before going to see my grandfather tomorrow. She's very eager to play matchmaker and arrange some blind dates for me.</p>
+
+:sprites[NPC-Nele/1/|APC556/3/] :remote[] :narrator[Mia] :color[#fff] <p>Pffft.</p>
+
+:sprites[NPC-Nele/3/|APC556/3/] :remote[] :narrator[Nele] :color[#fff] <p>Why are you laughing?!</p>
+
+:sprites[NPC-Nele/3/|APC556/3/] :remote[] :narrator[Mia] :color[#fff] <p>I thought of something happy.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele slumps listlessly onto the sofa.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>I wanted to turn her down, but I felt bad for using her to get the Commander's Dolls into the city...</p>
+
+:sprites[APC556/3/] :remote[] :narrator[Mia] :color[#fff] <p>Since you already agreed, you should at least go and meet this friend of hers.</p>
+
+:sprites[APC556/3/] :remote[] :narrator[Mia] :color[#fff] <p>You can always cancel the blind dates later on with some excuse.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>Right...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Nele kicks off her flip-flops.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>When I was little, I hated all my relatives except Meyer. They're all such phonies. They would only show superficial concern for you if they wanted to take advantage of you.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>And now I feel like I've become the kind of person that I most despise...</p>
+
+:sprites[APC556/3/] :remote[] :narrator[Mia] :color[#fff] <p>No, Nele, you haven't.</p>
+
+:sprites[APC556/3/] :remote[] :narrator[Mia] :color[#fff] <p>Using others is like second nature to people like that, while it is a last resort for you.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>When it's all over, I'll have to apologize to Meyer properly...</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[Nele] :color[#fff] <p>By the way, any news from the Instructor?</p>
+
+:sprites[NPC-Nele/2/|APC556/4/] :remote[] :narrator[Mia] :color[#fff] <p>No, they're still stuck outside the city because of the security regulations.</p>
+
+:sprites[NPC-Nele/2/|APC556/4/] :remote[] :narrator[Nele] :color[#fff] <p>Then you'd better hurry and get the permits over to them.</p>
+
+:sprites[NPC-Nele/2/|APC556/4/] :remote[] :narrator[Mia] :color[#fff] <p>...Sure.</p>
+
+:sprites[NPC-Nele/2/|APC556/4/] :remote[] :narrator[Mia] :color[#fff] <p>But I still stand by my opinion. It's dangerous to get involved with them.</p>
+
+:sprites[NPC-Nele/1/|APC556/4/] :remote[] :narrator[Nele] :color[#fff] <p>I know, but I still want to do what I think is right.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[Nele] :color[#fff] <p>I can't let Professor Gray die in such disgrace.</p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[Nele] :color[#fff] <p>Mia, only the Commander can help me.</p>
+
+:sprites[APC556/5/] :remote[] :narrator[Mia] :color[#fff] <p>...</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Mia sighs helplessly as she packs her bag for the journey.</p>
+
+:sprites[APC556/2/] :remote[] :narrator[Mia] :color[#fff] <p>I'm going to see the Instructor.</p>
+
+:sprites[NPC-Nele/2/] :remote[] :narrator[Nele] :color[#fff] <p>Remember to ask about the Commander.</p>
+
+:sprites[APC556/3/] :remote[] :narrator[Mia] :color[#fff] <p>I will.</p>
+
+:sprites[APC556/3/] :remote[] :narrator[Mia] :color[#fff] <p>Now get some rest. You have two tough battles to fight tomorrow.</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[Nele] :color[#fff] <p>Tell me about it...</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>After Mia leaves the hotel room, Nele shuffles sullenly into the bathroom.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

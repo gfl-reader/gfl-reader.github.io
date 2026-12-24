@@ -1,0 +1,526 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-DemonLaplace\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-demonlaplace/Pic_DemonLaplace_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tarot_Leangle\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-tarot_leangle/NPC-Tarot_Leangle.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tarot_Garren\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-tarot_garren/NPC-Tarot_Garren.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-tarot_garren/NPC-Tarot_Garren_8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tarot_Chalice\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-tarot_chalice/NPC-Tarot_Chalice.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tarot_Blade\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-tarot_blade/NPC-Tarot_Blade.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1BOSS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/m16a1boss/pic_M16A1_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/m4a1mod/M4A1Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1Tarot\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m16a1tarot/Pic_M16A1Tarot_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/bgm/BGM_AuguriesofInnocence.m4a\", \"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/black.png\", \"/images/background/abyss_~1.png\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/BGM_Hume_LibraryAdventure.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/2022saros_spotlight.png\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Cheerful.m4a\", \"/audio/se/AVG_Tinnitus.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_DescartesInTheTheatre.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_Combat_Hits.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_MAP11_BGM.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/2022winter_nitrogenteam.png\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/images/background/202406_tarotworld.png\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+:audio[] /audio/bgm/BGM_DescartesInTheTheatre.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Clang-clang-clang. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The steel sword produces a sharp noise as it raps the throne.</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[???] :color[#fff] <p>Hello, hello. </p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[???] :color[#fff] <p>Can you all hear me?</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Loud and clear, Your Demonic Highness.</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Now report your mission progress, you nitwits.</p>
+
+:sprites[NPC-DemonLaplace/0/position/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Lord Laplace, I have my eyes on an incredible target! </p>
+
+:sprites[NPC-DemonLaplace/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>With just a bit more careful cultivation, I'm sure she will greatly boost our figures!</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>The one-eyed girl? Very well. Watch her closely.</p>
+
+:sprites[NPC-DemonLaplace/0/position|NPC-Tarot_Garren/0/position] :remote[] :narrator[Fae of Pentacles] :color[#fff] <p>Things have also been going smoothly on my end. The key target is very compliant. We will most certainly be able to meet the projected figures.</p>
+
+:sprites[NPC-DemonLaplace/0/position,delay] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Next.</p>
+
+:sprites[NPC-DemonLaplace/0/position|NPC-Tarot_Chalice/0/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>O Your Handsome, Dapper, Snazzy, Demonic Highness...</p>
+
+:sprites[NPC-DemonLaplace/0/position|NPC-Tarot_Chalice/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>I get it. Your results are dangerously underwhelming.</p>
+
+:sprites[NPC-DemonLaplace/0/position|NPC-Tarot_Chalice/0/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>I have yet to find a suitable target, but I have a feeling—</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Haha, toss her into the shredder.</p>
+
+:se[] /audio/se/AVG_Thunder_Dry.m4a
+
+:sprites[NPC-Tarot_Chalice/0/position,shake] :remote[] :narrator[Fae of Cups] :color[#fff] <p>No! My Lord! Your Highness, please give me another—</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Krrrrrrrrk... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The torn-up pieces of the Fae of Cups flutter in the air.</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Next.</p>
+
+:sprites[NPC-Tarot_Blade/0/position,shake] :remote[] :narrator[Fae of Swords] :color[#fff] <p>M-My Lord, I am working to further the plan according to your instructions. Everything is going well at the moment. </p>
+
+:sprites[NPC-Tarot_Blade/0/position,shake] :remote[] :narrator[Fae of Swords] :color[#fff] <p>My progress may not be comparable to some of the others, but I am certainly not the bottom of the pile!</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Humph.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Laplace's Demon lets out a cold snort. All the faes present, as well as the fragments of the Fae of Cups, fall silent.</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>If we succeed in our task, Lady Lunasia will be reborn... </p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>And our work will be completed for good...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A happy but fickle smile spreads across Laplace's Demon's face. She waves her sword, and the fragments of the Fae of Cups scattered on the floor come together again.</p>
+
+:sprites[NPC-Tarot_Chalice/0/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>(Sobs) Thank you, My Lord. I will never forget your grace and generosity...</p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Do your job properly. </p>
+
+:sprites[NPC-DemonLaplace/0/position] :remote[] :narrator[Laplace's Demon] :color[#fff] <p>Don't forget—this is all for the sake of Lady Lunasia.</p>
+
+:sprites[NPC-Tarot_Chalice/0/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>Yes, for Lady Lunasia.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:audio[] /audio/bgm/BGM_AuguriesofInnocence.m4a
+
+:classes[!fade-in] :sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>The game is about to begin. </p>
+
+:classes[!fade-in] :sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Where are you, my sweet target?</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/abyss_~1.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Oh! The memory remains frozen here. Got you...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Seawater has filled all the space beyond the orb of light. It almost feels like being in an underwater palace. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4 nods toward M16, who has dragged all the unconscious Sangvis units closer to M4. As the Starfish System begins to dim, the blue sphere also shrinks gradually.</p>
+
+:classes[!fade-in] :sprites[M16A1BOSS/0/] :remote[] :narrator[M16A1] :color[#fff] <p>Are you sure you can do it?</p>
+
+:sprites[M4A1Mod/4/|M16A1BOSS/0/] :remote[] :narrator[M4A1] :color[#fff] <p>As long as we live, the future will have endless possibilities.</p>
+
+:sprites[M4A1Mod/4/|M16A1BOSS/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Even if our physical forms are lost, we will still meet again some day.</p>
+
+:sprites[M4A1Mod/4/|M16A1BOSS/0/] :remote[] :narrator[M16A1] :color[#fff] <p>Will we, really?</p>
+
+:sprites[M4A1Mod/4/] :remote[] :narrator[M4A1] :color[#fff] <p>Certainly. Promises transcend time and space. Whichever dimension I end up in, I will be waiting for you on the other side.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Starfish has reached criticality and eventually explodes. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In that instant, the orb of light shrinks rapidly, and the blue radiance becomes blindingly bright. The seawater outside starts riling and boiling. </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Dolls are also set ablaze and eventually disappear altogether along with the light...</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>... </p>
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4... </p>
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Do you still remember the beautiful dream that you were pursuing? </p>
+
+:classes[fade-in !memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I don't think I ever believed in "miracles". Back then, I simply couldn't bear to let you down...</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>If I had known the cruelty that "hope" would bring upon us... </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>I would have definitely stopped you. </p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>No matter the cost.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_nitrogenteam.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[???] :color[#fff] <p>At last... I found you at long last...</p>
+
+:sprites[M16A1BOSS/0/] :remote[] :narrator[M16A1] :color[#fff] <p>...M4?</p>
+
+:sprites[NPC-Tarot_Leangle/0/position,gradientshow] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Hello, Miss M16A1. The Fae of Wands, at your service.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A card hovering in mid-air bends humbly, as if performing a bow.</p>
+
+:sprites[M16A1BOSS/0/] :remote[] :narrator[M16A1] :color[#fff] <p>...Fae of Wands? Where am I?</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>This is a world filled with beauty and hope, where the power of love will make all dreams come true for the pious!</p>
+
+:se[] /audio/se/AVG_Cheerful.m4a
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p><span style="font-size: 1.0em">TAROT PARADISE!</span></p>
+
+:audio[] /audio/bgm/GF_22W_BGM_3.m4a
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>No darkness, no injustice. As long as you work hard enough, you will fulfill your wish. </p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>You will get to meet this Miss M4A1 that you just mentioned.</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>...M4 is here as well?</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>...Perhaps. </p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>That depends mainly on how much work you're willing to put in.</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>I just stepped through the Starfish... How did I end up here?</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>I suppose it must the work be fate.</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>It's alright. I know you still have a lot of questions, but feel free to explore this place and take a look around yourself.</p>
+
+:sprites[M16A1BOSS/0/|NPC-Tarot_Leangle/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Okay.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Before you embark on this wondrous journey, please accept a blessing from me.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A black hole starts swirling like a maelstrom around the Fae of Wands...</p>
+
+:se[] /audio/se/AVG_Tinnitus.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>All of a sudden, a beam of dazzling starlight spills out from the center of the black hole, like an opening that has ripped through the void. The black hole stretches on and on in a bizarre fashion... </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Until it turns into a thin card and flies toward M16's forehead.</p>
+
+:sprites[M16A1BOSS/1/shake] :remote[] :narrator[M16A1] :color[#fff] <p>Wha—?!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The starlight suddenly flashes so intensely M16 cannot keep her eyes open. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>She feels a pinprick sensation on her forehead. The starlight instantly vanishes, and a colorful card drifts lightly into her head through the center of her brow.</p>
+
+:sprites[/0/] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>As the strange sensation spreads all over her body, the world before her eyes also starts distorting... transforming...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202406_tarotworld.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Until it freezes at a curious state that looks almost like a freshly drawn oil painting.</p>
+
+:classes[!fade-in] :sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>You are very fortunate to receive the Blessing of the Major Arcana. You have been given a new power.</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>What's it for?</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Everyone who enters this place is given a unique blessing. </p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Those who receive the Blessing of the Major Arcana are assigned their own authority and corresponding image. </p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Those who receive the Blessing of the Minor Arcana are not so lucky. </p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>All they have is a dull number or symbol. They look very similar to me, so it's quite easy to mix us up.</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>You will understand when you see them. Please make sure you recognize me. I have no numbers, after all~</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 gives a non-committal nod.</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>So how exactly should I "work hard" to make my wish come true?</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Very simple~ </p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>You just have to "collect" different cards, the way heroes collect treasures in the legends. </p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Once your collection is complete, you will obtain the Lord's favor! </p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Then the Lord will grant your wish, no matter what it is!</p>
+
+:sprites[M16A1Tarot/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Are you done with the info dump?</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Yes. As I said, this is a simple world where all is bright and beau—</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 has already turned and walked away.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Tarot_Leangle/0/position,shake] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Uh, hold on! There's hardly anybody in that direction! Please come this way!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_MAP11_BGM.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Tarot_Chalice/0/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>That's it, that's it. Just like that.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The thin card sways back and forth in satisfaction. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Next to her is a clearly delirious card still waving a longsword about. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Over the lifeless remains of her companion.</p>
+
+:sprites[NPC-Tarot_Garren/1/position,shake] :remote[] :narrator[Eight of Pentacles] :color[#fff] <p>Huff... huff...</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>See? You've collected two cards already.</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[Eight of Pentacles] :color[#fff] <p>I've... grown stronger...?</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>Yes, you have indeed. </p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>You are now closer to obtaining the Lord's favor. Have you thought about the wish you're going to make?</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[Eight of Pentacles] :color[#fff] <p>I-I'm going to wish for...</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>Wait, someone's coming. </p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>Stay out of sight for now.</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[Eight of Pentacles] :color[#fff] <p>Someone's coming... Fresh... blood... </p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[Eight of Pentacles] :color[#fff] <p>Hahahahahahahaha...</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Garren/1/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>Hey, I told you to hide! This is giving me a bad feeling...</p>
+
+:sprites[NPC-Tarot_Garren/1/position,shake] :remote[] :narrator[Eight of Pentacles] :color[#fff] <p><span style="font-size: 1.0em">HAHAHAHAHAHAHAHA!</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The bloodsoaked girl has already dashed ahead, the longsword gleaming coldly in her hands.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Miss M16, here is—</p>
+
+:classes[!fade-in] :sprites[NPC-Tarot_Leangle/0/position,shake] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Hey, no beating up the faes here!</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>—!!!</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Slash! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>A silver streak of light comes slicing down without warning!</p>
+
+:audio[] /audio/bgm/m_19summer_mainenemy_h.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 vaults away, and the point of the sword misses her back, stabbing right into the ground.</p>
+
+:sprites[NPC-Tarot_Garren/1/position] :remote[] :narrator[Eight of Pentacles] :color[#fff] <p>Huff... huff...</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Don't move! Put your hands up!</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With her assault rifle braced firmly against her shoulder, M16 warily eyes the girl standing several meters away.</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[NPC-Tarot_Garren/1/position,shake] :remote[] :narrator[Eight of Pentacles] :color[#fff] <p>Hahahahaha— </p>
+
+:sprites[NPC-Tarot_Garren/1/position,shake] :remote[] :narrator[Eight of Pentacles] :color[#fff] <p><span style="font-size: 1.0em">GO. TO. HELL!</span></p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>With a sharp "clang", the longsword whisks through the air and comes slashing towards M16 once more.</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Tsk.</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang! Bang!</p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Two accurate shots hit the girl in both kneecaps.</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The girl howls as blood gushes out of her wounds.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 steps on the longsword and kicks it firmly away. She trains the pitch-black muzzle of her rifle on the girl's forehead.</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Answer me— </p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Who are you? Why are you trying to kill me?</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Tarot_Garren/1/position,shake] :remote[] :narrator[Eight of Pentacles] :color[#fff] <p>Haha... hahaha... </p>
+
+:sprites[NPC-Tarot_Garren/1/position,shake] :remote[] :narrator[Eight of Pentacles] :color[#fff] <p><span style="font-size: 1.0em">I'll kill you! Take your card! And obtain the Lord's favor!</span></p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>Fae of Wands, this is what you meant by collecting cards?</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Yes, Miss M16. </p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>It should be a walk in the park for you.</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Laughing maniacally, the girl suddenly grabs hold of the barrel and tries to yank it out of M16's grip—</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 comes to her senses just before she is pulled off-balance and strains to free her weapon.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang!</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang!</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The gun smoke dissipates. The girl's lips are still curled into a big smile, but her cheeks are now slowly losing their warmth. Her heavy body is lying in a pool of blood.</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 lets out a long breath. As she stumbles to her feet, the [Eight of Pentacles] slowly flies through the center of her brow.</p>
+
+:audio[] /audio/bgm/BGM_Hume_LibraryAdventure.m4a
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>...What a lunatic.</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p><span style="font-size: 1.0em">Congratulations! I knew you could do it!</span></p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>...</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>For some reason, the girl's deranged laughter keeps echoing deafeningly in M16's ears.</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>This is no paradise; it's just a hell where the prisoners are forced to slaughter one another.</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 aims her weapon at the Fae of Wands.</p>
+
+:sprites[NPC-Tarot_Leangle/0/position,shake] :remote[] :narrator[Fae of Wands] :color[#fff] <p><span style="font-size: 1.0em">W-wait! You can't raise a hand against the faes here!</span></p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>What will happen if I do?</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Uh... Y-you will lose a faithful guide...</p>
+
+:sprites[M16A1Tarot/0/position] :remote[] :narrator[M16A1] :color[#fff] <p>How unfortunate.</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Bang-bang-bang! </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The fragile card is blown to pieces. </p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16 sets out to an unknown destination without a backward glance.</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_spotlight.png
+
+:audio[] /audio/bgm/BGM_DescartesInTheTheatre.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...</p>
+
+:classes[!fade-in] :sprites[NPC-Tarot_Chalice/0/position,shake] :remote[] :narrator[Fae of Cups] :color[#fff] <p><span style="font-size: 1.0em">This is your fault! It's all your fault! Go to hell!</span></p>
+
+:sprites[NPC-Tarot_Leangle/0/position,shake] :remote[] :narrator[Fae of Wands] :color[#fff] <p>What?! As if you haven't sabotaged MY performance before!</p>
+
+:se[] /audio/se/AVG_Combat_Hits.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>In the dark space, two cards are entangled in a brawl.</p>
+
+:sprites[NPC-Tarot_Chalice/0/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>It took me a lot of work to finally find a target! And just when she managed to get some pitiful results... </p>
+
+:sprites[NPC-Tarot_Chalice/0/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>You came swooping in with your VIP and took it all away!</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Don't make this about you and me! Try to see the bigger picture, will you? </p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Your little plankton should be fed to the big fish! That's the surefire way of producing results for the cause!</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>I don't care! If I don't have anything to show next time, Her Demonic Highness will turn me into mulch!</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>You dummy, you don't understand what Her Demonic Highness actually wants.</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>What do you mean?</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>What is our goal here?</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>To meet our performance target so that we can revive Lady Lunasia?</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Exactly. Which means our individual performance doesn't actually matter. What matters is—</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>Meeting our overall performance target...</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>There you have it!</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>But I can't just show up with absolutely nothing!</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>If you roll with me, I'll make sure you get something.</p>
+
+:sprites[NPC-Tarot_Chalice/0/position|NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Cups] :color[#fff] <p>What's your plan?</p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>Heheh... </p>
+
+:sprites[NPC-Tarot_Leangle/0/position] :remote[] :narrator[Fae of Wands] :color[#fff] <p>You see, I'm going all in on this one here.</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The Fae of Wands conjures a monitor out of thin air, which shows M16 traveling down a desolate path on her own...</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

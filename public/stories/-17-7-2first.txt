@@ -1,0 +1,624 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"AK12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak12/pic_AK12.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ak12/AK12_battle.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4a1mod/pic_M4A1Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/m4a1mod/M4A1Mod_悲伤.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ar15mod/AR15Mod_微笑.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ar15mod/AR15Mod_无奈.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94/pic_AN94.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/an94/AN94_sad.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/an94/AN94_angry.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-4\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-4/Intruder.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-ange/NPC-Ange.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/雪地.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/bgm/BGM_Boss.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/images/background/sp2.2.4.png\", \"/audio/se/Explode.m4a\", \"/audio/se/Alarm.m4a\"]")
+```
+
+:background[] :classes[night] /images/background/雪地.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[night] :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>I'm back, and things don't look good at all... </p>
+
+:classes[night] :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>I mean, that's still the Military's main force out there...</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Get to the point. What are the Military's current movements?</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Well... the Military's vanguard units are sweeping the contaminated areas, while the armored units are standing by at the perimeter. They'll probably catch up soon. </p>
+
+:classes[night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Still, even if their vanguards are just recon units, we're still no match for them.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/0/|M4A1Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>If we keep targeting the Military's repeater stations, we'll run into them sooner or later. </p>
+
+:classes[night] :sprites[AR15Mod/0/|M4A1Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>M4A1, I suggest we retreat.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>...No, we still have a chance now, given that the main body of the military forces is still on the area perimeter. </p>
+
+:classes[night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Once the armored units roll in, it'll be too late to do anything. </p>
+
+:classes[night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>AK-12, give me the route of advance for the Military's scouts. Our first priority is circling around them.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Well, if it's just direction... </p>
+
+:classes[night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>The Military's axis of advance is roughly headed this way. If you want to avoid them, the most effective route would be to go through this area. </p>
+
+:classes[night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>After we make it through this location, we'll be in the radar blind spot of the military units.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>What are the risks of taking that route?</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>...Things will become more troublesome if Sangvis Ferri decides to get in our way. After all, it's tight terrain. </p>
+
+:classes[night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>But after considering the wide detection radius of the Military, I cannot recommend taking any other route.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[blank night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Sangvis will always get in our way. It's the same wherever we go. </p>
+
+:classes[blank night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>We'll head out, then. If you encounter any Sangvis units, destroy them quickly and move on.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in night !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Task Force DEFY clashes with Sangvis units along the path that avoids the military units.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[!fade-in night] :sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Are these Sangvis units standing guard with preprogrammed behavior patterns? </p>
+
+:classes[!fade-in night] :sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>They crumble the moment we make contact with them. I'm not used to that.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/0/|AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Mastermind is handling the threat which the Military poses. Perhaps she's contracting her defense line.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>She must know that these trash are meaningless in the face of the Military... </p>
+
+:classes[night] :sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>It feels more like...they're trying to draw us in...</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Cease advance. </p>
+
+:classes[night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>AK-12, do you detect any abnormalities?</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Oh? Still worried that it's a trap? </p>
+
+:classes[night] :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Nyet, at least I'm not picking up any signals...</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:classes[night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>BOOM!</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:audio[] /audio/bgm/BGM_Boss.m4a
+
+:classes[night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Something crashes straight into AK-12's position, and a mighty explosion scatters the team.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[BOSS-4/0/通讯框] :remote[BOSS-4/0] :narrator[Intruder] :color[#fff] <p>...You just happened to have entered my firing range. </p>
+
+:classes[night] :sprites[BOSS-4/0/通讯框] :remote[BOSS-4/0] :narrator[Intruder] :color[#fff] <p>Was this the T-Doll who's been searching for our signals all this while? </p>
+
+:classes[night] :sprites[BOSS-4/0/通讯框] :remote[BOSS-4/0] :narrator[Intruder] :color[#fff] <p>It's not good to learn the names of the cast ahead of time, you know.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>...!</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>A... </p>
+
+:classes[night] :sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>AK...12... </p>
+
+:classes[night] :sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>AK-12... AK-12...</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Focus, AN-94. It's a Sangvis ringleader.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[BOSS-4/0/通讯框|M4A1Mod/0/] :remote[BOSS-4/0] :narrator[Intruder] :color[#fff] <p>We meet again, M4A1. I hope you weren't offended by my crude greeting.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[BOSS-4/0/|M4A1Mod/0/] :remote[BOSS-4/0] :narrator[M4A1] :color[#fff] <p>... </p>
+
+:classes[night] :sprites[BOSS-4/0/|M4A1Mod/0/] :remote[BOSS-4/0] :narrator[M4A1] :color[#fff] <p>Should you really be hanging around here when your Mastermind is about to be overcome by the Military?</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[BOSS-4/0/|M4A1Mod/0/] :remote[BOSS-4/0] :narrator[Intruder] :color[#fff] <p>And what if those were the orders Mastermind gave me? </p>
+
+:classes[night] :sprites[BOSS-4/0/|M4A1Mod/0/] :remote[BOSS-4/0] :narrator[Intruder] :color[#fff] <p>It's not like I'm a unit that's particularly hard to handle. You won't mind taking care of me, will you? </p>
+
+:classes[night] :sprites[BOSS-4/0/|M4A1Mod/0/] :remote[BOSS-4/0] :narrator[Intruder] :color[#fff] <p>Or could it be...you were hoping that Mastermind would send someone more important to deal with you?</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>... </p>
+
+:classes[night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>AN-94, from now on you will take AK-12's place.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AN94/0/|M4A1Mod/0/] :remote[] :narrator[AN-94] :color[#fff] <p>But... AK-12, she...</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Get moving, AN-94!</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>...I'm not dead yet, M4A1.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/3/] :remote[] :narrator[] :color[#fff] <p>AK-12 walks out of the smoke.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/3/] :remote[] :narrator[AK-12] :color[#fff] <p>AN-94 won't be able to take it if you give her too much stress at times like these.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AN94/4/] :remote[] :narrator[AN-94] :color[#fff] <p>AK-12!</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Is that...your true appearance?</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/3/] :remote[] :narrator[AK-12] :color[#fff] <p>What a shame, I really liked that cape... </p>
+
+:classes[night] :sprites[AK12/3/] :remote[] :narrator[AK-12] :color[#fff] <p>Judging by your ID signal...you must be Intruder, am I right? </p>
+
+:classes[night] :sprites[AK12/3/] :remote[] :narrator[AK-12] :color[#fff] <p>I honestly didn't expect you to fire from outside of detection range.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[BOSS-4/0/通讯框] :remote[BOSS-4/0] :narrator[Intruder] :color[#fff] <p>I apologize, but it's true that my lethality at this range is nowhere near that of my superior's. </p>
+
+:classes[night] :sprites[BOSS-4/0/通讯框] :remote[BOSS-4/0] :narrator[Intruder] :color[#fff] <p>Still, that's fine. The preparations for the signal jamming are complete. Next, I shall personally bid you farewell.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Click. </p>
+
+:classes[night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Click! Click!</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AN94/2/] :remote[] :narrator[AN-94] :color[#fff] <p>M4A1, a large number of Sangvis signals have appeared in front and behind us.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AN94/2/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>What?</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/3/|M4A1Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>I didn't detect them because they were maneuvered into position while they were offline, following pre-planned routes. </p>
+
+:classes[night] :sprites[AK12/3/|M4A1Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Interesting...</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/3/|AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>So we're surrounded AGAIN? </p>
+
+:classes[night] :sprites[AK12/3/|AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>And why am I saying "again"? And there's a Sangvis ringleader here on top of it all.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/3/|AR15Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>While scrapping her here isn't a problem... </p>
+
+:classes[night] :sprites[AK12/3/|AR15Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>The Military's recon units will find us here if we don't move fast.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Have you decided, M4A1? Are we going to fight or...</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>... </p>
+
+:classes[night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Everyone, prepare to disengage. We've got no time to waste on her. </p>
+
+:classes[night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Everyone's top priority is to escort AK-12 to the repeater station. Anyone who can't make it, look for cover!</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/3/|M4A1Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>...You gave that order yourself.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/3/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>This is for everyone's sake. </p>
+
+:classes[night] :sprites[AK12/3/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Only you and AN-94 can hack the repeater station. We need to ensure your safety.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>What an honor. Let's go.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[night] :sprites[BOSS-4/0/通讯框] :remote[BOSS-4/0] :narrator[Intruder] :color[#fff] <p>Leaving in the middle of the performance? I won't allow that. </p>
+
+:classes[night] :sprites[BOSS-4/0/通讯框] :remote[BOSS-4/0] :narrator[Intruder] :color[#fff] <p>Do you know what sort of script awaits you up ahead?</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Hurry! Intruder's units are closing in! </p>
+
+:classes[night] :sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Also, what are we going to do about the Sangvis forces ahead?</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/0/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>All we can do is break through them ASAP! Don't stop!</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[night] :sprites[AN94/2/|M4A1Mod/0/] :remote[] :narrator[AN-94] :color[#fff] <p>One moment, M4A1. The Sangvis forces ahead are fighting with another unit.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AN94/2/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Those are Griffin echelons. Friends of yours?</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/0/|AK12/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>It's our Commander, M4A1! I recognize several of the T-Dolls in there!</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/0/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>...!</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Not going to stop and say hi? </p>
+
+:classes[night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Or how about a pincer attack from behind as you meet your Commander?</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>It won't help the present circumstances much. </p>
+
+:classes[night] :sprites[AK12/0/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>We're going to take this opportunity to pass through from the rear! AK-12, plot a new course!</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/0/|M4A1Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>... </p>
+
+:classes[night] :sprites[AR15Mod/0/|M4A1Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>That certainly is an efficient decision, M4A1.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/0/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Are you mocking me?</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/0/|M4A1Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>I'm mocking myself. </p>
+
+:classes[night] :sprites[AR15Mod/0/|M4A1Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Now that you've become me, what should I become?</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/0/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>...</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/3/|M4A1Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>I was just kidding. </p>
+
+:classes[night] :sprites[AR15Mod/3/|M4A1Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>After all, unlike you, I haven't started hating myself yet.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[night] :sprites[AR15Mod/3/|M4A1Mod/0/] :remote[] :narrator[] :color[#fff] <p>M4A1 chuckles.</p>
+
+:background[] :classes[night] /images/background/雪地.png
+
+:classes[blank night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Yeah... </p>
+
+:classes[blank night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>There's a lot of things we can't just do because we want to... </p>
+
+:classes[blank night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>This is a battlefield, and the only thing we can do is complete our mission. </p>
+
+:classes[blank night] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>(Good luck, Commander.)</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!night fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Task Force DEFY takes the opportunity to seize the repeater station. </p>
+
+:classes[!night fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>The hacking begins.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[fade-in] :sprites[M4A1Mod/3/] :remote[] :narrator[M4A1] :color[#fff] <p>... </p>
+
+:classes[fade-in] :sprites[M4A1Mod/3/] :remote[] :narrator[M4A1] :color[#fff] <p>Miss AK-12.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:classes[!fade-in] :sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Speak, but be brief. I need to focus.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Can I use the data links of this repeater station to keep an eye on the Commander and the Griffin forces' current condition?</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>... </p>
+
+:sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Not possible. This place doesn't connect to anything related to battlefield conditions.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[M4A1] :color[#fff] <p>AN-94 has already told me all about the uses of this repeater station. </p>
+
+:sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[M4A1] :color[#fff] <p>So please tell the truth, AK-12.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>The truth? The truth is... </p>
+
+:sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>(Smiles bitterly) AN-94 really is a good, honest girl, isn't she? </p>
+
+:sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>So you've asked a question to which you already know the answer... </p>
+
+:sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>But the most important thing for this mission is to find the most critical data and send them back to Ange. Do you agree?</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[M4A1] :color[#fff] <p>I do not deny this.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>You're worried that after we contact Ange, you'll get a new set of orders right away and miss the chance to learn about them, is that it?</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[M4A1] :color[#fff] <p>... </p>
+
+:sprites[M4A1Mod/3/|AK12/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Forget I asked.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AR15Mod/0/|AK12/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>AK-12, finding out about the Griffin units' present condition won't take long.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AR15Mod/0/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Et tu, AR-15? </p>
+
+:sprites[AR15Mod/0/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Speak up for me, won't you, AN-94?</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AR15Mod/0/|AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>We shouldn't distract ourselves with other things, so AK-12 is doing the right thing.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AR15Mod/0/|AN94/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Some things mean more to us than you can imagine. Don't keep being AK-12's yes-man, AN-94.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AR15Mod/0/|AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>I am merely stating a fact. </p>
+
+:sprites[AR15Mod/0/|AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Given the present circumstances, there is no denying my statement. </p>
+
+:sprites[AR15Mod/0/|AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>Or perhaps your neural cloud has already surpassed mine, and you can calculate an answer beyond anything I can derive?</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AR15Mod/0/|AN94/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>You...</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AR15Mod/0/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>That's fine, AR-15. Let it be.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AR15Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>(Shrugs) Roger that.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>I've already gotten what I want. It was quicker than I expected.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AK12/0/] :remote[] :narrator[] :color[#fff] <p>...AK-12 glances at M4A1.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Before I disconnect...I have to say that I myself am quite curious about how the Griffin forces are doing. </p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Taking a quick peek is well within our ability.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:classes[blank] :sprites[M4A1Mod/0/|AK12/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Is that so... </p>
+
+:classes[blank] :sprites[M4A1Mod/0/|AK12/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Then, AK12, I'd like—</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Alarm.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...Psst...pssst... </p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>————Whirrrrrr————</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Urgh!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[AN-94] :color[#fff] <p>AK-12...</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Shut down all wireless and transmission devices! </p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>AN-94! Cut all Level II interfaces! NOW!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[AN-94] :color[#fff] <p>They're all cut!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[M4A1] :color[#fff] <p>What happened?!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>The Military's activated a Class I active defense! Don't do anything unnecessary if you don't want your neural cloud to be burned to ash!</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>At a time like this?</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[fade-in !blank] :sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Does...the Military need to use something like this?</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:classes[!fade-in] :sprites[M4A1Mod/0/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>They might have run into a little...big problem. </p>
+
+:classes[!fade-in] :sprites[M4A1Mod/0/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>While I know of their EW abilities, the sheer power on display here is frightening... We can't even access the Zener Network, so our Dummies are temporarily offline. </p>
+
+:classes[!fade-in] :sprites[M4A1Mod/0/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>But a huge upheaval like this is bound to affect their own command systems too... Looks like the situation is really bad.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/0/|AK12/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Can you check to see what happened?</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:classes[blank] :sprites[M4A1Mod/0/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>All frequencies are scrambled now, so our enemies shouldn't be able to do anything. </p>
+
+:classes[blank] :sprites[M4A1Mod/0/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>But we can't contact Ange either. There's nothing we can do except sit and wait.  </p>
+
+:classes[blank] :sprites[M4A1Mod/0/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>You go rest first, I'll try to fix this messed up network.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:classes[fade-in !blank] :sprites[AR15Mod/4/] :remote[] :narrator[ST AR-15] :color[#fff] <p>M4, do you regret what you did?</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:classes[!fade-in] :sprites[AR15Mod/4/|M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Why would I?</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AR15Mod/4/|M4A1Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Whether it's not turning back to save the Commander just now, or not taking the repeater station immediately and getting new orders... </p>
+
+:sprites[AR15Mod/4/|M4A1Mod/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>Are you really conscious of all the decisions you've made?</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>If regrets could help anything, I'd do it. </p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>I'm just too small relative to this battlefield. All I can do is pick the course of action I feel is best and carry it out, and then live with the outcome.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>...Is that so? </p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>I think...</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AK12/0/] :remote[] :narrator[] :color[#fff] <p>...Click.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Oh look, the entire comm net's back online.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>...M4A1 stands up and begins her transmission.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>Miss Ange, this is M4A1. We've taken the repeater station as planned. </p>
+
+:sprites[M4A1Mod/0/] :remote[] :narrator[M4A1] :color[#fff] <p>AK-12 will send you the information she's obtained.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/0/|NPC-Ange/0/通讯框] :remote[NPC-Ange/0] :narrator[Ange] :color[#fff] <p>Good, got it. </p>
+
+:sprites[M4A1Mod/0/|NPC-Ange/0/通讯框] :remote[NPC-Ange/0] :narrator[Ange] :color[#fff] <p>Looks like the Military encountered a situation beyond their imagination. Hopefully you weren't affected by the active defense just now.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/0/|NPC-Ange/0/] :remote[NPC-Ange/0] :narrator[M4A1] :color[#fff] <p>We finished hacking before that. We're now waiting for our next order.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/0/|NPC-Ange/0/] :remote[NPC-Ange/0] :narrator[Ange] :color[#fff] <p>Don't rush, M4. </p>
+
+:sprites[M4A1Mod/0/|NPC-Ange/0/] :remote[NPC-Ange/0] :narrator[Ange] :color[#fff] <p>You've got an emergency rescue mission now... Boring for you, perhaps, but definitely much simpler.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/0/|NPC-Ange/0/] :remote[NPC-Ange/0] :narrator[M4A1] :color[#fff] <p>Our targets?</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[M4A1Mod/0/|NPC-Ange/0/] :remote[NPC-Ange/0] :narrator[Ange] :color[#fff] <p>It's Squad 404. They're pinned down by Sangvis' main force in a major Sangvis database. You're the only ones they can count on.  </p>
+
+:sprites[M4A1Mod/0/|NPC-Ange/0/] :remote[NPC-Ange/0] :narrator[Ange] :color[#fff] <p>I've marked their coordinates. Those are your present orders.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:classes[blank] :sprites[M4A1Mod/0/|NPC-Ange/0/] :remote[NPC-Ange/0] :narrator[M4A1] :color[#fff] <p>Repeating mission objective — relieve friendly units at coordinate 20664-5ETK85. </p>
+
+:classes[blank] :sprites[M4A1Mod/0/|NPC-Ange/0/] :remote[NPC-Ange/0] :narrator[M4A1] :color[#fff] <p>Task Force DEFY, moving out.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:classes[fade-in !blank] :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>M4A1 still hasn't given up on your MIA friend from the AR Team, AR-15. </p>
+
+:classes[fade-in !blank] :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Whether it's finding the missing AR Team member or meeting her Commander, she won't have many chances for either of them.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:classes[!fade-in] :sprites[AR15Mod/3/|AK12/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>You'd think that because you clearly don't understand M4A1.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:sprites[AR15Mod/3/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Is that so? </p>
+
+:sprites[AR15Mod/3/|AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>Then I guess you don't understand...the 'present' M4A1 either.</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:classes[blank] :sprites[AR15Mod/0/|AK12/0/] :remote[] :narrator[ST AR-15] :color[#fff] <p>...We'll know the answer soon enough.</p>
