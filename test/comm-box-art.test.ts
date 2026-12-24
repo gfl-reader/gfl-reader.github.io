@@ -176,3 +176,24 @@ test('comm card slides between slots and suppresses scanlines when unfocused', (
   assert.include(component, 'gl.uniform1f(uniforms.u_scanFocus, props.dimmed ? 0 : 1);');
   assert.include(component, '.comm-dimmed .comm-scanlines-fallback {\n  opacity: 0.08;\n}');
 });
+test('WebGL context creation is conservative and recovers from context loss', () => {
+  // Low-latency / high-performance hints can break or drop WebGL canvases on
+  // Chromium derivatives with software GL (e.g. Vivaldi on Linux).
+  assert.notInclude(component, 'desynchronized');
+  assert.notInclude(component, 'powerPreference');
+  assert.include(component, "canvas.getContext('webgl', {");
+  assert.include(component, "}) || canvas.getContext('webgl');");
+  // Context loss must immediately show the <img> + CSS scanline fallback,
+  // stop rAF against the dead context, and rebuild shader/textures on restore.
+  assert.include(component, "canvas.addEventListener('webglcontextlost', handleContextLost);");
+  assert.include(component, "canvas.addEventListener('webglcontextrestored', handleContextRestored);");
+  assert.include(component, 'event.preventDefault();');
+  assert.include(component, 'stopShaderMotion();\n  webglReady.value = false;');
+  assert.include(component, 'const state = initGl(canvas);');
+  assert.include(component, 'loadTexture(state);\n  loadLineTexture(state);\n  resumeShaderMotion();');
+  // A rejected CORS texture upload must not leave a blank canvas mounted.
+  assert.include(component, 'gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);\n    } catch {');
+  // Re-measure once the v-show canvas is actually laid out.
+  assert.include(component, 'watch(shaderVisible, (visible) => {\n  if (visible) nextTick(resizeCanvas);\n});');
+  assert.include(component, 'new ResizeObserver(() => resizeCanvas())');
+});
