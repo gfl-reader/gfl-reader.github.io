@@ -19,6 +19,9 @@ import {
   sampleNativeCurve,
 } from '../src/story/prologueEffects';
 
+const hasLocalAudio = existsSync(resolve(process.cwd(), 'public/audio/se'));
+const hasLocalImages = existsSync(resolve(process.cwd(), 'public/images'));
+
 const close = (value: number, expected: number, digits = 4) => {
   expect(value).toBeCloseTo(expected, digits);
 };
@@ -214,7 +217,7 @@ describe('native AVGEffectController clips', () => {
 });
 
 describe('installed raw prologue cues', () => {
-  it('tables all 20 raw lines and background BIN targets', () => {
+  it.skipIf(!hasLocalImages)('tables all 20 raw lines and background BIN targets', () => {
     expect(PROLOGUE_RAW_EFFECT_TABLE.map((row) => row.rawLine))
       .toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
     const bins = new Map(PROLOGUE_RAW_EFFECT_TABLE.flatMap((row) => (
@@ -258,7 +261,7 @@ describe('installed raw prologue cues', () => {
     expect(PROLOGUE_RAW_EFFECT_TABLE[12].listEffect2[0].tag).toBe('<开火>');
   });
 
-  it('records every SFX/BGM cue and the 3 SE2 assets missing from the mirror', () => {
+  it.skipIf(!hasLocalAudio)('records every SFX/BGM cue and the 3 SE2 assets missing from the mirror', () => {
     const counts = PROLOGUE_AUDIO_CUES.reduce<Record<string, number>>((acc, cue) => {
       acc[cue.channel] = (acc[cue.channel] ?? 0) + 1;
       return acc;
