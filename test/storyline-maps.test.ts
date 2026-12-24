@@ -169,6 +169,13 @@ describe('generated Storyline Connections maps', () => {
     const mirror = generatedMaps.chapters['main::EP. 13.5 Mirror Stage'];
     assert.equal(mirror.groups.length, 1, 'A/B tracks, news and epilogue subtrees share one graph');
     assert.equal(mirror.nested, true);
+    assert.equal(mirror.groups.flat().includes('-44-t2-2-ex.txt'), false, 'No Goodbyes removed from 13.5');
+    assert.equal(mirror.edges.some((e) => JSON.stringify(e).includes('-44-t2-2-ex.txt')), false);
+    assert.equal(
+      (rawChapters.main.find((c) => c.name === 'EP. 13.5 Mirror Stage')?.stories ?? [])
+        .some((s) => firstKey(s) === '-44-t2-2-ex.txt'),
+      false,
+    );
     assert.equal(
       mirror.edges.length,
       (rawChapters.main.find((c) => c.name === 'EP. 13.5 Mirror Stage')?.stories.length ?? 0)
@@ -550,7 +557,6 @@ describe('story titles from the interpreter', () => {
       '-61-3-2.txt': 'Cognitive Dimension',
       '-61-3-3.txt': 'Perfect Promotion',
       '-44-a1-1-1.txt': 'An Arrow in Flight I',
-      '-44-t2-2-ex.txt': 'No Goodbyes',
       '-48-5-5.txt': '101',
       '-48-2-1-gd-1.txt': 'No. 10876',
       '-48-d2-3-1-gd-4.txt': 'The Order Manifest',
@@ -588,7 +594,6 @@ describe('story titles from the interpreter', () => {
       '-44-n-0-a.txt->-44-n-1.txt',
       '-44-n-4-d.txt->-44-n-0.txt',
     ].forEach((edge) => assert.ok(mirrorEdges.includes(edge), `missing Mirror Stage edge ${edge}`));
-    assert.ok(mirrorEdges.includes('-44-n-0.txt->-44-t2-2-ex.txt'));
     assert.deepEqual(
       rawChapters.colab.find((c) => c.name === "My Devil's Frontline")?.stories
         .filter((s) => /-46-2-ws-/.test(firstKey(s))).map((s) => s.name),
@@ -694,13 +699,13 @@ describe('story titles from the interpreter', () => {
     assert.equal(titles.has('battleavg/-41-specoalbattletips.txt'), false);
     assert.equal(titles.has('-41-4-4-ex99point92686.txt'), false);
     assert.equal(titles.get('-36-5-ex.txt'), 'Escape Acceleration EX-II');
-    assert.equal(titles.get('-44-t2-2-ex.txt'), 'No Goodbyes');
+    assert.equal(titles.has('-44-t2-2-ex.txt'), false, 'EX epilogue removed from chapter 13.5');
     assert.equal(titles.has('-75-ext-04.txt'), false, 'tiny Ext absorbed into preceding scene');
     assert.equal(titles.has('-76-ext-02.txt'), false, 'tiny Ext absorbed into preceding scene');
     assert.equal(titles.get('theater/theaterguide.txt'), 'Theater Briefing');
     [
       '-68-point-1.txt', '-51-4-2-tip.txt', '-33-59-4-point13290.txt',
-      '-36-5-ex.txt', '-44-t2-2-ex.txt',
+      '-36-5-ex.txt',
       '-75-ext-04.txt', '-76-ext-02.txt', 'theater/theaterguide.txt',
     ].forEach((file) => assert.ok(fs.existsSync(`public/stories/${file}`), `${file} kept on disk`));
   });

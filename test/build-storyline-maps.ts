@@ -269,8 +269,8 @@ const MIRROR_TITLES: Record<string, string> = {
   // AN-94/Grig epilogue. Neither the CN catalog nor Elmo Library gives this
   // scene a title, so this is descriptive (from its closing line).
   '-77-a-50.txt': 'A Question for Grig',
-  // EP. 13.5 Mirror Stage: the unlabelled news broadcasts and 416's EX
-  // epilogue. Titles are descriptive, derived from each scene's content.
+  // EP. 13.5 Mirror Stage: the unlabelled news broadcasts. Titles are
+  // descriptive, derived from each scene's content.
   '-44-n-0.txt': 'Aktuelle Kamera: The Bremen Disappearance',
   '-44-n-0-a.txt': 'Breaking News: The Green Zone Blackout',
   '-44-n-1.txt': "Aktuelle Kamera: Galatea's Medical Station",
@@ -279,7 +279,6 @@ const MIRROR_TITLES: Record<string, string> = {
   '-44-n-3-a.txt': 'Breaking News: The Gray Institute Explosion',
   '-44-n-4-c.txt': 'Breaking News: The Mansion Shootout',
   '-44-n-4-d.txt': "Shadowless's Farewell Broadcast",
-  '-44-t2-2-ex.txt': 'No Goodbyes',
   '-44-a1-1-1.txt': 'An Arrow in Flight I',
   // EP. 13.75: binary episode labels from CN/Elmo replace the repeated
   // interpreter episode name; the GD/D interludes have no official titles.
@@ -637,10 +636,6 @@ const EXTRA_PLACEMENTS: Record<string, Record<string, ExtraPlacement>> = {
   'main::EP. 1 Awakening': {
     // April Fools micro-scenes sit beside the tutorial, not inside Drill.
     'always-404-1-1-1.txt': { ownLane: true },
-  },
-  'main::EP. 13.5 Mirror Stage': {
-    // EX stage epilogue (416 leaves Squad 404). Independent of the main lanes.
-    '-44-t2-2-ex.txt': { ownLane: true },
   },
   'main::EP. 13.9 Longitudinal Strain': {
     // Hidden C-route beat: -54-c-15point1 is already the tail of the c-14
