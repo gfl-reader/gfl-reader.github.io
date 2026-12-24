@@ -23,6 +23,9 @@ import {
   coverForChapter, coverForChapters, cropForChapter, modDollForChapter,
 } from '../../story/covers';
 import StoryCard from './StoryCard.vue';
+import {
+  eventMediaForChapter, eventStartLinks, finaleMediaLinks, type EventMediaLink,
+} from '../../story/eventMedia';
 import type { StorySection } from './chapterLabels';
 import skinCoverData from '../../data/skin-covers.json';
 import { exportBackupData, importBackupData } from '../../story/backup';
@@ -175,12 +178,17 @@ const nextUnreadAfterLast = computed(() => {
     start = index + 1;
   }
   for (let i = start; i < navigation.readingOrder.length; i += 1) {
-    const unread = navigation.readingOrder[i].keys.find((key) => !isStoryRead(key));
+    const entry = navigation.readingOrder[i];
+    const unread = entry.keys.find((key) => !isStoryRead(key));
     if (unread) {
+      const chapter = entry.chapters[0];
+      const startMedia = chapter ? eventStartLinks(chapter.name)[0] : undefined;
+      const untouched = !entry.keys.some((key) => isStoryRead(key));
+      const useStart = untouched && startMedia !== undefined;
       return {
-        key: unread,
-        title: navigation.getEntry(unread)?.title ?? unread,
-        index: navigation.readingOrder[i].index,
+        key: useStart ? startMedia.key : unread,
+        title: useStart ? startMedia.title : navigation.getEntry(unread)?.title ?? unread,
+        index: entry.index,
       };
     }
   }
@@ -217,20 +225,52 @@ function toggleRead(keys: string[]) {
   }
 }
 
-function openKeys(keys: string[]) {
-  if (keys.length > 0 && allRead(keys)) {
+function openKeys(keys: string[], chapter?: Chapter) {
+  if (keys.length === 0) {
+    return;
+  }
+  const wasAllRead = allRead(keys);
+  const startMedia = chapter ? eventStartLinks(chapter.name)[0] : undefined;
+  const untouched = !keys.some((key) => isStoryRead(key));
+  if (wasAllRead) {
     setStoriesRead(keys, false);
   }
-  // Choosing a chapter/entry always starts at its first node; mid-story
-  // progress resumes only through the explicit Continue/Resume action.
-  const key = keys.length > 0 ? navigation.storyStartKey(keys[0]) : undefined;
+  // Choosing a chapter/entry starts at its first node; mid-story progress
+  // resumes only through the explicit Continue/Resume action. A fresh/reset
+  // event starts with its first PV so the reader sees it before the plot.
+  const start = startMedia && (wasAllRead || untouched) ? startMedia.key : undefined;
+  const firstNode = keys.length > 0 ? navigation.storyStartKey(keys[0]) : undefined;
+  const key = start ?? firstNode;
   if (key) {
     emit('select', key);
   }
 }
 
+function entryKicker(entry: ResolvedReadingEntry): string {
+  return entry.chapters.length > 0 ? readingEntryKicker(entry) : 'Not available yet';
+}
+
+function entryMedia(entry: ResolvedReadingEntry): EventMediaLink[] {
+  const chapter = entry.chapters[0];
+  if (!chapter) {
+    return [];
+  }
+  const media = eventMediaForChapter(chapter.name);
+  return [...media.start, ...media.end];
+}
+
+function chapterMedia(chapter: Chapter): EventMediaLink[] {
+  const media = eventMediaForChapter(chapter.name);
+  return [...media.start, ...media.end];
+}
+
+const finaleLinks = computed(() => finaleMediaLinks());
+
+function finaleButtonLabel(media: EventMediaLink): string {
+  return media.kind === 'pv' ? 'Bonus: Finale PV' : media.title;
+}
 function openEntry(entry: ResolvedReadingEntry) {
-  openKeys(entry.keys);
+  openKeys(entry.keys, entry.chapters[0]);
 }
 
 function openChapter(chapter: Chapter) {
@@ -239,7 +279,7 @@ function openChapter(chapter: Chapter) {
     return;
   }
   const entries = navigation.entriesForChapter(chapter);
-  openKeys(entries.map((e) => e.key));
+  openKeys(entries.map((e) => e.key), chapter);
 }
 
 function chapterBadge(chapter: Chapter) {
@@ -543,11 +583,12 @@ function resume() {
               :variant="readingEntryIsSideBranch(entry) ? 'branch' : 'main'"
               :data-last-read="resumeKey && entry.keys.includes(resumeKey) ? 'true' : undefined"
               :badge="resumeKey && entry.keys.includes(resumeKey) ? 'Last read' : undefined"
-              :kicker="entry.chapters.length > 0 ? readingEntryKicker(entry) : 'Not available yet'"
+              :kicker="entryKicker(entry)"
               :title="readingEntryTitle(entry)"
               :cover="coverOfChapters(entry.chapters)"
               :cover-crop="entry.chapters[0] ? cropForChapter(entry.chapters[0]) : undefined"
               :doll="entry.chapters[0] ? modDollForChapter(entry.chapters[0]) : undefined"
+              :media="entryMedia(entry)"
               :percent="percent(entry.keys)"
               :read-count="statsFor(entry.keys).read"
               :total="statsFor(entry.keys).total"
@@ -557,10 +598,19 @@ function resume() {
               :offline-status="entryOfflineStatus(entry)"
               :offline-progress="entryOfflineProgress(entry)"
               @open="openEntry(entry)"
+              @open-media="emit('select', $event.key)"
               @toggle-offline="toggleEntryOffline(entry)"
               @toggle-read="toggleRead(entry.keys)">
             </story-card>
           </div>
+        </section>
+
+        <section v-if="finaleLinks.length > 0" class="reading-finale">
+          <button v-for="media in finaleLinks" :key="media.key" type="button"
+            class="finale-media-button" @click="emit('select', media.key)">
+            <play-circle-filled aria-hidden="true" />
+            <span>{{ finaleButtonLabel(media) }}</span>
+          </button>
         </section>
 
         <footer class="reading-next-game">
@@ -675,6 +725,7 @@ function resume() {
           :cover="coverOfChapter(chapter)"
           :cover-crop="cropForChapter(chapter)"
           :doll="modDollForChapter(chapter)"
+          :media="chapterMedia(chapter)"
           :percent="percent(navigation.chapterKeys(chapter))"
           :read-count="statsFor(navigation.chapterKeys(chapter)).read"
           :total="statsFor(navigation.chapterKeys(chapter)).total"
@@ -683,6 +734,7 @@ function resume() {
           :offline-status="offlineStatus(chapter)"
           :offline-progress="offlineProgress(chapter)"
           @open="openChapter(chapter)"
+          @open-media="emit('select', $event.key)"
           @toggle-offline="toggleOffline(chapter)"
           @toggle-read="toggleRead(navigation.chapterKeys(chapter))">
         </story-card>
@@ -1183,6 +1235,35 @@ function resume() {
 }
 .reading-next-game a:hover {
   background: #ff7a0d22;
+}
+.reading-finale {
+  display: flex;
+  justify-content: center;
+  margin-top: 2em;
+}
+.finale-media-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.7em 1.25em;
+  border: 1px solid #ff7a0daa;
+  background: #1b1209;
+  color: #ff7a0d;
+  font: inherit;
+  font-size: 0.95em;
+  cursor: pointer;
+}
+.finale-media-button svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+.finale-media-button:hover,
+.finale-media-button:focus-visible {
+  border-color: #ff7a0d;
+  background: #331908;
+  color: #ffb066;
+  outline: 2px solid #ff7a0daa;
+  outline-offset: 2px;
 }
 .reading-about {
   margin-top: 2.5em;
