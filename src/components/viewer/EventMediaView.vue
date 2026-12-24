@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import {
-  computed, nextTick, onMounted, onUnmounted, ref, watch,
+  onUnmounted, reactive, watch,
 } from 'vue';
 
-import { youtubeEmbedUrl, type EventMediaLink } from '../../story/eventMedia';
+import type { EventMediaLink } from '../../story/eventMedia';
+import {
+  StoryVideoRuntime, type StoryVideoFinishReason,
+} from '../../story/storyVideoRuntime';
+import StoryVideoLayer from './StoryVideoLayer.vue';
 
 interface MediaJump {
   key: string;
@@ -22,52 +26,22 @@ const emit = defineEmits<{
   (event: 'navigate', key: string): void,
 }>();
 
-const embedUrl = computed(() => {
-  const base = youtubeEmbedUrl(props.media.url);
-  if (!base) {
-    return undefined;
-  }
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
-  return origin ? `${base}&origin=${encodeURIComponent(origin)}` : base;
-});
-const iframeAllow = [
-  'accelerometer', 'autoplay', 'clipboard-write', 'encrypted-media',
-  'gyroscope', 'picture-in-picture', 'web-share',
-].join('; ');
+/**
+ * Event PV/ED routes reuse the same runtime, overlay, Skip control and cleanup
+ * as native in-chapter AVG movies. The node is a chapter-boundary media item:
+ * it never touches story lines or the native wait=1 gate.
+ */
+const mediaRuntime = reactive(new StoryVideoRuntime());
 
-const iframeEl = ref<HTMLIFrameElement | null>(null);
-const skipButtonEl = ref<HTMLButtonElement>();
-const skipOutline = ref('');
-const skipBoxWidth = ref(0);
-const skipBoxHeight = ref(0);
-const skipViewBox = computed(() => `0 0 ${skipBoxWidth.value || 1} ${skipBoxHeight.value || 1}`);
-let skipOutlineObserver: ResizeObserver | undefined;
-let mediaFinished = false;
-
-function measureSkipOutline() {
-  const element = skipButtonEl.value;
-  if (!element) {
-    return;
-  }
-  const width = element.clientWidth;
-  const height = element.clientHeight;
-  const vmin = Math.min(window.innerWidth, window.innerHeight) / 100;
-  const chamferVmin = parseFloat(
-    getComputedStyle(element).getPropertyValue('--timeline-chamfer'),
-  ) || 0.984;
-  const chamfer = chamferVmin * vmin;
-  if (width <= 0 || height <= 0) {
-    return;
-  }
-  skipBoxWidth.value = width;
-  skipBoxHeight.value = height;
-  const inset = 0.5;
-  skipOutline.value = `M ${inset} ${inset} H ${(width - chamfer + inset).toFixed(2)} `
-    + `L ${(width - inset).toFixed(2)} ${(chamfer - inset).toFixed(2)} `
-    + `V ${(height - inset).toFixed(2)} H ${inset} Z`;
+function playMedia() {
+  mediaRuntime.finish();
+  mediaRuntime.startEmbeddedMedia(props.media);
 }
 
-function skipMedia() {
+function advanceAfterMedia(reason: StoryVideoFinishReason) {
+  if (reason !== 'ended' && reason !== 'skip') {
+    return;
+  }
   if (props.next) {
     emit('navigate', props.next.key);
   } else {
@@ -75,102 +49,16 @@ function skipMedia() {
   }
 }
 
-function listenToPlayer() {
-  iframeEl.value?.contentWindow?.postMessage(JSON.stringify({
-    event: 'listening',
-    id: 'event-media-player',
-    channel: 'widget',
-  }), '*');
-}
-
-function onPlayerLoaded() {
-  mediaFinished = false;
-  listenToPlayer();
-}
-
-function handlePlayerMessage(event: MessageEvent) {
-  if (!iframeEl.value || event.source !== iframeEl.value.contentWindow) {
-    return;
-  }
-  if (!event.origin.includes('youtube')) {
-    return;
-  }
-  let payload: {
-    event?: string;
-    info?: number | { playerState?: number };
-  };
-  try {
-    payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-  } catch {
-    return;
-  }
-  if (!payload) {
-    return;
-  }
-  let state: number | undefined;
-  if (payload.event === 'onStateChange' && typeof payload.info === 'number') {
-    state = payload.info;
-  } else if (
-    payload.event === 'infoDelivery'
-    && payload.info !== null
-    && typeof payload.info === 'object'
-  ) {
-    state = payload.info.playerState;
-  }
-  if (state === 0 && !mediaFinished) {
-    mediaFinished = true;
-    skipMedia();
-  }
-}
-
-watch(() => props.media.key, () => {
-  mediaFinished = false;
-});
-
-onMounted(() => {
-  nextTick(measureSkipOutline);
-  if (typeof ResizeObserver !== 'undefined' && skipButtonEl.value) {
-    skipOutlineObserver = new ResizeObserver(measureSkipOutline);
-    skipOutlineObserver.observe(skipButtonEl.value);
-  }
-  window.addEventListener('message', handlePlayerMessage);
-});
+watch(() => props.media.key, playMedia, { immediate: true });
 
 onUnmounted(() => {
-  skipOutlineObserver?.disconnect();
-  window.removeEventListener('message', handlePlayerMessage);
+  mediaRuntime.finish();
 });
 </script>
 
 <template>
   <div class="event-media-view">
-    <div class="pv-overlay event-media-overlay" @click.stop>
-      <div v-if="embedUrl" class="pv-video event-media-embed">
-        <iframe id="event-media-player" ref="iframeEl" :src="embedUrl"
-          :title="media.title"
-          loading="eager"
-          :allow="iframeAllow"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen @load="onPlayerLoaded"></iframe>
-      </div>
-      <a v-else class="event-media-fallback" :href="media.url" target="_blank"
-        rel="noopener noreferrer">
-        Open media on YouTube (opens in a new tab)
-      </a>
-    </div>
-
-    <div class="timeline-widget video-skip-mode">
-      <button ref="skipButtonEl" class="timeline-toggle video-skip"
-        type="button" aria-label="Skip media" @click="skipMedia">
-        <svg class="timeline-frame" aria-hidden="true" :viewBox="skipViewBox"
-          preserveAspectRatio="none">
-          <path :d="skipOutline" stroke-width="1"
-            vector-effect="non-scaling-stroke" />
-        </svg>
-        <span class="timeline-skip-label">Skip</span>
-        <span class="timeline-skip-chevron" aria-hidden="true">»</span>
-      </button>
-    </div>
+    <story-video-layer :runtime="mediaRuntime" @finish="advanceAfterMedia" />
   </div>
 </template>
 
@@ -181,29 +69,5 @@ onUnmounted(() => {
   overflow: hidden;
   background: #000;
   font-family: 'Noto Sans SC', sans-serif;
-}
-.event-media-overlay {
-  z-index: 20;
-}
-.event-media-embed {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.event-media-embed iframe {
-  display: block;
-  width: min(100vw, calc(100vh * 1.77778));
-  height: min(100vh, calc(100vw * 0.5625));
-  border: 0;
-  background: #000;
-}
-.event-media-fallback {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  color: #fdb300;
-  text-decoration: underline;
 }
 </style>

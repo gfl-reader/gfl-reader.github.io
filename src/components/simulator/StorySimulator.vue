@@ -13,6 +13,7 @@ import {
 } from 'vue';
 
 import StoryList from './StoryList.vue';
+import StoryChart from './StoryChart.vue';
 import GamepadControls from './GamepadControls.vue';
 import { parseReaderRoute, storyHash } from '../../story/links';
 import ReadingOrderView from './ReadingOrderView.vue';
@@ -260,7 +261,17 @@ const showMenu = ref(false);
 const homeTab = ref<StorySection>('reading');
 
 const menu = ref<MenuInst>();
-const storyList = ref<InstanceType<typeof StoryList>>();
+const showStageMap = ref(false);
+const stageMapEp = ref('');
+const stageMapFocus = ref('');
+function selectStageFromMap(key: string) {
+  if (key === '') {
+    return;
+  }
+  showStageMap.value = false;
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  openStoryFromMenu(key);
+}
 watch(() => value.value, (file) => {
   if (file === '') {
     return;
@@ -409,7 +420,9 @@ function openMapForEp(ep: string, focusKey = '') {
   if (ep === '') {
     return;
   }
-  storyList.value?.openMap(ep, focusKey || value.value);
+  stageMapEp.value = ep;
+  stageMapFocus.value = focusKey || value.value;
+  showStageMap.value = true;
 }
 
 function openMap() {
@@ -1278,8 +1291,9 @@ async function importBackup(event: Event) {
               accept="application/json,.json" @change="importBackup" />
           </div>
           <p v-if="backupMessage" class="drawer-message">{{ backupMessage }}</p>
-          <story-list ref="storyList" :value="value"
-            :section="homeTab" @update:value="openStoryFromMenu" />
+          <story-list :value="value"
+            :section="homeTab" @update:value="openStoryFromMenu"
+            @open-map="(ep) => openMapForEp(ep, '')" />
           <button class="script-button" @click="showText = true">View script</button>
         </n-drawer-content>
       </n-drawer>
@@ -1333,6 +1347,16 @@ async function importBackup(event: Event) {
         style="max-width: 90vw; max-height: 90vh; overflow-y: auto"
       >
         <div class="plain-text" v-html="html"></div>
+      </n-modal>
+      <n-modal
+        v-model:show="showStageMap" preset="card" size="huge"
+        class="story-map-modal"
+      >
+        <template #header>
+          <span>Stage selection</span>
+        </template>
+        <story-chart v-if="showStageMap" :ep-name="stageMapEp"
+          :focus-key="stageMapFocus" @update:value="selectStageFromMap" />
       </n-modal>
     </n-modal-provider>
   </n-config-provider>
@@ -1590,5 +1614,32 @@ async function importBackup(event: Event) {
 .plain-text p > code:first-child::after {
   display: block;
   content: "";
+}
+
+.story-map-modal.n-card {
+  background: #0b0b0d;
+  border: 1px solid #ffffff14;
+  max-width: calc(100vw - 16px);
+}
+.story-map-modal .n-card-header {
+  border-bottom: 1px solid #ffffff12;
+}
+.story-map-modal .n-card-header__main {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.9em;
+  color: #fdb300;
+}
+@media (max-width: 900px), (pointer: coarse) {
+  .story-map-modal.n-card {
+    width: calc(100vw - 16px);
+    margin: 8px;
+  }
+  .story-map-modal .n-card-header {
+    padding: 10px 12px;
+  }
+  .story-map-modal .n-card__content {
+    padding: 8px;
+  }
 }
 </style>

@@ -276,3 +276,9 @@ have not been exhaustively validated against every renderer path.
 - AR-15 AR15_T artwork repack normalized to pic_AR15 visible size (chapter0).
 - Checks:59 tracked test files/4,942 tests passed; lint exit0 one generator warning; type-check exit0; build exit0. Mobile responsive follow-up remains pending; exhaustive native-frame certification not complete.
 
+
+## Round 48 update
+- PR #1 event PV/ED links integrated through shared StoryVideoRuntime/StoryVideoLayer with native in-chapter PV cues untouched (overlap audit for Mirror Stage, Poincare, Fixed Point, Slow Shock).
+- Mobile normalized dialogue sizing, fixed-size toolbar/timeline button, compact timeline, speaker-tab-only vertical resize, immediate resize observers, mobile Stage selection root-cause fix and label rename.
+- Published repo generated asset catalogs restored for CI. Checks:62 files/4,973 tests, lint0 warning, typecheck0, build0.
+

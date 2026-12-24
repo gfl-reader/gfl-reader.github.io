@@ -1,5 +1,16 @@
 /** Width of one chapter-timeline node cell (matches .timeline-node flex-basis). */
 export const TIMELINE_NODE_WIDTH = 132;
+/** Compact touch/narrow-screen node cell width (matches --timeline-node-width). */
+export const TIMELINE_COMPACT_NODE_WIDTH = 92;
+/** CSS breakpoint shared with the compact timeline media query. */
+export const TIMELINE_COMPACT_MAX_WIDTH = 900;
+
+/** Node width chosen for the current viewport and pointer type. */
+export function timelineNodeWidthForViewport(width: number, coarsePointer: boolean): number {
+  return width <= TIMELINE_COMPACT_MAX_WIDTH || coarsePointer
+    ? TIMELINE_COMPACT_NODE_WIDTH
+    : TIMELINE_NODE_WIDTH;
+}
 
 export interface TimelineProgressPart {
   key: string;
@@ -28,7 +39,8 @@ export function timelineCurrentIndex(
 export function timelineProgressWidth(
   parts: readonly TimelineProgressPart[],
   storyKey: string,
+  nodeWidth: number = TIMELINE_NODE_WIDTH,
 ): number {
   const index = timelineCurrentIndex(parts, storyKey);
-  return index > 0 ? index * TIMELINE_NODE_WIDTH : 0;
+  return index > 0 ? index * nodeWidth : 0;
 }

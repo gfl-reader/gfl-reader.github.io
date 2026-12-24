@@ -32,6 +32,7 @@ import {
 } from '../../story/reminiscenceMask';
 import { settings } from '../../story/settings';
 import { gamepadStatus } from '../../story/gamepadStatus';
+import { readerDialogVmin } from '../../story/readerLayout';
 
 // eslint-disable-next-line import/no-unresolved
 import circleSvg from '../../assets/circle.svg?raw';
@@ -66,7 +67,6 @@ const props = defineProps<{
   remote: Set<string>,
   textHtml: string,
   textHeight?: string,
-  textWidth?: number | null,
   popCharAnimationInterval?: number,
 
   loading?: boolean,
@@ -119,7 +119,7 @@ function fitNarratorName() {
   element.style.setProperty('--narrator-fit', '1');
   const span = element.querySelector('span') as HTMLElement | null;
   const natural = span?.getBoundingClientRect().width ?? element.scrollWidth;
-  const vmin = Math.min(window.innerWidth, window.innerHeight) / 100;
+  const vmin = readerDialogVmin(window.innerWidth, window.innerHeight);
   // Raised tab ends at the 45.08vmin bevel; text starts 4.3vmin in.
   // Leave comfortable clearance before the bevel/yellow accent.
   const available = Math.max(1, (45.08 - 4.3 - 2.8) * vmin);
@@ -509,7 +509,7 @@ function measureDialogFrame() {
   const style = getComputedStyle(element);
   const width = Number.parseFloat(style.width);
   const height = Number.parseFloat(style.height);
-  const unit = Math.min(window.innerWidth, window.innerHeight) / 100;
+  const unit = readerDialogVmin(window.innerWidth, window.innerHeight);
   if (!Number.isFinite(width) || !Number.isFinite(height) || unit <= 0) {
     return;
   }
@@ -611,6 +611,9 @@ const backgroundImageStyle = computed(() => {
 const viewportSize = ref({ width: window.innerWidth, height: window.innerHeight });
 function countViewportResize() {
   viewportSize.value = { width: window.innerWidth, height: window.innerHeight };
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  measureStage();
+  fitNarratorName();
 }
 /** Native stage-space RectTransform mapped into CSS pixels for bg_move. */
 const backgroundLayerStyle = computed(() => {
@@ -658,8 +661,6 @@ const emit = defineEmits<{
   (event: 'unhide'): void,
   (event: 'update:textHeight', value: number): void,
   (event: 'reset:textHeight'): void,
-  (event: 'update:textWidth', value: number): void,
-  (event: 'reset:textWidth'): void,
 }>();
 
 interface RunningDialogTransition {
@@ -1085,14 +1086,28 @@ function emitClick(event: MouseEvent) {
 }
 
 const backgroundSpace = ref<HTMLDivElement>();
+/** Reactive stage box measured from the real story container, not just vw/vh. */
+const stageMetrics = ref({ width: window.innerWidth, height: window.innerHeight });
+let stageObserver: ResizeObserver | undefined;
+function measureStage() {
+  const div = backgroundSpace.value;
+  if (!div) {
+    return;
+  }
+  const width = div.clientWidth;
+  const height = div.clientHeight;
+  if (width !== stageMetrics.value.width || height !== stageMetrics.value.height) {
+    stageMetrics.value = { width, height };
+  }
+}
 function computeCenter(i: number) {
-  const div = backgroundSpace.value!;
+  const { width, height } = stageMetrics.value;
   const stage = Math.min(
-    div.clientWidth / NATIVE_STAGE_WIDTH,
-    div.clientHeight / NATIVE_STAGE_HEIGHT,
+    width / NATIVE_STAGE_WIDTH,
+    height / NATIVE_STAGE_HEIGHT,
   );
   const rawX = props.sprites[i].layoutPosition?.[0] ?? 0;
-  return div.clientWidth / 2 + (nativeSlotX(i, props.sprites.length) + rawX) * stage;
+  return width / 2 + (nativeSlotX(i, props.sprites.length) + rawX) * stage;
 }
 
 const resizing = ref(false);
@@ -1103,8 +1118,6 @@ function fakeLandscape() {
 let boxStartX = 0;
 let boxStartY = 0;
 let boxStartHeight = 0;
-let boxStartWidth = 0;
-let boxWidthResizing = false;
 let boxResizing = false;
 let boxResizeMoved = false;
 
@@ -1121,48 +1134,6 @@ function startBoxResize(event: PointerEvent) {
   boxResizeMoved = false;
   (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
   event.preventDefault();
-}
-/** Top horizontal pill: extend the textbox horizontally (width only). */
-function startWidthResize(event: PointerEvent) {
-  const dialog = textBox.value?.closest('.dialog') as HTMLElement | null;
-  if (!props.resizable || props.history || !dialog) {
-    return;
-  }
-  boxWidthResizing = true;
-  boxStartX = event.clientX;
-  boxStartY = event.clientY;
-  boxStartWidth = dialog.clientWidth;
-  resizing.value = false;
-  (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
-  event.preventDefault();
-}
-function moveWidthResize(event: PointerEvent) {
-  if (!boxWidthResizing) {
-    return;
-  }
-  const rotated = fakeLandscape();
-  const horizontal = rotated
-    ? event.clientY - boxStartY
-    : event.clientX - boxStartX;
-  if (Math.abs(horizontal) < 2) {
-    return;
-  }
-  resizing.value = true;
-  const available = rotated ? window.innerHeight : window.innerWidth;
-  emit('update:textWidth', Math.round(Math.min(
-    available - 16,
-    Math.max(180, boxStartWidth + horizontal * 2),
-  )));
-}
-function endWidthResize(event: PointerEvent) {
-  if (!boxWidthResizing) {
-    return;
-  }
-  boxWidthResizing = false;
-  resizing.value = false;
-  (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
-  suppressAdvanceClick = true;
-  setTimeout(() => { suppressAdvanceClick = false; }, 0);
 }
 function moveBoxResize(event: PointerEvent) {
   if (!boxResizing) {
@@ -1278,13 +1249,13 @@ watch(() => props.textHtml, async () => {
   scheduleTextFit();
 });
 watch(() => [
-  props.narratorHtml, props.typographyRevision, props.textWidth, props.history,
+  props.narratorHtml, props.typographyRevision, props.history,
 ], async () => {
   await nextTick();
   fitNarratorName();
 });
 watch(() => [
-  props.textHeight, props.textWidth, props.typographyRevision, props.history,
+  props.textHeight, props.typographyRevision, props.history,
 ], async () => {
   await nextTick();
   scheduleTextFit();
@@ -1368,6 +1339,11 @@ function handleRootClick(event: MouseEvent) {
 }
 onMounted(() => {
   observeBackground();
+  measureStage();
+  if (typeof ResizeObserver !== 'undefined' && backgroundSpace.value) {
+    stageObserver = new ResizeObserver(measureStage);
+    stageObserver.observe(backgroundSpace.value);
+  }
   nextTick(fitNarratorName);
   if ((props.lineRevision ?? 0) > 0 && !props.history) {
     playDialogReveal();
@@ -1389,9 +1365,13 @@ onMounted(() => {
   document.addEventListener('keydown', defuseChromeSpace, true);
   document.addEventListener('keypress', handleKeyPress);
   window.addEventListener('resize', countViewportResize);
+  window.addEventListener('orientationchange', countViewportResize);
+  window.visualViewport?.addEventListener('resize', countViewportResize);
 });
 onUnmounted(() => {
   backgroundObserver?.disconnect();
+  stageObserver?.disconnect();
+  stageObserver = undefined;
   textFitObserver?.disconnect();
   dialogFrameObserver?.disconnect();
   window.removeEventListener('resize', measureDialogFrame);
@@ -1421,6 +1401,8 @@ onUnmounted(() => {
   document.removeEventListener('keydown', defuseChromeSpace, true);
   document.removeEventListener('keypress', handleKeyPress);
   window.removeEventListener('resize', countViewportResize);
+  window.removeEventListener('orientationchange', countViewportResize);
+  window.visualViewport?.removeEventListener('resize', countViewportResize);
 });
 watch(() => props.backgroundUrl, async () => {
   backgroundNatural.value = { width: 0, height: 0 };
@@ -1542,10 +1524,7 @@ watch(() => props.history, async (history) => {
         </button>
       </div>
       <div class="dialog" :class="{ 'is-history': !!history }" v-show="!hideText || history"
-        :style="{
-          width: textWidth ? `${textWidth}px` : undefined,
-          maxWidth: textWidth ? 'none' : undefined,
-        }">
+        >
         <div ref="dialogBg" class="dialog-bg" aria-hidden="true">
           <div class="narrator-corner"></div>
           <div class="dialog-logo"><span v-html="gfSystemSvg"></span></div>
@@ -1557,13 +1536,8 @@ watch(() => props.history, async (history) => {
               :stroke-width="dialogFrame.unit * 0.211" stroke-linejoin="miter" />
           </svg>
         </div>
-        <div v-if="resizable && !history" class="resize-handle-side"
-          title="Drag horizontally to resize the textbox"
-          @pointerdown="startWidthResize" @pointermove="moveWidthResize"
-          @pointerup="endWidthResize" @pointercancel="endWidthResize"
-          @dblclick.stop="emit('reset:textWidth')">
-        </div>
         <div class="narrator-box" :class="{ 'box-resizable': resizable && !history }"
+          :title="resizable && !history ? 'Drag vertically to resize the textbox' : undefined"
           @pointerdown="startBoxResize" @pointermove="moveBoxResize"
           @pointerup="endBoxResize" @pointercancel="endBoxResize">
           <div ref="narratorName" class="narrator"
@@ -1622,6 +1596,11 @@ watch(() => props.history, async (history) => {
 @import url('https://fonts.font.im/css2?family=Noto+Sans+SC&display=swap');
 
 .story-background .button-slot {
+  /* Fixed native toolbar metrics: identical on every viewport size. */
+  --toolbar-button: 52px;
+  --toolbar-icon: 28px;
+  --toolbar-icon-inset: 9px;
+  --toolbar-label-size: 21px;
   position: absolute;
   display: flex;
   flex-direction: row;
@@ -1629,9 +1608,9 @@ watch(() => props.history, async (history) => {
   align-content: center;
   z-index: 3;
   /* Native 1264×711 frame: 58px squares at x18/y12, 31px horizontal gap. */
-  margin: 1.688vmin 0 0 2.532vmin;
-  gap: 1.55vmin;
-  max-width: calc(100% - 5.064vmin);
+  margin: 12px 0 0 18px;
+  gap: 11px;
+  max-width: calc(100% - 36px);
 }
 /* Transient Hide control: leave only the background artwork and portraits. */
 .story-background.ui-hidden .button-slot,
@@ -1671,8 +1650,8 @@ watch(() => props.history, async (history) => {
   border: 1px solid rgba(214, 219, 216, 0.58);
   border-radius: 0;
   box-sizing: border-box;
-  width: 7.35vmin;
-  height: 7.35vmin;
+  width: var(--toolbar-button);
+  height: var(--toolbar-button);
   padding: 0;
   position: relative;
   backdrop-filter: blur(5px) saturate(0.88);
@@ -1701,60 +1680,60 @@ watch(() => props.history, async (history) => {
 }
 .story-background .button-slot button > svg {
   position: absolute;
-  left: 1.27vmin;
-  top: 1.27vmin;
-  width: 3.94vmin;
-  height: 3.94vmin;
+  left: var(--toolbar-icon-inset);
+  top: var(--toolbar-icon-inset);
+  width: var(--toolbar-icon);
+  height: var(--toolbar-icon);
 }
 .story-background .button-slot button > svg.native-log-icon {
-  left: 0.985vmin;
-  top: 1.125vmin;
-  width: 3.94vmin;
-  height: 2.532vmin;
+  left: 7px;
+  top: 8px;
+  width: 28px;
+  height: 18px;
   color: #fafcfa;
 }
 .story-background .button-slot button > svg.native-auto-icon {
-  left: 0.985vmin;
-  top: 0.6vmin;
-  width: 2.532vmin;
-  height: 3.657vmin;
+  left: 7px;
+  top: 4px;
+  width: 18px;
+  height: 26px;
 }
 .story-background .button-slot button > svg.native-menu-icon {
-  left: 0.985vmin;
-  top: 1.125vmin;
-  width: 3.375vmin;
-  height: 2.532vmin;
+  left: 7px;
+  top: 8px;
+  width: 24px;
+  height: 18px;
   color: #fafcfa;
 }
 .story-background .button-slot button > svg.native-hide-icon {
-  left: 0.985vmin;
-  top: 1.125vmin;
-  width: 3.657vmin;
-  height: 2.672vmin;
+  left: 7px;
+  top: 8px;
+  width: 26px;
+  height: 19px;
   color: #fafcfa;
 }
 .story-background .button-slot button > svg.native-full-icon {
-  left: 1.267vmin;
-  top: 1.267vmin;
-  width: 2.532vmin;
-  height: 2.532vmin;
+  left: 9px;
+  top: 9px;
+  width: 18px;
+  height: 18px;
   color: #fafcfa;
 }
 .story-background .button-slot button > svg.native-land-icon {
-  left: 1.267vmin;
-  top: 0.844vmin;
-  width: 3.094vmin;
-  height: 3.094vmin;
+  left: 9px;
+  top: 6px;
+  width: 22px;
+  height: 22px;
   color: #fafcfa;
 }
 .story-background .button-slot button > span {
   position: absolute;
-  right: 0.7vmin;
-  bottom: 0.12vmin;
+  right: 5px;
+  bottom: 1px;
   color: #a3a5a2;
   font-family: 'Bahnschrift Light', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow', sans-serif;
   font-stretch: condensed;
-  font-size: 2.95vmin;
+  font-size: var(--toolbar-label-size);
   font-weight: 300;
   line-height: 1;
   letter-spacing: 0;
@@ -1851,31 +1830,48 @@ watch(() => props.history, async (history) => {
 }
 
 .dialog {
+  /* Device-normalized design unit: equals 1vmin (7.11px) at the 1264x711
+   * native desktop frame, shares one logical size across both phone
+   * orientations (long edge / 1264), and keeps a readability floor. */
+  --dialog-vmin: max(4.6215px, calc(max(100vw, 100vh) * 0.005625));
+  --dialog-min-inset: 10px;
+  --dialog-safe-left: max(
+    clamp(var(--dialog-min-inset), calc(2 * var(--dialog-vmin)), 16px),
+    env(safe-area-inset-left, 0px)
+  );
+  --dialog-safe-right: max(
+    clamp(var(--dialog-min-inset), calc(2 * var(--dialog-vmin)), 16px),
+    env(safe-area-inset-right, 0px)
+  );
+  --dialog-layout-width: min(
+    calc(100% - var(--dialog-safe-left) - var(--dialog-safe-right)),
+    calc(120 * var(--dialog-vmin))
+  );
   position: absolute;
   bottom: 0;
   box-sizing: border-box;
-  min-width: min(120vmin, calc(100vw - 4vmin));
+  min-width: var(--dialog-layout-width);
   min-height: 0;
   margin: auto;
-  margin-bottom: 3.798vmin;
-  width: min(120vmin, calc(100vw - 4vmin));
+  margin-bottom: clamp(10px, calc(3.798 * var(--dialog-vmin)), 27px);
+  width: var(--dialog-layout-width);
   max-width: none;
   left: 0;
   right: 0;
   padding: 0;
   /* Preserve the native frame's inner content inset while the visible
    * border lives in the animatable .dialog-bg layer. */
-  border: 0.211vmin solid transparent;
+  border: calc(0.211 * var(--dialog-vmin)) solid transparent;
   /* TODO: Decide what fonts to use.
    * On Firefox, using online fonts with AnimatedText seems to cause flickering text.
    */
   font-family: 'Noto Sans SC', 'Noto Sans', sans-serif;
-  font-size: 4.167vmin;
+  font-size: calc(4.167 * var(--dialog-vmin));
   color: #f5f6f5;
 }
 .dialog-bg {
   position: absolute;
-  inset: -0.211vmin;
+  inset: calc(-0.211 * var(--dialog-vmin));
   z-index: 0;
   box-sizing: border-box;
   pointer-events: none;
@@ -1887,10 +1883,13 @@ watch(() => props.history, async (history) => {
   box-shadow: none;
   background-color: rgba(16, 12, 13, 0.702);
   background-image: radial-gradient(circle,
-    rgba(255, 255, 255, 0.11) 0 0.105vmin, transparent 0.134vmin);
-  background-size: 0.872vmin 0.872vmin;
-  background-position: 0.25vmin 0.25vmin;
-  clip-path: polygon(0 0, 41.42vmin 0, 45.08vmin 3.657vmin, 100% 3.657vmin, 100% 100%, 0 100%);
+    rgba(255, 255, 255, 0.11) 0 calc(0.105 * var(--dialog-vmin)),
+    transparent calc(0.134 * var(--dialog-vmin)));
+  background-size: calc(0.872 * var(--dialog-vmin)) calc(0.872 * var(--dialog-vmin));
+  background-position: calc(0.25 * var(--dialog-vmin)) calc(0.25 * var(--dialog-vmin));
+  clip-path: polygon(0 0, calc(41.42 * var(--dialog-vmin)) 0,
+    calc(45.08 * var(--dialog-vmin)) calc(3.657 * var(--dialog-vmin)),
+    100% calc(3.657 * var(--dialog-vmin)), 100% 100%, 0 100%);
 }
 .dialog-outline {
   position: absolute;
@@ -1923,7 +1922,9 @@ watch(() => props.history, async (history) => {
   width: 100%;
   height: 100%;
   background: rgba(255, 178, 0, 0.702);
-  clip-path: polygon(45.08vmin 3.657vmin, 100% 3.657vmin, 100% 5.345vmin, 46.77vmin 5.345vmin);
+  clip-path: polygon(calc(45.08 * var(--dialog-vmin)) calc(3.657 * var(--dialog-vmin)),
+    100% calc(3.657 * var(--dialog-vmin)), 100% calc(5.345 * var(--dialog-vmin)),
+    calc(46.77 * var(--dialog-vmin)) calc(5.345 * var(--dialog-vmin)));
   box-shadow: none;
   pointer-events: none;
 }
@@ -1960,11 +1961,19 @@ watch(() => props.history, async (history) => {
   z-index: 1;
   box-sizing: border-box;
   font-family: var(--reader-font, 'Noto Sans SC', sans-serif);
-  font-size: calc(3.646vmin * var(--reader-text-scale, 1) * var(--reader-text-fit, 1));
-  line-height: calc(4.371vmin * var(--reader-text-scale, 1) * var(--reader-text-fit, 1));
+  font-size: calc(
+    3.646 * var(--dialog-vmin) * var(--reader-text-scale, 1) * var(--reader-text-fit, 1)
+  );
+  line-height: calc(
+    4.371 * var(--dialog-vmin) * var(--reader-text-scale, 1) * var(--reader-text-fit, 1)
+  );
   /* Keep glyphs clear of the right resize pill/logo and the frame edge. */
-  margin: 4.45vmin 3.4vmin 0 4.5vmin;
-  padding-bottom: 1.05vmin;
+  margin:
+    calc(4.45 * var(--dialog-vmin))
+    calc(3.4 * var(--dialog-vmin))
+    0
+    calc(4.5 * var(--dialog-vmin));
+  padding-bottom: calc(1.05 * var(--dialog-vmin));
   color: #f5f6f5;
   word-wrap: break-word;
   overflow-y: auto;
@@ -1973,7 +1982,7 @@ watch(() => props.history, async (history) => {
   -ms-overflow-style: none;
   /* Unscaled 5em height: shrinking --reader-text-fit must not also shrink
      the target box, or overflow can never reliably resolve. */
-  height: calc(18.23vmin * var(--reader-text-scale, 1));
+  height: calc(18.23 * var(--dialog-vmin) * var(--reader-text-scale, 1));
   transition: height 0.2s;
 }
 .dialog .text::-webkit-scrollbar {
@@ -1987,48 +1996,8 @@ watch(() => props.history, async (history) => {
 .dialog .text.resizing {
   transition: none;
 }
-/* Vertical grab pill on the right edge: horizontal width extension only.
- * No top pill. Vertical extension is exclusively from the raised name tab. */
-.dialog .resize-handle-side {
-  position: absolute;
-  right: 0;
-  /* Center on the main textbox body below the raised name tab, not the
-     outer box or the lower text-content rows alone. */
-  top: 3.657vmin;
-  bottom: 0;
-  width: 14px;
-  z-index: 2;
-  cursor: ew-resize;
-  touch-action: none;
-}
-.dialog .resize-handle-side::after {
-  content: "";
-  position: absolute;
-  right: 4px;
-  top: 50%;
-  width: 2px;
-  height: 36px;
-  margin-top: -18px;
-  border-radius: 1px;
-  background: rgba(255, 255, 255, 0.16);
-  transition: background 0.16s ease;
-}
-.dialog .resize-handle-side:hover::after,
-.dialog .resize-handle-side:active::after {
-  background: rgba(255, 255, 255, 0.46);
-}
-@media (pointer: coarse) {
-  .dialog .resize-handle-side {
-    width: 30px;
-  }
-  .dialog .resize-handle-side::after {
-    right: 12px;
-    width: 3px;
-    height: 48px;
-    margin-top: -24px;
-    background: rgba(255, 255, 255, 0.22);
-  }
-}
+/* Width is device-normalized only. Vertical resizing is available from the
+ * raised speaker/name tab hitbox below; no right-edge or full-width handle. */
 .dialog .text p {
   margin: 0;
 }
@@ -2038,7 +2007,7 @@ watch(() => props.history, async (history) => {
 .dialog.is-history {
   aspect-ratio: 1404 / 1055;
   height: auto;
-  max-height: calc(100vh - 2.5vmin);
+  max-height: calc(100% - 2.5 * var(--dialog-vmin));
 }
 .dialog.is-history .narrator-box,
 .dialog.is-history .corner {
@@ -2057,7 +2026,7 @@ watch(() => props.history, async (history) => {
   overflow-x: hidden;
   overflow-y: auto;
   color: #fff;
-  font-size: calc(3.416vmin * var(--reader-text-scale, 1));
+  font-size: calc(3.416 * var(--dialog-vmin) * var(--reader-text-scale, 1));
   line-height: 1.108;
   scrollbar-width: thin;
   scrollbar-color: #fff transparent;
@@ -2066,7 +2035,7 @@ watch(() => props.history, async (history) => {
 }
 .dialog.is-history .text::-webkit-scrollbar {
   display: block;
-  width: 1.709vmin;
+  width: calc(1.709 * var(--dialog-vmin));
 }
 .dialog.is-history .text::-webkit-scrollbar-track {
   background: transparent;
@@ -2088,7 +2057,7 @@ watch(() => props.history, async (history) => {
   display: flex;
   align-items: flex-start;
   width: 100%;
-  min-height: calc(4.119vmin * var(--reader-text-scale, 1));
+  min-height: calc(4.119 * var(--dialog-vmin) * var(--reader-text-scale, 1));
   margin-bottom: 1.425%;
 }
 .history-name {
@@ -2096,7 +2065,7 @@ watch(() => props.history, async (history) => {
   min-width: 0;
   margin-right: 1.65%;
   color: #fff;
-  font-size: calc(3.588vmin * var(--reader-text-scale, 1));
+  font-size: calc(3.588 * var(--dialog-vmin) * var(--reader-text-scale, 1));
   line-height: 1.148;
   overflow-wrap: anywhere;
 }
@@ -2114,7 +2083,7 @@ watch(() => props.history, async (history) => {
 .narrator-box {
   position: relative;
   z-index: 1;
-  height: 3.657vmin;
+  height: calc(3.657 * var(--dialog-vmin));
 }
 .narrator-box .narrator {
   display: inline-block;
@@ -2122,6 +2091,9 @@ watch(() => props.history, async (history) => {
   vertical-align: top;
 }
 .narrator-box.box-resizable {
+  /* Only the raised speaker/name tab is draggable; the rest of the textbox
+   * top edge stays transparent to pointer/touch input. */
+  width: min(100%, calc(45.08 * var(--dialog-vmin)));
   cursor: ns-resize;
   touch-action: none;
 }
@@ -2132,7 +2104,7 @@ watch(() => props.history, async (history) => {
 }
 .narrator-box .narrator span {
   display: inline-block;
-  margin-left: 4.3vmin;
+  margin-left: calc(4.3 * var(--dialog-vmin));
   font-size: calc(1em * var(--narrator-fit, 1));
   font-weight: 400;
   line-height: 1;
@@ -2253,30 +2225,10 @@ watch(() => props.history, async (history) => {
   transition: none !important;
 }
 
-@media (max-width: 700px), (pointer: coarse) {
+@media (pointer: coarse) {
+  /* Slightly wider side inset on touch screens (safe-area env() still wins). */
   .dialog {
-    margin-bottom: 0.65em;
-  }
-  .story-background .button-slot {
-    margin: 0.4em 0.65em;
-    row-gap: 0.35em;
-  }
-  .story-background .button-slot button {
-    width: 38px;
-    height: 38px;
-  }
-  .story-background .button-slot button:not(:first-child) {
-    margin-left: 0.55em;
-  }
-  .story-background .button-slot button > svg {
-    width: 23px;
-    height: 23px;
-    max-width: 23px;
-    max-height: 23px;
-  }
-  .story-background .button-slot button > span {
-    font-size: 9px;
-    line-height: 1.1;
+    --dialog-min-inset: 12px;
   }
 }
 

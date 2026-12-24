@@ -174,8 +174,7 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
 </script>
 
 <template>
-  <article class="story-card"
-    :class="[`variant-${variant}`, { read }]">
+  <article class="story-card" :class="[`variant-${variant}`, { read }]">
     <div class="card-inner">
       <div class="card-cover">
         <img v-if="cover" ref="coverEl" class="card-image"

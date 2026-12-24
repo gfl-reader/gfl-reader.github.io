@@ -17,7 +17,6 @@ import {
   type Chapter, type ChapterType,
 } from '../../types/assets';
 import { chapterGraphId } from './edges';
-import StoryChart from './StoryChart.vue';
 import CHAPTER_TYPE_LABELS, { type StorySection } from './chapterLabels';
 import { navigation } from '../../story/navigation';
 import { READING_ORDER_SAGAS } from '../../story/readingOrder';
@@ -38,6 +37,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{
   'update:value': [value: string],
+  'open-map': [ep: string],
 }>();
 
 const filter = ref('');
@@ -45,7 +45,6 @@ const preventAutofocus = ref(true);
 onMounted(() => nextTick(() => {
   preventAutofocus.value = false;
 }));
-const showMap = ref(false);
 
 function generateLeafOption(
   pair: string | string[],
@@ -86,7 +85,7 @@ function generateStoryOptions(chapter: Chapter, type: ChapterType) {
   });
   const ep = chapterGraphId(type, chapter.name);
   if (navigation.canOpenStorylineConnections(chapter)) {
-    stories.unshift(generateLeafOption([`map|${ep}`, 'Stage selection interface'], 0));
+    stories.unshift(generateLeafOption([`map|${ep}`, 'Stage selection'], 0));
   }
   return stories;
 }
@@ -259,24 +258,13 @@ function renderLabel(option: StoryMenuOption) {
   });
 }
 
-const chapterEp = ref('');
-const chartFocusKey = ref('');
-const chartSelected = ref('');
 const showSearch = ref(false);
-
-function openMap(ep: string, focusKey = props.value) {
-  chapterEp.value = ep;
-  chartFocusKey.value = focusKey ? navigation.storyStartKey(focusKey) : '';
-  showMap.value = true;
-}
-defineExpose({ openMap });
 
 function selectItem(v: string) {
   const openStoryStart = (keys: string[]) => {
     const key = keys.length > 0 ? navigation.storyStartKey(keys[0]) : undefined;
     if (!key) return;
     showSearch.value = false;
-    showMap.value = false;
     emit('update:value', key);
   };
   if (v.startsWith('reading|')) {
@@ -297,17 +285,12 @@ function selectItem(v: string) {
     return;
   }
   if (v.startsWith('map|')) {
-    const chapter = v.split('|')[1];
-    openMap(chapter);
+    emit('open-map', v.split('|')[1]);
     return;
   }
   showSearch.value = false;
-  showMap.value = false;
   emit('update:value', v);
 }
-watch(chartSelected, (v) => {
-  selectItem(v);
-});
 
 interface PageFindResult {
   url: string;
@@ -388,13 +371,6 @@ async function search() {
       <span>May take some time</span>
     </n-popover>
   </n-flex>
-  <n-modal v-model:show="showMap" preset="card" size="huge" class="story-map-modal">
-    <template #header>
-      <span>Storyline Connections</span>
-    </template>
-      <story-chart v-if="showMap" :ep-name="chapterEp" :focus-key="chartFocusKey"
-        v-model:value="chartSelected" />
-  </n-modal>
   <n-menu ref="menu" :options="data" :value="selectedKey" @update-value="selectItem"
     :accordion="filter === '' || expandedKeys === undefined"
     :expanded-keys="expandedKeys" :root-indent="24"
@@ -470,21 +446,5 @@ async function search() {
 
 .search-results li p.excerpt mark {
   text-decoration: underline;
-}
-</style>
-
-<style>
-.story-map-modal.n-card {
-  background: #0b0b0d;
-  border: 1px solid #ffffff14;
-}
-.story-map-modal .n-card-header {
-  border-bottom: 1px solid #ffffff12;
-}
-.story-map-modal .n-card-header__main {
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.9em;
-  color: #fdb300;
 }
 </style>

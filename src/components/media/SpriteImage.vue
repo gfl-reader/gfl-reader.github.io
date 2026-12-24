@@ -248,24 +248,42 @@ watch(
     props.sprite.scale,
     props.sprite.center,
     props.sprite.layoutPosition,
+    props.center,
     props.container,
     props.framed,
   ],
   updateImageProperties,
   { immediate: true },
 );
+let containerObserver: ResizeObserver | undefined;
+function observeContainer() {
+  containerObserver?.disconnect();
+  containerObserver = undefined;
+  if (typeof ResizeObserver !== 'undefined' && props.container) {
+    containerObserver = new ResizeObserver(updateImageProperties);
+    containerObserver.observe(props.container);
+  }
+}
 onMounted(() => {
   window.addEventListener('resize', updateImageProperties);
+  window.addEventListener('orientationchange', updateImageProperties);
+  observeContainer();
   updateImageProperties();
   startGradientAnimation();
   startShakeAnimation();
 });
 onUnmounted(() => {
   window.removeEventListener('resize', updateImageProperties);
+  window.removeEventListener('orientationchange', updateImageProperties);
+  containerObserver?.disconnect();
+  containerObserver = undefined;
   cancelGradientAnimation();
   cancelShakeAnimation();
 });
-watch(() => props.framed, updateImageProperties);
+watch(() => [props.framed, props.container], () => {
+  observeContainer();
+  updateImageProperties();
+});
 // flush:'post' waits for the frame ref/classes to reflect the new sprite.
 watch(
   () => [props.sprite, gradientSignature.value],

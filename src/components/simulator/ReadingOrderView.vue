@@ -235,8 +235,8 @@ function openKeys(keys: string[], chapter?: Chapter) {
   if (wasAllRead) {
     setStoriesRead(keys, false);
   }
-  // Choosing a chapter/entry starts at its first node; mid-story progress
-  // resumes only through the explicit Continue/Resume action. A fresh/reset
+  // Choosing a chapter/entry always starts at its first node; mid-story
+  // progress resumes only through the explicit Continue/Resume action. A fresh/reset
   // event starts with its first PV so the reader sees it before the plot.
   const start = startMedia && (wasAllRead || untouched) ? startMedia.key : undefined;
   const firstNode = keys.length > 0 ? navigation.storyStartKey(keys[0]) : undefined;
@@ -269,6 +269,7 @@ const finaleLinks = computed(() => finaleMediaLinks());
 function finaleButtonLabel(media: EventMediaLink): string {
   return media.kind === 'pv' ? 'Bonus: Finale PV' : media.title;
 }
+
 function openEntry(entry: ResolvedReadingEntry) {
   openKeys(entry.keys, entry.chapters[0]);
 }

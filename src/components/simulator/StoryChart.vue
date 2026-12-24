@@ -246,10 +246,21 @@ window.exportChart = () => {
 .story-chart {
   width: 100%;
   height: 70vh;
+  touch-action: none;
   background: #0b0b0d;
   border: 1px solid #ffffff12;
   --vf-node-bg: #101014;
   --vf-node-text: #e8e8ea;
+}
+.story-chart :deep(.vue-flow),
+.story-chart :deep(.vue-flow__pane) {
+  touch-action: none;
+}
+@media (max-width: 900px), (pointer: coarse) {
+  .story-chart {
+    /* Leave room for the modal header and compact padding in landscape. */
+    height: clamp(220px, 60dvh, 520px);
+  }
 }
 .story-chart-empty {
   display: flex;

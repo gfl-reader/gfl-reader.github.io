@@ -7,6 +7,36 @@ export interface StoryVideoRequest {
   wait: boolean;
 }
 
+export type EmbeddedStoryMediaKind = 'pv' | 'song';
+
+/**
+ * A hosted event PV or ending song. Event media lives at chapter boundaries
+ * (reading order / timeline media nodes), never on a story dialogue line, so
+ * it shares the movie runtime and overlay but never gates `wait=1`.
+ */
+export interface EmbeddedStoryMedia {
+  /** Stable `event-media:*` route key. */
+  key: string;
+  title: string;
+  label: string;
+  kind: EmbeddedStoryMediaKind;
+  /** Normalized external media URL. */
+  url: string;
+}
+
+export type StoryMedia = StoryVideoRequest | EmbeddedStoryMedia;
+
+/** Why the shared overlay closed; event media navigates on ended/skip only. */
+export type StoryVideoFinishReason = 'ended' | 'error' | 'skip' | 'dismissed';
+
+export function isNativeStoryVideo(media: StoryMedia): media is StoryVideoRequest {
+  return 'video' in media;
+}
+
+export function isEmbeddedStoryMedia(media: StoryMedia): media is EmbeddedStoryMedia {
+  return !isNativeStoryVideo(media);
+}
+
 /** Movie names are file stems under `public/pv`; no dots, slashes or spaces. */
 const VIDEO_NAME_PATTERN = /^[A-Za-z0-9_]+$/;
 
@@ -61,12 +91,18 @@ export function isStoryVideoSkippable(
 }
 
 /**
- * State behind StoryTeller's `.pv-overlay`. Every close path (ended, error,
- * skip, reset, unmount) goes through `finish`, which clears the active movie
- * and releases a pending native `wait=1` gate exactly once.
+ * State behind the shared `.pv-overlay`. Native in-chapter AVG movies and
+ * hosted event PV/ED nodes both run through this one runtime; every close
+ * path (ended, error, skip, reset, unmount, route change) goes through
+ * `finish`, which clears both active media and releases a pending native
+ * `wait=1` gate exactly once. Event media never creates or releases a gate.
  */
 export class StoryVideoRuntime {
+  /** Active native AVG movie (StoryTeller in-chapter cues only). */
   active: StoryVideoRequest | null = null;
+
+  /** Active hosted event PV/ED node (EventMediaView route only). */
+  embedded: EmbeddedStoryMedia | null = null;
 
   /** Last prefab whose start AudioTriggers were queued; cleared on finish. */
   audioRequestedFor: string | null = null;
@@ -84,12 +120,43 @@ export class StoryVideoRuntime {
     return this.active?.wait === true;
   }
 
+  /** The single media item owning the overlay, if any. */
+  get media(): StoryMedia | null {
+    return this.embedded ?? this.active;
+  }
+
+  get isIdle(): boolean {
+    return this.active === null && this.embedded === null;
+  }
+
   startFromDirective(entry: string): StoryVideoRequest | null {
     const request = parseStoryVideoDirective(entry);
     if (!request) {
       return null;
     }
+    // One overlay owner at a time: a native cue replaces hosted media.
+    this.embedded = null;
     this.active = request;
+    return request;
+  }
+
+  /**
+   * Put an event PV/ED node on the shared overlay. It is always non-blocking:
+   * `wait()` is never called for it, and native `active`/gate state is cleared
+   * rather than left to race with the hosted player.
+   */
+  startEmbeddedMedia(media: EmbeddedStoryMedia): EmbeddedStoryMedia {
+    if (this.active !== null || this.waiting) {
+      this.finish();
+    }
+    const request: EmbeddedStoryMedia = {
+      key: media.key,
+      title: media.title,
+      label: media.label,
+      kind: media.kind,
+      url: media.url,
+    };
+    this.embedded = request;
     return request;
   }
 
@@ -113,10 +180,24 @@ export class StoryVideoRuntime {
 
   finish(): void {
     this.active = null;
+    this.embedded = null;
     this.audioRequestedFor = null;
     const resolve = this.waitResolver;
     this.waitResolver = null;
     this.waitPromise = null;
     resolve?.();
   }
+}
+
+/**
+ * Public reactive surface consumed by the shared overlay. Vue's `reactive()`
+ * unwraps class instances into structural objects, so components accept this
+ * handle instead of the class with its private gate fields.
+ */
+export interface StoryVideoRuntimeHandle {
+  active: StoryVideoRequest | null;
+  embedded: EmbeddedStoryMedia | null;
+  readonly media: StoryMedia | null;
+  readonly isIdle: boolean;
+  finish(): void;
 }
