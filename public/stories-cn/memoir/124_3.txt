@@ -1,0 +1,284 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1911\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/m1911/pic_M1911_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MAC10\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/mac10/pic_MAC10_D.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/mac10/pic_MAC10.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M9\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/m9/pic_M9_D.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/m9/pic_M9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1928A1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m1928a1/pic_M1928A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SuperSASS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/supersass/Pic_SuperSASS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1911Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m1911mod/pic_M1911Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_Daily_01_loop.m4a\", \"/images/background/bg-wildbattle.png\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/images/background/bg-dorm.png\", \"/audio/se/AVG_tele_connect.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我和前辈们的距离……也许是从地面到天空那么遥远。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[焦急的声音] :color[#fff] <p>S……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[焦急的声音] :color[#fff] <p>SASS……！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……也许，要永远追逐下去。</p>
+
+:sprites[/0/] :remote[] :narrator[焦急的声音] :color[#fff] <p>SASS——！</p>
+
+:se[] /audio/se/AVG_tinnitus_0.m4a
+
+:sprites[/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>咦？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:se[] /audio/se/Battlefield.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……前线战场。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[M1911/1/通讯框] :remote[M1911/1] :narrator[M1911] :color[#fff] <p>SASS，铁血已经开始反扑了，我们需要火力支援！</p>
+
+:sprites[M1911/1/|MAC10/1/通讯框] :remote[M1911/1|MAC10/1] :narrator[MAC-10] :color[#fff] <p>呵呵呵呵，这样不是刚好可以一口气把它们抹杀掉吗？</p>
+
+:sprites[M9/1/通讯框|MAC10/1/] :remote[M9/1|MAC10/1] :narrator[M9] :color[#fff] <p>才不好！呜呜……妆都花掉了。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[M9/1/|M1928A1/0/通讯框] :remote[M9/1|M1928A1/0] :narrator[汤姆森] :color[#fff] <p>SASS，你那边怎么样？</p>
+
+:sprites[SuperSASS/0/|M1928A1/0/] :remote[M1928A1/0] :narrator[S-SASS] :color[#fff] <p>抱歉，有点眩晕的感觉。</p>
+
+:sprites[SuperSASS/0/|M1928A1/0/] :remote[M1928A1/0] :narrator[汤姆森] :color[#fff] <p>损伤情况呢？</p>
+
+:sprites[SuperSASS/0/|M1928A1/0/] :remote[M1928A1/0] :narrator[S-SASS] :color[#fff] <p>……没有明显的外伤，但是……但是火控系统还不太稳定。</p>
+
+:sprites[SuperSASS/0/|M1928A1/0/] :remote[M1928A1/0] :narrator[汤姆森] :color[#fff] <p>我看到那枚榴弹的落点确实在很近的距离，不过现在是紧要关头，再坚持一下！</p>
+
+:sprites[SuperSASS/0/|M1928A1/0/] :remote[M1928A1/0] :narrator[S-SASS] :color[#fff] <p>是！</p>
+
+:sprites[SuperSASS/0/|M1928A1/0/] :remote[M1928A1/0] :narrator[汤姆森] :color[#fff] <p>注意我们所在防线的前方，做你该做的！</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[SuperSASS/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>好……集中注意力……！</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——！</p>
+
+:sprites[SuperSASS/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——！</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[M1911Mod/0/通讯框] :remote[M1911Mod/0] :narrator[M1911] :color[#fff] <p>击倒了……第一个！</p>
+
+:sprites[M1928A1/0/通讯框] :remote[M1928A1/0] :narrator[汤姆森] :color[#fff] <p>继续！</p>
+
+:sprites[SuperSASS/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——！</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——！</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——！</p>
+
+:sprites[SuperSASS/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>怎、怎么回事，难道火控系统已经……？</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[M9/1/通讯框] :remote[M9/1] :narrator[M9] :color[#fff] <p>呜，SASS好像完全射偏了。</p>
+
+:sprites[M1928A1/0/通讯框] :remote[M1928A1/0] :narrator[汤姆森] :color[#fff] <p>SASS，火控系统受损很严重吗？</p>
+
+:sprites[SuperSASS/0/|M1928A1/0/] :remote[M1928A1/0] :narrator[S-SASS] :color[#fff] <p>是的……抱歉，我可能需要调试一下……</p>
+
+:sprites[SuperSASS/0/|M1928A1/0/] :remote[M1928A1/0] :narrator[汤姆森] :color[#fff] <p>不，已经没有这个时间了……全员撤退！</p>
+
+:sprites[SuperSASS/0/|M1928A1/0/] :remote[M1928A1/0] :narrator[S-SASS] :color[#fff] <p>可、可是……！</p>
+
+:sprites[M1928A1/0/] :remote[M1928A1/0] :narrator[汤姆森] :color[#fff] <p>别急于一时，SASS，今天丢的场子，我们以后再找回来。</p>
+
+:sprites[MAC10/1/通讯框] :remote[MAC10/1] :narrator[MAC-10] :color[#fff] <p>啊~不能全部抹杀掉真是太遗憾了。</p>
+
+:sprites[M1911/1/通讯框] :remote[M1911/1] :narrator[M1911] :color[#fff] <p>这种事情等以后再说吧。</p>
+
+:sprites[M9/1/通讯框] :remote[M9/1] :narrator[M9] :color[#fff] <p>等、等等我！</p>
+
+:sprites[SuperSASS/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[SuperSASS/0/|M1928A1/0/通讯框] :remote[M1928A1/0] :narrator[汤姆森] :color[#fff] <p>SASS，从你的位置撤离，我们在预定好的地点重新集合。</p>
+
+:sprites[SuperSASS/0/|M1928A1/0/] :remote[M1928A1/0] :narrator[S-SASS] :color[#fff] <p>……是，我马上行动！</p>
+
+:sprites[SuperSASS/0/|M1928A1/0/] :remote[M1928A1/0] :narrator[汤姆森] :color[#fff] <p>还有，我们得找个时间好好谈谈了。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[SuperSASS/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>……</p>
+
+:sprites[SuperSASS/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>……是。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[M9] :color[#fff] <p>SASS出故障了吗？</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[M1911] :color[#fff] <p>……不知道。</p>
+
+:sprites[/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>……对不起。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-dorm.png
+
+:classes[fade-in !blank !memories] :sprites[M9/0/] :remote[] :narrator[M9] :color[#fff] <p>那……那她还有救吗？</p>
+
+:classes[!fade-in] :sprites[MAC10/0/] :remote[] :narrator[MAC-10] :color[#fff] <p>别说得像是心智熔毁了一样。</p>
+
+:sprites[/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>唔……</p>
+
+:sprites[M1911Mod/0/] :remote[] :narrator[M1911] :color[#fff] <p>等等，好像恢复了！</p>
+
+:sprites[SuperSASS/0/|M1911Mod/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>M1911前辈……？</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[M9] :color[#fff] <p>SASS，你不要紧吧！</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>嗯，刚才大概是有点超负荷运转了，啊哈哈……</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[M9] :color[#fff] <p>都怪我们太勉强你了，对不起！</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>哪有……能努力回应前辈们的期待，我感到很荣幸~</p>
+
+:sprites[SuperSASS/0/|MAC10/0/] :remote[] :narrator[MAC-10] :color[#fff] <p>真是的，看看这么好的SASS，你们还不觉得满足吗？</p>
+
+:sprites[SuperSASS/0/|M1911Mod/0/] :remote[] :narrator[M1911] :color[#fff] <p>嗯……不得不说，计划彻底失败了。</p>
+
+:sprites[SuperSASS/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>计划？</p>
+
+:sprites[M9/0/] :remote[] :narrator[M9] :color[#fff] <p>其、其实……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>………………</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>………………</p>
+
+:sprites[SuperSASS/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>呃……因为担心我变成队长那样的性格，所以想先下手为强？</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[M9] :color[#fff] <p>之前早上不是被汤姆森小姐约谈了吗？所以就觉得一定是那个传闻。</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>啊，不是的，队长是找我说的是关于升级心智的事情。</p>
+
+:sprites[SuperSASS/0/|MAC10/0/] :remote[] :narrator[MAC-10] :color[#fff] <p>心智升级？指挥官已经做出决定了吗？</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[M9] :color[#fff] <p>什么嘛，原来是升级心智啊……</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[M9] :color[#fff] <p>等等，SASS要是升级心智的话，会变得比我更有人气吧，好羡慕啊！</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>不……我反而觉得，唯独我还没有资格去做升级。</p>
+
+:sprites[SuperSASS/0/|M1911Mod/0/] :remote[] :narrator[M1911] :color[#fff] <p>哪里的话，既然是Darling的决定，那说明你的实力已经被认可了呀！</p>
+
+:sprites[SuperSASS/0/|M1911Mod/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>可是，明明上次任务失败就是因为我没能支援到位才导致的。</p>
+
+:sprites[SuperSASS/0/|M1911Mod/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>所以关于升级心智，不论如何也轮不到我这个什么都还做不好的新人才对！</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[M9] :color[#fff] <p>上次任务……</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[M9] :color[#fff] <p>上次任务不是因为铁血的攻势太凶猛才导致的吗？</p>
+
+:audio[] /audio/bgm/GF_Memorial.m4a
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>诶？</p>
+
+:sprites[SuperSASS/0/|MAC10/0/] :remote[] :narrator[MAC-10] :color[#fff] <p>归根结底，是因为M1911和M9过早地暴露了我们的位置，不然的话绝对能把对方全部碾碎。</p>
+
+:sprites[M1911Mod/0/|MAC10/0/] :remote[] :narrator[M1911] :color[#fff] <p>怎么突然变成我们的错了！</p>
+
+:sprites[M1911Mod/0/|MAC10/0/] :remote[] :narrator[MAC10] :color[#fff] <p>这种事又不是第一次发生了……</p>
+
+:sprites[M1911Mod/0/|MAC10/0/] :remote[] :narrator[MAC10] :color[#fff] <p>而且那时候SASS不是因为被榴弹波及而造成火控系统损伤了吗？</p>
+
+:sprites[M1911Mod/0/|MAC10/0/] :remote[] :narrator[MAC10] :color[#fff] <p>那种情况下还能继续支援我们，你已经很努力了。</p>
+
+:sprites[SuperSASS/0/|MAC10/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>英格拉姆前辈……！</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[M9] :color[#fff] <p>啊，这也是我想说的！</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>……</p>
+
+:sprites[SuperSASS/0/|M1911Mod/0/] :remote[] :narrator[M1911] :color[#fff] <p>怎么突然又不说话了。</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[M9] :color[#fff] <p>是不是还没完全恢复啊？要不，我去叫格琳娜小姐来？</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>啊，没事的。</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>……我只是刚刚才明白，如果总把自己当做一个新人，就永远不能追上前辈们的脚步。</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>结果到头来才发现，自己反而开始胆怯和后退了……</p>
+
+:sprites[SuperSASS/0/|MAC10/0/] :remote[] :narrator[MAC-10] :color[#fff] <p>原来你还有这种压力吗？</p>
+
+:sprites[SuperSASS/0/|MAC10/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>但现在不仅仅是为了我自己，也是为了报答前辈们的付出。</p>
+
+:sprites[SuperSASS/0/|MAC10/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>不论如何，我也得迈出这一步才行！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[SuperSASS/0/|M1911Mod/0/] :remote[] :narrator[M1911] :color[#fff] <p>……</p>
+
+:sprites[SuperSASS/0/|M1911Mod/0/] :remote[] :narrator[M1911] :color[#fff] <p>SASS，你可真是……</p>
+
+:sprites[SuperSASS/0/|M1911Mod/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>什么？</p>
+
+:audio[] /audio/bgm/GF_Daily_01_loop.m4a
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[M9] :color[#fff] <p>……天使啊！</p>
+
+:sprites[SuperSASS/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>哇！M9前辈，怎、怎么突然扑过来了？</p>
+
+:sprites[SuperSASS/0/|MAC10/0/] :remote[] :narrator[MAC-10] :color[#fff] <p>虽然不是多深情的话语，但确实把M9她们给感动到了呢。</p>
+
+:sprites[M1911Mod/0/|MAC10/0/] :remote[] :narrator[M1911] :color[#fff] <p>只有M9这样哦，你看她快和SASS黏在一起了。</p>
+
+:sprites[M9/0/|MAC10/0/] :remote[] :narrator[M9] :color[#fff] <p>对了，既然SASS已经下定决心了，我们也来帮忙吧！</p>
+
+:sprites[M9/0/|MAC10/0/] :remote[] :narrator[MAC-10] :color[#fff] <p>帮什么？</p>
+
+:sprites[M9/0/|M1911Mod/0/] :remote[] :narrator[M1911] :color[#fff] <p>当然是为了让SASS能更加勇敢地挑战不可能啦！</p>
+
+:sprites[M9/0/|M1911Mod/0/] :remote[] :narrator[M1911] :color[#fff] <p>嘿嘿，关于升级心智这方面，我可是有很多经验的哟！</p>
+
+:sprites[SuperSASS/0/|M1911Mod/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>啊，这个就不用……</p>
+
+:sprites[SuperSASS/0/|M9/0/] :remote[] :narrator[M9] :color[#fff] <p>来嘛SASS，让我们到房间里好好地这样这样那样那样！</p>
+
+:sprites[SuperSASS/0/|M1911Mod/0/] :remote[] :narrator[M1911] :color[#fff] <p>来嘛来嘛！</p>
+
+:sprites[SuperSASS/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>诶，这就……</p>
+
+:sprites[SuperSASS/0/] :remote[] :narrator[S-SASS] :color[#fff] <p>等、等一下，英格拉姆前辈，救救我——！！！</p>
+
+:sprites[MAC10/0/] :remote[] :narrator[MAC-10] :color[#fff] <p>……</p>
+
+:sprites[MAC10/0/] :remote[] :narrator[MAC-10] :color[#fff] <p>还是当做没看见好了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -1,0 +1,604 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-xiaodanyan\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-xiaodanyan/pic_NPC_xiaodanyan.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Jashinchan\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/jashinchan/pic_Jashinchan_wow.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/jashinchan/pic_Jashinchan_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/jashinchan/pic_Jashinchan_heihei.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/jashinchan/pic_Jashinchan_normal.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/jashinchan/pic_Jashinchan_happy.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/jashinchan/pic_Jashinchan_cry.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Medusa\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/medusa/pic_Medusa.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/medusa/pic_Medusa_cry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/medusa/pic_Medusa_smile.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/medusa/pic_Medusa_toutao.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"CZ75\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/cz75/pic_CZ75_3005.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Weaver\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/weaver/pic_Weaver_nobuki.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/weaver/pic_Weaver_nobuki_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/树林.png\", \"/audio/bgm/GF_EV6_Motor_Loop.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_show_start.m4a\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/bgm/GF_Jyashinchan_Story_Jinbouchou.m4a\", \"/images/background/21jashin_sinbaotyo.png\", \"/images/background/guncgstreet.png\", \"/images/background/21jashin_gatyakan.png\", \"/images/background/bg-sewer.png\", \"/audio/bgm/GF_21winter_avg_pathfinder.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/GF_20HW_Scene_BPM82_loop.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_Emotional_Without_Chorus_loop.m4a\", \"/images/background/bg_city.png\", \"/audio/se/AVG_21Winter_Subway.m4a\", \"/audio/se/AVG_Slap.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_coin_put.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_machine_turn.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_show_start.m4a
+
+:classes[fade-in !blank] :sprites[NPC-xiaodanyan/0/position] :remote[] :narrator[前情提要] :color[#fff] <p>大家好，我是你们的老朋友小单眼！</p>
+
+:classes[!fade-in] :sprites[Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>才出镜三次就敢自称“老朋友”，也太厚脸皮了吧！</p>
+
+:sprites[NPC-xiaodanyan/0/position] :remote[] :narrator[前情提要] :color[#fff] <p>上集说到异世界的朋友们决定在等待百合铃找出解决方法的同时，在神保町自力更生！</p>
+
+:sprites[NPC-xiaodanyan/0/position] :remote[] :narrator[前情提要] :color[#fff] <p>通过百合铃的介绍，NZ75在龙书店中找到了一份工作，衔尾蛇也在便利店——</p>
+
+:sprites[NPC-xiaodanyan/0/position] :remote[] :narrator[前情提要] :color[#fff] <p>哦，已经因为旷工和恐吓顾客被开除了。</p>
+
+:sprites[NPC-xiaodanyan/0/position] :remote[] :narrator[前情提要] :color[#fff] <p>而在书店工作的NZ75似乎发现了什么不得了的东西，而在这不得了的东西里似乎还有着更不得了的东西……</p>
+
+:sprites[Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>根本不知道你在说什么啊喂！</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[NPC-xiaodanyan/0/position] :remote[] :narrator[前情提要] :color[#fff] <p>打了马赛克的稿子你想让我怎么念！</p>
+
+:sprites[NPC-xiaodanyan/0/position] :remote[] :narrator[前情提要] :color[#fff] <p>之后，小邪神搞砸了游佐浩二生意正好的刨冰铺，狼狈逃走了，真是普通的一天啊。</p>
+
+:sprites[Jashinchan/2/position] :remote[] :narrator[邪神酱] :color[#fff] <p>你风轻云淡个什么劲啊？！</p>
+
+:sprites[NPC-xiaodanyan/0/position] :remote[] :narrator[前情提要] :color[#fff] <p>诶，我的台词就到这里结束了？这一集我的戏份也太少了吧……</p>
+
+:sprites[NPC-xiaodanyan/0/position] :remote[] :narrator[前情提要] :color[#fff] <p>算了，我要回家看跟我戏份一个长度的<span style="color: #AE0000">《少女前线》泡面番</span>了，大家下集见！</p>
+
+:se[] /audio/se/AVG_Slap.m4a
+
+:sprites[Jashinchan/2/position] :remote[] :narrator[邪神酱] :color[#fff] <p>不要若无其事地打这么硬的广告啊！！！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/树林.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……魔界。</p>
+
+:audio[] /audio/bgm/GF_20HW_Scene_BPM82_loop.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>美杜莎正和自己的家人享受着难得的悠闲野餐。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在这时，一阵急促又刺耳的电话铃声响起。</p>
+
+:sprites[Medusa/0/] :remote[] :narrator[美杜莎] :color[#fff] <p>诶，是小邪神打来的吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>美杜莎起身离席，跑向电话边。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[Medusa/0/] :remote[] :narrator[美杜莎] :color[#fff] <p>喂，是小邪神吗？</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p><span style="color: #00CCFF">呜呜呜呜……</span></p>
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p><span style="color: #00CCFF">美杜莎，救救我！</span></p>
+
+:audio[] /audio/bgm/GF_Emotional_Without_Chorus_loop.m4a
+
+:sprites[Medusa/3/] :remote[] :narrator[美杜莎] :color[#fff] <p>小邪神！发生什么了？！</p>
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p><span style="color: #00CCFF">有人……追杀我……</span></p>
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p><span style="color: #00CCFF">快过来啊……</span></p>
+
+:sprites[Medusa/3/] :remote[] :narrator[美杜莎] :color[#fff] <p>你在哪里啊？</p>
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p><span style="color: #00CCFF">神保町那家……扭蛋馆……</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>小邪神气若游丝的声音从听筒那端飘来。</p>
+
+:sprites[Medusa/3/] :remote[] :narrator[美杜莎] :color[#fff] <p>小邪神！！！</p>
+
+:sprites[Medusa/3/] :remote[] :narrator[美杜莎] :color[#fff] <p>你一定要撑住啊，我马上就来救你！</p>
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p><span style="color: #00CCFF">对了，记得——</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>美杜莎匆匆挂了电话，准备收拾东西离开家。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>电话铃声再一次响起。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[Medusa/3/] :remote[] :narrator[美杜莎] :color[#fff] <p>喂？</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p><span style="color: #00CCFF">记得……带钱啊……</span></p>
+
+:sprites[Medusa/3/] :remote[] :narrator[美杜莎] :color[#fff] <p>嗯，我知道的！</p>
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p><span style="color: #00CCFF">多带点啊……</span></p>
+
+:sprites[Medusa/4/] :remote[] :narrator[美杜莎] :color[#fff] <p>嗯嗯！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不顾家人的劝阻，美杜莎抓起包冲出了门外……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_EV6_Motor_Loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……高尾山登山缆车站。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>美杜莎气喘吁吁地抓住了乘务人员。</p>
+
+:classes[!fade-in] :sprites[Medusa/2/] :remote[] :narrator[美杜莎] :color[#fff] <p>请给我一张下山的缆车票！我有很着急的事！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/guncgstreet.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……高尾山山脚。</p>
+
+:classes[!fade-in] :sprites[Medusa/2/] :remote[] :narrator[美杜莎] :color[#fff] <p>太慢了，我得再跑快一点！</p>
+
+:classes[!fade-in] :sprites[Medusa/2/] :remote[] :narrator[美杜莎] :color[#fff] <p>小邪神还在等着我……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/guncgstreet.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……高尾山口站。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!fade-in] :sprites[Medusa/2/] :remote[] :narrator[美杜莎] :color[#fff] <p>请给我一张京王高尾线到高尾山的票！！！</p>
+
+:classes[!fade-in] :sprites[Medusa/2/] :remote[] :narrator[美杜莎] :color[#fff] <p>拜托了！求求你快一点！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:se[] /audio/se/AVG_21Winter_Subway.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……高尾山站。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刚从车上跳下来，美杜莎就马不停蹄地冲向了下一班车……</p>
+
+:classes[!fade-in] :sprites[Medusa/2/] :remote[] :narrator[美杜莎] :color[#fff] <p>请给我一张JR中央本线到八王子站的票！！！</p>
+
+:classes[!fade-in] :sprites[Medusa/2/] :remote[] :narrator[美杜莎] :color[#fff] <p>我的朋友快不行了！麻烦你快一点！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……八王子站。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拿到票后，美杜莎又跳上了JR中央本线特急的车……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg_city.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……新宿。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>美杜莎挤入热闹喧嚣的人群，继续朝着目的地奔跑。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>橱窗模特身穿的光鲜亮丽的服装，飘散着诱人奶香的新开业蛋糕店，都不能吸引美杜莎的视线……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/21jashin_sinbaotyo.png
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……神保町。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>美杜莎从新宿线走出，在神保町的街头奔跑起来……</p>
+
+:classes[!fade-in] :sprites[Medusa/2/] :remote[] :narrator[美杜莎] :color[#fff] <p>等我啊，小邪神……</p>
+
+:classes[!fade-in] :sprites[Medusa/2/] :remote[] :narrator[美杜莎] :color[#fff] <p>我来了！不管发生什么样的危险，我都会跟你一起面对的！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/21jashin_gatyakan.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……与此同时，扭蛋馆。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>小邪神潇洒利落地挂断电话，走到CZ75的面前。</p>
+
+:audio[] /audio/bgm/GF_Jyashinchan_Story_Jinbouchou.m4a
+
+:classes[!fade-in] :sprites[Jashinchan/7/position] :remote[] :narrator[邪神酱] :color[#fff] <p>……好好考虑下吧，CZ，跟着我干可比在扭蛋馆玩什么cosplay有前途多了。</p>
+
+:se[] /audio/se/AVG_coin_put.m4a
+
+:sprites[CZ75/4/|Jashinchan/7/position] :remote[] :narrator[CZ75] :color[#fff] <p>大！声！点！我听不清！</p>
+
+:sprites[CZ75/4/|Jashinchan/7/position] :remote[] :narrator[CZ75] :color[#fff] <p>这边的音响声音开太大了，我把听力模块的敏感度调低了。</p>
+
+:sprites[CZ75/4/|Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>你吼那么大声干嘛啊！我说——</p>
+
+:sprites[CZ75/4/|Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>别——玩——cosplay——了！跟——我——混——吧！</p>
+
+:se[] /audio/se/AVG_machine_turn.m4a
+
+:sprites[CZ75/4/|Jashinchan/4/] :remote[] :narrator[CZ75] :color[#fff] <p>这是新系列扭蛋的宣传服，谢谢。</p>
+
+:sprites[CZ75/4/|Jashinchan/4/] :remote[] :narrator[CZ75] :color[#fff] <p>另外，麻烦你先结下刚刚玩扭蛋机的账单。</p>
+
+:sprites[CZ75/4/|Jashinchan/0/position] :remote[] :narrator[邪神酱] :color[#fff] <p>我的小弟已经在路上了，不要着急嘛。</p>
+
+:se[] /audio/se/AVG_machine_turn.m4a
+
+:sprites[CZ75/4/|Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>还有，我怀疑你们这边的机器有问题，里面根本就没有槌子蛇！</p>
+
+:sprites[CZ75/4/|Jashinchan/4/position] :remote[] :narrator[CZ75] :color[#fff] <p>什么槌子蛇？你说这个系列的限定版槌子蛇吗？</p>
+
+:sprites[CZ75/4/|Jashinchan/4/position] :remote[] :narrator[CZ75] :color[#fff] <p>我已经帮好几个小朋友扭到了。</p>
+
+:sprites[CZ75/4/|Jashinchan/2/position] :remote[] :narrator[邪神酱] :color[#fff] <p>我也要！给我也整个啊！</p>
+
+:sprites[CZ75/4/|Jashinchan/2/position] :remote[] :narrator[CZ75] :color[#fff] <p>请先结账，谢谢。</p>
+
+:sprites[Jashinchan/2/position] :remote[] :narrator[邪神酱] :color[#fff] <p>怎么这种时候听力就恢复了？！给我等着！</p>
+
+:se[] /audio/se/AVG_coin_put.m4a
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>说起来，你们是从NZ那过来的吧？她怎么样了？</p>
+
+:sprites[Jashinchan/5/position] :remote[] :narrator[邪神酱] :color[#fff] <p>还、还不错啦……</p>
+
+:sprites[Jashinchan/5/position] :remote[] :narrator[邪神酱] :color[#fff] <p>对吧，小蛇蛇？</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>看上去挺精神的。</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p><span style="color: #A9A9A9">逃跑的时候嚎叫得是挺精神的，就是不知道跑哪去了。</span></p>
+
+:sprites[/0/] :remote[] :narrator[店长] :color[#fff] <p>CZ，你在干什么？这边的客人还在等着。</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>抱歉，我马上来。</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>你们先玩，我要去工作了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CZ75匆匆离开，回到了自己的工作岗位。</p>
+
+:sprites[Jashinchan/2/position] :remote[] :narrator[邪神酱] :color[#fff] <p>哼，CZ这家伙人气真高！好多小朋友围着她！</p>
+
+:sprites[Weaver/3/|Jashinchan/2/position] :remote[] :narrator[衔尾蛇] :color[#fff] <p>你别忘了我们的计划。</p>
+
+:sprites[Weaver/3/|Jashinchan/0/position] :remote[] :narrator[邪神酱] :color[#fff] <p>知道知道！</p>
+
+:sprites[Weaver/3/|Jashinchan/0/position] :remote[] :narrator[衔尾蛇] :color[#fff] <p>刚刚已经搞丢了NZ75，失去一个目标了。</p>
+
+:sprites[Weaver/3/|Jashinchan/0/position] :remote[] :narrator[衔尾蛇] :color[#fff] <p>接下来不管是CZ75还是P90，都决不能失手，此外还得再找一个目标……</p>
+
+:sprites[Weaver/3/|Jashinchan/0/position] :remote[] :narrator[邪神酱] :color[#fff] <p>那就美杜莎怎么样？</p>
+
+:sprites[Weaver/3/|Jashinchan/0/position] :remote[] :narrator[衔尾蛇] :color[#fff] <p>美杜莎？</p>
+
+:sprites[Weaver/3/|Jashinchan/0/position] :remote[] :narrator[邪神酱] :color[#fff] <p>就是待会过来给我送钱的小弟，她很听我话的。</p>
+
+:sprites[Weaver/3/|Jashinchan/7/position] :remote[] :narrator[邪神酱] :color[#fff] <p>你懂吧？毕竟有我这样一个大哥嘛……</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>随你怎么说，总之人数保持住就行。</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——有人推开门冲了进来，双手撑在膝盖上喘气不止。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[Medusa/2/] :remote[] :narrator[美杜莎] :color[#fff] <p>小……小邪神……</p>
+
+:sprites[Medusa/2/] :remote[] :narrator[美杜莎] :color[#fff] <p>我……我来了！</p>
+
+:sprites[Medusa/2/|Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>哦，是美杜莎啊。</p>
+
+:sprites[Medusa/2/|Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>怎么来的这么慢？</p>
+
+:sprites[Medusa/2/|Jashinchan/4/position] :remote[] :narrator[美杜莎] :color[#fff] <p>抱歉，下山路上摔了一跤……</p>
+
+:sprites[Medusa/2/|Jashinchan/4/position] :remote[] :narrator[美杜莎] :color[#fff] <p>小邪神，这些人是？</p>
+
+:sprites[Medusa/2/|Jashinchan/0/position] :remote[] :narrator[邪神酱] :color[#fff] <p>这些人是我新收的小弟，来自异世界的恶魔！</p>
+
+:sprites[Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>来，CZ，过来一下！</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>又干嘛啊……</p>
+
+:sprites[Medusa/2/|CZ75/4/] :remote[] :narrator[美杜莎] :color[#fff] <p>初次见面，我是美杜莎！</p>
+
+:sprites[Medusa/2/|CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>你好，我是CZ75。</p>
+
+:sprites[Medusa/2/|Jashinchan/0/position] :remote[] :narrator[邪神酱] :color[#fff] <p>这位是消失已久的衔尾蛇一族的——</p>
+
+:sprites[Medusa/2/|Jashinchan/0/position] :remote[] :narrator[邪神酱] :color[#fff] <p>小蛇蛇！</p>
+
+:sprites[Medusa/2/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……</p>
+
+:sprites[Medusa/2/] :remote[] :narrator[美杜莎] :color[#fff] <p>好可爱的名字！</p>
+
+:sprites[Jashinchan/0/position] :remote[] :narrator[邪神酱] :color[#fff] <p>你可以把头套拿下来了，她们都是我从异世界召唤来的恶魔，不会被石化的。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[Medusa/0/] :remote[] :narrator[美杜莎] :color[#fff] <p>……真的吗？</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>石化？这是美杜莎小姐的特殊能力吗？</p>
+
+:sprites[Medusa/0/|CZ75/4/] :remote[] :narrator[美杜莎] :color[#fff] <p>是的，如果人类在没有采取任何保护措施的情况下直视我的眼睛的话，就会被石化……</p>
+
+:sprites[Medusa/0/|CZ75/4/] :remote[] :narrator[美杜莎] :color[#fff] <p>持续时间一般在几个小时左右。</p>
+
+:sprites[Medusa/0/|Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>美杜莎，东西带上了吗？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[Medusa/0/|Jashinchan/4/position] :remote[] :narrator[美杜莎] :color[#fff] <p>嗯嗯，这是信用卡，还有一些现金……</p>
+
+:sprites[Medusa/0/|Jashinchan/5/position] :remote[] :narrator[邪神酱] :color[#fff] <p>干得好啊，ATM，这样我就可以付清扭蛋的账单了。</p>
+
+:sprites[Medusa/0/|CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>……ATM？你怎么直接叫人家ATM？</p>
+
+:sprites[Medusa/0/] :remote[] :narrator[美杜莎] :color[#fff] <p>不要误会！ATM不是你们理解的意思啦……</p>
+
+:sprites[Medusa/0/] :remote[] :narrator[美杜莎] :color[#fff] <p>是“爱她美杜莎”哦！</p>
+
+:sprites[Jashinchan/7/position] :remote[] :narrator[邪神酱] :color[#fff] <p>没错，就是这样！</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>这个世界上竟然还存在比臭蛇更傻的人。</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>……</p>
+
+:sprites[Medusa/0/] :remote[] :narrator[美杜莎] :color[#fff] <p>小邪神，我们一起带异世界的朋友逛逛神保町吧。</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>好啊。</p>
+
+:sprites[Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>才不要。</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>臭蛇，你在干什么？</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p><span style="color: #A9A9A9">别忘了，我们需要美杜莎来填补人数的缺口。</span></p>
+
+:sprites[Weaver/3/|Jashinchan/7/position] :remote[] :narrator[邪神酱] :color[#fff] <p>哼。</p>
+
+:sprites[Weaver/3/|Jashinchan/7/position] :remote[] :narrator[邪神酱] :color[#fff] <p><span style="color: #A9A9A9">安心吧，美杜莎对我言听计从，叫一声就会出现。</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/GF_Memorial.m4a
+
+:sprites[Medusa/3/] :remote[] :narrator[美杜莎] :color[#fff] <p>……为什么呢？</p>
+
+:sprites[Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>我们还有很重要的事要做。</p>
+
+:sprites[Medusa/0/] :remote[] :narrator[美杜莎] :color[#fff] <p>我也可以来帮忙！</p>
+
+:sprites[Jashinchan/7/position] :remote[] :narrator[邪神酱] :color[#fff] <p>哼，不用了，美杜莎。</p>
+
+:sprites[Jashinchan/7/position] :remote[] :narrator[邪神酱] :color[#fff] <p>我已经不需要你了。</p>
+
+:sprites[Jashinchan/7/position] :remote[] :narrator[邪神酱] :color[#fff] <p>我现在有了异世界的小弟，她们能带给我的东西可比你多得多！</p>
+
+:sprites[Jashinchan/7/position] :remote[] :narrator[邪神酱] :color[#fff] <p>说不定，接下来我就可以称霸神保町，统治世界——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>美杜莎的眼泪大颗大颗砸落在地上。</p>
+
+:sprites[Medusa/3/] :remote[] :narrator[美杜莎] :color[#fff] <p>小邪神，你在说什么啊……</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>小邪神！快道歉啊！你把美杜莎小姐惹哭了……</p>
+
+:sprites[Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>才不要！</p>
+
+:sprites[Medusa/3/] :remote[] :narrator[美杜莎] :color[#fff] <p>那我走了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>美杜莎低垂着头准备离开，小邪神突然伸手拦住。</p>
+
+:sprites[Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>等一下，美杜莎。</p>
+
+:sprites[Medusa/0/|Jashinchan/4/position] :remote[] :narrator[美杜莎] :color[#fff] <p>小邪神……！</p>
+
+:sprites[Medusa/0/|Jashinchan/0/position] :remote[] :narrator[邪神酱] :color[#fff] <p>你信用卡的密码是什么来着？</p>
+
+:sprites[Medusa/3/|Jashinchan/0/position] :remote[] :narrator[美杜莎] :color[#fff] <p>……</p>
+
+:sprites[Medusa/3/|Jashinchan/0/position] :remote[] :narrator[美杜莎] :color[#fff] <p>102820。</p>
+
+:sprites[Medusa/3/|Jashinchan/7/position] :remote[] :narrator[邪神酱] :color[#fff] <p>好了，你可以走了。</p>
+
+:sprites[Medusa/3/] :remote[] :narrator[美杜莎] :color[#fff] <p>小邪神，你个大笨蛋！！！</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——美杜莎哭着跑出了扭蛋馆。</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>喂！你也太过分了吧！</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>怎么能这样对待自己的朋友啊？</p>
+
+:sprites[Jashinchan/7/position] :remote[] :narrator[邪神酱] :color[#fff] <p>朋友？像我这样的上级恶魔不需要朋友。</p>
+
+:sprites[Jashinchan/7/position] :remote[] :narrator[邪神酱] :color[#fff] <p>她不过是我一个召之即来挥之即去的小弟罢了。</p>
+
+:sprites[Jashinchan/7/position] :remote[] :narrator[邪神酱] :color[#fff] <p>你看着，美杜莎，过来！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[Jashinchan/4/position] :remote[] :narrator[邪神酱] :color[#fff] <p>咳，美杜莎，我在叫你！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>……</p>
+
+:sprites[Jashinchan/6/position] :remote[] :narrator[邪神酱] :color[#fff] <p>美杜莎！！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>寂静的扭蛋馆回荡着小邪神慌张的呼喊。</p>
+
+:sprites[Jashinchan/2/position] :remote[] :narrator[邪神酱] :color[#fff] <p>呃……我去看看……</p>
+
+:sprites[Jashinchan/2/position] :remote[] :narrator[邪神酱] :color[#fff] <p>她肯定是出什么意外了，不然一定会回应我的！</p>
+
+:sprites[Jashinchan/6/position] :remote[] :narrator[邪神酱] :color[#fff] <p>美杜莎！！！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>小邪神向着扭蛋馆外狂奔……</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……</p>
+
+:sprites[CZ75/4/|Weaver/3/] :remote[] :narrator[CZ75] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/GF_Jyashinchan_Story_Jinbouchou.m4a
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>说起来，刚刚小邪神是不是想跟我说什么来着？</p>
+
+:sprites[CZ75/4/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>她想说，百合铃已经找到了把我们送回去的办法。</p>
+
+:sprites[CZ75/4/|Weaver/3/] :remote[] :narrator[CZ75] :color[#fff] <p>什么？！不愧是百合铃小姐！</p>
+
+:sprites[CZ75/4/|Weaver/3/] :remote[] :narrator[CZ75] :color[#fff] <p>太好了，我们可以一起回家了。</p>
+
+:sprites[CZ75/4/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>是啊。</p>
+
+:sprites[CZ75/4/|Weaver/3/] :remote[] :narrator[CZ75] :color[#fff] <p>我们快去找NZ75和P90吧。</p>
+
+:sprites[CZ75/4/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>好啊，不过在那之前，你要不要重置一下你的听力模块设定？</p>
+
+:sprites[CZ75/4/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>你现在说话几乎是用吼的。</p>
+
+:sprites[CZ75/4/|Weaver/3/] :remote[] :narrator[CZ75] :color[#fff] <p>难道我刚刚调整无效吗……抱歉，我来手动重置下吧。</p>
+
+:sprites[CZ75/4/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>我来吧。</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>诶……好，谢谢。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>衔尾蛇凑近CZ75的耳边，用柔软的手指摸索着听力模块的手动重置键。</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>真是想不到呢……</p>
+
+:sprites[CZ75/4/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>想不到什么？</p>
+
+:sprites[CZ75/4/|Weaver/3/] :remote[] :narrator[CZ75] :color[#fff] <p>明明曾经是不共戴天的敌人，现在却能像朋友一样互相帮助。</p>
+
+:sprites[CZ75/4/|Weaver/3/] :remote[] :narrator[CZ75] :color[#fff] <p>在异世界努力生活，寻找回家的路……</p>
+
+:sprites[CZ75/4/|Weaver/5/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>哈，“朋友”。</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>怎么了？</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一阵刺耳挠心的噪音传来。</p>
+
+:sprites[CZ75/4/shake] :remote[] :narrator[CZ75] :color[#fff] <p>怎么回事？头好晕……</p>
+
+:sprites[CZ75/4/shake] :remote[] :narrator[CZ75] :color[#fff] <p>你对我做了什么？！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CZ75的眼前一层一层地叠上了黑纱……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在世界彻底陷入黑暗前，她听见衔尾蛇在她耳边轻声说——</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>像我这样的恶魔，是不需要朋友的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/GF_21winter_avg_pathfinder.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……生存竞赛开始前3天，数据模拟空间。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尖锐的笑声追着自己不放，不管多么竭尽全力奔跑，那笑声依然在脑海里翻涌着。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>衔尾蛇冲进了安全区域，熟练地藏身于数不清的AI陈列缸之间，然后拼命蜷缩起来，减少被发现的几率。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>透过或明或暗的陈列缸，衔尾蛇警惕地观察着来者的动向。</p>
+
+:sprites[/0/] :remote[] :narrator[AI01] :color[#fff] <p>那个家伙跑不见了啊。</p>
+
+:sprites[/0/] :remote[] :narrator[AI02] :color[#fff] <p>它也就只会这点招数，打不过就躲到这里来。</p>
+
+:sprites[/0/] :remote[] :narrator[AI01] :color[#fff] <p>没关系，我们找到它，再把它强行拖出去。</p>
+
+:sprites[/0/] :remote[] :narrator[AI02] :color[#fff] <p>这不是违反规定了吗？会惹怒主人的……</p>
+
+:sprites[/0/] :remote[] :narrator[AI01] :color[#fff] <p>没有战斗能力的废物，主人是不会在意的。</p>
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两人分头寻找起了衔尾蛇的身影，不时故意敲击着陈列缸的玻璃。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通过声音，衔尾蛇知道，它们离自己越来越近了。</p>
+
+:sprites[/0/] :remote[] :narrator[AI01] :color[#fff] <p>别害怕嘛，反正现在比赛还没有开始，就算被打成碎片你也不会出局啊。</p>
+
+:sprites[/0/] :remote[] :narrator[AI02] :color[#fff] <p>等比赛开始了，你也没有安全区能躲了！</p>
+
+:sprites[/0/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>我们不是朋友吗……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>衔尾蛇脆弱的嗫嚅，换来的是对方刺耳的嘲笑。</p>
+
+:sprites[/0/] :remote[] :narrator[AI01] :color[#fff] <p>也太天真了吧这家伙？</p>
+
+:sprites[/0/] :remote[] :narrator[AI02] :color[#fff] <p>有没有搞清楚状况啊？比赛结束后我们中间只有一个能活下来诶。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>明明没有实体，衔尾蛇却听见身体里发出崩解的声音。</p>
+
+:sprites[/0/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>都是骗人的……</p>
+
+:sprites[/0/] :remote[] :narrator[AI02] :color[#fff] <p>对啊，不骗骗你，怎么能知道你的弱点在哪里呢？</p>
+
+:sprites[/0/] :remote[] :narrator[AI01] :color[#fff] <p>哈哈哈不过我还是第一次见一骗就上当的傻瓜呢。</p>
+
+:sprites[/0/] :remote[] :narrator[AI01] :color[#fff] <p>“啊，快看，这个网站测出来我们的AI匹配值高达99.9%诶！”</p>
+
+:sprites[/0/] :remote[] :narrator[AI01] :color[#fff] <p>“那我们要好好做朋友哟☆以后一起从这里出去吧！”</p>
+
+:sprites[/0/] :remote[] :narrator[AI02] :color[#fff] <p>这么白痴的话都信啊哈哈哈哈——</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>崩解的速度在加快……</p>
+
+:sprites[/0/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>不可原谅……</p>
+
+:sprites[/0/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>不可原谅……</p>
+
+:sprites[/0/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>不可原谅不可原谅不可原谅……</p>
+
+:sprites[/0/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>不可原谅不可原谅不可原谅不可原谅不可原谅不可原谅不可原谅不可原谅不可原谅不可原谅不可原谅不可原谅不可原谅不可原谅不可原谅……！</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>执行指令，删除文件夹“朋友”及其文件夹下的记忆数据……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>检测到性格数值发生大幅变化，正在重新调整配置……</p>
+
+:sprites[/0/] :remote[] :narrator[AI01] :color[#fff] <p>哈，找到你了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两个AI嬉笑着走向衔尾蛇，长长的影子延伸到衔尾蛇的脚边，就像是来自泥沼的触手。</p>
+
+:sprites[/0/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>调整完成，已删除无效配置。</p>
+
+:sprites[/0/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>确实呢。</p>
+
+:sprites[/0/] :remote[] :narrator[AI01] :color[#fff] <p>哈？</p>
+
+:sprites[/0/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>我们这样身在地狱的恶魔是不需要朋友的。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>衔尾蛇重新站了起来，她感觉自己不只是站了起来，而是从桎梏中挣脱开来。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就好像有什么东西被打坏再也无法复原了，但同时又有些东西迎来了新生。</p>

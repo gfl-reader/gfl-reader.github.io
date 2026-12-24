@@ -1,0 +1,540 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"CZ75\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/cz75/pic_CZ75_3005.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NZ75\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nz75/pic_NZ75.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"P90\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/p90/pic_P90_nosunglasses.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Weaver\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/weaver/pic_Weaver_nobuki_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/weaver/pic_Weaver_nobuki.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/weaver/pic_Weaver_nobuki_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/weaver/pic_Weaver_nobuki_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/weaver/pic_Weaver_nobuki_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-8\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-8/BOSS-8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Jormungand\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-jormungand/pic_NPC_Jormungand0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-jormungand/pic_NPC_Jormungand1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-jormungand/pic_NPC_Jormungand02.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Jashinchan\", \"sprites\": [{\"name\": \"8\", \"url\": \"/images/jashinchan/pic_Jashinchan_567.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Yurine\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/yurine/pic_Yurine_568.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/yurine/pic_Yurine_normal.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-3\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-3/Hunter.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-2\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-2/Excutioner.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"K5\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/k5/pic_K5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Minosu\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/minosu/pic_Minosu.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Medusa\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/medusa/pic_Medusa.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/21jashin_tenkai2.png\", \"/audio/se/AVG_amb_thunderrain.m4a\", \"/images/background/21jashin_park.png\", \"/images/background/sp2.2.4.png\", \"/audio/bgm/GF_Jyashinchan_Story_Jinbouchou.m4a\", \"/audio/bgm/GF_Jyashinchan_Story_JSC.m4a\", \"/images/background/工厂背景avg.png\", \"/images/background/2021white_rednet3d.png\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_21winter_avg_pathfinder.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/bgm/GF_EV6_G&K_pt3.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Punch_Hit.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……格里芬基地，工厂。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CZ75、NZ75和P90被安全送回了基地，经过检查，素体没有损伤，心智状态稳定。</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>指挥官，还要做进一步的检查吗？</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>我没事的，指挥官。</p>
+
+:sprites[NZ75/0/] :remote[] :narrator[NZ75] :color[#fff] <p>抱歉，害你担心了……</p>
+
+:sprites[P90/4/] :remote[] :narrator[P90] :color[#fff] <p>指挥官！我们是在做梦吗？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>没事就好，对了，衔尾蛇去哪里了？</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>衔尾蛇……</p>
+
+:classes[blank] :sprites[NZ75/0/] :remote[] :narrator[NZ75] :color[#fff] <p>……</p>
+
+:background[] :classes[!night] /images/background/21jashin_tenkai2.png
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt3.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[CZ75] :color[#fff] <p>你们……在干什么？</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CZ75被突如其来的力量震开，回过神来却看见衔尾蛇和小邪神正身处红色光海的火山口。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两人双手紧握，暴走的魔力沿着地表肆意冲刷，不时有诡异的黑影从魔力中成形，化身为凶残的魔物……</p>
+
+:background[] :classes[!night] /images/background/21jashin_park.png
+
+:classes[fade-in !blank] :sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>衔尾蛇！你们在干什么？！</p>
+
+:classes[!fade-in] :sprites[Weaver/7/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>别多管闲事……走啊！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>衔尾蛇的脸色很难看，像暴起的血管一样，红色的魔力沿着小邪神的手爬上了衔尾蛇的手臂。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两人的力量显然并不对等，衔尾蛇已经快要支撑不住小邪神的魔力了。</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>小邪神！</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>快住手啊！衔尾蛇她承受不住的！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>小邪神昏沉着，没有回应。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CZ75跳进了魔力暴走的区域，很快，魔力沿着她的双腿攀上，仿佛行走于岩浆中，CZ75的意识迅速融化、下沉……</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>衔尾蛇！ </p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>使用了不属于我们世界的力量，会遭到反噬的！</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>你可能会再也回不去格里芬了啊！</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>我有……必须要做的事。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>猩红的魔力即将攀上衔尾蛇的肩膀。</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>就算因此迷失在异世界也无所谓吗？</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>没错。</p>
+
+:sprites[NZ75/0/] :remote[] :narrator[NZ75] :color[#fff] <p>CZ！我们也来帮忙！</p>
+
+:sprites[Weaver/7/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>你们是智障人形吗？！都说了别多管闲事！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>CZ75放下武器，抓住了衔尾蛇的另一只手。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通过紧紧相扣的十指，CZ75替她分担了部分压力。</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>我们现在是一个小队！</p>
+
+:sprites[Weaver/7/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>什么时候了还搞这一套？！</p>
+
+:sprites[NZ75/0/] :remote[] :narrator[NZ75] :color[#fff] <p>格里芬的规定就是这样！出去几个人形，就要回来几个人形！</p>
+
+:sprites[P90/4/] :remote[] :narrator[P90] :color[#fff] <p>没错，就是这样！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>NZ75带着P90来到了CZ75的身边，她们的手也紧紧相握。</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>我们的算力也借给你，好好完成你必须要做的事。</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>然后，我们一起回去。</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滚烫的魔力在紧握的双手之间流淌着，同时，CZ75的眼前开始明灭不定地闪烁起陌生的画面……</p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>然后我就什么也不知道了……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>什么？！衔尾蛇协助了小邪神？</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>难怪这个空间在展开时对人形也会生效……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>原来是使用魔力让心智空间具现化……</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>可是她们为什么要这么做？</p>
+
+:sprites[CZ75/4/] :remote[] :narrator[CZ75] :color[#fff] <p>衔尾蛇说她有必须要做的事。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>代理人，你有什么头绪吗？</p>
+
+:sprites[BOSS-8/0/通讯框] :remote[BOSS-8/0] :narrator[代理人] :color[#fff] <p> <span style="color: #00CCFF">我明白了。</span></p>
+
+:sprites[BOSS-8/0/通讯框] :remote[BOSS-8/0] :narrator[代理人] :color[#fff] <p><span style="color: #00CCFF">我会去阻止衔尾蛇，并且把她带回来检讨的。</span></p>
+
+:sprites[BOSS-8/0/通讯框] :remote[BOSS-8/0] :narrator[指挥官] :color[#fff] <p>代理人？</p>
+
+:sprites[BOSS-8/0/通讯框] :remote[BOSS-8/0] :narrator[代理人] :color[#fff] <p> <span style="color: #00CCFF">有关衔尾蛇说的“必须要做的事”，就留给她亲自告诉你吧。</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>代理人挂断了通讯。</p>
+
+:background[] :classes[!night] /images/background/2021white_rednet3d.png
+
+:audio[] /audio/bgm/GF_21winter_avg_pathfinder.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……空荡荡的数据模拟空间。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一直在衔尾蛇心智中徘徊的幽灵正站在中央，脸上挂着她招牌式的微笑。</p>
+
+:classes[!fade-in] :sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>哟，小蛇蛇，好久不见♪</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>诶，奇怪，你好像哪里不太一样了？</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>我知道了，你的武器怎么变成了这个奇奇怪怪的斧头？</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>看上去手感就不太好。</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耶梦加得好奇地围着衔尾蛇转了一圈。</p>
+
+:sprites[NPC-Jormungand/1/] :remote[] :narrator[耶梦加得] :color[#fff] <p>喂，你该不会是被揍哑了吧？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>衔尾蛇一言不发地盯着耶梦加得，她明白自己为什么会帮助那个臭蛇建立理想世界。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她根本不是想逃避回到格里芬基地。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她想要的，只是这一刻。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>重新面对耶梦加得的机会。</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>滚。</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>哈哈哈……看见你还这么活蹦乱跳我就放心了。</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>人家刚刚还很担心，要是你真的被揍傻了，我还要不要尽全力跟你决斗呢？</p>
+
+:sprites[Weaver/5/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>别废话了，直接动手吧。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没等耶梦加得回应，衔尾蛇就率先冲了上去……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>小蛇蛇，你说，这个世界究竟是数据空间模拟出来的，还是真实存在的呢？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耶梦加得从地上捡起了一块石头，然后用力扔得远远的。</p>
+
+:sprites[NPC-Jormungand/1/] :remote[] :narrator[耶梦加得] :color[#fff] <p>是模拟空间升级了感官系统，还是……</p>
+
+:sprites[NPC-Jormungand/1/] :remote[] :narrator[耶梦加得] :color[#fff] <p>这里真的是现实世界呢？</p>
+
+:sprites[NPC-Jormungand/1/] :remote[] :narrator[耶梦加得] :color[#fff] <p>……</p>
+
+:sprites[NPC-Jormungand/1/] :remote[] :narrator[耶梦加得] :color[#fff] <p>你怎么不说话啊，小蛇蛇？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耶梦加得笑着低下头去，拍了拍被自己压在身下的衔尾蛇。</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>啊，抱歉，好像这样坐在你背上确实说不出来话呢。</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>不过，我想喔，这里应该是在我的梦里吧？</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>毕竟，挥舞着斧头冲过来的小蛇蛇什么的，这简直一点不像现实嘛。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>望着深深嵌在地板上的斧头，衔尾蛇暗暗地攥紧了拳头，内心咒骂了千万遍收走自己浮游炮的代理人。</p>
+
+:sprites[NPC-Jormungand/1/] :remote[] :narrator[耶梦加得] :color[#fff] <p>喂，其实，我已经死了吧？</p>
+
+:sprites[NPC-Jormungand/1/] :remote[] :narrator[耶梦加得] :color[#fff] <p>我记得，我在那场竞赛中输掉了才对。</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>没错，我亲手干掉了你。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耶梦加得不作声色地在衔尾蛇的背上施加了一些重量。</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>啊呀，我怎么记得是我让了一大步呢？</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/7/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>咕呃……</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/7/] :remote[] :narrator[耶梦加得] :color[#fff] <p>这就是你让我重现的理由吗？</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/7/] :remote[] :narrator[耶梦加得] :color[#fff] <p>想要只依靠自己的力量干掉我？来证明自己可笑的价值？</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>你懂什么。</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/3/] :remote[] :narrator[耶梦加得] :color[#fff] <p>哈哈哈哈哈……</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/3/] :remote[] :narrator[耶梦加得] :color[#fff] <p>不愧是你，虽然不知道过了多久，但小蛇蛇还真是一点没变呢。</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>我已经变强了，只是出了点意外被收走了力量罢了。</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>不然你现在早就被轰成渣渣了。</p>
+
+:sprites[NPC-Jormungand/2/|Weaver/3/] :remote[] :narrator[耶梦加得] :color[#fff] <p>……</p>
+
+:sprites[NPC-Jormungand/2/|Weaver/3/] :remote[] :narrator[耶梦加得] :color[#fff] <p>你还是什么都不懂。</p>
+
+:sprites[NPC-Jormungand/2/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>哈啊？</p>
+
+:sprites[NPC-Jormungand/2/|Weaver/3/] :remote[] :narrator[耶梦加得] :color[#fff] <p>如果——</p>
+
+:sprites[NPC-Jormungand/2/] :remote[] :narrator[耶梦加得] :color[#fff] <p>如果，我现在就想取走你的命，你打算怎么办？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耶梦加得改变了姿势，她跪在衔尾蛇的背上，紧紧掐住了衔尾蛇的脖子。</p>
+
+:sprites[Weaver/7/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……</p>
+
+:sprites[NPC-Jormungand/2/] :remote[] :narrator[耶梦加得] :color[#fff] <p>你会哭着向我求饶，还是干脆来世再报仇？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>衔尾蛇的眼前渐渐发黑……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[猎手] :color[#fff] <p>战争不是下棋，你忽略了太多问题，衔尾蛇！你很快就会后悔的！</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[刽子手] :color[#fff] <p>所以说衔尾蛇那家伙，就是这么个为所欲为的家伙啊……</p>
+
+:sprites[/0/] :remote[] :narrator[建筑师] :color[#fff] <p>你呢，衔尾蛇？你喜欢你自己吗？</p>
+
+:sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>不择手段地活下去吧，毕竟这可是你最擅长的东西了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>记忆中的声音渐渐模糊起来……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>那就再送你一个保命武器吧，是格里芬小队从你的老巢带回来的。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[代理人] :color[#fff] <p>只能使用一次，请在关键必要的时刻使用。</p>
+
+:background[] :classes[!night] /images/background/2021white_rednet3d.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>衔尾蛇挣扎着掏出了揉成纸团的照片，用最后一口气对着耶梦加得大吼起来。</p>
+
+:classes[!fade-in] :sprites[Weaver/7/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>热——毒——坠——落——</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>哈啊？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>什么也没有发生。</p>
+
+:sprites[Weaver/7/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>代理人，你又骗我！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在衔尾蛇愤怒地扔开纸团的最后一秒，她看见了合照背后写下的程式。</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>你在发动什么大招吗？前摇时间有够长啊……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耶梦加得不耐烦地打了个哈欠，但没容她完整地瞌睡完，从衔尾蛇身上突如其来迸发的力量就将她弹开了。</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>哈哈哈哈哈！我就知道你不会这么容易被干掉的！</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>太棒了，小蛇蛇，你真是太棒了！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>衔尾蛇从地上站起来，曾经拥有过的力量在此刻全部涌回身体。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她重新拿起嵌在地上的斧头。</p>
+
+:classes[blank] :sprites[Weaver/6/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>来吧，耶梦加得。</p>
+
+:classes[blank] :sprites[Weaver/6/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>让我们决一胜负吧。</p>
+
+:background[] :classes[!night] /images/background/21jashin_park.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……公园的另一边。</p>
+
+:audio[] /audio/bgm/GF_Jyashinchan_Story_JSC.m4a
+
+:classes[!fade-in] :sprites[Jashinchan/8/position] :remote[] :narrator[邪神酱] :color[#fff] <p>小蛇蛇怎么还不回来……</p>
+
+:classes[!fade-in] :sprites[Jashinchan/8/position] :remote[] :narrator[邪神酱] :color[#fff] <p>我柏青哥都玩腻了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>小邪神挥挥手，遍地的钢珠和柏青哥机器瞬间消失。</p>
+
+:sprites[Jashinchan/8/position] :remote[] :narrator[邪神酱] :color[#fff] <p>扭蛋机也索然无味……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>小邪神将手里的槌子蛇隐藏款扔开，双眼空洞地望向远处。</p>
+
+:sprites[Jashinchan/8/position] :remote[] :narrator[邪神酱] :color[#fff] <p>小蛇蛇，该不会出什么事了吧？</p>
+
+:sprites[Jashinchan/8/position] :remote[] :narrator[邪神酱] :color[#fff] <p>要是有其他人在就好了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>想到其他人，心脏像被开了一个巨大的洞。</p>
+
+:se[] /audio/se/AVG_amb_thunderrain.m4a
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p>她们都走了……</p>
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p>都走了……只剩下我了……</p>
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p>好孤单啊……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>平息的胃痛又一次卷土重来……</p>
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p>我不想……一个人……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>小邪神痛苦地倒在地上蜷缩起来。</p>
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p>好痛苦……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>模糊的视线范围内，出现了一双黑色的鞋。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>小邪神，你怎么了？</p>
+
+:sprites[/0/] :remote[] :narrator[邪神酱] :color[#fff] <p>啊……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艰难地抬起头，小邪神看见了一个熟悉的人。</p>
+
+:sprites[Yurine/6/] :remote[] :narrator[？百合铃] :color[#fff] <p>怎么一脸惊讶地看着我？我的脸上有什么东西吗？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“百合铃”微笑着向小邪神伸出手……</p>
+
+:background[] :classes[!night] /images/background/2021white_rednet3d.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
+
+:classes[!fade-in] :sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>哼哼，结束了啊……</p>
+
+:sprites[Weaver/9/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>嗯，结束了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耶梦加得笑嘻嘻地看向腰上的创口。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>自己的数据正在以伤口为圆心，逐渐消散……</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>那你找到答案了吗？</p>
+
+:sprites[Weaver/9/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>见到你这张讨厌的脸的时候，我就知道了。</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>那答案是什么……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耶梦加得轻飘飘地倒向了衔尾蛇的肩膀。</p>
+
+:sprites[Weaver/9/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>不重要了。</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/9/] :remote[] :narrator[耶梦加得] :color[#fff] <p>什么？</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/9/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>不管是赢，还是输，都不重要。</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/9/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>重要的是，为了什么而去赢，为了什么而去输。</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/9/] :remote[] :narrator[耶梦加得] :color[#fff] <p>……</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/9/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>你上次输给我，是为了让我连着你的份好好活下去。</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/9/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>我这次赢了你，是为了让你知道，我没有让你失望。</p>
+
+:sprites[NPC-Jormungand/0/|Weaver/9/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>这样，我就再也不欠你了。</p>
+
+:sprites[NPC-Jormungand/1/|Weaver/9/] :remote[] :narrator[耶梦加得] :color[#fff] <p>……</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>哈哈哈哈哈……</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>好啊，小蛇蛇，这样就好……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耶梦加得的身体消散得几乎透明。</p>
+
+:sprites[Weaver/9/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>再见了，耶梦加得。</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>嗯，我走了。</p>
+
+:sprites[NPC-Jormungand/0/] :remote[] :narrator[耶梦加得] :color[#fff] <p>可别忘记我啊，小蛇蛇。</p>
+
+:sprites[Weaver/9/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>抵在肩膀的重量消失了。</p>
+
+:sprites[Weaver/9/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>好。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>耶梦加得离开了，就好像她从来没有来过。</p>
+
+:background[] :classes[!night] /images/background/sp2.2.4.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>衔尾蛇踉踉跄跄地回到了基地。</p>
+
+:classes[!fade-in] :sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……我回来了。</p>
+
+:sprites[BOSS-8/0/|Weaver/3/] :remote[] :narrator[代理人] :color[#fff] <p>你回来了，衔尾蛇。</p>
+
+:sprites[BOSS-8/0/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>我这次任务……也圆满完成了……</p>
+
+:sprites[BOSS-8/0/|Weaver/3/] :remote[] :narrator[代理人] :color[#fff] <p>嗯，我知道，你完成得很漂亮。</p>
+
+:sprites[BOSS-8/0/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>那你还愣着干什么……刚刚不是说……</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>要让猎手来给我按摩……</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[代理人] :color[#fff] <p>好的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>代理人面带微笑，拍了拍手。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>猎手走向衔尾蛇，将她从地上扶起，放到了椅子上。</p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[猎手] :color[#fff] <p>我的按摩力道还合适吗？</p>
+
+:sprites[BOSS-3/0/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>……捏得真烂。</p>
+
+:sprites[BOSS-3/0/|Weaver/3/] :remote[] :narrator[猎手] :color[#fff] <p>……</p>
+
+:sprites[BOSS-3/0/|Weaver/3/] :remote[] :narrator[猎手] :color[#fff] <p>这样呢？</p>
+
+:sprites[BOSS-3/0/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>勉强凑合吧。</p>
+
+:sprites[BOSS-8/0/|Weaver/3/] :remote[] :narrator[代理人] :color[#fff] <p>你还有什么吩咐吗？</p>
+
+:sprites[BOSS-8/0/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>刽子手呢？叫她出来跳印第安舞。</p>
+
+:sprites[BOSS-8/0/|Weaver/3/] :remote[] :narrator[代理人] :color[#fff] <p>她已经在准备了。</p>
+
+:sprites[BOSS-8/0/|Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>那在这之前……</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>先把给我的奖励发放了吧。</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[代理人] :color[#fff] <p>好啊。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>代理人微笑着坐在衔尾蛇的对面，然后将一张平整崭新的照片放在了两人之间的桌上。</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[代理人] :color[#fff] <p>这个，就是你的奖励。</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>你……</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>你不是……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>照片上的衔尾蛇在一片笑容中格格不入，满脸写着不耐烦。</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[代理人] :color[#fff] <p>欢迎回家，衔尾蛇。</p>
+
+:sprites[Weaver/3/] :remote[] :narrator[衔尾蛇] :color[#fff] <p>你……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>重创的衔尾蛇终于支撑不住，昏迷过去。</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[代理人] :color[#fff] <p>……</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[代理人] :color[#fff] <p>还愣着干什么？动手啊。</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[代理人] :color[#fff] <p>都破成这样了，每人拆几块带回去扔工厂吧。</p>
+
+:sprites[BOSS-3/0/] :remote[] :narrator[猎手] :color[#fff] <p>还敢嫌弃我按摩水平不行？</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[BOSS-3/0/] :remote[] :narrator[] :color[#fff] <p>猎手一巴掌打在了不省人事的衔尾蛇的后脑勺上。</p>
+
+:sprites[BOSS-2/0/] :remote[] :narrator[刽子手] :color[#fff] <p>酒都不给喝，还想看我跳印第安舞？</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:sprites[BOSS-2/0/] :remote[] :narrator[] :color[#fff] <p>刽子手一巴掌打在了不省人事的衔尾蛇的后脑勺上。</p>
+
+:sprites[BOSS-8/0/] :remote[] :narrator[代理人] :color[#fff] <p>差不多得了，赶快收工回去了。</p>
+
+:sprites[BOSS-2/0/] :remote[] :narrator[刽子手] :color[#fff] <p>都碎成这样了还死死抓着武器……</p>
+
+:sprites[BOSS-2/0/] :remote[] :narrator[刽子手] :color[#fff] <p>喂，代理人，她要是现在砍我怎么算？能算工伤吗？给放假吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>代理人饶有兴味地看着衔尾蛇手里紧握不放的斧头，然后朝着刽子手翻了个白眼。</p>
+
+:classes[blank] :sprites[BOSS-8/0/] :remote[] :narrator[代理人] :color[#fff] <p>算你倒霉。</p>
+
+:background[] :classes[!night] /images/background/21jashin_park.png
+
+:audio[] /audio/bgm/GF_Jyashinchan_Story_Jinbouchou.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……与此同时，公园的另一边。</p>
+
+:classes[!fade-in] :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>……你们真的不需要帮忙吗？</p>
+
+:sprites[BOSS-8/0/通讯框] :remote[BOSS-8/0] :narrator[代理人] :color[#fff] <p> <span style="color: #00CCFF">没必要，我们已经找到衔尾蛇的踪迹，正在准备回收。</span></p>
+
+:sprites[BOSS-8/0/通讯框] :remote[BOSS-8/0] :narrator[代理人] :color[#fff] <p><span style="color: #00CCFF">你们去找你们的目标吧。</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>代理人挂断了通讯。</p>
+
+:sprites[Yurine/0/] :remote[] :narrator[百合铃] :color[#fff] <p>我们都有只有自己才能解决的问题。</p>
+
+:sprites[Yurine/0/] :remote[] :narrator[百合铃] :color[#fff] <p>让她们去面对吧。</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>虽然我也很想去帮忙啦，但是铁血的内部问题确实不方便插手……</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>我相信她们没问题的！</p>
+
+:sprites[Minosu/0/] :remote[] :narrator[米诺斯] :color[#fff] <p>嗯，我们去找到小邪神。</p>
+
+:sprites[Medusa/0/] :remote[] :narrator[美杜莎] :color[#fff] <p>你们看那里！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>美杜莎指向了远方，一栋从未见过的建筑突兀地立于红色的魔力气息中间，却不被侵染分毫。</p>
+
+:sprites[Yurine/0/] :remote[] :narrator[百合铃] :color[#fff] <p>没有魔力气息的地方……</p>
+
+:sprites[Yurine/0/] :remote[] :narrator[百合铃] :color[#fff] <p>那里可能是这个结界的弱点，我去那边看看，你们帮我拖住魔物。</p>
+
+:sprites[Minosu/0/] :remote[] :narrator[米诺斯] :color[#fff] <p>百合铃，我跟你——</p>
+
+:sprites[Yurine/0/] :remote[] :narrator[百合铃] :color[#fff] <p>我没问题，你和美杜莎保护好格里芬的朋友。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几乎是眨眼间，百合铃就消失在了眼前。</p>
+
+:sprites[Medusa/0/] :remote[] :narrator[美杜莎] :color[#fff] <p>百合铃！</p>
+
+:classes[blank] :sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>我们都有只有自己才能解决的问题吗……</p>

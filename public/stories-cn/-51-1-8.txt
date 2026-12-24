@@ -1,0 +1,666 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Havel\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-havel/NPC-Havel.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-havel/NPC-Havel2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1BOSS\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AngeDamage\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-William\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-william/NPC-William_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Nyto\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/nyto/Nyto_black_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/nyto/Nyto_black.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/nytowhite/NytoWhite(1).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nemhran\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-nemhran/NPC-Nemhran_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-nemhran/NPC-Nemhran_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MrsGray\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(0).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(4).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/rpk16/pic_RPK16_eyes3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/rpk16/pic_RPK16_eyes4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/rpk16/pic_RPK16_eyes5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/rpk16/pic_RPK16_eyes2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/rpk16/pic_RPK16_eyes6.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/2022winter_williamroom.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_21Winter_FT_Heel.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/images/background/2022winter_family_1.png\", \"/images/background/2022winter_family_2.png\", \"/audio/bgm/GF_21summer_intro_DemonVariation.m4a\", \"/audio/bgm/GF_22W_BGM_1.m4a\", \"/images/background/2022winter_confinementroom.png\", \"/images/background/2021white_safehouse.png\", \"/audio/se/AVG_Walk.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/19winter_lab.png\", \"/audio/bgm/GF_22W_SFX_chant.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_Bullet_Hit_Body.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/2022winter_elevator.png\", \"/images/background/2022winter_family_3.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/images/background/2022winter_tower_nyto.png\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_safehouse.png
+
+:audio[] /audio/bgm/GF_21summer_intro_DemonVariation.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柏林 苏联军方安全屋</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯连接。</p>
+
+:sprites[NPC-Havel/0/通讯框] :remote[NPC-Havel/0] :narrator[哈维尔] :color[#fff] <p><span style="color: #00CCFF">希望你带来了好消息。</span></p>
+
+:sprites[M16A1BOSS/4/|NPC-Havel/0/] :remote[NPC-Havel/0] :narrator[M16A1] :color[#fff] <p>那恐怕你要失望了，我们最后还是跟丢了。</p>
+
+:sprites[M16A1BOSS/4/|NPC-Havel/0/] :remote[NPC-Havel/0] :narrator[M16A1] :color[#fff] <p>她比我们之前追踪的任何目标都要更难缠。</p>
+
+:sprites[M16A1BOSS/4/|NPC-Havel/0/] :remote[NPC-Havel/0] :narrator[哈维尔] :color[#fff] <p><span style="color: #00CCFF">嗯……我收到你的报告了。</span></p>
+
+:sprites[M16A1BOSS/4/|NPC-Havel/0/] :remote[NPC-Havel/0] :narrator[哈维尔] :color[#fff] <p><span style="color: #00CCFF">你们就在这一带丢失了她的行踪吗？</span></p>
+
+:sprites[M16A1BOSS/2/|NPC-Havel/0/] :remote[NPC-Havel/0] :narrator[M16A1] :color[#fff] <p>是的。</p>
+
+:sprites[M16A1BOSS/2/|NPC-Havel/0/] :remote[NPC-Havel/0] :narrator[哈维尔] :color[#fff] <p><span style="color: #00CCFF">我在等待你的后续回复。</span></p>
+
+:sprites[M16A1BOSS/5/|NPC-Havel/0/] :remote[NPC-Havel/0] :narrator[M16A1] :color[#fff] <p>呵。</p>
+
+:sprites[M16A1BOSS/5/|NPC-Havel/0/] :remote[NPC-Havel/0] :narrator[M16A1] :color[#fff] <p>这附近有一片被称为“死海”的区域。</p>
+
+:sprites[M16A1BOSS/5/|NPC-Havel/0/] :remote[NPC-Havel/0] :narrator[M16A1] :color[#fff] <p>在三战期间，那里被用作堆砌战争废料，现如今已经变成了连飞鸟都无法穿越的死亡之地。</p>
+
+:sprites[M16A1BOSS/5/|NPC-Havel/1/] :remote[NPC-Havel/1] :narrator[哈维尔] :color[#fff] <p><span style="color: #00CCFF">黑区？</span></p>
+
+:sprites[M16A1BOSS/4/|NPC-Havel/1/] :remote[NPC-Havel/1] :narrator[M16A1] :color[#fff] <p>毋庸置疑。</p>
+
+:sprites[M16A1BOSS/4/|NPC-Havel/1/] :remote[NPC-Havel/1] :narrator[M16A1] :color[#fff] <p>人类自不用说，连人形和机甲都无法在那里久留。</p>
+
+:sprites[M16A1BOSS/4/|NPC-Havel/1/] :remote[NPC-Havel/1] :narrator[哈维尔] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[M16A1BOSS/4/|NPC-Havel/1/] :remote[NPC-Havel/1] :narrator[哈维尔] :color[#fff] <p><span style="color: #00CCFF">倒是对应上了。</span></p>
+
+:sprites[M16A1BOSS/2/|NPC-Havel/1/] :remote[NPC-Havel/1] :narrator[M16A1] :color[#fff] <p>嗯？</p>
+
+:sprites[M16A1BOSS/2/|NPC-Havel/1/] :remote[NPC-Havel/1] :narrator[哈维尔] :color[#fff] <p><span style="color: #00CCFF">我们刚刚从这次的内部清洗里，得到了一个名字——“阿佛那斯”。</span></p>
+
+:sprites[M16A1BOSS/2/|NPC-Havel/1/] :remote[NPC-Havel/1] :narrator[哈维尔] :color[#fff] <p><span style="color: #00CCFF">不觉得很吻合吗？地狱的入口，与那片死海多么相称。</span></p>
+
+:sprites[M16A1BOSS/4/|NPC-Havel/1/] :remote[NPC-Havel/1] :narrator[M16A1] :color[#fff] <p>……原来如此。</p>
+
+:sprites[M16A1BOSS/4/|NPC-Havel/1/] :remote[NPC-Havel/1] :narrator[M16A1] :color[#fff] <p>那她在这里失踪就很值得深思了。</p>
+
+:sprites[NPC-Havel/0/] :remote[NPC-Havel/0] :narrator[哈维尔] :color[#fff] <p><span style="color: #00CCFF">期待你的好消息。</span></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯断开。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_3.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁微微蹙着眉头，被束缚的手脚，让喜欢咬指甲的人很不习惯。</p>
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>空。</p>
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>空。</p>
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>空。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>自远处开始，亮如白昼的灯光忽然一簇一簇地开始关闭。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仿佛有什么不可名状的东西正在靠近一般，那在空旷的房间内不断回响的灯光熄灭声，像是鼓点一样敲在人的心上。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……无聊的仪式感。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……但除了最初的那一下以外，安洁全然没有受到任何影响。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>确切地说，即便她受到影响，也没有什么意义就是了。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>呼……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>周围的声息也跟着完全消失。</p>
+
+:background[] :classes[!night] /images/background/2022winter_confinementroom.png
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>空。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一道强烈的光照在了安洁的身上，以至于她被遮掩的视野都透出微微的淡粉色。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她感觉到一个陌生的气息，就在她身前不远的位置，但她完全动弹不得，除了嘴巴以外，没有一处地方有自由活动的能力。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？？？] :color[#fff] <p>……</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>谁？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁试探性地开口，却并没有得到回应——而这更加坐实了安洁的猜测。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不过……虽然见面是预料之中，但她的确没有预想到，对方居然会真的就这样出现在她的面前。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？？？] :color[#fff] <p>初次见面，安洁莉娅。</p>
+
+:audio[] /audio/bgm/GF_22W_BGM_1.m4a
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>我就是你要找的人，你可以叫我“威廉”。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……这是独属于变声期之中的，少年的声音。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁的眉头不由地一皱。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他甚至没有考虑要做变声处理，是对自己太自信……还是，非常笃信她不可能走出这里？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>抑或是……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不，更值得诧异的是——这太年轻了，年轻到稚嫩的程度。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>威廉可不是你的真名。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>是不是又有什么关系？</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>不过是个称呼、代号，如果你乐意，你也可以自己挑个方式称呼我，我不介意。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>毕竟这不是重点……现在的重点是，我请你到这里来的理由，安洁莉娅。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>我希望我们有一次简单的交流。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……这是你所谓的“简单的交流”？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁用力地挣扎了一下，却连一点肢体的反馈都得不到。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>是的，这是确保我们能公平交流的必要措施。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>真他*公平……你就这么怕我捏碎你的脑壳？</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>你错了，安洁莉娅……我这么做不是为了保护我自己，而是为了保护你。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>你想杀我，这里人尽皆知。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>但我想问你，你的动机究竟是什么？是为了替你的亲友复仇？还是为了你浅薄的正义？</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你觉得我找你就只是为了报私仇？</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>有多少人死在你手里？如果这都算得上浅薄，那这世上就没什么是沉重的了。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>好的，好的，正义之士。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>可你有没有想过，我只是一个贩卖武器的人。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>就算我不造这些武器，人们也还是会自相残杀——哪怕用石头和棍棒。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你把自己说得相当无辜。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>但事实是，只要你还活着，这个世界就注定只会走向更坏的方向。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>真正的事实是，就算你成功了，威廉死了，帕拉蒂斯解散了……又能改变什么？</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>导致这个世界变得如此糟糕的元凶，真的是我吗？</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>这就是你特意邀请我来聆听的辩白？稍微有点低级了吧？</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>很好……当你开始用这种话回应我时，就代表我们可以开始正式讨论了。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>因为你已经找不到什么能反驳我的理由了，不是吗？</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>你其实也很清楚，对不对？安洁莉娅。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>你很清楚，这个世界的病因根本不在我。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>而在于这个世界……这个世界的权力结构，那些现如今控制着世界走向的人。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>他们，才是毒害的根源。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>你想到了谁，对吧？</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>毕竟例子可太多了。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>那些人，那些政客，他们掌握着世界，却全都只想着确保自己的利益。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>你这么有雄心壮志，却满脑子都只惦记着我这个科学家，对他们反倒视而不见。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>这样，真的谈得上“正义”吗？</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你在跟那些政客眉来眼去、为他们递刀子的时候，怎么不见你这么义愤填膺？</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>这就是我们不同的地方，安洁莉娅。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>我们的出发点其实是一致的，只不过你用的是枪，我用的是研究。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>在这个过程里，我们都杀了不少人……对，我承认，这是不正确的。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>但这种不正确恰恰是证明这世界需要改变的证据。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>我在创造，创造足以改变世界格局的力量。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>这跟用几把枪杀几个无关紧要的小喽啰可不是一个等级。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>只有拥有这种力量，我们才能有资本去执行正确的事。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>等到那个时候，想想，安洁莉娅。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>谁才有资格运用这种力量？</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>肯定不是你。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>但能制造这种力量的人，除了我以外还有谁？</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>……我可以让这种力量诞生，然后，让应该拥有它的人来掌握它。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>你觉得呢？安洁？</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>你想拥有这份力量吗？</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这并不是场邀约，而是一场筛选，用于找出那些贪婪得足以入围角逐场的人选。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>哈，绝对的力量吗？</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>没错，绝对的力量……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_nyto.png
+
+:audio[] /audio/bgm/GF_22W_SFX_chant.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿佛那斯</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当第一缕阳光照进阿佛那斯的时候，仪式正式开始。</p>
+
+:sprites[Nyto/2/position] :remote[] :narrator[黑涅托] :color[#fff] <p>两个太阳，分别照明两条路径。</p>
+
+:sprites[NytoWhite/1/position|Nyto/2/position] :remote[] :narrator[白涅托] :color[#fff] <p>尘世的路径，和慈父的路径。</p>
+
+:sprites[NytoWhite/1/position,同时点亮|Nyto/2/position] :remote[] :narrator[黑/白涅托] :color[#fff] <p>圣殿变成了魔窟，天秤也变为盛满罪恶鲜血的祭台。</p>
+
+:sprites[NytoWhite/1/position,同时点亮|Nyto/2/position] :remote[] :narrator[黑/白涅托] :color[#fff] <p>复仇女神用宝剑划开自己的胸口，击打着自己的心脏然后尖声喊叫。</p>
+
+:sprites[NPC-Nemhran/3/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>我走过我们人生的一半旅程。</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>被引导着从天堂走向地狱。</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>你出世的时候我还没有去世。</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>你所受到的痛苦，已经从我的记忆中消除。</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>我们会在一起，既不是天堂也不是地狱，既不是被诅咒也不是被拯救，我没有死，我也没有活着。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[黑涅托] :color[#fff] <p>尼梅兰姐姐，父亲大人正在找您。</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>明白了。</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>奥尔加——</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>等我出来后，把这份文件交给我。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>是。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_elevator.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着一声轻响，尼梅兰慢悠悠地走出了电梯。</p>
+
+:se[] /audio/se/AVG_Walk.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她低垂着头，径直走向了面前的房间，带着恭敬的神情，她在推门而入的同时便轻快地开口。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_williamroom.png
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[fade-in !blank] :sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……恭喜，父亲大人。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[!fade-in] :sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>一切全在您的计划之中。</p>
+
+:classes[!fade-in] :sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>现在，全世界都将听见您的声音。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在良久的沉默之后，阴影中的那个人才给出了他的回应。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>……老家伙们终于发现了吗？</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>是的，他们现在已经无法忽视您的力量。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>……他们像鬣狗一样生存，却自诩为上等人。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>为了无聊的权力，用尽所有的智慧。而对世界的未来，毫无洞察。</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>您亦将拥有权力。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>不，尼梅兰，我只需要有力量。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>在力量和权术之间，他们最后只会屈服于力量。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>手握着领先于世界所有人的力量的时候，随便说句话全世界都会倾听。</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>您的力量，已经成为影响整个世界的关键。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>只要拥有力量，就会有人拉扯，有人争夺，有人权衡。</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>那么接下来的新世界，无论是摧毁还是新生，都在您一念之间。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>……哈哈，我很期待看到他的表情。</p>
+
+:sprites[NPC-Nemhran/3/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰闭上了眼睛。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的报告在这一刻便已经结束了，但是她还不能离开。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她略微顿了一顿，缓缓抬起脸来，将面具摘了下来。</p>
+
+:sprites[NPC-William/0/position] :remote[] :narrator[？威廉] :color[#fff] <p>……过来。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仿佛开启了什么开关一样，甚至连那阴影中的声音，这一刻也变得温和了许多。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_family_1.png
+
+:audio[] /audio/bgm/GF_22W_SFX_chant.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她平静地坐下，面前的餐桌上，精致的银盘里，摆放着高级的餐肴。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>每一样她都非常陌生，每一样，她都是第一次见，但她知道，这应该是她最喜欢的口味。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>该做餐前祷告了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_family_2.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[？威廉] :color[#fff] <p>……由我进入愁苦之城，</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[？威廉] :color[#fff] <p>……由我进入极乐之塔,</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[？威廉] :color[#fff] <p>……由我进入万劫不复的人群之中。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>……露西。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的目光里带着些微的慈爱。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在视线所及的地方，一个立体的虚影伫立在房间的一角。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_family_3.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[？威廉] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>……正义推动了崇高的造物主，</p>
+
+:sprites[/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>它以神圣的力量、最高的智慧、发自本原的爱，</p>
+
+:sprites[/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>在此间创造了我们。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在尼梅兰的起头下，他们不约而同地一并阖上了眼，双手交握，面对着彼此做着祈祷的动作。</p>
+
+:sprites[/0/] :remote[] :narrator[？威廉] :color[#fff] <p>在我以前未有造物，</p>
+
+:sprites[/0/] :remote[] :narrator[？威廉] :color[#fff] <p>而我也将永世长存。</p>
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安静的餐厅内，唯有祷告的声音在不断地回响。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就如同所有家庭一样，他们齐聚在餐桌前，吟诵着赞颂的诗文。</p>
+
+:sprites[/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>……我们会在一起，既不是天堂也不是地狱，既不是被诅咒也不是被拯救，我没有死，我也没有活着。</p>
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……爱引导我们同生。</p>
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>爱引导我们同死。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>有些不清晰的声音从那虚影的方向传出，随着祷告的结束，尼梅兰睁开了眼，正看到面前人温和的目光。</p>
+
+:sprites[/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>……你就要赢了。</p>
+
+:sprites[/0/] :remote[] :narrator[？威廉] :color[#fff] <p>我当然会赢……母亲。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那个身影熟稔地拿起刀叉，掩饰不住愉悦的心情，在祷告刚刚结束的时候，便急不可耐地切割起牛肉，银制的刀子不时发出碰撞到盘子的声响。</p>
+
+:sprites[/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>你将会改变这个世界。</p>
+
+:sprites[/0/] :remote[] :narrator[？威廉] :color[#fff] <p>只有我，只有我才有办法拯救你们。</p>
+
+:sprites[/0/] :remote[] :narrator[？威廉] :color[#fff] <p>你，还有你……姐姐。</p>
+
+:sprites[/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>是的……露西，她也是这么认为的。</p>
+
+:sprites[/0/] :remote[] :narrator[露尼西亚] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[？威廉] :color[#fff] <p>再等一会……姐姐。</p>
+
+:sprites[/0/] :remote[] :narrator[？威廉] :color[#fff] <p>就一会……我会让那群疯子付出代价。</p>
+
+:sprites[/0/] :remote[] :narrator[尼梅兰] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰静静地守望着眼前的奇景。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这就是她最特别的职责，更是使命。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_elevator.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:classes[!fade-in] :sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>……尼梅兰姐姐。</p>
+
+:se[] /audio/se/AVG_Walk.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着电梯门的打开，尼梅兰慢悠悠地自里面踱步而出。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的面具被手指勾着拿在手里，脸上一副恍惚的样子。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听到奥尔加的呼声，她机械地偏过头，有些尖锐的视线直接锁定到了她的身上。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>你叫什么名字？</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>嗯？</p>
+
+:sprites[NytoWhite/0/position|NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>我问，你叫什么名字。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>是您亲自赐名的……奥尔加。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>奥尔加……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰若有所思地点了点头。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>是我让你守在这的？</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>是的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰点了点头，朝她走地近了些。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>那你应该有东西要给我。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>……是的。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尽管对尼梅兰的异样感到些许困惑，但奥尔加仍是恭敬地递出了手中的文件。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尼梅兰无言地接过文件，一言不发地翻阅起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>信息同步……</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>同步中……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>同步完成……</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>嗯……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>半晌，尼梅兰才点了点头，关闭了手中的文件。</p>
+
+:sprites[NytoWhite/0/position] :remote[] :narrator[奥尔加] :color[#fff] <p>尼梅兰姐姐……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……奥尔加。</p>
+
+:se[] /audio/se/AVG_Bullet_Hit_Body.m4a
+
+:sprites[NytoWhite/0/position,shake] :remote[] :narrator[奥尔加] :color[#fff] <p>啊……！？</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>辛苦你了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奥尔加瞪大了瞳孔，尼梅兰冷漠的脸成为了她眼中最后的风景。</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的尸体重重地倒在了地板上，直到最后，她也不明白自己做错了什么。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……这也是理所当然的，因为她什么都没有做错。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……该工作了。</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随手将已经销毁的文件丢在了奥尔加的尸体上，尼梅兰抬起头，直直地朝着出口走去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>脸上恍惚的神情一扫而空。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的记忆又回来了，截止到与父亲大人见面为止。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就像以前无数次一样。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>Loading……</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>■档案■ NUSSR/DDR解压中……</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>■档案■AS导入中……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:audio[] /audio/bgm/GF_22W_BGM_1.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>帕拉蒂斯 临时基地内</p>
+
+:se[] /audio/se/AVG_21Winter_FT_Heel.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>身材高挑的涅托缓步走到了人形的面前，看着似乎正在休眠的对方，缓缓开口。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[格雷] :color[#fff] <p>你好呀，潘多拉。</p>
+
+:sprites[RPK16/3/] :remote[] :narrator[RPK16] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在灰夫人的声音响起的下一秒，RPK16便睁开了眼睛。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>你好呀，灰夫人。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>真是稀客呢，没想到你还记得我。</p>
+
+:sprites[NPC-MrsGray/0/|RPK16/4/] :remote[] :narrator[格雷] :color[#fff] <p>我没空跟你说废话。</p>
+
+:sprites[NPC-MrsGray/0/|RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>也不难理解原因呢。</p>
+
+:sprites[NPC-MrsGray/0/|RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>那么，有什么新工作要交给我吗？</p>
+
+:sprites[NPC-MrsGray/4/|RPK16/4/] :remote[] :narrator[格雷] :color[#fff] <p>你可以庆幸了，我们准备兑现我们的承诺。</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>喔？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK眯着眼，微微笑了笑。</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[格雷] :color[#fff] <p>我们准备暂时放弃柏林。</p>
+
+:sprites[NPC-MrsGray/0/] :remote[] :narrator[格雷] :color[#fff] <p>现在，会有人安排你前往我们的基地。</p>
+
+:sprites[NPC-MrsGray/0/|RPK16/2/] :remote[] :narrator[RPK16] :color[#fff] <p>你们的基地……</p>
+
+:sprites[NPC-MrsGray/4/|RPK16/2/] :remote[] :narrator[格雷] :color[#fff] <p>没错，真正的基地。</p>
+
+:sprites[NPC-MrsGray/4/|RPK16/2/] :remote[] :narrator[格雷] :color[#fff] <p>从现在开始，你正式成为我们的一员了，潘多拉。</p>
+
+:sprites[NPC-MrsGray/4/|RPK16/2/] :remote[] :narrator[格雷] :color[#fff] <p>高兴吧。</p>
+
+:sprites[RPK16/6/] :remote[] :narrator[RPK16] :color[#fff] <p>当然，我等这一天已经等了太久了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轻轻眨了眨眼，RPK16迅速地站了起来。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

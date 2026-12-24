@@ -1,0 +1,920 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR18\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ar18/AR18_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ar18/AR18_N_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ar18/AR18_N_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ar18/AR18_N_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Erma\", \"sprites\": [{\"name\": \"14\", \"url\": \"/images/erma/pic_Erma_NPC_15.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"17\", \"url\": \"/images/erma/pic_Erma_NPC_18.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/erma/pic_Erma_NPC_14.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"15\", \"url\": \"/images/erma/pic_Erma_NPC_16.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"19\", \"url\": \"/images/erma/pic_Erma_NPC_20.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"20\", \"url\": \"/images/erma/pic_Erma_NPC_21.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"18\", \"url\": \"/images/erma/pic_Erma_NPC_19.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"23\", \"url\": \"/images/erma/pic_Erma_NPC_24.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Griffin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-griffin/NPC-Griffin(0).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-griffin/NPC-Griffin(1).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ump9mod/pic_UMP9Mod_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ump9mod/pic_UMP9Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ump9mod/pic_UMP9Mod_happy.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/ump9mod/pic_UMP9Mod_sad.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP40\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/ump40/pic_UMP40_smile.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ump40/pic_UMP40_lol.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ump40/pic_UMP40_sad.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G11Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/g11mod/pic_G11Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ar15mod/AR15Mod_无奈.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/ro635mod/pic_RO635Mod_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ro635mod/pic_RO635Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ro635mod/pic_RO635Mod_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ro635mod/pic_RO635Mod_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/ro635mod/pic_RO635Mod_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow_laugh.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_22W_BGM_2.m4a\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/GF_2022_Summer_AVG_2.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/单挑.png\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/bgm/BGM_23S_Expedition_Story.m4a\", \"/images/background/202404_elmo_blackzone.png\", \"/images/background/工厂背景avg.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_20Winter_Burnfire_Loop.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/17xh-networld.png\", \"/audio/se/AVG_va_addingredient.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2023slow_towerfall_a.png\", \"/audio/se/AVG_20Winter_Doorbell.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/bgm/GF_21summer_avg_Reunion.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“死海”，阿佛那斯。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023slow_towerfall_a.png
+
+:audio[] /audio/bgm/BGM_23S_Expedition_Story.m4a
+
+:se[] /audio/se/AVG_20Winter_Burnfire_Loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>沉闷的爆炸声还在继续，不时混杂着尖锐哀怨的爆鸣。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巨大的双子塔被烈焰撕扯着，碎裂一地焦黑的残骸和仍然燃烧着的皮肉，此情景倒是完全可以称得上是“地狱之门”。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_elmo_blackzone.png
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Doorbell.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">“艾莫号全体注意，全车自检模式启动，自检将于0425完成。”</span></p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着车内广播话音刚落，AR18走进了艾莫号的指挥室。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>AR18现在向您进行战况汇报——</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>目标为“摧毁阿佛那斯”的穆罗梅茨行动已经结束。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>西塔已完全毁损，东塔损伤面积超过65%。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>已确认动力系统停止工作，整座建筑预计将在一小时后坠毁。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>所有派遣单位均已返航，艾莫号已启动全车自检模式。</p>
+
+:sprites[AR18/2/同时置暗,position] :remote[] :narrator[指挥官] :color[#fff] <p>撤退进度。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>蒲公英已经在5分钟前回到艾莫号，正在进行全身消毒和伤势处理。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>Fe56、曙光和雨伞都进入了安全区，预计还有15分钟抵达艾莫号。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>SSE现场敏感信息正在接收中，包含了阿佛那斯的全部实验数据和研究进度等……</p>
+
+:sprites[AR18/2/同时置暗,position] :remote[] :narrator[指挥官] :color[#fff] <p>好，等撤退完成立刻调配所有艾莫号的资源进行人形修理。</p>
+
+:sprites[AR18/2/同时置暗,position] :remote[] :narrator[指挥官] :color[#fff] <p>注意保护回收人形心智的数据。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>收到。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>目标为“营救特工安洁”的埃涅阿斯行动确认失败。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>“铁腕”完成回收。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……知道了。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>由安全局负责的克琳希德行动也将进入收尾阶段，对方依旧保持空中盘旋。</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>后续清理工作就交给他们了。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>特殊目标代号“威廉”已捕获，正关押在1021号房间。</p>
+
+:sprites[AR18/2/同时置暗,position] :remote[] :narrator[指挥官] :color[#fff] <p>知道了。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>以上，就是“远征”计划全部内容。</p>
+
+:sprites[AR18/2/同时置暗,position] :remote[] :narrator[指挥官] :color[#fff] <p>嗯，确认伤员和信息回收完毕，就启动返程。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>收到。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>艾尔玛，盘点通讯记录和信息状态，准备重新接入格里芬网络。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[Erma/14/] :remote[] :narrator[艾尔玛] :color[#fff] <p>好，参加行动的大家再次睁眼发现自己已经在艾莫号上，应该挺开心的。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>艾尔玛，蒲公英小队的清洗和简单修整已经完成，你去接应下。</p>
+
+:sprites[Erma/14/] :remote[] :narrator[艾尔玛] :color[#fff] <p>知道了。</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛踩着轻盈的脚步离开，将满室嘈杂的键盘声和通讯提示音甩在身后。</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR18] :color[#fff] <p>抱歉，指挥官，我需要再次向您确认。艾莫号开启自动驾驶后，目标仍为之前计划的坐标，“死海”边缘是吗？</p>
+
+:sprites[AR18/5/同时置暗,position] :remote[] :narrator[指挥官] :color[#fff] <p>是。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>了解，全车自检模式将于20分钟之后完成，确认无误之后将开启自动驾驶……</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“滴滴滴”——通讯声突然响起。</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR18] :color[#fff] <p>指挥官，是爵士的通讯。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>好不容易松懈下来的指挥官只能再度端坐，一口喝掉杯中新倒上的咖啡。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>建立通讯。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">首先，我必须恭喜你。</span></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">你这次私自行动补上了官方的许可，并且完成得非常漂亮。</span></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">“死海”已经不再是禁区，你甚至带回了关键的目标。</span></p>
+
+:sprites[NPC-Griffin/0/同时置暗,通讯框] :remote[NPC-Griffin/0] :narrator[指挥官] :color[#fff] <p>……但我们失去了更多。</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">记得吗，我要求过你停止。</span></p>
+
+:sprites[NPC-Griffin/0/同时置暗,通讯框] :remote[NPC-Griffin/0] :narrator[指挥官] :color[#fff] <p>不，在那之前你已经决定要牺牲安洁。</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">死亡并不是终点，何况我们每个人的生命也并不只属于自己。</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">漫长的旅途上总有人会先行一步，也总会有人中途加入。</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">理智一点，为你自己，也为克鲁格和基地剩下的人员考虑一下。</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[指挥官] :color[#fff] <p>没猜错的话，你是要我把“他”交给你？</p>
+
+:sprites[NPC-Griffin/1/] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">斯塔西的人此刻正守在“死海”外围。</span></p>
+
+:sprites[NPC-Griffin/1/] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">不论是交给谁，都不会由你亲自处置。</span></p>
+
+:sprites[NPC-Griffin/1/] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">我以为这些事，克鲁格应该跟你讲得很清楚。</span></p>
+
+:sprites[NPC-Griffin/1/] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">你已经做完了你该做的，剩下的，理应交到能够结束这场闹剧的人手里。</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[指挥官] :color[#fff] <p>你打算如何处置“他”？</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">……我不是在请求你，指挥官。</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[指挥官] :color[#fff] <p>嗯，我知道。</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">……你并不是没有弱点的人。</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[指挥官] :color[#fff] <p>嗯，我知道。</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">又一次准备一意孤行？</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[指挥官] :color[#fff] <p>……我只是想要一个交代。</p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[指挥官] :color[#fff] <p>我想给枪口上的血迹一些必要的慰藉。</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">不是每件事情都会有结局，或者答案。</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">等你活到我这个年纪，你就会明白，人只能做好自己能做到的部分。</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">做不到的事情，就不应该把责任归咎在自己身上。</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[指挥官] :color[#fff] <p>但如果是我将“他”亲自交给你。</p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[指挥官] :color[#fff] <p>那我就有责任。</p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[指挥官] :color[#fff] <p>如果你的计划，并不包含真正的“清除帕拉蒂斯”的话。</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">阿佛那斯在你眼前彻底倒下，你竟然仍旧认为它没有被彻底清除。</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[指挥官] :color[#fff] <p>你明明知道我在说什么！</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">不要意气用事，年轻人。</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[指挥官] :color[#fff] <p>我曾经无比尊敬您，就像尊敬克鲁格先生那样。</p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[NPC-Griffin/1/通讯框] :remote[NPC-Griffin/1] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">我知道了。</span></p>
+
+:sprites[NPC-Griffin/1/同时置暗,通讯框] :remote[NPC-Griffin/1] :narrator[指挥官] :color[#fff] <p>看来您内心已经有结论了。</p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">我们很快会见面的，指挥官。</span></p>
+
+:sprites[NPC-Griffin/0/通讯框] :remote[NPC-Griffin/0] :narrator[爵士] :color[#fff] <p><span style="color: #00CCFF">连同“威廉”一起。</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯在一片沉默里被挂断。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>谁也不想说话，但总有人不允许保持这份安静。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>指挥官，2号线路上是安全局的通讯。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你先处理，我现在需要安静一下。</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR18] :color[#fff] <p>……恐怕这不是我能处理的事情。</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR18] :color[#fff] <p>您应该坚强一些。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">去他的坚强！</span></p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">我说了我现在需要安静！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>久违的，濒临崩溃之人暴露了自己的内心。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>给我五分钟，不，给我一分钟也行！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>让我一个人静一静！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>求你了……</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官颓丧地陷进了椅子里。</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>见状AR18不再说话，默默地离开了指挥室。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……艾莫号，修理车间。</p>
+
+:classes[!fade-in] :sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>咦，你不是在指挥室吗？怎么到这来了。</p>
+
+:se[] /audio/se/AVG_20Winter_Doorbell.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">“自检模式进度25%，预计还有15分钟完成。”</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>车内广播抢先回答了艾尔玛的问题。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR18] :color[#fff] <p>嗯，车内自检情况良好，我来看下这边进度，修理情况怎么样？</p>
+
+:sprites[AR18/3/position|Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>唔……目前蒲公英和Fe56的基础检修已经完成。</p>
+
+:sprites[AR18/3/position|Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>UMP9目前没有合适替换的素体，不过心智核心已经确认没有损伤，正在等待迁移。</p>
+
+:sprites[AR18/3/position|Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>曙光和独角兽还在修理队列中，RO要求把自己排在最后。</p>
+
+:sprites[AR18/5/position|Erma/13/] :remote[] :narrator[AR18] :color[#fff] <p>艾莉安娜？</p>
+
+:sprites[AR18/5/position|Erma/15/] :remote[] :narrator[艾尔玛] :color[#fff] <p>她的心智融毁，找不回任何数据……</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>我知道了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>注意到UMP45独自坐在角落，对着UMP9的心智核心发呆，AR18安静地接近，试图判断对方的心智状态。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>……我没事，心智很稳定。</p>
+
+:sprites[AR18/5/position|UMP45Mod/0/] :remote[] :narrator[AR18] :color[#fff] <p>你在和9对话？</p>
+
+:sprites[AR18/5/position|UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>嗯，她说等待迁移到新素体的时候很无聊。</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR18] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR18轻轻捻起链接着UMP45和UMP9心智核心的数据线。</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR18] :color[#fff] <p>你们对话需要使用外置数据线链接？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>不只是我。</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR18] :color[#fff] <p>还有谁？</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45狡黠地笑了笑，没有解答问题，直接邀请AR18加入她们的聊天室。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>诶，AR18，你怎么来了！</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>AR18说她很担心你，你们好好聊聊。</p>
+
+:sprites[UMP9Mod/0/] :remote[] :narrator[UMP9] :color[#fff] <p>真的吗！有点感动……</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR18无视了本该配合的戏份，锐利的眼神锁住了坐在一边带着恬淡微笑的少女。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>你是？</p>
+
+:sprites[UMP40/3/] :remote[] :narrator[UMP40] :color[#fff] <p>你好，我是UMP40。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>她是我之前搭档的模拟人格，你可以叫她40，当然真正的40已经消失了。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR18] :color[#fff] <p>……你好。</p>
+
+:sprites[UMP9Mod/3/] :remote[] :narrator[UMP9] :color[#fff] <p>喂喂，不要僵在这里了，我们来聊天吧~</p>
+
+:sprites[UMP40/4/] :remote[] :narrator[UMP40] :color[#fff] <p>好啊，我们刚刚聊到哪里了？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>聊到在海边执行任务的时候如何保养素体了。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>那么，你们好好聊，我先出去一下。</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>喂，别走啊，45姐！</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45的身影倏忽一闪就消失在了她搭建的聊天室。</p>
+
+:sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>哼，45姐真狡猾，为了不陪我聊天，到处骗人进来陪我聊天。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR18] :color[#fff] <p>……所以你们也是姐妹。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR18顿悟到了UMP45突如其来的热情的原因。</p>
+
+:sprites[UMP40/4/] :remote[] :narrator[UMP40] :color[#fff] <p>哈哈，45不是不想陪你聊天。</p>
+
+:sprites[UMP40/4/] :remote[] :narrator[UMP40] :color[#fff] <p>她只是现在不知道该怎么面对你。</p>
+
+:sprites[UMP40/4/|UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>为什么啊？</p>
+
+:sprites[UMP40/2/|UMP9Mod/4/] :remote[] :narrator[UMP40] :color[#fff] <p>毕竟因为她的决策，让你在她的面前牺牲了。</p>
+
+:sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>我们战术人形牺牲是常有的事嘛，而且我的心智也没什么事……</p>
+
+:sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>她完全没必要自责嘛，你说是不是呢，AR18？</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>……嗯。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR18开始探索聊天室的出口。</p>
+
+:sprites[UMP40/2/] :remote[] :narrator[UMP40] :color[#fff] <p>你牺牲之后，45花了相当长的时间才振作起来。</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>是吗……那我下线的时候，45都做了什么？</p>
+
+:sprites[UMP40/2/] :remote[] :narrator[UMP40] :color[#fff] <p>先是陷入疯狂状态，把剩下的敌人全部干掉了。</p>
+
+:sprites[UMP40/2/] :remote[] :narrator[UMP40] :color[#fff] <p>然后，对着你的残骸发了几分钟呆。</p>
+
+:sprites[UMP9Mod/6/] :remote[] :narrator[UMP9] :color[#fff] <p>45姐……</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>……</p>
+
+:sprites[UMP40/2/] :remote[] :narrator[UMP40] :color[#fff] <p>然后，她把你的心智核心取出来做好保护措施。</p>
+
+:sprites[UMP9Mod/4/] :remote[] :narrator[UMP9] :color[#fff] <p>她有捧着我的心智核心说些什么吗？</p>
+
+:sprites[UMP40/4/] :remote[] :narrator[UMP40] :color[#fff] <p>嗯，她说——</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>不会有人趁着我不在，说我的坏话吧？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>闪现在UMP40的身后，UMP45看似是亲昵地搂住她，实则直逼命门。</p>
+
+:sprites[UMP40/4/] :remote[] :narrator[UMP40] :color[#fff] <p>怎么会呢。</p>
+
+:sprites[UMP9Mod/3/] :remote[] :narrator[UMP9] :color[#fff] <p>45姐，你回来啦！</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>嗯，还给你的茶话会带了两位新客人。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>原来你们在这里偷懒。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[G11Mod/0/] :remote[] :narrator[G11] :color[#fff] <p>唔……45给我整个床吧……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR18抓住了这不容错过的机会。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR18] :color[#fff] <p>聊天非我所长……我还有别的事情。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>好吧好吧，真是麻烦你了。</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45为AR18打开了离开聊天室的门。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP40从闹作一团的几人中脱身，来到AR18的身边送别。</p>
+
+:sprites[UMP40/4/] :remote[] :narrator[UMP40] :color[#fff] <p>再见，AR18，希望还有机会见面。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR18] :color[#fff] <p>嗯。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR18] :color[#fff] <p>……再见。</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR18舒了口气，准备离开404小队的区域。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>40她很少有机会见到外面的人形。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR18] :color[#fff] <p>看起来是这样。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>她的事，你会帮我保密的，对吧。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>嗯。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/单挑.png
+
+:audio[] /audio/bgm/GF_22W_BGM_2.m4a
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR18拉开修理室的门，堵在走廊上的是一张理直气壮的脸。</p>
+
+:classes[!fade-in] :sprites[Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>你不对劲。</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[AR18] :color[#fff] <p>……没有的事。</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>就是有，你看看，你的脸色快比黑区还黑了。</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[AR18] :color[#fff] <p>别胡扯。</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……虽然你没有表情，但我还是看得出来你不高兴。</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>穆罗梅茨行动不是成功了吗？阿佛那斯都掉下来了，你为什么还不高兴？</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[AR18] :color[#fff] <p>……恐怕，真正的战争还没开始。</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>啊？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着艾尔玛那张充满疑惑的脸，AR18意识到同样是姐妹，和她聊这些还是有点太过了。</p>
+
+:sprites[AR18/3/position] :remote[] :narrator[AR18] :color[#fff] <p>没事，我只是有感而发。</p>
+
+:sprites[AR18/3/position|Erma/15/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……感觉。</p>
+
+:sprites[AR18/3/position|Erma/15/] :remote[] :narrator[艾尔玛] :color[#fff] <p>会不会是因为人没有救到，所以大家都不高兴？</p>
+
+:sprites[AR18/5/position|Erma/15/] :remote[] :narrator[AR18] :color[#fff] <p>嗯？</p>
+
+:sprites[AR18/5/position|Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>你没发现吗？里面从修理仓出来的人形都是在强颜欢笑做给大家看而已。</p>
+
+:sprites[AR18/5/position|Erma/13/] :remote[] :narrator[AR18] :color[#fff] <p>……我以为你什么都不懂。</p>
+
+:sprites[AR18/5/position|Erma/13/] :remote[] :narrator[AR18] :color[#fff] <p>……原来不懂的人是我。</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>啊？</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>……指挥官那样的一个人，经历过如此多的战役和牺牲。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>我以为指挥官的内心早就变得坚硬冷漠。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>但是我错了。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>好像只有我才是那个冷漠的人。</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……因为你是“教官”吧。</p>
+
+:sprites[AR18/5/position|Erma/19/] :remote[] :narrator[AR18] :color[#fff] <p>……</p>
+
+:sprites[AR18/5/position|Erma/20/] :remote[] :narrator[艾尔玛] :color[#fff] <p>比起成为“AR18”，你更习惯成为“教官”哦。</p>
+
+:sprites[AR18/5/position|Erma/20/] :remote[] :narrator[艾尔玛] :color[#fff] <p>你总是觉得不管发生什么事情，自己都有必要保持理性和冷静。</p>
+
+:sprites[AR18/5/position|Erma/20/] :remote[] :narrator[AR18] :color[#fff] <p>是吗？</p>
+
+:sprites[AR18/5/position|Erma/20/] :remote[] :narrator[AR18] :color[#fff] <p>……只有玛姬保留着“未来号”上的记忆。</p>
+
+:sprites[AR18/5/position|Erma/20/] :remote[] :narrator[AR18] :color[#fff] <p>虽然她说的我并不完全相信。</p>
+
+:sprites[AR18/5/position|Erma/20/] :remote[] :narrator[AR18] :color[#fff] <p>但现在，有一点我居然开始认同。</p>
+
+:sprites[AR18/5/position|Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>嗯？</p>
+
+:sprites[AR18/5/position|Erma/19/] :remote[] :narrator[AR18] :color[#fff] <p>没什么，所以你是怎么看出来我的情绪的？</p>
+
+:sprites[AR18/5/position|Erma/19/] :remote[] :narrator[AR18] :color[#fff] <p>有时候我自己都不明白。</p>
+
+:sprites[Erma/18/] :remote[] :narrator[艾尔玛] :color[#fff] <p>这个嘛……</p>
+
+:sprites[Erma/18/] :remote[] :narrator[艾尔玛] :color[#fff] <p>咳咳，因为我有指挥室里的监控。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>……</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>拜托，我可是信号支援组组长！看一下不是很正常吗？</p>
+
+:sprites[AR18/2/position|Erma/19/] :remote[] :narrator[AR18] :color[#fff] <p>我收回刚才的话。</p>
+
+:sprites[AR18/2/position|Erma/23/] :remote[] :narrator[艾尔玛] :color[#fff] <p>哪一句？</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>认可玛姬的那句。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_elmo_blackzone.png
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥室的门悄悄地被推开了一条缝，没看到人，倒看见了一只托着蛋糕的手。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>吃块甜点能让心情变好哦！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……艾尔玛，进来吧。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛露出了脑袋。</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>指挥官还在生气吗？</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>没有，我没有生任何人的气。</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你要是见到AR18，替我向她说一声对不起。</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>请她回来吧。</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>啊——指挥官只要打个通讯，教官就会立刻回来啦！</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……嗯我知道。</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>但我还没想好怎么直接跟她道歉，所以麻烦你了。</p>
+
+:sprites[Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛点点头，却没有立刻离开。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>还有什么事？</p>
+
+:sprites[Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>我有一个问题，我知道人类死去的时候会举办葬礼。</p>
+
+:sprites[Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>所以我们应该为安洁……举办一场葬礼吗？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不，她的墓碑不该立在这里。</p>
+
+:sprites[Erma/15/] :remote[] :narrator[艾尔玛] :color[#fff] <p>明白了。</p>
+
+:sprites[Erma/15/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>以我对她的了解，要是知道我们在她的墓前哭泣，应该白眼都要翻上天了。</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>看来安洁是不需要葬礼的人。</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯。</p>
+
+:sprites[Erma/18/] :remote[] :narrator[艾尔玛] :color[#fff] <p>那……我还有一个问题！</p>
+
+:sprites[Erma/18/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你说……</p>
+
+:sprites[Erma/15/] :remote[] :narrator[艾尔玛] :color[#fff] <p>出发前我读到一个故事，故事中的主角为了复活母亲，不辞辛苦去悬崖下采摘神药……</p>
+
+:sprites[Erma/15/] :remote[] :narrator[艾尔玛] :color[#fff] <p>如果世界上真的有这样的神药，你会愿意复活安洁吗？</p>
+
+:sprites[Erma/15/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>不。</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>诶，我以为指挥官会愿意的。</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>死亡是她留给我的唯一遗物。</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>对人类来说，夺走死亡要付出的代价惨痛百倍。</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我已经被夺走了很多东西，但绝不会允许别人夺走她的死亡。</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>死亡也可以算作是一件……礼物吗？</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>是的，沉重又痛苦的礼物。</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>只有紧紧攥在手中，才不会忘记这一切……</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官将“铁腕”淹没在了手心，艾尔玛仿佛第一次见到人类的脸庞上露出这种悲伤的神情。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但这没有持续太久。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我准备好了，艾尔玛，帮我去叫丹德莱。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我要亲自去见“他”。</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>见谁？</p>
+
+:sprites[Erma/17/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>从阿佛那斯带来的那个人，被关在1021房间。</p>
+
+:sprites[Erma/13/] :remote[] :narrator[艾尔玛] :color[#fff] <p>收到。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:se[] /audio/se/AVG_20Winter_Doorbell.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">“自检模式进度50%，受辐射影响通讯设备发现信号故障，完成自检预计还有10分钟。”</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……艾莫号，修理车间。</p>
+
+:classes[!fade-in] :sprites[AR15Mod/0/] :remote[] :narrator[AR15] :color[#fff] <p>你是来找RO吗？</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>我来确认各个小队的修复情况。</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p>正在修理SOP2的素体，她的受损率高达90%，维修的性价比很低。</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p>但目前没有适合她的备用素体，只能优先修复基础性能。</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR18] :color[#fff] <p>那RO怎么样了？</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p>她自己受伤也不轻，但是她把资源让给SOP2了。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>了解，我去看看RO的情况。</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[AR15] :color[#fff] <p>好。</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR18走近修理槽，休眠状态的SOP2正在里面接受修理。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>怎么了？有任务？</p>
+
+:sprites[AR18/2/position|RO635Mod/3/] :remote[] :narrator[AR18] :color[#fff] <p>目前还没有，我只是来确认你们的状态。</p>
+
+:sprites[AR18/2/position|RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>我没什么问题，只要弹药补给到位，随时可以战斗。</p>
+
+:sprites[AR18/5/position|RO635Mod/0/] :remote[] :narrator[AR18] :color[#fff] <p>你后背的素体损伤……</p>
+
+:sprites[AR18/5/position|RO635Mod/5/] :remote[] :narrator[RO635] :color[#fff] <p>……</p>
+
+:sprites[AR18/5/position|RO635Mod/5/] :remote[] :narrator[RO635] :color[#fff] <p>哦，那个问题不大的，不影响我行动。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>我尊重你的判断。</p>
+
+:sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>指挥官呢，已经休息了吗？</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>修理车间的门被突然推开，艾尔玛走了进来。</p>
+
+:sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>发生什么事了吗？</p>
+
+:sprites[Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>指挥官要求审讯威廉，让我来找丹德莱。</p>
+
+:sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>……现在？这安全吗？指挥官也好几天不眠不休了，也不急在这一时……</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>我即刻再进行一遍安全设备确认。</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>好……</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>保险起见，审讯期间必须增派人手，我可以——</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丹德莱梦游般笔直地撞上了修理槽，从上面翻了下来。</p>
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>SOP2！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635越过丹德莱，前去检查修理槽的运行情况。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>确认SOP2仍在安全地进行着维修，RO635才把丹德莱扶起来。</p>
+
+:sprites[Erma/23/] :remote[] :narrator[艾尔玛] :color[#fff] <p>她在做什么？</p>
+
+:sprites[RO635Mod/2/] :remote[] :narrator[RO635] :color[#fff] <p>从阿佛那斯撤出以后，她就时不时这样，突然直勾勾向前走，像是视觉模块失灵。</p>
+
+:sprites[AR18/5/position] :remote[] :narrator[AR18] :color[#fff] <p>丹德莱出了什么问题吗？</p>
+
+:sprites[RO635Mod/2/] :remote[] :narrator[RO635] :color[#fff] <p>刚才我帮她做过检查，但艾莫号上的检修系统不仅没查出她有什么问题，还短暂失灵了几秒……</p>
+
+:sprites[Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>丹德莱！指挥官有事要找你。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——啪——</p>
+
+:audio[] /audio/bgm/GF_2022_Summer_AVG_2.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗中，丹德莱的声音格外清晰。</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[丹德莱] :color[#fff] <p>你们听见了吗？</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>听见什么？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丹德莱径直走到艾尔玛面前。</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[丹德莱] :color[#fff] <p>识底深湖，那个时候，你也听得到的吧。</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>不……我什么也没有听见。</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[丹德莱] :color[#fff] <p>……是吗？</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[丹德莱] :color[#fff] <p>你很快会听见的。</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>丹德莱你发什么疯？</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>指挥官找你。</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[丹德莱] :color[#fff] <p>我知道，我这就去找指挥官。</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[丹德莱] :color[#fff] <p>但是你，你很快就要抵达泉水的深处。</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>你在说什么……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丹德莱微微笑了一下。</p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[丹德莱] :color[#fff] <p>我等你。</p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[丹德莱] :color[#fff] <p>艾尔玛，我等你将东西交给我。</p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[丹德莱] :color[#fff] <p>但现在，我要去执行任务了。</p>
+
+:sprites[Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>……</p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[丹德莱] :color[#fff] <p>我得亲自告诉指挥官。</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丹德莱离开了这间房间。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/工厂背景avg.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR18恢复了房间的照明。</p>
+
+:classes[!fade-in] :sprites[AR18/5/position] :remote[] :narrator[AR18] :color[#fff] <p>她看起来心智状态不太稳定，真的没事吗？</p>
+
+:sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p>她平常也这样。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[AR15Mod/4/] :remote[] :narrator[AR15] :color[#fff] <p>让她去吧，也该换个地方发疯了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_elmo_blackzone.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……艾莫号，指挥室。</p>
+
+:se[] /audio/se/AVG_20Winter_Doorbell.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Reunion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="color: #00CCFF">“自检模式进度95%，通讯设备确认整修完成，预计还有1分钟结束。”</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>确认完曙光小队和铁血的情况后，AR18回到了指挥室待命。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[AR18/5/position] :remote[] :narrator[AR18] :color[#fff] <p>指挥官，是否一切顺利？需要我过来吗？</p>
+
+:sprites[AR18/5/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p><span style="color: #00CCFF">没事，你不用来，丹德莱在这边。</span></p>
+
+:sprites[AR18/5/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p><span style="color: #00CCFF">确认完所有人形情况了吗？</span></p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>已经确认完毕，全车自检模式完成，受损率不到5%，是否开启自动驾驶？</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p><span style="color: #00CCFF">开启。</span></p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>收到。</p>
+
+:se[] /audio/se/AVG_Card_Reader.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR18打开了艾莫号的全员通讯频道。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>全体成员请注意，穆罗梅茨行动正式结束，请各位系好安全带，艾莫号即将开启自动驾驶模式。</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>门开了，有人蹑手蹑脚溜了进来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR18眼皮也不抬一下，就知道来者悄悄在桌边放了块能量棒。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>……别乱走，自动驾驶在黑区并不平稳。</p>
+
+:sprites[Erma/17/] :remote[] :narrator[艾尔玛] :color[#fff] <p>你怎么知道是我？</p>
+
+:sprites[Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>看来隐蔽模式还是不太好用……</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>……你就坐在这里，这时候走动容易摔倒。</p>
+
+:sprites[Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>哦。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>通讯记录和信息状态我都确认好了。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[Erma/19/] :remote[] :narrator[艾尔玛] :color[#fff] <p>名单在这里。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>好，我知道了。</p>
+
+:sprites[Erma/23/] :remote[] :narrator[艾尔玛] :color[#fff] <p>还有什么我能做的吗？</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>没了。</p>
+
+:sprites[Erma/14/] :remote[] :narrator[艾尔玛] :color[#fff] <p>那我帮你倒杯咖啡吧！</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>不用。</p>
+
+:sprites[Erma/14/] :remote[] :narrator[艾尔玛] :color[#fff] <p>你要加糖加奶吗？我喜欢榛果拿铁加三份糖浆！</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR18] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛端起咖啡壶朝咖啡杯里倾倒着褐色液体。</p>
+
+:sprites[Erma/14/] :remote[] :narrator[艾尔玛] :color[#fff] <p>对了，这壶咖啡还是——</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>艾尔玛突然倒在了地上，幸运的是，咖啡壶留在了桌面。</p>
+
+:sprites[AR18/4/position] :remote[] :narrator[AR18] :color[#fff] <p>不好……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_elmo_blackzone.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202404_elmo_blackzone.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR18想上前查看情况，但却连询问的话语都来不及说出口，宛如断电一般，意识被彻底抽离。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>接踵而至的，是无尽的黑暗。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>死寂如被狂风吹拂的浓雾般瞬间吞没了艾莫号，将一切声息都碾碎。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>此时是2064年10月23日的凌晨，无人清醒的艾莫号正沿着既定的路线缓缓行驶着。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

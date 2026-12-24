@@ -1,0 +1,448 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Morridow\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-ange/pic_NPC-Ange_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Oldartist\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-oldartist/pic_NPC-Oldartist.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Lilyan\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-lilyan/pic_NPC-Lilyan_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-handyman\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-handyman/pic_NPC-handyman.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bodyguard2\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-bodyguard2/NPC-Bodyguard2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Hopps\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-hopps/pic_NPC-Hopps_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/an94/pic_AN94_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/ak15/pic_AK15_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"12\", \"url\": \"/images/ak12/pic_AK12_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/rpk16/pic_RPK16_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/AVG_amb_thunderrain.m4a\", \"/images/background/2020summeroffice.png\", \"/images/background/black.png\", \"/images/background/2020summerorphanage.png\", \"/audio/se/AVG_brake.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2020white-1.png\", \"/audio/bgm/BGM_Room.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2020summeroffice.png
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:se[] /audio/se/AVG_amb_thunderrain.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>暴风雨夜，一个黑影在屋内慌乱的翻找。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>可恶，偏偏选在这种时候！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一道闪电忽地刺破夜空，将室内照的如同白昼，映照出窗边一张毫无生气的面孔。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>借着闪光，男子似乎注意到了什么，三步两步踩过凌乱文件堆。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>没想到你会背叛我们，但我是不会让你得逞的——</p>
+
+:se[] /audio/se/AVG_amb_thunderrain.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声雷响，伴随书架上的座钟报时响起，分针指向正点。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:background[] :classes[night] /images/background/2020white-1.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:se[] /audio/se/AVG_brake.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——呜————</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>疾驰的车辆突然急刹，尖利的声音打断了安洁的思绪。</p>
+
+:sprites[/0/] :remote[] :narrator[司机] :color[#fff] <p>该死！突然窜出来，是条流浪狗。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>噗，还好是条狗而已。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>嗯？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默莉朵转头看向安洁</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>吓到了吗？这一带之前有发生过流浪汉突然冲出马路抢劫的事故，所以司机先生格外紧张。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>流浪汉……？</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>有一些难民没按照规定好好地进入难民安置区中，这些人在郊区人烟稀少的地方流窜。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>已经发生过很多起入室抢劫还有谋杀的案件了，他们根本就不会管当地的规则和法律。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>因为有过群体的流浪汉拦截车辆的事件，所以现在大家离开市区后都格外小心。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>那那个孤儿院在这么偏远的地方，不会很危险吗？</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>孤儿院里有配备保安，我们允许那里的安保人员携带武器。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>不过听说最近的确太不太平，那里已经发生过好几起盗窃案了。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>我有不太好的预感，我们还有多久才到？</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>到伯利孤儿院的话，大概还有三十分钟的路程。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>等我们到的时候已经晚了整整一个小时了。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>原本晚上八点去拜访别人已经一点礼貌都没有了。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>没有办法……今天雨下得实在太大了……</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>没想到交通事故会堵这么久的车。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>而且不就是您在下午的时候才要求我安排这次会面的嘛。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>因为我下午才刚得知一些事。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>真是的……</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>现在情况已经变成这样了，如果您嫌太晚我可以打电话过去换个时间。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>不必了，我们不能再浪费时间了。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>在芙洛拉抓住那个雷奥妮已经整整一周了，她几乎什么都没有交代。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>K那边告诉我，她似乎和这里本地的一个恐怖组织有所关联，我记得好像叫“德独党”。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>啊……“德国自由独立党”。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>这是个颇有影响力的极右组织了，近几年因为涉及暴力行为在几年前被列为了非法组织。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>这个组织的纲领名义上是主张污染区经济政策改革，优先建设绿区和白区的生活需要。反对难民收容政策和污染区治理，但是实际上成员多是种族主义者。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>自从不莱梅设置难民区后，针对难民的谋杀案件急剧上升，警方的调查证据都指向这个组织。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>雷奥妮为什么会和“德独党”有关系？</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>德独党的资金流向一直都非常奇怪，芙洛拉可能是一个用来洗钱的中转站。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>虽然德独党被列为非法组织，但似乎私底下还有很多机构给予其支持还是存在的，也有不少民众在暗中帮助他们。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>跟我预想的结论完全不同……</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>真是让人不舒服。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>这个德独党暂时和我们调查的问题还没有什么关联。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>如果要查下去，现在唯一的线索是她的手机中的通讯录。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>通过她的关系人士来排查么？</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>不过那么多联系人，为什么你只选了这座伯利孤儿院的院长？</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>有人告诉了我一些讯息。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>那个讯息告诉你这座孤儿院有问题？</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>所以你觉得院长和那个雷奥妮也是一伙的吗？</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>不过感觉有点牵强啊……一个研究植物的邪教份子和一个照顾孩子的孤儿院院长……</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>怎么都感觉无法关联到一起。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>这就是可疑的地方。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>希望那个院长能回答出让我们满意的答案。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>也是呢，到时见面了就清楚了！</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>孤儿院院长伊莎贝拉女士在本地声望很高，一定能为我们提供不少信息。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>我也有种直觉，这次一定能取得突破！</p>
+
+:classes[blank] :sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>但愿我们的直觉都是正确的。</p>
+
+:classes[fade-in !blank] :sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>啊，我们到了，九点十分，还不算太晚。</p>
+
+:classes[!fade-in] :sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>这个时间可比你预估的又晚了十分钟啊……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>车子驶入孤儿院大门，远远可见几十个孩子熙熙攘攘的站成两排，由一位头发银白的优雅女士带领，向车辆挥手致意。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[？？？] :color[#fff] <p>预备起——</p>
+
+:sprites[/0/] :remote[] :narrator[孩子们] :color[#fff] <p>呜……我们的梦，是如此的坚实，守护我们战胜一路的恐惧……</p>
+
+:sprites[/0/] :remote[] :narrator[孩子们] :color[#fff] <p>呜……我们的爱，是如此的诚挚，将我们唤醒赠以飞舞羽翼……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁下车跟随默莉朵走向孩子们，她注意到在一片浅发色中，有几个深色头发的孩子格外显眼。</p>
+
+:sprites[/0/] :remote[] :narrator[孩子们] :color[#fff] <p>我们会永远记得，妈妈的圣洁微笑……</p>
+
+:sprites[/0/] :remote[] :narrator[孩子们] :color[#fff] <p>这些话语在不朽之石刻下</p>
+
+:sprites[/0/] :remote[] :narrator[孩子们] :color[#fff] <p>对重获新生的希冀</p>
+
+:sprites[/0/] :remote[] :narrator[孩子们] :color[#fff] <p>啦…啦…啦…啦……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着银发女士右手在空中划了个半圈，孩子们的歌声戛然而止。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>孩子们的歌声真是太美妙了！谢谢您，克洛涅老师，让我们听到了这么纯洁的声音。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>实在不好意思，让你们等了这么久，路上出了一些事故，希望能得到你的原谅。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅老师] :color[#fff] <p>您太客气了默莉朵小姐！</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅老师] :color[#fff] <p>互助委员会的调查团能莅临我们这座小小的孤儿院可是莫大的荣幸。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅老师] :color[#fff] <p>这些孩子非常需要互助委员会的帮助，只是等了一小会时间而已，您不用放在心上。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>谢谢您的理解，克洛涅老师。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>孩子们你们好，我们是乌尔利赫主席特派的互助委员会调查团，我是她的秘书默莉朵，这位是安洁小姐。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>我们是受主席的委托来倾听大家声音的，要是缺什么或者需要什么帮助，可以随时告诉我们哦。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>孩子们似乎都已经非常疲倦，一个个脸上的表情十分木然，克洛涅老师见状赶忙上前。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>哈哈哈，这些孩子不太懂礼貌，请不要介意。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>一路颠簸辛苦了吧，院长妈妈已经等候多时了，默莉朵小姐，安洁小姐，请跟我这边来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克洛涅老师忽然转身收起微笑，脸上的表情极为严肃。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>奈乐，卡琳，你们俩带大家回教室。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>手背到后面去，跑起来！莉莉安，不许哭！</p>
+
+:sprites[NPC-Lilyan/0/] :remote[] :narrator[莉莉安] :color[#fff] <p>呜呜呜……我想见院长妈妈……</p>
+
+:sprites[/0/] :remote[] :narrator[孩子们] :color[#fff] <p>嘁，莉莉安又哭了。</p>
+
+:sprites[/0/] :remote[] :narrator[孩子们] :color[#fff] <p>莉莉安一哭就喊院长妈妈，真没出息……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被叫作莉莉安的女孩个头很小，被老师训斥以后反而哭的更大声了，孩子们开始窃窃私语。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>安——静！莉莉安，不许在客人面前胡闹，过来，我带你去见院长妈妈。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>各位见笑了，莉莉安年纪比较小，院长妈妈嘱咐我对她需要特别照顾。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>啊，没关系，毕竟那么小的孩子，肯定需要额外照顾嘛。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>感谢您的理解。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>亚当，亚当在吗？</p>
+
+:sprites[NPC-handyman/0/] :remote[] :narrator[亚当] :color[#fff] <p>克洛涅老师，有什么事么？</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>你和安德鲁一起去周围巡逻。</p>
+
+:sprites[NPC-handyman/0/] :remote[] :narrator[亚当] :color[#fff] <p>可是，我又不是保安，我只是个打临时工的啊？</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>调查团来了可不能有一点闪失！</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>万一又有流浪汉溜进来偷东西怎么办？</p>
+
+:sprites[NPC-Bodyguard2/0/] :remote[] :narrator[安德鲁] :color[#fff] <p>走吧亚当，不要抱怨了。</p>
+
+:sprites[NPC-handyman/0/] :remote[] :narrator[亚当] :color[#fff] <p>诶……为什么我总要做那么多本职工作以外的事啊。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>需要那么多人守卫么？</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>我们带着一些保镖，让他们看守住大门就行了吧。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅老师] :color[#fff] <p>实在不好意思，安洁小姐。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅老师] :color[#fff] <p>这两天一直有难民偷偷进入我们的房子里偷窃食物……</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅老师] :color[#fff] <p>虽然说没发生什么大事，但万一有孩子受到伤害就不好了。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅老师] :color[#fff] <p>更何况，今天有贵客过来……</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>的确为了孩子，安全问题比较重要。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>霍普斯，你带着你的人和这两位保安一起保证正门和入口的安全。</p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[霍普斯] :color[#fff] <p>好。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>露契娅，蕾娜特你们跟我来。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>安提娅和艾尔文跟着这里的保安一起对建筑周围进行巡逻，检查潜在风险。</p>
+
+:sprites[AN94/11/position] :remote[] :narrator[AN94] :color[#fff] <p>是。</p>
+
+:sprites[AK15/6/] :remote[] :narrator[AK15] :color[#fff] <p>是。</p>
+
+:sprites[NPC-handyman/0/] :remote[] :narrator[亚当] :color[#fff] <p>巡……巡逻？</p>
+
+:sprites[NPC-handyman/0/] :remote[] :narrator[亚当] :color[#fff] <p>两个女人吗？</p>
+
+:sprites[NPC-handyman/0/] :remote[] :narrator[亚当] :color[#fff] <p>不是我说，那些难民组成的犯罪团伙可一点都不好惹。</p>
+
+:sprites[NPC-handyman/0/] :remote[] :narrator[亚当] :color[#fff] <p>女人的话他们可不仅仅只会抢劫这么简单了。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>放心吧，她们每一个人都经受过严格的训练。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>解决掉十个你这样的对手应该不成问题。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>有她们在，不会有流浪汉敢进入这座孤儿院的。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>这位安洁小姐都这么说了，你就不用操心那么多啦。</p>
+
+:sprites[NPC-handyman/0/] :remote[] :narrator[亚当] :color[#fff] <p>好……好吧……</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p><span style="color: #A9A9A9">似乎孤儿院的人并没有发现人形小姐们是人形？</span></p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #A9A9A9">这次行动我让她们好好做了化妆，一般人是分辨不出来的。</span></p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #A9A9A9">这次是调查任务，她们需要和普通人进行很多沟通。</span></p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #A9A9A9">这种时候还是隐藏住身份比较妥当。</span></p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p><span style="color: #A9A9A9">说……说得也是呢。</span></p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>调查团的各位，请随我这边来。</p>
+
+:classes[blank] :sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>嗯，麻烦你带路吧。</p>
+
+:background[] :classes[night] /images/background/2020summerorphanage.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>光线比较暗，请注意脚下。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>院长妈妈等待各位已久，昨天晚上就和我说起，伯利孤儿院未来的发展就全靠各位了。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>嗯嗯，乌尔利赫主席派我们来，也是想看有什么能做的。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>院长妈妈勉力支撑孤儿院，为失孤孩童挡风遮雨，在这个世道下，可以说是一项壮举了。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>院长妈妈听到您这么评价她一定会很高兴，请走这边。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默莉朵和克洛涅老师一路寒暄，走到了院长办公室门口。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>办公室的门虚掩着，克洛涅老师轻轻叩了叩门，房间里没有回音，跟在后面的莉莉安忽然紧紧揪住老师的衣服下摆。</p>
+
+:classes[blank] :sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>院长妈妈，您在吗，特使已经到啦。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>老师一边说着一边推开门，眼前的景象几乎令所有人惊呼。</p>
+
+:classes[blank !fade-in] :sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>院长妈妈？？</p>
+
+:background[] :classes[night] /images/background/2020summeroffice.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>地板上躺着一名中年女性，从她满脸铁青紫涨的面孔可以判断，已经死去多时。</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[!fade-in] :sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>啊——！</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>所有人！立刻退出这间房间！</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>露契娅，检查尸体。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>蕾娜特，检查房间。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>全部进行视觉录像。</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12&RPK-16] :color[#fff] <p>是。</p>
+
+:sprites[AK12/12/position] :remote[] :narrator[AK12] :color[#fff] <p>死因初步判定是窒息，死亡时间大概是今晚六点左右。</p>
+
+:sprites[RPK16/7/position] :remote[] :narrator[RPK16] :color[#fff] <p>有明显的打斗痕迹，抽屉和柜子也被全部翻过了。</p>
+
+:sprites[RPK16/7/position] :remote[] :narrator[RPK16] :color[#fff] <p>房间里值钱的东西都被拿走了，从表面来看像是一起入室杀人抢劫的案件。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>表面看吗……</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>克洛涅老师，这里有安装监控或者摄像头吗？</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>啊……没……没有……</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>因为经费关系……我们买不起安保设备……</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>我知道了。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>默莉朵，你去联络医生和警察，记得问他们最快什么时候能到。</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>唔……</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>还不快去——</p>
+
+:sprites[NPC-Morridow/0/] :remote[] :narrator[默莉朵] :color[#fff] <p>好……好的！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安顿了众人之后，安洁开始检视房间，只见屋内文件档案如雪片一般散落各处。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一扇窗户虚掩着没有完全关上，一阵风吹起了桌上的稿纸。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁看向地上的尸体，微微皱起了眉头。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>杀人抢劫吗……</p>
+
+:classes[blank] :sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>这时间未免也太过于巧合了。</p>
+
+:background[] :classes[night] /images/background/2020summerorphanage.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>安洁小姐，院长妈妈她……她……</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>已经没有呼吸了。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>啊……</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>怎么会这样……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>此时，霍普斯因为听见了默莉朵的尖叫声，已经从大厅闯了进来。</p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[霍普斯] :color[#fff] <p>怎么回事，我听默莉朵说院长在房间中被杀害了，是发生入室抢劫了吗？</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>现在还不能确定……只是从表面状况来看似如此。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>我需要你的协助，必须马上封锁孤儿院，不允许任何人进出。</p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[霍普斯] :color[#fff] <p>我立刻去安排。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>入室抢劫……？</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>为什么要对院长妈妈做出这么残忍的事啊！</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>明明我们一直那么虔诚地做着善事，为什么会有这种回报！</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>难道是之前那些来偷东西的难民？</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>我们明明没有再追究他们，可是为什么连院长妈妈都不放过！</p>
+
+:sprites[NPC-Hopps/0/] :remote[] :narrator[霍普斯] :color[#fff] <p>那些难民可不会管你们做了多少善事，对他们来说当地人不过是待宰的羔羊罢了。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>安提娅，你们还在外围吗？</p>
+
+:sprites[AN94/11/position,通讯框] :remote[AN94/11] :narrator[AN94] :color[#fff] <p><span style="color: #00CCFF">是的。</span></p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>检查下周围的状况，如果有人入侵这座孤儿院，那一定会留下痕迹才对。</p>
+
+:sprites[AN94/11/position,通讯框] :remote[AN94/11] :narrator[AN94] :color[#fff] <p><span style="color: #00CCFF">明白了，我和艾尔文会寻找线索的。</span></p>
+
+:sprites[NPC-Lilyan/0/] :remote[] :narrator[莉莉安] :color[#fff] <p>呜啊——不可能，为什么院长妈妈！骗人——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莉莉安不知道从什么地方钻了出来，紧紧抱着她的布偶。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>莉莉安你怎么跑出来了，快回去，院长妈妈不希望你呆在这里。</p>
+
+:sprites[NPC-Lilyan/0/] :remote[] :narrator[莉莉安] :color[#fff] <p>这一定不是真的！</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>快回去，不许在这里胡闹。</p>
+
+:sprites[NPC-Lilyan/0/] :remote[] :narrator[莉莉安] :color[#fff] <p>呜啊——我……我不是胡闹！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莉莉安被克洛涅强行拉着，布偶从她的怀里掉了出来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁走上前去，将布偶捡了起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>布偶的样子十分粗糙甚至显得有一些滑稽，但是安洁拿在手里，总觉得有一些异样。</p>
+
+:sprites[NPC-Lilyan/0/] :remote[] :narrator[莉莉安] :color[#fff] <p>还给我！</p>
+
+:sprites[NPC-Lilyan/0/] :remote[] :narrator[莉莉安] :color[#fff] <p>那是院长妈妈为我做的！</p>
+
+:sprites[NPC-Lilyan/0/] :remote[] :narrator[莉莉安] :color[#fff] <p>这是她亲手交给我的！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁走到莉莉安的身边，跪下将布偶塞进了她的手中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莉莉安狠狠地抱住玩偶，几乎要将头埋进自己的怀中。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>抱歉。</p>
+
+:sprites[NPC-Ange/2/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你一定很重视这个布偶吧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莉莉安偷偷用眼角看了看安洁，轻轻地低了低头。</p>
+
+:sprites[NPC-Oldartist/0/] :remote[] :narrator[克洛涅] :color[#fff] <p>非常抱歉，安洁小姐，我这就让这个孩子离开。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁摸了摸莉莉安的头顶，她注意到莉莉安的眼神有一些变化。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正在她想开口说什么的时候，克洛涅将她带离了房间，房门“砰”得一声关上了。</p>

@@ -1,0 +1,618 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"R93\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/r93/pic_R93.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"K5\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/k5/pic_K5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Dima\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-dima/NPC-Dima(1).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Vector\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/vector/pic_Vector.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/vector/pic_Vector_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/vector/pic_Vector_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/GF_The_Division_Ola_Strandh_Ferro.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/bgm/GF_MAP3_BGM.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/images/background/2020tctdnight2.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/se/AVG_tele_connect.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020tctdnight2.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莱辛顿大道</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>对R93小队骚扰计划失败后。</p>
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>没想到会是这么个结局。</p>
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>不仅没对人家造成什么实质性的伤害。</p>
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>还把9给赔上了，干脆点放弃吧。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我也这么想，不如说你结论得出地太晚了点。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>不干脆不行啊。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>这家伙的运气真是太离谱了。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>居然给我装作没听见……</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>难道你羡慕人家吗？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>一点都不。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>如果身体开始习惯依赖运气去作战。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>那这个人形作为军人的生命就已经终结了。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>趁早返厂或者改民用吧。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>毕竟运气总是会到头的……</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>虽然看样子，不是在今天。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>没想到9会以这种方式阵亡。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>都不知道这种死法跟G11比起来哪个更滑稽了。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>只剩下我们两个了。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>……</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……怎么了？你有什么不满吗？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>不不，不如说感激涕零呢。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>你是最派得上用场的那个。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>谢谢你的高评价。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="font-size: 0.5em">不管是哪方面的用场都是呢。</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>什么？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>没什么。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>我放弃了，让她们自生自灭吧。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>时间差不多了，按那个NPC的说法，我们现在该进暗区了。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>走吧。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>放弃地这么干脆……也是吧，这就是你的风格。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>这种风格救过我们的命，无数次。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>我从来不会做些得不偿失的事情。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>呵呵。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在两人说话的间隙，416忽然注意到R93出现在了街道的中央。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>K5急急忙忙地赶到她身边，两人叽叽喳喳地不知在说些什么。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>哇哦，人又突然出现了，这样都可以吗？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>就这么避开了奇袭，这家伙真好运。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……等等，你看。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>嗯？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45稍稍向掩体外探了探身子，目光投向似乎遭遇了麻烦的幸运二人组。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>呜哇……刚刚真的吓死我了，我还以为发生了什么灵异事件。</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>哈哈，看看你这狼狈的样子。</p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>你还笑！我都以为自己要交代在这里了。</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>别那么紧张，最终还不是有惊无险？</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>至少敌人撤退了，我们安全了！</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>是吧？蒂玛小姐？</p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">请特工时刻保持冷静。</span></p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">良好的心态是赢取胜利的方针。</span></p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>站着说话不腰疼……算了，我刚才好像还听见爆炸的声音，发生什么了？</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>我也不太清楚，你要去调查一下吗？</p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>免了，我一点都不想再被卷进麻烦事里。</p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>还是赶紧去和Vivi汇合吧。</p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>待会去晚了还要被她念。</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>说的也是。</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>我跟她联系一下吧。</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>Vivi……Vivi！听到请回答！</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>你那边怎么样了？</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[Vector/0/通讯框] :remote[Vector/0] :narrator[Vector] :color[#fff] <p><span style="color: #00CCFF">这里是Vector，那个家伙逃走了，你们呢？</span></p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>啊，我这边刚刚把R93给救出来。</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>你绝对你绝对想不到她刚才狼狈的样子有多搞笑！</p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>闭嘴！我今天已经够倒霉了！</p>
+
+:sprites[Vector/0/通讯框] :remote[Vector/0] :narrator[Vector] :color[#fff] <p><span style="color: #00CCFF">看来你们都没事，真是太好了。</span></p>
+
+:sprites[Vector/0/通讯框] :remote[Vector/0] :narrator[Vector] :color[#fff] <p><span style="color: #00CCFF">你们刚才不是遇到袭击了吗？敌人呢？</span></p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>她们早走了，在那之前她们死掉了一个同伴，大概是因为这个所以撤退了。</p>
+
+:sprites[Vector/0/通讯框] :remote[Vector/0] :narrator[Vector] :color[#fff] <p><span style="color: #00CCFF">这样……对面也是格里芬人形吗？</span></p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>还没来得及看到就中了干扰弹……抱歉。</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>我我我！我看到了！</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>刚刚追我的那个敌人没在格里芬见过，但她银白色的长发和若草色的眼睛让人印象深刻！</p>
+
+:sprites[Vector/0/通讯框] :remote[Vector/0] :narrator[Vector] :color[#fff] <p><span style="color: #00CCFF">银白色头发和若草色眼睛……？</span></p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>有哪里不对劲吗？</p>
+
+:sprites[Vector/0/通讯框] :remote[Vector/0] :narrator[Vector] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[Vector/0/通讯框] :remote[Vector/0] :narrator[Vector] :color[#fff] <p><span style="color: #00CCFF">我们应该碰上了同一个对手，但有点奇怪……她竟然能在这么短的时间里出现在两个地方……</span></p>
+
+:sprites[Vector/0/通讯框] :remote[Vector/0] :narrator[Vector] :color[#fff] <p><span style="color: #00CCFF">我马上就到你们那边了，千万要小心。</span></p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>放心吧，至少现在已经不会有人再来……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>……R93。</p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>怎么了？我正在跟Vivi说话欸。</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>……你看那边。</p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>……嗯！？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>顺着K5所指的方向，R93将目光投向了前方。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个熟悉又陌生的人影不知何时，已然悄悄地接近了她们。</p>
+
+:audio[] /audio/bgm/GF_The_Division_Ola_Strandh_Ferro.m4a
+
+:sprites[Vector/6/] :remote[] :narrator[Vector？] :color[#fff] <p>……</p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>什！？</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯——</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>R93——！！！</p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>诶！？</p>
+
+:sprites[Vector/0/通讯框] :remote[Vector/0] :narrator[Vector] :color[#fff] <p><span style="color: #00CCFF">这枪声，又是那个家伙吗！？</span></p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>等等，让我看一下……</p>
+
+:sprites[K5/0/] :remote[] :narrator[K5] :color[#fff] <p>诶，那……那个是……哇！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知不觉中，随着Vector？的现身，两人所在的位置已经被蚁群般的叛变特工逐渐包围。</p>
+
+:sprites[Vector/6/] :remote[] :narrator[Vector？] :color[#fff] <p>干掉她们。</p>
+
+:sprites[R93/0/position] :remote[] :narrator[R93] :color[#fff] <p>V、Vivi！</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯——</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>她们在跟谁说话？</p>
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>那是……Vector吗？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>看起来不太像……但是，确实是她。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>她和那些游戏里的敌人混在一起。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我感觉不太对劲。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>是不太对劲，没准——</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>伴随着一声枪鸣，45的话语还没能说出口，不远处的战斗便已经打响。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>R93和K5的好运如45所言，终于遇到了它们派不上用场的时候——几乎眨眼之间，她们两人就被叛变特工潮吞没在了废墟中的角落中。</p>
+
+:sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>x 地狱火 击杀了 欧鳇寿命极短</p>
+
+:sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>x 地狱火 击杀了 哲学馆妖精</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>地、狱、火…！？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>这，这是什么情况！？</p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">……情况很危险，特工。</span></p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">请迅速撤离现场。</span></p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">重复，请迅速撤离现场，特工！</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>你知道是怎么回事吗？</p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">敌人非常强大，特工。</span></p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">不要和她硬拼，趁她还没有注意到你们。</span></p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">立刻向暗区出发！</span></p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>倒是个很现实的建议。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>先不提那个奇奇怪怪的家伙吧，光是她周围那一大堆怪就够我们喝一壶了。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>看来，就算是再好的运气也还是会到头啊。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>45的语气变得有些飘忽，她看着416，目光游移着不知在想些什么。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……你的眼神怎么怪怪的。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>你的错觉吧。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>或者是我太兴奋了？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>有件事我很早之前就想试一次了，看样子今天说不定是我最有机会体验的时候。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>体验？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我说你——</p>
+
+:sprites[/0/] :remote[] :narrator[ISAC] :color[#fff] <p>警告，侦测到严重威胁靠近！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声爆响打断了416的质问，爆炸的气浪将两人掀飞起来，在碎石之间滚动了数米才停下来。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>咳……咳！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>怎，怎么回事？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>喂，快点站起来！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>45的声音忽然变得有些着急，同时响起的枪声将416身前的黑影击倒。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知何时，叛变特工们已经围拢了上来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而在他们的簇拥当中，毫不掩饰压迫感的首领眼含轻蔑。</p>
+
+:sprites[Vector/6/] :remote[] :narrator[地狱火] :color[#fff] <p>找到你了……</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>啧！被发现了！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>见鬼……战力差也太大了吧。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>不光如此，下手也太狠辣了。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>你真的确定这家伙是Vector吗？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我现在不太确定了。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>她的战术标准根本不是格里芬的规格。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>而且你看她的样子，明显就很奇怪。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>说的是呢。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>这样下去，能不能跑得掉都两说啊。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>……对吧？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>…………你捏着震撼弹要干嘛？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>和你搭档的日子真的很愉快，416。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>我想我会怀念这段时光的。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>你在鬼扯什——！？</p>
+
+:sprites[Vector/6/] :remote[] :narrator[地狱火] :color[#fff] <p>！！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！！</p>
+
+:se[] /audio/se/AVG_tinnitus_0.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——嗡——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在震撼弹的作用下，强制的目眩BUFF从416的头上冒了出来，一时间，她完全丧失了接受周围环境反馈的能力。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>该死的！UMP45！你在干什么！</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>喔喔，气到喊全名啊？吓死我了。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>我老早就想说说看这种坏蛋的台词了。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>反正这只是游戏而已吧？别介意别介意。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在416被白噪音占据的耳中，45的声音渐行渐远。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>别开玩笑了！喂！给我回来！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——</p>
+
+:sprites[Vector/6/] :remote[] :narrator[地狱火] :color[#fff] <p>……跑了一个吗？</p>
+
+:sprites[Vector/6/] :remote[] :narrator[地狱火] :color[#fff] <p>无碍，今夜只有一个罪人将会流血。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>等到视野恢复清明时，416的视野内已经只剩下地狱火及她的叛变特工们了。</p>
+
+:sprites[Vector/6/] :remote[] :narrator[地狱火] :color[#fff] <p>……制裁将至。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……说的什么鬼话！！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我可没装翻译插件！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！！！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>见鬼！！我不会放过你的！！混蛋45！！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯——！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在目眩BUFF结束的瞬间，便意识到自己已经无法安全地自地狱火手中逃出的416，迅速地做出了迎战的决策。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尽管这并非是她最初的打算，但身为前职业精英作战人形的素养仍旧奠定着良好的基础。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的反应非常迅速，在用枪膛拉出一条炫目的火线之后，眨眼间便与地狱火拉开了距离。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>果然不太对劲……这家伙不是Vector！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>素体同型号的其他人？喂！你知道什么吗！</p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">不要与她交战！</span></p>
+
+:sprites[NPC-Dima/1/通讯框] :remote[NPC-Dima/1] :narrator[蒂玛] :color[#fff] <p><span style="color: #00CCFF">重复！请迅速撤——</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>净说些废话！逃得掉的话我当然逃了！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>咕——啧！算了！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>不是分心的时候，这人数也太夸张了吧！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>幸运的是，因为原本所处的地位是在暗处观察的人，所以416对如何利用掩体拥有绝对的自信。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>并且，还有一点更加幸运的是……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这款游戏不存在地形破坏机制，至少在一定程度上，有些看起来脆弱的掩体坚固的程度完全是无敌的。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #A9A9A9">换成现实这土墙早就倒了。</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #A9A9A9">多亏它的存在，还能再跟他们绕一下！</span></p>
+
+:sprites[/0/] :remote[] :narrator[叛变特工] :color[#fff] <p>！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>见鬼去吧！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>跟随在地狱火身边的叛变特工的水准并不算高，在416的眼中，几乎只是菜鸟的水准。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唯一值得她担忧的问题，只有对方的人数。</p>
+
+:sprites[Vector/6/] :remote[] :narrator[地狱火] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>疑似Vector的敌人尽管拥有不凡的机能，但显而易见的，她缺乏灵活的战术思维。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这一点让416更加心生怀疑。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #A9A9A9">那到底是什么东西……</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #A9A9A9">为什么会是Vector的样子？</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仅凭手中的枪弹，要对抗数量这么庞大的敌人几乎是不可能的事情。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但想要逃跑也很困难，“Vector”咬的很死，她不可能轻轻松松就全身而退。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……这是？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在游击的过程中，416无意识地靠近到了R93小组两人的尸体前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看到R93的尸体，416的脑海中猛然闪过不久之前刚刚发生的某件事。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……有了。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>说不定行得通。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>快速地检查了一下两人变成的光柱，416搜刮走了她需要的物品，便匆匆躲避着敌人的枪火又转移到了另一个掩体的后面，同时也不忘记在还击中缩减对手的数量。</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗒——</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[Vector/6/] :remote[] :narrator[地狱火] :color[#fff] <p>挣扎吧……</p>
+
+:sprites[Vector/6/] :remote[] :narrator[地狱火] :color[#fff] <p>死兆星已经刻在你的命运里了。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>真抱歉——把命运摁在脚底就是我的座右铭啊！</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #A9A9A9">只能赌一把了。</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #A9A9A9">可别耍我啊——</span></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>金属弹壳敲击地面的清脆响声充斥着战场，416枪口的火舌陡然增速！</p>
+
+:sprites[Vector/6/] :remote[] :narrator[地狱火] :color[#fff] <p>……啧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在416仿佛回光返照般的强火力下，叛变特工们的攻势竟短短地产生了停滞的空白。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尽管地狱火明显是这群敌军的领头人，但她看样子也完全没有下达指挥命令的打算。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416倾泻的火力只维持了短短一瞬，只片刻间，吵闹的声音便静止了，废墟陷入了一片诡异的死寂之中。</p>
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
+
+:sprites[Vector/6/] :remote[] :narrator[地狱火] :color[#fff] <p>……前进。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在糟糕的天气原本就显得昏暗的视线下，在烟尘中辨认周围的环境变得越加困难。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这一点，对地狱火和其他的敌人来说也都是一样的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>寂静的沙地上，除却搜索方沙沙的脚步声之外，连呼吸的动静都不存在。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……很不对劲。</p>
+
+:sprites[Vector/6/] :remote[] :narrator[地狱火] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>地狱火停住了脚步，但她周围的叛变特工仍在向前搜索。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她抬起了头，冷峻的目光扫视着不远处的掩体群，最后，将视线定格在一段残垣上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她端起了枪口，剩余的特工也仿佛得到了指令，不约而同地向着那里围拢——理所当然，他们都打开了瞄镜，是毫无松懈的战斗姿态。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——将军了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——唰！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[Vector/6/] :remote[] :narrator[地狱火] :color[#fff] <p>！</p>
+
+:audio[] /audio/bgm/GF_MAP3_BGM.m4a
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>别小瞧我——！！！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！全场都屏息而动时，一声爆雷在特工们的脚底突然炸开！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他们甚至没来得及捕捉到自身后猛然扑来的416的声音，爆炸便连续不断地接踵而至。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——是诡雷！</p>
+
+:sprites[Vector/7/] :remote[] :narrator[地狱火] :color[#fff] <p>……！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>地狱火的目光就好像在问: 为什么你会从背后出现？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>铛！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而未等地狱火做出反应，也没有给出任何回答，416由下而上的刀锋直接在她的手臂上斩出一道狰狞伤口。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>要恨就去恨UMP45吧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随即，冰冷的枪口便抵住了地狱火的眉心。</p>
+
+:sprites[Vector/7/] :remote[] :narrator[地狱火] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>地狱火看着气息不匀的416，即便已经处于这样的下风，她也依旧面不改色。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的视线与416在半空中交汇，一股居高临下的俯视感仍旧存在于她的目光之中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——尽管416完全不明白，她到底凭什么。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——唰！</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——呯！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在地狱火抬起她手中狰狞的火枪前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416的子弹毫不留情地穿透了她的头颅。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲……呲呲……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>什——！？</p>
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而，眼前的敌人却并没有如416预料的那样倒下。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>地狱火的身体突然如同花了的录影带一般，出现了怪异的拉扯和扭曲。</p>
+
+:sprites[Vector/7/] :remote[] :narrator[地狱火] :color[#fff] <p>……</p>
+
+:sprites[Vector/7/] :remote[] :narrator[地狱火] :color[#fff] <p>……恭喜你，HK416。</p>
+
+:sprites[Vector/7/] :remote[] :narrator[地狱火] :color[#fff] <p>但血债……将会偿还。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一道刺目的强光亮起，416下意识地眨了下眼睛，再恢复视野时。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眼前的地狱火却消失不见了。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……怎么回事？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416警惕地查看着周围，心中的不安依然挥之不去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但是，并没有地狱火再次反攻的迹象，她这才松了口气。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……还好R93遭遇的事情不是偶然，不然我真的不知道要怎么办了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在416喘息的间隔里，剩余的敌人们逐渐又聚集了起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即便失去了头领，他们也没有宕机，很迅速地调转矛头朝向了416。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>啧……算了，先溜吧！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>说着，她又蹙了一下眉头。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>到底是怎么回事……？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>这家伙叫了我的名字？她认识我？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>总觉得事情有哪里不对……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……在这里也想不出答案。</p>
+
+:classes[blank] :sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>先往前进吧。</p>

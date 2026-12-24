@@ -1,0 +1,460 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PMMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/pmmod/pic_PMMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"VHS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/vhs/pic_VHS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AUGPARA\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/augpara/pic_AUGPARA.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PM1910\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/pm1910/pic_PM1910.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"GeneralLiu\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/generalliu/pic_GeneralLiu.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Nyto\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/nyto/Nyto_black.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-5\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-5/BOSS-6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-6\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-6/Destroyer.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-11\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-11/BOSS-11.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BossJustice\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/bossjustice/BossJustice.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-9\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-9/BOSS-9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-7\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-7/BOSS-7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-SCAR-L\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-scar-l/NPC-SCAR-L_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"BOSS-4\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/boss-4/Intruder.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Narciss\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/narciss/Narciss(1).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/narciss/Narciss(0).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/narciss/Narciss(2).png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_amb_thunderrain.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_lifttable.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/bgm/GF_EV6_SF_pt3.m4a\", \"/audio/se/ClothingUp.m4a\", \"/images/background/2022winter_base_2.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/2022winter_base_1.png\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/bgm/GF_22W_BGM_4.m4a\", \"/images/background/black.png\", \"/audio/bgm/GF_MAP9_BGM.m4a\", \"/images/background/17xh-networld.png\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/images/background/2022winter_blackarea_1.png\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Grey_Hand_Mech.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_blackarea_1.png
+
+:audio[] /audio/bgm/GF_MAP9_BGM.m4a
+
+:se[] /audio/se/AVG_amb_thunderrain.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……“死海”边缘。</p>
+
+:se[] /audio/se/AVG_engine_speedup.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几辆吉普从艾莫号落地，朝着阿佛那斯的方向飞驰而去。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[PMMod/0/通讯框] :remote[PMMod/0] :narrator[马卡洛夫] :color[#fff] <p><span style="color: #00CCFF">这里是调色板小队，拼图小队请回应。</span></p>
+
+:sprites[VHS/0/] :remote[] :narrator[VHS] :color[#fff] <p>这里是拼图小队。</p>
+
+:sprites[PMMod/0/通讯框] :remote[PMMod/0] :narrator[马卡洛夫] :color[#fff] <p><span style="color: #00CCFF">调色板小队将于1分钟后对敌人的右翼进行火力引导。</span></p>
+
+:sprites[VHS/0/] :remote[] :narrator[VHS] :color[#fff] <p>拼图小队收到，我们会在你们之后对左翼进行火力引导。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>结束队内通讯后，坐在副驾的VHS转向司机。</p>
+
+:sprites[VHS/0/] :remote[] :narrator[VHS] :color[#fff] <p>AUG PARA，再靠近敌人区域一点，现在的引导坐标存在较大误差。</p>
+
+:sprites[AUGPARA/0/] :remote[] :narrator[AUG PARA] :color[#fff] <p>我怕我再靠近她们，就于心不忍了……</p>
+
+:sprites[PM1910/0/] :remote[] :narrator[PM1910] :color[#fff] <p><span style="font-size: 1.0em">对敌人于心不忍？！我简直要忍不住跳下车去杀个痛快了！</span></p>
+
+:se[] /audio/se/AVG_Explo_Distance.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——从敌人区域的右翼方向传来了连续的炮轰声。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[PM1910/0/] :remote[] :narrator[PM1910] :color[#fff] <p><span style="font-size: 1.0em">杀戮开始了！</span></p>
+
+:sprites[GeneralLiu/0/] :remote[] :narrator[刘氏] :color[#fff] <p>队长，发现大量敌人聚集！不少敌人从右翼撤往左翼！</p>
+
+:sprites[VHS/0/] :remote[] :narrator[VHS] :color[#fff] <p>收到。</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>VHS冷静地接通火力引导，输入了敌人坐标和范围——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_base_2.png
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……阿佛那斯，西塔，塔外平台区域。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>突如其来的炮轰打断了涅托们的巡逻，前哨阵地几乎被完全夷为平地。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[白涅托] :color[#fff] <p><span style="font-size: 1.0em">警戒！全体警戒！</span></p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[白涅托] :color[#fff] <p><span style="font-size: 1.0em">停止巡逻，准备迎战！</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[Nyto/1/] :remote[] :narrator[黑涅托] :color[#fff] <p>又有袭击吗！</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[白涅托] :color[#fff] <p>不过是和之前一样的徒劳反抗罢了，娜希斯大人正在赶来。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[白涅托] :color[#fff] <p>别愣着了！快去仓库补给武器！</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[黑涅托] :color[#fff] <p>是！</p>
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——一发炮火擦过平台边缘，瞬间带走了数个涅托。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[白涅托] :color[#fff] <p><span style="font-size: 1.0em">立刻行动！补给武器！</span></p>
+
+:sprites[Nyto/1/shake] :remote[] :narrator[黑涅托] :color[#fff] <p>呜……是……</p>
+
+:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刮擦刮擦——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>某种诡异的声响凝固了两个涅托的行动。</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[白涅托] :color[#fff] <p>这是什么的声音？</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>你的葬礼前奏。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——金属利器划破身躯的尖啸声。</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在碎裂倒地的涅托们的身后，出现了一袭白发的身影。</p>
+
+:audio[] /audio/bgm/GF_EV4_Map2.m4a
+
+:sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>真是些漂亮的小鬼啊，让我拆开看看你们的内部结构是不是一样好看吧？</p>
+
+:sprites[NytoWhite/0/] :remote[] :narrator[白涅托] :color[#fff] <p>敌人已出现在平台！告知娜希斯大人！</p>
+
+:sprites[Nyto/1/] :remote[] :narrator[黑涅托] :color[#fff] <p>拦住她！</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几名黑衣少女冲上去围住炼金术士，意图封锁她的行动，以给娜希斯拖延时间。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一发精准的炮火，将她们烧得干干净净。</p>
+
+:sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>你这上场就讲恶心台词的习惯能不能改改？</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>我的老搭档，难道你还没习惯？</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>破坏者流畅地引爆了埋设在入口处的炸药，断掉了企图撤退的涅托们的后路。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>梦想家，定位到那两个废物的位置了吗？</p>
+
+:sprites[BOSS-6/0/|BOSS-11/0/通讯框] :remote[BOSS-11/0] :narrator[梦想家] :color[#fff] <p><span style="color: #00CCFF">讯号在你们两点钟方向的库房里，说是库房，但坦白讲，我觉得那是它们扔垃圾的地方。</span></p>
+
+:sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>哈，很适合她们！</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>我去回收她们，破坏者，掩护我。</p>
+
+:sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>你只管上！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在破坏者炮火的掩盖下，炼金术士冲向了讯号所在的库房……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-networld.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……穆罗梅茨网络系统。</p>
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45将埃涅阿斯会议室的资源转移到了这里。</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>这是铁元素之前和娜希斯交手时留下的。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>……</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>播放吧。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[建筑师] :color[#fff] <p><span style="color: #00CCFF">快想想办法啊！这家伙的浮游刃是无穷无尽的吗？！</span></p>
+
+:sprites[BOSS-7/0/通讯框] :remote[BOSS-7/0] :narrator[计量官] :color[#fff] <p><span style="color: #00CCFF">听着，一会我给你指示，你就朝着她开炮。</span></p>
+
+:sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[建筑师] :color[#fff] <p><span style="color: #00CCFF">没用啊，我的炮火打在她身上跟烟花一样！</span></p>
+
+:sprites[BOSS-7/0/通讯框] :remote[BOSS-7/0] :narrator[计量官] :color[#fff] <p><span style="color: #00CCFF">听我的！</span></p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆隆——在嘈杂的背景音中，能听见一发榴弹击中目标的声音。</p>
+
+:sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[建筑师] :color[#fff] <p><span style="color: #00CCFF">哇，你怎么做到的！她刚刚想放浮游刃，被打断了！</span></p>
+
+:sprites[BOSS-7/0/通讯框] :remote[BOSS-7/0] :narrator[计量官] :color[#fff] <p><span style="color: #00CCFF">她释放远程浮游刃的时候，需要集中精神，你趁她这个时候集火，给我争取时间。</span></p>
+
+:sprites[BOSS-9/0/通讯框] :remote[BOSS-9/0] :narrator[建筑师] :color[#fff] <p><span style="color: #00CCFF">交给我吧！</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45关闭了录音。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>很遗憾，最终因为帕拉蒂斯的增援，她们没能突破娜希斯的封锁。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>但我认为她们的这段录音非常有价值。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法官沉默地看向铁元素的资料库。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>好，Fe56 C组尝试使用这个策略，D组按原计划从塔顶开始攻占西塔，解除火力封锁和后续增援。</p>
+
+:sprites[NPC-SCAR-L/0/] :remote[] :narrator[艾莉安娜] :color[#fff] <p>我同意。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>……</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>你还有话想说。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>那两个家伙……</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>她们没有丢铁血的脸，好好地战斗到了最后，对吧？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>是的，仅靠两个人一直战斗到了最后一刻。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>那就足够了。</p>
+
+:classes[blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_base_1.png
+
+:se[] /audio/se/AVG_amb_thunderrain.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……阿佛那斯，西塔，塔外平台。</p>
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆隆——接连不断的爆炸震得地板隐隐发颤。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[BOSS-4/0/通讯框] :remote[BOSS-4/0] :narrator[干扰者] :color[#fff] <p><span style="color: #00CCFF">喂，总部，这里是D组。</span></p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>直接汇报情况。</p>
+
+:sprites[BOSS-4/0/通讯框] :remote[BOSS-4/0] :narrator[干扰者] :color[#fff] <p><span style="color: #00CCFF">我们已经成功降落到西塔的塔顶了，暂时还未和敌人交锋。</span></p>
+
+:sprites[BOSS-4/0/通讯框] :remote[BOSS-4/0] :narrator[干扰者] :color[#fff] <p><span style="color: #00CCFF">和情报一样，这里的安防很薄弱。</span></p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>按原计划继续行动。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法官放下了通讯。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>加大火力，掩护D组。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>好！看我这一招——</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法官将视线从正在平台上和炼金术士配合默契的破坏者身上收回，看向一旁有些无所事事的梦想家。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>梦想家，我检测到有个不寻常的单位在高速移动，应该就是情报中的娜希斯。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>你去高处埋伏她。</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>知道啦。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>别忘记代理人的嘱咐，我们要回收建筑师和计量官。</p>
+
+:sprites[BossJustice/0/] :remote[] :narrator[法官] :color[#fff] <p>还有——</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>梦想家拉伸了下身体，露出一个危险的笑容。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>血债血偿。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_base_2.png
+
+:audio[] /audio/bgm/GF_22W_BGM_4.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……阿佛那斯，西塔，塔外平台区域。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——！</p>
+
+:se[] /audio/se/AVG_lifttable.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声巨响后，砖石飞溅，被破坏者爆破的入口经历了二次爆破。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>离入口不远的炼金术士也被卷入了爆炸，被冲击在地，离库房的距离又远了几分。</p>
+
+:sprites[Narciss/1/position] :remote[] :narrator[娜希斯] :color[#fff] <p>我还以为是谁呢？</p>
+
+:sprites[Narciss/1/position] :remote[] :narrator[娜希斯] :color[#fff] <p>出门一看，老三样啊，偷袭、爆破大门、正面和我打近战……</p>
+
+:sprites[Narciss/1/position] :remote[] :narrator[娜希斯] :color[#fff] <p>不得不说，真是一家人啊，连愚蠢的模样都这么相似。</p>
+
+:sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>你谁啊！你就是那个娜希斯吗？！</p>
+
+:sprites[Narciss/1/position] :remote[] :narrator[娜希斯] :color[#fff] <p>是我，好好记住这个名字！</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——几把浮游刃刺向破坏者，被她轻盈地躲掉。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而在同一瞬间——</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>铮——炼金术士也闪现到了她的身后，给出了一记斩击。</p>
+
+:sprites[Narciss/0/position] :remote[] :narrator[娜希斯] :color[#fff] <p>卑鄙！</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>如果能够毁灭掉你，卑鄙一点又何妨？</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>看这招啊！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——近距离的炮火，将娜希斯拍飞，撞倒在墙上。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她立刻做出了回应，翻身跃向了高处，拉开了和铁血的距离。</p>
+
+:sprites[Narciss/1/position] :remote[] :narrator[娜希斯] :color[#fff] <p>你们的配合，和之前那两个废物一样。</p>
+
+:sprites[Narciss/1/position] :remote[] :narrator[娜希斯] :color[#fff] <p>看似默契，但在我的浮游刃下，什么都不是！</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>……</p>
+
+:sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>她要开大招了吗！</p>
+
+:se[] /audio/se/AVG_Grey_Hand_Mech.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>娜希斯的身边出现了更多的浮游刃，它们的方向一致，直直地瞄准了铁血……</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>她的浮游刃……数量似乎没有埃涅阿斯提供的情报里的多……</p>
+
+:sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>我们能应付！</p>
+
+:sprites[Narciss/2/position] :remote[] :narrator[娜希斯] :color[#fff] <p>去死吧！</p>
+
+:se[] /audio/se/AVG_NightVision_Start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——冷酷又精准的一发激光光束。</p>
+
+:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>将娜希斯戴在头部的面具当场击碎。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>如果她没有及时躲闪的话，被击碎的或许就是她的头颅了。</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>哎呀，歪了点。</p>
+
+:sprites[Narciss/2/position] :remote[] :narrator[娜希斯] :color[#fff] <p>怎么还有一只虫子？！</p>
+
+:sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>梦想家！支援！</p>
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——又是一发残酷的激光光束，直接贯穿了一整排的涅托。</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>我喜欢你这招，很甜美。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>多谢。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>有了梦想家的增援后，平台上涌动的涅托很快被清洗一空。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[Narciss/2/position] :remote[] :narrator[娜希斯] :color[#fff] <p>去死吧！都去死吧！你们这些卑鄙的废物！</p>
+
+:se[] /audio/se/AVG_NightVision_Start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一发激光束擦过了她的手臂。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>娜希斯立刻从原来的位置躲开，和偷袭的梦想家遥遥对峙。</p>
+
+:sprites[Narciss/2/position] :remote[] :narrator[娜希斯] :color[#fff] <p>又是你！</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>“废物”这种称号，我也会用来叫那几个家伙。</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>但是——</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒——梦想家抬高了激光枪。</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>只有我才可以这么叫她们。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[Narciss/0/position] :remote[] :narrator[娜希斯] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/GF_EV6_SF_pt3.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被逼入绝境，娜希斯的表情突然变得怪异起来，像是被恐惧占领，又像是迎来了某种狂欢。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>最终，她弯下腰，爆发出一阵骇人诡异的大笑。</p>
+
+:sprites[Narciss/2/position,shake] :remote[] :narrator[娜希斯] :color[#fff] <p>哈哈哈哈哈……</p>
+
+:sprites[Narciss/2/position,shake] :remote[] :narrator[娜希斯] :color[#fff] <p>废物？连叫别人废物都不被允许？！</p>
+
+:sprites[Narciss/2/position] :remote[] :narrator[娜希斯] :color[#fff] <p><span style="font-size: 1.0em">凭什么！就因为我不是完美的那一个吗！</span></p>
+
+:se[] /audio/se/AVG_Grey_Hand_Mech.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>娜希斯骤然放出了所有浮游刃，开始高速在平台间的各个区域闪现……</p>
+
+:sprites[Narciss/2/position,shake] :remote[] :narrator[娜希斯] :color[#fff] <p><span style="font-size: 1.0em">我这么拼命地杀！就为了摆脱废物的命运！我明明很会杀戮啊！</span></p>
+
+:sprites[Narciss/2/position,shake] :remote[] :narrator[娜希斯] :color[#fff] <p><span style="font-size: 1.0em">为什么还看不起我？！为什么还要逼我！</span></p>
+
+:sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>她在干什么？！</p>
+
+:sprites[BOSS-5/0/] :remote[] :narrator[炼金术士] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>数发浮游刃冷不丁地射向破坏者，被炼金术士挡下。</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>她在企图用疯狗战术来拖延我们。</p>
+
+:sprites[BOSS-6/0/] :remote[] :narrator[破坏者] :color[#fff] <p>哈，那我们怎么办？</p>
+
+:sprites[BOSS-11/0/] :remote[] :narrator[梦想家] :color[#fff] <p>我们要让她好好见识下，什么叫血债血偿。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

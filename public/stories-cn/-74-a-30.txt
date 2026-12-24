@@ -1,0 +1,522 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR18\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ar18/AR18_N_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ar18/AR18_N_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AK12Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MSBS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/msbs/pic_MSBS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Styx\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-styx/NPC-Styx_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-styx/NPC-Styx_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC_Stevens520\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc_stevens520/pic_NPC_Stevens520_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"TPS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/tps/pic_TPS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SPAS15\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/spas15/pic_SPAS15.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"MK3A1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mk3a1/pic_MK3A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M6ASW\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m6asw/pic_M6ASW.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bramedb\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/npc-bramedb/NPC-Bramedb_6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MorridowNew\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-morridownew/NPC-MorridowNew_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Hebe\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/npc-hebe/NPC-Hebe_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ro635mod/pic_RO635Mod_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/ar15mod/AR15Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/images/background/202410_industrialpark.png\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/bgm/GF_EV4_Map3.m4a\", \"/images/background/2022winter_bridge.png\", \"/audio/se/ClothingUp.m4a\", \"/images/background/202407_passageway_a.png\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/images/background/2022saros_mansionlobby.png\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_Team_Running.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/images/background/202407_elevator_b.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_Pause.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/BGM_ev2412_GoTime.m4a\", \"/audio/se/Select.m4a\", \"/audio/se/AVG_21Winter_Open_Light.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/202407_whitearea.png\", \"/audio/se/AVG_whitenoise.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022saros_mansionlobby.png
+
+:audio[] /audio/bgm/GF_EV4_Map3.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……斯塔西大楼附近。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">指挥官，我们这边追踪到斯提克斯的讯号消失在了白区。</span></p>
+
+:classes[!fade-in] :sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">而且，这里最明显的建筑——是斯塔西的总部大楼。</span></p>
+
+:sprites[UMP45Mod/0/同时置暗,通讯框] :remote[UMP45Mod/0] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">如果只是进入建筑的话，我们的追踪仍然有效。</span></p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">但她的讯号直接消失了，我们认为她进入了地下。</span></p>
+
+:sprites[UMP45Mod/0/同时置暗,通讯框] :remote[UMP45Mod/0] :narrator[指挥官] :color[#fff] <p>地下……</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，地下是白区的范围。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>斯塔西的情报服务器就在白区的地下……AK-12进去过。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>能拿到进入白区的权限吗？</p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">当然，不然你以为我们当初是怎么进去救你的？</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_elevator_b.png
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离尼德霍格协议的最后生效期限还剩10小时15分钟。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在404的帮助下，通向白区的电梯权限落入了指挥官手中。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官将人形们分成数个小队，权限即将中止的人形小队被留在了外面驻守，剩余的跟随指挥官进入白区。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，截止现在，我们已经损失了20%左右的战斗力。</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>都安置好了吗？</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>嗯，尽可能放在安全的地方了。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>也通知了IOP来回收的地点。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>好，继续前进。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_passageway_a.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……白区。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离尼德霍格协议的最后生效期限还剩9小时45分钟。</p>
+
+:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，白区有很多人类士兵把守，我们要尽可能潜伏。</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>明白，我们的目标是帕拉蒂斯，她们应该也不会与人类士兵碰面。</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>准确说来，她们应该比我们更怕暴露。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>好的，这边的建筑材料隔音效果很好，我们尽量不惊动人。</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>好。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>45，有斯提克斯的行踪了吗？</p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">她最后的踪迹显示她进入了白区内部，但我无法识别具体的路径。</span></p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">白区的阻隔太多，我们只能沿着不同区域找找。</span></p>
+
+:sprites[UMP45Mod/0/同时置暗,通讯框] :remote[UMP45Mod/0] :narrator[指挥官] :color[#fff] <p>收到。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官做出继续前进的手势。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_whitearea.png
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……斯塔西数据中心区域。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离尼德霍格协议的最后生效期限还剩8小时50分钟。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>指挥官……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45凝重地转向指挥官。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>有什么发现？</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>……</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>指挥官……这里……</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>是蜂针系统数据中心。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一时没有明白UMP45回答的意思，指挥官怔忪地看着身边无数台服务器组成的数据中心。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>蜂针？这里就是蜂针系统的服务器所在地？</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>……符合一些猜测。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Pause.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>瞬间，之前的种种信息快速涌向指挥官的大脑，像一场海啸，又像一场龙卷风。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_whitearea.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>原来是这样……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>斯塔西……一直和帕拉蒂斯有合作。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>难怪他们关于帕拉蒂斯的情报如此准确……</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>另外，我们刚刚截取到了一则重要情报。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>关于瓦尔基丽计划的最后一步……</p>
+
+:sprites[UMP45Mod/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>最后一步？是什么……</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>一台手术，最后的手术。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>而现在，他们需要的一切准备都已经齐了。</p>
+
+:sprites[UMP45Mod/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，我们已经丧失了38%左右的战斗力，时间不多了……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>斯提克斯不在这里，说明她去的地方，比这里更重要。</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>我们刚刚找到了通向更深层的电梯，正在破解权限中。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>好，我先集合小队。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>留一部分人形在这里继续调查蜂针系统。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咬咬牙，指挥官聚拢剩余的人形小队，朝着白区的深处前进……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_elevator_b.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离尼德霍格协议的最后生效期限还剩8小时5分钟。</p>
+
+:classes[!fade-in] :sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，我们还剩下55%的战斗力。</p>
+
+:classes[!fade-in] :sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>到目前为止，我们的计划都很顺利。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>刚刚和45她们同步了情报，斯提克斯没有再继续移动了。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>这意味着，她发现了追踪器的存在，或者，她现在有了不必继续逃跑的底气。</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>不管是哪种可能，接下来都不会太简单。</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯，我会做好部署。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，请优先保全你自己。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bridge.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离尼德霍格协议的最后生效期限还剩8小时。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形小队们鱼贯涌入狭窄的走廊。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[MSBS/0/position] :remote[] :narrator[MSBS] :color[#fff] <p>指挥官，确定安全。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>嗯。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>走廊内没有设置房间，唯一的出口似乎就是尽头的大门。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>确认走廊内没有埋伏后，指挥官示意小队逐个继续前进。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>寂静的走廊里，只有人形们细碎的脚步声。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bridge.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>很快，先遣小队的人形接触到了走廊尽头的大门……</p>
+
+:classes[!fade-in] :sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>等等！</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>数支尖锐的金属尖刺从门内穿出，向人形们的方向延伸——</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>来不及做出任何反应，先遣小队的几名人形在瞬息间倒在了地上。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>是帕拉蒂斯的讯号！</p>
+
+:audio[] /audio/bgm/BGM_ev2412_GoTime.m4a
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>留下数枚圆形孔洞的大门缓缓上升，展露出了背后的身影。</p>
+
+:sprites[NPC-Styx/6/position,gradientshow] :remote[] :narrator[斯提克斯] :color[#fff] <p>终于来了，我还担心你们赶不过来，特意帮你们搞定了一些沿路的守卫呢。</p>
+
+:sprites[NPC-Styx/6/position,gradientshow] :remote[] :narrator[斯提克斯] :color[#fff] <p>没想到你们提前抵达了~</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>别着急，好戏还在后面。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形小队们立刻展开阵型，迎击斯提克斯。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>斯提克斯却丝毫没有走出大门的意思，她把玩着手中散发着异样光彩的长鞭。</p>
+
+:sprites[NPC-Styx/7/position] :remote[] :narrator[斯提克斯] :color[#fff] <p>你们怎么不过来？快来啊~</p>
+
+:sprites[NPC_Stevens520/1/position] :remote[] :narrator[史蒂文斯520] :color[#fff] <p>真卑鄙啊，守着这样的地形，我们很难攻下。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>霰弹队，准备。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>无视了对方的挑衅，指挥官冷静地集合了高防御人形。</p>
+
+:sprites[TPS/0/] :remote[] :narrator[TPS] :color[#fff] <p>这个看起来是高难度的BOSS，不好攻克哦。</p>
+
+:sprites[SPAS15/0/] :remote[] :narrator[SPAS-15] :color[#fff] <p>不行就到后面去！让我来顶上！</p>
+
+:sprites[MK3A1/0/] :remote[] :narrator[MK3A1] :color[#fff] <p>需要我帮你们做个临时的盾牌加固吗？</p>
+
+:sprites[M6ASW/0/] :remote[] :narrator[M6 ASW] :color[#fff] <p>注意队形，出发。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M6聚拢了霰弹人形，大家举起盾牌，在身后人形的火力支援下冲向了走廊……</p>
+
+:sprites[NPC-Styx/6/position] :remote[] :narrator[斯提克斯] :color[#fff] <p>很聪明嘛，立刻就想到拿这种战术……不过没用的哦~</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在娇俏的笑声中，斯提克斯的身影从大门边消失。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>全体戒备。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_21Winter_Open_Light.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>黑暗突如其来地降临。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2022winter_bridge.png
+
+:se[] /audio/se/AVG_NightVision_Start.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形们冷静地开启夜视，等待着敌人的来袭。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>在等我吗？</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[TPS/0/shake] :remote[] :narrator[TPS] :color[#fff] <p>……！</p>
+
+:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>TPS的盾牌砸落在地，连带着握枪的手也剧烈颤抖起来。</p>
+
+:sprites[NPC-Bramedb/5/] :remote[] :narrator[布拉梅德] :color[#fff] <p>哎呀，被我骇入了心智还在苦苦挣扎呢，真是可爱啊~</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像是从阴影中脱胎而生，布拉梅德依附在TPS身边，满意地欣赏着自己的作品。</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>霰弹小队立刻撤出距离，对准布拉梅德。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>布拉梅德……</p>
+
+:sprites[SPAS15/0/] :remote[] :narrator[SPAS-15] :color[#fff] <p>她的心智被控制了！</p>
+
+:sprites[M6ASW/0/] :remote[] :narrator[M6 ASW] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不忍心再继续观看TPS的挣扎，M6果断开枪，结束了TPS的痛苦。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[M6ASW/0/] :remote[] :narrator[M6 ASW] :color[#fff] <p><span style="font-size: 1.0em">集火！</span></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>愤怒的子弹朝着布拉梅德的方向倾泄而去，对方灵敏地回到了大门内。</p>
+
+:sprites[NPC-Bramedb/5/] :remote[] :narrator[布拉梅德] :color[#fff] <p>啊呀，比起之前，你们这次对同伴下死手的速度快了不少嘛~</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>冲锋！</p>
+
+:se[] /audio/se/AVG_Team_Running.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>趁着布拉梅德的后退，霰弹小队发起冲锋，突破了走廊的封锁……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202410_industrialpark.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离尼德霍格协议的最后生效期限还剩6小时15分钟。</p>
+
+:classes[!fade-in] :sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>指挥官，根据情报，瓦尔基丽计划的最后一台手术就在这里进行……</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[AR18/2/position,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>难怪这里的守卫程度和之前的帕拉蒂斯基地根本不是一个量级。</p>
+
+:sprites[AR18/2/position] :remote[] :narrator[AR-18] :color[#fff] <p>这里并不只有斯提克斯和布拉梅德……</p>
+
+:se[] /audio/se/AVG_BaseDoor_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着最后一个人形踏入实验室，大门再度关闭了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>熟悉的身影从空中缓缓落下。</p>
+
+:sprites[NPC-MorridowNew/1/gradientshow] :remote[] :narrator[默莉朵] :color[#fff] <p>又见面了，指挥官。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-MorridowNew/1/] :remote[] :narrator[默莉朵] :color[#fff] <p>喜欢这一次的陷阱吗？</p>
+
+:sprites[NPC-MorridowNew/1/] :remote[] :narrator[默莉朵] :color[#fff] <p>怕你觉得踩中得太轻易，特意给你设置了一些前奏~</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不过是为你们的死亡再多拖延一点时间罢了。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一抹白色的优雅身影风一般冲向人形，顷刻间，斩断了数名人形的躯体。</p>
+
+:sprites[NPC-MorridowNew/1/] :remote[] :narrator[默莉朵] :color[#fff] <p>赫柏姐姐真是着急，我话还没说完就开始演出了。</p>
+
+:sprites[NPC-Hebe/5/] :remote[] :narrator[赫柏] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>立于人形小队中央的赫柏挑了挑眉，无声地继续着杀戮的演出。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>忤逆，包围她，限制她的行动。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>是。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>45，协助忤逆。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>收到。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>响亮的长鞭抽打声。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>RO，你带着AR小队迎击斯提克斯。</p>
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>是！</p>
+
+:sprites[M4 SOPMOD IIMod/3/shake] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">看我把她撕得稀巴烂！</span></p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[AR-15] :color[#fff] <p>指挥官，小心布拉梅德的心智攻击。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>嗯，我知道。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>AR-18，你带着史蒂文斯520和电子战特化人形小队对付布拉梅德。</p>
+
+:sprites[AR18/4/position] :remote[] :narrator[AR-18] :color[#fff] <p>明白。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看向不断流逝的时间，指挥官的目光直勾勾望向实验室的后方——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那里就是所谓的“最后一台手术”的实施地点。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>据拉普拉斯所说，威廉就是这台手术的主刀。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离杀死威廉，结束这一切悲剧，仅差一步之遥。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>和自己拿到金星勋章是一样的距离。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>想到为了这台手术而被牺牲的一切，指挥官只觉得一阵阵厌烦和恶心。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这就是所谓的加冕风暴。试图用六百万人的鲜血作王冠，为欲望和野心加冕。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>现在……是时候捣毁这一切了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

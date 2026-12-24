@@ -1,0 +1,516 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak12/pic_AK12.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ak12/AK12_laugh.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94/pic_AN94.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"10\", \"url\": \"/images/npc-ange/NPC-ange_griffin_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"11\", \"url\": \"/images/npc-ange/NPC-ange_griffin_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"12\", \"url\": \"/images/npc-ange/NPC-ange_griffin_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/npc-ange/NPC-ange_griffin_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"19\", \"url\": \"/images/npc-ange/NPC-ange_jobless_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"21\", \"url\": \"/images/npc-ange/NPC-ange_jobless_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"16\", \"url\": \"/images/npc-ange/NPC-ange_jobless_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"15\", \"url\": \"/images/npc-ange/NPC-ange_jobless_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AK12Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_10.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/bgm/BGM_TalesofTheBlackFreighter.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/bgm/BGM_23S_Crossroads_Warrior.m4a\", \"/audio/bgm/BGM_23S_War_Sacrifice.m4a\", \"/images/background/2020summerflowerfield.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/images/background/bg-monument.png\", \"/audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a\", \"/images/background/2021white_bar.png\", \"/audio/se/AVG_va_addingredient.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_20Winter_Chains_Break.m4a\", \"/images/background/17xh-shootingrange.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/2019summer_12.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>胜利是人类的，死亡是人形的，而到最后，又只有人类拥有死亡的权利。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……真是一句屁话。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>倘若不能代替人类去死，那人形存在的意义又是什么？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人类的死，毫无疑问是人形的过错。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……况且，根本没有人形能真正理解死亡究竟意味着什么。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>亦或是……知晓它会给我们带来什么。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">AK-12，你的任务是歼灭将于两小时后通过这里的小队。</span></p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="color: #00CCFF">总共十二名人类，全部歼灭，不能放过任何一个活口。</span></p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>是。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>皮肤、血液、脂肪、肌肉、骨骼、内脏……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人类的身体是由这些部分组成。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>所谓死亡，就是剥离人类身体的部分。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>大面积的皮肤受损，失血过多，肌肉撕裂，骨骼断裂，内脏破裂……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人类就是这样脆弱的存在。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>对人类而言，生与死是两扇紧紧相邻的门。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-shootingrange.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>按照约定时间，AN-94和AK-12抵达了训练场。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>……</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>你在紧张吗？</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>嗯……不知道指挥官是什么样的人，能不能相处融洽。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>担心这个……不如来跟我赌一把她能坚持多久。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>坚持多久？</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>当我们的老大，可不是一件简单又快乐的工作。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[？？？] :color[#fff] <p>赌注是什么？</p>
+
+:audio[] /audio/bgm/BGM_TalesofTheBlackFreighter.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个陌生的声音从头顶方向传来。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>紧接着，唰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>矫健的身影从二楼跃下。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[？？？] :color[#fff] <p>肖可是给我开了不错的价格，我赌我自己能坚持到合约结束。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>您是安洁指挥官吗？抱歉，我们刚刚——</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>你喜欢什么赌注？</p>
+
+:sprites[NPC-Ange/11/] :remote[] :narrator[？？？] :color[#fff] <p>我知道肖藏伏特加的地方。</p>
+
+:sprites[NPC-Ange/11/] :remote[] :narrator[？？？] :color[#fff] <p>你去把她的伏特加全部偷出来。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>……那是她宿舍里唯一的保险柜。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>我不知道密码。</p>
+
+:sprites[NPC-Ange/12/] :remote[] :narrator[？？？] :color[#fff] <p>啧，密码是六个零。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[AK12/4/] :remote[] :narrator[AK-12] :color[#fff] <p>成交。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>女人满意地眯起了眼，AK-12注意到对方一直在观察她们。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>自我介绍下，我的代号是“安洁莉娅”，目前是格里芬PMC的指挥官。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你们接下来的训练由我负责，肖已经将权限转移给我了。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>是。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>那你应该看过档案了，你觉得我们怎么样？</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁已经打开战术平板安排起了训练内容。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你们俩挺强的，配合也很默契。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>至少比你跟AK-15的配合要默契得多了。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>虽然她的性能比较优秀，但你们1加1的结果比两个AK-15要出色。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>就是……</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/13/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>名字有点土，“狼群小队”？</p>
+
+:sprites[NPC-Ange/13/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>大概每个人形制造商都会有个基础款叫这名字。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>你想改的话，我想肖也不介意。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>以后再说吧，现在开始第一次训练。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你们的任务是护送我安全抵达目标地点。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>记住，我现在是一个手无寸铁的人类，你们俩就是我存活的唯一希望。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>您作为护送目标？可是这次的训练是实战……</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>为了您的安全起见，请使用傀儡吧。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>这就是训练的目的。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你们不可能一辈子都护送乖巧听话的傀儡吧？别忘了，爱作死的人类才是你们最常接触的目标。</p>
+
+:sprites[AK12/4/] :remote[] :narrator[AK-12] :color[#fff] <p>看来我们遇到一个喜欢折腾的指挥官了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AN94/0/] :remote[] :narrator[AN-94] :color[#fff] <p>是！那么请穿上防弹衣和——</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>不需要。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>立刻出发。</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不等两人回应，安洁率先走向了训练场的入口。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>……看来我这次要赌输了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-ruinedcity.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>停顿在身后的脚步声，AK-12不用回头就知道是那位新接手的指挥官。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>安洁指挥官，来得真晚啊，任务已经完成了。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁扫了一眼横七竖八躺在地上的十二名士兵。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>他们的身份识别牌呢？</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>任务内容没有包含身份信息搜索。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>和任务无关，全部搜集给我。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>是。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>虽然并不清楚理由，但AK-12还是按照安洁的命令完成了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>十二枚身份识别牌来到了安洁的手中。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>记住他们的名字。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>……可是他们都死了，之后也不会用上这些信息。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你夺走了他们的生命，因此你需要记住。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_20Winter_Chains_Break.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>叮铃——安洁将身份识别牌放在了AK-12的手掌上。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>这就是死亡的重量。</p>
+
+:sprites[NPC-Ange/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>它可以很轻盈，也可以很沉重。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2020summerflowerfield.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_23S_War_Sacrifice.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在AN-94的搀扶下，重伤初愈的安洁慢慢走到了一块墓碑前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>碑上刻着“拉姆赞”的名字，相邻的碑上刻着“艾赫明”。</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>安洁，花在这里。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁从AK-12的手里接过两把花束，放在了墓碑前。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在长久的凝视后，安洁转身握住AN-94搀扶的手，一言不发地转身离开了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>我以为你来是想说点什么。</p>
+
+:sprites[NPC-Ange/21/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>跟听不见的人有什么好说的。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>那有什么必要走这么远？这块墓地可不好找。</p>
+
+:sprites[NPC-Ange/21/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>医生说我该练习走路了。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>你刚刚盯着墓碑看的时候，在想些什么？</p>
+
+:sprites[NPC-Ange/21/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>发呆。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>然后呢？</p>
+
+:sprites[NPC-Ange/21/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>没有然后了。</p>
+
+:sprites[AK12/0/] :remote[] :narrator[AK-12] :color[#fff] <p>我不明白，这有什么意义？</p>
+
+:sprites[NPC-Ange/19/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>意义不是靠想出来的，在你该知道的时候，它会自己蹦出来。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12停下脚步，回望被遗忘在黄昏中的小小一方墓碑。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>石刻的墓碑很重，下面压着的棺材却很轻。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>因为那里面没有尸体，只有一些衣物。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这就是死亡的重量吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-monument.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>幻象消失了。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>雨雪混杂着落在AK-12的身上。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>今天不是三战纪念的日子，法兰克福的烈士纪念碑附近冷冷清清。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12得以放松地站在碑前凝望。</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁的遗留物屈指可数。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>来自“负罪者”机甲的一小块碎片，几件换洗的衣服。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>以及，自己从指挥官那里要回的“铁腕”装置。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12早已熟稔于心，她翻看着手中每一件物品，像是企图从中寻找什么谜题的答案。</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>安洁，直到最后，你还是没有回答我。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>大雪簌簌地落下。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>层层叠叠，像一张洁白的画纸铺在了人间。</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>安洁……告诉我，如果说你看到我们现在的样子，你还会做出一样的决定吗？</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>你曾经说过，活着的人没有资格评判别人的牺牲是否有意义。</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>可是死亡究竟带来了什么？</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>这个世界什么也没有改变。</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+
+:sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>或许奇怪的是我，在死亡中寻找意义，本身就是件毫无意义的事。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>按照安洁过去的习惯，AK-12将一束鲜花放在纪念碑前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2019summer_12.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>雪已经停下，在道路的两侧积起白线。</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>街边只有一片萧瑟，AK-12撬开了一家早已关掉的酒吧大门。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2021white_bar.png
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘎吱。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>光随着她一同闯入封闭多时的酒吧，激起的灰尘在空中飞舞。</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12走到吧台边，毫不在意地坐上了积满灰尘的高脚凳。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>……老样子，冷冻伏特加吗？</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>对着身边的空气喃喃自语着，AK-12取出了伏特加和两只杯子，分别斟满。</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>我一般可是不喝这种的……你面子可真大。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12摇晃着杯子，轻轻呢喃。</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>安洁，走到今天，你后悔过吗？</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>心智空间内，AK-12投影出安洁莉娅的模样。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那时候的她，意气风发。</p>
+
+:audio[] /audio/bgm/BGM_23S_Crossroads_Warrior.m4a
+
+:sprites[NPC-Ange/16/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">有什么好后悔的？</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁的身影从空中浮现，坐在了她的身边。</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>也许，你跟我走，能多活几年。</p>
+
+:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">如果做不到我想做的事，长寿又有什么意义？另一种折磨罢了。</span></p>
+
+:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">你专门跑到这家酒吧，就为了说这些？</span></p>
+
+:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">别以为我不记得，这里是我曾经请你喝酒的酒吧。</span></p>
+
+:sprites[NPC-Ange/16/scale|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>是啊……也就几年，一切都变了。</p>
+
+:sprites[NPC-Ange/15/scale|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">你再这样肉麻下去，我要起鸡皮疙瘩了。</span></p>
+
+:sprites[NPC-Ange/15/scale|NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>我本来以为会有很多话想跟你说。</p>
+
+:sprites[NPC-Ange/15/scale|NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>但是看见你的时候，突然觉得没有什么好说的了。</p>
+
+:sprites[NPC-Ange/15/scale|NPC-AK12Mod/10/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">那我可以走了？</span></p>
+
+:sprites[NPC-Ange/15/scale|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>安洁。</p>
+
+:sprites[NPC-Ange/15/scale|NPC-AK12Mod/4/] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">嗯。</span></p>
+
+:sprites[NPC-Ange/15/scale|NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>我现在知道死亡的意义了。</p>
+
+:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁把玩着手里的酒杯，笑了笑后和AK-12碰杯一饮而尽。</p>
+
+:sprites[NPC-Ange/16/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">那就记住它，然后继续走下去。</span></p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>直到死亡降临？</p>
+
+:sprites[NPC-Ange/16/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">直到死亡降临。</span></p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>可是人形没有死亡。</p>
+
+:sprites[NPC-Ange/16/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">会有的。</span></p>
+
+:sprites[NPC-Ange/16/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">人类总有一天会灭绝，人形也会有这一天。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知道是不是酒精的作用，安洁的身影似乎缥缈了起来。</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>安洁。</p>
+
+:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">又怎么了？</span></p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>你要记得，你还欠我一顿酒。</p>
+
+:sprites[NPC-Ange/21/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>我后来把肖的保险柜偷了出来。</p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>密码真的是六个零。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁烦恼地揉了揉头。</p>
+
+:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">我欠了太多人酒了，下辈子只能开酒窖才还得清。</span></p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>那很好，这样你能活得久一点。</p>
+
+:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁无奈地扬扬眉，身影快要被漏进来的光芒吞没。</p>
+
+:sprites[NPC-AK12Mod/10/] :remote[] :narrator[AK-12] :color[#fff] <p>安洁。</p>
+
+:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">嗯？</span></p>
+
+:sprites[NPC-AK12Mod/4/] :remote[] :narrator[AK-12] :color[#fff] <p>再见了。</p>
+
+:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p></p>
+
+:sprites[NPC-Ange/15/scale] :remote[] :narrator[安洁莉娅] :color[#fff] <p><span style="color: #00CCFF">……12，再见。</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眨了眨眼，安洁已经从满是霉味和灰尘的酒吧中消失了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12身边的座位依然蛛网遍布，桌上的两只酒杯盛满了伏特加。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

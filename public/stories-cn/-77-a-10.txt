@@ -1,0 +1,688 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/ro635mod/pic_RO635Mod_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ro635mod/pic_RO635Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow_laugh.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/nytoisomer/Nyto_Isomer_Shadow.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"8\", \"url\": \"/images/npc-kalin/版娘-8.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-kalin/版娘-3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-kalin/版娘-1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-kalin/版娘.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-kalin/版娘-7.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-kalin/版娘-5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Machlian\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-machlian/NPC-Machlian(3).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-machlian/NPC-Machlian(2).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-machlian/NPC-Machlian(5).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-machlian/NPC-Machlian(6).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-machlian/NPC-Machlian(7).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-machlian/NPC-Machlian(8).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-ange/NPC-Ange.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-ange/NPC-Ange(3).png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/SAC_2045_LighterOpen.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Rope.m4a\", \"/images/background/2021white_berlin.png\", \"/audio/bgm/GF_Memorial.m4a\", \"/images/background/2021white_griffinspawar.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_21winter_avg_mahaline.m4a\", \"/audio/bgm/GF_EV9_Intermission.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/bgm/GF_Daily02_loop.m4a\", \"/images/background/2021summer_militaryairport.png\", \"/images/background/black.png\", \"/images/background/2021summer_street.png\", \"/images/background/2021white_bar.png\", \"/audio/bgm/BGM_AuguriesofInnocence.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/images/background/2019summer_7.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/images/background/2021white_jail.png\", \"/audio/bgm/BGM_ev2408_LoveStory.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_militaryairport.png
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在与克鲁格先生结束会面之后不久，我抵达至机场。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一眼扫过去，AR小队已经到齐了，该带的都带了。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只是……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我四下环顾，本该出现在视野之中的那个活泼少女，并没有按照往常一样出现。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>有什么东西悄悄地空了一块。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>今日的夜空，真是晴朗啊……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不知为何，此时的我感觉这样的夜晚，非常适合离别。</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>指挥官！这一次的任务到底是什么呀？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个跳脱的声音将我从惆怅之中拉回现实，我整理了一下表情，然后转过身来。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>是我们从来没有接过的任务类型。</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>诶？难道是……</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我将任务目标的照片放在了候机区的桌子上。</p>
+
+:sprites[M4 SOPMOD IIMod/0/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>怎么是个女孩子？</p>
+
+:sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>……这是？</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[AR15] :color[#fff] <p>我们这次的调查对象还是保护目标？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>都不是。我们这次的任务是潜入位于柏林的伯恩村，找到目标人物，将其带往指定地点。</p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[丹德莱] :color[#fff] <p>拐走少女？确实是从没接过的任务类型。</p>
+
+:sprites[NytoIsomer/4/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>获取任务目标后，会有人来接应我们的。</p>
+
+:sprites[NytoIsomer/4/] :remote[] :narrator[丹德莱] :color[#fff] <p>啧，每一次任务不都这么说？反正到最后还不是只有我们自力更生。</p>
+
+:sprites[NytoIsomer/4/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[AR15] :color[#fff] <p>我们执行任务，她怎么也跟来了？</p>
+
+:sprites[NytoIsomer/3/] :remote[] :narrator[丹德莱] :color[#fff] <p>你们有你们的任务，我也有我想要找到的谜底。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这次的任务跟帕拉蒂斯有着密切的联系，丹德莱也能帮上很多忙。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>丹德莱站在AR小队后面，像是没有看见AR15冰冷的眼神一样。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我无奈地笑了笑，通讯器恰好在这时响起。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>稍等我一下。</p>
+
+:sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>明白。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我走到一边打开来看，是格琳娜住院的那所医院发来的最新报告。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>光是看到发信人是格琳所属的医院，我的心咯噔一声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>紧接着，它像是被火舌舔舐一样，难以自制地焦躁起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>直到报告末尾的结论锁定了我的目光。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“疑似轻微细菌性肺炎，正在执行静脉输液治疗。后续病况仍需观察，建议患者静养。”</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>细菌性肺炎？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我记得以当前的医疗水平来说，细菌性肺炎似乎……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>打几天点滴就能解决？而且还是轻微的？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>也就是说格琳没事！</p>
+
+:audio[] /audio/bgm/GF_Memorial.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>还好……还好……</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我捏着手里的通讯器，如释重负。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哒哒哒……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正当我为格琳的身体情况感到高兴的时候，我忽然听到了远方传来急匆匆的脚步声。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[NPC-Kalin/8/] :remote[] :narrator[格琳娜] :color[#fff] <p><span style="font-size: 1.0em">指、挥、官！</span></p>
+
+:sprites[NPC-Kalin/8/] :remote[] :narrator[格琳娜] :color[#fff] <p>出任务为什么不跟我说！！</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_Jet_Passby.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_berlin.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不得不说，我还是低估了格琳的工作热情……和毅力。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在经过检查，确定自己的身体并无异样之后，格琳当天便火速办理了出院，随即，在回到基地后，得知了我前往柏林的消息。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……然后，她就立刻飞速地跟了过来。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_street.png
+
+:classes[fade-in !blank] :sprites[NPC-Kalin/3/] :remote[] :narrator[格琳娜] :color[#fff] <p>指挥官没我在怎么行！</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/3/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>坦白说，在经历了那么多的风雨之后，对执行这样的任务，我已经没了太多的紧张感。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但……格琳娜的到来，仍是让我感到安心了许多。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>或者说不仅是我，就连AR小队和404小队的诸位，似乎也因为格琳在这里，而变得活络了许多。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我们都知道，这一次的德国之行，是真正的深入虎穴，比起叶戈尔那直来直去的枪火，这种面对未知敌人的压力，更是让我们不敢懈怠。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而格琳的存在，大大地消除了我们的压抑，让我们的气氛也变得轻松许多，有些时候，我甚至觉得，好像从来没有离开过基地。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这并不是因为格琳什么都不知道，相反，我认为她一定是故意这样做的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不论到了何时，她都知道我们最需要的是什么。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这种日常感，就是现在的我们最需要的支持。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而且，有她在，在一些特殊场合，的确比我更有帮助。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>比如说……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2019summer_7.png
+
+:audio[] /audio/bgm/GF_21winter_avg_mahaline.m4a
+
+:classes[fade-in !blank] :sprites[NPC-Machlian/3/shake] :remote[] :narrator[玛赫莲] :color[#fff] <p>你们是什么人……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……面对这个惊慌的少女，我们之中没有一个人能够安抚她的情绪。</p>
+
+:sprites[NPC-Machlian/3/] :remote[] :narrator[玛赫莲] :color[#fff] <p>你们不是人类……你们要对我做什么？！</p>
+
+:sprites[NPC-Machlian/3/] :remote[] :narrator[玛赫莲] :color[#fff] <p>是他们派来抓我的吗！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛赫莲掏出了一把小匕首，因为紧张，她的手剧烈抖动着。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在发现AR小队并非常人之后，对我们这群陌生人，她更加感到畏惧。</p>
+
+:sprites[NPC-Machlian/3/] :remote[] :narrator[玛赫莲] :color[#fff] <p>你们不要过来！不准碰我！</p>
+
+:sprites[NPC-Machlian/3/] :remote[] :narrator[玛赫莲] :color[#fff] <p>我是不会跟你们回去的！绝对不！！！</p>
+
+:sprites[NPC-Machlian/3/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你先冷——</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>您先冷静一下！圣女小姐！</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>我们不是什么坏人……那个，你看，我没带武器，只是个普通人哦？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜带着她最擅长的亲切笑容，小心地靠近了那个惊慌的少女。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她并非军人，也不是人形，模样看起来比对方还要楚楚可怜，在我们这一群人当中，还真就是她最能让人放下戒备。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我注意到SOP2已经悄悄摸到了玛赫莲的身后，但只在一瞬的迟疑后，我便轻轻摇头示意。</p>
+
+:sprites[NPC-Machlian/2/] :remote[] :narrator[玛赫莲] :color[#fff] <p>你……你们……到底是什么人？</p>
+
+:sprites[NPC-Machlian/2/|NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>我们是好人——虽然自称的好人听起来不太可信。</p>
+
+:sprites[NPC-Machlian/2/|NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>但我们绝对不打算伤害你，你看，我们有这么多人形，大家还都拿着枪。</p>
+
+:sprites[NPC-Machlian/2/|NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>真要对你做什么，就不会让我来跟你说话啦，对不对？</p>
+
+:sprites[NPC-Machlian/2/|NPC-Kalin/1/] :remote[] :narrator[玛赫莲] :color[#fff] <p>可是……</p>
+
+:sprites[NPC-Machlian/2/|NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>我知道，你现在肯定觉得很害怕，毕竟……刚才那群家伙居然敢那么对你！</p>
+
+:sprites[NPC-Machlian/2/|NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>真是太可恶了！指挥官也是实在看不下去，才会把你带出来的！</p>
+
+:sprites[NPC-Machlian/3/shake] :remote[] :narrator[玛赫莲] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜的话，像是勾起了玛赫莲的记忆，她的脸色惨白了一些。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但同时，也让她理清了思绪——她回想起来，当时，是我将她从那里带出来。</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>现在，那些人还追在我们屁股后面呢，你肯定不想被他们抓回去吧？</p>
+
+:sprites[NPC-Machlian/2/] :remote[] :narrator[玛赫莲] :color[#fff] <p>可是……</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>别担心！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜笑着再次靠近了她，双手握住了玛赫莲拿着匕首的手。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛赫莲吓了一跳，但却是因为生怕匕首刺到格琳娜。</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>有指挥官在，我们不会有事的。</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>哼哼，天塌下来，也有指挥官给我们顶着呢！</p>
+
+:sprites[NPC-Machlian/2/] :remote[] :narrator[玛赫莲] :color[#fff] <p>指……挥官？</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>我说，你们还打算聊多久？</p>
+
+:sprites[/0/] :remote[] :narrator[丹德莱] :color[#fff] <p>难道你们忘了背后还有追兵吗？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……没错，有什么话，还是等到了安全的地方再说吧。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>如果你愿意相信我们，就跟我们一起逃吧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛赫莲的目光在我和格琳娜之间来回游移。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>最终，看着格琳娜那让人无法拒绝的笑容，她还是点了点头。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_griffinspawar.png
+
+:audio[] /audio/bgm/BGM_AuguriesofInnocence.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……柏林市区，临时指挥部。</p>
+
+:classes[!fade-in] :sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你的名字是玛赫莲，对吗？</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>是。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>那你呢？你是谁？</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……你可以叫我罗宾。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>罗宾……</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>我明白了。不管怎样，你总归救过我。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官从平板上的资料里抬起头，仔细端详起了玛赫莲的样子。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刚刚从强制昏迷中醒来，玛赫莲的脸上还带着几分睡意和迷惘。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>长相确实和资料中默莉朵的照片近乎一致，但散发出的气质却又和默莉朵大相径庭。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>究竟是默莉朵太善于伪装，还是真的是另一个人？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>抱歉，我能冒昧的问一句，你是帕拉蒂斯吗？</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[玛赫莲] :color[#fff] <p>我不是帕拉蒂斯，我是普通人类。</p>
+
+:sprites[NPC-Machlian/6/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Machlian/6/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>据我所知，有一个帕拉蒂斯少女跟你的外貌完全一致。</p>
+
+:sprites[NPC-Machlian/6/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你听过那个名字——默莉朵。</p>
+
+:sprites[NPC-Machlian/6/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我记得你当时的表情，十分抗拒。</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……</p>
+
+:sprites[NPC-Machlian/6/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你们之间是什么关系？</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……</p>
+
+:sprites[NPC-Machlian/6/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>还是说，你就是她？</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[玛赫莲] :color[#fff] <p>我的名字只有一个——玛赫莲，这是我唯一的称呼。</p>
+
+:sprites[NPC-Machlian/7/] :remote[] :narrator[玛赫莲] :color[#fff] <p>如果非要说起那个人，是我一辈子都不想再提及的名字。</p>
+
+:sprites[NPC-Machlian/7/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你不是她吗？</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[玛赫莲] :color[#fff] <p>我以我的性命发誓。</p>
+
+:sprites[NPC-Machlian/6/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>不愿意说出你们的关系？</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[玛赫莲] :color[#fff] <p>也许我不会知道你的真名，但在我心里，罗宾，我没必要对你说谎。</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[玛赫莲] :color[#fff] <p>她的秘密我不关心，也不想知道，我只想一辈子都不跟她有任何联系。</p>
+
+:sprites[NPC-Machlian/6/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>那你为什么会出现在伯恩村？</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[玛赫莲] :color[#fff] <p>你应该知道，我从一开始就说过了。</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[玛赫莲] :color[#fff] <p>治疗辐射病人，就是我的目的。</p>
+
+:sprites[NPC-Machlian/6/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>为什么？</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>没有为什么，既然我能治疗，我就应该去治疗。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>斯达夫庄园的建立时间并不长，在来到这里之前，你在哪里？</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>是在其他地方治病救人吗？</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>算是吧。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>那你是怎么治疗的呢？</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>据我所知，这世上并没有特效药能够治疗辐射病。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>但你可以，这我也见到了。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>如果你从我这里要找到的情报是如何去救辐射病人。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>你可以直接把人带来，我会救助。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>抱歉，如果让你产生了误会，那很不好意思。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>但我并没有需要被救助的亲人或是朋友……一定要说的话，你救助的每一个人。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>就是我希望你救助的人。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……我不明白，如果不是这样，你为什么要把我带到这里？</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>很多人都因为这个想要绑架我。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>要么是有重要的人生了病，要么……是想要靠我牟利。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>你不是前者的话，就是后者吗？</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我对钱没有兴趣。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……虽然我们相处的时间很短，但我相信你。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>如果你真的没有恶意，我希望你能放我走。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>还有很多病人在等着我。</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[玛赫莲] :color[#fff] <p>我是真心想要治疗辐射病人。</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[玛赫莲] :color[#fff] <p>不论是伯恩村的村民，还是世界上的其他人。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我非常尊重你的这种想法，但是……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……“吱呀”一声，格琳娜推门进来。</p>
+
+:sprites[NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>指挥官，伯恩村的资料我已经整理好了。</p>
+
+:sprites[NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>……呀，你好呀！</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……你好。</p>
+
+:audio[] /audio/bgm/BGM_ev2408_LoveStory.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>见到这个之前对自己亲切相待的女孩，玛赫莲的脸色也缓和了许多。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……但是，伯恩村并不值得你施展抱负的地方。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官拿起格琳娜带来的资料。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你说对你有所图的人无非两种，那我就告诉你，伯恩村那些人两者皆是。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你不相信的话，这里有很多证据。</p>
+
+:sprites[NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>都是我整理的，资料的来源也都标在上面，绝对可信。</p>
+
+:sprites[NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>玛赫莲小姐，你肯定是被他们骗了！</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛赫莲无言地拿起那些资料，脸上的表情短暂地变得有些悲伤，但很快恢复了常态。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>你们……</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……为什么会知道默莉朵？</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>你们，把我带过来的时候，和帕拉蒂斯……发生了战斗。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>你们到底是什么人？</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……我暂时不能向你透露我们具体的身份。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>但有一点是肯定的——我们是帕拉蒂斯的敌人。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你问我们把你带过来到底有什么图谋，那我就回答你。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我们既不贪图你的能力，也并非要靠你牟利——我们找你的唯一理由。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>就是因为你有着和默莉朵相似的面孔，而我们非常确信，默莉朵是帕拉蒂斯盘根错节的阴谋中的一环。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我们找你，是为了摧毁帕拉蒂斯。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>别无二心。</p>
+
+:sprites[NPC-Machlian/5/|NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>我相信玛赫莲小姐喔？</p>
+
+:sprites[NPC-Machlian/5/|NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>虽然我也看过那个叫默莉朵的家伙的照片，真的和玛赫莲小姐一模一样。</p>
+
+:sprites[NPC-Machlian/5/|NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>但我相信你肯定不是坏人！</p>
+
+:sprites[NPC-Machlian/5/|NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>所以……肯定有别的隐情。</p>
+
+:sprites[NPC-Machlian/5/|NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>我们不会强迫你，但如果你愿意告诉我们，也许我们就能阻止帕拉蒂斯继续做坏事。</p>
+
+:sprites[NPC-Machlian/5/|NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>就能帮助很多很多人，和玛赫莲小姐努力帮那些病人治疗一样哦！</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛赫莲闭上了眼，仿佛陷入了思考。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>短暂的沉默之后，她再次睁眼，目光变得坚定了许多。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>我明白了……虽然我不知道，我能帮上什么忙。</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>不过，我愿意尽力而为……格琳小姐，还有……罗宾。</p>
+
+:sprites[NPC-Machlian/8/] :remote[] :narrator[玛赫莲] :color[#fff] <p>谢谢你们愿意相信我，我也……相信你们。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_griffinspawar.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>玛赫莲的身世，比我们想象得还要更加可怜。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在亲眼见过我们与帕拉蒂斯交战之后，经过格琳娜和我的说服，她最终同意与我们合作。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但她的记忆十分混乱，自己也无法说出完整的过去。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>考虑到效率，我们只能让丹德莱尝试用入侵的方式去检索她的记忆——在第一眼看见丹德莱的时候，她的反应少见地有些激动，不过，在格琳娜的安抚下，还是平静了下来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>毕竟丹德莱现在使用的素体，的确曾经属于涅托……这倒是我的疏忽，如果不是玛赫莲之前已经亲眼见过我们和帕拉蒂斯交战，这事解释起来还真有些麻烦。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而在丹德莱检索过玛赫莲的记忆之后，我们果然发现了帕拉蒂斯在柏林还有着更大的阴谋。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在我将这些发现上报给爵士之后，一份恰到好处的邀请，暂时打断了我的调查……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_bar.png
+
+:audio[] /audio/bgm/GF_EV9_Intermission.m4a
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柏林市区 密涅瓦猫头鹰</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>初次见面，安娜上尉。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我是格里芬S09分区，AR小队的现任指挥官。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>初次见面，指挥官，我是安娜.维克多洛夫纳.崔……还是叫我安洁吧。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>我们真的需要来这么一出吗？</p>
+
+:sprites[NPC-Ange/0/|NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>安洁小姐不觉得我们需要一个开场白吗？</p>
+
+:sprites[NPC-Ange/0/|NPC-Kalin/0/] :remote[] :narrator[格琳娜] :color[#fff] <p>毕竟你们其实是第一次见面呢~</p>
+
+:sprites[NPC-Ange/0/|NPC-Kalin/0/] :remote[] :narrator[安洁] :color[#fff] <p>没想到你也跟来了……也好，指挥官身边可靠的人越多，就越让人放心。</p>
+
+:sprites[NPC-Ange/3/] :remote[] :narrator[安洁] :color[#fff] <p>不过……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看到席间的另一个人时，安洁的表情变得非常难看。</p>
+
+:sprites[NPC-Machlian/6/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>……看在你的面子上，我没有马上开枪。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>所以，这是闹的哪一出？</p>
+
+:sprites[NPC-Ange/0/|NPC-Kalin/1/] :remote[] :narrator[格琳娜] :color[#fff] <p>安洁小姐，不要紧张啦，玛赫莲小姐她……跟默莉朵不是同一个人！</p>
+
+:sprites[NPC-Ange/3/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁根本没有搭理格琳娜的话，甚至也没有去看玛赫莲那楚楚可怜的姿态，只是摆着臭脸看向指挥官。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>这种蠢话，你也相信？</p>
+
+:sprites[NPC-Ange/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……你先冷静一下。</p>
+
+:sprites[NPC-Ange/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>先听我说。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>好，你说。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我叹了口气，随即摆出了严肃的表情。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>首先，我觉得现在的重点，并不在于她是“默莉朵”还是“玛赫莲”。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不论她是谁，我们从她这里都得到了情报和信息，至于情报是真是假，前路是刀山还是火海，我们都要闯一闯，总比当无头苍蝇来得强。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>其次……回到你刚才的问题，你问我是怎么认为的，我只能告诉你……我也相信她。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>你——</p>
+
+:sprites[NPC-Ange/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>别急着发火，我知道，你在不莱梅和那个涅托发生了很多事。</p>
+
+:sprites[NPC-Ange/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>所以我才把她带过来，让你亲眼确定。</p>
+
+:sprites[NPC-Ange/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>退一万步说，不管她是谁，你肯定都有很多疑问想问她，不是吗？</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/0/|NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>如果玛赫莲小姐真的是坏人。</p>
+
+:sprites[NPC-Ange/0/|NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>现在忤逆小队，AR小队，还有404小队的大家都在外面。</p>
+
+:sprites[NPC-Ange/0/|NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>她要对我们三个人类做什么，我们可完全反抗不了，对不对？</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>……这就是我想骂人的原因。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>12怎么会同意你们把她带进来？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对我和格琳娜的坚持，安洁最终还是做出了让步，偏头看向了玛赫莲。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着安洁那足以穿金裂铁的视线，玛赫莲肉眼可见地有些畏缩，但格琳娜鼓励地握了握她的手。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>……那就，聊聊吧。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_jail.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>柏林监狱</p>
+
+:classes[!fade-in] :sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>你那边如何？</p>
+
+:sprites[NPC-Ange/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>差不多都搞定了，忤逆那边都好了？</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>嗯，该收拾的都收拾干净了。这里应该就是最后一处了。</p>
+
+:sprites[NPC-Ange/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>好。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我点点头，松了一口气。</p>
+
+:audio[] /audio/bgm/GF_Daily02_loop.m4a
+
+:sprites[NPC-Machlian/8/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……罗宾，感谢你和安洁小姐的协助……</p>
+
+:sprites[NPC-Machlian/8/] :remote[] :narrator[玛赫莲] :color[#fff] <p>不然的话，我简直无法想象……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在思考间隙中，玛赫莲走到了我和安洁的身边。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>对此，安洁咋了下舌，玛赫莲立刻像受惊的猫一样哆嗦了一下。</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>安洁小姐，你吓到玛赫莲小姐啦。</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[格琳娜] :color[#fff] <p>都到现在了，您还是不相信她吗？</p>
+
+:sprites[NPC-Ange/0/|NPC-Kalin/4/] :remote[] :narrator[安洁] :color[#fff] <p>……哼。</p>
+
+:sprites[NPC-Ange/0/|NPC-Kalin/4/] :remote[] :narrator[安洁] :color[#fff] <p>我反而无法理解你们这种态度，指挥官，你要是特工，早就死了。</p>
+
+:sprites[NPC-Ange/0/|NPC-Kalin/4/] :remote[] :narrator[安洁] :color[#fff] <p>……就算最后证明你们是对的，那又如何？下次运气可不一定这么好。</p>
+
+:sprites[NPC-Ange/0/|NPC-Kalin/4/] :remote[] :narrator[安洁] :color[#fff] <p>保持怀疑心，对你的命有好处。</p>
+
+:sprites[NPC-Ange/0/|NPC-Machlian/6/] :remote[] :narrator[玛赫莲] :color[#fff] <p>对不起……</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁] :color[#fff] <p>……没有做错事，就不要无意义的道歉。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁只留下了这么一句，便从玛赫莲身边离开了。</p>
+
+:se[] /audio/se/SAC_2045_LighterOpen.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我看到她到一旁点起烟，似乎感到郁闷。</p>
+
+:sprites[NPC-Kalin/7/] :remote[] :narrator[格琳娜] :color[#fff] <p>唉，虽然也不是不理解安洁小姐的心情。</p>
+
+:sprites[NPC-Kalin/7/] :remote[] :narrator[格琳娜] :color[#fff] <p>但玛赫莲小姐也很可怜呀！</p>
+
+:sprites[NPC-Machlian/5/|NPC-Kalin/7/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……没关系，嗯。</p>
+
+:sprites[NPC-Machlian/5/|NPC-Kalin/7/] :remote[] :narrator[玛赫莲] :color[#fff] <p>12小姐告诉了我一些不莱梅的事，的确很符合默莉朵的风格。</p>
+
+:sprites[NPC-Machlian/5/|NPC-Kalin/7/] :remote[] :narrator[玛赫莲] :color[#fff] <p>被默莉朵那样伤害过的话，会讨厌我，也是理所当然的。</p>
+
+:sprites[NPC-Machlian/5/|NPC-Kalin/8/] :remote[] :narrator[格琳娜] :color[#fff] <p>不能这么说，跟你一点关系都没有！</p>
+
+:sprites[NPC-Machlian/5/|NPC-Kalin/8/] :remote[] :narrator[格琳娜] :color[#fff] <p>我虽然搞不懂，玛赫莲小姐那个叫默莉朵的到底是什么关系。</p>
+
+:sprites[NPC-Machlian/5/|NPC-Kalin/8/] :remote[] :narrator[格琳娜] :color[#fff] <p>姐妹也好，克隆人也好……就算是母女，也不需要为别人的过错承担责任！</p>
+
+:sprites[NPC-Machlian/5/|NPC-Kalin/8/] :remote[] :narrator[格琳娜] :color[#fff] <p>你就是你呀！</p>
+
+:sprites[NPC-Machlian/5/] :remote[] :narrator[玛赫莲] :color[#fff] <p>……是这样吗？</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>是的，你放心吧。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>安洁其实也已经相信你不是默莉朵了。</p>
+
+:sprites[NPC-Machlian/5/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>她只是……就那个性格。</p>
+
+:sprites[NPC-Ange/3/] :remote[] :narrator[安洁] :color[#fff] <p>我就这个性格，还真是对不起你们啊。</p>
+
+:sprites[NPC-Kalin/5/] :remote[] :narrator[格琳娜] :color[#fff] <p>噗……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>虽然隔了一些距离，但显然我们的谈话完全被安洁尽收耳底。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她没好气地提高了音量，像是对我们的回应，又像是某种抱怨。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜调皮地吐了吐舌，和玛赫莲面面相觑，彼此都眨了眨眼。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……尽管安洁依然没有任何态度上的软化，但玛赫莲也没忍住笑了出来。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

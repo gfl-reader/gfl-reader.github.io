@@ -1,0 +1,586 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AK12Mod\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_11.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/npc-ak12mod/NPC-AK12Mod_13.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15MOD\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ak15mod/AK15MOD_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ak15mod/AK15MOD_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/ak15mod/AK15MOD_6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ak15mod/AK15MOD_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/ak15mod/AK15MOD_5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94mod/pic_AN94Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/an94mod/AN94MOD_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/an94mod/AN94MOD_7.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/雪地.png\", \"/audio/se/AVG_20Winter_Drink_Tea.m4a\", \"/audio/bgm/BGM_23S_Winter_Night.m4a\", \"/audio/se/AVG_doorknock_wood.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_Door_Hit.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/GF_Halloween_Wind_loop.m4a\", \"/images/background/2021white_safehouse.png\", \"/audio/se/AVG_Spanner.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_Pharos.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_20Winter_Cheers_People.m4a\", \"/audio/se/AVG_NightVision_Start.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_20Winter_Cheers.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/audio/se/AVG_va_addingredient.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/bgm/BGM_Si.m4a\", \"/audio/se/AVG_Punch.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/AVG_HeavyVehicle_Stop.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/雪地.png
+
+:se[] /audio/se/GF_Halloween_Wind_loop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12打开了关闭已久的通讯频道，里面有多条AN-94担忧的留言和一条AK-15愤怒的留言。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她在通讯频道中发送了离队以来的第一条消息。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>我回来了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_HeavyVehicle_Stop.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/雪地.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当AK-12抵达安全屋的时候，她很快便发现了两位同伴的信号。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她们就在这里等着，生怕移开一秒钟的注意力就会被AK-12抛下。</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12并不是空手而归。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她从驾驶座上下来，又打开了后座的车门，单手从里面拎出一箱伏特加。</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随即，她便晃悠着朝安全屋的大门走去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的车就停在安全屋门口，算上回身取酒的这两步路，走到大门口，也只需要不到十步的距离。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Pharos.m4a
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>因此，当那扇门直接被巨力打飞，朝她砸来的时候，她几乎没有任何躲闪的空间。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>若是从前的自己，可能真的躲不过去吧。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——！！</p>
+
+:sprites[AK15MOD/4/shake] :remote[] :narrator[AK-15] :color[#fff] <p><span style="font-size: 1.0em">混！蛋！！</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凶兽咆哮着，就像此时面对的并不是她的队友，而是另一个仇敌。</p>
+
+:se[] /audio/se/AVG_Spanner.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>铁门重重地砸进了车的前窗，碎玻璃洒落在车厢里面，AK-15猩红的眼眸左右游走，却失去了AK-12的踪迹。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只有一箱伏特加还留在原地，稳稳当当，连一瓶也没有破损。</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>怒火未能落到实处。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15十分清楚，AK-12就在这里。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的新素体，不仅拥有远胜于之前的敏捷度，还有独特的隐身功能，那件斗篷，连她的“眼”也不能看透。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻——！</p>
+
+:sprites[AK15MOD/6/shake] :remote[] :narrator[AK-15] :color[#fff] <p>——！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一阵尖锐的刺感从她的脖颈后传来，仿佛浑身都在这一刻感受到了凉意，AK-15迅速转身，伸手去抓——！</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>啊，这可不行。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一瞬间显出身形的AK-12向后一退，手中的一缕寒芒在空中一闪而逝。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那是一柄明晃晃的匕首。</p>
+
+:sprites[AK15MOD/6/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15下意识摸了摸后颈。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在那里，是她初次与AK-12像这样交手的时候，AK-12最终“致胜”的致命伤。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而现在，那里仅有一点刮痕。</p>
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>我现在的素体，出力几乎无法破坏你的外装甲。</p>
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>这样很不公平吧？那我用武器也是很合理的。</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在AK-12话音刚落的时候，AK-15听见了频率极高，同时细若蚊蝇的振动声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>声音的来源，在安全屋内。</p>
+
+:sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>——休想逃！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_safehouse.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15怒吼一声，一个跨步便冲入了安全屋。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94抬着那一箱伏特加，轻轻侧了侧身，将AK-15放进屋里。</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15非常清楚那是什么声音。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>高周波粒子刀——那个叫做“缇”的涅托曾使用过的武器，保守来说，也是无坚不摧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>使用这柄刀，就算是如今的AK-12，也足以切开AK-15的身体。</p>
+
+:sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>啧……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安全屋很是狭小。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她不明白AK-12将战场选到这里的理由。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>以如今两人之间的素体差距，只要AK-12被她抓到一次，她就“必死无疑”。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>显然，开阔的地形才更有益于她发挥敏捷的优势。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15的“慢”只是相对现如今的AK-12而言的，以平均标准来说，她绝对算得上迅猛。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>所以，AK-12不可能不知道凶险所在！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她到底在想什么？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15站在狭窄的安全屋中，除了AN-94拆箱子的声音，周围就只剩下她微微急促的呼吸声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15的眼睛在昏暗的环境中来回搜索，试图察觉到AK-12行动的任何一丝蛛丝马迹。</p>
+
+:sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>……你躲不了多久的，AK-12。</p>
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>我不这么认为。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12开口了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但她的声音好像存在于房间内的每一个角落。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15无法辨别她的位置。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她缓步前进，每一步都更加小心，仿佛空气中的电流都在刺激她的神经，让她越来越焦躁不安。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>突然，AK-15的耳朵微微一动，她捕捉到了一丝细微的摩擦声，像是毛毯被轻轻掀开。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她瞬间停下了脚步，随着一声几不可闻的响动，一道寒芒从她的侧面迅速袭来！</p>
+
+:sprites[AK15MOD/6/shake] :remote[] :narrator[AK-15] :color[#fff] <p>——！</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15猛地转身，伸手去挡——！</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>碰撞的声音在狭小的空间中回荡开来，明晃晃的匕首与她的金属护臂狠狠相撞，火花四溅。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>借着这一刹那的火光，AK-15捕捉到了AK-12的一抹身影，那纤细而灵巧的身躯在黑暗中显得异常灵动。</p>
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>你这反应还是一如既往的快呢。</p>
+
+:se[] /audio/se/AVG_NightVision_Start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>可AK-15来不及回应，她猛然发力，试图反击，但AK-12的身形立刻便再次消失在黑暗中，仿佛一道幽灵般。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她迅速扫视四周，努力分析AK-12可能的下一步动向。</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这时候，那极细微、但又极其尖锐的声音再次传来。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15猛然回头，正好看见AK-12的身影从一侧的阴影中快速闪出，那柄高周波粒子刀高举在手中，闪烁着危险的光芒。</p>
+
+:sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>你——</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她迅速侧身，试图避开致命的一击，但下一秒，她却感觉到肩膀一阵刺痛。</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12的刀刃已经狠狠地插了进去，但奇迹般地没有刺入要害。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>你真的以为我会上当吗？</p>
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>15，你虽然只是个见一知一的家伙。</p>
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>但同样的错误你是不会犯第二次的。</p>
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>虽然懂得给我设下陷阱进步很大。</p>
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>但是，太小瞧我了。</p>
+
+:sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>你……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12迅速后退，恍若一道幽灵，她的声音带着一丝戏谑和警觉，在空荡荡的房间中回荡。</p>
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>……这一架该结束了？</p>
+
+:audio[] /audio/bgm/BGM_Si.m4a
+
+:sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>不会结束！我说过应该由我亲手处置RPK！</p>
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>15，我在刚刚的路上已经跟你解释过了。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p><span style="font-size: 1.0em">……我！不！接！受！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15怒吼一声，而AK-12再次隐没在阴影中。</p>
+
+:sprites[NPC-AK12Mod/11/stealth] :remote[] :narrator[AK-12] :color[#fff] <p>那就继续。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15努力压抑下自己心中的怒火，试图让自己冷静下来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不能输，不然就会像……上次一样。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[AK15MOD/3/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她闭上眼睛，深吸一口气，放弃了视觉的依赖，转而集中在听觉和直觉上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[AK-12] :color[#fff] <p>……控制情绪，AK-15。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15深吸一口气，开始缓缓移动，感知着空气中细微的响动。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她知道，AK-12不会总躲在暗处。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安静中，AK-15的耳朵捕捉到了一道几乎不可察觉的重拍声，仿佛是小小的东西被抛起落下的瞬间。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_safehouse.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她猛然睁开眼睛，顺着声音的来源迅速出手——</p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15一手抓住了AK-12抛来的东西，定睛一看，是一枚小巧精致的闪光弹。</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在她愣神的一刹那，光弹突然爆发出强烈的闪光，将整个狭小的安全屋照亮。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021white_safehouse.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而在这一瞬间的光亮中，AK-15清晰地看到了AK-12的身影。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>这才对嘛，15，用聪明的脑袋取胜，而不是一味的蛮力。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15迅速甩开闪光弹，双手握紧，猛地朝AK-12挥去一拳。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而出乎她预料的是，这一次，AK-12却没有去躲，而是正面迎了上来。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她手握着那柄振动的匕首，在即将与AK-15的拳头碰撞上的时候，陡然一侧，回避了AK-15的攻击！</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>粒子刀在手中跃动，泛出一抹寒光。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15迅速做出反应，双臂交叉护在身前，粒子刀夹在两臂间发出刺耳的摩擦声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这一次，她没有再失去平衡，而是借着冲击力反击。</p>
+
+:sprites[AK15MOD/4/] :remote[] :narrator[AK-15] :color[#fff] <p>——你跑不掉了！</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两人刹那间交手了数个回合，刀光剑影在狭小的空间中不断碰撞，火光四溅。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一时间，胜负难分。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>很好，15，现在的你才有点样子。</p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪——！</p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——！</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>终于，AK-15抓住了AK-12的脖子。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而AK-12的粒子刀，也插入了AK-15的身体，只要再推一寸，就可以摧毁能源核心。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_doorknock_wood.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……咚。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在这时，安全屋的门口突然传来了响动。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两人同时停下了动作，转头望去，只见AN-94正站在门口，手中还拿着那箱伏特加，脸上带着一抹无奈的笑。</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night.m4a
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>……你们是要打一整天吗？</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12用另一只手戳了戳AK-15的胳膊。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15看了看她，忽然猛地一撒手，差点把AK-12栽倒在地上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>同时，AK-12也抽回了自己的刀。</p>
+
+:sprites[NPC-AK12Mod/13/shake] :remote[] :narrator[AK-12] :color[#fff] <p>咳……咳咳……我可没放水。</p>
+
+:sprites[NPC-AK12Mod/13/shake] :remote[] :narrator[AK-12] :color[#fff] <p>只要挨到你一下我就没了。</p>
+
+:sprites[NPC-AK12Mod/13/shake] :remote[] :narrator[AK-12] :color[#fff] <p>这种高压力的战斗，我没法维持太久，才孤注一掷的。</p>
+
+:sprites[AK15MOD/3/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:sprites[AK15MOD/5/] :remote[] :narrator[AK-15] :color[#fff] <p>……我什么也没问。</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>我有咖啡利口酒，12。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>谢谢，我自己都忘了——</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p></p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>15，你要怎么喝？</p>
+
+:sprites[AK15MOD/3/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15没有回答，只是自己拿起了一瓶酒，用牙齿咬开瓶盖，吨吨吨地灌了一口。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然后，AK-12就这么看着她回身摸索起什么，随即，拿起一罐胡椒粉，往酒里掺。</p>
+
+:sprites[NPC-AK12Mod/13/] :remote[] :narrator[AK-12] :color[#fff] <p>噫。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12发出嫌弃的声音。</p>
+
+:se[] /audio/se/AVG_20Winter_Drink_Tea.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而另一边，AN-94为AK-12调好了酒，放入一颗球形的冰块，再将杯子递给了她。</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而她自己，也为自己准备了一杯，放在锡制的马克杯中。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>……为什么你的看起来很特别？</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>……这个叫，咸狗，是伏特加调的鸡尾酒。</p>
+
+:sprites[AK15MOD/3/] :remote[] :narrator[AK-15] :color[#fff] <p>……花哨。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15冷淡地说了一句，随即握着酒瓶又要往嘴里送。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>等等。</p>
+
+:sprites[AK15MOD/0/|NPC-AK12Mod/11/] :remote[] :narrator[AK-15] :color[#fff] <p>……怎么了？</p>
+
+:sprites[AK15MOD/0/|NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>让我们来点仪式感。</p>
+
+:sprites[AK15MOD/0/|NPC-AK12Mod/11/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:sprites[AN94MOD/5/|NPC-AK12Mod/11/] :remote[] :narrator[AN-94] :color[#fff] <p>……你以前从来不在乎这个。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>也许这就是我的成长。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>把今天定为我们的“伏特加日”如何？</p>
+
+:sprites[AK15MOD/5/] :remote[] :narrator[AK-15] :color[#fff] <p>……我没有意见。</p>
+
+:sprites[AN94MOD/5/] :remote[] :narrator[AN-94] :color[#fff] <p>……每月一次？</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>对，每月一次。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12向两位同伴举起了酒杯。</p>
+
+:audio[] /audio/bgm/BGM_23S_Winter_Night_Slow_3.m4a
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>敬肖，敬安洁，也敬我们自己的未来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15和AN-94对视了一眼。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>敬肖，敬安洁，也敬我们自己的未来。</p>
+
+:se[] /audio/se/AVG_20Winter_Cheers.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94率先跟上了AK-12，将自己的马克杯碰到了AK-12的玻璃杯上，发出清脆的响声。</p>
+
+:sprites[AK15MOD/5/] :remote[] :narrator[AK-15] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15挠了挠头。</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着两人都盯着她不放，左右找了找，才找到一个有缺口的陶瓷杯，将酒倒进去，又胡乱撒了大量胡椒粉。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>我现在后悔了，不带她行不行？味道会传染过来。</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>快点，15，就差你了。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/5/] :remote[] :narrator[AK-15] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AN94MOD/0/|AK15MOD/5/] :remote[] :narrator[AK-15] :color[#fff] <p>……敬肖，敬安洁。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/5/] :remote[] :narrator[AN-94] :color[#fff] <p>……</p>
+
+:sprites[AK15MOD/3/] :remote[] :narrator[AK-15] :color[#fff] <p>也敬我们自己……的未来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>直到这时，AN-94才露出满意的笑容。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>自心智改造以来，她几乎再没有露出过这样的笑容……就像过去的她那样温柔。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AN94MOD/7/] :remote[] :narrator[AN-94] :color[#fff] <p>也……敬“娜迦”。</p>
+
+:sprites[/0/] :remote[] :narrator[AK-12&AK-15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这一次没有人回应她，AK-12和AK-15都收回了自己的杯子，随后一饮而尽。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94挠了挠脸，也将杯中的酒喝完。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>我玩过一个游戏，里面会为死掉的“传奇”专门发明一杯酒，用死者的名字来命名它。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN-94想了想。</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>……你那杯，就是安洁，我的……就是肖。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>那15的呢？</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN-94] :color[#fff] <p>是她自己。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-12看着被AK-15拆掉的大门，门口还有她被砸掉前挡风窗的车子。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>时至黄昏，远处的夕阳拉出了一条血红色的影子，就像另一杯酒。</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>于是，她也给自己续了一杯。</p>
+
+:sprites[NPC-AK12Mod/11/] :remote[] :narrator[AK-12] :color[#fff] <p>……敬“忤逆”。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她喃喃自语。</p>
+
+:se[] /audio/se/AVG_va_addingredient.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK-15和AN-94对视了一眼，为彼此满上了一杯酒。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这一次，没有任何杂质，只是纯粹的一杯“伏特加”。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Cheers_People.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>“敬‘忤逆’！”</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>【END】</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

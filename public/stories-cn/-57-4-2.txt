@@ -1,0 +1,400 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ninja\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-ninja/Pic_Ninja_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Sakura\", \"sprites\": [{\"name\": \"10\", \"url\": \"/images/npc-sakura/Pic_Sakura_D_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-sakura/Pic_Sakura_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MizunoAi\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-mizunoai/Pic_MizunoAi_D_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-mizunoai/Pic_MizunoAi_D_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-mizunoai/Pic_MizunoAi_D_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tae\", \"sprites\": [{\"name\": \"8\", \"url\": \"/images/npc-tae/Pic_Tae_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Lily\", \"sprites\": [{\"name\": \"10\", \"url\": \"/images/npc-lily/Pic_Lily_D.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"11\", \"url\": \"/images/npc-lily/Pic_Lily_D_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"13\", \"url\": \"/images/npc-lily/Pic_Lily_D_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Yugiri\", \"sprites\": [{\"name\": \"8\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_D_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_D_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"7\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_D_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Saki\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/npc-saki/Pic_Saki_D_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/npc-saki/Pic_Saki_D_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/npc-saki/Pic_Saki_D_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Junko\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/npc-junko/Pic_Junko_D.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/npc-junko/Pic_Junko_D_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/npc-junko/Pic_Junko_D_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/2023saga_park_a.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/2023saga_meetingroom.png\", \"/audio/se/AVG_Ninja.m4a\", \"/audio/se/Rope.m4a\", \"/audio/bgm/m_halloween19_host.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/se/AVG_Thunder_Dry.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/AVG_Bite.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/audio/se/AVG_Door_Open_Close.m4a\", \"/audio/bgm/m_wv_title.m4a\", \"/audio/bgm/BGM_Saga_AVG_Dusk.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/bgm/BGM_21Christmas_DeathMetal.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/bgm/BGM_Empty.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2023saga_park_a.png
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……深夜，寂静的森林公园。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夜里的空气变得潮湿沉重，你独自坐在湿冷的长凳上，看着对面树上的叶子在路灯下熠熠发光。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>和昼日叶片上清晰的白色反光不同，夜晚的光是朦胧湿润的，像眼角将落未落的眼泪。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你哀怨地叹气，取出你写下的魔鬼训练计划，开始在今天满满当当的训练内容边写下批注。</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>训练计划第一天，因为计划本身的安排不够合理，加上成员主动提高难度，导致训练计划效果极差。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>源樱失声，小爱和纯子状态不佳，多惠和莉莉关节出现问题无法动弹，夕雾的状态恐怕也不太好，但她还在勉强支撑。</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>回想起下午的经历，你手中的训练计划飘落在地，发出一声叹息。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你在格里芬基地制定作战计划都没有遭遇过这样严重的事故。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而这还不是最糟糕的事情。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>难道我的才能只适合用在做指挥官上，完全不适用在偶像制作人？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>要是还能联系上基地就好了，至少能请教下那些曾经做过偶像的人形……</p>
+
+:se[] /audio/se/AVG_Ninja.m4a
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>有些人，近在眼前，却远在天边。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>有些人，远在天边，却近在眼前。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>忍者？</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>缥缈的声音从树叶的窸窣间落下。</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>不管在哪个世界，你总是不珍惜眼前人。</p>
+
+:sprites[NPC-Ninja/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你的意思是，我应该直接和法兰秀秀当面沟通，确认彼此的想法吗？</p>
+
+:sprites[NPC-Ninja/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>说得有几分道理，我最近总是忍不住去想格里芬的事……</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>不。</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>我的意思是——</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>你应该给我打电话，咨询专业的我。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/m_wv_title.m4a
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你又燃起了几分想要抽身离开的心，但忍者的手死死摁住了你的膝盖。</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>这就是你制定的训练计划？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>是的，效果很不理想。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>忍者从地上捡起了你的训练计划，你看着他的眼睛从平静的湖泊变成了喷发的火山口。</p>
+
+:se[] /audio/se/AVG_Thunder_Dry.m4a
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p><span style="font-size: 1.0em">这是什么啊？！</span></p>
+
+:sprites[NPC-Ninja/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……是给法兰秀秀的紧急训练计划。</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p><span style="font-size: 1.0em">训练？！训练什么！怎么让僵尸再入土一次吗？！</span></p>
+
+:sprites[NPC-Ninja/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>呃……僵尸的话，再入土一次也没关系吧？</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>喂——！！！</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>这么胡来的计划，人类根本无法从中得出任何偶像方面的成长啊！！！</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p><span style="font-size: 1.0em">只有机器人才行吧！！！</span></p>
+
+:sprites[NPC-Ninja/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>原来如此，难怪我总觉得不适应现在的工作，因为我只会指挥人形啊……</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>不要胡说八道了，还有这边上的备注是什么啊？！</p>
+
+:sprites[NPC-Ninja/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>哦，是法兰秀秀今天的情况统合。</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>忍者眼中喷发的火山熄灭了，现在只有浓浓的火山灰从两个空洞中逸散。</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>太糟糕了！这是我一生中遇到的最糟糕的情况！</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p><span style="font-size: 1.0em">简直比三万人的演出场地只来了五百人还要糟糕啊！！！</span></p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……其实还有更糟糕的。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你心虚地将视线从忍者眼中的空洞移开。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>演出举办方给我打电话，说要把三天后的演出场地转给格里芬娱乐有限公司旗下的另一个团体——</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>灰树，你应该知道吧？听说是比夜间咖啡馆实力更加强劲的团体……</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>忍者？</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[忍者] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>任凭你如何呼唤，忍者都倒地不起、不再回应了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank !night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_meetingroom.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Door_Open_Close.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……一个小时后，你从练歌房和练舞厅强行拖走了法兰秀秀，一起回到了洋房。</p>
+
+:classes[!fade-in] :sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>指挥官，为什么突然要来这里？</p>
+
+:sprites[NPC-MizunoAi/6/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>之前不都在大厅吃饭的吗？</p>
+
+:se[] /audio/se/AVG_Bite.m4a
+
+:sprites[NPC-Tae/8/position,scale] :remote[] :narrator[山田多惠] :color[#fff] <p>嗷呜嗷呜……（好像在咀嚼什么不明物体）</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我有重要的事想和大家说。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你站在黑板边，严肃郑重地挨个和法兰秀秀对视。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这里是你初次醒来和法兰秀秀见面的地方，你认为这里具有一定的意义。</p>
+
+:sprites[NPC-Lily/10/position,scale] :remote[] :narrator[星川莉莉] :color[#fff] <p>你不会要……离开我们了吧？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我们可是有约定的。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不，现在就算没有约定，我也会陪你们走到最后。</p>
+
+:sprites[NPC-Yugiri/8/position,scale] :remote[] :narrator[夕雾] :color[#fff] <p>指挥官……</p>
+
+:sprites[NPC-Saki/11/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p>喂喂喂，大半夜的，怎么说这么肉麻的话啊！</p>
+
+:sprites[NPC-Junko/7/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>所以，指挥官要对我们说什么？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你深呼吸了一口，酝酿着腹中的话语，接下来的每一句都万分重要。</p>
+
+:audio[] /audio/bgm/BGM_Saga_AVG_Dusk.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>对不起。</p>
+
+:sprites[NPC-Sakura/8/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>咦？！指挥官……为什么要道歉？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>训练计划的事情是我考虑不周到。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我根本没有考虑到偶像究竟是如何成长，只一味按自己的想法去追求效率和提升。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>在制定计划的时候，也没有咨询过你们任何一个人的看法，只顾自己埋头写。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>今天看到你们为了完成计划付出这么大的代价，我很内疚，抱歉。</p>
+
+:sprites[NPC-MizunoAi/8/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>指挥官，这并不是你一个人的错，我也是……</p>
+
+:sprites[NPC-MizunoAi/8/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>被担忧和焦虑支配，一个劲在你的计划上加大强度……</p>
+
+:sprites[NPC-Junko/9/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>我们都一样啊，因为差距而恐慌，不顾一切地疯狂训练。</p>
+
+:sprites[NPC-Yugiri/6/position,scale] :remote[] :narrator[夕雾] :color[#fff] <p>今天的一切并不是因为某个人的错而造成的，我们都身在其中，不可被单独剥离。</p>
+
+:sprites[NPC-Lily/11/position,scale] :remote[] :narrator[星川莉莉] :color[#fff] <p>对啊，我们是一个整体！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰秀秀从各自的椅子上站起来，聚在你的身边。</p>
+
+:sprites[NPC-Sakura/8/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>指挥官，不用向我们道歉的……</p>
+
+:sprites[NPC-Saki/11/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p>这种事情，你不用说出来，我们都懂得。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我认为我的心情应该传达给你们，因为直到今天我才意识到，我从来没有和你们交流过内心的真实想法。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我们明明早就应该了解彼此的想法……</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在无言中，你的手和法兰秀秀们交叠在了一起。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>而且，我们接下来还有更严峻的挑战。</p>
+
+:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>如果是三天后的演出场地被取消的话……我们已经知道了。</p>
+
+:sprites[NPC-MizunoAi/7/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>我们正在打听新的演出场地。</p>
+
+:sprites[NPC-Junko/7/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>就是时间太紧张了，可能最后只能选择一些规模较小的场地。</p>
+
+:sprites[NPC-Saki/9/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p>反正我们是一定要办演唱会的！不管在哪里，法兰秀秀就是法兰秀秀！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你看向拼命保持坚强、还想要安慰你的法兰秀秀露出了微笑。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>有人告诉我，什么样的偶像，就应该登上什么样的舞台。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>法兰秀秀三天后的演出场地，只能是这里——</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你高举手中的演出海报，原本应该是法兰秀秀的位置，被五张熟悉的面孔占领。</p>
+
+:sprites[NPC-Sakura/8/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>可是那里已经被灰树预定了……</p>
+
+:sprites[NPC-MizunoAi/7/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>灰树可是业内知名、实力强劲的死亡重金属团体。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>那又怎样！难道你们忘记了你们的摇滚精神了吗？！</p>
+
+:sprites[NPC-Junko/10/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>我们的摇滚精神……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你摁下音响的开关，强劲的音乐直冲天灵盖。</p>
+
+:audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">我们可是法兰秀秀！</span></p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">我们要夺回属于我们的东西！</span></p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[NPC-Saki/10/position,scale,shake] :remote[] :narrator[二阶堂咲] :color[#fff] <p><span style="font-size: 1.0em">没错！法兰秀秀，有债必偿！</span></p>
+
+:sprites[NPC-Saki/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">如果有人敢抢走我们的舞台！</span></p>
+
+:sprites[NPC-Saki/10/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p><span style="font-size: 1.0em">我们就高举话筒重新占领！</span></p>
+
+:sprites[NPC-Saki/10/position,scale,shake] :remote[] :narrator[指挥官＆咲] :color[#fff] <p><span style="font-size: 1.0em">绝不！姑息！就是！现在！</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>水野爱关掉了音响。</p>
+
+:sprites[NPC-MizunoAi/7/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>请你们冷静一下，口号当然是怎么响亮怎么喊，但现实还是要面对的。</p>
+
+:sprites[NPC-Yugiri/7/position,scale] :remote[] :narrator[夕雾] :color[#fff] <p>失去理智的狂热口号只会把我们带到迷雾的更深处。</p>
+
+:sprites[NPC-Lily/13/position,scale] :remote[] :narrator[星川莉莉] :color[#fff] <p>虽然做梦都想在那样的舞台上演出，可是——</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>别担心，我已经想好了办法。</p>
+
+:sprites[NPC-Junko/10/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>什么办法？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你扬起自信的笑容，拿出了忍者为你准备的东西——</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/2023saga_park_a.png
+
+:audio[] /audio/bgm/m_halloween19_host.m4a
+
+:classes[fade-in memories !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两小时前，森林公园。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在你坚持不懈地摇晃下，忍者终于呕吐着醒来。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你没事吧？</p>
+
+:sprites[NPC-Ninja/0/position,scale,shake] :remote[] :narrator[忍者] :color[#fff] <p>呕……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你终于醒了，吓死我了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>忍者一言不发地站了起来，他凝视着空中的某个点，久久没有开口说话。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>怎么了？</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>我在想办法。</p>
+
+:sprites[NPC-Ninja/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你……你该不会要去暗杀灰树吧？！</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>这里不是《忍者刺客》片场。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>忍者皱着眉，从身上取出了一张海报。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>这是什么？</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>只剩下这一个办法了，打败灰树，取代她们。</p>
+
+:sprites[NPC-Ninja/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ninja/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>不然你还是去试试暗杀吧……</p>
+
+:sprites[NPC-Ninja/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>灰树都是人形，只要拿到控制权限，就可以暂停行动了……</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>不行！法兰秀秀，要赢得光明磊落！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>你没有见过法兰秀秀的死亡重金属演出，绝对不会输给灰树。</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>而且，这次演出还是在佐贺，只要能唤醒隐藏在佐贺观众内心深处的摇滚之魂，法兰秀秀一定能赢。</p>
+
+:sprites[NPC-Ninja/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>怎么才能做到？</p>
+
+:sprites[NPC-Ninja/0/position,scale] :remote[] :narrator[忍者] :color[#fff] <p>这就是你和法兰秀秀该思考的问题了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_meetingroom.png
+
+:classes[fade-in !blank !memories !night] :sprites[NPC-Sakura/8/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank !memories !night] :sprites[NPC-Sakura/8/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>如果我没有理解错你的意思……</p>
+
+:classes[fade-in !blank !memories !night] :sprites[NPC-Sakura/8/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>你刚刚是在说，让我们去挑战灰树？只要赢了就可以夺回演出场地？</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>正是如此。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夕雾轻轻地用手量了量你额头的温度。</p>
+
+:sprites[NPC-Yugiri/6/position,scale] :remote[] :narrator[夕雾] :color[#fff] <p>体温是正常的……</p>
+
+:sprites[NPC-Junko/10/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>你是不是哪里不舒服？要不然先休息一晚……</p>
+
+:sprites[NPC-MizunoAi/6/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>这是妄想，指挥官。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不，我们身上有着绝对的致胜秘诀。</p>
+
+:sprites[NPC-Lily/11/position,scale] :remote[] :narrator[星川莉莉] :color[#fff] <p>那是什么？莉莉也有吗？</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪——</p>
+
+:audio[] /audio/bgm/BGM_21Christmas_DeathMetal.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你重新摁下音响开关。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>是精神，属于佐贺的摇滚精神！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">摇滚不死，你们也不死，你们就是摇滚！！！</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

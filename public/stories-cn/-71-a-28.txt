@@ -1,0 +1,898 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1BOSS\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"HK416Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/hk416mod/pic_HK416Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nele\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-nele/NPC-Nele_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-nele/NPC-Nele_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-nele/NPC-Nele_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"G11Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/g11mod/pic_G11Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9Mod\", \"sprites\": [{\"name\": \"4\", \"url\": \"/images/ump9mod/pic_UMP9Mod_angry.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Hebe\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-hebe/NPC-Hebe_0.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-hebe/NPC-Hebe_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nemhran\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-nemhran/NPC-Nemhran_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_ev2408_StungtotheMorrow.m4a\", \"/audio/se/Explode.m4a\", \"/images/background/202407_car_b.png\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/images/background/202408_hk-416_c.png\", \"/audio/se/AVG_21Winter_Phone_Crash.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_engine_speedup.m4a\", \"/images/background/2022winter_city.png\", \"/audio/se/AVG_Door_Hit.m4a\", \"/images/background/202408_hk-416_b.png\", \"/audio/se/AVG_20Winter_Door_Car_Close.m4a\", \"/images/background/202408_whitezone_street.png\", \"/audio/se/AVG_brake.m4a\", \"/images/background/202408_hk-416_a.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/BGM_ev2408_DanceWithDeath.m4a\", \"/audio/se/AVG_2022Saros_SCARL1.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/images/background/19winter_lab.png\", \"/audio/se/Battlefield.m4a\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/audio/se/AVG_rifle_finalshot_n.m4a\", \"/audio/se/AVG_Bullte_Ricochet.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/bgm/m_19summer_mainenemy_h.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/Alarm.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_wind_grass.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Dismember.m4a\", \"/audio/se/AVG_2023Slow_Keyboard_Correct.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/images/background/whitenet.png\", \"/audio/bgm/BGM_ev2408_BeeCatcher.m4a\", \"/images/background/19winter_inbg_2.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_whitezone_street.png
+
+:audio[] /audio/bgm/m_19summer_mainenemy_h.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>激烈的交火声彻底打破了居民区的宁静。</p>
+
+:se[] /audio/se/AVG_engine_speedup.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在无人的街道上，载着指挥官的车辆加速逃离。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但随着坐标的暴露，越来越多的援兵赶来堵截。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202407_car_b.png
+
+:se[] /audio/se/Select.m4a
+
+:classes[fade-in !blank] :sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>追兵太多了，再这样下去，这辆车离报废不远了！</p>
+
+:classes[!fade-in] :sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>你专心开车，我来解决后面的追兵。</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒。M16拉开车顶窗，架枪瞄准后方穷追不舍的敌人。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_rifle_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>416，掩护我。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>收到，你背后的视野，我会照看。</p>
+
+:se[] /audio/se/AVG_Door_Hit.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭——</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一名卫戍团士兵被车撞倒，HK416趁着刹车的片刻，夺走了士兵手上的通讯器骇入其中。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>能靠这个查出他们的部署吗？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>嗯。</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>片刻后，HK416就给出了回答。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>指挥官，白区的所有出口都被士兵堵住了。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>并且有十几支小队正沿着主干道搜索……</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>看来现在无法通过我们进来的通道出去了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>指挥官，我们该怎么办？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>有白区的地形图吗？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我们必须突围出去，干等在这里只会被耗死。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:se[] /audio/se/AVG_brake.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>又是一连串追着车辆的子弹，UMP45及时转弯避开了大部分。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>白区地图的权限太高了，地形图更是绝密等级的机密。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>光靠我们恐怕是搞不到的。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一直紧张地望着车窗外枪战的奈乐突然开口。</p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>我大概知道地形，因为有被教官小姐拜托过，我特意记下了这里的地形。</p>
+
+:sprites[NPC-Nele/3/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>奈乐……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>这里的区域规划非常工整，以功能来划分开不同区域。</p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>中心是办公区，大概是东南-西北走向，西南方向和东北方向各有一片居住区。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>我们现在位于西南方向的居住区。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官看着奈乐画下的示意图，思考着接下来的计划。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>你知道美因河和这里的接入点吗？</p>
+
+:sprites[NPC-Nele/2/|M16A1BOSS/4/] :remote[] :narrator[奈乐] :color[#fff] <p>美因河……为什么这么问？</p>
+
+:sprites[NPC-Nele/2/|M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>有一条威斯巴登的地铁环线从白区的上方经过，美因河和白区的接入点就在那附近。</p>
+
+:sprites[NPC-Nele/2/|HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……你的调查倒是很详尽嘛。</p>
+
+:sprites[NPC-Nele/1/] :remote[] :narrator[奈乐] :color[#fff] <p>可是，就算能找到美因河的接入点，我们也无法出去啊……</p>
+
+:sprites[NPC-Nele/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>不……</p>
+
+:sprites[NPC-Nele/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>16的意思是，地铁经过部分的白区的墙体比其他地方薄弱。</p>
+
+:sprites[NPC-Nele/1/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我们可以从那里炸出一条通道。</p>
+
+:sprites[NPC-Nele/1/|M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>是的。</p>
+
+:sprites[NPC-Nele/2/|M16A1BOSS/2/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>……我明白了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>奈乐皱起眉盯着自己画的地图。</p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>根据我掌握的信息，我只能推断这个地点大概在居住区的北边，卫戍团军营和办公区交界的地方。</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>那是净水处理厂的建筑，直接和白区的顶部链接。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>能确定这些信息的正确性吗？它将直接决定我们接下来的行动方向。</p>
+
+:sprites[NPC-Nele/3/] :remote[] :narrator[奈乐] :color[#fff] <p>除非有伪装建筑。</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>就算有伪装，问题也不大。</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>我们在动手前可以测试下土质。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>那我没有什么问题了，指挥官。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>谢谢你，奈乐。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官看向笔记上被奈乐打上×的地点，皱了皱眉。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>如果我们要去这里，就会经过卫戍团军营的边缘，有被发现的可能。</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>卫戍团现在全员出动在追捕我们，军营反而只会留下小部分士兵留守。</p>
+
+:sprites[M16A1BOSS/2/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我担心的是卫戍团内部的通讯网络，他们的支援和响应速度都非常快。</p>
+
+:sprites[M16A1BOSS/2/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>一旦发现我们的踪迹，我们的目的地就会立刻暴露。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>别担心，我们会尽可能争取时间的。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>而且，爆破也会分散卫戍团的注意力。</p>
+
+:sprites[HK416Mod/0/同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>嗯，现在作战目标先定为抵达净水处理厂。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>收到。</p>
+
+:se[] /audio/se/AVG_brake.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45调转方向，朝着目标地点疾驰而去……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_inbg_2.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416击毙了最后一个逼近的卫戍团士兵。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>正如M16推测的那样，卫戍团全员出动，军营中只留下了几支小队。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416抬头看向净水处理厂的顶部，按照计划，M16应该已经抵达。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">M16，404已经完成清理。</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">但没能拦截卫戍团的内部警报系统，援兵已经在来的路上了。</span></p>
+
+:sprites[HK416Mod/0/|M16A1BOSS/2/通讯框] :remote[M16A1BOSS/2] :narrator[M16A1] :color[#fff] <p><span style="color: #00CCFF">收到，我已经到达顶楼，正在布置爆破装置。</span></p>
+
+:sprites[HK416Mod/0/|M16A1BOSS/2/通讯框] :remote[M16A1BOSS/2] :narrator[M16A1] :color[#fff] <p><span style="color: #00CCFF">再帮我拖延五分钟。</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">收到。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416看向一旁停车场上藏着指挥官、奈乐和J的车辆。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45和UMP9已经埋伏好，为指挥官提供全面的保护。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>留给自己和G11的只剩下阻击伏兵，拖延到M16完成爆破。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在等待前最后的宁静，HK416的内心生出莫名的不安。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Alarm.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像是为了响应，一阵嘹亮漫长的警报声从净水处理厂中传来。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[M16A1BOSS/2/通讯框] :remote[M16A1BOSS/2] :narrator[M16A1] :color[#fff] <p><span style="color: #00CCFF">做好掩护准备，爆破装置已完成。</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">收到，快速撤退。</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416对身后的队友打手势示意进入掩体，随后，她也快步走去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官的车辆就在几步之遥。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巨大的爆炸声从她身后传来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但预想中的硝烟味和焦糊味却没有存在的迹象。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/whitenet.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_ev2408_StungtotheMorrow.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416再次睁开眼时，她不在本该火光漫天的净水工厂附近，而是——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>出现在了自己的二级平层。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[HK416Mod/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>怎么回事？</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>45？你搞的鬼吗？</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">发生什么事了，你为什么要用二级平层的频道叫我？</span></p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[HK416] :color[#fff] <p>我被拉进了自己的二级平层。</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">被骇入了？</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我不确定。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[M16A1BOSS/4/通讯框] :remote[M16A1BOSS/4] :narrator[M16A1] :color[#fff] <p><span style="color: #00CCFF">描述你现在面临的情形。</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416环视着洁白的空间，寻找着和平常不同的地方。</p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咝——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>是蛇吐信子的声音。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>很近很近，近到像就在耳边。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>蛇……</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我看见了一条蛇。</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">蛇？</span></p>
+
+:sprites[HK416Mod/0/|M16A1BOSS/4/通讯框] :remote[M16A1BOSS/4] :narrator[M16A1] :color[#fff] <p><span style="color: #00CCFF">416，我们现在在通过45的共享观看你的二级平层。</span></p>
+
+:sprites[HK416Mod/0/|M16A1BOSS/4/通讯框] :remote[M16A1BOSS/4] :narrator[M16A1] :color[#fff] <p><span style="color: #00CCFF">我们没有找到你说的蛇。</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416定定地看着不远处盘旋在几枚白色卵型物体上的白吻蟒。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>它朝HK416吐着信子，发出危险的信号。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而HK416完全没有在意，她的注意力全在白吻蟒身下守护的几枚卵型物体。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那是被守护在卵型结构里的数据。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416意识到了那是什么。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那是“茧”。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>45，你们那边现在什么情况？</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">爆破造成的效果超出了我们的预计，不过通道是打开了。</span></p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">我们现在正在一边击退赶来的援兵，一边给指挥官规划路线。</span></p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">你的素体应该在指挥官的车附近。</span></p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">有什么计划，你最好快点说。</span></p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">坦白讲，我们这边的情况并不乐观。</span></p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[HK416] :color[#fff] <p>45，如果现在有一个陷阱摆在你的面前，你知道吞下诱饵会死，但是陷阱里有着至关重要的东西。</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[HK416] :color[#fff] <p>你会怎么做？</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">我们都是亡命之徒，该赌的时候为什么不赌一把？</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我就知道……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416轻叹一口气。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>就算我现在不踏入这个陷阱，以后你也是一定会拿的。</p>
+
+:audio[] /audio/bgm/BGM_ev2408_DanceWithDeath.m4a
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔哒。抬起手中的枪，HK416朝着白吻蟒走去。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>那么还是我去吧，这种时候就该队长上吧？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>要是我回不来了，404的队长就先给你当着。</p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">416，赌是有几率血本无收的，你要想清楚。</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我想得很清楚。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416关闭了通讯，面前的白吻蟒已经支起了身体，展示惊人的强壮的身躯和嘴里的獠牙。</p>
+
+:se[] /audio/se/AVG_2022Saros_SCARL1.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>指挥官……我居然也有这样拼尽全力的一天。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>扣动扳机，HK416的一连串子弹仅仅是逼得白吻蟒微微后倾。</p>
+
+:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>子弹在它的鳞片上迸出零星火光。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>啧，防御这么厚，那么伤害应该——</p>
+
+:se[] /audio/se/Battlefield.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白吻蟒的蛇尾猛地扫过，闪电般的速度，海啸般的威力。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416躲闪不及，被狠狠甩出，砸在了地上。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[HK416Mod/0/shake] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[HK416Mod/0/shake] :remote[] :narrator[HK416] :color[#fff] <p>现在的敌人都这么犯规？</p>
+
+:sprites[HK416Mod/0/shake] :remote[] :narrator[HK416] :color[#fff] <p>防御和攻击力都拉满了，换G11来都得说数值崩坏。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冷冷自嘲般笑笑，HK416爬起来和白吻蟒继续对峙。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>它高高昂起了头颅，吐露出的信子有了些恶意嘲讽的意味。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416回忆着它刚刚的攻击，寻找着任何可能的破绽。</p>
+
+:se[] /audio/se/Battlefield.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——新的一轮攻击已然袭来。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……同一招？</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>HK416从蛇尾和地面的缝隙中滑过，同一时间——</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她朝着白吻蟒头颅的方向扣下扳机。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我可不会在同一个地方摔倒两次！</p>
+
+:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>子弹迸射在它头部的鳞片上，发出黯淡的火光后就被弹开。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但造成伤害本就不是HK416的目的，从始至终，她的目标都是“茧”。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>趁着白吻蟒被吸引走注意力的瞬间，HK416已经抓住了一个“茧”。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>紧接着——</p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咝——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>视野中没有白吻蟒的身影，但耳畔无疑传来了清晰的声音。</p>
+
+:se[] /audio/se/AVG_Dismember.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘎吱——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被绞紧的痛苦。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>无法思考，无法动弹。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像整个人被吞入蛇腹，被致命的毒素麻痹，被一点点推向地狱。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即便如此，HK416也没有松开手中的“茧”。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_inbg_2.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——轰隆——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>热闹的交火声将她拉回到现实。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……居然这么简单吗？</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[HK416Mod/0/|UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">416，回答我！</span></p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[HK416] :color[#fff] <p>我在。</p>
+
+:sprites[HK416Mod/0/|UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[HK416] :color[#fff] <p>我逃出来了。</p>
+
+:sprites[HK416Mod/0/|G11Mod/0/通讯框] :remote[G11Mod/0] :narrator[G11] :color[#fff] <p><span style="color: #00CCFF">你没事吧？你要吓死我了……</span></p>
+
+:sprites[HK416Mod/0/|G11Mod/0/] :remote[G11Mod/0] :narrator[HK416] :color[#fff] <p>我没事，我先去和指挥官汇合。</p>
+
+:sprites[HK416Mod/0/|G11Mod/0/] :remote[G11Mod/0] :narrator[HK416] :color[#fff] <p>有重要的情报要交给指挥官。</p>
+
+:sprites[HK416Mod/0/|UMP9Mod/4/通讯框] :remote[UMP9Mod/4] :narrator[UMP9] :color[#fff] <p><span style="color: #00CCFF">你真的不要紧吗？45说你看见了蛇什么的……</span></p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>嗯，这些事之后再说。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>我先去看看指挥官的情况。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/whitenet.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白吻蟒的蛇皮褪下，一个女人优雅地走出。</p>
+
+:se[] /audio/se/AVG_2023Slow_Keyboard_Correct.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她调出了HK416此刻的视野。</p>
+
+:sprites[NPC-Hebe/0/] :remote[] :narrator[赫柏] :color[#fff] <p>……真是个单纯要强的孩子。</p>
+
+:sprites[NPC-Hebe/0/] :remote[] :narrator[赫柏] :color[#fff] <p>以为拿走了海德拉的宝藏，还能安全地离开吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在她的身后，剩下的几枚“茧”发出幽微的光芒。</p>
+
+:sprites[NPC-Hebe/3/] :remote[] :narrator[赫柏] :color[#fff] <p>让我来看看，你会将宝藏献给谁呢？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_ev2408_BeeCatcher.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>激烈的战斗声好像在渐渐远去。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官想睁眼查看，身体却并不服从命令。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>指挥官！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>背部和大腿的侧面都很痛，好像是遭到了剧烈的冲击。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官回想起，自己和露尼西亚遇上了前来营救的忤逆小队，但他们乘坐的车辆被炸翻了……</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>指挥官！快醒醒！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冰凉的手拍打着脸颊。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p><span style="font-size: 1.0em">指挥官！！！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看来不得不醒来了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_hk-416_a.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>你终于醒了！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……416？</p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>是我，快抓住我的手。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>哦……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>身体还没有完全醒来，指挥官迷蒙地将手伸向HK416。</p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>好，我握住你的手了。</p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>现在，你尽可能放松身体，我要将你从车内拽出来。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>好……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没能完全理解现状，但指挥官还是下意识地完全信任了HK416。</p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>我要把你拽出来了。</p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>可能会伤到你，但别担心，我会安全地带你离开这里的！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>嗯。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哗啦——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_city.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!fade-in] :sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>这边，指挥官！</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拽着脚步踉跄的指挥官，HK416朝UMP45新骇入的车跑去。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……其他人怎么样了？</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>……奈乐小姐和奇装异服的丹德莱已经被安置好了。</p>
+
+:sprites[HK416Mod/0/] :remote[] :narrator[HK416] :color[#fff] <p>忤逆也到了，现在正在后方分散火力，帮助我们拖延时间。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>有你们在，我很安心……</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Close.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_hk-416_b.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Select.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>将指挥官扶上车后，HK416立刻回身戒备。</p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>指挥官，外面交给我来戒备。</p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>你先在车内保护好自己，等M16那边清理干净路线会来接应我们。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>好。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">45，指挥官的撤离路线确定了吗？</span></p>
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">基本确认，M16在清理最后的残余。</span></p>
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">你那边情况怎么样？</span></p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">目前安全。</span></p>
+
+:se[] /audio/se/AVG_wind_grass.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咝——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>纠缠不休的声音又一次攀附而来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在HK416的耳边喷吐着辛辣又危险的气息。</p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">45。</span></p>
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">我在。</span></p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">你来接应下指挥官。</span></p>
+
+:sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">为什么？你要去做什么？</span></p>
+
+:audio[] /audio/bgm/BGM_ev2408_BeeCatcher.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咝——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冰冷刺骨的皮肤裹紧了HK416的素体，明明视野中一切正常。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一寸寸的收缩，一寸寸的窒息。</p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>416，你没事吧？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你眼睛里有什么印记？在隐隐地发光……</p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>指挥官，我没事。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>手臂被咬过的位置和右眼都在隐隐发烫，灼烧般地刺痛着。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>416紧紧抓握住手里的枪，强行将自己的意识收拢。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/202408_hk-416_c.png
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">416，回话。</span></p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……416？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>这就是赌桌的惩罚吗？</p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>我盗取了重要的东西，却没有偿付相应的筹码……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>416……</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>……这是从蜂针系统里拿到的东西……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[/0/] :remote[] :narrator[HK416] :color[#fff] <p>指挥官，交给你了，我们会赢的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_21Winter_Phone_Crash.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在死寂中，HK416的枪从手中滑落，砸在了地上。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她犹如从冰川上坠落的冰凌，直直朝着无尽的黑暗而去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官接住了她的素体，但抓不住她的灵魂。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_ev2408_StungtotheMorrow.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……帕拉蒂斯的临时工厂。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从艾希礼手中接过本不该在此时响起的通讯，尼梅兰看见了赫柏。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……发生什么事了？</p>
+
+:sprites[NPC-Hebe/0/通讯框] :remote[NPC-Hebe/0] :narrator[赫柏] :color[#fff] <p><span style="color: #00CCFF">还记得你安排我保管的芭斯凯的茧吗？</span></p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……那个已经破了……</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>里面的情报无法被识别……所以才让你看管。</p>
+
+:sprites[NPC-Hebe/0/通讯框] :remote[NPC-Hebe/0] :narrator[赫柏] :color[#fff] <p><span style="color: #00CCFF">刚刚我用它布了个局。</span></p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……怎么说？</p>
+
+:sprites[NPC-Hebe/0/通讯框] :remote[NPC-Hebe/0] :narrator[赫柏] :color[#fff] <p><span style="color: #00CCFF">小偷已经被我打上印记……</span></p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[] :color[#fff] <p></p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>行吧。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>反正那个东西迟早是要泄露的。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>下一次，不要再自作主张。</p>
+
+:sprites[NPC-Hebe/3/通讯框] :remote[NPC-Hebe/3] :narrator[赫柏] :color[#fff] <p><span style="color: #00CCFF">……总是被动的话，怎么能赢？</span></p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……现在的棋局，已经到了不可以随便落子的程度了。</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>赫柏，我希望你能明白这个任务的艰辛程度。</p>
+
+:sprites[NPC-Hebe/0/通讯框] :remote[NPC-Hebe/0] :narrator[赫柏] :color[#fff] <p><span style="color: #00CCFF">我当然明白，因此才不能被动防守。</span></p>
+
+:sprites[NPC-Hebe/0/通讯框] :remote[NPC-Hebe/0] :narrator[赫柏] :color[#fff] <p><span style="color: #00CCFF">搏一搏，才有赢的可能性。</span></p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……你有没有想过，也许我们的任务目标……</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>不是赢下这一局呢？</p>
+
+:sprites[NPC-Hebe/0/通讯框] :remote[NPC-Hebe/0] :narrator[赫柏] :color[#fff] <p><span style="color: #00CCFF">……</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

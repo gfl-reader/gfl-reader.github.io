@@ -1,0 +1,142 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-kalin/版娘.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-kalin/版娘-3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-kalin/版娘-2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Yegor\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-yegor/NPC-YegorArm2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4A1\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/m4a1/M4A1_SAD.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/m4a1/pic_M4A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ro635/pic_RO635.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/white.png\", \"/images/background/作战室avg.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/bg-burncity.png\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/BGM_Room.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……半小时后。</p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:classes[!fade-in] :sprites[NPC-Kalin/0/] :remote[] :narrator[格琳] :color[#fff] <p>指挥官！是叶戈尔上尉，他们的作战单位已经就绪，现在正在呼叫我们，要接进指挥部么？</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/0/] :remote[] :narrator[格琳] :color[#fff] <p>好的！现在就开启通讯！</p>
+
+:sprites[NPC-Kalin/0/|NPC-Yegor/2/通讯框] :remote[NPC-Yegor/2] :narrator[叶戈尔] :color[#fff] <p>格里芬的指挥官，军方的部队已经开进了【伞】病毒的覆盖区。</p>
+
+:sprites[NPC-Kalin/0/|NPC-Yegor/2/通讯框] :remote[NPC-Yegor/2] :narrator[叶戈尔] :color[#fff] <p>我们现在正在开启针对【伞】的反干扰设备，一旦设备被完全开启，【伞】病毒的干扰和传染都将完全失效。</p>
+
+:sprites[NPC-Kalin/0/|NPC-Yegor/2/通讯框] :remote[NPC-Yegor/2] :narrator[叶戈尔] :color[#fff] <p>我现在需要你们的梯队保护这件设备，确保其顺利开启。</p>
+
+:sprites[NPC-Kalin/0/|NPC-Yegor/2/] :remote[NPC-Yegor/2] :narrator[格琳] :color[#fff] <p>那军方的人形这时候在做什么呢？</p>
+
+:sprites[NPC-Kalin/0/|NPC-Yegor/2/] :remote[NPC-Yegor/2] :narrator[叶戈尔] :color[#fff] <p>它们现在正向腹地推进，我想我为两方都找到了合适的工作，有异议吗？</p>
+
+:sprites[NPC-Kalin/0/|NPC-Yegor/2/] :remote[NPC-Yegor/2] :narrator[叶戈尔] :color[#fff] <p>……没有就好。</p>
+
+:sprites[NPC-Kalin/0/|NPC-Yegor/2/] :remote[NPC-Yegor/2] :narrator[叶戈尔] :color[#fff] <p>铁血的梯队也察觉到了我们的设备，正在对其进行包围，你的梯队必须第一时间消灭它们。</p>
+
+:sprites[NPC-Kalin/4/|NPC-Yegor/2/] :remote[NPC-Yegor/2] :narrator[格琳] :color[#fff] <p>指挥官，这个任务光靠我们……确实有点困难吧？</p>
+
+:sprites[NPC-Kalin/4/|NPC-Yegor/2/] :remote[NPC-Yegor/2] :narrator[叶戈尔] :color[#fff] <p>这是命令，必须完成。</p>
+
+:sprites[NPC-Kalin/4/] :remote[] :narrator[] :color[#fff] <p>……叶戈尔上尉结束通讯</p>
+
+:sprites[NPC-Kalin/3/] :remote[] :narrator[格琳] :color[#fff] <p>真是强人所难啊……</p>
+
+:sprites[NPC-Kalin/2/] :remote[] :narrator[格琳] :color[#fff] <p>啊！AR小队发回了通讯！</p>
+
+:sprites[NPC-Kalin/2/|M4A1/2/通讯框] :remote[M4A1/2] :narrator[M4A1] :color[#fff] <p>指挥官，我们已经到达您发送的坐标位置，具体的情况让RO向您解释吧。</p>
+
+:sprites[NPC-Kalin/2/|RO635/0/通讯框] :remote[RO635/0] :narrator[RO635] :color[#fff] <p>指挥官！我们已经确认了在反干扰设备周围发现的那些瘫痪的军方单位的位置！</p>
+
+:sprites[NPC-Kalin/2/|RO635/0/通讯框] :remote[RO635/0] :narrator[RO635] :color[#fff] <p>根据判断，它们应该是遭到铁血通过电子战入侵后强行离线的。</p>
+
+:sprites[NPC-Kalin/0/|RO635/0/] :remote[RO635/0] :narrator[格琳] :color[#fff] <p>果然找到了吗？太好了！</p>
+
+:sprites[NPC-Kalin/0/|RO635/0/] :remote[RO635/0] :narrator[RO635] :color[#fff] <p>我让SOP2回收了一台被铁血击毁的通讯中继器，也许能通过它来夺回军方人形的控制权。</p>
+
+:sprites[NPC-Kalin/0/|RO635/0/] :remote[RO635/0] :narrator[RO635] :color[#fff] <p>如果军方愿意操纵他们来保护反干扰设备，我们的任务会轻松很多……</p>
+
+:sprites[NPC-Kalin/0/|RO635/0/] :remote[RO635/0] :narrator[格琳] :color[#fff] <p>是！指挥官！我这就把上尉的通讯接入频道！</p>
+
+:sprites[NPC-Kalin/0/|M4A1/2/通讯框] :remote[M4A1/2] :narrator[M4A1] :color[#fff] <p>叶戈尔上尉？</p>
+
+:sprites[NPC-Yegor/2/通讯框|M4A1/2/] :remote[NPC-Yegor/2|M4A1/2] :narrator[叶戈尔] :color[#fff] <p>看来你已经开始干正事了。</p>
+
+:sprites[NPC-Yegor/2/|M4A1/2/] :remote[NPC-Yegor/2|M4A1/2] :narrator[M4A1] :color[#fff] <p>谢谢您之前的帮助，现在我们有一个新的请求！</p>
+
+:sprites[NPC-Yegor/2/|M4A1/2/] :remote[NPC-Yegor/2|M4A1/2] :narrator[M4A1] :color[#fff] <p>我们找到了被瘫痪的军方单位，如果能够……</p>
+
+:sprites[NPC-Yegor/2/|M4A1/2/] :remote[NPC-Yegor/2|M4A1/2] :narrator[叶戈尔] :color[#fff] <p>你们的情况我刚才知道了。</p>
+
+:sprites[NPC-Yegor/2/|M4A1/2/] :remote[NPC-Yegor/2|M4A1/2] :narrator[叶戈尔] :color[#fff] <p>我方已经离开了设备区域，无法控制这些人形为你们提供支援。</p>
+
+:sprites[NPC-Yegor/2/|RO635/0/通讯框] :remote[NPC-Yegor/2|RO635/0] :narrator[RO635] :color[#fff] <p>我们只需要你们启动最基本的火力程序就可以！</p>
+
+:sprites[NPC-Yegor/2/|RO635/0/通讯框] :remote[NPC-Yegor/2|RO635/0] :narrator[RO635] :color[#fff] <p>如果能为我们提供一些火力掩护的话……</p>
+
+:sprites[NPC-Yegor/2/|RO635/0/] :remote[NPC-Yegor/2|RO635/0] :narrator[叶戈尔] :color[#fff] <p>这做不到。</p>
+
+:sprites[NPC-Yegor/2/|RO635/0/] :remote[NPC-Yegor/2|RO635/0] :narrator[RO635] :color[#fff] <p>M4A1，这下怎么办……</p>
+
+:sprites[NPC-Yegor/2/|M4A1/2/通讯框] :remote[NPC-Yegor/2|M4A1/2] :narrator[M4A1] :color[#fff] <p>那叶戈尔上尉，如果您不反对，我们可以……借用他们一下吗？</p>
+
+:sprites[NPC-Yegor/2/|RO635/0/通讯框] :remote[NPC-Yegor/2|RO635/0] :narrator[RO635] :color[#fff] <p>诶？</p>
+
+:sprites[NPC-Yegor/2/|M4A1/2/通讯框] :remote[NPC-Yegor/2|M4A1/2] :narrator[M4A1] :color[#fff] <p>如果军方没有人可以指挥的话，就由我们来指挥好了，上尉你也不想看到铁血破坏掉反干扰设备吧！</p>
+
+:sprites[NPC-Yegor/2/|M4A1/2/] :remote[NPC-Yegor/2|M4A1/2] :narrator[叶戈尔] :color[#fff] <p>……</p>
+
+:sprites[NPC-Yegor/2/|M4A1/2/] :remote[NPC-Yegor/2|M4A1/2] :narrator[叶戈尔] :color[#fff] <p>好吧。</p>
+
+:sprites[NPC-Yegor/2/|M4A1/2/] :remote[NPC-Yegor/2|M4A1/2] :narrator[叶戈尔] :color[#fff] <p>那些人形原本就是用来抵消铁血电子入侵用的工具，本来就是消耗品。</p>
+
+:sprites[NPC-Yegor/2/|M4A1/2/] :remote[NPC-Yegor/2|M4A1/2] :narrator[叶戈尔] :color[#fff] <p>他们就由你们处置吧，虽然我很怀疑你们的技术能不能做到这一点。</p>
+
+:sprites[NPC-Yegor/2/|NPC-Kalin/0/] :remote[NPC-Yegor/2] :narrator[格琳] :color[#fff] <p>那么……可以由我们的指挥官来指挥它们吗？</p>
+
+:classes[blank] :sprites[NPC-Yegor/2/|NPC-Kalin/0/] :remote[NPC-Yegor/2] :narrator[叶戈尔] :color[#fff] <p>格里芬指挥官必须专注于保护反干扰设备，这是命令。</p>
+
+:classes[blank] :sprites[NPC-Yegor/2/|NPC-Kalin/0/] :remote[NPC-Yegor/2] :narrator[叶戈尔] :color[#fff] <p>剩下的，随你们怎么做吧。</p>
+
+:background[] :classes[!night] /images/background/bg-burncity.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>…………5分钟后。</p>
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[!fade-in] :sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>诶？你确定？</p>
+
+:classes[!fade-in] :sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>你确定要强行连线那些军方人形……？</p>
+
+:sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>可是没有别的办法了，如果干扰设备被毁，那整个进攻计划都会受阻。</p>
+
+:sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>RO，我们的胜算已经很少了，不过什么样的可能性我们都得去尝试。</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>我明白了……从理论上说齐纳协议是可以兼容的，</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>但是这对你心智的负担会非常重，你能坚持住吗？</p>
+
+:sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>不用担心我，做好你该做的事。</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>M4，我被生产出来的目的就是为了担心你啊。</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>在见到你之前，我一直在期待你是个怎样的人形，不过现在看来和我想象中的完全不一样。</p>
+
+:sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>更好还是更坏？</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>SOP2一直说你是个很温柔的人形，但是在我看来你比你看起来要坚强得多。</p>
+
+:sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>温柔吗……</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>也许现在的你和以前已经不一样了。</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>不过不管过去的你是什么样，现在的你更适合战场，也更适合当队长。</p>
+
+:sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>……谢谢，连线的准备怎么样了？</p>
+
+:sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>完成了，M4A1，你确定准备好了吗？</p>
+
+:sprites[M4A1/0/] :remote[] :narrator[M4A1] :color[#fff] <p>非常肯定。</p>
+
+:classes[blank] :sprites[RO635/0/] :remote[] :narrator[RO635] :color[#fff] <p>那我们开始吧。</p>
+
+:background[] :classes[!night] /images/background/white.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -1,0 +1,384 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-grig\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-grig/NPC-grig.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-grig/NPC-grig_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-grig/NPC-grig_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RO635Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ro635mod/pic_RO635Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ro635mod/pic_RO635Mod_4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ro635mod/pic_RO635Mod_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AR15Mod\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/ar15mod/AR15Mod_紧张.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/ar15mod/pic_AR15Mod.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/ar15mod/pic_AR15Mod_8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M4 SOPMOD IIMod\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m4 sopmod iimod/pic_M4 SOPMOD IIMod_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Morridow\", \"sprites\": [{\"name\": \"9\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_9.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-morridow/pic_NPC-Morridow_8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoIsomer\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/nytoisomer/Nyto_Isomer_11.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"12\", \"url\": \"/images/nytoisomer/Nyto_Isomer_12.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"10\", \"url\": \"/images/nytoisomer/Nyto_Isomer_10.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"KH2002\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/kh2002/pic_KH2002.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MrsGray\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(1).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(2).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(3).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(5).png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/树林.png\", \"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_Car_Skid.m4a\", \"/audio/se/AVG_Cut_Watermelon.m4a\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/19winter_lab.png\", \"/audio/se/AVG_20Winter_Door_Car_Open.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Sword_Scope.m4a\", \"/images/background/机场.png\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/bgm/GF_EV5_BattleL3.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/fullwhite.png\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>德国 柏林 高速公路旁</p>
+
+:classes[!fade-in] :sprites[NPC-grig/0/] :remote[] :narrator[？？？] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>高挑的身姿伫立在公路的另一侧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她冷酷的目光与此前较量的任何对手都不同，仿佛从一开始，便将盯上的目标视作了尸体。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仅仅只是打个照面，便能清楚地感知到，她与寻常的白色涅托截然不同。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……能判断对方的数量和战斗方式吗？</p>
+
+:classes[!fade-in] :sprites[UMP45Mod/0/通讯框] :remote[UMP45Mod/0] :narrator[UMP45] :color[#fff] <p><span style="color: #00CCFF">不明涅托只有一个，按行走方式来看，应该是正面作战的类型。</span></p>
+
+:sprites[UMP45Mod/0/] :remote[UMP45Mod/0] :narrator[指挥官] :color[#fff] <p>已经查到了线索和手法，45，你给J通个气。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="color: #00CCFF">AR小队，全力向停车点返回，我们这次不是来正面作战的。</span></p>
+
+:classes[!fade-in] :sprites[RO635Mod/0/] :remote[] :narrator[RO635] :color[#fff] <p>收——！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>振动着的长刀发出令人胆寒的嗡鸣声，仅一瞬间，锐利的刀锋便在RO635的眼下亮起了寒芒。</p>
+
+:audio[] /audio/bgm/GF_EV5_BattleL3.m4a
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>啧！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="color: #00CCFF">RO！？发生什么事了！？</span></p>
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>——她在我这里！15！快带SOP2走！我来断后！</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[AR15Mod/5/通讯框] :remote[AR15Mod/5] :narrator[AR15] :color[#fff] <p><span style="color: #00CCFF">做不到！</span></p>
+
+:sprites[AR15Mod/5/通讯框] :remote[AR15Mod/5] :narrator[AR15] :color[#fff] <p><span style="color: #00CCFF">——她在我这边才对啊！</span></p>
+
+:sprites[RO635Mod/3/] :remote[] :narrator[RO635] :color[#fff] <p>什——！？</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白色的影子犹如鬼魅一般，哪怕已经近在咫尺，却没有任何人能够捕捉到她的面貌。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刀鸣带着破空的声响，刀先至，音后随。</p>
+
+:sprites[AR15Mod/5/通讯框] :remote[AR15Mod/5] :narrator[AR15] :color[#fff] <p><span style="color: #00CCFF">可恶——！</span></p>
+
+:se[] /audio/se/AVG_Cut_Watermelon.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>寒光一闪，RO635原本站立的地方凭空出现了一道深不见底的缝隙。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在那柄长刀下，战术人形的身体就仿佛白纸一般脆弱。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[fade-in !blank night] :sprites[AR15Mod/5/] :remote[] :narrator[AR15] :color[#fff] <p>掩护指挥官！</p>
+
+:classes[!fade-in] :sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">15！</span></p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>SOP2立刻扣下了扳机，向着她根本抓不住的目标开始扫射。</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[AR15] :color[#fff] <p>别动！你的身体撑不住这种战斗！</p>
+
+:sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>那我也不能看着你死！M4好不容易才回来！</p>
+
+:sprites[AR15Mod/8/] :remote[] :narrator[AR15] :color[#fff] <p>谁说要死了！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AR15咬了咬牙——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……会变慢的，那个影子不可能一直保持这么快的速度。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>专注……专注……</p>
+
+:sprites[AR15Mod/5/] :remote[] :narrator[AR15] :color[#fff] <p>就是现在！</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>将稍瞬即逝的时机紧握在手，AR15抬起枪口一阵扫射，数发子弹急速射出，精准地打在了白色的长刃上。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[NPC-grig/0/] :remote[] :narrator[？？？] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>刀刃被微微弹开了几分，那残影微微一顿，似是有些讶异。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这时，一声呼喊响起——</p>
+
+:sprites[RO635Mod/4/] :remote[] :narrator[RO635] :color[#fff] <p>让开！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RO635用力一掷，燃烧着的炸药直直地往前方抛来，AR15立刻就地一滚。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p><span style="font-size: 1.0em">啊——！！</span></p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——爆炸的烟尘中，刀锋破空而出。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听着SOP2的声音，RO635甚至来不及回头。</p>
+
+:sprites[AR15Mod/0/] :remote[] :narrator[AR15] :color[#fff] <p>至少让M4和指挥官——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥官目不斜视地看着那斩断烟雾的锋芒。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——AR15拉起的枪线仅仅只捕捉到了残影，击碎的影子消散在空气之中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下一秒——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>神秘的涅托第一次停下来，终于露出了她清冷的面目。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在与指挥官近在咫尺的地方。</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[缇] :color[#fff] <p>……</p>
+
+:sprites[AR15Mod/8/] :remote[] :narrator[AR15] :color[#fff] <p>指挥官！！！小心！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>然而——出乎所有人的预料，白色的涅托握紧长刀，跳过了指挥官，直奔其后的货车。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——寒光一闪，整辆车被轻巧地一刀两断！</p>
+
+:sprites[NPC-Morridow/9/position] :remote[] :narrator[默莉朵] :color[#fff] <p>……咳！咳咳……缇？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被巨大的冲击力从豁口内甩出，默莉朵在地上翻滚了几圈，才看清靠近自己的涅托。</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[缇] :color[#fff] <p>……姐姐。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>长刀悬在默莉朵的头顶，白色的涅托全然不顾身后赶来的人形们，冷冷地看着默莉朵。</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[缇] :color[#fff] <p>失败了，就没有存在的必要。</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[缇] :color[#fff] <p>这是您教给我的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>炸弹扬起的灰尘带来滚滚浓烟……</p>
+
+:sprites[NPC-Morridow/9/position] :remote[] :narrator[默莉朵] :color[#fff] <p>……你要杀我？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默莉朵吃惊地看着缇——对方甚至跳过了最重要的目标直奔自己。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>谁也没想到会是这样的发展。</p>
+
+:sprites[NPC-Morridow/9/position] :remote[] :narrator[默莉朵] :color[#fff] <p>等等……你，你知道你在做什么吗？</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[缇] :color[#fff] <p>……再见了，默莉朵。</p>
+
+:se[] /audio/se/AVG_Sword_Scope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>高高举起手中的长刀，锋利的刀刃眼看着就要直接剖开默莉朵的身躯……</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[NytoIsomer/11/] :remote[] :narrator[M4A1] :color[#fff] <p>——住手！</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[缇] :color[#fff] <p>——！？</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在这千钧一发的时刻，一股强大的冲击向着缇挺立的身躯直奔而去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——那是缇完全无法理解的力量，在短短的毫秒内，她做出了明智的判断。</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻——</p>
+
+:sprites[NPC-Morridow/9/position] :remote[] :narrator[默莉朵] :color[#fff] <p>什……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>夺命的刀刃没有落下，那迅捷的身影如避瘟神一般迅速撤到了十几米外。</p>
+
+:sprites[NytoIsomer/12/] :remote[] :narrator[M4A1] :color[#fff] <p>……呼，呼。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默莉朵愣愣地看着面向自己的M4。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她喘着粗气，精神肉眼可见地黯淡了许多。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>别让她得逞！</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>借着这一刻间隙，AR15与RO635迅速向缇投掷了手雷。</p>
+
+:sprites[NPC-grig/0/] :remote[] :narrator[缇] :color[#fff] <p>……啧！</p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:classes[!night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嘭！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>烟雾弹在空中与地面上分别炸开，RO635和AR15同时一愣——</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下一刻，她们丢出的手雷才刚刚炸开。</p>
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>请跟我来！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>什么！？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个陌生的声音响起，紧跟着在缇的前面，更多的烟雾弹落下——</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>十枚烟雾弹同时炸开……刺激的气味几乎能麻痹全身。</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>二十枚烟雾弹再次炸开……即便是缇，面对这种情况，也下意识地警惕起来，警戒着周围可能出现的敌人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/fullwhite.png
+
+:classes[!night] :sprites[NPC-grig/0/] :remote[] :narrator[缇] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/机场.png
+
+:classes[night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>等到她的视野终于恢复正常，眼前已经空无一人。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/树林.png
+
+:se[] /audio/se/AVG_Car_Skid.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>长时间的飙车后，一群人从车里开门下来，连腿都是软的。</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Car_Open.m4a
+
+:classes[!fade-in] :sprites[M4 SOPMOD IIMod/3/] :remote[] :narrator[M4 SOPMOD II] :color[#fff] <p>咳咳咳咳咳咳咳——</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……多谢。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>刚刚要是没有那么多枚烟雾弹和你带来的车，我们可能全交代了。</p>
+
+:sprites[KH2002/0/] :remote[] :narrator[海拜尔] :color[#fff] <p>啊不要客气不要客气。</p>
+
+:sprites[KH2002/0/] :remote[] :narrator[海拜尔] :color[#fff] <p>指挥官你好！我是海拜尔，爵士派来的支援，我没迟到吧？</p>
+
+:sprites[KH2002/0/] :remote[] :narrator[指挥官] :color[#fff] <p>非常及时。</p>
+
+:sprites[KH2002/0/] :remote[] :narrator[海拜尔] :color[#fff] <p>那就好~</p>
+
+:sprites[NytoIsomer/12/] :remote[] :narrator[M4A1] :color[#fff] <p>咳……咳咳。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4站在人群的外围，不着痕迹地轻轻咳嗽了两下。</p>
+
+:sprites[NPC-Morridow/8/position] :remote[] :narrator[默莉朵] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>默莉朵看着虚弱的M4，眼睛里满是惊疑不定的憎恨。</p>
+
+:sprites[NPC-Morridow/8/position] :remote[] :narrator[默莉朵] :color[#fff] <p>……你为什么要救我？妮莫金？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她低声询问着，没有让其他的人形注意到自己的声音。</p>
+
+:sprites[NytoIsomer/10/] :remote[] :narrator[M4A1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M4吸了两口气，令自己的呼吸恢复均匀。看了一眼默莉朵，她摇了摇头。</p>
+
+:sprites[NytoIsomer/10/] :remote[] :narrator[M4A1] :color[#fff] <p>帮助别人在你看来是如此不可思议的事吗？</p>
+
+:sprites[NPC-Morridow/8/position] :remote[] :narrator[默莉朵] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[night] /images/background/19winter_lab.png
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>缇轻轻地走了进来，将刀刃收回身体。</p>
+
+:classes[fade-in !blank night] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷递上一杯红酒。</p>
+
+:classes[!fade-in] :sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷女士] :color[#fff] <p>还顺利吗？</p>
+
+:sprites[NPC-grig/2/] :remote[] :narrator[缇] :color[#fff] <p>……东西处理掉了，但人跟丢了。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷女士] :color[#fff] <p>……你辛苦了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>缇摇了摇头，欲言又止。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷女士] :color[#fff] <p>怎么？我们之间不需要隐瞒。</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[缇] :color[#fff] <p>其实……刚刚差一点，我就可以杀了她。</p>
+
+:sprites[NPC-MrsGray/2/] :remote[] :narrator[格雷女士] :color[#fff] <p>……什么？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷眼睛微微睁大，一贯冷静的面容出现了些微裂痕。</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[格雷女士] :color[#fff] <p>……谁让你动老师的？</p>
+
+:sprites[NPC-grig/2/] :remote[] :narrator[缇] :color[#fff] <p>我觉得……帕拉蒂斯在你的手下，会更好。</p>
+
+:sprites[NPC-grig/2/] :remote[] :narrator[缇] :color[#fff] <p>其实她没必要回来。</p>
+
+:sprites[NPC-grig/2/] :remote[] :narrator[缇] :color[#fff] <p>和她在的时候相比，我更喜欢现在的你。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷女士] :color[#fff] <p>……你！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷第一次对缇显示出了愤怒。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷女士] :color[#fff] <p>默莉朵是我们当中最优秀的个体……我以为你能理解这一点。</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[缇] :color[#fff] <p>我……</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷女士] :color[#fff] <p>够了。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷女士] :color[#fff] <p>……不准再出现下一次，否则我就亲手处理你。</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[缇] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>缇眉眼低垂，微微沉吟。</p>
+
+:sprites[NPC-grig/1/] :remote[] :narrator[缇] :color[#fff] <p>……我明白了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

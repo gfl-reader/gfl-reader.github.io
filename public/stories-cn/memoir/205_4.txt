@@ -1,0 +1,598 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SKS\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sks/pic_SKS.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"OTs12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ots12/pic_OTs12.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94/pic_AN94.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/an94/AN94_surprise.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/an94/AN94_sad.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/an94/AN94_angry.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/an94/AN94_laugh.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK47\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak47/pic_AK47.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak12/pic_AK12.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ak12/AK12_laugh.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"14\", \"url\": \"/images/ak12/AK12(14).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/ak12/AK12_battle.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Ange\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-ange/NPC-Ange.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/rpk16/pic_RPK16_eyes2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/rpk16/pic_RPK16_eyes4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/rpk16/pic_RPK16.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/rpk16/pic_RPK16_eyes6.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/rpk16/pic_RPK16_eyes5.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94mod/pic_AN94Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15MOD\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ak15mod/AK15MOD_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/bgm/GF_EV9_Story.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_BaseDoor_Close.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/images/background/19winter_lab.png\", \"/audio/bgm/m_avg_casual.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/images/background/bg-warehouseoff.png\", \"/audio/se/AVG_door_elecport.m4a\", \"/audio/se/AVG_BaseDoor_Open.m4a\", \"/audio/se/AVG_Zipper.m4a\", \"/images/background/17xh-shootingrange.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_footsteps_cave.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/bgm/GF_EV6_90w_pt1.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-shootingrange.png
+
+:audio[] /audio/bgm/m_avg_casual.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[!fade-in] :sprites[SKS/0/] :remote[] :narrator[西蒙诺夫] :color[#fff] <p>呼……啊，为什么我的分数反而比上次还低了啊？</p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>移动靶的变数很大，分数有起伏是很正常的。</p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>想要取得进步，不是一天两天就能改变的。</p>
+
+:sprites[SKS/0/] :remote[] :narrator[西蒙诺夫] :color[#fff] <p>但是总觉得，应该是要有什么窍门才对吧。</p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>哪有那么简单——</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>……你拿枪的姿势太僵硬了。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>民用人形刚刚装上火控核心的时候，都常有这样的问题。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>太依赖数据资料，不便于你发挥自己素体的能力。</p>
+
+:sprites[SKS/0/] :remote[] :narrator[西蒙诺夫] :color[#fff] <p>A，AN94！？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在两人说话之间，一个声音却插了进来，叫两人吓了一跳。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>不用那么大声，我听得见。</p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>呃，不，抱歉，她只是有点惊讶。</p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>毕竟你之前从来都没跟我们说过话。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>……紫杉树，上次训练的时候，我就想跟你说了。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>你在脱队行动的时候，总是过分在意周围，想要把每个方向都关注彻底。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>反而导致注意力不能集中，很容易就让人找到破绽。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>如果你不想下次也被人这样击倒，就要改掉你这个习惯。</p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>……原来是这样。</p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK47] :color[#fff] <p>……</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p>……怎么了？AK47？</p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK47] :color[#fff] <p>不，就是觉得惊讶而已。</p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK47] :color[#fff] <p>你居然会对我们这么好，难道是转性子了？</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>只是举手之劳，就算我这么做，也不会拉低我们之间的差距。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>……而且，如果这样能够帮得上你们的忙，我也会觉得比较好受。</p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK47] :color[#fff] <p>比较好受？</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN94] :color[#fff] <p>……没什么。</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN94] :color[#fff] <p>只是现在，我也能理解被击败的人的心情了。</p>
+
+:sprites[SKS/0/] :remote[] :narrator[西蒙诺夫] :color[#fff] <p>被击败？你？真的假的？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>西蒙诺夫惊讶的反应十分模范。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>……人外有人。</p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK47] :color[#fff] <p>……是说AK15？你前段时间总在和她单独训练。</p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>原来如此，那就难怪了……</p>
+
+:sprites[OTs12/0/] :remote[] :narrator[OTs-12] :color[#fff] <p>AK15和AK12……嗯，据我所知都是不得了的强者。</p>
+
+:sprites[SKS/0/] :remote[] :narrator[西蒙诺夫] :color[#fff] <p>真的有那么夸张吗……但就算是那么强的两个人，之前的任务也搞砸了吧？</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>……什么？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听到西蒙诺夫的话，AN94微微一愣。</p>
+
+:sprites[SKS/0/] :remote[] :narrator[西蒙诺夫] :color[#fff] <p>你还没听说啊？好像那两个人之前一起出任务，然后把要负责保护的——</p>
+
+:se[] /audio/se/AVG_footsteps_cave.m4a
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>好啦好啦，到此为止，接下来的话就让我们姐妹自己聊怎么样？</p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK47] :color[#fff] <p>——！？</p>
+
+:sprites[AK47/0/] :remote[] :narrator[AK47] :color[#fff] <p>AK12！？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唐突地插入到几人的谈话之中，那闭合着双眸，微笑着出现在训练场前的人形，正是狼群计划的核心，AK12。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>可以聊聊吗？AN94？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>与第一次见到AK15的时候截然不同，此时从外面慢慢悠悠晃进来的人形从体型上与AN94并无太大差异，也不具备那般压倒性的气势。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但在看到她的第一眼时，AN94便本能地预感到了一股危险的气息。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/17xh-shootingrange.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>你的成绩比表上的要好很多嘛，94。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>……因为一直都有在做训练。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>不过，跟AK15相比，还是差太多了。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94转过身，将武器放到一边，开始整理身后有些凌乱的桌子。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……在AK47她们离开之后，训练场内就只留下了AN94与自称要找她的AK12，但直到现在，AK12也没有说明自己的来意。</p>
+
+:se[] /audio/se/AVG_Zipper.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一边揣测着对方的心思，94一边将不同子弹型号的分类，积攒的弹壳垃圾，劣弹空弹……把这些问题一一处理好，连弹盒也摆放整齐。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>你跟我在记录资料看到的大相庭径，AN94。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>显然，你的心智变化都要超出肖的计算了，要知道这可不容易。</p>
+
+:sprites[AN94/0/|AK12/0/position] :remote[] :narrator[AN94] :color[#fff] <p>那是因为肖博士并不在意我的事。</p>
+
+:sprites[AN94/0/|AK12/0/position] :remote[] :narrator[AN94] :color[#fff] <p>而且，我认为这也不算什么改变，我只是觉得我应该要多做一点事。</p>
+
+:sprites[AN94/0/|AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>为什么呢？</p>
+
+:sprites[AN94/4/|AK12/0/position] :remote[] :narrator[AN94] :color[#fff] <p>……我什么用处都没有。</p>
+
+:sprites[AN94/4/|AK12/0/position] :remote[] :narrator[AN94] :color[#fff] <p>如果不能多做一点事，我感觉不到自己存在的意义。</p>
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:sprites[AK12/4/position] :remote[] :narrator[AK12] :color[#fff] <p>哈哈哈哈哈哈哈哈哈。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听完AN94的话，AK12毫不客气地发出了刺耳的笑声。</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p>……很好笑吗？</p>
+
+:sprites[AN94/5/|AK12/4/position] :remote[] :narrator[AK12] :color[#fff] <p>不好笑吗？我以为你就是想用幽默感打破我们之间这种尴尬的氛围呢。</p>
+
+:sprites[AN94/2/|AK12/4/position] :remote[] :narrator[AN94] :color[#fff] <p>……你是想找我吵架吗？</p>
+
+:sprites[AN94/2/|AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>怎么会？只是想看看你是不是真的会任人挖苦哦。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>将训练用的枪也擦拭干净后放回了原处，AN94仰头看着面前的墙壁。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她并不想回头，不想看见AK12……对方的存在，就是活生生地告诉她“你是废物”的铁证。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>所以……你到底找我这个派不上用场的人形有什么事？</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>我和AK15拆伙了。</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p>……什么？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94错愕地回过头，看向一脸轻佻的AK12。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>别开这种玩笑。</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK12] :color[#fff] <p>我没有开玩笑，我和AK15完全合不来，冲突已经大到影响了任务本身。</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK12] :color[#fff] <p>所以，我决定放弃她。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94错愕地看着AK12。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她因AK15的强大而受尽折磨，而现在，AK12站在她的面前，告诉她，她放弃了AK15。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而她不理解的就是……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>……这跟我又有什么关系？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK12坐在位置上，一手托着脸，饶有兴趣地看着终于转过身来的AN94。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她那双紧闭着的眼睛，不知何时已经张开，独属于狼眼的微光刺激着AN94纤细的心，令她微微一惊。</p>
+
+:sprites[AK12/3/position] :remote[] :narrator[AK12] :color[#fff] <p>你刚才说，你派不上用场，是吗？</p>
+
+:sprites[AK12/3/position] :remote[] :narrator[AK12] :color[#fff] <p>那么现在，你的机会来了，94——我需要一个搭档。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她对着AN94伸出了手。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[AK12/3/position] :remote[] :narrator[AK12] :color[#fff] <p>我需要你。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>狼群计划，是由新苏联安全局展开的，以著名军工设计科研专家，萨曼莎•肖主导的，安全局精英人形研发计划。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>计划的内容，原本只包含了两名特高级精英人形，代号AK15，AK12。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她们的双人组合，将在指定指挥官“安娜•维克多洛夫纳•崔”的带领下，执行各类高风险紧急任务。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……原本的计划，应该是这样的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:audio[] /audio/bgm/GF_EV6_90w_pt1.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>潜艇基地 地下通道</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>地面上沉闷的声响即便是身处于如此地下的位置，也依然能够隐约窥见。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94沉默地跟随在队友以及指挥官的身后，小心地处理着她们前进的痕迹。</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK12] :color[#fff] <p>你应该知道光凭我们是搞不定负罪者的吧？</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>我当然清楚。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>肖造的东西，美观度姑且不说，实用性是苏联第一的。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>但是，叶戈尔突破到这里只是时间问题。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>幸运的是，我们的支援会先他一步赶来跟我们汇合。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>我们还有时间讨论战术。</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK12] :color[#fff] <p>我把话说得清楚一点吧，安洁。</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK12] :color[#fff] <p>你知道要对付负罪者，我们需要什么吗？</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK12] :color[#fff] <p>一支能正面牵制它的小队，三个以上拥有精英水准的爆破手。</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK12] :color[#fff] <p>即便如此，关键也还在负责特攻的人，就算我能担当这个角色，你打算怎么填补前面的空缺？</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK12] :color[#fff] <p>就算再来两个战术人形小队，对付那种怪物机甲也是没有意义的。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>……我可以负责牵制它。</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK12] :color[#fff] <p>不行，你做不了那么危险的事，94。</p>
+
+:sprites[AK12/14/position] :remote[] :narrator[AK12] :color[#fff] <p>那不是凭某个人形一己之力就能承担的工作。</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN94] :color[#fff] <p>是……</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>94不行，那AK15呢？</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>……谁？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p>——！？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94的手轻轻哆嗦了一下，吃惊地抬起了头。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你的前搭档，那个AK15。</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p>AK15……到这里来了吗？</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>嗯，一起来的还有RPK16，这下你想要的爆破手也找到了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁转过身来，看着自己的两名部下。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>如果加上她们，有多少胜算？</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>从0%突破到了1%哦，高兴吧，安洁。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>……从完全不可能到有一试的价值了吗？</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>真羡慕你的脑袋总能这么积极地思考问题。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>不过，确实如此，只要那个大猩猩不倒下，就有击坠负罪者的可能。</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p>不过……AK15，她已经可以回到前线了吗？</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>托12的福，这两年我也不清楚她的情况。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>不过听说，她跟RPK合作得很融洽，和某些人可不一样。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>她们马上就到了，做好准备。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>……是。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>AK15没有节省弹药的习惯，她应该会需要备弹。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>我去之前路过的弹药库搜刮一下。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>摇了摇头，AN94匆匆地转过了身。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>……</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>我去勘察一下周围的地形。</p>
+
+:sprites[NPC-Ange/0/] :remote[] :narrator[安洁莉娅] :color[#fff] <p>你准备拟定战术方案吧。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>你说了算，老大。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/bg-warehouseoff.png
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>弹药库内，AN94将能找到的7.62子弹都收集到了一起。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[!fade-in] :sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>这里还有爆炸物……</p>
+
+:classes[!fade-in] :sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>也许待会用得上……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……AK15要来了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94停下了手里的动作，站在原地一动不动。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这驱之不散的念头，在她的脑海里转来转去。</p>
+
+:sprites[AN94/3/] :remote[] :narrator[AN94] :color[#fff] <p>太好了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她无疑为此松了口气。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在这近乎绝望的境地中，如此强大的援助的到来，无疑为她们绽开了一丝曙光。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就如同安洁所说，AK15的到来，让她们的计划有了一试的价值。</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN94] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但是……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15……她是AK12原本的搭档。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她们是因为无法化解的冲突而拆伙的，但是，已经过去了这么久。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>如果AK15愿意化解她与AK12的分歧，那……AK12会不会……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[AN94/4/] :remote[] :narrator[AN94] :color[#fff] <p>12……果然需要更强的搭档吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……她做不到的事，AK15却能做到。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>到最后，她终究也只能算是个替代品。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>需要“AN94”的人，到头来也还是——</p>
+
+:se[] /audio/se/AVG_door_elecport.m4a
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>94。</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p>1，12？你，你怎么来了！？</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>如果要解决负罪者，光靠我们的子弹是不够的。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>我们需要足够的爆炸物，所以我就过来看看……你已经在收集了吗？</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>不愧是你，真是细心。</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN94] :color[#fff] <p>是……我也想到可能会有需要。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK12笑眯眯地看着AN94局促不安的样子，走到了她的旁边。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>我没有拿你当任何人的替代品。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>跟那家伙处不来是我的问题，但你是个很棒的搭档。</p>
+
+:audio[] /audio/bgm/GF_EV9_Story.m4a
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p>……！</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p>我……你怎么……</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>你以为我们搭档多久了。</p>
+
+:sprites[AN94/4/] :remote[] :narrator[AN94] :color[#fff] <p>……从肖失踪开始，到现在已经快两年了。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>12拍了拍94的背，一脸笑意。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>你不需要一直考虑怎么赢她，跟那种大猩猩比肌肉本来就很蠢。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>你就是你，你是AN94，你自然有你的优势。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>你要成为你自己，而不是另一个AK15。</p>
+
+:sprites[AN94/5/|AK12/0/position] :remote[] :narrator[AN94] :color[#fff] <p>优势？……我有吗？</p>
+
+:sprites[AN94/5/|AK12/4/position] :remote[] :narrator[AK12] :color[#fff] <p>你叫AK15在这里花上一整天，她都不会想到要来收集爆炸物的。</p>
+
+:sprites[AN94/5/|AK12/4/position] :remote[] :narrator[AN94] :color[#fff] <p>……</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>我的搭档只有你，AN94，你就是你自己。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK12轻快地说着，转身走向了出口。</p>
+
+:se[] /audio/se/AVG_BaseDoor_Open.m4a
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>她们快到了，安洁叫我去接人，早点整理好回去吧。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>搭档♪</p>
+
+:se[] /audio/se/AVG_BaseDoor_Close.m4a
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p>……</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p>我知道了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——AK12的计划非常疯狂。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>即便有AK15这样规格外的战力，成功的几率也非常渺茫。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>换言之……她们这一次的面对的挑战就是如此的艰险。</p>
+
+:classes[!fade-in] :sprites[RPK16/2/] :remote[] :narrator[RPK16] :color[#fff] <p>你在想什么？94？</p>
+
+:sprites[AN94/5/|RPK16/2/] :remote[] :narrator[AN94] :color[#fff] <p>啊……！？</p>
+
+:sprites[AN94/5/|RPK16/2/] :remote[] :narrator[AN94] :color[#fff] <p>啊……不，我在复习我们的计划。</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>是呢，前辈真是会叫人做些做不到的事。</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>就算我们成功了，大概也会全灭吧。</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p>仅仅是那样已经是非常轻的损伤了。</p>
+
+:sprites[AN94/5/] :remote[] :narrator[AN94] :color[#fff] <p>我担心的是我们甚至无法成功，我们现在要面对的是……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……是比AK15更加强大的对手。</p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94看着站立在前方的AK12的背影，握了握拳头。</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK16] :color[#fff] <p>……虽然我一直在说前辈的坏话，但是，我也承认，这是唯一可行的办法。</p>
+
+:sprites[RPK16/0/] :remote[] :narrator[RPK16] :color[#fff] <p>而且，成功与否的关键，其实并不在AK15身上。</p>
+
+:sprites[AN94/5/|RPK16/0/] :remote[] :narrator[AN94] :color[#fff] <p>什么？</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>15的任务只是负责正面牵制。</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>不论是5秒还是10秒，结果是一样的。</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>能不能正面击溃负罪者……关键在你。</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[AN94] :color[#fff] <p>在我……？</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>对AK12而言，你比AK15更好……甚至比AK15更加优秀。</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>在决胜之时到来前，你必须保护好作为特攻手的AK12。</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>她能否刺出那致命的一击……全都要看你能否为她保留更多的力量。</p>
+
+:sprites[AN94/5/|RPK16/4/] :remote[] :narrator[AN94] :color[#fff] <p>……</p>
+
+:sprites[AN94/5/|RPK16/6/] :remote[] :narrator[RPK16] :color[#fff] <p>她很信赖你哦，94。</p>
+
+:sprites[AN94/5/|RPK16/6/] :remote[] :narrator[AN94] :color[#fff] <p>12……</p>
+
+:sprites[AN94/5/|RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>啊，对了，最后再让我看看你的脸吧。</p>
+
+:sprites[AN94/5/|RPK16/5/] :remote[] :narrator[AN94] :color[#fff] <p>……？</p>
+
+:sprites[RPK16/6/] :remote[] :narrator[RPK16] :color[#fff] <p>嗯，这下就有干劲了。</p>
+
+:sprites[RPK16/6/] :remote[] :narrator[RPK16] :color[#fff] <p>让我们一起努力吧。</p>
+
+:sprites[AK12/0/position] :remote[] :narrator[AK12] :color[#fff] <p>目标已进入视野。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>……了解。</p>
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>已做好突击准备。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着AK12的背影，94长出了一口气，站到了她的身侧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……RPK16说的没错。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她不该只想着……如何去成为AK15，不论是对她，还是对AK12，她都更应该做AN94。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15有AK15能做到的事，AN94有AN94能做到的事。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她不是任何人……她是AN94。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN94] :color[#fff] <p>……呼。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>从冥想中回过神来，AN94抬起了头。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……还不够，光是这样还不足够。</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK15] :color[#fff] <p>什么还不够？</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN94] :color[#fff] <p>15？……你拿着什么？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AK15] :color[#fff] <p>爆破桩，斯塔西的对装甲用武器的一部分。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AK15] :color[#fff] <p>发射器已经报废了，只剩下弹药，但还派得上用场。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN94] :color[#fff] <p>……</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AK15] :color[#fff] <p>你刚才说什么还不够？</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN94] :color[#fff] <p>……我说出口了吗？</p>
+
+:sprites[AK15MOD/0/] :remote[] :narrator[AK15] :color[#fff] <p>嗯。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94合上眼睛，黑暗的视觉中，那凛然的背影仿佛又一次站在了她的面前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>——AK12将她从那深渊中拽了出来，给予了她救赎，告诉她: 你并非无人需要。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她无疑是照亮了她的光……而现在，轮到她用自己的光去回应她了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就如同AK12一直以来告诉她的一样: 她是AN94。</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN94] :color[#fff] <p>……我光是从你的阴影中走出来是还不够的，15。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AK15] :color[#fff] <p>……</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN94] :color[#fff] <p>我们面对的是远比潜艇基地那次更加残酷的挑战，15。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN94] :color[#fff] <p>如果我们要渡过这一关，就要发挥我们每个人的能力和作用。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN94] :color[#fff] <p>我不会再去想，如果是AK15，或是如果是AK12，会如何处理现状。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AN94] :color[#fff] <p>……我只会去想，AN94在这个时候，能做到什么。</p>
+
+:sprites[AN94MOD/0/|AK15MOD/0/] :remote[] :narrator[AK15] :color[#fff] <p>……指挥官在叫我们了。</p>
+
+:sprites[AN94MOD/0/] :remote[] :narrator[AN94] :color[#fff] <p>——走吧。</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AN94缓缓地站起来，将一旁的枪捡起，偏过头，目光穿越了门扉和墙壁。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……这一次，轮到她站在前面了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

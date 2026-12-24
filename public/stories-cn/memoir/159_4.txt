@@ -1,0 +1,592 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-kalin/版娘.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1887\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/m1887/pic_M1887_2503_NPC.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/m1887/pic_M1887_2503_D_NPC.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RMB93\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/rmb93/pic_RMB93_mamu.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Soldier\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-soldier/NPC-YegorArm3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Refugee\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-refugee/pic_NPC-Refugee_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Arla\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-arla/NPC-Arla.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-PasserbyF\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-passerbyf/NPC-PasserbyF.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RMB93Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/rmb93mod/pic_RMB93Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/bg-ruinedcity.png\", \"/audio/bgm/BGM_Brain.m4a\", \"/images/background/bg-wildbattle.png\", \"/images/background/bg-corridor.png\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_20Winter_People_Panic.m4a\", \"/images/background/室内战斗.png\", \"/audio/bgm/BGM_Truth.m4a\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/bgm/BGM_Danger.m4a\", \"/images/background/作战室avg.png\", \"/images/background/bg-sewer.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_rifle_finalshot_3h.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/black.png\", \"/audio/bgm/BGM_Empty.m4a\", \"/images/background/2020summerrefugees.png\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/Heartbeat.m4a\", \"/audio/bgm/BGM_Room.m4a\", \"/audio/bgm/GUN_CineTense_loop.m4a\", \"/images/background/19winter_inbg_2.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>泥土的气息夹杂着粗重的喘息声，幽暗的洞内，烛火摇曳，人影飘忽。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>加入挽钟的人们在最深处传递着泥土，一点点接近白区的地下管线——</p>
+
+:sprites[/0/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>进展如何？</p>
+
+:sprites[/0/] :remote[] :narrator[武装者] :color[#fff] <p>非常顺利，只有最后一步了。</p>
+
+:sprites[/0/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>阻碍我们的制裁官们，有什么动向吗？</p>
+
+:sprites[/0/] :remote[] :narrator[武装者] :color[#fff] <p>呵呵，那帮傻瓜毫无察觉。</p>
+
+:sprites[/0/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>好！开启最终的钥匙吧。</p>
+
+:sprites[/0/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>新加入的成员们，神圣的钟声将打碎你们的锁链，我向你们保证，这是属于挽钟的第一步，也是最后一步。</p>
+
+:se[] /audio/se/AVG_20Winter_People_Panic.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[在场的难民们] :color[#fff] <p>挽钟！挽钟！挽钟！……</p>
+
+:background[] :classes[!night] /images/background/作战室avg.png
+
+:audio[] /audio/bgm/BGM_Room.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 格里芬指挥室。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜和M1887正围着作战屏幕分析“挽钟”的情报。</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 再分析一次好像结果也是一样的。他们的频段还真的是简陋呢……</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 具体位置呢？</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 通过对上次炸弹袭击时的音频溯源比对，结果都来自同一个位置，绿区一个废弃的防空洞里。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p>不过，现在还不清楚他们说的那个“最终钥匙”是个什么，但一定很关键。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 是炸弹？</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 有这个可能。他们需要爆破炸开最后的岩石屏障，才能进入到白区的地下管线。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 确定那里就是他们老巢的话，要立刻行动吗？</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 不行，没有特别行动部门的授权，我们能做的只有给他们传递情报。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 但他们真的会有实际的动作吗？</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 欸……恐怕，只会建立隔离区，然后逮捕这些被挽钟蛊惑的难民吧。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p>不过无论如何，这是白区自己的事情，我们不能擅自行动。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 面对这个挑衅多次格里芬的组织，我们就毫无办法？</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p>这口气我实在咽不下。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> M1887，你别忘了。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p>经过上次的失败，现在特别行动部门已经不信任我们了。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p>这次安排给我们的任务也只是在外层传递情报。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> ……</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 不过毕竟谁也不知道“挽钟”的人会从哪里出现。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p>所以在传递情报的路上不小心遇见对方也是没办法的事，对吧？</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 我从来不害怕单枪匹马，并且人类能对我造成的伤害很有限吧。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[] :color[#fff] <p> M1887自信地把了把枪。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 那么，是真的决定要去了吗？</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 嗯。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 欸，M1887。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 嗯？</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 你果然不像表面那样，对RMB93那么不在乎。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> ……我只是觉得，这是挽钟和我们的过节罢了……那么，看看咱们的计划吧。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 你的计划。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 找到他们说的“钥匙”，然后录下他们头目向RMB93低头伏法的视频。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 尽量避免战斗，如果他们口中的“钥匙”是什么危险的玩意，立刻通知我。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p>如果你失败了，我会立即将情报转移给特别行动部门。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p>你明白我的意思吧，M1887。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 明白。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p>虽然是一场没什么支援的行动。但为了RMB93……</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p>为了格里芬，我必须走这一遭。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[RMB93/7/同时置暗] :remote[] :narrator[] :color[#fff] <p>躲在门外的RMB93听到了这一切，似乎在冥想着什么。</p>
+
+:classes[blank] :sprites[RMB93/7/同时置暗] :remote[] :narrator[] :color[#fff] <p>她习惯性地想要触摸胸口的那串项链，但那里什么都没有……</p>
+
+:background[] :classes[!night] /images/background/bg-ruinedcity.png
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 目标防空洞外，M1887将她的作战摩托停在一处靠近防空洞大门的隐蔽地点。</p>
+
+:classes[blank !fade-in] :sprites[M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 应该就是这里了，外部有土堆，好像是什么人在里面施工一样。</p>
+
+:background[] :classes[!night] /images/background/2020summerrefugees.png
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 不擅长潜行的M1887被难民发现，喧闹的声音引来了武装者……</p>
+
+:background[] :classes[!night] /images/background/室内战斗.png
+
+:se[] /audio/se/AVG_rifle_finalshot_3h.m4a
+
+:classes[fade-in] :sprites[M1887/3/] :remote[] :narrator[] :color[#fff] <p> 无数子弹向M1887的盾牌上倾泻，在防空洞的避难大厅里，枪声不断回转。</p>
+
+:classes[!fade-in] :sprites[M1887/3/shake] :remote[] :narrator[] :color[#fff] <p> M1887踉踉跄跄地从掩体后站了起来，小心地看向了另外一侧。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Kalin/0/通讯框] :remote[NPC-Kalin/0] :narrator[格琳娜] :color[#fff] <p> <span style="color: #00CCFF">你怎么样？千万别勉强自己，尽快突围。</span></p>
+
+:sprites[NPC-Kalin/0/通讯框|M1887/3/] :remote[NPC-Kalin/0] :narrator[M1887] :color[#fff] <p> 盾墙暂时还撑得住，但……他们人太多了。</p>
+
+:sprites[NPC-Kalin/0/通讯框|M1887/3/] :remote[NPC-Kalin/0] :narrator[格琳娜] :color[#fff] <p> <span style="color: #00CCFF">再坚持一会，支援部队已经在路上了！</span></p>
+
+:sprites[NPC-Soldier/0/|M1887/3/] :remote[] :narrator[] :color[#fff] <p> 武装者们将手上的脉冲装置对准M1887。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[NPC-Soldier/0/|M1887/3/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> <span style="color: #00CCFF">格里芬？这帮机器人还真是不死心呀！给我卸了她。</span></p>
+
+:se[] /audio/se/Heartbeat.m4a
+
+:sprites[M1887/3/] :remote[] :narrator[M1887] :color[#fff] <p> 格琳娜，我这边好像……</p>
+
+:sprites[M1887/3/] :remote[] :narrator[M1887] :color[#fff] <p>已经来不及了……</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 信号中断……</p>
+
+:background[] :classes[!night] /images/background/19winter_inbg_2.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 难民们蜷缩在大厅角落。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M1887被控制在固若金汤的牢笼当中，围观的难民们战战兢兢地等待着什么。</p>
+
+:classes[!fade-in] :sprites[M1887/3/] :remote[] :narrator[M1887] :color[#fff] <p> ……</p>
+
+:sprites[M1887/3/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> <span style="color: #00CCFF">格里芬的机器，今天你可以见证历史，也算是有所收获了。</span></p>
+
+:sprites[M1887/3/] :remote[] :narrator[M1887] :color[#fff] <p> 哈哈……</p>
+
+:sprites[M1887/3/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> <span style="color: #00CCFF">？</span></p>
+
+:sprites[M1887/3/] :remote[] :narrator[M1887] :color[#fff] <p> 如果你们有一点脑子，就知道我既然在这里，特别行动部门也会在隧道的那头等着你们。</p>
+
+:sprites[M1887/3/|NPC-Refugee/0/] :remote[] :narrator[无名难民] :color[#fff] <p>你胡说！就是你们格里芬害得我们全家流离失所，大家不要相信这个人形的话！</p>
+
+:sprites[M1887/3/|NPC-Refugee/0/] :remote[] :narrator[无名难民] :color[#fff] <p>等挽钟大人安排好炸药，我们就可以进入白区，再也不必在辐射中等死了！</p>
+
+:sprites[M1887/3/|NPC-Refugee/0/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> <span style="color: #00CCFF">你现在说什么，会有人相信吗？掉线的机器。</span></p>
+
+:sprites[M1887/3/|NPC-Refugee/0/] :remote[] :narrator[M1887] :color[#fff] <p> 请你们相信我！</p>
+
+:sprites[M1887/3/|NPC-Refugee/0/] :remote[] :narrator[无名难民] :color[#fff] <p>哼，你也是来逮捕我们的吧！</p>
+
+:sprites[M1887/3/|NPC-Refugee/0/] :remote[] :narrator[无名难民] :color[#fff] <p>你们格里芬和白区的老爷们，全都是一伙的。</p>
+
+:sprites[M1887/3/|NPC-Refugee/0/] :remote[] :narrator[无名难民] :color[#fff] <p>他们一直拒绝我们这些难民进入白区，还把我们叫做恐怖分子，我们不相信你们任何一方！</p>
+
+:sprites[M1887/3/|NPC-Refugee/0/] :remote[] :narrator[无名难民] :color[#fff] <p>我们只是想好好活着，为什么会被所有人排斥！</p>
+
+:sprites[M1887/3/|NPC-Refugee/0/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> <span style="color: #00CCFF">听到了吧，不管是谁都无法逆转人群的呼声。</span></p>
+
+:sprites[M1887/3/|NPC-Refugee/0/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p><span style="color: #00CCFF">哈哈哈，仔细瞻仰你们控制不住的力量吧。</span></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 轰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一阵尘埃飞溅进洞内……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>烟雾散去，RMB93出现在了尘埃之后。</p>
+
+:audio[] /audio/bgm/GF_EV4_Map2.m4a
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[RMB93] :color[#fff] <p> 还不算晚吧。</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[M1887] :color[#fff] <p> RMB93!</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[RMB93] :color[#fff] <p> 嗯？</p>
+
+:sprites[RMB93/7/|NPC-Soldier/0/] :remote[] :narrator[武装者] :color[#fff] <p> 是支援！快，戒备起来！</p>
+
+:sprites[RMB93/7/|NPC-Soldier/0/] :remote[] :narrator[RMB93] :color[#fff] <p> 嗯？这么多人？看来要走B计划了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p> RMB93展开盾墙。</p>
+
+:sprites[RMB93/7/|NPC-Soldier/0/] :remote[] :narrator[武装者] :color[#fff] <p> 你们就这点火力了吗？打不穿？……啊我中弹了。</p>
+
+:sprites[RMB93/7/|NPC-Soldier/0/] :remote[] :narrator[武装者] :color[#fff] <p>我怎么没死……好困……</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[RMB93] :color[#fff] <p> 这位同事，你怎么样？</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[RMB93] :color[#fff] <p>特别行动，你应该带着催眠弹的。</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[M1887] :color[#fff] <p> 没事，我只只只…是有点，怎么说那个词……痉挛。</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[RMB93] :color[#fff] <p> 被特制脉冲包阻断了神经数据链吗？</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[RMB93] :color[#fff] <p>盾墙战损也很严重……在这里好好待着，一会就下班了。</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[M1887] :color[#fff] <p> 你准备拿这些难民怎么办？</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[RMB93] :color[#fff] <p> 按照格琳娜的计划，要把他们带走。</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[RMB93] :color[#fff] <p>不过在那之前，有件事情。</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[M1887] :color[#fff] <p> 你是指……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[RMB93/7/|M1887/3/] :remote[] :narrator[RMB93] :color[#fff] <p> 这里应该还有一颗名为“钥匙”的炸弹吧，我要拆掉它。</p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> RMB93径直穿过人群。</p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:se[] /audio/se/AVG_20Winter_People_Panic.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p> 无法动弹的难民们窃窃私语，焦虑的眼神像是在渴望着什么……</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M1887凝望着RMB93远去的身影，欲言又止。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>前方出现了一个老者的阴影……</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>你想干什么，后退。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[] :color[#fff] <p>老者拿出一串镶嵌着红星的项链。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>这是你的吧。</p>
+
+:sprites[RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p>嗯？你怎么会有这个？</p>
+
+:sprites[RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p>你是挽钟的人？</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>我没有加入挽钟，这些人都太过极端，但现在最好的办法，就是跟随他们满足我最后的心愿。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>……见我在白区的小儿子最后一面。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>我小儿子自从说去白区的贵族手下做杂役之后，就再也没有了音讯。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>我们已经10年没有相见，而这是我最后的机会了。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[] :color[#fff] <p>老者敞开衣衫袖口。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>这种辐射的情况，你也时日不多了吧。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>战争年代，也不在乎这个废旧的身躯了。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>所以你想干什么？</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>挽钟的大人们，他们懂得我想要什么。他们给了我这个东西。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>！老人家，你身上是什么？</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>……不管怎么样，我要见到我的儿子。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>如果有任何人想要拆除我身上这颗炸弹，阻止我们炸开这个缺口……</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>我就会松开这个按钮，结束自己。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>老人家，你真的想好了吗？</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>这是我最后的选择，生在这个时代，能够自己选择的事情就只有这一项了。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>外面的难民没有人知道这件事情，他们也听不见我们的谈话，所有的罪责都让我一个人承担吧。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>可是，你为什么要带着这些难民一起陪葬呢？</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>他们都是和我一样，走投无路的人们啊。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>只不过，我的手上有了这颗炸弹。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>我们会想办法。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>办法？</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>一切都尝试过了，就在你们炸掉了那个净化设施后，最后的安宁也离我们远去了。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>对不起……</p>
+
+:classes[blank] :sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>哼，这个道歉也太苍白了。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——隆——</p>
+
+:audio[] /audio/bgm/BGM_Truth.m4a
+
+:classes[!fade-in] :sprites[NPC-PasserbyF/0/] :remote[] :narrator[] :color[#fff] <p>RMB93回想起了那次的爆炸场面，烟尘当中的小女孩站起身，朝着她缓缓走来……</p>
+
+:sprites[NPC-PasserbyF/0/] :remote[] :narrator[小女孩] :color[#fff] <p>你什么……</p>
+
+:classes[blank] :sprites[NPC-PasserbyF/0/] :remote[] :narrator[小女孩] :color[#fff] <p>都没有改变……</p>
+
+:background[] :classes[!night] /images/background/bg-sewer.png
+
+:classes[fade-in !blank] :sprites[RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p>至少，这次我能改变自己……</p>
+
+:classes[fade-in !blank] :sprites[RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p>必须要把这个老人带走。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[!fade-in] :sprites[RMB93/7/|M1887/3/通讯框] :remote[M1887/3] :narrator[M1887] :color[#fff] <p><span style="color: #00CCFF">你打算带着这颗炸弹，脱离摇篮的无线控制范围吗？</span></p>
+
+:classes[!fade-in] :sprites[RMB93/7/|M1887/3/通讯框] :remote[M1887/3] :narrator[M1887] :color[#fff] <p><span style="color: #00CCFF">可是如果失败，挽钟控制的这些难民必然会进军白区。</span></p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[M1887/3] :narrator[RMB93] :color[#fff] <p>这是最好的选择了。</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[M1887/3] :narrator[M1887] :color[#fff] <p><span style="color: #00CCFF">我知道了，先答应他，然后再想办法。</span></p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[M1887/3] :narrator[RMB93] :color[#fff] <p>距离引爆时间还有20分钟，找得到他的儿子吗？</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[M1887/3] :narrator[M1887] :color[#fff] <p>格琳娜，你还在听吗？</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[NPC-Kalin/0/通讯框|M1887/3/] :remote[NPC-Kalin/0|M1887/3] :narrator[格琳娜] :color[#fff] <p> <span style="color: #00CCFF">我在，我会尽力找出来，你们先带他出去。</span></p>
+
+:sprites[NPC-Kalin/0/通讯框|M1887/3/] :remote[NPC-Kalin/0|M1887/3] :narrator[格琳娜] :color[#fff] <p><span style="color: #00CCFF">去M1887标注的撤退位置！只有在那里能够避开白区的视线。</span></p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[M1887/3] :narrator[RMB93] :color[#fff] <p>老人家，跟我们走吧。我们带你找到你的儿子。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>你们有办法找到我的儿子？别做梦了，那些长官们怎么会同意一个平民的这种要求。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>你会见到你的儿子的，我给你保证，他会在不远处等着你。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>如果你们让我见到他……我就……</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>时间紧迫，但你还有选择的时间。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>……</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>我的儿子……他正在等着我，是吗？</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>是的。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>好，我跟你们走，但你们如果耍什么花样，我就引爆身上的炸弹。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RMB93走近M1887。</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[RMB93] :color[#fff] <p>同事，借一下你的车。</p>
+
+:sprites[RMB93/7/|M1887/3/] :remote[] :narrator[M1887] :color[#fff] <p>我的摩托车很贵的，你最好完整地把它开回来。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M1887郑重地将车钥匙放在了RMB93的手里。</p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>旷野之上，RMB93带着老者驱车前往格琳娜的引导区域。</p>
+
+:classes[!fade-in] :sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>我马上就能见到他了，是吗？终于……</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>你们一定感情很深吧，为了孩子，你可以这么奋不顾身。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>你们机器不会懂的。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>是啊，确实很难体会。但其实很羡慕呢。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>你们也会有羡慕的情感？</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>不过这份羡慕最好收敛住吧，对你们来说，这毫无用处。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>嗯？我们这是去哪里？</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>如你所期望的，去见你的儿子。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>这条路是……特别行动部门哨岗的方向！</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>不行，他们会把我当做恐怖分子关起来的。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>我要松手了!</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[RMB93/7/|NPC-Kalin/0/通讯框] :remote[NPC-Kalin/0] :narrator[格琳娜] :color[#fff] <p> <span style="color: #00CCFF">93，情况不对，我查了符合老人情况的记录，没有任何配对成功的人口记录。</span></p>
+
+:sprites[RMB93/7/|NPC-Kalin/0/通讯框] :remote[NPC-Kalin/0] :narrator[RMB93] :color[#fff] <p> 怎么会这样？</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>你们……你们就是在欺骗我，我早该认识到的！我要跟你同归于尽！</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>这完全脱离了备用计划，我需要时间……</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>还有10分钟，如果你不想看到那些难民进入白区被当做恐怖分子活活打死，就找到我的儿子！</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>否则我一步也不会走，到时候我的死，就是你造成的！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>等一下。</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/GUN_CineTense_loop.m4a
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>你为什么会知道特别行动部门的动向？</p>
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[RMB93] :color[#fff] <p>我并没有透露过任何信息。你怎么知道他们会在另一头等着难民们？</p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:sprites[RMB93/7/|NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>难道……不是吗？</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[RMB93/7/|NPC-Kalin/0/通讯框] :remote[NPC-Kalin/0] :narrator[格琳娜] :color[#fff] <p> <span style="color: #00CCFF">注意了，RMB93！这位老人也不在任何避难人口记录里！</span></p>
+
+:sprites[NPC-Arla/0/] :remote[] :narrator[] :color[#fff] <p>老者从口袋里拿出了一枚脉冲发射器……</p>
+
+:sprites[RMB93/7/shake] :remote[] :narrator[RMB93] :color[#fff] <p>啊——</p>
+
+:sprites[NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p> 好像还是被看穿了呢。</p>
+
+:sprites[NPC-Arla/0/] :remote[] :narrator[老者] :color[#fff] <p>不过谢谢你们格里芬带我脱身。</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p> 你是……</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[] :color[#fff] <p> 老者打开了脖子上的变音器。</p>
+
+:audio[] /audio/bgm/BGM_Danger.m4a
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> 是时候和你的队友说声再见了。</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>希望你们还不能理解悲伤吧。</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p> 你一点……都不在乎那些你麾下的难民们吗……</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> 呵，我们只是想要进入白区生存下来，诉求一致的同事而已。</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>既然被你们找到了地方，如果我干砸了，他们也没什么用了吧，嗯？</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p> 这不是你的选择……你不能替他们做出选择。</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> 选择权一直都不在我手上，在你的手上，RMB93，对吧。</p>
+
+:sprites[NPC-Arla/0/] :remote[] :narrator[] :color[#fff] <p> 老者脱掉了身上的炸弹背心。</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> 我身上的这颗，就留给你享用吧。</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p> 混蛋！</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> 这次我准备……</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>把最终敲响挽钟的馈赠……</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>献给自己——</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>再见，格里芬的玩具们。</p>
+
+:sprites[NPC-Arla/0/] :remote[] :narrator[] :color[#fff] <p> 老者松开了手上的按钮……</p>
+
+:sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[RMB93] :color[#fff] <p> 那个方向是……87——！</p>
+
+:audio[] /audio/bgm/GF_Memorial.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>巨大的爆炸声响彻云霄，无数飞鸟辗转在天空当中，一道冲击波划破了地平线。</p>
+
+:background[] :classes[!night] /images/background/bg-wildbattle.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>过去好久……</p>
+
+:classes[!fade-in] :sprites[NPC-Arla/0/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p> 这……这不对，这个方向不对，怎么回事！</p>
+
+:classes[!fade-in] :sprites[NPC-Arla/0/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>……没有成功吗？</p>
+
+:classes[!fade-in] :sprites[NPC-Arla/0/] :remote[] :narrator[嘈杂的声音] :color[#fff] <p>这不可能！</p>
+
+:sprites[NPC-Arla/0/] :remote[] :narrator[] :color[#fff] <p>远处，特别行动部门的车辆驶来，巨大的探照灯朝着老者身上照射着……</p>
+
+:classes[blank] :sprites[NPC-Arla/0/|RMB93/7/] :remote[] :narrator[] :color[#fff] <p> 87……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>答案。</p>
+
+:classes[blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没有人必须独自面对一切抉择——</p>
+
+:background[] :classes[!night] /images/background/bg-corridor.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M1887在走廊间来回踱步，等待RMB93完成改造。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜从工厂中走了出来。</p>
+
+:classes[!fade-in] :sprites[M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 她怎么样？</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 嗯……升级后，她的心智好像变得更坚硬了。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 我看是她的头特别坚硬……没有许可就跑来支援，浑身都是麻烦。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 你们都很胡来，彼此彼此咯。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[] :color[#fff] <p> 电子舱门再度开启，RMB93蹦蹦跳跳地走了出来。</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 嘿！大家都在干什么呢？</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 你怎么这么快出来了？你不是开机很慢吗？</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 有些亢奋过头了吗？</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 你还记得我是谁吗？还是觉得我是个同事？</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 如果你那时候没有把炸弹转移走，我还会是原来的样子吧，现在也就认不出你了，87姐。</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[] :color[#fff] <p> RMB93露出了甜美的微笑。</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> <span style="color: #A9A9A9">什么时候变得这么会说话了。</span></p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p>欸？你的项链回来了呀，可真够……闪的。</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 没有87姐我可找不回来这个……来，给你摸摸。</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 你走开……</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> M1887，你的恢复状况怎么样了？</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 就等着下次训练了，有点迫不及待。对了，难民安置得怎么样了？</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 虽然谈判还没有结束，但事实披露之后，已经没有人相信挽钟了。多亏你，M1887。</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 我呢！我抓住了他们老大。</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 你？哼哼，下次没人给你兜底了再说吧。</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p>格琳娜，找我们有什么事吗？</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[格琳娜] :color[#fff] <p> 你们又有了新任务。和M1887拟定的计划已经发送给93了。</p>
+
+:sprites[NPC-Kalin/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 升级之后第一次任务，可别搞砸哦。</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 手到擒来呀。</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 可别高兴太早，这份计划，你怎么看？</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 不重要~</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 不重要？这可是我的成果哎，多看两眼怎么了？</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 因为有你呀。</p>
+
+:sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[M1887] :color[#fff] <p> 好像升级之后更不讨人喜欢了……</p>
+
+:classes[blank] :sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p> 只有相信不会射偏子弹的人，才会相信计划比自己和同伴更重要吧。</p>
+
+:classes[blank] :sprites[RMB93Mod/0/|M1887/2/] :remote[] :narrator[RMB93] :color[#fff] <p>但这么自信的，可都是没经历什么的初学者呢，是吧87姐。</p>

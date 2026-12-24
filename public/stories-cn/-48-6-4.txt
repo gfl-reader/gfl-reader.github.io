@@ -1,0 +1,764 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Soldier\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-soldier/NPC-YegorArm3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"TT33\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/tt33/pic_TT33.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"PPK\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ppk/pic_PPK.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"mp443\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/mp443/pic_MP443.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Ribeyrolles\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ribeyrolles/pic_Ribeyrolles.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"WelrodMod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/welrodmod/pic_WelrodMod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Zielinski\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-zielinski/NPC-Zielinski.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Helian\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-helian/pic_NPC-Helian.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-helian/pic_NPC-Helian_A.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Persica\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/npc-persica/pic_NPC-Persica_T.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-persica/pic_NPC-Persica_C.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-persica/pic_NPC-Persica.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kyruger\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-kyruger/pic_NPC-Kyruger.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M1928A1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/m1928a1/pic_M1928A1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NTW20Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ntw20mod/pic_NTW20Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/images/background/2021summer_corridor_broken.png\", \"/audio/se/AVG_Fighter_Passby.m4a\", \"/audio/bgm/GF_21summer_battle_4.m4a\", \"/images/background/室内战斗.png\", \"/audio/se/AVG_20Winter_Knife_Whoosh.m4a\", \"/audio/se/AVG_pistol_finalshot_n.m4a\", \"/audio/bgm/GF_21summer_intro_DemonVariation.m4a\", \"/audio/bgm/GF_EV4_Map3.m4a\", \"/audio/bgm/GF_EV5_BattleL1.m4a\", \"/audio/se/AVG_Explo_Close.m4a\", \"/audio/se/AVG_Gunfire.m4a\", \"/images/background/bg7-4.png\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_20Winter_Open_Light.m4a\", \"/images/background/2021summer_office.png\", \"/audio/se/AVG_Punch_Hit.m4a\", \"/images/background/bg7-3.png\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/se/AVG_Explo_Distance.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/bgm/GF_21summer_avg_Demon.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/bgm/BGM_Sneak.m4a\", \"/audio/se/Gunfight.m4a\", \"/images/background/2021summer_targetrange_broken.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2021summer_corridor_broken.png
+
+:audio[] /audio/bgm/GF_21summer_battle_4.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……格里芬基地，地下二层，走廊。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>叛军特战队成员站在人形们的残骸边上，向指挥长汇报情况。</p>
+
+:classes[!fade-in] :sprites[NPC-Soldier/0/] :remote[] :narrator[特战队队长] :color[#fff] <p>指挥长，我们正在追踪格里芬基地的人形小队，在地上发现了人类的血迹，但尚未发现克鲁格的踪影。</p>
+
+:classes[!fade-in] :sprites[NPC-Soldier/0/] :remote[] :narrator[特战队队长] :color[#fff] <p>目前有一支人形小队守在前往地下二层的通道伏击我们，正在设法攻破。</p>
+
+:sprites[NPC-Soldier/0/同时置暗] :remote[] :narrator[特战队指挥长] :color[#fff] <p><span style="color: #00CCFF">不要计较使用的弹药，尽快突破，继续追踪目标克鲁格。</span></p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[特战队队长] :color[#fff] <p>收到，另外，刚刚D7区有情报称发现一名人形在单独行动。</p>
+
+:sprites[NPC-Soldier/0/同时置暗] :remote[] :narrator[特战队指挥长] :color[#fff] <p><span style="color: #00CCFF">虽然大概率是心智混乱的人形在瞎跑。</span></p>
+
+:sprites[NPC-Soldier/0/同时置暗] :remote[] :narrator[特战队指挥长] :color[#fff] <p><span style="color: #00CCFF">但还是派几个人去确认下吧。</span></p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[特战队队长] :color[#fff] <p>明白！</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>挂断通讯，特战队的队长挥了挥手，示意小队继续前进。</p>
+
+:background[] :classes[!night] /images/background/2021summer_targetrange_broken.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……距离能源损坏处还有570米。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>前进，前进，托卡列夫独自穿梭在黑暗里，朝着赫丽安分享的能源损坏处坐标奔去。</p>
+
+:classes[!fade-in] :sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>PPK，收到请回复！</p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">PPK收到，请讲。</span></p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[托卡列夫] :color[#fff] <p>刚刚听见了爆炸声从你们那个方向传来，你们没事吧？</p>
+
+:sprites[TT33/0/|mp443/0/通讯框] :remote[mp443/0] :narrator[MP443] :color[#fff] <p><span style="color: #00CCFF">敌人的轰炸而已，基地的结构还能撑一会。</span></p>
+
+:sprites[TT33/0/|mp443/0/通讯框] :remote[mp443/0] :narrator[托卡列夫] :color[#fff] <p>你们没事就好……</p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">只是我们的战线位置暴露了。</span></p>
+
+:sprites[PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">稍稍早于预计的时间。</span></p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>……</p>
+
+:sprites[Ribeyrolles/0/通讯框] :remote[Ribeyrolles/0] :narrator[利贝罗勒] :color[#fff] <p><span style="color: #00CCFF">脚步声……很近……</span></p>
+
+:sprites[PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">待会再联系，我们要行动了。</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>通讯挂断。</p>
+
+:classes[blank] :sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>千万别出事啊……</p>
+
+:background[] :classes[!night] /images/background/2021summer_corridor_broken.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……阻击战线，已经坚持了7分16秒。</p>
+
+:classes[!fade-in] :sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>真有你的，PPK，把我们的境遇说得这么轻描淡写。</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>不然呢，直接告诉她，弹药没了，掩体快被炸穿了，我们三个废物马上就要上去近身肉搏了？</p>
+
+:sprites[Ribeyrolles/0/] :remote[] :narrator[利贝罗勒] :color[#fff] <p>……</p>
+
+:sprites[Ribeyrolles/0/] :remote[] :narrator[利贝罗勒] :color[#fff] <p>我会掩护你们的……</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>我也不是没近战过，只是突然要放弃手枪使用铁铲战斗，多少心理上有点——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个敌人穿透爆炸带来的硝烟，即将踏入防线。</p>
+
+:se[] /audio/se/AVG_20Winter_Knife_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP443利落地挥舞铁铲劈在了对方的脖颈上。</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>有点障碍。</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>……现在还能开玩笑，你比我想的要坚强嘛。</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>……</p>
+
+:sprites[Ribeyrolles/0/] :remote[] :narrator[利贝罗勒] :color[#fff] <p>有新的敌人来了……</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>没事，来一个我们劈一个。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>PPK一行重新躲回掩体后，静静地数着来自敌人的沉重的脚步声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>MP443对利贝罗勒使了个眼神，利贝罗勒心领神会，缓缓地移向最前方的掩体准备进行第一波火力削弱。</p>
+
+:sprites[Ribeyrolles/0/] :remote[] :narrator[利贝罗勒] :color[#fff] <p>正在锁定敌方……</p>
+
+:sprites[Ribeyrolles/0/] :remote[] :narrator[利贝罗勒] :color[#fff] <p>瞄准目标，准备开火。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>子弹被厚重护甲弹开的声音。</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>糟糕，是个大家伙。</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>看来必须要用上我留给自己的手榴弹了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形们不得不拿出仅剩的弹药，准备应付这场硬仗。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>再仔细倾听时，脚步声消失了。</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>利贝罗勒，敌人呢？</p>
+
+:sprites[Ribeyrolles/0/] :remote[] :narrator[利贝罗勒] :color[#fff] <p>消失了……</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>……</p>
+
+:audio[] /audio/bgm/GF_EV5_BattleL1.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>三个人形小心地从掩体中探出头来。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咚咚咚——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>急促的脚步声再度响起，一个全身武装的军用人形正抱着集束式手榴弹冲刺而来……</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>撤退！快撤退！</p>
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:background[] :classes[!night] /images/background/室内战斗.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……距离能源损坏处还有173米。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰——</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫瑟缩在门柱的后面，躲避着敌人的扫射。</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>PPK，我被发现了，而且我还联系不上赫丽安小姐。</p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">还能跑吗？通讯的话，我们这边也联系不上。</span></p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">你别瞎想，应该只是信号受阻。</span></p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[托卡列夫] :color[#fff] <p>嗯，我没问题，只是暂时被困住了。</p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">你得想个办法甩开他们，不然你就算修好了能源，也会被再次破坏。</span></p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[托卡列夫] :color[#fff] <p>我想想办法……</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>你们还顺利吗？</p>
+
+:sprites[PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">哼哼，我们很顺利，耍得敌人团团转。</span></p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>那就好。</p>
+
+:sprites[PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">下次定期联络见。</span></p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>PPK挂断了通讯。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像是从通讯中汲取到了力量，托卡列夫鼓起勇气翻出门柱，从窗户中跃出。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>子弹几乎是擦着她而过……</p>
+
+:background[] :classes[!night] /images/background/2021summer_corridor_broken.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……阻击战线，已经坚持了9分23秒。</p>
+
+:audio[] /audio/bgm/GF_21summer_intro_DemonVariation.m4a
+
+:classes[!fade-in] :sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>……</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>你怎么不吐槽了？</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>你看我像还有力气吐槽吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>PPK拖着只剩一条腿的MP443移动到了第二道防线，留守在这里的人形早已在轰炸中牺牲。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>PPK收集了牺牲人形身上所剩无几的弹药。</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>果然还是只能靠我们自己。</p>
+
+:sprites[PPK/0/|mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>你刚刚找到利贝罗勒的遗物了吗？</p>
+
+:sprites[PPK/0/|mp443/0/] :remote[] :narrator[PPK] :color[#fff] <p>……</p>
+
+:sprites[PPK/0/|mp443/0/] :remote[] :narrator[PPK] :color[#fff] <p>没有，她离爆炸太近了，什么也不剩。</p>
+
+:sprites[PPK/0/|mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>整备随身物品的时候真该悄悄留块石头啊……</p>
+
+:sprites[PPK/0/|mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>至少这样，你还能带点东西回去纪念下我。</p>
+
+:sprites[PPK/0/|mp443/0/] :remote[] :narrator[PPK] :color[#fff] <p>别想了，我们都回不去了。</p>
+
+:sprites[PPK/0/|mp443/0/] :remote[] :narrator[PPK] :color[#fff] <p>等再次醒来的时候，我们甚至不会有这段记忆。</p>
+
+:sprites[PPK/0/|mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>那谁还会记得我们呢？</p>
+
+:sprites[PPK/0/|mp443/0/] :remote[] :narrator[PPK] :color[#fff] <p>没有人，MP443，除了此刻的我们，没有人会知道这里发生过什么。</p>
+
+:sprites[PPK/0/|mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>真糟糕啊，还能有比现在更糟糕的事情吗？</p>
+
+:sprites[PPK/0/|mp443/0/] :remote[] :narrator[PPK] :color[#fff] <p>……</p>
+
+:sprites[PPK/0/|mp443/0/] :remote[] :narrator[PPK] :color[#fff] <p>当然有，别忘了在你下线后，我还要继续死撑。</p>
+
+:sprites[PPK/0/|mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>PPK，没想到你这么擅长安慰人。</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>那在我下线前，能给我唱首《喀秋莎》吗？</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>我只会唱《艾丽卡》。</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>也行，临死之际也没什么好挑剔的了。</p>
+
+:se[] /audio/se/AVG_Explo_Distance.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>敌人猛烈的炮轰很近了，第一道防线已经被彻底夷平。</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>小小的花儿开在荒野上♪</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>她的名字叫做艾丽卡♪</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在炮火声中，PPK的歌声缥缈遥远，显得不太真切。</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>成千上万个小小蜜蜂♪</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>争相飞向那艾丽卡♪</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>炮火声和敌人急促的脚步声已经全然听不见了，只剩下PPK颤抖的歌声，MP443握紧铁铲，脸上浮现出了一个微笑。</p>
+
+:background[] :classes[!night] /images/background/室内战斗.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……距离能源损坏处还有0米。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫用颤抖的手指紧急抢修着被剪断的能源输送线。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>身后敌人的脚步声越来越近，似乎再转一个弯就能到达自己的身后……</p>
+
+:classes[!fade-in] :sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>PPK，我就快好了！</p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">还有多久？</span></p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[托卡列夫] :color[#fff] <p>37秒！</p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">再快一点。</span></p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[托卡列夫] :color[#fff] <p>已经是我最快的速度了……</p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[托卡列夫] :color[#fff] <p>PPK，你的声音怎么听上去怪怪的？</p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">是怪迷人还是怪性感？</span></p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[托卡列夫] :color[#fff] <p>……</p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[托卡列夫] :color[#fff] <p>正经点，你们还好吗？怎么感觉好久没听见利贝罗勒和MP443的声音了。</p>
+
+:sprites[TT33/0/|PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">就这么不想听我说话吗？</span></p>
+
+:sprites[TT33/0/通讯框] :remote[TT33/0] :narrator[托卡列夫] :color[#fff] <p>不是！多亏有你一直和我说话……</p>
+
+:sprites[TT33/0/] :remote[TT33/0] :narrator[托卡列夫] :color[#fff] <p>不然我可能早就崩溃了……</p>
+
+:sprites[PPK/0/通讯框] :remote[PPK/0] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">对不起。</span></p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>诶？</p>
+
+:sprites[/0/] :remote[] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">我只能陪你到这里了。</span></p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>PPK，你怎么了？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>能源输送线修理完毕，电力重新恢复。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[PPK] :color[#fff] <p><span style="color: #00CCFF">快跑吧，托卡列夫，不要回头。</span></p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>PPK？！</p>
+
+:se[] /audio/se/AVG_Explo_Distance.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——巨大的爆炸声震得托卡列夫耳朵一痛。</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>……PPK！！！</p>
+
+:audio[] /audio/bgm/GF_EV4_Map3.m4a
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[特战队员1] :color[#fff] <p>她在这里！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫翻身到达拐角的背后，敌人的子弹擦过她的耳边。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[特战队员2] :color[#fff] <p>扔炸药！把它逼出来再开火！</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p><span style="color: #A9A9A9">糟了，如果朝这里扔炸药的话，能源又会断掉……</span></p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p><span style="color: #A9A9A9">赫丽安小姐她们没办法拖着那么沉重的服务器走楼梯的……</span></p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p><span style="color: #A9A9A9">我必须引开他们。</span></p>
+
+:se[] /audio/se/AVG_pistol_finalshot_n.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫迅速回身反击，同时翻出掩体，朝着和能源输送线相反的方向狂奔而去。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[特战队员1] :color[#fff] <p>别让它跑了！</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[特战队员2] :color[#fff] <p>开火！</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_Gunfire.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫用最后的弹药逼退敌人，随后翻身滚向了门后。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>赶在托卡列夫翻滚落地前，一枚手榴弹已经抢先一步。</p>
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>咕……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>视野受到冲击变得模糊扭曲起来，托卡列夫来不及评估自己的素体情况，就继续朝着远离能源输送线的方向跑去……</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p><span style="color: #A9A9A9">要尽可能地为赫丽安小姐拖延时间……</span></p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p><span style="color: #A9A9A9">决不能辜负她们的牺牲……</span></p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[特战队员1] :color[#fff] <p>注意，目标仍在移动！</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[特战队员2] :color[#fff] <p>闪开，我再扔一个！</p>
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滚烫的热流在身后炸开，托卡列夫被击飞在地上，滑出了一段距离。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>敌人像是嗅到了血腥味的饿狼般紧追而来。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[特战队员1] :color[#fff] <p>这个人形……</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[特战队员2] :color[#fff] <p>小心！她在拿枪！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫模糊的视野里，什么东西从自己的身体飞了出去。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她努力调节了眼睛的焦距，原来是她握着枪的手臂。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>永恒的黑夜就要降临了，沉甸甸地压在她的眼皮上，好像下一秒就要将她彻底击溃。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>我来找你们了……</p>
+
+:se[] /audio/se/AVG_Punch_Hit.m4a
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>穿过昏沉的黑暗，一只冰冷的手打在了她的脸上。</p>
+
+:background[] :classes[!night] /images/background/室内战斗.png
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫抬起沉重的眼皮，是一脸戏谑的PPK。</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>PPK……</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>站起来，我们可都在后面看着你的。</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>你们……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>PPK消散在空气中。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>像是追随着光明，托卡列夫着迷般地重新站起，踉踉跄跄地向前走去。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[特战队员1] :color[#fff] <p>她是什么怪物？！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>腿部结构失去响应，托卡列夫只觉身体一软，再次倒向了坚实的地板。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>眼前的黑暗狂乱地旋转着，托卡列夫的心智在其中眩晕着。</p>
+
+:sprites[NPC-Soldier/0/] :remote[] :narrator[特战队员2] :color[#fff] <p>不要靠近，这些人形很擅长近战，扔个手榴弹把她解决掉吧。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>贴着冰冷的地板砖，敌人逼近的脚步声咚咚咚地敲在托卡列夫的心上。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在这关键的时刻，托卡列夫的心智却恶作剧似的让她回想起无关紧要的事。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就像是在危险紧急的敌我对峙中，突然蒙上她的眼睛一样。</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……今夜的早些时候，在仓库中寻找需要物资时。</p>
+
+:classes[!fade-in] :sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>哇哦——没想到我竟然把我的藏品放在这里了。</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>这是什么？</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>是一条仿生狗的残骸。</p>
+
+:sprites[PPK/0/] :remote[] :narrator[PPK] :color[#fff] <p>收集这个干什么？</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>这可是一条上过新闻的狗！</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>它为了救自己的主人，奋不顾身地扑上了一枚即将爆炸的炸弹。</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>忠诚的象征。</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>不不不，才不是因为这么无聊的理由。</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>我收集它，是为了提醒自己，我们身为人形，本身就是一件武器。</p>
+
+:sprites[mp443/0/] :remote[] :narrator[MP443] :color[#fff] <p>哪怕有一天我们失去了武器弹药，我们还有自己的素体。我希望自己记得这份战斗到最后的勇气。</p>
+
+:classes[blank] :sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>说得好，MP443！</p>
+
+:background[] :classes[!night] /images/background/室内战斗.png
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一阵掌声拉回了托卡列夫的注意力。</p>
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫侧过脸去，看见伤痕累累的维尔德走到敌人中间，站在了正在取出手榴弹的敌人的位置。</p>
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>敌人的身影和维尔德渐渐重合起来。</p>
+
+:classes[!fade-in] :sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>维尔德……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>泪水模糊了视线。</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>“不要温和地走进那个良夜。”</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p>“白昼告终时老人该燃烧、该狂喊。”</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫双眼只剩下维尔德的身影。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她忘却了敌人，忘却了炮火，忘却了自己。</p>
+
+:sprites[WelrodMod/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p>“咆哮吧。”</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的心智只剩下最后一个指令——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>跑起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 0.8em">跑起来！</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p><span style="font-size: 1.0em">向前跑起来！</span></p>
+
+:sprites[/0/] :remote[] :narrator[MP443] :color[#fff] <p>我们身为人形，本身就是一件武器。</p>
+
+:sprites[/0/] :remote[] :narrator[PPK] :color[#fff] <p>我只能陪你到这里了。</p>
+
+:sprites[/0/] :remote[] :narrator[利贝罗勒] :color[#fff] <p>交给我吧……</p>
+
+:sprites[TT33/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p><span style="font-size: 1.0em">啊啊啊啊啊啊！</span></p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>突然爆发的野兽般的咆哮震慑住了特战队员，托卡列夫以怪物般的姿势重新狂奔了起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>和维尔德的距离越来越短，一瞬之间，托卡列夫拥抱住了维尔德——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她听见维尔德的呐喊响彻天际。</p>
+
+:sprites[/0/] :remote[] :narrator[维尔德MkⅡ] :color[#fff] <p><span style="font-size: 1.0em">“对着光明的消泯咆哮吧！！！”</span></p>
+
+:sprites[/0/] :remote[] :narrator[托卡列夫] :color[#fff] <p><span style="font-size: 1.0em">喝啊啊啊啊啊啊！！！</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>托卡列夫扑向了拔开手榴弹引信的敌人……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:classes[fade-in blank !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:background[] :classes[!night] /images/background/2021summer_office.png
+
+:se[] /audio/se/AVG_20Winter_Open_Light.m4a
+
+:classes[fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>啪——秘书按开了电灯开关。</p>
+
+:audio[] /audio/bgm/BGM_Sneak.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[秘书] :color[#fff] <p>部长？为什么关着灯？</p>
+
+:sprites[NPC-Zielinski/0/] :remote[] :narrator[泽林斯基] :color[#fff] <p>我在看地图。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>凝视着眼前的全息地图，泽林斯基伸手关掉了它，看向走进门来的秘书。</p>
+
+:sprites[NPC-Zielinski/0/] :remote[] :narrator[泽林斯基] :color[#fff] <p>新消息？</p>
+
+:sprites[NPC-Zielinski/0/同时置暗] :remote[] :narrator[秘书] :color[#fff] <p>是的，我们排除了一部分军队基地的叛军嫌疑，可以随时调用。</p>
+
+:sprites[NPC-Zielinski/0/] :remote[] :narrator[泽林斯基] :color[#fff] <p>他们的乱子已经解决了吗？</p>
+
+:sprites[NPC-Zielinski/0/同时置暗] :remote[] :narrator[秘书] :color[#fff] <p>是的，原因也查明了。</p>
+
+:sprites[NPC-Zielinski/0/同时置暗] :remote[] :narrator[秘书] :color[#fff] <p>国防部的中枢系统被干扰了，有人从内部发出了很多虚假的指令。</p>
+
+:sprites[NPC-Zielinski/0/同时置暗] :remote[] :narrator[秘书] :color[#fff] <p>大多数部队都是因误导而开始行动的。</p>
+
+:sprites[NPC-Zielinski/0/同时置暗] :remote[] :narrator[秘书] :color[#fff] <p>现在，已经有部分基地成功夺回了系统控制权，开始进行脱网工作。</p>
+
+:sprites[NPC-Zielinski/0/] :remote[] :narrator[泽林斯基] :color[#fff] <p>真是荒诞……军方的系统就像纸糊的一样任人出入。</p>
+
+:sprites[NPC-Zielinski/0/] :remote[] :narrator[泽林斯基] :color[#fff] <p>不过，这也足以证明，我们的队伍中确实存在不少的问题。</p>
+
+:sprites[NPC-Zielinski/0/] :remote[] :narrator[泽林斯基] :color[#fff] <p>还好，大抵上主动权还在我们的手上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>摇了摇头，泽林斯基从椅子上站了起来。</p>
+
+:sprites[NPC-Zielinski/0/] :remote[] :narrator[泽林斯基] :color[#fff] <p>将情况上报上去。</p>
+
+:sprites[NPC-Zielinski/0/同时置暗] :remote[] :narrator[秘书] :color[#fff] <p>是。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>泽林斯基坐回到位置上，再一次打开地图，面色深沉地凝视着。</p>
+
+:classes[blank] :sprites[NPC-Zielinski/0/] :remote[] :narrator[泽林斯基] :color[#fff] <p>山雨欲来啊……</p>
+
+:background[] :classes[!night] /images/background/bg7-4.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Gunfire.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>砰砰砰——</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——轰隆——</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>敌人接连不断的火力将赫丽安一行逼入绝境，他们守在电梯前，苦苦支撑着电源到来。</p>
+
+:classes[!fade-in] :sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>托卡列夫！</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>我们的通讯断开了，没办法联系上她们！</p>
+
+:audio[] /audio/bgm/GF_21summer_avg_Demon.m4a
+
+:se[] /audio/se/AVG_Explo_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>敌人没有贸然攻入，而是企图用炮击将他们逼出来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在炮火的洗刷下，人形们身边的火焰燃烧得越来越猛烈，浓烟四处弥漫。</p>
+
+:sprites[NPC-Persica/3/] :remote[] :narrator[帕斯卡] :color[#fff] <p>想想办法啊！再这样下去，我的实验器材全完了！</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>汤姆森，组织防线，不要让敌人靠近。</p>
+
+:sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>是！</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>克鲁格先生……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>重伤的克鲁格倚靠在赫丽安的身边，脸色灰败。</p>
+
+:sprites[NPC-Helian/1/] :remote[] :narrator[赫丽安] :color[#fff] <p>克鲁格先生，坚持一下！</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>你不要哭，赫丽安，今天应该是个好日子的。</p>
+
+:sprites[NPC-Helian/1/] :remote[] :narrator[赫丽安] :color[#fff] <p>什么好日子？糟糕透了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克鲁格颤抖地抬起手，摸索着大衣的内袋。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>你要找什么，我来帮你。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>不行，唯有这个，一定要亲自给你。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克鲁格将一个染血的信封递给赫丽安。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>拆开看来，是一张朴素的通知单。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>“致亲爱的赫丽安小姐——”</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>“我们很荣幸地通知您，格里芬军事安全承包商正式录用您为我们的永久员工。”</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>“聘用时间从今日开始，直至永远。”</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>这是……</p>
+
+:sprites[NPC-Helian/0/|NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>只要我们基地还存在，就会一直保护你。</p>
+
+:sprites[NPC-Helian/0/|NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>这样，你就不用勉强自己去参加什么联谊了。</p>
+
+:sprites[NPC-Helian/0/|NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>你永远都有可以依靠的地方。</p>
+
+:sprites[NPC-Helian/0/|NPC-Kyruger/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……</p>
+
+:sprites[NPC-Helian/1/] :remote[] :narrator[赫丽安] :color[#fff] <p>我以为你很讨厌“永远”这个词，入职的时候还因为这个被你批评了。</p>
+
+:classes[blank] :sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>哈哈……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>报告，克鲁格先生您好，我是赫丽安，从今日起担任您的代理人。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>好，希望你值得我的信任。</p>
+
+:sprites[/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>您永远可以信任我，克鲁格先生。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>嘿，新兵，不要轻易对人说出“永远”两个字。</p>
+
+:background[] :classes[!night] /images/background/bg7-4.png
+
+:classes[fade-in !blank !memories] :sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>你用行动向我证明了你自己。</p>
+
+:classes[fade-in !blank !memories] :sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>也是你教会了我，永远并不是时间单位，而是指——</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克鲁格沉默地指向了自己的心脏。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>也许现在真的是个糟糕的时间点，但我还是要告诉你。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>入职十周年快乐，赫丽安。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>原本我们想给你个惊喜，可惜全被毁掉了。</p>
+
+:sprites[NPC-Helian/1/] :remote[] :narrator[赫丽安] :color[#fff] <p>克鲁格先生……你们……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>赫丽安惊讶地环视了身边的人形。</p>
+
+:sprites[NTW20Mod/0/] :remote[] :narrator[NTW20] :color[#fff] <p>抱歉，赫丽安小姐，蛋糕已经一塌糊涂了……</p>
+
+:sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>布置了一晚上的现场，他*的一炮就轰没了！</p>
+
+:sprites[NPC-Helian/1/] :remote[] :narrator[赫丽安] :color[#fff] <p>谢谢你们……</p>
+
+:sprites[NPC-Helian/1/] :remote[] :narrator[赫丽安] :color[#fff] <p>能够跟你们一起走到最后一刻，我已经很满足了……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>听着敌人清理被火堆掩埋的道路的声音，赫丽安知道他们抵达这里只是时间问题，她的眼泪顺着被烟熏黑的脸庞滑落。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>如果今天是最后一天……</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>那我们也要战斗到最后。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>克鲁格先生……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克鲁格挣扎着想从地上站起来，但是背上的伤势过于严重，每一次用力都让伤口崩裂得更加狰狞。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>我们还没输。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……</p>
+
+:sprites[NPC-Persica/1/] :remote[] :narrator[帕斯卡] :color[#fff] <p>克鲁格，你别动了……</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>不行，我们不能就这样放弃。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>赫丽安搀扶着克鲁格，希望把他恢复成利于伤口的平躺姿势。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克鲁格倔强地撑起自己，反复尝试站起来，鲜血顺着赫丽安的胳膊流淌下来。</p>
+
+:sprites[NPC-Helian/1/] :remote[] :narrator[赫丽安] :color[#fff] <p>求你了……克鲁格先生……</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>起来！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Water_Drip.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>赫丽安的头低垂下来，眼泪砸落在地上。</p>
+
+:se[] /audio/se/AVG_Fighter_Passby.m4a
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>赫丽安……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>克鲁格坐回了地面，长长地叹了口气。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>人形们围坐过来，大家相拥着，一言不发。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在接连不断的炮轰中，地面像是摇篮一样轻轻摇晃着。</p>
+
+:sprites[M1928A1/0/] :remote[] :narrator[汤姆森] :color[#fff] <p>轰炸机的声音……</p>
+
+:background[] :classes[!night] /images/background/bg7-3.png
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——应急电源启动，电梯可以使用了。</p>
+
+:audio[] /audio/bgm/GF_21summer_battle_4.m4a
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>她们……成功了……</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>托卡列夫？MP443？PKP？利贝罗勒？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>指挥平板上象征着她们的小点黯淡无光。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>不要辜负她们的牺牲，我们要前进。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>我们先退回地下三层包扎下你吧。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>不，这次我们的方向调转。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>什么？！</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>你们没听见吗？那是轰炸机的声音！</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>我们的地面建筑已经被完全摧毁了，现在还会出动轰炸机的，只有我们的援兵了。</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>如果不是的话，我们就全完了，没有一点翻身的余地……</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>你们争吧，我跑了一晚上，实在跑不动了……</p>
+
+:sprites[NPC-Persica/0/] :remote[] :narrator[帕斯卡] :color[#fff] <p>是援兵的话，你们记得下来接我。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>那么你的决定是？</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>……</p>
+
+:sprites[NPC-Helian/0/] :remote[] :narrator[赫丽安] :color[#fff] <p>我选择相信您，克鲁格先生。</p>
+
+:sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>启动AR小队的傀儡，帕斯卡，如果你不跟来的话，我可不保证这些傀儡之后还能继续使用。</p>
+
+:sprites[NPC-Persica/1/] :remote[] :narrator[帕斯卡] :color[#fff] <p>那可不行！让我来操作！</p>
+
+:classes[blank] :sprites[NPC-Kyruger/0/] :remote[] :narrator[克鲁格] :color[#fff] <p>全体人形听令，向上突围！我们的援兵来了！</p>

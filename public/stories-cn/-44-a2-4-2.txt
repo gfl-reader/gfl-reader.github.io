@@ -1,0 +1,402 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK12\", \"sprites\": [{\"name\": \"17\", \"url\": \"/images/ak12/AK12(17).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"18\", \"url\": \"/images/ak12/AK12(18).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"15\", \"url\": \"/images/ak12/AK12(15).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"16\", \"url\": \"/images/ak12/AK12(16).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-AngeDamage\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-angedamage/NPC-AngeDamage.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16\", \"sprites\": [{\"name\": \"5\", \"url\": \"/images/rpk16/pic_RPK16_eyes5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/rpk16/pic_RPK16_eyes4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/rpk16/pic_RPK16_eyes6.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AK15\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ak15/pic_AK15_eyes2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Bodyguard1\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-bodyguard1/NPC-Bodyguard1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MrsGray\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(1).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(4).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(5).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-mrsgray/NPC-MrsGray(3).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Light\", \"sprites\": [{\"name\": \"1\", \"url\": \"/images/npc-light/NPC-Light(1).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-light/NPC-Light(3).png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-light/NPC-Light(0).png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"AN94\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/an94/pic_AN94.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/bgm/BGM_Brain.m4a\", \"/audio/se/Explode.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/AVG_20Winter_Book.m4a\", \"/audio/se/AVG_tinnitus_0.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Walk.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_21Winter_Fire_Alarm.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/bgm/GF_EV4_Map2.m4a\", \"/audio/se/AVG_whitenoise.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/images/background/19winter_inbg_2.png\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/GF_EV4_Map2.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰——！</p>
+
+:classes[!fade-in] :sprites[AK12/17/position] :remote[] :narrator[AK12] :color[#fff] <p>安洁！！</p>
+
+:se[] /audio/se/AVG_tinnitus_0.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>烟火过后，燃烧的余焰将夜幕吞没。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冲击带来的目眩和耳鸣刺激着安洁日趋衰弱的神经，尽管如此，她却没有受到什么实际的伤害。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/19winter_inbg_2.png
+
+:classes[fade-in !blank] :sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>……AK，12？</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>下属的容貌清晰地出现在她的眼前。</p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她上一次见到如此虚弱的AK12，还是面对那个男人的时候。</p>
+
+:sprites[AK12/18/position] :remote[] :narrator[AK12] :color[#fff] <p>深呼吸，安洁，深呼吸。</p>
+
+:sprites[NPC-AngeDamage/2/|AK12/18/position] :remote[] :narrator[安洁] :color[#fff] <p>12？你……</p>
+
+:sprites[NPC-AngeDamage/2/|AK12/18/position] :remote[] :narrator[AK12] :color[#fff] <p>看着我，安洁。</p>
+
+:sprites[NPC-AngeDamage/2/|AK12/18/position] :remote[] :narrator[AK12] :color[#fff] <p>你还记得发生了什么吗？</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>我……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁回想起了刚才发生的事情。</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>我们在和帕拉蒂斯交火。</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>我看见你和AK15压制住了仓库内的那些帕拉蒂斯士兵。</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>然后我跟RPK16一起击毁了黑色的涅托。</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>然后……</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>光焰仿佛又一次出现在眼前。</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>……然后那个白色的涅托引爆了仓库。</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>紧跟着，你飞扑过来，抱着我跳出了窗户。</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK12] :color[#fff] <p>很好，看来你恢复清醒了。</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>那你……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁直到这时才意识到AK12的状况并不乐观。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>至少看起来是如此的。</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK12] :color[#fff] <p>别担心，我没事，只是有几个元件变形把我的关节卡住了……</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK12] :color[#fff] <p>我需要紧急维修……否则很难移动。</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁踉跄地从AK12的怀中脱身，有些艰难地站了起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在她的眼前，原本伫立的白色建筑此时已经化作了一团废墟。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那些被装进箱子的药剂，全都化作了乌有。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一个高大的身影突然从地下唰得一下站了起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>压在身上的砖瓦被用蛮力撑起，土灰和碎瓦从身上纷纷掉落。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>是AK15。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在她的身下，得到掩护的RPK16虽然看起来有些狼狈，但似乎并没有受伤。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>……RPK，给12做紧急维修。</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>做不到哦，即便是我，也不可能徒手帮前辈拆卸掉已经坏掉的零件。</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>不过也不用担心，我觉得以前辈的毅力，这种程度肯定没什么问题。</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK12] :color[#fff] <p>等我站起来，第一件事就毙掉你这家伙。</p>
+
+:sprites[AK12/15/position|AK15/2/] :remote[] :narrator[AK15] :color[#fff] <p>……需要备用零件吗？可以从我身上拆卸。</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK12] :color[#fff] <p>别做多余的事。</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK12] :color[#fff] <p>如果你的战力打了折扣，对现在的安洁来说才是最致命的。</p>
+
+:sprites[AK12/15/position] :remote[] :narrator[AK12] :color[#fff] <p>把我带回去就行了，94那里有工具。</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>……涅托呢？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15扫视了一圈周围，摇了摇头。</p>
+
+:sprites[AK15/2/] :remote[] :narrator[AK15] :color[#fff] <p>不见了。</p>
+
+:sprites[AK15/2/] :remote[] :narrator[AK15] :color[#fff] <p>没有发现尸体，应该是脱离现场了。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>逃了？</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>啧……为什么？</p>
+
+:sprites[NPC-AngeDamage/3/|AK12/18/position] :remote[] :narrator[AK12] :color[#fff] <p>我不知道，但我们是不是也应该撤退了？</p>
+
+:sprites[NPC-AngeDamage/3/|AK12/18/position] :remote[] :narrator[AK12] :color[#fff] <p>现在的情况可不适合追击。</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>的确，而且我们的目的也已经达到了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁长出了一口气。</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>检查一下现场，把需要的线索都带上。</p>
+
+:sprites[NPC-AngeDamage/2/] :remote[] :narrator[安洁] :color[#fff] <p>只要交到爵士手里，我们就有足够指控格雷的证据了。</p>
+
+:sprites[RPK16/5/] :remote[] :narrator[RPK16] :color[#fff] <p>前提是……我们带得回去呢。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>什么？</p>
+
+:se[] /audio/se/AVG_21Winter_Fire_Alarm.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁话音未落，周围忽然响起了刺耳的警笛声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>只在眨眼之间，从四面八方的通道一下涌入了一群身穿警服和安保服装的人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他们每个人都携带着武器，直直地冲向了安洁。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[安保人员] :color[#fff] <p>不许动！</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[警务人员] :color[#fff] <p>放下武器！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他们的动作很快，而安洁的周围又不存在任何掩体，只能眼睁睁地看着对方将自己团团包围。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15和RPK16撤回到了安洁的身侧，各自拿着武器。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面对着AK15散发出的杀气，大多数安保都下意识地将枪口对准了她。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不，不对。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>没有那么简单。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他们根本不是“下意识”的，他们根本就对自己抱有敌意，而且目标很明确。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>发生爆炸，会吸引到当局的人是理所应当。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但眼前的群体中还混杂私人安保部队。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他们是一起行动的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这意味着什么？</p>
+
+:se[] /audio/se/AVG_Walk.m4a
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>真是在意外的地方又见面了呢。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>安洁小姐。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>……你。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在众人的簇拥中，一个安洁此时最不希望看见的影子出现在了她的面前。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安保部队与警方的混合人群如同摩西分海一样，列出了一条道路，格雷穿过人群，慢慢地靠近了过来。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>别傻愣着了，去做检查。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在与安洁对话之前，格雷摆了摆手，驱散了身边的部队。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>除了少部分仍在与忤逆对峙的人以外，大多数人员都在格雷的招呼下四散开来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>他们封锁了现场，并收集起了那些还能辨认的残骸，行动有条不紊，警方与安保一起合作，配合上没有丝毫的问题。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>等等！</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>那些是……</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[安保人员] :color[#fff] <p>停下！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁正要上前阻止，便被还留在格雷身边的几名安保用枪喝止。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15挡在安洁的前面，怒视了那些不客气的士兵——但是，对方却没有因为她的高大而表现出一点退缩。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>混蛋……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁眼看着那些人将残留的药剂和一些辨认不出原状的尸骸——那些她好不容易得到的线索和证据收集入袋。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>事情发生地再怎么突然，到这一步，安洁也明白了对方出现在这里的理由。</p>
+
+:sprites[NPC-AngeDamage/3/] :remote[] :narrator[安洁] :color[#fff] <p>你想毁灭证据？</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>证据？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷皱了皱眉，看起来有些困惑。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她看了看远处的废墟，又看了看身边的护卫。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[安保人员] :color[#fff] <p>我想你是误会了，安洁小姐。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[安保人员] :color[#fff] <p>这里是迦拉提亚集团旗下的试验品仓库。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[安保人员] :color[#fff] <p>这里放置的全都是“伊登”试剂的试验品。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>得到示意之后，站在格雷身边的士兵沉声回应。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁] :color[#fff] <p>你以为这种说辞能说服谁？</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>我不知道，你说呢？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷眼含深意地笑了笑。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>相信柏林警方的判断，安洁小姐。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>……你的政府是不会背叛你的。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁] :color[#fff] <p>这可不是我的政府，而且……警方？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁冷笑着，死死地瞪着格雷那张映照在火光中的脸。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁] :color[#fff] <p>这里距离市区足足有六公里，而且没有直达的交通道路。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁] :color[#fff] <p>柏林的警察怎么可能这么快就赶到现场。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁] :color[#fff] <p>而且，他们跟你的私兵配合如此默契，根本就全都是你的人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁抬起了下颚，身边的忤逆又上前了半步，双方的气氛变得更加肃杀。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁] :color[#fff] <p>……你甚至懒得让他们在我面前演戏。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁] :color[#fff] <p>换句话说，你根本不打算让我离开这里，是吗？</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[AK15/2/] :remote[] :narrator[AK15] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK15眼眸中的红光闪烁着，端起的武器枪口直直地对着格雷。</p>
+
+:sprites[AK12/18/position] :remote[] :narrator[AK12] :color[#fff] <p>15……冷静一点。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她仿佛下一秒就要扣动扳机的动作，被AK12轻轻叫住。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>……放心吧，前辈。</p>
+
+:sprites[RPK16/4/] :remote[] :narrator[RPK16] :color[#fff] <p>15不会冲动的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尽管如此说着，RPK16也同时将目光投向了格雷。</p>
+
+:sprites[RPK16/6/] :remote[] :narrator[RPK16] :color[#fff] <p>如果发生交火，我们很难保护安洁的安全，毕竟这附近已经没有掩体了。</p>
+
+:sprites[RPK16/6/] :remote[] :narrator[RPK16] :color[#fff] <p>但是，这反过来说也是一样的喔？</p>
+
+:sprites[RPK16/6/] :remote[] :narrator[RPK16] :color[#fff] <p>这个距离，15连一眨眼的功夫都不用，就可以扭断你的脖子。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[安保人员] :color[#fff] <p>你说什么！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16挑衅的话语激怒了手持武器的安保，他怒吼着向前压迫，却被AK15直接拦住。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>冲突仿佛下一秒就会爆发，但在两位最关键的主角发话之前，没有一个人敢擅自出手。</p>
+
+:sprites[NPC-MrsGray/4/] :remote[] :narrator[格雷] :color[#fff] <p>我愿意试试。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷脸上的笑意丝毫不减，与RPK16对视着。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁] :color[#fff] <p>你真觉得你能成功吗？</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>你在玩弄潘多拉的盒子，安洁莉娅。</p>
+
+:sprites[NPC-MrsGray/1/] :remote[] :narrator[格雷] :color[#fff] <p>我本来可以容忍你的小淘气……但这是你选的。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁冷冷地看着眼前的人，她仿佛都嗅得到对方那溢出的得意和不可一世。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这个距离……如果自己拔枪够快，至少可以……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:sprites[/0/] :remote[] :narrator[？？] :color[#fff] <p>等一等！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就在这时，另一处入口传来了一声熟悉的呼喊。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>随着声音，一支风格截然不同的部队迅速地涌了进来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷抬起了头，她带来的那些人员也同时警戒了起来。</p>
+
+:audio[] /audio/bgm/BGM_Brain.m4a
+
+:sprites[NPC-Light/1/] :remote[] :narrator[莱特] :color[#fff] <p>安洁小姐是斯塔西管辖的重要人员。</p>
+
+:sprites[NPC-Light/1/] :remote[] :narrator[莱特] :color[#fff] <p>柏林警方和迦拉提亚无权扣留。</p>
+
+:sprites[NPC-Light/1/] :remote[] :narrator[莱特] :color[#fff] <p>现在这里由我接手！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>年轻的男人直直地走向了安洁和格雷，并且在第一时间亮出了自己的证件和来意。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而在男人的身后，AN94拎着工具箱迅速地靠近了倒在一边的AK12。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她一言不发地为AK12做起了紧急修复，很快，AK12熄灭的眼睛再一次亮了起来。</p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[AN94/0/] :remote[] :narrator[AN94] :color[#fff] <p>核心构件没有受损，12，你可以动了。</p>
+
+:sprites[AK12/16/position] :remote[] :narrator[AK12] :color[#fff] <p>很好，把我的枪拿过来。</p>
+
+:sprites[AK12/16/position] :remote[] :narrator[AK12] :color[#fff] <p>我要毙了那个装模作样的女人。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>AK12挣扎地爬了起来，但被AN94和安洁同时制止。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷] :color[#fff] <p>……年轻人，你的行动真的得到授权了吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷眯着眼睛，看着插在自己和安洁中间的莱特，语气不由得变得危险起来。</p>
+
+:se[] /audio/se/AVG_20Winter_Book.m4a
+
+:sprites[NPC-Light/3/] :remote[] :narrator[莱特] :color[#fff] <p>当然，这是调查令——现在这里由我接手。</p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[莱特] :color[#fff] <p>格雷小姐，请你配合调查。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷] :color[#fff] <p>哼……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格雷挥了挥手，在她的示意下，那些搜索人员们井然有序地退出了现场。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>理所应当地，带着他们已经搜刮到的残余物品。</p>
+
+:sprites[NPC-Light/3/] :remote[] :narrator[莱特] :color[#fff] <p>……那些东西也请交给我。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[安保人员] :color[#fff] <p>不要太过分了，斯塔西！</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[安保人员] :color[#fff] <p>想拿走迦拉提亚集团的东西。</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[安保人员] :color[#fff] <p>让你上级亲自过来！</p>
+
+:sprites[NPC-Bodyguard1/0/] :remote[] :narrator[安保人员] :color[#fff] <p>否则，就管好你自己。</p>
+
+:sprites[NPC-Light/0/] :remote[] :narrator[莱特] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>意识到已经无法再逼迫对方让步，莱特向后退了一步，招了招手，让身后的特工们进入了爆炸现场。</p>
+
+:sprites[NPC-Light/0/] :remote[] :narrator[莱特] :color[#fff] <p>我可以认定这里发生了一次袭击吗？</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷] :color[#fff] <p>柏林这几个月常有意外事故。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷] :color[#fff] <p>只是没想到这一次，暴徒已经穷凶极恶到对迦拉提亚集团出手。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷] :color[#fff] <p>但本集团绝不对任何形式的恐怖主义低头。</p>
+
+:sprites[NPC-MrsGray/5/] :remote[] :narrator[格雷] :color[#fff] <p>“伊登”一定会如期上市……就这样转告你的朋友吧，小特工。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莱特沉默了一下，向格雷微微欠身。</p>
+
+:sprites[NPC-Light/0/] :remote[] :narrator[莱特] :color[#fff] <p>我明白了。</p>
+
+:sprites[NPC-Light/0/] :remote[] :narrator[莱特] :color[#fff] <p>安洁小姐，我们走。</p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>安洁搀扶着AK12，抬起头来，正对上格雷的眼睛。</p>
+
+:sprites[NPC-MrsGray/4/] :remote[] :narrator[格雷] :color[#fff] <p><span style="font-size: 0.6em">你捡了一条命呢。</span></p>
+
+:sprites[NPC-AngeDamage/0/] :remote[] :narrator[安洁] :color[#fff] <p><span style="font-size: 0.6em">别以为这就结束了。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>目送着安洁在斯塔西的保护下离开，格雷转头看向了一片狼藉。</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[格雷] :color[#fff] <p>……我们也走吧。</p>
+
+:sprites[NPC-MrsGray/3/] :remote[] :narrator[格雷] :color[#fff] <p>这里已经不剩下什么了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在她的招呼下，迦拉提亚所属的人员也浩浩荡荡地离开了。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

@@ -1,0 +1,410 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Kalin\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/npc-kalin/版娘-2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/npc-kalin/版娘-4.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"3\", \"url\": \"/images/npc-kalin/版娘-3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"1\", \"url\": \"/images/npc-kalin/版娘-1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"0\", \"url\": \"/images/npc-kalin/版娘.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"8\", \"url\": \"/images/npc-kalin/版娘-8.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Sakura\", \"sprites\": [{\"name\": \"10\", \"url\": \"/images/npc-sakura/Pic_Sakura_D_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"9\", \"url\": \"/images/npc-sakura/Pic_Sakura_D_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Tae\", \"sprites\": [{\"name\": \"8\", \"url\": \"/images/npc-tae/Pic_Tae_D.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-MizunoAi\", \"sprites\": [{\"name\": \"7\", \"url\": \"/images/npc-mizunoai/Pic_MizunoAi_D_1.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"6\", \"url\": \"/images/npc-mizunoai/Pic_MizunoAi_D_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Junko\", \"sprites\": [{\"name\": \"10\", \"url\": \"/images/npc-junko/Pic_Junko_D_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Saki\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/npc-saki/Pic_Saki_D_3.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Yugiri\", \"sprites\": [{\"name\": \"6\", \"url\": \"/images/npc-yugiri/Pic_Yugiri_D_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Lily\", \"sprites\": [{\"name\": \"11\", \"url\": \"/images/npc-lily/Pic_Lily_D_1.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_20Winter_Door_Open.m4a\", \"/audio/se/Rope.m4a\", \"/audio/se/AVG_Button_Click.m4a\", \"/audio/bgm/GF_Memorial.m4a\", \"/audio/se/AVG_Crowd.m4a\", \"/audio/se/AVG_Spanner.m4a\", \"/images/background/2023saga_livingroom_a.png\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_21Winter_Click_Keyboard.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/audio/se/AVG_Creep.m4a\", \"/images/background/2022winter_bedroom.png\", \"/audio/bgm/BGM_Saga_AVG_Dusk.m4a\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/RunStep.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_Cash_register.m4a\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/AVG_20Winter_Door_Close.m4a\", \"/audio/se/AVG_File_Put.m4a\", \"/audio/bgm/GF_MAP12_BGM.m4a\", \"/images/background/2023saga_livehouse.png\", \"/audio/se/AVG_Punch.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/AVG_Cheerful.m4a\", \"/audio/bgm/BGM_23SF_Battle_2.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_livehouse.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>距离演出开始还有五分钟，法兰秀秀已经前去舞台后方等候。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你送走她们之后，独自来到后台，直奔夜间咖啡馆的VVVIP准备室——</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bedroom.png
+
+:audio[] /audio/bgm/BGM_Saga_AVG_Dusk.m4a
+
+:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>房间里并没有夜间咖啡馆的身影，只有一个人坐在桌边蹙着眉办公。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你早就酝酿好的台词生硬地卡在了喉咙中，你看着那张无比熟悉的脸，什么也说不出来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>恍惚间，你以为自己回到了格里芬基地，就如平常一样，走进指挥室的门，对着每天都会见面的她说——</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>格琳娜……</p>
+
+:sprites[NPC-Kalin/2/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>嗯？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜迷惑地停下了敲击键盘，本就蹙着的眉头皱得更深。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我终于见到你了……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>抱歉，这几天，你一定找我找得很辛苦吧……</p>
+
+:sprites[NPC-Kalin/4/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你走到格琳娜的身边，握住她的双手。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你们是怎么找到这里的？快带我回格里芬基地吧！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我保证，以后再也不装病把工作都推给你了。</p>
+
+:sprites[NPC-Kalin/3/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜意味深长地盯着你，然后从你的手中抽走自己的手。</p>
+
+:sprites[NPC-Kalin/3/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>请问你是哪位？</p>
+
+:sprites[NPC-Kalin/3/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你不记得我了吗？我是指挥官啊……</p>
+
+:sprites[NPC-Kalin/2/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>指挥官？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你想起来了！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜的眼中迸发出了熟悉的金光。</p>
+
+:se[] /audio/se/AVG_Cheerful.m4a
+
+:sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>难道……您是军方的代表？！</p>
+
+:sprites[NPC-Kalin/1/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>请问是有什么演出的机会想要给到我们吗？</p>
+
+:sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>未来几个月，夜间咖啡馆和灰树都是有档期的~</p>
+
+:sprites[NPC-Kalin/1/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我是格里芬基地的指挥官，和军方没有关系。</p>
+
+:sprites[NPC-Kalin/1/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你可是我的副官啊，你什么都不记得了吗？</p>
+
+:sprites[NPC-Kalin/3/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>格里芬基地？听上去就散发着贫穷的气息啊……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="color: #A9A9A9">该死的，竟无法反驳。</span></p>
+
+:sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>亲爱的，如果你的演出预算低于1000万日元，就不要再浪费我的时间了。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_21Winter_Click_Keyboard.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜的手回到了忙碌的键盘上，你得说些什么把她的注意力吸引回来。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+- <p>A 我有1个小目标</p>
+
+  `branch = 1`
+
+- <p>B 我可以为你提供收入更高的工作</p>
+
+  `branch = 2`
+
+- <p>C 我们之间有深厚的感情基础</p>
+
+  `branch = 3`
+
+:audio[] /audio/bgm/BGM_23SF_Battle_2.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>没有记错的话，市面上大多数情况，偶像们的收入主要是归偶像和公司所有，你作为经纪人是分不了多少钱的。</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>市面上的偶像团队基本是这样配置的。</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Kalin/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>来为我工作吧，内容轻松，薪酬高昂，一年还有几次带薪假期。</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>具体的工作内容呢？</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Kalin/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>配合我偶尔驱逐下误入的铁血小队就行。</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Kalin/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>至于薪酬，你将得到整个格里芬基地的财政大权。</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>哈哈哈，你真是个有趣的人。</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>为什么这么说？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜将自己的电脑屏幕转向你。</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>你可能有所不知，我和其他偶像团队的经济人不同——</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>我不仅是夜间咖啡馆和灰树的经纪人，还是格琳娜娱乐有限公司的CEO。</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Kalin/0/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>什么？！你……当老板了？</p>
+
+`branch == 0 or branch == 2` :sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>她们赚的每一分钱，都属于我。</p>
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你太黑心了！当劳动法不存在吗？！</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+`branch == 0 or branch == 2` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜发出了狂妄的笑声，她的手同时摸向了桌边的报警器——</p>
+
+:audio[] /audio/bgm/BGM_23SF_Battle_2.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>关于我们之间的合作计划，我早就想好了阶段目标。</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Kalin/3/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>阶段目标？</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Kalin/3/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>首先，为我们的初期合作定一个小目标。</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Kalin/2/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>什么小目标？占领日本市场什么的，我们可是早就做到了。</p>
+
+:se[] /audio/se/AVG_Cash_register.m4a
+
+`branch == 0 or branch == 1` :sprites[NPC-Kalin/2/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>先挣它一个亿。</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Kalin/3/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>……</p>
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜眼中的金光只闪烁了一瞬就熄灭了。</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Kalin/3/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>我怀疑你在诈骗我。</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Kalin/3/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你不先问问我如何实现这个小目标吗？</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Kalin/3/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>愿闻其详。</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Kalin/3/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你先带我回格里芬基地，然后我就告诉你。</p>
+
+`branch == 0 or branch == 1` :sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>原来如此……</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Button_Click.m4a
+
+`branch == 0 or branch == 1` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜露出了释然的微笑，她的手以迅雷之速摸向桌边的报警器——</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>你不记得了吗，格琳……</p>
+
+:audio[] /audio/bgm/GF_Memorial.m4a
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我刚入职格里芬基地时，你也刚成为副官，我们一起学习如何处理基地的事务，应付每天都在难度上升的任务。</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/3/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>……</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/3/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>我记不清，我们一起加班过多少次，为人形们担忧焦虑过多少次……</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/3/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>当我失去信念、快要崩溃时，都是你在我身边，陪伴我，帮我走出阴霾。</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/3/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>……</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/3/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>还记得在帕尔迪斯基潜艇基地前那次死里逃生吗？</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/3/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>你明明那么绝望难过，却还要——</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Spanner.m4a
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>打断一下。</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/1/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>格琳娜，你想起来了？！</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>请问，在你说的这段剧情里，我的加班费到账了吗？</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/1/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>呃……格里芬基地没有设置加班费的……</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>那在作为你副官的这段时间里，我有升职加薪过吗？</p>
+
+`branch == 0 or branch == 3` :sprites[NPC-Kalin/1/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>……没有。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_ElecSpace.m4a
+
+`branch == 0 or branch == 3` :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜深深地呼吸了一口，然后以肉眼难以捕捉的速度狂暴地连击起了桌边的报警器——</p>
+
+:sprites[NPC-Kalin/8/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>保镖，把这位客人请出去吧！</p>
+
+:se[] /audio/se/AVG_20Winter_Door_Open.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">等等！</span></p>
+
+:se[] /audio/se/Rope.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>两位黑衣壮汉无声无息地出现在你身后，客气地将你架了起来。</p>
+
+:audio[] /audio/bgm/GF_MAP12_BGM.m4a
+
+:sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>我刚刚稍微调查了下。</p>
+
+:sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>你是做暖场演出的法兰秀秀的临时经纪人吧？</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>你最好还是先关心下你自己的团队吧，她们在台上的处境很不妙啊。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜打开了舞台上的监控器屏幕，法兰秀秀正在台上僵硬地起舞。</p>
+
+:se[] /audio/se/AVG_Crowd.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你从她们脸上的表情能看出绝望煎熬的心情，而台下观众愤怒的咆哮几乎淹没了她们的声音。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bedroom.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>怎么会这样……</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>不管你是来打探夜间咖啡馆的秘密，还是谋求合作机会……</p>
+
+:classes[!fade-in] :sprites[NPC-Kalin/0/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>都请在法兰秀秀拥有足够和我们站在同一个舞台的实力，再来找我谈吧。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">格琳娜！</span></p>
+
+:sprites[NPC-Kalin/1/position,scale] :remote[] :narrator[？格琳娜] :color[#fff] <p>请走吧，这位指挥官大人，你留在这里只会耽误我赚钱的速度！</p>
+
+:se[] /audio/se/AVG_Creep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>格琳娜没有理睬你的狂吼乱叫，任保镖将你带出了房间。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你只能眼睁睁看着格琳娜认真数钱的脸庞离你越来越远……</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_20Winter_Door_Close.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2023saga_livingroom_a.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……深夜，洋房。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>法兰秀秀呆呆地坐在大厅中，卸掉妆容后的脸上写满了疲惫。</p>
+
+:audio[] /audio/bgm/BGM_Saga_AVG_Dusk.m4a
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你已经愤懑不平地在大厅里暴走了半个小时，拳头在路过的沙发上均匀地留下了一排坑。</p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">凭什么？！大家都是偶像团体，待遇差距怎么那么大！！！</span></p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">还有那个格琳娜！怎么能这样对我？！</span></p>
+
+:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>指挥官……消消气吧……</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你后知后觉地回过神来，意识到现在最需要安慰的并不是你，而是演出失利的法兰秀秀。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你停下脚步，看向一直跟在身后安慰你的源樱。</p>
+
+:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>我们……失败了呢……</p>
+
+:sprites[NPC-Sakura/10/position,scale,同时置暗] :remote[] :narrator[指挥官] :color[#fff] <p>源樱……</p>
+
+:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>如果巽幸太郎在的话，应该已经跳起来骂我们是笨蛋了吧……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>源樱努力保持着微笑，但内心的苦涩压垮了她的嘴角。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>不用勉强自己的，想哭的话就哭吧。</p>
+
+:sprites[NPC-Sakura/10/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>指挥官……你比我哭得还厉害啊……</p>
+
+:se[] /audio/se/AVG_File_Put.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一把用过的纸巾被山田多惠按在了你的脸上，你无奈地接过，看见大家都围拢过来。</p>
+
+:sprites[NPC-Tae/8/position,scale] :remote[] :narrator[山田多惠] :color[#fff] <p>嗷呜……（不要哭……）</p>
+
+:sprites[NPC-MizunoAi/7/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>没有什么好哭的，夜间咖啡馆的实力确实很强劲，这就是事实。</p>
+
+:sprites[NPC-MizunoAi/7/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>尽管很残酷，但我们必须去面对，并继续加油。</p>
+
+:sprites[NPC-Junko/10/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>我们没有完全输，还有机会。</p>
+
+:sprites[NPC-Junko/10/position,scale] :remote[] :narrator[绀野纯子] :color[#fff] <p>就在四天后……</p>
+
+:sprites[NPC-Sakura/9/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>嗯！总能找到什么办法的……</p>
+
+:sprites[NPC-Sakura/9/position,scale] :remote[] :narrator[源樱] :color[#fff] <p>那么多次考验，我们都走过来了。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>水野爱和绀野纯子走到源樱的身边，两个女孩的脸上笼罩着忧愁，但在那之下的是不曾熄灭的决心和勇气。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我们之前的训练计划都太过保守了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>为了应对七天后的演出，我们需要做出改变……</p>
+
+:sprites[NPC-MizunoAi/6/position,scale] :remote[] :narrator[水野爱] :color[#fff] <p>和我的想法相同，指挥官，你已经完全适应偶像制作人的身份了。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>……是吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>想到今天的经历，你干涩地苦笑了几声。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你以为你拿到了回到过去的钥匙，丢下一切、歇斯底里地跑到门口才发现，不过是个泡影。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那扇门的另一端，只有完全不认识你的格里芬人形和格琳娜。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>对现在的你而言，你所拥有的，就是和法兰秀秀的这段羁绊。</p>
+
+:sprites[NPC-Saki/11/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p>你苦着个脸干什么！</p>
+
+:sprites[NPC-Saki/11/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p>我们可以唉声叹气，但你不行，你还要指挥我们向前走啊！</p>
+
+:se[] /audio/se/AVG_Punch.m4a
+
+:sprites[NPC-Saki/11/position,scale] :remote[] :narrator[二阶堂咲] :color[#fff] <p>不准垮掉！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>二阶堂咲在你的背上拍了拍，不知是不是错觉，你总感觉她似乎收了几分力。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而另一只温柔的手攀上你的肩膀。</p>
+
+:sprites[NPC-Yugiri/6/position,scale] :remote[] :narrator[夕雾] :color[#fff] <p>别担心，我们也不是第一次面对这种情况了。</p>
+
+:sprites[NPC-Yugiri/6/position,scale] :remote[] :narrator[夕雾] :color[#fff] <p>以前刚开始以法兰秀秀的身份活动时，就遭遇过很多冷言冷语，我们早就学会如何面对了。</p>
+
+:sprites[NPC-Yugiri/6/position,scale] :remote[] :narrator[夕雾] :color[#fff] <p>更何况，这一次，还有指挥官陪着我们一起想办法，我们一定能行的。</p>
+
+:sprites[NPC-Lily/11/position,scale] :remote[] :narrator[星川莉莉] :color[#fff] <p>打起精神来！不开心的话，歌声也会变得难听的！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你看了看放在你身上的温柔的一双双手，你也不知道为什么，忍不住笑了起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>明明该被安慰的是法兰秀秀，最后还是变成了你被安慰。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但这份安慰确实让你疲惫麻木的心重新跃动起来。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>那让我们一起加油吧！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>你伸出了自己的手，让法兰秀秀把自己的手交托在你的手背之上。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是你许下的庄严的誓言，你将托起法兰秀秀，直到她们抵达云巅。</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p>我们一定会赢回来的！！！</p>
+
+:sprites[/0/] :remote[] :narrator[指挥官] :color[#fff] <p><span style="font-size: 1.0em">一定要让格琳娜对我们刮目相看！！！</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>

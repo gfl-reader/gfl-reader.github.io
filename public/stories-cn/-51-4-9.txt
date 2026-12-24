@@ -1,0 +1,772 @@
+```lua global
+extern.defineCharacters("[{\"name\": \"\", \"sprites\": [{\"name\": 0, \"url\": \"\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Rhino\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/rhino/pic_Rhino.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"SP9\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/sp9/pic_SP9.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"QBZ191\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/qbz191/pic_QBZ191.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/qbz191/QBZ191_2.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NPC-Nemhran\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/npc-nemhran/NPC-Nemhran_0.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP45Mod\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/ump45mod/pic_UMP45Mod.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"UMP9Mod\", \"sprites\": [{\"name\": \"2\", \"url\": \"/images/ump9mod/pic_UMP9Mod_dislike.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/ump9mod/pic_UMP9Mod_angry.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"NytoWhite\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/nytowhite/Nyto_white.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"M16A1BOSS\", \"sprites\": [{\"name\": \"3\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_3.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"2\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_2.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"5\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_5.png\", \"scale\": -1, \"center\": [-1, -1]}, {\"name\": \"4\", \"url\": \"/images/m16a1boss/pic_M16A1_Boss_4.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"Beak\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/beak/Beak.png\", \"scale\": -1, \"center\": [-1, -1]}]}, {\"name\": \"RPK16_Nyto\", \"sprites\": [{\"name\": \"0\", \"url\": \"/images/rpk16_nyto/pic_RPK16_Nyto_LL.png\", \"scale\": -1, \"center\": [-1, -1]}]}]")
+extern.preloadResources("[\"/audio/se/Explode.m4a\", \"/audio/se/Stop_AVG_loop.m4a\", \"/audio/se/AVG_Cloak_Whoosh.m4a\", \"/audio/se/AVG_The_Division_Machine_Gun_Tower_Shooting.m4a\", \"/audio/se/AVG_door_storehouse.m4a\", \"/images/background/2022winter_redareab.png\", \"/audio/se/AVG_Gatling_gun.m4a\", \"/images/background/2022winter_tower_inside_w.png\", \"/audio/se/AVG_Card_Reader.m4a\", \"/audio/bgm/GF_EV6_G&K_pt1.m4a\", \"/images/background/2022winter_bridge.png\", \"/audio/bgm/GF_EV6_SF_pt3.m4a\", \"/audio/se/ClothingUp.m4a\", \"/audio/se/AVG_bigglassbreak.m4a\", \"/audio/se/AVG_tele_disconnect.m4a\", \"/audio/se/AVG_weapon_reload.m4a\", \"/audio/bgm/GF_EV6_SF_pt2.m4a\", \"/audio/se/AVG_tele_connect.m4a\", \"/images/background/19winter_lab.png\", \"/audio/se/AVG_footsteps_woodfloor.m4a\", \"/audio/se/AVG_magic_circle_start.m4a\", \"/audio/se/AVG_Bullte_Ricochet.m4a\", \"/audio/se/RunStep.m4a\", \"/audio/se/AVG_XXS_kick.m4a\", \"/images/background/black.png\", \"/audio/se/AVG_rifle_finalshot_h.m4a\", \"/audio/bgm/GF_22W_BGM_3.m4a\", \"/audio/se/AVG_ElecSpace.m4a\", \"/audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a\", \"/audio/se/AVG_keyboardtype_sci.m4a\", \"/audio/se/Select.m4a\", \"/audio/bgm/GF_EV5_Boss.m4a\", \"/audio/se/AVG_Jet_Passby.m4a\", \"/audio/se/AVG_Water_Drip.m4a\", \"/audio/bgm/BGM_Empty.m4a\", \"/audio/se/Gunfight.m4a\", \"/audio/se/AVG_whitenoise.m4a\"]")
+```
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_bridge.png
+
+:audio[] /audio/bgm/GF_EV5_Boss.m4a
+
+:se[] /audio/se/Gunfight.m4a
+
+:classes[!blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——！！！</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻——！</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[芮诺] :color[#fff] <p>目标再次升空！</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[芮诺] :color[#fff] <p>见鬼了！为什么她会飞啊！</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>九号！火力压制！</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>抖动着长裙般的双翼，尼梅兰轻松地跃至了高空。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的动作过于灵活，导致三人的枪口几乎完全无法捕捉到她的身影。</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而伴随着她双翼的振动，稀稀落落地，无数的闪光像星点一样洒落了下来。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[Rhino/0/shake] :remote[] :narrator[芮诺] :color[#fff] <p>呃——啊！！</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>芮诺忽然发出痛苦的声音，捂着头停下了攻击。</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>二号！？</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[QBZ191/0/] :remote[] :narrator[九号] :color[#fff] <p>……是电子妨害，九号继续压制。</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[九号] :color[#fff] <p>一号！二号！跟她拉开距离！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莫娜抬起枪口，对空中滑行的尼梅兰持续进行着火力压制。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>那被她抖落下来的微型电子干扰仪不断刺激着她的心智，但如今的她已经不像从前那么脆弱。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！！</p>
+
+:sprites[Rhino/0/shake] :remote[] :narrator[芮诺] :color[#fff] <p>呃——！！</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[九号] :color[#fff] <p>糟了——更正，还有爆破物！</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>——！</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>桥上几乎不存在掩体和障碍物，面对翱翔在空中的涅托，她们就是单纯的靶子。</p>
+
+:se[] /audio/se/AVG_The_Division_Flash_Bomb_Explosion.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>前翻滚到芮诺的身边，莫娜丢出烟雾弹，用身体作为掩体将她护在身后。</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[芮诺] :color[#fff] <p>抱歉……莫娜。</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[芮诺] :color[#fff] <p>我拖后腿了……</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>不是你的错，冷静一下。</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>专注去对抗她的干扰……你做得到的。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>九号将自己的一只备用增幅器扔给芮诺。</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[九号] :color[#fff] <p>拿着这个信号增幅器！能稳定你自己的信号，冲抵敌人的干扰。</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[芮诺] :color[#fff] <p>谢谢你，九号，把你的兔耳朵给我——</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[九号] :color[#fff] <p>——注意，她落地了！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯！！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>毫不迟疑地，九号再次端起了枪口。</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>等等！九号！</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>别浪费子弹——！那是诱饵！</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咻——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在她扣下扳机的瞬间，尼梅兰的身影在一阵闪烁之后，整个从原地凭空消失。</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[芮诺] :color[#fff] <p>什么东西……！？</p>
+
+:sprites[QBZ191/0/] :remote[] :narrator[九号] :color[#fff] <p>……光学迷彩。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>九号难以置信地说着。</p>
+
+:se[] /audio/se/RunStep.m4a
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>又来了！躲避！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>消失的尼梅兰又一次出现在了空中。</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>面无表情地，无数闪烁着金属光泽的微型飞羽随着她的动作再次抖落下来。</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>啧！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这次是什么？电子干扰？电击？还是爆炸？</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莫娜紧咬嘴唇，用背抵着芮诺，抬起手里的武器。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯呯呯——！！</p>
+
+:sprites[QBZ191/2/] :remote[] :narrator[九号] :color[#fff] <p>莫娜！我们需要支援！</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>九号咬牙切齿地拉出一条枪线，却无法追上那在空中划出轨迹的影子。</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>不要急！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>看着空中来回滑翔的涅托，莫娜的心越沉越低。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她不仅拥有飞行能力，而且还能短暂地通过光学迷彩隐形。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这些随着她的滑翔落下的微型电子元件具备不同的多样化功能，目前来看，至少包含电子干扰、电击和爆破。</p>
+
+:sprites[Rhino/0/] :remote[] :narrator[芮诺] :color[#fff] <p>莫娜，我们没法突破障碍！</p>
+
+:sprites[QBZ191/2/] :remote[] :narrator[九号] :color[#fff] <p>我们现在就是被挂起烫坯的烤鸭！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莫娜的心智高速运转着。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>我们的攻击几乎完全无法对她造成影响，战斗到现在，她们几乎始终在被单方面地戏耍。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>可是……为什么？</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>为什么已经过去了五分钟，她还没有杀死她们？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>难道说……不是因为她不想，而是因为她不能？</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>……氮呼叫雨伞，氮呼叫雨伞！</p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">雨伞收到！</span></p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>我们被情报中提到的未知高级涅托压制了。</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>虽然毫无还手之力……但是目前没有受到致命伤害。</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>据我猜测……她有可能缺乏致命攻击手段。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>地面上的战斗引发的爆响，即便是在如此高耸的地方，也清晰可辨。</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>……我在想，我们是不是应该前往和铁元素汇合？</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>如果我们合流，战力应该足够支撑更长时间。</p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">等等……！</span></p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">按你发过来的信息……尼梅兰的能力主要是干扰和辅助。</span></p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">单打也许还能勉强应对，一旦她配合娜希斯……简直不敢想象。</span></p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>……！</p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">现在，她们分散开来，反倒对我们更加有利。</span></p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">分散的骚扰打法是我们能坚持到现在的最大优势。</span></p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">不要白费这一点……能够同时进行物理和电子干扰的涅托，如果和娜希斯站在一起……</span></p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">就算我们再来两个连也不是对手。</span></p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>……你说得对。</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>立刻就会被清扫了。</p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">所以……正相反，氮。</span></p>
+
+:sprites[SP9/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">你们决不能让她离开那座桥。</span></p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>我知道了……</p>
+
+:sprites[NPC-Nemhran/0/position] :remote[] :narrator[尼梅兰] :color[#fff] <p>……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莫娜抬起头，正正对上尼梅兰居高临下的目光。</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>……拖住她。</p>
+
+:se[] /audio/se/AVG_magic_circle_start.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>微型飞羽如大雪般纷纷扬扬地落下，在人形们的身边爆裂开来。</p>
+
+:se[] /audio/se/Gunfight.m4a
+
+:sprites[QBZ191/2/] :remote[] :narrator[九号] :color[#fff] <p><span style="font-size: 1.0em">现在到挂糖色的步骤了！</span></p>
+
+:sprites[Rhino/0/] :remote[] :narrator[芮诺] :color[#fff] <p>真的要把搜索任务全丢给雨伞吗？</p>
+
+:sprites[SP9/0/] :remote[] :narrator[莫娜] :color[#fff] <p>这是我们现在唯一能做的事。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>莫娜抬起枪，下定了决心。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[莫娜] :color[#fff] <p>相信RO。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>埃涅阿斯计划。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第一阶段……进度100%</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第二阶段……进度100%</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第三阶段……进度40%</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第四阶段: 进度20%</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第五阶段……计划有变，C计划进行中。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_redareab.png
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿佛那斯附近，哨所内。</p>
+
+:se[] /audio/se/AVG_tele_disconnect.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[系统] :color[#fff] <p>氮小队，已下线。</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">氮小队失去信号了。</span></p>
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>……我正在增强讯号。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>她们现在位于一片强力电子干扰区间内。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[UMP9Mod/2/position] :remote[] :narrator[UMP9] :color[#fff] <p>45姐……</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>安静，9，你需要休息。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在仪器的嗡鸣声中，虚弱的UMP9艰难地直起身子，在她的身旁，焦急的UMP45仍在专心地稳定会议室的网络。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>见鬼……花了那么多钱在这套设备上。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>难道还承载不起这么小的负担？</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>仿佛听见了UMP45的咒骂，嗡鸣声不仅没有减小，甚至开始逐渐增大。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她停下双手，突然意识到……仪器发出声音的原因，并不是因为信号。</p>
+
+:sprites[UMP9Mod/4/position] :remote[] :narrator[UMP9] :color[#fff] <p>……45姐！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP9也意识到发生了什么，萎靡的脸强撑着抖擞了起来。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>声音……来自外界。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">……45？</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>UMP45小心地将身子藏在掩体后，眯着眼睛观察起声音的源头。</p>
+
+:se[] /audio/se/AVG_Jet_Passby.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>嗡——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>数架飞行器掠过低空，开始在两人头顶这一片区域不断地回旋。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>远处，好几辆满载着帕拉蒂斯的运输车也在缓缓地靠近。</p>
+
+:se[] /audio/se/AVG_tele_connect.m4a
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>……我们暴露了，雨伞。</p>
+
+:sprites[UMP45Mod/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">什……！</span></p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>你还需要多久？</p>
+
+:sprites[UMP45Mod/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">……不会太久的，独角兽。</span></p>
+
+:sprites[UMP45Mod/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">我们的支援已经快要到了，她会在我们搜索东塔的同时对西塔进行突破。</span></p>
+
+:sprites[UMP45Mod/0/同时置暗] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">我们很快就能结束。</span></p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>真是的……</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>对RO635的意思一片了然的UMP45抬起头，看向了面前的UMP9……虚弱的她此时也已经拿起了武器。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>我会尽全力再撑一段时间，RO。</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>但是……如果好运到头，就算我们俩都倒在这也撑不了多久，你清楚了吗？</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">……明白。</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:se[] /audio/se/AVG_keyboardtype_sci.m4a
+
+:classes[fade-in !blank] :sprites[NytoWhite/0/position] :remote[] :narrator[白涅托] :color[#fff] <p>——侦测到目标。</p>
+
+:classes[fade-in !blank] :sprites[NytoWhite/0/position] :remote[] :narrator[白涅托] :color[#fff] <p>入侵者，UMP45，UMP9，已确认。</p>
+
+:classes[!fade-in] :sprites[UMP9Mod/4/position,shake] :remote[] :narrator[UMP9] :color[#fff] <p>45姐！</p>
+
+:sprites[UMP45Mod/0/] :remote[] :narrator[UMP45] :color[#fff] <p>……啧！</p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰隆——</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/GF_EV6_G&K_pt1.m4a
+
+:classes[fade-in memories !blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">……我们会搜索东塔，西塔就交给你们了。</span></p>
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>……了解。</p>
+
+:sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">那边还有一个没有被我们捕捉到的高级涅托……</span></p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[？？？] :color[#fff] <p>……布拉梅德。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16低声说着，发出一声不屑的冷哼。</p>
+
+:sprites[M16A1BOSS/3/] :remote[] :narrator[M16A1] :color[#fff] <p>没想到有一天会碰上想用电子战搞定我的人啊。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">我现在只能相信你了……这是我们最后的机会。</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[RO635] :color[#fff] <p><span style="color: #00CCFF">拜托了……铁元素，独角兽，氮，她们都撑不了多久了。</span></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_inside_w.png
+
+:se[] /audio/se/ClothingUp.m4a
+
+:classes[fade-in !blank !memories] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一片死寂的回旋楼梯间，熟悉的身影踏入，M16瞥了一眼身旁的伙伴。</p>
+
+:classes[!fade-in] :sprites[Beak/0/] :remote[] :narrator[喙] :color[#fff] <p>……看我干什么？</p>
+
+:classes[!fade-in] :sprites[Beak/0/] :remote[] :narrator[喙] :color[#fff] <p>这地方恶心死了……我鸡皮疙瘩都快掉光了。</p>
+
+:sprites[Beak/0/|M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>……加快速度。</p>
+
+:sprites[Beak/0/|M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>早点结束，早点走人。</p>
+
+:sprites[Beak/0/|M16A1BOSS/2/] :remote[] :narrator[喙] :color[#fff] <p>你就不能说点有用的？</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>我想想……那就这样吧。</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>因为时间有限，所以我们分头行动。</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>我需要你去调查这些区域。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>自顾自地说着，也完全不管喙的反应，M16取出地图，将标出的部分区域指给了喙。</p>
+
+:sprites[Beak/0/] :remote[] :narrator[喙] :color[#fff] <p>……你不会是担心我被那家伙操控吧？</p>
+
+:sprites[M16A1BOSS/5/] :remote[] :narrator[M16A1] :color[#fff] <p>毕竟要处理的人如果变成两个，还是挺麻烦的。</p>
+
+:sprites[Beak/0/] :remote[] :narrator[喙] :color[#fff] <p>切……自以为是。</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16微笑了一下，将一脸不满的喙留在了原地。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而喙尽管有些不爽地咂嘴，但也乖巧地留在了原地，目送着M16离开。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>后者的背影在她慢悠悠的脚步当中，逐渐融入了塔中的黑暗，宛如一个黑色的幽灵。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Card_Reader.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>埃涅阿斯行动小组签到已完成: 黑匣子。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/2022winter_tower_inside_w.png
+
+:audio[] /audio/bgm/GF_22W_BGM_3.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>阿佛那斯，西塔入口。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:classes[!fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯！</p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声清脆的枪响中，又一名黑色的涅托倒在了金属的地板上。</p>
+
+:se[] /audio/se/AVG_weapon_reload.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>当啷。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>弹壳落到地上，靴子踩在涅托的尸体上，那个女人的身影在回旋的楼梯上一闪而过。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的任务很急，步伐也一样很急。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_ElecSpace.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴滴——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在M16走入西塔的瞬间，她绕过的拐角墙上，令人汗毛倒竖的警报声滴滴响起。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一声接着一声，整座西塔的警报声交叠进行……吵到叫人觉得头疼。</p>
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！！！</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>我讨厌这种伴奏。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>枪弹将警报全数击毁，同时暗下的还有眼前的道路上的所有照明。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唯独正中央的实验室依旧灯火通明。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲呲……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>就仿佛对她的一种嘲笑，那灯光忽明忽暗，随之而来的还有一阵电子干扰的洪流。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16无言地站定在原地。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>一片死寂的通道内，无形无影的战斗已经掀开了序幕。</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲呲……</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>……啧。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>对方非常擅长电子战。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>短暂的交锋之后，她更加肯定这一点，但这种远距离的干扰，如果不能拿到压倒性的优势，那么终究只能点到即止。</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她抬起手里的枪，慢慢地向前移动。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……即便是她，对布拉梅德的了解也所知甚少。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不论如何，她都不可能放任一个电子战的高手在她的身后活动。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:se[] /audio/se/AVG_whitenoise.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呲呲……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>根据她手头的情报，布拉梅德非常擅长电子战，而相对的，她几乎没有常规作战的能力。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>至少在与国安局和指挥官的交手中，她没有展现出足够有压制力的表现，而先前在那个废弃工厂和她碰面时，也足够判断她的实力。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #A9A9A9">很难想象她会单独行动……</span></p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #A9A9A9">但目前遭遇的兵力却少得可怜。</span></p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她从不畏惧任何对手，但不代表她会轻视她们。</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>布拉梅德不是蠢货……如果她表现地毫不设防，那就表示她必定有后招。</p>
+
+:background[] :classes[!night] /images/background/19winter_lab.png
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/AVG_Water_Drip.m4a
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴答……</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>实验室内，渗透的水滴掉在地上的声音清晰可辨，</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16绷紧了神经，提防着随时可能到来的布拉梅德的攻击。</p>
+
+:classes[!fade-in] :sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #A9A9A9">你会怎么攻过来呢……</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她的念头刚刚浮现，便因为意料之外的情景而站定在了原地。</p>
+
+:audio[] /audio/bgm/GF_EV6_SF_pt3.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>隔着一条长长的通道，她的目光透过手中武器的瞄准线，紧紧地凝视着那大开的房门。</p>
+
+:se[] /audio/se/AVG_footsteps_woodfloor.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>哒。白色的影子无遮无掩，身边也没有任何部署。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她就这么独自一人，如此明目张胆，出现在了M16的面前，甚至，朝着她缓缓地走来。</p>
+
+:se[] /audio/se/Stop_AVG_loop.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>白色的影子缓缓地走到实验室的门口，背着光，她的身影进入了M16的视线范围。</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16扣着扳机的手指轻轻弹了两下。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>不可能……怎么会是你？</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>双足落地，身着礼裙般的白纱，RPK16似笑非笑地看着眼前的M16。</p>
+
+:sprites[RPK16_Nyto/0/position,gradientshow] :remote[] :narrator[RPK16] :color[#fff] <p>凡事都有可能，永远别说永远。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16站在那里。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她面对着M16，面露微笑，恬淡得像是邂逅了一位旧友。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她孤零零地站在实验室的中央，手里握着她的机枪，薄纱一般的长裙拖到地上，身后的实验舱内仍有大量药剂在流动。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK16] :color[#fff] <p>你不能再往上走了，M16，你应该留在这里。</p>
+
+:sprites[RPK16_Nyto/0/position|M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>可我要找的人不是你。</p>
+
+:sprites[RPK16_Nyto/0/position|M16A1BOSS/4/] :remote[] :narrator[RPK16] :color[#fff] <p>但我在等的人就是你。</p>
+
+:sprites[M16A1BOSS/3/] :remote[] :narrator[M16A1] :color[#fff] <p>那还真是抱歉啊。</p>
+
+:audio[] /audio/bgm/BGM_Empty.m4a
+
+:se[] /audio/se/Explode.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>轰！！</p>
+
+:audio[] /audio/bgm/GF_EV6_SF_pt2.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>用手里的手雷将挡在两人面前的房门摧毁，M16一脚踹开妨碍她的障碍，端着枪口便进入了眼前的实验室。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK16] :color[#fff] <p>格里芬的人形她们只会留下一个。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK16] :color[#fff] <p>剩下的都会处死，你留在这只是白占一个名额哦？</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>那跟我的计划不大一样。</p>
+
+:sprites[M16A1BOSS/2/] :remote[] :narrator[M16A1] :color[#fff] <p>而且别装得这么熟，我们还是第一次见吧？</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK16] :color[#fff] <p>不……只是你不知道而已，我见过你很多次。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16看着眼前的RPK，不禁陷入了沉默。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……如果帕拉蒂斯有朝一日找到了M4，也会这样对待她吗？</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK16] :color[#fff] <p>哦？</p>
+
+:se[] /audio/se/AVG_Gatling_gun.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16扣下扳机，子弹倾泻而出，将实验室内的试剂药瓶连带着大量的实验器械一并炸碎。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16轻盈地翻越，依靠金属的试验台作为遮挡，手里同样拿着机枪予以还击。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16A1的作战能力无疑是人形中的佼佼者。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>尽管她的素体较忤逆小队略有差距，但她丰富的作战经验足以弥补缺陷。</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK16] :color[#fff] <p>你竟然具备这种程度的战斗技巧——</p>
+
+:se[] /audio/se/AVG_bigglassbreak.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>狭小的实验室根本无法容纳两人的战斗。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>散落一地的化学药剂混合挥发的气体，令人感到恶心。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她们的时间都很有限，理论上，M16不能再继续跟她纠缠。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但是，如果不越过RPK，她亦无法轻易抵达那之后的入口。</p>
+
+:se[] /audio/se/ClothingUp.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>唰——</p>
+
+:se[] /audio/se/Select.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>咔——</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>几乎是同时，对彼此的状况做出了判断之后，她们二人同时采取了行动。</p>
+
+:se[] /audio/se/AVG_ElecSpace.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>滴——！！</p>
+
+:se[] /audio/se/AVG_door_storehouse.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在激烈的警报声中，通往高层的楼梯口落下了沉重的铁门。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>隔离门落下的速度并不算很快，但M16却没能在它紧闭之前穿过。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在她想要抛下RPK不顾的瞬间，她的脊背感受到了远超苏联士兵驾驶的AA-02的压迫感。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>把后背留给RPK16，实在是太危险了。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>……</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK16] :color[#fff] <p>……</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>在那铁幕落下之际，并不宽敞的空间内，短暂地陷入了寂静的沉默。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16侧着脸，冷冷地看着微笑的RPK，这时，她才注意到，对方的身体似乎受到了什么限制。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p>别耽搁我的时间……</p>
+
+:sprites[RPK16_Nyto/0/position] :remote[] :narrator[RPK16] :color[#fff] <p>你会流连忘返的，M16，我保证。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这是两人在战斗前的最后一次对话。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>RPK16的身体被她身后长长的连接器固定在了原地，而M16离她的距离只有不到十五米。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不论是在远处进行枪战，还是拉进之后近身搏斗，她都有压倒性的优势。</p>
+
+:se[] /audio/se/AVG_rifle_finalshot_h.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>呯——！</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而她的选择，也只在刹那间便产生了转移。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #A9A9A9">……力场盾。</span></p>
+
+:se[] /audio/se/AVG_Bullte_Ricochet.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>M16的子弹在空中便被无形的障碍中断了动能。</p>
+
+:se[] /audio/se/AVG_The_Division_Machine_Gun_Tower_Shooting.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>而RPK则肆无忌惮地抬起手里的机枪，对准M16一阵扫射。</p>
+
+:se[] /audio/se/AVG_Cloak_Whoosh.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>被枪线拉起的火舌逼迫着一阵疾走，M16翻身躲避到了掩体后面。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #A9A9A9">……</span></p>
+
+:se[] /audio/se/AVG_XXS_kick.m4a
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>这就是“主场”的意思吗？</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>楼层中间装有大量的防御工事，而RPK16可以无障碍地使用它们。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>不说别的，单是那突然启动的力场盾，就让她们之间的战斗变得异常艰难。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>……真是很久没见这种麻烦了。</p>
+
+:sprites[M16A1BOSS/4/] :remote[] :narrator[M16A1] :color[#fff] <p><span style="color: #A9A9A9">……得打近身战。</span></p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>她有自信能够在短距离的接触中迅速压制对手。</p>
+
+:sprites[/0/] :remote[] :narrator[] :color[#fff] <p>但问题只在于，该怎么靠近她呢？</p>
+
+:classes[blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
+
+:background[] :classes[!night] /images/background/black.png
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>埃涅阿斯计划。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第一阶段……进度100%</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第二阶段……进度1……异常状况，情况不明。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第三阶段……进度6……异常状况。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第四阶段: 进度40。</p>
+
+:classes[fade-in !blank] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p>第五阶段……异常状况。</p>
+
+:classes[blank !fade-in] :sprites[/0/] :remote[] :narrator[] :color[#fff] <p></p>
