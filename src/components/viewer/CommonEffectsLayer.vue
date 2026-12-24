@@ -19,13 +19,31 @@ const NATIVE_ITEM_CODES = new Set([
 ]);
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 const heatVisible = ref(false);
+const NPC_NEWS_CODE = /^NPC_TV_\d+$/;
+/** Native `Image_BG` news plates: one full-screen backdrop behind the VN UI. */
 const nativeNewsImages = computed(() => {
   const catalog = COMMON_EFFECT_ASSETS.codes as Record<string, {
     file: string;
     uses: { kind: string }[];
   }[]>;
-  return props.codes.flatMap((code) => {
-    if (!/^NPC_TV_\d+$/.test(code) && !NATIVE_ITEM_CODES.has(code)
+  return [...new Set(props.codes)].flatMap((code) => {
+    if (!NPC_NEWS_CODE.test(code)) {
+      return [];
+    }
+    const entry = catalog[code]?.find((item) => (
+      item.uses.some((use) => use.kind === 'sprite')
+    ));
+    return entry ? [`${COMMON_EFFECT_ASSETS.root}${entry.file}`] : [];
+  });
+});
+/** Foreground item showcases and one-off static event cut-ins; combine freely. */
+const nativeStaticImages = computed(() => {
+  const catalog = COMMON_EFFECT_ASSETS.codes as Record<string, {
+    file: string;
+    uses: { kind: string }[];
+  }[]>;
+  return [...new Set(props.codes)].flatMap((code) => {
+    if (!NATIVE_ITEM_CODES.has(code)
       && code !== '202410_FrontSight' && code !== '202412_Jet_a') {
       return [];
     }
@@ -498,13 +516,19 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <!-- Opaque native Image_BG plates live in one isolated stacking context
+       below the VN UI so they can never cover dialogue, portraits or toolbar. -->
+  <div class="common-fx-backdrop" aria-hidden="true">
+    <img v-for="source in nativeNewsImages" :key="`${source}-${codes.length}`"
+      v-show="ambientEffects !== false && !reduceMotion && (animationSpeed ?? 100) > 0"
+      class="native-news-layer" :src="source" alt="">
+  </div>
+  <!-- Translucent filter/particle overlays intentionally render over the
+       textbox (native weather, tints, heat haze, static cut-ins). -->
   <canvas v-show="codes.length > 0 && ambientEffects !== false" ref="canvasRef"
-    class="common-effects-layer"
-    aria-hidden="true"></canvas>
-  <div v-if="heatVisible"
-    class="common-heat-haze" aria-hidden="true"></div>
-  <svg v-if="heatVisible"
-    class="common-heat-defs" aria-hidden="true">
+    class="common-effects-layer" aria-hidden="true"></canvas>
+  <div v-if="heatVisible" class="common-heat-haze" aria-hidden="true"></div>
+  <svg v-if="heatVisible" class="common-heat-defs" aria-hidden="true">
     <filter id="common-heat-distort" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency="0.009 0.027" numOctaves="2"
         seed="3" result="heatNoise">
@@ -517,16 +541,25 @@ onUnmounted(() => {
         xChannelSelector="R" yChannelSelector="G" />
     </filter>
   </svg>
-  <img v-for="source in nativeNewsImages" :key="`${source}-${codes.length}`"
-    v-show="ambientEffects !== false && !reduceMotion && (animationSpeed ?? 100) > 0"
-    class="native-news-layer" :src="source" alt="" aria-hidden="true">
+    <img v-for="source in nativeStaticImages" :key="`${source}-${codes.length}`"
+      v-show="ambientEffects !== false && !reduceMotion && (animationSpeed ?? 100) > 0"
+      class="native-static-layer" :src="source" alt="">
 </template>
 
 <style scoped>
+.common-fx-backdrop {
+  position: absolute;
+  inset: 0;
+  /* Isolated stacking context below .story (portraits/dialogue), the toolbar
+   * and the timeline: opaque news plates cannot escape above the VN UI. */
+  z-index: var(--z-backdrop-fx, 1);
+  isolation: isolate;
+  pointer-events: none;
+}
 .common-effects-layer {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: var(--z-filter-fx, 5);
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -534,7 +567,7 @@ onUnmounted(() => {
 .common-heat-haze {
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: calc(var(--z-filter-fx, 5) + 1);
   pointer-events: none;
   backdrop-filter: url(#common-heat-distort);
   -webkit-backdrop-filter: url(#common-heat-distort);
@@ -548,7 +581,18 @@ onUnmounted(() => {
 .native-news-layer {
   position: absolute;
   inset: 0;
-  z-index: 6;
+  /* Native Image_BG node: lowest layer inside the backdrop stack. */
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+.native-static-layer {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--z-filter-fx, 5) + 2);
   width: 100%;
   height: 100%;
   object-fit: cover;

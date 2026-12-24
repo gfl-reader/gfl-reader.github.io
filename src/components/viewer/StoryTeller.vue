@@ -13,6 +13,7 @@ import CommonEffectsLayer from './CommonEffectsLayer.vue';
 import NativeCommonFxOverlay from './NativeCommonFxOverlay.vue';
 import GlobalVisualEffectOverlay from './GlobalVisualEffectOverlay.vue';
 import { NATIVE_FX } from '../../story/nativeCommonFx';
+import { addCommonFxCode } from '../../story/commonFxCodes';
 import {
   parseVisualDirective, type VisualEffectCommand,
 } from '../../story/globalVisualEffects';
@@ -839,7 +840,10 @@ function applyCgEffectTag(raw: string) {
           const base = code.slice(0, -8);
           commonFxCodes.value = commonFxCodes.value.filter((codeName) => codeName !== base);
         } else {
-          commonFxCodes.value = [...commonFxCodes.value, code];
+          // Different overlays combine; only duplicate codes and same-slot
+          // Image_BG news plates are single-instance (the 1024px PNGs are
+          // ~71% opaque, so stacking old plates hides the stage).
+          commonFxCodes.value = addCommonFxCode(commonFxCodes.value, code);
           playPrefabAudioTriggers(code);
         }
       }
@@ -2168,7 +2172,7 @@ onUnmounted(() => {
   position: absolute;
   top: 18px;
   right: 18px;
-  z-index: 4;
+  z-index: var(--z-vn-timeline, 4);
   display: flex;
   flex-direction: column;
   align-items: flex-end;
