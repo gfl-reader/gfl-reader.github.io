@@ -11,6 +11,8 @@ export interface SavedSprite {
   effects?: string[];
   /** Original numeric `<Scale>` override for the currently displayed line. */
   scale?: number;
+  /** Original scripted `<Position>` layout offset for the displayed line. */
+  layoutPosition?: [number, number];
 }
 
 export interface SavedBgm {

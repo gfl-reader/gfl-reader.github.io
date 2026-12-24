@@ -33,6 +33,23 @@ export interface ViewerSettings {
   readingFont: string;
   /** Language of the story text. */
   language: StoryLanguage;
+  /** Play native speaker-change panel transition. */
+  animateTextbox: boolean;
+  /** Play native portrait focus/mute tween. */
+  animatePortraits: boolean;
+  /** Draw procedural ambient/common_effect overlays when motion is allowed. */
+  ambientEffects: boolean;
+  /**
+   * Master reduced-motion switch. While on it disables every presentation
+   * animation layer and overrides animateTextbox/animatePortraits/
+   * ambientEffects/animationSpeed. Those finer preferences stay persisted
+   * and take effect again when this master switch is turned off.
+   */
+  reduceMotion: boolean;
+  /** Multiplier for presentation animations; 100% is native timing. */
+  animationSpeed: number;
+  /** Poll standard-mapping gamepads for reader navigation. */
+  enableGamepad: boolean;
 }
 
 export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
@@ -49,6 +66,12 @@ export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   lineSpacing: 1.4,
   readingFont: '',
   language: 'en',
+  animateTextbox: true,
+  animatePortraits: true,
+  ambientEffects: true,
+  reduceMotion: false,
+  animationSpeed: 100,
+  enableGamepad: true,
 });
 
 export const settings = reactive<ViewerSettings>({ ...DEFAULT_SETTINGS });
@@ -84,7 +107,7 @@ function optionalPixel(value: unknown, fallback: number | null, min: number): nu
 export function normalizeSettings(raw: unknown): ViewerSettings {
   const value = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {};
   return {
-    textHeight: optionalPixel(value.textHeight, DEFAULT_SETTINGS.textHeight, 36),
+    textHeight: optionalPixel(value.textHeight, DEFAULT_SETTINGS.textHeight, 24),
     textWidth: optionalPixel(value.textWidth, DEFAULT_SETTINGS.textWidth, 180),
     landscapeLock: typeof value.landscapeLock === 'boolean'
       ? value.landscapeLock : DEFAULT_SETTINGS.landscapeLock,
@@ -96,7 +119,7 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
     textSpeed: finiteNumber(value.textSpeed, DEFAULT_SETTINGS.textSpeed, 50, 500),
     autoDelay: finiteNumber(value.autoDelay, DEFAULT_SETTINGS.autoDelay, 0.2, 4),
     volume: finiteNumber(value.volume, DEFAULT_SETTINGS.volume, 0, 1),
-    textSize: finiteNumber(value.textSize, DEFAULT_SETTINGS.textSize, 80, 180),
+    textSize: finiteNumber(value.textSize, DEFAULT_SETTINGS.textSize, 30, 180),
     lineSpacing: finiteNumber(value.lineSpacing, DEFAULT_SETTINGS.lineSpacing, 1, 2.2),
     readingFont: typeof value.readingFont === 'string'
       ? [...value.readingFont]
@@ -107,6 +130,55 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
         .slice(0, 80)
       : DEFAULT_SETTINGS.readingFont,
     language: value.language === 'zh' ? 'zh' : 'en',
+    animateTextbox: typeof value.animateTextbox === 'boolean'
+      ? value.animateTextbox : DEFAULT_SETTINGS.animateTextbox,
+    animatePortraits: typeof value.animatePortraits === 'boolean'
+      ? value.animatePortraits : DEFAULT_SETTINGS.animatePortraits,
+    ambientEffects: typeof value.ambientEffects === 'boolean'
+      ? value.ambientEffects : DEFAULT_SETTINGS.ambientEffects,
+    reduceMotion: typeof value.reduceMotion === 'boolean'
+      ? value.reduceMotion : DEFAULT_SETTINGS.reduceMotion,
+    animationSpeed: finiteNumber(value.animationSpeed, DEFAULT_SETTINGS.animationSpeed, 25, 300),
+    enableGamepad: typeof value.enableGamepad === 'boolean'
+      ? value.enableGamepad : DEFAULT_SETTINGS.enableGamepad,
+  };
+}
+
+export interface MotionPreferences {
+  reduceMotion: boolean;
+  animationSpeed: number;
+  animateTextbox: boolean;
+  animatePortraits: boolean;
+  ambientEffects: boolean;
+}
+
+/** Motion capabilities after the master reduced-motion switch is applied. */
+export interface EffectiveMotion {
+  /** Master result: false whenever reduceMotion is on or speed is non-positive. */
+  enabled: boolean;
+  /** Effective animation percentage; 0 while master motion is disabled. */
+  animationSpeed: number;
+  /** Effective per-effect capabilities; never true while master motion is off. */
+  textbox: boolean;
+  portraits: boolean;
+  ambient: boolean;
+}
+
+/**
+ * Single source of truth for tied motion controls. reduceMotion is the master
+ * off switch: it overrides every per-effect preference without erasing the
+ * stored values, so turning it off restores the reader's earlier choices.
+ */
+export function resolveMotion(prefs: MotionPreferences): EffectiveMotion {
+  const speed = Number.isFinite(prefs.animationSpeed) && prefs.animationSpeed > 0
+    ? prefs.animationSpeed : 0;
+  const enabled = !prefs.reduceMotion && speed > 0;
+  return {
+    enabled,
+    animationSpeed: enabled ? speed : 0,
+    textbox: enabled && prefs.animateTextbox,
+    portraits: enabled && prefs.animatePortraits,
+    ambient: enabled && prefs.ambientEffects,
   };
 }
 
@@ -118,6 +190,28 @@ export function applyAppearance() {
   const root = document.documentElement;
   root.style.setProperty('--reader-text-scale', String(settings.textSize / 100));
   root.style.setProperty('--reader-line-height', String(settings.lineSpacing));
+  const motion = resolveMotion(settings);
+  const speed = motion.animationSpeed > 0 ? 100 / motion.animationSpeed : 0;
+  root.style.setProperty(
+    '--reader-animation-scale',
+    String(motion.enabled ? speed : 0),
+  );
+  root.style.setProperty(
+    '--reader-portrait-duration',
+    motion.portraits ? `${266.667 * speed}ms` : '0ms',
+  );
+  root.style.setProperty(
+    '--reader-portrait-focus-delay',
+    motion.portraits ? `${233.333 * speed}ms` : '0ms',
+  );
+  root.style.setProperty(
+    '--reader-portrait-move-duration',
+    motion.portraits ? `${233.333 * speed}ms` : '0ms',
+  );
+  root.style.setProperty(
+    '--reader-textbox-duration',
+    motion.textbox ? `${333.333 * speed}ms` : '0ms',
+  );
   root.style.setProperty(
     '--reader-font',
     settings.readingFont

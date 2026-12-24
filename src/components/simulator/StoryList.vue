@@ -16,12 +16,12 @@ import jiebaUrl from '@/../node_modules/jieba-wasm/pkg/web/jieba_rs_wasm_bg.wasm
 import {
   type Chapter, type ChapterType,
 } from '../../types/assets';
-import { chapterGraphId, MAPPED_CHAPTERS } from './edges';
+import { chapterGraphId } from './edges';
 import StoryChart from './StoryChart.vue';
 import CHAPTER_TYPE_LABELS, { type StorySection } from './chapterLabels';
 import { navigation } from '../../story/navigation';
 import { READING_ORDER_SAGAS } from '../../story/readingOrder';
-import { isStoryRead, statsFor } from '../../story/progress';
+import { statsFor } from '../../story/progress';
 import { chapterLabel, readingEntryLabel } from '../../story/display';
 
 import { chapters as chapterPresets } from '../../story/chapterData';
@@ -85,7 +85,7 @@ function generateStoryOptions(chapter: Chapter, type: ChapterType) {
     };
   });
   const ep = chapterGraphId(type, chapter.name);
-  if (MAPPED_CHAPTERS.includes(ep)) {
+  if (navigation.canOpenStorylineConnections(chapter)) {
     stories.unshift(generateLeafOption([`map|${ep}`, 'Stage selection interface'], 0));
   }
   return stories;
@@ -272,43 +272,28 @@ function openMap(ep: string, focusKey = props.value) {
 defineExpose({ openMap });
 
 function selectItem(v: string) {
+  const openStoryStart = (keys: string[]) => {
+    const key = keys.length > 0 ? navigation.storyStartKey(keys[0]) : undefined;
+    if (!key) return;
+    showSearch.value = false;
+    showMap.value = false;
+    emit('update:value', key);
+  };
   if (v.startsWith('reading|')) {
     const index = Number(v.split('|')[1]);
     const entry = navigation.readingOrder[index];
     if (entry) {
-      const chapter = entry.chapters[0];
-      const ep = chapter ? navigation.epForChapter(chapter) : undefined;
-      if (ep) {
-        openMap(ep);
-        return;
-      }
-      const key = navigation.firstKeyOfReadingEntry(entry, isStoryRead);
-      if (key) {
-        selectItem(key);
-      }
+      // Menu chapter selection jumps straight into its first node instead of
+      // stopping at the Storyline Connections map.
+      openStoryStart(entry.keys);
     }
     return;
   }
   if (v.startsWith('reading-saga|')) {
     const saga = READING_ORDER_SAGAS[Number(v.split('|')[1])];
     const entries = navigation.readingOrder.filter((entry) => entry.saga === saga);
-    for (let i = 0; i < entries.length; i += 1) {
-      const chapter = entries[i].chapters[0];
-      const ep = chapter ? navigation.epForChapter(chapter) : undefined;
-      if (ep) {
-        openMap(ep);
-        return;
-      }
-      const key = navigation.firstKeyOfReadingEntry(entries[i], isStoryRead);
-      if (key && !isStoryRead(key)) {
-        selectItem(key);
-        return;
-      }
-    }
-    const first = entries.flatMap((entry) => entry.keys)[0];
-    if (first) {
-      selectItem(first);
-    }
+    const first = entries.find((entry) => entry.keys.length > 0);
+    if (first) openStoryStart(first.keys);
     return;
   }
   if (v.startsWith('map|')) {

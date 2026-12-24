@@ -18,6 +18,12 @@ export interface ReadingOrderEntry {
   chapterNames?: string[];
   /** Restrict the search to one chapter category. */
   chapterType?: ChapterType;
+  /**
+   * Whether this entry belongs to the Sangvis Ferri manga bundle used by
+   * "I read the manga" (default true; set false for side campaigns that the
+   * official manga does not cover).
+   */
+  mangaBundle?: boolean;
 }
 
 type OrderEntry = Omit<ReadingOrderEntry, 'saga'>;
@@ -50,8 +56,8 @@ const BEGINNING: OrderEntry[] = [
   main('Operation Cube', 5.5, '5.5'),
   main('Chapter 6', 6),
   main('Chapter 7', 7),
-  main('Arctic Warfare', 7.5, '7.5'),
-  main('Operation Cube+', 7.75, '7.75'),
+  { ...main('Arctic Warfare', 7.5, '7.5'), mangaBundle: false },
+  { ...main('Operation Cube+', 7.75, '7.75'), mangaBundle: false },
   main('Chapter 8', 8),
   main('Deep Dive', 8.5, '8.5'),
   main('Chapter 9', 9),
@@ -116,6 +122,19 @@ export const READING_ORDER: ReadingOrderEntry[] = [
   ...withSaga(LATER, READING_ORDER_SAGAS[2]),
   ...withSaga(FRANKFURT, READING_ORDER_SAGAS[3]),
 ];
+
+/**
+ * File keys covered by the official Sangvis Ferri manga bundle. Side
+ * campaigns explicitly opted out (Arctic Warfare, Operation Cube+ / Blindfold
+ * Theorem) and Neural Upgrade stories are not part of the manga read action.
+ */
+export function mangaBundleKeys(entries: readonly ResolvedReadingEntry[]): string[] {
+  return entries
+    .filter((entry) => entry.saga === READING_ORDER_SAGAS[0]
+      && entry.chapterType !== 'upgrading'
+      && entry.mangaBundle !== false)
+    .flatMap((entry) => entry.keys);
+}
 
 export function normalizeName(name: string): string {
   return name

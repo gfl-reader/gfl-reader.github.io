@@ -5,9 +5,33 @@ import {
 } from 'vue';
 
 import AnimatedText from './AnimatedText.vue';
+import CgDirtyEffect from './CgDirtyEffect.vue';
 import SpriteImageView from '../media/SpriteImage.vue';
 import type { HistoryLine, SpriteImage } from '../../story/interpreter';
 import { isCgArtwork, resolveCoverGeometry } from '../../story/coverGeometry';
+import { commBoxSlotForIndex } from '../../story/communicationBox';
+import type { BackgroundRectState } from '../../story/backgroundMoves';
+import {
+  controllerShakeCssTransform, ControllerShakeSampler, controllerShakeTiming,
+  type ControllerShakeCommand, type ControllerShakeParams, type ControllerShakeTiming,
+} from '../../story/controllerShake';
+import {
+  findSpeakingSprite, focusOverrideForSprites, isDimmedPortrait, portraitTransitionKey,
+} from '../../story/spritePresentation';
+import {
+  NATIVE_STAGE_HEIGHT, NATIVE_STAGE_WIDTH, nativeSlotX,
+} from '../../story/spriteGeometry';
+import {
+  dialogAnimationDurationMs, dialogAnimationKeyframes,
+} from '../../story/dialogTransition';
+import { sampleEyeOpenAtMs } from '../../story/eyeOpenEffect';
+import { samplePrologueClip } from '../../story/prologueMotion';
+import type { NativeClipName } from '../../story/prologueEffects';
+import {
+  isReminiscenceActive, REMINISCENCE_FILTER_IDS, REMINISCENCE_MATRICES,
+} from '../../story/reminiscenceMask';
+import { settings } from '../../story/settings';
+import { gamepadStatus } from '../../story/gamepadStatus';
 
 // eslint-disable-next-line import/no-unresolved
 import circleSvg from '../../assets/circle.svg?raw';
@@ -23,6 +47,9 @@ const boxLayerSvgUrl = `url("${
 }")`;
 
 const props = defineProps<{
+  storyKey?: string,
+  /** Native `<bg_move>` RectTransform state; null keeps normal cover framing. */
+  backgroundRect?: BackgroundRectState | null,
   backgroundUrl: string,
   backgroundStyle: 'contain' | 'cover' | string,
   zoomBackgrounds?: boolean,
@@ -30,7 +57,11 @@ const props = defineProps<{
   cgVisible?: number,
   classes: string[],
   narratorHtml: string,
+  /** Plain current speaker label, used to focus the matching portrait. */
+  speaker?: string,
   sprites: SpriteImage[],
+  /** Portrait keys still showing the previous line's state behind a native PicDelay. */
+  heldPortraits?: readonly string[],
   options: SelectLine['select'],
   remote: Set<string>,
   textHtml: string,
@@ -43,9 +74,452 @@ const props = defineProps<{
   resizable?: boolean,
 
   history?: HistoryLine[];
+  /** Monotonic revision bumped whenever a new visible story line appears. */
+  lineRevision?: number,
+  /** Play the native DialogueBoxIn / Disappear transitions. */
+  animateTextbox?: boolean,
+  /** True while the cross-node black veil covers a story swap. */
+  nodeTransitionActive?: boolean,
+  /** Native mask/white overlay handles this turn's fade instead of CSS. */
+  suppressCompiledFade?: boolean,
+  /** Percentage multiplier for presentation animations (100 = native). */
+  animationSpeed?: number,
+  /** Disable all presentation motion for reduced-motion preferences. */
+  reduceMotion?: boolean,
+  /** Changes when text size/line spacing/font settings change; triggers refit. */
+  typographyRevision?: string,
+  /** Native Spark emitter state, driven by exact script cues in StoryTeller. */
+  cgScratch?: boolean,
+  cgFrame?: boolean,
+  cgPan?: boolean,
+  cgPanKey?: number,
+  cgSpark?: boolean,
+  cgSparkDelay?: number,
+  cgSparkKey?: number,
+  fxClips?: { name: string; speed: number; revision: number; delaySeconds?: number }[],
+  eyeOpenRevision?: number,
+  /** Native AVGBackgroundController.ControlledShake cues for the current line. */
+  controllerShake?: ControllerShakeCommand | null,
 }>();
+
 const textBox = ref<HTMLDivElement>();
+const narratorName = ref<HTMLDivElement>();
+const dialogCorner = ref<HTMLDivElement>();
+const dialogBg = ref<HTMLDivElement>();
+const dialogFrame = ref({ width: 0, height: 0, unit: 0 });
+let dialogFrameObserver: ResizeObserver | undefined;
 const textAnimating = ref(false);
+const textFit = ref(1);
+/** Shrink long speaker/narrator names to stay inside the raised name tab. */
+function fitNarratorName() {
+  const element = narratorName.value;
+  if (!element || props.history) {
+    return;
+  }
+  element.style.setProperty('--narrator-fit', '1');
+  const span = element.querySelector('span') as HTMLElement | null;
+  const natural = span?.getBoundingClientRect().width ?? element.scrollWidth;
+  const vmin = Math.min(window.innerWidth, window.innerHeight) / 100;
+  // Raised tab ends at the 45.08vmin bevel; text starts 4.3vmin in.
+  // Leave comfortable clearance before the bevel/yellow accent.
+  const available = Math.max(1, (45.08 - 4.3 - 2.8) * vmin);
+  const fit = Math.min(1, Math.max(0.34, (available / Math.max(1, natural)) * 0.97));
+  element.style.setProperty('--narrator-fit', String(fit));
+}
+const fxBackgroundStyle = ref<Record<string, string>>({});
+const fxMaskOpacity = ref(0);
+interface PointPanel {
+  left: string;
+  width: string;
+  top: string;
+  height: string;
+  transform?: string;
+  backgroundImage: string;
+  backgroundSize: string;
+  backgroundPosition: string;
+  backgroundRepeat: string;
+}
+const fxBlackPoint = ref<PointPanel[] | null>(null);
+const eyeOverlay = ref<{ url: string; opacity: number } | null>(null);
+/** True from eye-open activation until the held dialogue turn is committed. */
+const eyeRevealPending = ref(false);
+const retainedSpeakerId = ref<string | null>(null);
+const focusOverride = computed(() => focusOverrideForSprites(props.sprites));
+const reminiscenceActive = computed(() => isReminiscenceActive(props.classes));
+const heldPortraitKeys = computed(() => new Set(props.heldPortraits ?? []));
+/**
+ * Last rendered dim/focus state per portrait key. Native PicDelay holds an
+ * existing controller's old sprite and old Image.color tint until UpdatePic
+ * runs, then applies the new focus state in the same commit. New or committed
+ * portraits always recompute, so the map cannot leave a portrait dimmed.
+ */
+const previousPortraitDim = new Map<string, boolean>();
+function isPortraitDimmed(sprite: SpriteImage, index: number): boolean {
+  const key = portraitTransitionKey(sprite, index);
+  if (heldPortraitKeys.value.has(key)) {
+    const held = previousPortraitDim.get(key);
+    if (held !== undefined) {
+      return held;
+    }
+  }
+  let dimmed: boolean;
+  if (focusOverride.value === 'dim') {
+    dimmed = true;
+  } else if (focusOverride.value === 'bright') {
+    dimmed = false;
+  } else {
+    dimmed = isDimmedPortrait(sprite, props.sprites, props.speaker ?? '', retainedSpeakerId.value);
+  }
+  previousPortraitDim.set(key, dimmed);
+  return dimmed;
+}
+let fxRaf: number | undefined;
+let fxDelayTimer: ReturnType<typeof setTimeout> | undefined;
+let eyeOpenRaf: number | undefined;
+let clipQueue: { name: string; speed: number; delaySeconds?: number }[] = [];
+
+function resetFxVisuals() {
+  fxBackgroundStyle.value = {};
+  fxMaskOpacity.value = 0;
+  fxBlackPoint.value = null;
+}
+
+// Native AVGBackgroundController.ControlledShake (AVGEffectType 40): DOTween
+// DOShakePosition on the backGroundController RectTransform. The background
+// layer is the only thing that moves; the offset is expressed in logical
+// 2048x1152 stage units and composed with any bg_move/flash layer style.
+const controllerShakeOffset = ref({ x: 0, y: 0 });
+let controllerShakeTimers: ReturnType<typeof setTimeout>[] = [];
+let controllerShakeRaf: number | undefined;
+let controllerShakeGeneration = 0;
+let lastControllerShakeRevision = 0;
+
+function paintControllerShakeOffset(x: number, y: number) {
+  const current = controllerShakeOffset.value;
+  if (current.x === x && current.y === y) return;
+  controllerShakeOffset.value = { x, y };
+}
+
+function cancelControllerShake() {
+  controllerShakeGeneration += 1;
+  controllerShakeTimers.forEach((timer) => clearTimeout(timer));
+  controllerShakeTimers = [];
+  if (controllerShakeRaf !== undefined) {
+    cancelAnimationFrame(controllerShakeRaf);
+    controllerShakeRaf = undefined;
+  }
+  paintControllerShakeOffset(0, 0);
+}
+
+function startControllerShakeMotion(
+  cue: ControllerShakeParams,
+  timing: ControllerShakeTiming,
+  generation: number,
+) {
+  if (generation !== controllerShakeGeneration) return;
+  const sampler = new ControllerShakeSampler(cue);
+  if (!sampler.active) return;
+  const started = performance.now();
+  const step = (now: number) => {
+    if (generation !== controllerShakeGeneration) return;
+    const wallElapsedMs = Math.max(0, now - started);
+    const nativeElapsedSeconds = (wallElapsedMs / timing.animationMs)
+      * sampler.nativeDurationSeconds;
+    const sample = sampler.sampleAt(nativeElapsedSeconds);
+    paintControllerShakeOffset(sample.x, sample.y);
+    if (sample.done) {
+      controllerShakeRaf = undefined;
+      paintControllerShakeOffset(0, 0);
+      return;
+    }
+    controllerShakeRaf = requestAnimationFrame(step);
+  };
+  controllerShakeRaf = requestAnimationFrame(step);
+}
+
+/**
+ * Schedule the native sequence: each cue's InvokeEffect fires after its
+ * AVGEffect.delayTime (cumulative across same-line queue entries), kills the
+ * previous tween, then DOTween SetDelay(delay) runs before the first sample.
+ */
+function startControllerShakeCommand(command: ControllerShakeCommand) {
+  cancelControllerShake();
+  if (command.cues.length === 0) return;
+  const generation = controllerShakeGeneration;
+  const options = {
+    reduceMotion: props.reduceMotion === true,
+    animationSpeed: props.animationSpeed ?? 100,
+  };
+  let invocationAtMs = 0;
+  command.cues.forEach((cue) => {
+    const timing = controllerShakeTiming(cue, options);
+    if (!timing) return;
+    invocationAtMs += timing.invocationDelayMs;
+    const invokeTimer = setTimeout(() => {
+      if (generation !== controllerShakeGeneration) return;
+      // DOTween.Kill(transform.name) replaces the previous controlled shake.
+      if (controllerShakeRaf !== undefined) {
+        cancelAnimationFrame(controllerShakeRaf);
+        controllerShakeRaf = undefined;
+      }
+      paintControllerShakeOffset(0, 0);
+      const delayTimer = setTimeout(() => {
+        startControllerShakeMotion(cue, timing, generation);
+      }, timing.setDelayMs);
+      controllerShakeTimers.push(delayTimer);
+    }, invocationAtMs);
+    controllerShakeTimers.push(invokeTimer);
+  });
+}
+
+watch(() => props.controllerShake, (command) => {
+  if (!command) {
+    cancelControllerShake();
+    return;
+  }
+  if (command.revision <= lastControllerShakeRevision) return;
+  lastControllerShakeRevision = command.revision;
+  startControllerShakeCommand(command);
+});
+watch(() => [props.reduceMotion, props.animationSpeed], () => {
+  // Active timelines used the previous timing; stop cleanly at rest.
+  cancelControllerShake();
+});
+
+// Narration and empty-name lines have no speaking portrait. Preserve the last
+// resolved character highlight instead of un-dimming every visible portrait.
+watch(
+  () => [props.speaker ?? '', props.sprites.map((sprite) => sprite.id).join('|')],
+  () => {
+    const active = findSpeakingSprite(props.sprites, props.speaker ?? '');
+    if (active?.id) {
+      retainedSpeakerId.value = active.id;
+    } else if (retainedSpeakerId.value
+      && !props.sprites.some((sprite) => sprite.id === retainedSpeakerId.value)) {
+      retainedSpeakerId.value = null;
+    }
+  },
+  { immediate: true },
+);
+
+function blackPointPanels(x: number) {
+  // Uniform cover scale preserves the native aspect ratio on every viewport
+  // (zooming into the effect when needed instead of stretching its height).
+  const unit = Math.max(
+    window.innerWidth / NATIVE_STAGE_WIDTH,
+    window.innerHeight / NATIVE_STAGE_HEIGHT,
+  );
+  const centerX = window.innerWidth / 2 + x * unit;
+  const centerY = window.innerHeight / 2;
+  // Native prefab RectTransforms: anchors stretch vertically in the 100-unit
+  // parent, so sizeDelta height 1052 yields a 1152-unit full-stage panel.
+  // Both children have localScale.x = 4 (displayed widths 3380 / 2160), and
+  // BlackPoint(2) has localRotation z=-1 (180°) to reverse the halftone.
+  // A single panel is therefore wider than the whole 2048-unit stage and
+  // performs a full-screen wipe.
+  const height = NATIVE_STAGE_HEIGHT * unit;
+  return [
+    { offset: 821, width: 845, rotate: 0 },
+    { offset: 3546, width: 540, rotate: 180 },
+  ].map(({ offset, width, rotate }) => {
+    const displayWidth = width * 4 * unit;
+    // Native Image is Sliced: Sprite 11551 has a 418px left border. The
+    // textured portion is drawn uniformly at 4x (447x288 source -> 1788x1152
+    // stage units); the almost-solid-black right slice plus rect remainder is
+    // an opaque black tail. Nothing in the artwork is non-uniformly stretched.
+    const patternWidth = (447 / 288) * height;
+    const tailWidth = displayWidth - patternWidth;
+    // Overlap the opaque tail a few pixels under the already-solid-black
+    // right edge of the atlas. This prevents a subpixel antialias seam (a
+    // thin vertical line showing the scene behind) between the two layers.
+    const opaqueTailWidth = tailWidth + 8;
+    return {
+      left: `${(centerX + offset * unit - displayWidth / 2).toFixed(2)}px`,
+      width: `${displayWidth.toFixed(2)}px`,
+      top: `${(centerY - height / 2).toFixed(2)}px`,
+      height: `${height.toFixed(2)}px`,
+      transform: rotate === 0 ? undefined : `rotate(${rotate}deg)`,
+      // Native children of BlackPointController both use Sprite 11551
+      // `Transition0.25` (Texture2D 2358, RGBA black with halftone alpha), not a
+      // solid fill; the material is `shanshuo 1`.
+      backgroundImage: "url('/cg-fx/Transition0.25.png'), linear-gradient(#000, #000)",
+      backgroundSize: `${patternWidth.toFixed(2)}px 100%, ${opaqueTailWidth.toFixed(2)}px 100%`,
+      backgroundPosition: 'left top, right top',
+      backgroundRepeat: 'no-repeat, no-repeat',
+    };
+  });
+}
+
+function clipTransform(sx: number, sy: number, deg: number, tx: number, ty: number): string {
+  const unit = Math.max(1, window.innerWidth) / NATIVE_STAGE_WIDTH;
+  return `translate(${tx * unit}px, ${-ty * unit}px) `
+    + `rotate(${deg}deg) scale(${sx}, ${sy})`;
+}
+
+function startNextFxClip() {
+  if (fxDelayTimer !== undefined) {
+    clearTimeout(fxDelayTimer);
+    fxDelayTimer = undefined;
+  }
+  if (fxRaf !== undefined) {
+    cancelAnimationFrame(fxRaf);
+    fxRaf = undefined;
+  }
+  const request = clipQueue.shift();
+  if (!request) {
+    return;
+  }
+  resetFxVisuals();
+  const speed = props.reduceMotion ? 0 : (props.animationSpeed ?? 100);
+  if (speed <= 0) {
+    startNextFxClip();
+    return;
+  }
+  const begin = () => {
+    fxDelayTimer = undefined;
+    const started = performance.now();
+    const step = (now: number) => {
+      const clip = request.name as NativeClipName;
+      const frame = samplePrologueClip(clip, now - started, request.speed, speed);
+      const {
+        scaleX, scaleY, rotationDeg, positionX, positionY,
+      } = frame;
+      fxBackgroundStyle.value = {
+        transform: clipTransform(scaleX, scaleY, rotationDeg, positionX, positionY),
+        filter: `brightness(${frame.backgroundShade})`,
+      };
+      fxMaskOpacity.value = Math.min(1, Math.max(0, frame.blackMaskAlpha));
+      fxBlackPoint.value = frame.blackPointX === null ? null : blackPointPanels(frame.blackPointX);
+      if (frame.done) {
+        fxRaf = undefined;
+        if (clipQueue.length > 0) {
+          startNextFxClip();
+        }
+        return;
+      }
+      fxRaf = requestAnimationFrame(step);
+    };
+    fxRaf = requestAnimationFrame(step);
+  };
+  const delayMs = Math.max(0, request.delaySeconds ?? 0) * 1000;
+  if (delayMs > 0) {
+    fxDelayTimer = setTimeout(begin, delayMs);
+  } else {
+    begin();
+  }
+}
+
+let lastPlayedFxRevision = 0;
+watch(() => props.fxClips, (clips) => {
+  if (fxDelayTimer !== undefined) {
+    clearTimeout(fxDelayTimer);
+    fxDelayTimer = undefined;
+  }
+  if (fxRaf !== undefined) {
+    cancelAnimationFrame(fxRaf);
+    fxRaf = undefined;
+  }
+  if (!clips?.length) {
+    clipQueue = [];
+    resetFxVisuals();
+    return;
+  }
+  // StoryTeller keeps an append-only cue log; play only newly added clips.
+  const fresh = clips.filter(({ revision }) => revision > lastPlayedFxRevision);
+  if (fresh.length === 0) {
+    return;
+  }
+  lastPlayedFxRevision = fresh[fresh.length - 1].revision;
+  clipQueue = fresh.map(({ name, speed, delaySeconds }) => ({ name, speed, delaySeconds }));
+  resetFxVisuals();
+  startNextFxClip();
+});
+
+watch(() => props.eyeOpenRevision, (revision) => {
+  if (eyeOpenRaf !== undefined) {
+    cancelAnimationFrame(eyeOpenRaf);
+    eyeOpenRaf = undefined;
+  }
+  eyeOverlay.value = null;
+  if (!revision) {
+    eyeRevealPending.value = false;
+    return;
+  }
+  eyeRevealPending.value = true;
+  const started = performance.now();
+  const step = (now: number) => {
+    const sampled = sampleEyeOpenAtMs(now - started, {
+      animationSpeed: props.animationSpeed ?? 100,
+      reduceMotion: props.reduceMotion,
+    });
+    const { state } = sampled;
+    eyeOverlay.value = state.overlayVisible && state.opacity > 0 && state.spriteUrl
+      ? { url: state.spriteUrl, opacity: state.opacity }
+      : null;
+    fxBackgroundStyle.value = {
+      transform: clipTransform(
+        state.backgroundScale[0],
+        state.backgroundScale[1],
+        0,
+        state.backgroundAnchoredPosition[0],
+        state.backgroundAnchoredPosition[1],
+      ),
+      filter: `brightness(${state.backgroundColor[0]})`,
+    };
+    if (sampled.done) {
+      eyeOpenRaf = undefined;
+      eyeOverlay.value = null;
+      fxBackgroundStyle.value = {};
+      return;
+    }
+    eyeOpenRaf = requestAnimationFrame(step);
+  };
+  eyeOpenRaf = requestAnimationFrame(step);
+});
+
+/** Native beveled outline drawn as one mitered stroke, inset by half its
+ * width so neither clip-path nor overlapping segments can fade/thin it. */
+const dialogOutlinePoints = computed(() => {
+  const { width, height, unit } = dialogFrame.value;
+  if (width <= 0 || height <= 0 || unit <= 0) {
+    return '';
+  }
+  const edge = unit * 0.211;
+  const half = edge / 2;
+  const bevelK = Math.SQRT2 - 1;
+  const bevelStart = unit * 41.42;
+  const bevelEnd = unit * 45.08;
+  const bevelY = unit * 3.657;
+  const points: [number, number][] = [
+    [half, half],
+    [bevelStart - bevelK * half, half],
+    [bevelEnd - bevelK * half, bevelY + half],
+    [width - half, bevelY + half],
+    [width - half, height - half],
+    [half, height - half],
+  ];
+  return points.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
+});
+
+function measureDialogFrame() {
+  const element = dialogBg.value;
+  if (!element) {
+    return;
+  }
+  const style = getComputedStyle(element);
+  const width = Number.parseFloat(style.width);
+  const height = Number.parseFloat(style.height);
+  const unit = Math.min(window.innerWidth, window.innerHeight) / 100;
+  if (!Number.isFinite(width) || !Number.isFinite(height) || unit <= 0) {
+    return;
+  }
+  const previous = dialogFrame.value;
+  if (Math.abs(previous.width - width) > 0.01
+    || Math.abs(previous.height - height) > 0.01
+    || Math.abs(previous.unit - unit) > 0.001) {
+    dialogFrame.value = { width, height, unit };
+  }
+}
 const animatedText = ref<InstanceType<typeof AnimatedText>>();
 const backgroundImage = ref<HTMLImageElement | null>(null);
 const backgroundBox = ref({ width: 0, height: 0 });
@@ -89,14 +563,24 @@ function observeBackground() {
  * fills the current viewport aspect ratio.
  */
 const backgroundImageStyle = computed(() => {
+  if (props.backgroundRect) {
+    return {
+      objectFit: 'fill' as const,
+      objectPosition: '50% 50%',
+      transform: 'none',
+      transformOrigin: '50% 50%',
+    };
+  }
   const { backgroundStyle } = props;
   if (backgroundStyle === '' || backgroundStyle === 'cover') {
     const isCg = isCgArtwork(props.backgroundUrl);
     const zoomEnabled = isCg ? props.zoomCgs !== false : props.zoomBackgrounds !== false;
     if (!zoomEnabled) {
-      // Disabled still fills the viewport like the original reader; only the
-      // extra auto-zoom/crop pass is skipped.
-      return { objectFit: 'cover' as const };
+      // Turning CG auto-zoom off leaves the whole illustration visible
+      // (as-is fit-in). Scenery backgrounds keep filling the stage.
+      return isCg
+        ? { objectFit: 'contain' as const }
+        : { objectFit: 'cover' as const };
     }
     const minimumVisible = props.cgVisible ?? 80;
     const { width: boxWidth, height: boxHeight } = backgroundBox.value;
@@ -124,23 +608,419 @@ const backgroundImageStyle = computed(() => {
   }
   return backgroundStyle;
 });
+const viewportSize = ref({ width: window.innerWidth, height: window.innerHeight });
+function countViewportResize() {
+  viewportSize.value = { width: window.innerWidth, height: window.innerHeight };
+}
+/** Native stage-space RectTransform mapped into CSS pixels for bg_move. */
+const backgroundLayerStyle = computed(() => {
+  const rect = props.backgroundRect;
+  if (!rect) {
+    return undefined;
+  }
+  const { width: viewportWidth, height: viewportHeight } = viewportSize.value;
+  const unit = Math.min(viewportWidth / NATIVE_STAGE_WIDTH, viewportHeight / NATIVE_STAGE_HEIGHT);
+  const stageLeft = (viewportWidth - NATIVE_STAGE_WIDTH * unit) / 2;
+  const stageTop = (viewportHeight - NATIVE_STAGE_HEIGHT * unit) / 2;
+  return {
+    left: `${stageLeft + rect.left * unit}px`,
+    top: `${stageTop + rect.top * unit}px`,
+    width: `${rect.width * unit}px`,
+    height: `${rect.height * unit}px`,
+  };
+});
+
+/** Background controller layer style: bg_move rect + native clip/eye style + shake. */
+const backgroundControllerLayerStyle = computed(() => {
+  const style: Record<string, string | undefined> = {
+    ...(backgroundLayerStyle.value ?? {}),
+    ...fxBackgroundStyle.value,
+  };
+  const { width, height } = viewportSize.value;
+  const shake = controllerShakeCssTransform(controllerShakeOffset.value, width, height);
+  if (shake) {
+    style.transform = style.transform ? `${shake} ${style.transform}` : shake;
+  }
+  return style;
+});
 
 /** Renders text immediately, without the pop-char animation (used on resume). */
 function showTextInstant(html: string) {
   animatedText.value?.showInstant(html);
 }
-defineExpose({ showTextInstant });
 
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{
   (event: 'click'): void,
+  (event: 'close-history'): void,
   (event: 'choose', option: number): void,
   (event: 'animation-finished'): void,
+  (event: 'unhide'): void,
   (event: 'update:textHeight', value: number): void,
   (event: 'reset:textHeight'): void,
   (event: 'update:textWidth', value: number): void,
   (event: 'reset:textWidth'): void,
 }>();
+
+interface RunningDialogTransition {
+  direction: 'in' | 'out';
+  animations: Animation[];
+  onDone?: () => void;
+}
+
+let runningDialog: RunningDialogTransition | undefined;
+let historyHeightAnimation: Animation | undefined;
+/** Mount only the newest chunk initially; older rows load automatically at the top edge. */
+const HISTORY_LOAD_CHUNK = 80;
+const historyLoadedCount = ref(HISTORY_LOAD_CHUNK);
+let historyLoadingEarlier = false;
+const historyTotal = computed(() => props.history?.length ?? 0);
+const historyWindowStart = computed(() => {
+  const start = historyTotal.value - historyLoadedCount.value;
+  return Math.max(0, start);
+});
+const visibleHistory = computed(() => {
+  const rows = props.history ?? [];
+  const start = historyWindowStart.value;
+  return rows.slice(start).map((line, offset) => ({
+    line,
+    index: start + offset,
+  }));
+});
+async function loadEarlierHistory() {
+  if (historyLoadingEarlier || historyWindowStart.value <= 0 || !props.history) return;
+  const box = textBox.value;
+  if (!box) return;
+  historyLoadingEarlier = true;
+  const previousHeight = box.scrollHeight;
+  const previousTop = box.scrollTop;
+  const loaded = historyLoadedCount.value + HISTORY_LOAD_CHUNK;
+  historyLoadedCount.value = Math.min(historyTotal.value, loaded);
+  await nextTick();
+  const nextBox = textBox.value;
+  if (nextBox) {
+    // Preserve the visible row while earlier content is prepended.
+    nextBox.scrollTop = previousTop + (nextBox.scrollHeight - previousHeight);
+  }
+  historyLoadingEarlier = false;
+}
+function handleHistoryScroll(event: Event) {
+  const box = event.currentTarget as HTMLElement | null;
+  if (!box || !props.history) return;
+  if (box.scrollTop <= 4) loadEarlierHistory();
+}
+let heldDialogAnimations: Animation[] = [];
+let dialogTimer: ReturnType<typeof setTimeout> | undefined;
+let suppressNextDialogReveal = false;
+const nodeRevealPending = ref(false);
+let nodeRevealTimer: ReturnType<typeof setTimeout> | undefined;
+
+function clearNodeRevealTimer() {
+  if (nodeRevealTimer !== undefined) {
+    clearTimeout(nodeRevealTimer);
+    nodeRevealTimer = undefined;
+  }
+}
+
+function cancelAnimations(animations: Animation[]) {
+  animations.forEach((animation) => {
+    try {
+      animation.cancel();
+    } catch {
+      // The animation may already have been removed by the browser.
+    }
+  });
+}
+
+function stopDialogTimer() {
+  if (dialogTimer !== undefined) {
+    clearTimeout(dialogTimer);
+    dialogTimer = undefined;
+  }
+}
+
+function cancelRunningDialog() {
+  stopDialogTimer();
+  const state = runningDialog;
+  runningDialog = undefined;
+  if (state) {
+    cancelAnimations(state.animations);
+  }
+}
+
+function clearHeldDialogAnimations() {
+  const held = heldDialogAnimations;
+  heldDialogAnimations = [];
+  cancelAnimations(held);
+}
+
+function dialogMotionEnabled(): boolean {
+  return props.animateTextbox !== false
+    && props.reduceMotion !== true
+    && (props.animationSpeed ?? 100) > 0
+    && !props.history;
+}
+
+function animateDialogWord(
+  targets: (HTMLElement | undefined)[],
+  word: Keyframe[],
+  duration: number,
+) {
+  return targets.flatMap((target) => (
+    target
+      ? [target.animate(word, { duration, easing: 'linear', fill: 'forwards' })]
+      : []
+  ));
+}
+
+/** Native DialogueBoxIn (clip 2822): background grows/fades, Word fades later. */
+function playDialogReveal() {
+  clearNodeRevealTimer();
+  cancelRunningDialog();
+  clearHeldDialogAnimations();
+  if (props.nodeTransitionActive) {
+    // The incoming node is already committed behind an opaque veil. Hold its
+    // box in the pre-reveal state and play the normal DialogueBoxIn animation
+    // only after the veil has completely faded out.
+    nodeRevealPending.value = true;
+    suppressNextDialogReveal = false;
+    return;
+  }
+  nodeRevealPending.value = false;
+  if (suppressNextDialogReveal) {
+    suppressNextDialogReveal = false;
+    return;
+  }
+  if (!dialogMotionEnabled()) {
+    return;
+  }
+  const background = dialogBg.value;
+  if (!background) {
+    return;
+  }
+  const duration = dialogAnimationDurationMs(props.animationSpeed ?? 100);
+  if (!(duration > 0)) {
+    return;
+  }
+  const keyframes = dialogAnimationKeyframes('in');
+  const animations = [
+    background.animate(keyframes.box, { duration, easing: 'linear', fill: 'forwards' }),
+    ...animateDialogWord(
+      [narratorName.value, textBox.value, dialogCorner.value],
+      keyframes.word,
+      duration,
+    ),
+  ];
+  runningDialog = { direction: 'in', animations };
+  dialogTimer = setTimeout(() => {
+    dialogTimer = undefined;
+    if (runningDialog?.animations === animations) {
+      cancelRunningDialog();
+    }
+  }, duration);
+}
+
+/**
+ * Native DialogueBoxDisappear (clip 2821). Returns false when no transition
+ * was started (a hide is already in progress); motion-disabled callers get
+ * their completion synchronous.
+ */
+function playDialogHide(onDone: () => void): boolean {
+  if (runningDialog?.direction === 'out') {
+    return false;
+  }
+  if (!dialogMotionEnabled() || !dialogBg.value) {
+    cancelRunningDialog();
+    clearHeldDialogAnimations();
+    onDone();
+    return true;
+  }
+  cancelRunningDialog();
+  clearHeldDialogAnimations();
+  const duration = dialogAnimationDurationMs(props.animationSpeed ?? 100);
+  if (!(duration > 0)) {
+    onDone();
+    return true;
+  }
+  const background = dialogBg.value;
+  const keyframes = dialogAnimationKeyframes('out');
+  const animations = [
+    background.animate(keyframes.box, { duration, easing: 'linear', fill: 'forwards' }),
+    ...animateDialogWord(
+      [narratorName.value, textBox.value, dialogCorner.value],
+      keyframes.word,
+      duration,
+    ),
+  ];
+  runningDialog = { direction: 'out', animations, onDone };
+  dialogTimer = setTimeout(() => {
+    dialogTimer = undefined;
+    if (runningDialog?.animations !== animations) {
+      return;
+    }
+    const state = runningDialog;
+    runningDialog = undefined;
+    // Keep the collapsed pose filled until the next line's reveal starts (or
+    // the end panel stays on top of the dismissed box).
+    heldDialogAnimations = state.animations;
+    state.onDone?.();
+  }, duration);
+  return true;
+}
+
+/** Same-speaker continuation: replace the words without collapsing the box. */
+function keepDialogOpenForNextLine() {
+  suppressNextDialogReveal = true;
+}
+
+/**
+ * Space/click/auto advance skips a slow transition. Completing a hide runs
+ * its pending line advance immediately; a reveal snaps to rest and lets the
+ * same input continue to the next advance.
+ */
+function skipDialogTransition(): boolean {
+  const state = runningDialog;
+  if (!state) {
+    return false;
+  }
+  stopDialogTimer();
+  runningDialog = undefined;
+  if (state.direction === 'in') {
+    cancelAnimations(state.animations);
+    return false;
+  }
+  // Skipping an outgoing transition must complete it at the native hidden
+  // pose (alpha 0, collapsed), not cancel it back to the rest pose. Keep the
+  // finished animations held so no textbox is visible while RunFast/CGDelay
+  // or another box-less staging sequence runs; the next reveal cancels them.
+  state.animations.forEach((animation) => {
+    try {
+      animation.finish();
+    } catch {
+      cancelAnimations([animation]);
+    }
+  });
+  heldDialogAnimations = state.animations;
+  state.onDone?.();
+  return true;
+}
+
+watch(() => props.lineRevision, (revision, previous) => {
+  if (revision !== undefined && revision !== previous) {
+    eyeRevealPending.value = false;
+    playDialogReveal();
+  }
+}, { immediate: true });
+watch(() => props.nodeTransitionActive, (active, previous) => {
+  clearNodeRevealTimer();
+  if (active || !previous || !nodeRevealPending.value) {
+    return;
+  }
+  // Hold the pre-reveal state until the 280ms veil fade has fully finished,
+  // then play the ordinary DialogueBoxIn animation on the stable new scene.
+  const speed = props.animationSpeed ?? 100;
+  const fadeMs = props.reduceMotion || speed <= 0
+    ? 0 : 280 * (100 / Math.max(1, speed));
+  nodeRevealTimer = setTimeout(() => {
+    nodeRevealTimer = undefined;
+    if (props.nodeTransitionActive || !nodeRevealPending.value) {
+      return;
+    }
+    nodeRevealPending.value = false;
+    playDialogReveal();
+  }, fadeMs);
+});
+watch(() => [props.animateTextbox, props.animationSpeed, props.reduceMotion], () => {
+  if (!props.animateTextbox || props.reduceMotion || (props.animationSpeed ?? 100) <= 0) {
+    cancelRunningDialog();
+    clearHeldDialogAnimations();
+  }
+});
+watch(() => [props.history, props.hideText], ([history, hideText]) => {
+  if (history || hideText) {
+    cancelRunningDialog();
+    clearHeldDialogAnimations();
+  }
+});
+
+/** Player-requested skip: finish native camera/mask/eye motion immediately. */
+function skipPresentationAnimation() {
+  let skipped = false;
+  if (fxDelayTimer !== undefined) {
+    clearTimeout(fxDelayTimer);
+    fxDelayTimer = undefined;
+    clipQueue = [];
+    resetFxVisuals();
+    skipped = true;
+  }
+  if (fxRaf !== undefined || clipQueue.length > 0
+    || Object.keys(fxBackgroundStyle.value).length > 0 || fxMaskOpacity.value > 0) {
+    if (fxRaf !== undefined) {
+      cancelAnimationFrame(fxRaf);
+      fxRaf = undefined;
+    }
+    clipQueue = [];
+    resetFxVisuals();
+    skipped = true;
+  }
+  if (eyeOpenRaf !== undefined) {
+    cancelAnimationFrame(eyeOpenRaf);
+    eyeOpenRaf = undefined;
+    eyeOverlay.value = null;
+    eyeRevealPending.value = false;
+    fxBackgroundStyle.value = {};
+    skipped = true;
+  }
+  if (controllerShakeTimers.length > 0 || controllerShakeRaf !== undefined
+    || controllerShakeOffset.value.x !== 0 || controllerShakeOffset.value.y !== 0) {
+    cancelControllerShake();
+    skipped = true;
+  }
+  return skipped;
+}
+
+/**
+ * Master reduced motion: interrupt in-flight prologue camera/mask/eye motion
+ * immediately instead of letting a running clip finish. Completed static final
+ * poses are left alone; toggling reduced motion off resumes future clips.
+ */
+function stopActivePrologueMotion() {
+  if (fxDelayTimer !== undefined) {
+    clearTimeout(fxDelayTimer);
+    fxDelayTimer = undefined;
+    clipQueue = [];
+    resetFxVisuals();
+  } else if (fxRaf !== undefined || clipQueue.length > 0) {
+    if (fxRaf !== undefined) {
+      cancelAnimationFrame(fxRaf);
+      fxRaf = undefined;
+    }
+    clipQueue = [];
+    resetFxVisuals();
+  }
+  if (eyeOpenRaf !== undefined) {
+    cancelAnimationFrame(eyeOpenRaf);
+    eyeOpenRaf = undefined;
+    eyeOverlay.value = null;
+    eyeRevealPending.value = false;
+    fxBackgroundStyle.value = {};
+  }
+}
+
+watch(() => props.reduceMotion, (reduced) => {
+  if (reduced) {
+    stopActivePrologueMotion();
+  }
+});
+
+defineExpose({
+  showTextInstant,
+  playDialogHide,
+  keepDialogOpenForNextLine,
+  skipDialogTransition,
+  skipPresentationAnimation,
+  cancelControllerShake,
+});
 watch(() => textAnimating.value, (animating) => {
   if (!animating) {
     emit('animation-finished');
@@ -148,13 +1028,11 @@ watch(() => textAnimating.value, (animating) => {
 });
 let clickX = 0;
 let clickY = 0;
+let suppressAdvanceClick = false;
 function setDownPosition(event: MouseEvent) {
   clickX = event.clientX;
   clickY = event.clientY;
   const target = event.target as HTMLElement;
-  if (target.closest?.('.text')) {
-    return;
-  }
   const { nodeName: tag } = target;
   if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'TEXTAREA'
     || tag === 'A' || tag === 'SELECT') {
@@ -164,20 +1042,38 @@ function setDownPosition(event: MouseEvent) {
   event.preventDefault();
 }
 function preventSelectionOutsideText(event: Event) {
-  const { target } = event;
-  if (target instanceof Element && target.closest('.text')) {
-    return;
-  }
   event.preventDefault();
 }
+function unhideUiIfHidden(): boolean {
+  if (props.hideText && !props.history) {
+    emit('unhide');
+    return true;
+  }
+  return false;
+}
 function next() {
+  if (unhideUiIfHidden()) {
+    return;
+  }
   if (animatedText.value?.skip()) {
+    return;
+  }
+  if (skipDialogTransition()) {
     return;
   }
   emit('click');
 }
 function emitClick(event: MouseEvent) {
+  if (props.history) {
+    // The root handler closes the history view when the click is outside the
+    // expanded log textbox; never let that click also advance the story.
+    return;
+  }
   if ((event.target as HTMLElement).nodeName === 'BUTTON') {
+    return;
+  }
+  if (suppressAdvanceClick) {
+    suppressAdvanceClick = false;
     return;
   }
   const dx = clickX - event.clientX;
@@ -191,110 +1087,227 @@ function emitClick(event: MouseEvent) {
 const backgroundSpace = ref<HTMLDivElement>();
 function computeCenter(i: number) {
   const div = backgroundSpace.value!;
-  const unit = div.clientWidth / (props.sprites.length + 1);
-  return (i + 1) * unit;
+  const stage = Math.min(
+    div.clientWidth / NATIVE_STAGE_WIDTH,
+    div.clientHeight / NATIVE_STAGE_HEIGHT,
+  );
+  const rawX = props.sprites[i].layoutPosition?.[0] ?? 0;
+  return div.clientWidth / 2 + (nativeSlotX(i, props.sprites.length) + rawX) * stage;
 }
 
 const resizing = ref(false);
-let resizeStartY = 0;
-let resizeStartX = 0;
-let resizeStartHeight = 0;
 function fakeLandscape() {
   return document.documentElement.classList.contains('force-landscape')
     && window.matchMedia('(orientation: portrait)').matches;
 }
-function startResize(event: PointerEvent) {
-  if (!props.resizable || !textBox.value) {
+let boxStartX = 0;
+let boxStartY = 0;
+let boxStartHeight = 0;
+let boxStartWidth = 0;
+let boxWidthResizing = false;
+let boxResizing = false;
+let boxResizeMoved = false;
+
+/** Hold the speaking character's name and drag to resize the textbox. */
+function startBoxResize(event: PointerEvent) {
+  const dialog = textBox.value?.closest('.dialog') as HTMLElement | null;
+  if (!props.resizable || props.history || !dialog || !textBox.value) {
     return;
   }
-  resizing.value = true;
-  resizeStartY = event.clientY;
-  resizeStartX = event.clientX;
-  resizeStartHeight = textBox.value.clientHeight;
+  boxResizing = true;
+  boxStartX = event.clientX;
+  boxStartY = event.clientY;
+  boxStartHeight = textBox.value.clientHeight;
+  boxResizeMoved = false;
   (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
   event.preventDefault();
 }
-function moveResize(event: PointerEvent) {
-  if (!resizing.value) {
-    return;
-  }
-  // In the rotated Safari fallback the handle's original vertical axis is the
-  // physical horizontal axis, so pointer movement must be mapped to logical space.
-  const delta = fakeLandscape()
-    ? event.clientX - resizeStartX
-    : resizeStartY - event.clientY;
-  emit('update:textHeight', resizeStartHeight + delta);
-}
-function endResize(event: PointerEvent) {
-  if (!resizing.value) {
-    return;
-  }
-  resizing.value = false;
-  (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
-}
-
-const resizingWidth = ref(false);
-let widthStartX = 0;
-let widthStartY = 0;
-let widthStart = 0;
+/** Top horizontal pill: extend the textbox horizontally (width only). */
 function startWidthResize(event: PointerEvent) {
   const dialog = textBox.value?.closest('.dialog') as HTMLElement | null;
-  if (!props.resizable || !dialog) {
+  if (!props.resizable || props.history || !dialog) {
     return;
   }
-  resizingWidth.value = true;
-  widthStartX = event.clientX;
-  widthStartY = event.clientY;
-  widthStart = dialog.clientWidth;
+  boxWidthResizing = true;
+  boxStartX = event.clientX;
+  boxStartY = event.clientY;
+  boxStartWidth = dialog.clientWidth;
+  resizing.value = false;
   (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
   event.preventDefault();
 }
 function moveWidthResize(event: PointerEvent) {
-  if (!resizingWidth.value) {
+  if (!boxWidthResizing) {
     return;
   }
   const rotated = fakeLandscape();
-  const delta = rotated
-    ? event.clientY - widthStartY
-    : event.clientX - widthStartX;
+  const horizontal = rotated
+    ? event.clientY - boxStartY
+    : event.clientX - boxStartX;
+  if (Math.abs(horizontal) < 2) {
+    return;
+  }
+  resizing.value = true;
   const available = rotated ? window.innerHeight : window.innerWidth;
-  const nextWidth = Math.min(
+  emit('update:textWidth', Math.round(Math.min(
     available - 16,
-    Math.max(180, widthStart + delta * 2),
-  );
-  emit('update:textWidth', Math.round(nextWidth));
+    Math.max(180, boxStartWidth + horizontal * 2),
+  )));
 }
 function endWidthResize(event: PointerEvent) {
-  if (!resizingWidth.value) {
+  if (!boxWidthResizing) {
     return;
   }
-  resizingWidth.value = false;
+  boxWidthResizing = false;
+  resizing.value = false;
   (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
+  suppressAdvanceClick = true;
+  setTimeout(() => { suppressAdvanceClick = false; }, 0);
+}
+function moveBoxResize(event: PointerEvent) {
+  if (!boxResizing) {
+    return;
+  }
+  const rotated = fakeLandscape();
+  const vertical = rotated
+    ? event.clientX - boxStartX
+    : boxStartY - event.clientY;
+  if (Math.abs(vertical) < 4) {
+    return;
+  }
+  boxResizeMoved = true;
+  resizing.value = true;
+  emit('update:textHeight', boxStartHeight + vertical);
+}
+function endBoxResize(event: PointerEvent) {
+  if (!boxResizing) {
+    return;
+  }
+  const moved = boxResizeMoved;
+  boxResizing = false;
+  boxResizeMoved = false;
+  resizing.value = false;
+  (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
+  if (moved) {
+    suppressAdvanceClick = true;
+    setTimeout(() => { suppressAdvanceClick = false; }, 0);
+  }
 }
 
-const autoFitHeight = ref<number | null>(null);
-function fitTextHeight() {
+const MIN_TEXT_FIT = 0.1;
+let fitFrame: number | undefined;
+let textFitObserver: ResizeObserver | undefined;
+
+function textOverflows(element: HTMLElement): boolean {
+  return element.scrollHeight > element.clientHeight + 0.05
+    || element.scrollWidth > element.clientWidth + 0.05;
+}
+
+/**
+ * Shrink the rendered dialogue font just enough to fit the chosen box height
+ * without needing a scrollbar. This only changes a local CSS variable; the
+ * user's text size setting is never modified. Reading history is exempt.
+ */
+function applyTextFit() {
   const element = textBox.value;
-  if (!element || props.history) {
+  if (!element) {
     return;
   }
-  if (element.scrollHeight > element.clientHeight + 1) {
-    const logicalHeight = fakeLandscape() ? window.innerWidth : window.innerHeight;
-    autoFitHeight.value = Math.min(element.scrollHeight, Math.round(logicalHeight * 0.75));
+  if (props.history) {
+    element.style.setProperty('--reader-text-fit', '1');
+    if (textFit.value !== 1) {
+      textFit.value = 1;
+    }
+    return;
+  }
+  element.style.setProperty('--reader-text-fit', '1');
+  if (!textOverflows(element)) {
+    if (textFit.value !== 1) {
+      textFit.value = 1;
+    }
+    return;
+  }
+  let lower = MIN_TEXT_FIT;
+  let upper = 1;
+  element.style.setProperty('--reader-text-fit', String(lower));
+  if (textOverflows(element)) {
+    // Even the minimum readable scale cannot fit this much text in the box;
+    // keep it there and let the (visually hidden) scroll area handle the rest.
+    if (textFit.value !== lower) {
+      textFit.value = lower;
+    }
+    return;
+  }
+  for (let step = 0; step < 12; step += 1) {
+    const middle = (lower + upper) / 2;
+    element.style.setProperty('--reader-text-fit', String(middle));
+    if (textOverflows(element)) {
+      upper = middle;
+    } else {
+      lower = middle;
+    }
+  }
+  // Round down so a borderline wrap never crosses onto an extra line.
+  let fit = Math.floor(lower * 1000) / 1000;
+  element.style.setProperty('--reader-text-fit', String(fit));
+  while (fit > MIN_TEXT_FIT && textOverflows(element)) {
+    fit = Math.max(MIN_TEXT_FIT, Math.round((fit - 0.002) * 1000) / 1000);
+    element.style.setProperty('--reader-text-fit', String(fit));
+  }
+  if (textFit.value !== fit) {
+    textFit.value = fit;
   }
 }
+
+function scheduleTextFit() {
+  if (typeof requestAnimationFrame === 'undefined') {
+    applyTextFit();
+    return;
+  }
+  if (fitFrame !== undefined) {
+    cancelAnimationFrame(fitFrame);
+  }
+  fitFrame = requestAnimationFrame(() => {
+    fitFrame = undefined;
+    applyTextFit();
+  });
+}
+
 watch(() => props.textHtml, async () => {
-  autoFitHeight.value = null;
   await nextTick();
-  fitTextHeight();
+  scheduleTextFit();
+});
+watch(() => [
+  props.narratorHtml, props.typographyRevision, props.textWidth, props.history,
+], async () => {
+  await nextTick();
+  fitNarratorName();
+});
+watch(() => [
+  props.textHeight, props.textWidth, props.typographyRevision, props.history,
+], async () => {
+  await nextTick();
+  scheduleTextFit();
 });
 watch(textAnimating, (animating) => {
   if (!animating) {
-    nextTick(fitTextHeight);
+    nextTick(scheduleTextFit);
   }
 });
 
 function handleKeyPress(event: KeyboardEvent) {
+  if (event.key === 'Escape' && props.history) {
+    emit('close-history');
+    event.preventDefault();
+    return;
+  }
+  if (props.hideText && !props.history) {
+    if (!event.altKey && !event.ctrlKey && !event.metaKey) {
+      emit('unhide');
+      event.preventDefault();
+    }
+    return;
+  }
   if (props.options.length > 0) {
     return;
   }
@@ -326,40 +1339,165 @@ function releaseToolbarFocus(event: MouseEvent) {
   }
   (event.target as HTMLElement | null)?.closest('button')?.blur();
 }
+/** While the UI is hidden, clicking anywhere outside the story stage restores it. */
+function handleRootClick(event: MouseEvent) {
+  releaseToolbarFocus(event);
+  if (props.history) {
+    const { target } = event;
+    // The click that opens the log originates on the (now hidden) toolbar and
+    // must not be treated as the outside click that immediately closes it.
+    if (target instanceof Element && target.closest('.button-slot')) {
+      return;
+    }
+    if (!(target instanceof Element) || !target.closest('.dialog.is-history')) {
+      emit('close-history');
+    }
+    return;
+  }
+  if (!props.hideText) {
+    return;
+  }
+  const { target } = event;
+  if (target instanceof Element) {
+    // The control that just hid the UI must not restore it in the same click.
+    if (target.closest('button') || target.closest('.story')) {
+      return;
+    }
+  }
+  emit('unhide');
+}
 onMounted(() => {
   observeBackground();
+  nextTick(fitNarratorName);
+  if ((props.lineRevision ?? 0) > 0 && !props.history) {
+    playDialogReveal();
+  }
+  if (typeof ResizeObserver !== 'undefined' && textBox.value) {
+    textFitObserver = new ResizeObserver(() => scheduleTextFit());
+    textFitObserver.observe(textBox.value);
+  }
+  if (typeof ResizeObserver !== 'undefined' && dialogBg.value) {
+    dialogFrameObserver = new ResizeObserver(() => measureDialogFrame());
+    dialogFrameObserver.observe(dialogBg.value);
+  }
+  window.addEventListener('resize', measureDialogFrame);
+  measureDialogFrame();
+  scheduleTextFit();
+  if (typeof document !== 'undefined' && document.fonts?.ready) {
+    document.fonts.ready.then(() => scheduleTextFit()).catch(() => undefined);
+  }
   document.addEventListener('keydown', defuseChromeSpace, true);
   document.addEventListener('keypress', handleKeyPress);
+  window.addEventListener('resize', countViewportResize);
 });
 onUnmounted(() => {
   backgroundObserver?.disconnect();
+  textFitObserver?.disconnect();
+  dialogFrameObserver?.disconnect();
+  window.removeEventListener('resize', measureDialogFrame);
+  if (fitFrame !== undefined) {
+    cancelAnimationFrame(fitFrame);
+    fitFrame = undefined;
+  }
+  cancelRunningDialog();
+  historyHeightAnimation?.cancel();
+  historyHeightAnimation = undefined;
+  if (fxRaf !== undefined) {
+    cancelAnimationFrame(fxRaf);
+    fxRaf = undefined;
+  }
+  if (fxDelayTimer !== undefined) {
+    clearTimeout(fxDelayTimer);
+    fxDelayTimer = undefined;
+  }
+  if (eyeOpenRaf !== undefined) {
+    cancelAnimationFrame(eyeOpenRaf);
+    eyeOpenRaf = undefined;
+  }
+  cancelControllerShake();
+  clearNodeRevealTimer();
+  clearHeldDialogAnimations();
   backgroundImage.value?.removeEventListener('load', measureBackground);
   document.removeEventListener('keydown', defuseChromeSpace, true);
   document.removeEventListener('keypress', handleKeyPress);
+  window.removeEventListener('resize', countViewportResize);
 });
 watch(() => props.backgroundUrl, async () => {
   backgroundNatural.value = { width: 0, height: 0 };
   await nextTick();
   measureBackground();
 });
-watch(() => props.history, (history) => {
+watch(() => props.history, async (history) => {
   if (history) {
-    nextTick(() => {
-      if (textBox.value) {
-        textBox.value.scrollTop = textBox.value.scrollHeight;
-      }
-    });
+    historyLoadedCount.value = HISTORY_LOAD_CHUNK;
+    historyLoadingEarlier = false;
   }
+  const dialog = dialogBg.value?.parentElement;
+  const startHeight = dialog?.getBoundingClientRect().height ?? 0;
+  historyHeightAnimation?.cancel();
+  historyHeightAnimation = undefined;
+  await nextTick();
+  if (history) {
+    if (textBox.value) {
+      textBox.value.scrollTop = textBox.value.scrollHeight;
+    }
+  }
+  const speed = props.animationSpeed ?? 100;
+  if (!dialog || props.reduceMotion || speed <= 0) {
+    return;
+  }
+  const endHeight = dialog.getBoundingClientRect().height;
+  if (Math.abs(endHeight - startHeight) < 0.5) {
+    return;
+  }
+  // Native DialogueShowLog / DialogueDisappearLog: the tiled frame extends
+  // upward (or retracts) linearly over 333.333 ms with its bottom edge fixed.
+  const animation = dialog.animate(
+    [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+    { duration: (1000 / 3) * (100 / speed), easing: 'linear' },
+  );
+  historyHeightAnimation = animation;
+  animation.onfinish = () => {
+    if (historyHeightAnimation === animation) {
+      historyHeightAnimation = undefined;
+      animation.cancel();
+    }
+  };
 });
 </script>
 
 <template>
-  <div class="story-background" :class="classes" @click="releaseToolbarFocus">
+  <div class="story-background"
+    :class="[classes, { 'ui-hidden': hideText && !history, 'is-logging': !!history,
+      'reminiscence-active': reminiscenceActive,
+      'is-node-switching': nodeTransitionActive,
+      'dialog-awaiting-reveal': nodeRevealPending,
+      'node-swap-reveal-pending': nodeRevealPending,
+      'eye-reveal-pending': eyeRevealPending,
+      'native-mask-transition': suppressCompiledFade }]"
+    @click="handleRootClick">
+    <!-- Native <回忆>/<关闭蒙版> palette. The filters are exact RGB channel
+      * multipliers (AVGPicController.FocusOrDefocus Image.color targets);
+      * color-interpolation-filters=sRGB keeps the multiply in display space. -->
+    <svg class="reminiscence-filter-defs" aria-hidden="true" focusable="false"
+      width="0" height="0">
+      <defs>
+        <filter :id="REMINISCENCE_FILTER_IDS.focused" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" :values="REMINISCENCE_MATRICES.focused" />
+        </filter>
+        <filter :id="REMINISCENCE_FILTER_IDS.unfocused" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" :values="REMINISCENCE_MATRICES.unfocused" />
+        </filter>
+        <filter :id="REMINISCENCE_FILTER_IDS.dialog" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" :values="REMINISCENCE_MATRICES.dialog" />
+        </filter>
+      </defs>
+    </svg>
     <div class="button-slot" v-show="!history">
       <slot></slot>
     </div>
     <slot name="topRight"></slot>
-    <div class="background-image">
+    <div class="background-image" :style="backgroundControllerLayerStyle">
       <img ref="backgroundImage" v-show="backgroundUrl.endsWith('/') ? '' : backgroundUrl"
         :src="backgroundUrl"
         :style="backgroundImageStyle"
@@ -370,6 +1508,20 @@ watch(() => props.history, (history) => {
       @mousedown="setDownPosition"
       @selectstart="preventSelectionOutsideText"
     >
+      <cg-dirty-effect
+        :scratch="!!cgScratch"
+        :frame="!!cgFrame"
+        :pan="!!cgPan"
+        :pan-key="cgPanKey ?? 0"
+        :hold-pan="backgroundUrl.includes('storycg5')"
+        :background-url="backgroundUrl"
+        :spark="!!cgSpark"
+        :spark-delay="cgSparkDelay ?? 0"
+        :spark-key="cgSparkKey ?? 0"
+        :enabled="true"
+        :reduce-motion="!!reduceMotion"
+        :speed="(animationSpeed ?? 100) / 100"
+      />
       <transition-group name="sprite" tag="div" class="sprites" v-if="backgroundSpace">
         <sprite-image-view
           v-for="sprite, i in sprites"
@@ -377,7 +1529,9 @@ watch(() => props.history, (history) => {
           :center="computeCenter(i)"
           :container="backgroundSpace!"
           :framed="remote.has(sprite.id)"
-          :key="sprite.id"
+          :comm-slot="commBoxSlotForIndex(i, sprites.length)"
+          :dimmed="isPortraitDimmed(sprite, i)"
+          :key="portraitTransitionKey(sprite, i)"
         >
         </sprite-image-view>
       </transition-group>
@@ -387,46 +1541,77 @@ watch(() => props.history, (history) => {
         >
         </button>
       </div>
-      <div class="dialog" v-show="!hideText || history"
+      <div class="dialog" :class="{ 'is-history': !!history }" v-show="!hideText || history"
         :style="{
           width: textWidth ? `${textWidth}px` : undefined,
           maxWidth: textWidth ? 'none' : undefined,
         }">
-        <div v-if="resizable && !history" class="resize-handle"
-          @pointerdown="startResize" @pointermove="moveResize"
-          @pointerup="endResize" @pointercancel="endResize"
-          @dblclick="emit('reset:textHeight')">
+        <div ref="dialogBg" class="dialog-bg" aria-hidden="true">
+          <div class="narrator-corner"></div>
+          <div class="dialog-logo"><span v-html="gfSystemSvg"></span></div>
+          <svg v-if="dialogFrame.width > 0" class="dialog-outline"
+            :viewBox="`0 0 ${dialogFrame.width} ${dialogFrame.height}`"
+            preserveAspectRatio="none" aria-hidden="true">
+            <polygon :points="dialogOutlinePoints" fill="none"
+              stroke="rgba(239, 239, 239, 0.36)"
+              :stroke-width="dialogFrame.unit * 0.211" stroke-linejoin="miter" />
+          </svg>
         </div>
         <div v-if="resizable && !history" class="resize-handle-side"
-          title="Drag to resize width" @pointerdown="startWidthResize"
-          @pointermove="moveWidthResize" @pointerup="endWidthResize"
-          @pointercancel="endWidthResize">
+          title="Drag horizontally to resize the textbox"
+          @pointerdown="startWidthResize" @pointermove="moveWidthResize"
+          @pointerup="endWidthResize" @pointercancel="endWidthResize"
+          @dblclick.stop="emit('reset:textWidth')">
         </div>
-        <div class="narrator-box">
-          <div class="narrator" v-html="history ? '' : narratorHtml"></div>
-          <div class="narrator-corner"></div>
+        <div class="narrator-box" :class="{ 'box-resizable': resizable && !history }"
+          @pointerdown="startBoxResize" @pointermove="moveBoxResize"
+          @pointerup="endBoxResize" @pointercancel="endBoxResize">
+          <div ref="narratorName" class="narrator"
+            v-html="history ? '' : narratorHtml"
+          >
+          </div>
         </div>
-        <div ref="textBox" class="text" :class="{ resizing }"
-          :style="{ height: autoFitHeight ? `${autoFitHeight}px` : textHeight }">
+        <div ref="textBox" class="text" :class="{ resizing, 'is-typing': textAnimating }"
+          @scroll.passive="handleHistoryScroll"
+          :style="{
+            height: textHeight,
+            '--reader-text-fit': String(textFit),
+          }">
           <animated-text ref="animatedText" v-show="!history"
             :html="textHtml" :duration-ms="popCharAnimationInterval"
             v-model:animating="textAnimating">
           </animated-text>
           <div v-if="history">
-            <table class="history-lines">
-              <tr v-for="line, i in history!" :key="i">
-                <td :style="{ color: line.narratorColor }" v-html="line.narrator"></td>
-                <td v-html="line.line"></td>
-              </tr>
-            </table>
+            <div class="history-lines">
+              <div v-for="entry in visibleHistory"
+                :key="entry.index" class="history-row">
+                <div class="history-name" v-html="entry.line.narrator"></div>
+                <div class="history-body" v-html="entry.line.line"></div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="corner">
-          <span class="loaded-circle" v-html="circleSvg" v-show="!textAnimating" />
-          <span v-html="gfSystemSvg" />
+        <div ref="dialogCorner" class="corner">
+          <span v-if="settings.enableGamepad && gamepadStatus.connected && !history
+            && options.length === 0"
+            class="loaded-circle gamepad-advance-glyph" v-show="!textAnimating" aria-hidden="true">
+            <kbd class="gamepad-key gamepad-key--a">A</kbd>
+          </span>
+          <span v-else class="loaded-circle" v-html="circleSvg" v-show="!textAnimating" />
         </div>
+        <i v-if="settings.enableGamepad && gamepadStatus.connected && history"
+          class="gamepad-attached-prompt gamepad-attached-prompt--closelog" aria-hidden="true">
+          <kbd class="gamepad-key gamepad-key--b">B</kbd>
+          <kbd class="gamepad-key gamepad-key--x">X</kbd>
+        </i>
       </div>
     </div>
+    <div class="prologue-black-mask" :style="{ opacity: fxMaskOpacity }" aria-hidden="true"></div>
+    <div v-if="fxBlackPoint" class="prologue-black-point" aria-hidden="true">
+      <div v-for="(panel, index) in fxBlackPoint" :key="index" :style="panel"></div>
+    </div>
+    <img v-if="eyeOverlay" class="prologue-eye-overlay"
+      :src="eyeOverlay.url" :style="{ opacity: eyeOverlay.opacity }" alt="" aria-hidden="true" />
     <div v-if="loading" class="loading-spinner" v-html="circleSvg" />
     <slot name="overlay"></slot>
     <slot name="timeline"></slot>
@@ -443,53 +1628,143 @@ watch(() => props.history, (history) => {
   flex-wrap: wrap;
   align-content: center;
   z-index: 3;
-  margin: 0.5em 1.2em 0.5em 1.2em;
-  max-width: calc(100% - 2.4em);
-  row-gap: 0.5em;
+  /* Native 1264×711 frame: 58px squares at x18/y12, 31px horizontal gap. */
+  margin: 1.688vmin 0 0 2.532vmin;
+  gap: 1.55vmin;
+  max-width: calc(100% - 5.064vmin);
+}
+/* Transient Hide control: leave only the background artwork and portraits. */
+.story-background.ui-hidden .button-slot,
+.story-background.ui-hidden .dialog,
+.story-background.ui-hidden .options,
+.story-background.ui-hidden .timeline-widget,
+.story-background.ui-hidden .viewer-overlay,
+.story-background.ui-hidden .loading-spinner {
+  display: none !important;
+}
+/* Cross-node swap: the old box is already collapsed, the incoming box waits
+ * for its normal reveal until the black veil is fully gone, and old/new
+ * sprites do not run enter/leave tweens behind the veil. */
+.story-background.dialog-awaiting-reveal .dialog {
+  visibility: hidden;
+}
+.story-background.eye-reveal-pending .dialog,
+.story-background.eye-reveal-pending .options {
+  visibility: hidden;
+}
+.story-background.is-node-switching .sprites .sprite,
+.story-background.is-node-switching .sprites .sprite * {
+  animation: none !important;
+  transition: none !important;
+}
+.story-background.node-swap-reveal-pending .sprites .sprite-leave-active {
+  display: none !important;
+}
+/* Native log playback hides the other playback controls while LOG is open. */
+.story-background.is-logging .button-slot button:not(:nth-child(2)),
+.story-background.is-logging .timeline-widget {
+  display: none;
 }
 .story-background .button-slot button {
-  color: white;
-  background-color: #0b0b0d99;
-  border: 1px solid #ffffffb3;
+  color: #e1e1de;
+  background: rgba(30, 33, 35, 0.5);
+  border: 1px solid rgba(214, 219, 216, 0.58);
   border-radius: 0;
-  width: 45px;
-  height: 45px;
+  box-sizing: border-box;
+  width: 7.35vmin;
+  height: 7.35vmin;
+  padding: 0;
   position: relative;
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  filter: drop-shadow(1px 1px 2px #0009);
+  backdrop-filter: blur(5px) saturate(0.88);
+  -webkit-backdrop-filter: blur(5px) saturate(0.88);
+  box-shadow: none;
+  filter: none;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .story-background .button-slot button.toggled {
   color: #fdb300;
-  border-color: #fdb300;
-  background-color: #0b0b0dd9;
-  box-shadow: 0 0 3px #fdb30066;
+  border-color: #e8b548;
+  background: rgba(48, 38, 14, 0.52);
+  box-shadow: none;
 }
 .story-background .button-slot button:not(:first-child) {
-  margin-left: 1em;
+  margin-left: 0;
 }
 .story-background .button-slot button:hover {
-  background-color: #0b0b0dd9;
-  border-color: #ffffff;
+  border-color: #e7e5d8;
+  background: rgba(48, 52, 54, 0.6);
   box-shadow: none;
 }
 .story-background .button-slot button:active {
-  background-color: #1a1a1fe6;
-  box-shadow: 0 0 2px #000a inset;
+  background-color: rgba(18, 20, 22, 0.72);
+  box-shadow: none;
 }
 .story-background .button-slot button > svg {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 30px;
-  height: 30px;
+  left: 1.27vmin;
+  top: 1.27vmin;
+  width: 3.94vmin;
+  height: 3.94vmin;
+}
+.story-background .button-slot button > svg.native-log-icon {
+  left: 0.985vmin;
+  top: 1.125vmin;
+  width: 3.94vmin;
+  height: 2.532vmin;
+  color: #fafcfa;
+}
+.story-background .button-slot button > svg.native-auto-icon {
+  left: 0.985vmin;
+  top: 0.6vmin;
+  width: 2.532vmin;
+  height: 3.657vmin;
+}
+.story-background .button-slot button > svg.native-menu-icon {
+  left: 0.985vmin;
+  top: 1.125vmin;
+  width: 3.375vmin;
+  height: 2.532vmin;
+  color: #fafcfa;
+}
+.story-background .button-slot button > svg.native-hide-icon {
+  left: 0.985vmin;
+  top: 1.125vmin;
+  width: 3.657vmin;
+  height: 2.672vmin;
+  color: #fafcfa;
+}
+.story-background .button-slot button > svg.native-full-icon {
+  left: 1.267vmin;
+  top: 1.267vmin;
+  width: 2.532vmin;
+  height: 2.532vmin;
+  color: #fafcfa;
+}
+.story-background .button-slot button > svg.native-land-icon {
+  left: 1.267vmin;
+  top: 0.844vmin;
+  width: 3.094vmin;
+  height: 3.094vmin;
+  color: #fafcfa;
 }
 .story-background .button-slot button > span {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  padding-right: 3px;
+  right: 0.7vmin;
+  bottom: 0.12vmin;
+  color: #a3a5a2;
+  font-family: 'Bahnschrift Light', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  font-stretch: condensed;
+  font-size: 2.95vmin;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-shadow: 0 1px 1px #000b;
+  transform: scaleX(0.8);
+  transform-origin: right bottom;
+}
+.story-background .button-slot button.toggled > span {
+  color: #fdb300;
 }
 
 .story-background .background-image, .story-background > .background-image > img {
@@ -508,8 +1783,16 @@ watch(() => props.history, (history) => {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  filter: drop-shadow(1px 1px 3px black);
   z-index: 2;
+}
+
+/* Keep the sprite drop shadow off the translucent dialogue frame: a filtered
+ * ancestor isolates and paints black shadow beneath the panel, making the
+ * native 70.2% fill read as nearly opaque. */
+.sprites {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(1px 1px 3px #000c);
 }
 
 .story, .story * {
@@ -518,9 +1801,9 @@ watch(() => props.history, (history) => {
   -webkit-touch-callout: none;
 }
 .story .dialog .text, .story .dialog .text * {
-  -webkit-user-select: text;
-  user-select: text;
-  -webkit-touch-callout: default;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .sprites {
@@ -570,32 +1853,101 @@ watch(() => props.history, (history) => {
 .dialog {
   position: absolute;
   bottom: 0;
-  min-width: 300px;
-  min-height: 3.5em;
+  box-sizing: border-box;
+  min-width: min(120vmin, calc(100vw - 4vmin));
+  min-height: 0;
   margin: auto;
-  margin-bottom: 2em;
-  width: calc(100% - 2em);
-  max-width: 64em;
+  margin-bottom: 3.798vmin;
+  width: min(120vmin, calc(100vw - 4vmin));
+  max-width: none;
   left: 0;
   right: 0;
-
-  border: 1.5px solid #ccca;
-  box-shadow: inset 0 0 1px black;
-  background-image: radial-gradient(#ccc8 0, #000a 0.6px);
-  background-size: 4px 4px;
-  clip-path: polygon(0 0, 0 100%, 100% 100%, 100% 18px, 258px 18px, 240px 0);
-
+  padding: 0;
+  /* Preserve the native frame's inner content inset while the visible
+   * border lives in the animatable .dialog-bg layer. */
+  border: 0.211vmin solid transparent;
   /* TODO: Decide what fonts to use.
    * On Firefox, using online fonts with AnimatedText seems to cause flickering text.
    */
-  font-family: 'Noto Sans SC', sans-serif;
-  color: white;
+  font-family: 'Noto Sans SC', 'Noto Sans', sans-serif;
+  font-size: 4.167vmin;
+  color: #f5f6f5;
+}
+.dialog-bg {
+  position: absolute;
+  inset: -0.211vmin;
+  z-index: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  /* Measured from the native 1264×711 frame: 851×188 outer box, raised
+   * name area to (501,497)→(527,523), 1.5px translucent neutral outline,
+   * near-black fill and a 6.2px additive dot grid at reference size. */
+  border: 0;
+  box-shadow: none;
+  background-color: rgba(16, 12, 13, 0.702);
+  background-image: radial-gradient(circle,
+    rgba(255, 255, 255, 0.11) 0 0.105vmin, transparent 0.134vmin);
+  background-size: 0.872vmin 0.872vmin;
+  background-position: 0.25vmin 0.25vmin;
+  clip-path: polygon(0 0, 41.42vmin 0, 45.08vmin 3.657vmin, 100% 3.657vmin, 100% 100%, 0 100%);
+}
+.dialog-outline {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.dialog-bg .dialog-logo {
+  position: absolute;
+  z-index: 5;
+  right: 7px;
+  bottom: 11.4px;
+  width: 85px;
+  height: 15px;
+  line-height: 0;
+}
+.dialog-bg .dialog-logo svg {
+  display: block;
+  width: 85px;
+  height: 15px;
+}
+.dialog-bg .narrator-corner {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 178, 0, 0.702);
+  clip-path: polygon(45.08vmin 3.657vmin, 100% 3.657vmin, 100% 5.345vmin, 46.77vmin 5.345vmin);
+  box-shadow: none;
+  pointer-events: none;
 }
 .dialog .corner {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  padding: 0 7px 0 0;
+  z-index: 1;
+  right: 6px;
+  bottom: 23.4px;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+}
+.dialog .corner .loaded-circle {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+.dialog .corner .loaded-circle svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  transform: scale(1.583333);
+  transform-origin: center;
 }
 @media (max-height: 20rem) {
   .dialog {
@@ -604,49 +1956,46 @@ watch(() => props.history, (history) => {
 }
 
 .dialog .text {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
   font-family: var(--reader-font, 'Noto Sans SC', sans-serif);
-  font-size: calc(1.1em * var(--reader-text-scale, 1));
-  line-height: var(--reader-line-height, 1.4);
-  margin: 0.5em 1.2em 1.2em 1.2em;
+  font-size: calc(3.646vmin * var(--reader-text-scale, 1) * var(--reader-text-fit, 1));
+  line-height: calc(4.371vmin * var(--reader-text-scale, 1) * var(--reader-text-fit, 1));
+  /* Keep glyphs clear of the right resize pill/logo and the frame edge. */
+  margin: 4.45vmin 3.4vmin 0 4.5vmin;
+  padding-bottom: 1.05vmin;
+  color: #f5f6f5;
   word-wrap: break-word;
   overflow-y: auto;
-  height: 5em;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  /* Unscaled 5em height: shrinking --reader-text-fit must not also shrink
+     the target box, or overflow can never reliably resolve. */
+  height: calc(18.23vmin * var(--reader-text-scale, 1));
   transition: height 0.2s;
+}
+.dialog .text::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.dialog .text.is-typing {
+  overflow-y: hidden;
 }
 .dialog .text.resizing {
   transition: none;
 }
-
-.dialog .resize-handle {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 14px;
-  z-index: 2;
-  cursor: ns-resize;
-  touch-action: none;
-}
-.dialog .resize-handle::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 4px;
-  width: 46px;
-  height: 3px;
-  margin-left: -23px;
-  border-radius: 2px;
-  background: #fff4;
-}
-.dialog .resize-handle:hover::after,
-.dialog .resize-handle:active::after {
-  background: #fff9;
-}
+/* Vertical grab pill on the right edge: horizontal width extension only.
+ * No top pill. Vertical extension is exclusively from the raised name tab. */
 .dialog .resize-handle-side {
   position: absolute;
-  top: 16px;
-  bottom: 0;
   right: 0;
+  /* Center on the main textbox body below the raised name tab, not the
+     outer box or the lower text-content rows alone. */
+  top: 3.657vmin;
+  bottom: 0;
   width: 14px;
   z-index: 2;
   cursor: ew-resize;
@@ -657,80 +2006,170 @@ watch(() => props.history, (history) => {
   position: absolute;
   right: 4px;
   top: 50%;
-  width: 3px;
+  width: 2px;
   height: 36px;
   margin-top: -18px;
-  border-radius: 2px;
-  background: #fff3;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background 0.16s ease;
 }
 .dialog .resize-handle-side:hover::after,
 .dialog .resize-handle-side:active::after {
-  background: #fff9;
+  background: rgba(255, 255, 255, 0.46);
 }
 @media (pointer: coarse) {
-  .dialog .resize-handle {
-    height: 30px;
-  }
-  .dialog .resize-handle::after {
-    top: 12px;
-    width: 64px;
-    height: 4px;
-    margin-left: -32px;
-  }
   .dialog .resize-handle-side {
     width: 30px;
   }
   .dialog .resize-handle-side::after {
     right: 12px;
-    width: 4px;
-    height: 56px;
-    margin-top: -28px;
+    width: 3px;
+    height: 48px;
+    margin-top: -24px;
+    background: rgba(255, 255, 255, 0.22);
   }
 }
 .dialog .text p {
   margin: 0;
 }
-.dialog .text table.history-lines > tr > td:first-child {
-  padding-right: 1em;
-  vertical-align: top;
+/* Native ShowLog: the DialogueBorder frame stretches upward to 1055/1404
+ * aspect, Word alpha hides the live line, and a scroll viewport shows cloned
+ * rows with a fixed-width white name column plus wrapping white body text. */
+.dialog.is-history {
+  aspect-ratio: 1404 / 1055;
+  height: auto;
+  max-height: calc(100vh - 2.5vmin);
+}
+.dialog.is-history .narrator-box,
+.dialog.is-history .corner {
+  display: none;
+}
+.dialog.is-history .text {
+  position: absolute;
+  top: 9.2%;
+  right: 0.86%;
+  bottom: 5.4%;
+  left: 1%;
+  height: auto !important;
+  margin: 0;
+  padding: 1.781% 0 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  color: #fff;
+  font-size: calc(3.416vmin * var(--reader-text-scale, 1));
+  line-height: 1.108;
+  scrollbar-width: thin;
+  scrollbar-color: #fff transparent;
+  transition: none;
+  overflow-anchor: none;
+}
+.dialog.is-history .text::-webkit-scrollbar {
+  display: block;
+  width: 1.709vmin;
+}
+.dialog.is-history .text::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dialog.is-history .text::-webkit-scrollbar-button {
+  display: none;
+}
+.dialog.is-history .text::-webkit-scrollbar-thumb {
+  background: #fff;
+  border-radius: 0;
+  border: 1px solid #000;
+}
+.history-lines {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.history-row {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-height: calc(4.119vmin * var(--reader-text-scale, 1));
+  margin-bottom: 1.425%;
+}
+.history-name {
+  flex: 0 0 16.19%;
+  min-width: 0;
+  margin-right: 1.65%;
+  color: #fff;
+  font-size: calc(3.588vmin * var(--reader-text-scale, 1));
+  line-height: 1.148;
+  overflow-wrap: anywhere;
+}
+.history-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: #fff;
+  overflow-wrap: anywhere;
 }
 
 .loaded-circle svg {
   display: block;
-  margin-left: auto;
-  margin-right: 6px;
-  width: 12px;
-  height: 12px;
 }
 
 .narrator-box {
-  height: 24px;
+  position: relative;
+  z-index: 1;
+  height: 3.657vmin;
 }
 .narrator-box .narrator {
   display: inline-block;
-  height: 24px;
+  height: 100%;
   vertical-align: top;
 }
+.narrator-box.box-resizable {
+  cursor: ns-resize;
+  touch-action: none;
+}
+.narrator-box.box-resizable .narrator {
+  /* Resize from the raised name tab/border, never by dragging the name text. */
+  pointer-events: none;
+  user-select: none;
+}
 .narrator-box .narrator span {
-  font-size: 1.2em;
-  margin-left: 1em;
-}
-.narrator-box .narrator-corner {
   display: inline-block;
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 24px;
-  width: calc(100% - 238px);
-  background: linear-gradient(0.25turn, #ccca 0, #ccca 18px, #fdb300c0 19px);
-  clip-path: polygon(0 0, 25px 25px, 100% 25px, 100% 0);
-  box-shadow: 0 0 2px black;
+  margin-left: 4.3vmin;
+  font-size: calc(1em * var(--narrator-fit, 1));
+  font-weight: 400;
+  line-height: 1;
+  color: #f5f6f5;
+  white-space: nowrap;
 }
-
 @keyframes loading-spin {
   from { transform: rotate(0); }
   50% { transform: rotate(180deg); }
   to { transform: rotate(360deg); }
+}
+.prologue-black-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #000;
+  pointer-events: none;
+}
+.prologue-eye-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+.prologue-black-point {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.prologue-black-point > div {
+  position: absolute;
 }
 .story-background .loading-spinner {
   position: absolute;
@@ -748,12 +2187,43 @@ watch(() => props.history, (history) => {
 }
 
 /* All kinds of effects. */
-
 .night.story-background .background-image {
   background-color: #00f8;
 }
 .night.story-background .background-image > img {
   mix-blend-mode: multiply;
+}
+
+/* Native <回忆>/<关闭蒙版> palette (AVGBackgroundController.InvokeEffect
+ * branches 0x181A34332 / 0x181A343F4). Both mask assignments are immediate.
+ * - AVGPicController.FocusOrDefocus with AVGController.isRemin=true renders
+ *   Image.color #C5A17A on the focused speaker and #FFE5C9 on the others
+ *   (instead of the neutral #666666 / #FFFFFF). feColorMatrix applies that
+ *   RGB channel multiply exactly while preserving the sprite's alpha/clip.
+ * - The dialogue-box Image.color RGB is multiplied by #EA6B05 (the shipped
+ *   template alpha is already 0, so RGB is the visible part).
+ * - The background material swap to UI/AVGMask is identity at rest: its
+ *   pixel shader ignores _Color.rgb and _Color.a=1 with the white background
+ *   Image.color reproduces the texture unchanged, so no background sepia is
+ *   invented here. */
+.reminiscence-filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.reminiscence-active .dialog-bg {
+  filter: url(#remin-dialog-tint);
+}
+.reminiscence-active .sprite.speaker-dimmed:not(.stealth) {
+  filter: none;
+}
+.reminiscence-active .sprite:not(.stealth) .sprite-frame img {
+  filter: url(#remin-portrait-unfocused-tint);
+}
+.reminiscence-active .sprite:not(.speaker-dimmed):not(.stealth) .sprite-frame img {
+  filter: url(#remin-portrait-focused-tint);
 }
 
 .story-background .background-image {
@@ -773,6 +2243,14 @@ watch(() => props.history, (history) => {
 }
 .fade-in.story-background .background-image, .fade-in.story-background .sprites {
   animation: fade-in 1s linear 0s 1;
+}
+/* When a recovered native mask/eye/white overlay owns a transition, do not
+ * also play the transpiler-era CSS background/sprite fade. */
+.native-mask-transition.story-background .background-image,
+.native-mask-transition.story-background .background-image > img,
+.native-mask-transition.story-background .sprites {
+  animation: none !important;
+  transition: none !important;
 }
 
 @media (max-width: 700px), (pointer: coarse) {

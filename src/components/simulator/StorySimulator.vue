@@ -13,16 +13,28 @@ import {
 } from 'vue';
 
 import StoryList from './StoryList.vue';
+import GamepadControls from './GamepadControls.vue';
 import { parseReaderRoute, storyHash } from '../../story/links';
 import ReadingOrderView from './ReadingOrderView.vue';
 import StoryTeller from '../viewer/StoryTeller.vue';
 import { compileMarkdown } from '../../story/compiler';
-import { applySpriteScaleOverrides } from '../../story/spriteTransforms';
+import { applySpriteScaleOverrides, applySpriteScaleOverridesCn } from '../../story/spriteTransforms';
 import {
   STORY_PATH_PREFIX,
 } from '../../types/assets';
 import { navigation } from '../../story/navigation';
 import { prioritizeBranchOptions, type RouteInfo } from '../../story/branches';
+import { sequentialCheckpointPlan } from '../../story/readingCheckpoint';
+import { injectBackgroundMoveTags } from '../../story/backgroundMoves';
+import { injectCgEffectTags } from '../../story/cgEffects';
+import { injectGlobalVisualEffectTags } from '../../story/globalVisualEffects';
+import { injectGlobalAvgEffectTags } from '../../story/globalAvgMotionCues';
+import { injectCgDelayTags } from '../../story/cgDelayCues';
+import { injectControllerShakeTags, injectControllerShakeTagsCn } from '../../story/controllerShake';
+import { injectNewShakeTags, injectNewShakeTagsCn } from '../../story/newShake';
+import stripCrossBaseSpoilerText from '../../story/contentFilters';
+import { stripExcerptAdvisoryText } from '../../story/excerpts';
+import { injectCnEffectTags } from '../../story/cnEffectInjection';
 import type { ResolvedReadingEntry } from '../../story/readingOrder';
 import {
   chapterDisplayName, readingEntryKicker, readingEntryTitle,
@@ -34,7 +46,8 @@ import {
   isStoryRead, loadProgress, progress, setStoriesRead,
 } from '../../story/progress';
 import { exportBackupData, importBackupData } from '../../story/backup';
-import { loadSettings, settings } from '../../story/settings';
+import { loadSettings, resolveMotion, settings } from '../../story/settings';
+import { gamepadStatus } from '../../story/gamepadStatus';
 import {
   REMOTE_CHINESE_STORY_ORIGIN, REMOTE_MEDIA_ORIGIN, USE_REMOTE_MEDIA,
 } from '../../story/remote';
@@ -117,7 +130,30 @@ function resetAppearance() {
   settings.zoomBackgrounds = true;
   settings.zoomCgs = true;
   settings.cgVisible = 80;
+  settings.animateTextbox = true;
+  settings.animatePortraits = true;
+  settings.ambientEffects = true;
+  settings.reduceMotion = false;
+  settings.animationSpeed = 100;
 }
+/**
+ * Effective motion controls: Reduce motion is the master off switch. While it
+ * is on, the per-effect checkboxes read as off and are disabled, but their
+ * persisted preferences stay untouched for when the master is switched off.
+ */
+const motionState = computed(() => resolveMotion(settings));
+const textboxMotionEnabled = computed({
+  get: () => motionState.value.textbox,
+  set: (enabled: boolean) => { settings.animateTextbox = enabled; },
+});
+const portraitMotionEnabled = computed({
+  get: () => motionState.value.portraits,
+  set: (enabled: boolean) => { settings.animatePortraits = enabled; },
+});
+const ambientMotionEnabled = computed({
+  get: () => motionState.value.ambient,
+  set: (enabled: boolean) => { settings.ambientEffects = enabled; },
+});
 const value = ref('');
 const pendingReset = ref<string[]>([]);
 const autoResumeNext = ref(false);
@@ -171,9 +207,24 @@ async function switchStory() {
       throw new Error(`story not found: ${key}`);
     }
     loadedLanguage.value = usedLanguage;
-    const source = usedLanguage === 'en' ? applySpriteScaleOverrides(markdown, key) : markdown;
-    chunk.value = await compileMarkdown(source);
-    html.value = micromark(markdown, {
+    const readableMarkdown = stripExcerptAdvisoryText(
+      stripCrossBaseSpoilerText(markdown, key),
+    );
+    const source = usedLanguage === 'en'
+      ? applySpriteScaleOverrides(readableMarkdown, key)
+      : applySpriteScaleOverridesCn(readableMarkdown, key);
+    const baseAnnotated = usedLanguage === 'en'
+      ? injectCgEffectTags(injectBackgroundMoveTags(source, key), key) : source;
+    const cgAnnotated = usedLanguage === 'en'
+      ? injectGlobalVisualEffectTags(baseAnnotated, key) : source;
+    const annotated = usedLanguage === 'en'
+      ? injectNewShakeTags(injectGlobalAvgEffectTags(cgAnnotated, key), key)
+      : injectNewShakeTagsCn(source, key);
+    const cgDelayAnnotated = usedLanguage === 'en'
+      ? injectControllerShakeTags(injectCgDelayTags(annotated, key), key)
+      : injectControllerShakeTagsCn(injectCnEffectTags(annotated, key), key);
+    chunk.value = await compileMarkdown(cgDelayAnnotated);
+    html.value = micromark(readableMarkdown, {
       allowDangerousHtml: true,
       extensions: [directive()],
       htmlExtensions: [directiveHtml({
@@ -218,17 +269,28 @@ watch(() => value.value, (file) => {
 });
 
 function prepareStoryKey(key: string): string {
-  const entry = navigation.getEntry(key);
-  if (!entry) {
-    return key;
-  }
-  const keys = navigation.chapterKeys(entry.chapter);
-  if (keys.length > 0 && keys.every((part) => isStoryRead(part))) {
-    setStoriesRead(keys, false);
-    pendingReset.value = keys;
-    return navigation.flowOrderForChapter(entry.chapter)[0]?.key ?? keys[0];
-  }
   return key;
+}
+
+/**
+ * A linear chapter (including nested sequential trees) has one reading cursor.
+ * Going forward checks in everything before the target. Going back clears the
+ * target and everything after it. Resuming a saved node never calls this.
+ */
+function applySequentialReadingCheckpoint(targetKey: string) {
+  const target = navigation.getEntry(targetKey);
+  if (!target || navigation.canOpenStorylineConnections(target.chapter)) {
+    return;
+  }
+  const ordered = navigation.flowOrderForChapter(target.chapter).map((entry) => entry.key);
+  const plan = sequentialCheckpointPlan(ordered, target.key);
+  if (!plan) return;
+  if (plan.readBefore.length > 0) {
+    setStoriesRead(plan.readBefore, true);
+  }
+  if (plan.clearFromTarget.length > 0) {
+    setStoriesRead(plan.clearFromTarget, false);
+  }
 }
 
 function syncUrl(key: string | null, replace = false) {
@@ -256,7 +318,11 @@ watch(() => settings.language, () => {
   }
 });
 
-function openStory(key: string, preserveRouteContext = false) {
+function openStory(
+  key: string,
+  preserveRouteContext = false,
+  preserveProgress = false,
+) {
   if (key === '') {
     return;
   }
@@ -264,6 +330,9 @@ function openStory(key: string, preserveRouteContext = false) {
     routeDecision.value = undefined;
   }
   const target = prepareStoryKey(key);
+  if (!preserveProgress) {
+    applySequentialReadingCheckpoint(target);
+  }
   resumePromptAllowed.value = true;
   showHome.value = false;
   if (value.value === target) {
@@ -275,9 +344,15 @@ function openStory(key: string, preserveRouteContext = false) {
   syncUrl(target);
 }
 
+/** Chapter/story card selection starts fresh at the first node (no resume prompt). */
+function openStoryFromMenu(key: string) {
+  openStory(key, false, false);
+  resumePromptAllowed.value = false;
+}
+
 function resumeStoryFromHome(key: string) {
   autoResumeNext.value = true;
-  openStory(key);
+  openStory(key, false, true);
 }
 
 function openAtChoice(key: string) {
@@ -291,7 +366,7 @@ function openAtChoice(key: string) {
   }
   autoResumeNext.value = true;
   routeDecision.value = undefined;
-  openStory(key);
+  openStory(key, false, true);
 }
 
 function handleOptionSelected(choice: { key: number; text: string }) {
@@ -585,7 +660,7 @@ const nextUnreadSuggestion = computed(() => {
   return undefined;
 });
 const canOpenMap = computed(() => !!currentEntry.value
-  && navigation.epForChapter(currentEntry.value.chapter) !== undefined);
+  && navigation.canOpenStorylineConnections(currentEntry.value.chapter));
 const branchChoices = computed(() => {
   const current = currentEntry.value;
   if (!current || inlineDeadEnd.value) {
@@ -673,17 +748,6 @@ function handleNavigate(key: string) {
   // calls openStory without this flag and starts a fresh context.
   openStory(key, preservesRoute);
 }
-function handleRouteChoice(key: string) {
-  const current = currentEntry.value;
-  if (current) {
-    routeDecision.value = {
-      sourceKey: current.key,
-      optionText: 'stage route choice',
-      targetKey: key,
-    };
-  }
-  handleNavigate(key);
-}
 const endTitleOverride = computed(() => {
   if (branchChoices.value.length > 0) {
     return 'Branch point';
@@ -711,6 +775,44 @@ const isFinalPart = computed(() => {
     && last.keys[last.keys.length - 1] === value.value;
 });
 
+/**
+ * Jumping ahead on a chapter timeline counts the nodes/parts before the
+ * chosen target as read. Otherwise the completion logic sees them as missed
+ * work, sends the reader back to the earliest one, and can cycle there.
+ */
+function markEarlierTimelineRead(targetKey: string) {
+  const current = currentEntry.value;
+  const target = navigation.getEntry(targetKey);
+  if (!current || !target || current.chapter !== target.chapter) {
+    return;
+  }
+  const route = activeRoute.value;
+  const earlier: string[] = [];
+  if (route && route.steps.length > 0) {
+    const targetIndex = route.steps.findIndex((step) => step.partKeys.includes(targetKey));
+    if (targetIndex < 0 || targetIndex < route.currentStepIndex) {
+      return;
+    }
+    for (let i = 0; i < targetIndex; i += 1) {
+      earlier.push(...(route.steps[i]?.partKeys ?? []));
+    }
+    const targetParts = route.steps[targetIndex].partKeys;
+    earlier.push(...targetParts.slice(0, targetParts.indexOf(targetKey)));
+  } else {
+    const flow = navigation.flowOrderForChapter(current.chapter);
+    const currentIndex = flow.findIndex((part) => part.key === current.key);
+    const targetIndex = flow.findIndex((part) => part.key === targetKey);
+    if (currentIndex < 0 || targetIndex <= currentIndex) {
+      return;
+    }
+    earlier.push(...flow.slice(0, targetIndex).map((part) => part.key));
+  }
+  const unread = earlier.filter((partKey) => !isStoryRead(partKey));
+  if (unread.length > 0) {
+    setStoriesRead(unread, true);
+  }
+}
+
 function timelineSelect(key: string) {
   const current = value.value;
   const entry = navigation.getEntry(current);
@@ -722,6 +824,7 @@ function timelineSelect(key: string) {
     teller.value?.restartStory();
     return;
   }
+  markEarlierTimelineRead(targetKey);
   openStory(targetKey);
 }
 
@@ -813,6 +916,20 @@ onMounted(() => {
 const showText = ref(false);
 
 function goHome() {
+  const entry = currentEntry.value;
+  if (entry) {
+    const route = activeRoute.value;
+    let onLastPart = false;
+    if (route && route.steps.length > 0) {
+      onLastPart = route.currentStepIndex === route.steps.length - 1;
+    } else {
+      const flow = navigation.flowOrderForChapter(entry.chapter);
+      onLastPart = flow[flow.length - 1]?.key === entry.key;
+    }
+    if (onLastPart) {
+      setStoriesRead([entry.key], true);
+    }
+  }
   showMenu.value = false;
   showHome.value = true;
   homeTab.value = 'reading';
@@ -842,31 +959,17 @@ async function importBackup(event: Event) {
 <template>
   <n-config-provider :theme="darkTheme" :locale="zhCN">
     <n-modal-provider>
+      <gamepad-controls />
       <n-drawer
         v-model:show="showMenu" :width="Math.min(width * 0.8, 400)"
         placement="left" display-directive="show"
       >
         <n-drawer-content title="Story Selection" :native-scrollbar="false">
           <button class="drawer-home" @click="goHome">Home / Reading order</button>
-          <div class="drawer-setting">
-            <span>Text speed</span>
-            <input type="range" min="50" max="500" step="10" v-model.number="settings.textSpeed" />
-            <span class="drawer-setting-value">{{ settings.textSpeed }}%</span>
-          </div>
-          <div class="drawer-setting">
-            <span>Auto delay</span>
-            <input type="range" min="0.2" max="4" step="0.1" v-model.number="settings.autoDelay" />
-            <span class="drawer-setting-value">{{ settings.autoDelay.toFixed(1) }}s</span>
-          </div>
-          <div class="drawer-setting">
-            <span>Volume</span>
-            <input type="range" min="0" max="100" step="5" v-model.number="volumePercent" />
-            <span class="drawer-setting-value">{{ volumePercent }}%</span>
-          </div>
-          <div class="drawer-setting drawer-appearance-heading">Reading &amp; display</div>
+          <div class="drawer-setting drawer-appearance-heading">Reading</div>
           <div class="drawer-setting">
             <span>Text size</span>
-            <input type="range" min="80" max="180" step="5" v-model.number="settings.textSize" />
+            <input type="range" min="30" max="180" step="5" v-model.number="settings.textSize" />
             <span class="drawer-setting-value">{{ settings.textSize }}%</span>
           </div>
           <div class="drawer-setting">
@@ -885,6 +988,23 @@ async function importBackup(event: Event) {
               </option>
             </select>
           </div>
+          <div class="drawer-setting">
+            <span>Text speed</span>
+            <input type="range" min="50" max="500" step="10" v-model.number="settings.textSpeed" />
+            <span class="drawer-setting-value">{{ settings.textSpeed }}%</span>
+          </div>
+          <div class="drawer-setting">
+            <span>Auto delay</span>
+            <input type="range" min="0.2" max="4" step="0.1" v-model.number="settings.autoDelay" />
+            <span class="drawer-setting-value">{{ settings.autoDelay.toFixed(1) }}s</span>
+          </div>
+          <div class="drawer-setting drawer-appearance-heading">Audio</div>
+          <div class="drawer-setting">
+            <span>Volume</span>
+            <input type="range" min="0" max="100" step="5" v-model.number="volumePercent" />
+            <span class="drawer-setting-value">{{ volumePercent }}%</span>
+          </div>
+          <div class="drawer-setting drawer-appearance-heading">Display</div>
           <label class="drawer-setting drawer-toggle-setting">
             <input type="checkbox" v-model="settings.zoomBackgrounds" />
             <span>Auto-zoom scenery backgrounds</span>
@@ -899,9 +1019,56 @@ async function importBackup(event: Event) {
               v-model.number="settings.cgVisible" :disabled="!settings.zoomCgs" />
             <span class="drawer-setting-value">{{ settings.cgVisible }}%</span>
           </div>
+          <div class="drawer-setting drawer-appearance-heading">Motion &amp; effects</div>
+          <div class="drawer-setting" :class="{ 'drawer-setting-disabled': !motionState.enabled }">
+            <span>Animation speed</span>
+            <input type="range" min="25" max="300" step="25"
+              v-model.number="settings.animationSpeed" :disabled="!motionState.enabled" />
+            <span class="drawer-setting-value">
+              {{ motionState.enabled ? `${motionState.animationSpeed}%` : 'Off' }}
+            </span>
+          </div>
+          <label class="drawer-setting drawer-toggle-setting drawer-master-motion">
+            <input type="checkbox" v-model="settings.reduceMotion" />
+            <span>Reduce motion (master switch: turn all motion off)</span>
+          </label>
+          <p v-if="settings.reduceMotion" class="drawer-message drawer-motion-note">
+            All motion is off. The effect toggles below are disabled and remember your
+            choices until this is turned off.
+          </p>
+          <label class="drawer-setting drawer-toggle-setting"
+            :class="{ 'drawer-setting-disabled': !motionState.enabled }">
+            <input type="checkbox" v-model="textboxMotionEnabled"
+              :disabled="!motionState.enabled" />
+            <span>Textbox transitions</span>
+          </label>
+          <label class="drawer-setting drawer-toggle-setting"
+            :class="{ 'drawer-setting-disabled': !motionState.enabled }">
+            <input type="checkbox" v-model="portraitMotionEnabled"
+              :disabled="!motionState.enabled" />
+            <span>Portrait focus &amp; transitions</span>
+          </label>
+          <label class="drawer-setting drawer-toggle-setting"
+            :class="{ 'drawer-setting-disabled': !motionState.enabled }">
+            <input type="checkbox" v-model="ambientMotionEnabled"
+              :disabled="!motionState.enabled" />
+            <span>Ambient particle &amp; overlay effects</span>
+          </label>
           <button class="drawer-reset-appearance" @click="resetAppearance">
             Reset reading &amp; display
           </button>
+          <div class="drawer-setting drawer-appearance-heading">Input</div>
+          <label class="drawer-setting drawer-toggle-setting">
+            <input type="checkbox" v-model="settings.enableGamepad" />
+            <span>Enable gamepad</span>
+          </label>
+          <p v-if="settings.enableGamepad && gamepadStatus.connected"
+            class="drawer-message drawer-gamepad-status"
+            aria-live="polite">
+            Connected: {{ gamepadStatus.name }}
+            <template v-if="gamepadStatus.compatibilityLayout"> (compatibility layout)</template>
+          </p>
+          <div class="drawer-setting drawer-appearance-heading">Language &amp; data</div>
           <div class="drawer-setting drawer-language">
             <span>Language</span>
             <div class="language-toggle">
@@ -918,14 +1085,14 @@ async function importBackup(event: Event) {
               accept="application/json,.json" @change="importBackup" />
           </div>
           <p v-if="backupMessage" class="drawer-message">{{ backupMessage }}</p>
-          <story-list ref="storyList" v-model:value="value"
-            :section="homeTab" />
+          <story-list ref="storyList" :value="value"
+            :section="homeTab" @update:value="openStoryFromMenu" />
           <button class="script-button" @click="showText = true">View script</button>
         </n-drawer-content>
       </n-drawer>
       <reading-order-view v-if="showHome"
         v-model:active-tab="homeTab"
-        @select="openStory" @resume="resumeStoryFromHome"
+        @select="openStoryFromMenu" @resume="resumeStoryFromHome"
         @open-menu="showMenu = true" @open-map="openMapForEp">
       </reading-order-view>
       <story-teller v-else ref="teller"
@@ -956,7 +1123,6 @@ async function importBackup(event: Event) {
         @back-to-choice="openAtChoice"
         @resume-checked="resumePromptAllowed = false"
         @timeline-select="timelineSelect"
-        @route-choice="handleRouteChoice"
         @menu="showMenu = true" @home="goHome"
         @navigate="handleNavigate" @open-map="openMap"
         :chunk="chunk"
@@ -1065,6 +1231,13 @@ async function importBackup(event: Event) {
   flex: none;
   width: auto;
   margin: 0;
+}
+.drawer-master-motion {
+  color: #f0f0f2;
+  font-weight: 600;
+}
+.drawer-motion-note {
+  margin-top: -0.3em;
 }
 .drawer-setting-disabled {
   opacity: 0.45;

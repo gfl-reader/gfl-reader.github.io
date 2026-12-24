@@ -9,6 +9,7 @@ interface GeneratedChapterMap {
   sourceGroup?: string;
   groups: string[][];
   edges: { source: string; target: string }[];
+  nested?: boolean;
 }
 
 const generatedChapters = (
@@ -134,12 +135,15 @@ const EP_10_75: Edge[] = [
   { source: '-26-13-1.txt', target: '-26-14-1.txt' },
   { source: '-26-14-1.txt', target: '-27-1-1.txt' },
   { source: '-27-1-1.txt', target: '-28-1-1.txt' },
+  // The three interrogation trees form one sequential chapter. Only the
+  // canonical final node of each tree rolls into the next tree; every side
+  // branch ending remains a real dead end.
+  { source: '-24-15-1.txt', target: '-25-1-1.txt' },
+  { source: '-25-16-2first.txt', target: '-26-1-1.txt' },
 ].map(genId);
 
 const EP_10_75_GROUPS: string[][] = [
-  ['-24-1-1.txt'],
-  ['-25-1-1.txt'],
-  ['-26-1-1.txt'],
+  ['-24-1-1.txt', '-25-1-1.txt', '-26-1-1.txt'],
 ];
 
 const EP_11_5: Edge[] = [
@@ -338,6 +342,16 @@ Object.entries(generatedChapters).forEach(([id, map]) => {
   generatedGroups[id] = map.groups;
 });
 
+/** Falls back to checking the per-map adjacency table directly. */
+export function storylineEdgesBranch(edges: Edge[]): boolean {
+  const targets = new Map<string, Set<string>>();
+  edges.forEach(({ source, target }) => {
+    if (!targets.has(source)) targets.set(source, new Set());
+    targets.get(source)!.add(target);
+  });
+  return [...targets.values()].some((exits) => exits.size > 1);
+}
+
 // Opening tutorial chapters are linear sequences verified against Elmo
 // Library and the cutscene interpreter. Prologue's twelve parts were grouped
 // into only three catalog stories and EP 0's nine stages into two, which left
@@ -395,3 +409,6 @@ export const CHAPTER_GROUPS: Record<string, string[][]> = {
 };
 
 export const MAPPED_CHAPTERS = Object.keys(CHAPTER_EDGES);
+export function hasStorylineBranches(id?: string): boolean {
+  return !!id && storylineEdgesBranch(CHAPTER_EDGES[id] ?? []);
+}
