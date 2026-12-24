@@ -1,0 +1,2598 @@
+{
+ "schemaVersion": 1,
+ "source": "Installed native GFL EN build 30810: raw common_effect inventory + avgpicprefabseffects.ab prefab dump; see .scratch/common-effect-research/report.md",
+ "mediaLegend": {
+  "css": "pure CSS/SVG tint overlay, no native image",
+  "procedural": "pure code particles/weather feasible without runtime native PNG",
+  "procedural-approx": "pure code proxy feasible, native texture needed for exact look",
+  "native-images": "needs native sprite/texture images (or video)",
+  "native-images-particles": "needs native particle textures",
+  "native-shader": "needs custom shader/native textures for exact",
+  "video": "already represented by pvCues.json",
+  "destroy-only": "helper that removes a named effect; no visuals"
+ },
+ "codes": {
+  "202406_Hit": {
+   "family": "ui-animation",
+   "mechanism": "two-layer-fullscreen-hit-images-plus-animators",
+   "media": "native-images",
+   "occurrences": 11,
+   "stories": 8,
+   "priority": 20,
+   "runtimeImages": [
+    "202406_Hit (1024x1024)",
+    "202406_Zhezhao (1628x1024)"
+   ],
+   "note": "1024 hit image + 1628x1024 mask, 2 Animator clips ~1.58/2.83s."
+  },
+  "202406_Hudie": {
+   "family": "overlay-additive",
+   "mechanism": "particle-additive-texture-burst-uv",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "AVG_HUDIE (49x635)"
+   ],
+   "shaders": [
+    "Legacy Shaders/Particles/Additive"
+   ],
+   "note": "49x635 additive texture, single giant particle, paired destroy.",
+   "explicitDestroyCode": "202406_Hudie_destroy"
+  },
+  "202406_Hudie_destroy": {
+   "family": "destroy-helper",
+   "mechanism": "lua-destroy-target",
+   "media": "destroy-only",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Scripts/AVGDestroyEffect removes named target clone.",
+   "destroyTarget": "202406_Hudie",
+   "luaPath": "Scripts/AVGDestroyEffect"
+  },
+  "202406_Lunasia": {
+   "family": "ui-animation",
+   "mechanism": "multi-layer-animated-event-cutin",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "AVG_spiral (2048x2048)",
+    "202406_Starry_Sky (1024x576)",
+    "202406_M4 (1024x1024)",
+    "202406_TarotCard (1024x1024)",
+    "AVG_BLACK (1024x1024)"
+   ],
+   "note": "One-off multi-layer native event cut-in; many 1024 textures + animators.",
+   "explicitDestroyCode": "202406_Lunasia_destroy"
+  },
+  "202406_Lunasia_destroy": {
+   "family": "destroy-helper",
+   "mechanism": "lua-destroy-target",
+   "media": "destroy-only",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Scripts/AVGDestroyEffect removes named target clone.",
+   "destroyTarget": "202406_Lunasia",
+   "luaPath": "Scripts/AVGDestroyEffect"
+  },
+  "2024074_RPKDeath": {
+   "family": "ui-animation",
+   "mechanism": "multi-layer-animated-event-cutin",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "202406_RPKDeath (2048x1153)",
+    "202406_RPKDeath_b (1024x577)",
+    "202407_Blood (89x93)",
+    "202407_Blood2 (110x101)",
+    "AVG_BLACK (1024x1024)"
+   ],
+   "note": "One-off multi-layer native event cut-in; many 1024 textures + animators."
+  },
+  "202407_AK12": {
+   "family": "ui-animation",
+   "mechanism": "multi-layer-animated-event-cutin",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "202407_AK12b (2048x1152)",
+    "AVG_BLACK (1024x1024)"
+   ],
+   "note": "One-off multi-layer native event cut-in; many 1024 textures + animators."
+  },
+  "202407_Henshin": {
+   "family": "ui-animation",
+   "mechanism": "multi-layer-animated-event-cutin",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "202407_Henshin_a (2048x2048)",
+    "202407_Henshin_b (2048x2048)"
+   ],
+   "note": "One-off multi-layer native event cut-in; many 1024 textures + animators."
+  },
+  "202407_Stealth": {
+   "family": "ui-animation",
+   "mechanism": "multi-layer-animated-event-cutin",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "202407_Stealth_b (1024x1024)",
+    "202407_Stealth_c (1024x1024)",
+    "202407_Stealth_a (1024x1024)",
+    "AVG_BLACK (1024x1024)"
+   ],
+   "note": "One-off multi-layer native event cut-in; many 1024 textures + animators."
+  },
+  "202407_TVOff": {
+   "family": "ui-animation",
+   "mechanism": "two-layer-fullscreen-images-plus-animator",
+   "media": "native-images",
+   "occurrences": 6,
+   "stories": 6,
+   "priority": 19,
+   "runtimeImages": [
+    "AVG_BLACK (1024x1024)",
+    "202407_TVOff (1024x653)"
+   ],
+   "note": "Black full-screen layer + 1024x653 TV-off sprite animation 0.25s."
+  },
+  "202410_City_1": {
+   "family": "ui-animation",
+   "mechanism": "multi-layer-animated-event-cutin",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "202410_NightSky_a (1024x1024)",
+    "202410_City_a (1024x1024)",
+    "202410_Bomb (512x512)",
+    "AVG_BLACK (1024x1024)"
+   ],
+   "note": "One-off multi-layer native event cut-in; many 1024 textures + animators."
+  },
+  "202410_City_2": {
+   "family": "ui-animation",
+   "mechanism": "multi-layer-animated-event-cutin",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "202410_NightSky_a (1024x1024)",
+    "202410_NightSky_b (1024x1024)",
+    "202410_NightSky_c (1024x1024)",
+    "202410_NightSky_d (1024x1024)",
+    "202410_City_b (1024x1024)"
+   ],
+   "note": "One-off multi-layer native event cut-in; many 1024 textures + animators."
+  },
+  "202410_FrontSight": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "202410_FrontSight_a (1024x1024)"
+   ],
+   "note": "Single static full-screen 1024 sprite."
+  },
+  "202410_Nele_1": {
+   "family": "ui-animation",
+   "mechanism": "multi-layer-animated-event-cutin",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "202410_Nele_a (1024x1024)",
+    "202410_Nele_a2 (1024x1024)",
+    "AVG_BLACK (1024x1024)"
+   ],
+   "note": "One-off multi-layer native event cut-in; many 1024 textures + animators."
+  },
+  "202410_Nele_2": {
+   "family": "ui-animation",
+   "mechanism": "multi-layer-animated-event-cutin",
+   "media": "native-images",
+   "occurrences": 8,
+   "stories": 2,
+   "priority": 21,
+   "runtimeImages": [
+    "202410_Nele_a (1024x1024)",
+    "202410_Nele_b (1024x1024)",
+    "202410_Nele_b2 (1024x1024)"
+   ],
+   "note": "3 Nele textures layered + white flash + 4 Animators; 8 occ/2 stories."
+  },
+  "202412_Jet_a": {
+   "family": "ui-animation",
+   "mechanism": "multi-layer-animated-event-cutin",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "202412_jet_a (512x512)"
+   ],
+   "note": "One-off multi-layer native event cut-in; many 1024 textures + animators."
+  },
+  "202412_LIVE": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 5,
+   "stories": 3,
+   "priority": 18,
+   "runtimeImages": [
+    "202407_TV (1024x1024)"
+   ],
+   "note": "Single static full-screen 202407_TV 1024x1024 sprite image; no animator."
+  },
+  "202412_UAV_a": {
+   "family": "ui-animation",
+   "mechanism": "multi-layer-animated-event-cutin",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "202412_UAM_MAP_a (1024x1024)",
+    "202407_TV (1024x1024)",
+    "202412_Camera_a (1024x1024)",
+    "AVG_BLACK (1024x1024)"
+   ],
+   "note": "One-off multi-layer native event cut-in; many 1024 textures + animators."
+  },
+  "202412_kx_yan": {
+   "family": "fire-smoke",
+   "mechanism": "particle-fire-smoke-ember-loop-6-emitters",
+   "media": "native-images",
+   "occurrences": 6,
+   "stories": 3,
+   "runtimeImages": [
+    "sbt_yan (128x128)",
+    "qms_lz (10x9)",
+    "juyuan_huo02 (1024x1024)"
+   ],
+   "shaders": [
+    "Particles/Alpha Blended",
+    "Legacy Shaders/Particles/Additive"
+   ],
+   "note": "6-emitter fire/smoke/embers with 128 + 1024 native textures."
+  },
+  "AVG_chuxian_yan": {
+   "family": "ambient-smoke",
+   "mechanism": "particle-billboard-smoke-puff-oneshot-2-emitters",
+   "media": "procedural-approx",
+   "occurrences": 29,
+   "stories": 17,
+   "priority": 9,
+   "runtimeImages": [
+    "penqi_yan (128x128)"
+   ],
+   "shaders": [
+    "Particles/Alpha Blended"
+   ],
+   "note": "Soft smoke puffs, one-shot 4s system + fade; procedural blurred puffs credible, native texture if exact.",
+   "nativeParticles": [
+    {
+     "node": "AVG_cx_yan01",
+     "lengthSeconds": 4.0,
+     "looping": false,
+     "prewarm": false,
+     "maxParticles": 50,
+     "lifetime": [
+      1.0,
+      5.0
+     ],
+     "speed": [
+      1.0,
+      10.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      6.0,
+      12.0
+     ],
+     "emissionRate": 40.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      0.291
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      0.578
+     ],
+     "shapeType": 4,
+     "shapeAngle": 24.638845443725586,
+     "renderMode": 0,
+     "sortingOrder": 45,
+     "materials": [
+      "penqi_yan"
+     ]
+    },
+    {
+     "node": "AVG_cx_yan02",
+     "lengthSeconds": 4.0,
+     "looping": false,
+     "prewarm": false,
+     "maxParticles": 50,
+     "lifetime": [
+      1.0,
+      5.0
+     ],
+     "speed": [
+      1.0,
+      10.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      6.0,
+      12.0
+     ],
+     "emissionRate": 40.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      0.291
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      0.578
+     ],
+     "shapeType": 4,
+     "shapeAngle": 24.638845443725586,
+     "renderMode": 0,
+     "sortingOrder": 45,
+     "materials": [
+      "penqi_yan"
+     ]
+    }
+   ]
+  },
+  "AVG_hui": {
+   "family": "ambient-ash",
+   "mechanism": "particle-custom-blend-dissolve-loop",
+   "media": "native-images",
+   "occurrences": 2,
+   "stories": 2,
+   "runtimeImages": [
+    "dapai_kpsctx_rj (1024x1024)",
+    "kxz_yan (256x256)",
+    "wsj_dlz (64x64)"
+   ],
+   "shaders": [
+    "Particles/BlendDissolve",
+    "Legacy Shaders/Particles/Additive"
+   ],
+   "note": "Ash/smoke with dissolve shader + additive embers; low frequency, skip."
+  },
+  "AVG_ink1": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "AVG_ink2": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 2,
+   "stories": 2,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "AVG_ink3": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "AVG_ink4": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 2,
+   "stories": 2,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "AVG_ink6": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "AVG_niuqubw": {
+   "family": "screen-distortion",
+   "mechanism": "particle-custom-distortion-shader-oneshot",
+   "media": "native-shader",
+   "occurrences": 13,
+   "stories": 6,
+   "priority": 15,
+   "runtimeImages": [
+    "JZS_shui_bw02 (512x512)",
+    "dapai_kpsctx_rj (1024x1024)"
+   ],
+   "note": "Full-screen 3s heat-haze/distortion shader (2 textures); CSS/SVG only rough proxy, not exact.",
+   "nativeParticles": [
+    {
+     "node": "AVG_niuqubw01",
+     "lengthSeconds": 3.0,
+     "looping": false,
+     "prewarm": false,
+     "maxParticles": 1,
+     "lifetime": 3.0,
+     "speed": 0.0,
+     "gravity": 0.0,
+     "startSize": 20.0,
+     "emissionRate": 0.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shapeType": 4,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 49,
+     "materials": [
+      "AVG_niuqubw"
+     ]
+    },
+    {
+     "node": "AVG_niuqubw02",
+     "lengthSeconds": 3.0,
+     "looping": false,
+     "prewarm": false,
+     "maxParticles": 1,
+     "lifetime": 3.0,
+     "speed": 0.0,
+     "gravity": 0.0,
+     "startSize": 20.0,
+     "emissionRate": 0.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shapeType": 4,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 49,
+     "materials": [
+      "AVG_niuqubw"
+     ]
+    },
+    {
+     "node": "AVG_niuqubw03",
+     "lengthSeconds": 3.0,
+     "looping": false,
+     "prewarm": false,
+     "maxParticles": 1,
+     "lifetime": 3.0,
+     "speed": 0.0,
+     "gravity": 0.0,
+     "startSize": 20.0,
+     "emissionRate": 0.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shapeType": 4,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 49,
+     "materials": [
+      "AVG_niuqubw"
+     ]
+    }
+   ]
+  },
+  "AVG_qipao": {
+   "family": "ambient",
+   "mechanism": "particle-billboard-bubble-loop-6-emitters",
+   "media": "procedural-approx",
+   "occurrences": 6,
+   "stories": 6,
+   "priority": 7,
+   "runtimeImages": [
+    "AVG_qipao (256x256)"
+   ],
+   "shaders": [
+    "Particles/Alpha Blended"
+   ],
+   "note": "Translucent blue bubbles; procedural radial gradients credible.",
+   "nativeParticles": [
+    {
+     "node": "AVG_qipao01",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": true,
+     "maxParticles": 20,
+     "lifetime": [
+      2.0,
+      7.0
+     ],
+     "speed": [
+      1.0,
+      3.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.20000000298023224,
+      0.8999999761581421
+     ],
+     "emissionRate": 17.0,
+     "startColorMin": [
+      0.875,
+      0.974,
+      1.0,
+      0.403
+     ],
+     "startColorMax": [
+      0.566,
+      0.892,
+      1.0,
+      0.578
+     ],
+     "shapeType": 4,
+     "shapeAngle": 0.0,
+     "renderMode": 0,
+     "sortingOrder": 41,
+     "materials": [
+      "AVG_qipao"
+     ]
+    },
+    {
+     "node": "AVG_qipao02",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": false,
+     "maxParticles": 7,
+     "lifetime": [
+      2.0,
+      5.0
+     ],
+     "speed": [
+      1.0,
+      3.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.20000000298023224,
+      0.8999999761581421
+     ],
+     "emissionRate": [
+      4.0,
+      7.0
+     ],
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      0.291
+     ],
+     "startColorMax": [
+      0.566,
+      0.892,
+      1.0,
+      0.366
+     ],
+     "shapeType": 12,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 1,
+     "materials": [
+      "AVG_qipao"
+     ]
+    },
+    {
+     "node": "AVG_qpx01",
+     "lengthSeconds": 10.0,
+     "looping": true,
+     "prewarm": false,
+     "maxParticles": 10,
+     "lifetime": [
+      3.0,
+      5.0
+     ],
+     "speed": [
+      1.5,
+      3.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.4000000059604645,
+      0.699999988079071
+     ],
+     "emissionRate": 0.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      0.291
+     ],
+     "startColorMax": [
+      0.566,
+      0.892,
+      1.0,
+      0.366
+     ],
+     "shapeType": 12,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 3,
+     "materials": [
+      "AVG_qipao"
+     ]
+    },
+    {
+     "node": "AVG_qpx02",
+     "lengthSeconds": 10.0,
+     "looping": true,
+     "prewarm": false,
+     "maxParticles": 10,
+     "lifetime": [
+      3.0,
+      5.0
+     ],
+     "speed": [
+      1.5,
+      3.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.4000000059604645,
+      0.699999988079071
+     ],
+     "emissionRate": 0.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      0.291
+     ],
+     "startColorMax": [
+      0.566,
+      0.892,
+      1.0,
+      0.366
+     ],
+     "shapeType": 12,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 3,
+     "materials": [
+      "AVG_qipao"
+     ]
+    },
+    {
+     "node": "AVG_qpx03",
+     "lengthSeconds": 10.0,
+     "looping": true,
+     "prewarm": false,
+     "maxParticles": 10,
+     "lifetime": [
+      3.0,
+      5.0
+     ],
+     "speed": [
+      1.5,
+      3.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.4000000059604645,
+      0.699999988079071
+     ],
+     "emissionRate": 0.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      0.291
+     ],
+     "startColorMax": [
+      0.566,
+      0.892,
+      1.0,
+      0.366
+     ],
+     "shapeType": 12,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 3,
+     "materials": [
+      "AVG_qipao"
+     ]
+    },
+    {
+     "node": "AVG_qpx04",
+     "lengthSeconds": 10.0,
+     "looping": true,
+     "prewarm": false,
+     "maxParticles": 10,
+     "lifetime": [
+      3.0,
+      5.0
+     ],
+     "speed": [
+      1.5,
+      3.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.4000000059604645,
+      0.699999988079071
+     ],
+     "emissionRate": 0.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      0.291
+     ],
+     "startColorMax": [
+      0.566,
+      0.892,
+      1.0,
+      0.366
+     ],
+     "shapeType": 12,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 3,
+     "materials": [
+      "AVG_qipao"
+     ]
+    }
+   ]
+  },
+  "AVG_xiaxue": {
+   "family": "weather",
+   "mechanism": "particle-billboard-continuous-snow",
+   "media": "procedural",
+   "occurrences": 18,
+   "stories": 10,
+   "priority": 3,
+   "runtimeImages": [
+    "xuehua (64x64)"
+   ],
+   "shaders": [
+    "Particles/Alpha Blended"
+   ],
+   "note": "Small snowflake particles (64x64 procedural/reused), loop + prewarm.",
+   "nativeParticles": [
+    {
+     "node": "AVG_xiaxue",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": true,
+     "maxParticles": 400,
+     "lifetime": [
+      3.0,
+      5.0
+     ],
+     "speed": [
+      0.5,
+      1.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.05000000074505806,
+      0.029999999329447746
+     ],
+     "emissionRate": 100.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shapeType": 8,
+     "shapeAngle": 0.0,
+     "renderMode": 0,
+     "sortingOrder": 70,
+     "materials": [
+      "xuehua_ab"
+     ]
+    }
+   ]
+  },
+  "AVG_yinghua": {
+   "family": "ambient",
+   "mechanism": "particle-billboard-pink-petal-loop",
+   "media": "procedural-approx",
+   "occurrences": 3,
+   "stories": 2,
+   "priority": 11,
+   "runtimeImages": [
+    "huaban (128x128)"
+   ],
+   "shaders": [
+    "Particles/Alpha Blended"
+   ],
+   "note": "Pink petal texture; procedural ellipse/petal particles credible.",
+   "nativeParticles": [
+    {
+     "node": "AVG_yinghua",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": true,
+     "maxParticles": 50,
+     "lifetime": [
+      2.0,
+      4.0
+     ],
+     "speed": [
+      2.0,
+      4.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.25,
+      0.4000000059604645
+     ],
+     "emissionRate": 35.0,
+     "startColorMin": [
+      1.0,
+      0.868,
+      0.914,
+      1.0
+     ],
+     "startColorMax": [
+      1.0,
+      0.64,
+      0.692,
+      1.0
+     ],
+     "shapeType": 4,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 41,
+     "materials": [
+      "huaban_ab"
+     ]
+    }
+   ]
+  },
+  "AVG_yinghua_bai": {
+   "family": "ambient",
+   "mechanism": "particle-billboard-white-petal-loop",
+   "media": "procedural-approx",
+   "occurrences": 1,
+   "stories": 1,
+   "priority": 11,
+   "runtimeImages": [
+    "huaban (128x128)"
+   ],
+   "shaders": [
+    "Particles/Alpha Blended"
+   ],
+   "note": "White petal variant.",
+   "nativeParticles": [
+    {
+     "node": "AVG_yinghua_bai",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": true,
+     "maxParticles": 50,
+     "lifetime": [
+      2.0,
+      4.0
+     ],
+     "speed": [
+      2.0,
+      4.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.25,
+      0.4000000059604645
+     ],
+     "emissionRate": 35.0,
+     "startColorMin": [
+      1.0,
+      0.868,
+      0.914,
+      1.0
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shapeType": 4,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 41,
+     "materials": [
+      "huaban_ab"
+     ]
+    }
+   ]
+  },
+  "AVG_zhayan": {
+   "family": "ui-animation",
+   "mechanism": "particle-uv-texture-sheet-oneshot",
+   "media": "native-images",
+   "occurrences": 3,
+   "stories": 3,
+   "runtimeImages": [
+    "AVG_zhayan (1024x512)"
+   ],
+   "shaders": [
+    "Particles/Alpha Blended"
+   ],
+   "note": "Single UV-sheet particle using 1024x512 native texture; requires image frames."
+  },
+  "AllSeeingEye01": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "AllSeeingEye02": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "AllSeeingEye03": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "AllSeeingEye04": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "CJX_avg_hb": {
+   "family": "overlay-mesh",
+   "mechanism": "mesh-renderer-alpha-blended-texture-animator",
+   "media": "native-images",
+   "occurrences": 2,
+   "stories": 2,
+   "runtimeImages": [
+    "CJ_avg_hb (246x251)"
+   ],
+   "note": "Mesh ribbon with 246x251 texture + Animator; low frequency."
+  },
+  "CJX_xm_yan": {
+   "family": "ambient-smoke",
+   "mechanism": "particle-billboard-smoke-plus-dust-loop",
+   "media": "procedural-approx",
+   "occurrences": 5,
+   "stories": 4,
+   "priority": 13,
+   "runtimeImages": [
+    "CJ_xm_yan (128x128)",
+    "cj_shizi (16x14)"
+   ],
+   "note": "Slow smoke + dust; procedural puffs credible, native textures if exact.",
+   "nativeParticles": [
+    {
+     "node": "CJ_xm_yan",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": false,
+     "maxParticles": 50,
+     "lifetime": [
+      4.0,
+      7.0
+     ],
+     "speed": [
+      0.5,
+      1.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      4.0,
+      6.0
+     ],
+     "emissionRate": 120.0,
+     "startColorMin": [
+      0.632,
+      0.632,
+      0.632,
+      0.314
+     ],
+     "startColorMax": [
+      0.868,
+      0.868,
+      0.868,
+      0.235
+     ],
+     "shapeType": 4,
+     "shapeAngle": 0.0,
+     "renderMode": 0,
+     "sortingOrder": 41,
+     "materials": [
+      "CJ_xm_yan",
+      "CJ_xm_yan"
+     ]
+    },
+    {
+     "node": "CJ_xm_huichen",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": false,
+     "maxParticles": 30,
+     "lifetime": [
+      4.0,
+      7.0
+     ],
+     "speed": [
+      0.5,
+      1.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.05000000074505806,
+      0.10000000149011612
+     ],
+     "emissionRate": 60.0,
+     "startColorMin": [
+      0.14,
+      0.14,
+      0.14,
+      1.0
+     ],
+     "startColorMax": [
+      0.647,
+      0.647,
+      0.647,
+      1.0
+     ],
+     "shapeType": 4,
+     "shapeAngle": 0.0,
+     "renderMode": 0,
+     "sortingOrder": 42,
+     "materials": [
+      "cj_shizi",
+      "cj_shizi"
+     ]
+    }
+   ]
+  },
+  "CJX_yanhua_bf": {
+   "family": "fireworks",
+   "mechanism": "multi-particle-fireworks-show-35-systems",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "qms_lz (10x9)",
+    "sgd_bzgq (128x128)"
+   ],
+   "shaders": [
+    "Legacy Shaders/Particles/Additive"
+   ],
+   "note": "35 particle systems; one occurrence; skip."
+  },
+  "CJ_WC_piaofu": {
+   "family": "ambient",
+   "mechanism": "particle-billboard-floating-dust-loop-2-emitters",
+   "media": "procedural-approx",
+   "occurrences": 22,
+   "stories": 13,
+   "priority": 10,
+   "runtimeImages": [
+    "DDL_an_lz (128x128)"
+   ],
+   "shaders": [
+    "Particles/Alpha Blended"
+   ],
+   "note": "Soft warm grey out-of-focus motes; procedural blurred dots credible.",
+   "explicitDestroyCode": "CJ_WC_piaofu_destroy",
+   "nativeParticles": [
+    {
+     "node": "weichen_piaofu01",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": false,
+     "maxParticles": 100,
+     "lifetime": [
+      5.0,
+      10.0
+     ],
+     "speed": 0.0,
+     "gravity": 0.0,
+     "startSize": [
+      0.15000000596046448,
+      0.30000001192092896
+     ],
+     "emissionRate": 50.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "startColorMax": [
+      0.912,
+      0.861,
+      0.751,
+      1.0
+     ],
+     "shapeType": 8,
+     "shapeAngle": 9.4766206741333,
+     "renderMode": 0,
+     "sortingOrder": 55,
+     "materials": [
+      "DDL_an_lz",
+      "DDL_an_lz"
+     ]
+    },
+    {
+     "node": "weichen_piaofu02",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": false,
+     "maxParticles": 100,
+     "lifetime": [
+      5.0,
+      10.0
+     ],
+     "speed": 0.0,
+     "gravity": 0.0,
+     "startSize": [
+      0.15000000596046448,
+      0.30000001192092896
+     ],
+     "emissionRate": 50.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      0.588
+     ],
+     "startColorMax": [
+      0.912,
+      0.861,
+      0.751,
+      0.784
+     ],
+     "shapeType": 5,
+     "shapeAngle": 64.0237808227539,
+     "renderMode": 0,
+     "sortingOrder": 55,
+     "materials": [
+      "DDL_an_lz",
+      "DDL_an_lz"
+     ]
+    }
+   ]
+  },
+  "CJ_WC_piaofu_destroy": {
+   "family": "destroy-helper",
+   "mechanism": "lua-destroy-target",
+   "media": "destroy-only",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Scripts/AVGDestroyEffect removes named target clone.",
+   "destroyTarget": "CJ_WC_piaofu",
+   "luaPath": "Scripts/AVGDestroyEffect"
+  },
+  "CJ_fire": {
+   "family": "fire",
+   "mechanism": "particle-additive-fire-loop-3-emitters",
+   "media": "native-images",
+   "occurrences": 6,
+   "stories": 5,
+   "priority": 16,
+   "runtimeImages": [
+    "juyuan_huo01 (1024x1024)",
+    "juyuan_huo02 (1024x1024)"
+   ],
+   "shaders": [
+    "Legacy Shaders/Particles/Additive"
+   ],
+   "note": "Campfire flame/smoke/embers with 1024x1024 native textures; needs runtime images for fidelity.",
+   "nativeParticles": [
+    {
+     "node": "juyuan_hy01",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": false,
+     "maxParticles": 100,
+     "lifetime": [
+      3.0,
+      5.0
+     ],
+     "speed": [
+      1.5,
+      2.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      6.0,
+      10.0
+     ],
+     "emissionRate": 100.0,
+     "startColorMin": [
+      0.985,
+      0.587,
+      0.159,
+      0.196
+     ],
+     "startColorMax": [
+      1.0,
+      0.848,
+      0.0,
+      0.196
+     ],
+     "shapeType": 4,
+     "shapeAngle": 0.10021243989467621,
+     "renderMode": 0,
+     "sortingOrder": 42,
+     "materials": [
+      "juyuan_huo01",
+      "juyuan_huo01"
+     ]
+    },
+    {
+     "node": "juyuan_hy02",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": false,
+     "maxParticles": 100,
+     "lifetime": [
+      4.0,
+      8.0
+     ],
+     "speed": [
+      1.0,
+      1.5
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      5.0,
+      10.0
+     ],
+     "emissionRate": 100.0,
+     "startColorMin": [
+      0.64,
+      0.009,
+      0.009,
+      0.118
+     ],
+     "startColorMax": [
+      1.0,
+      0.328,
+      0.081,
+      0.118
+     ],
+     "shapeType": 5,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 41,
+     "materials": [
+      "juyuan_huo02",
+      "juyuan_huo02"
+     ]
+    },
+    {
+     "node": "juyuan_hx",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": false,
+     "maxParticles": 80,
+     "lifetime": [
+      4.0,
+      6.0
+     ],
+     "speed": [
+      1.5,
+      2.5
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.029999999329447746,
+      0.10000000149011612
+     ],
+     "emissionRate": 80.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shapeType": 12,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 42,
+     "materials": [
+      "juyuan_huo02",
+      "juyuan_huo02"
+     ]
+    }
+   ]
+  },
+  "CJ_piaodai": {
+   "family": "ambient-ribbon",
+   "mechanism": "particle-additive-ribbon-plus-spark-loop",
+   "media": "native-images",
+   "occurrences": 6,
+   "stories": 4,
+   "runtimeImages": [
+    "CJ_piaodai (512x512)",
+    "DDL_an_g (128x128)"
+   ],
+   "shaders": [
+    "Legacy Shaders/Particles/Additive",
+    "Mobile/Particles/Additive"
+   ],
+   "note": "Ribbons/leaves with 512 + 128 native textures; needs runtime images."
+  },
+  "CJ_rain": {
+   "family": "weather",
+   "mechanism": "particle-billboard-continuous-rain",
+   "media": "procedural",
+   "occurrences": 37,
+   "stories": 30,
+   "priority": 2,
+   "runtimeImages": [],
+   "genericParticleTexture": [
+    "Default-Particle (64x64)"
+   ],
+   "shaders": [
+    "Legacy Shaders/Particles/Alpha Blended Premultiply"
+   ],
+   "note": "Generic Default-Particle dots; trivial procedural rain streaks.",
+   "explicitDestroyCode": "CJ_rain_destroy",
+   "nativeParticles": [
+    {
+     "node": "rainaaaaa",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": false,
+     "maxParticles": 200,
+     "lifetime": [
+      0.20000000298023224,
+      0.4000000059604645
+     ],
+     "speed": [
+      -60.0,
+      -100.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.019999999552965164,
+      0.05000000074505806
+     ],
+     "emissionRate": 200.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shapeType": 12,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 43,
+     "materials": [
+      "Default-Particle"
+     ]
+    }
+   ]
+  },
+  "CJ_rain_destroy": {
+   "family": "destroy-helper",
+   "mechanism": "lua-destroy-target",
+   "media": "destroy-only",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Scripts/AVGDestroyEffect removes named target clone.",
+   "destroyTarget": "CJ_rain",
+   "luaPath": "Scripts/AVGDestroyEffect"
+  },
+  "CJ_snow": {
+   "family": "weather",
+   "mechanism": "particle-billboard-continuous-snow",
+   "media": "procedural",
+   "occurrences": 8,
+   "stories": 5,
+   "priority": 5,
+   "runtimeImages": [],
+   "genericParticleTexture": [
+    "Default-Particle (64x64)"
+   ],
+   "shaders": [
+    "Legacy Shaders/Particles/Alpha Blended Premultiply"
+   ],
+   "note": "Generic Default-Particle large slow snow, loop + prewarm.",
+   "nativeParticles": [
+    {
+     "node": "snowaaaaa",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": true,
+     "maxParticles": 200,
+     "lifetime": [
+      10.0,
+      20.0
+     ],
+     "speed": [
+      0.5,
+      2.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.20000000298023224,
+      0.6000000238418579
+     ],
+     "emissionRate": 200.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shapeType": 4,
+     "shapeAngle": 18.0,
+     "renderMode": 0,
+     "sortingOrder": 43,
+     "materials": [
+      "Default-Particle"
+     ]
+    }
+   ]
+  },
+  "CJ_suduxian": {
+   "family": "speed-lines",
+   "mechanism": "particle-stretched-speedlines",
+   "media": "procedural",
+   "occurrences": 7,
+   "stories": 4,
+   "priority": 4,
+   "runtimeImages": [],
+   "genericParticleTexture": [
+    "Default-Particle (64x64)"
+   ],
+   "shaders": [
+    "Legacy Shaders/Particles/Alpha Blended Premultiply"
+   ],
+   "note": "Stretched-billboard speed lines, explicit destroy pair.",
+   "explicitDestroyCode": "CJ_suduxian_destroy",
+   "nativeParticles": [
+    {
+     "node": "suduxian",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": true,
+     "maxParticles": 200,
+     "lifetime": [
+      0.5,
+      1.0
+     ],
+     "speed": [
+      -10.0,
+      -15.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.10000000149011612,
+      0.30000001192092896
+     ],
+     "emissionRate": 200.0,
+     "startColorMin": [
+      0.471,
+      0.471,
+      0.471,
+      1.0
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shapeType": 10,
+     "shapeAngle": 25.0,
+     "renderMode": 1,
+     "sortingOrder": 43,
+     "materials": [
+      "Default-Particle"
+     ]
+    }
+   ]
+  },
+  "CJ_suduxian_destroy": {
+   "family": "destroy-helper",
+   "mechanism": "lua-destroy-target",
+   "media": "destroy-only",
+   "occurrences": 7,
+   "stories": 4,
+   "runtimeImages": [],
+   "note": "Destroys CJ_suduxian clone.",
+   "destroyTarget": "CJ_suduxian",
+   "luaPath": "Scripts/AVGDestroyEffect"
+  },
+  "CJ_zidan": {
+   "family": "action",
+   "mechanism": "particle-uv-stretch-bullet-flash-oneshot",
+   "media": "procedural-approx",
+   "occurrences": 9,
+   "stories": 8,
+   "priority": 12,
+   "runtimeImages": [
+    "CJ_zidan (128x128)"
+   ],
+   "shaders": [
+    "Particles/Alpha Blended"
+   ],
+   "note": "0.3 s one-shot stretched bullet streak/growth; procedural streak credible.",
+   "nativeParticles": [
+    {
+     "node": "zidan",
+     "lengthSeconds": 0.30000001192092896,
+     "looping": false,
+     "prewarm": false,
+     "maxParticles": 1,
+     "lifetime": 0.30000001192092896,
+     "speed": 0.0,
+     "gravity": 0.0,
+     "startSize": 40.0,
+     "emissionRate": 0.0,
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "shapeType": 12,
+     "shapeAngle": 25.0,
+     "renderMode": 0,
+     "sortingOrder": 43,
+     "materials": [
+      "CJ_zidan"
+     ]
+    }
+   ]
+  },
+  "DoomsdayClock01": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "DoomsdayClock02": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "DoomsdayClock03": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "DoomsdayClock04": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "DoomsdayClock05": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "DoomsdayClock06": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "DoomsdayClock07": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "Medal_item": {
+   "family": "item-showcase",
+   "mechanism": "ui-image-plus-particles-mesh-tweens",
+   "media": "native-images",
+   "occurrences": 2,
+   "stories": 1,
+   "runtimeImages": [
+    "AVG_Medal (1248x1460)",
+    "move (256x256)",
+    "HZ_zz (256x256)",
+    "penqi_xx (128x128)"
+   ],
+   "shaders": [
+    "Legacy Shaders/Particles/Additive"
+   ],
+   "note": "Medal showcase; 2 occ one story."
+  },
+  "NPC_TV_0": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(0) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(0) 1024x1024."
+  },
+  "NPC_TV_1": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(1) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(1) 1024x1024."
+  },
+  "NPC_TV_10": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(10) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(10) 1024x1024."
+  },
+  "NPC_TV_11": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 2,
+   "stories": 2,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(11) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(11) 1024x1024."
+  },
+  "NPC_TV_12": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(12) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(12) 1024x1024."
+  },
+  "NPC_TV_13": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 2,
+   "stories": 1,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(13) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(13) 1024x1024."
+  },
+  "NPC_TV_14": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 9,
+   "stories": 8,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(14) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(14) 1024x1024."
+  },
+  "NPC_TV_15": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 5,
+   "stories": 3,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(15) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(15) 1024x1024."
+  },
+  "NPC_TV_16": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(16) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(16) 1024x1024."
+  },
+  "NPC_TV_17": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(17) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(17) 1024x1024."
+  },
+  "NPC_TV_18": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(18) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(18) 1024x1024."
+  },
+  "NPC_TV_19": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(19) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(19) 1024x1024."
+  },
+  "NPC_TV_2": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(2) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(2) 1024x1024."
+  },
+  "NPC_TV_3": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 3,
+   "stories": 2,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(3) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(3) 1024x1024."
+  },
+  "NPC_TV_4": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(4) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(4) 1024x1024."
+  },
+  "NPC_TV_5": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 2,
+   "stories": 2,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(5) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(5) 1024x1024."
+  },
+  "NPC_TV_6": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 2,
+   "stories": 2,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(6) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(6) 1024x1024."
+  },
+  "NPC_TV_7": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 3,
+   "stories": 3,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(7) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(7) 1024x1024."
+  },
+  "NPC_TV_8": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 2,
+   "stories": 1,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(8) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(8) 1024x1024."
+  },
+  "NPC_TV_9": {
+   "family": "ui-image",
+   "mechanism": "canvas-eximage-fullscreen-static-sprite",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "priority": 17,
+   "runtimeImages": [
+    "NPC-news(9) (1024x1024)"
+   ],
+   "note": "Static full-screen news image NPC-news(9) 1024x1024."
+  },
+  "NoiseVideo": {
+   "family": "video",
+   "mechanism": "AVGVideoPlayer/USM movie",
+   "media": "video",
+   "occurrences": 16,
+   "stories": 9,
+   "runtimeImages": [],
+   "note": "Already covered by pvCues.json.",
+   "handledByPv": true
+  },
+  "RedScreen": {
+   "family": "ui-tint",
+   "mechanism": "canvas-eximage-fullscreen-solid-color-tint",
+   "media": "css",
+   "occurrences": 10,
+   "stories": 6,
+   "priority": 1,
+   "runtimeImages": [],
+   "note": "Full-screen red tint; exact CSS color available; no texture/animator.",
+   "nativeColor": [
+    0.498207,
+    0.0,
+    0.0,
+    0.36
+   ],
+   "nativeSprite": "白色块",
+   "nativeCanvasSortingOrder": 40
+  },
+  "Saga_Ai_item": {
+   "family": "item-showcase",
+   "mechanism": "ui-image-plus-particles-mesh-tweens",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "Saga_Ai_item (2048x2048)"
+   ],
+   "note": "Saga item showcase icon 2048x2048 + fx; low frequency."
+  },
+  "Saga_Junko_item": {
+   "family": "item-showcase",
+   "mechanism": "ui-image-plus-particles-mesh-tweens",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "Saga_Junko_item (2048x2048)"
+   ],
+   "note": "Saga item showcase icon 2048x2048 + fx; low frequency."
+  },
+  "Saga_Lily_item": {
+   "family": "item-showcase",
+   "mechanism": "ui-image-plus-particles-mesh-tweens",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "Saga_Lily_item (2048x2048)"
+   ],
+   "note": "Saga item showcase icon 2048x2048 + fx; low frequency."
+  },
+  "Saga_Saki_item": {
+   "family": "item-showcase",
+   "mechanism": "ui-image-plus-particles-mesh-tweens",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "Saga_Saki_item (2048x2048)"
+   ],
+   "note": "Saga item showcase icon 2048x2048 + fx; low frequency."
+  },
+  "Saga_Sakura_item": {
+   "family": "item-showcase",
+   "mechanism": "ui-image-plus-particles-mesh-tweens",
+   "media": "native-images",
+   "occurrences": 2,
+   "stories": 1,
+   "runtimeImages": [
+    "Saga_Sakura_item (2048x2048)"
+   ],
+   "note": "Saga item showcase icon 2048x2048 + fx; low frequency."
+  },
+  "Saga_Tae_item": {
+   "family": "item-showcase",
+   "mechanism": "ui-image-plus-particles-mesh-tweens",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "Saga_Tae_item (2048x2048)"
+   ],
+   "note": "Saga item showcase icon 2048x2048 + fx; low frequency."
+  },
+  "Saga_Yugiri_item": {
+   "family": "item-showcase",
+   "mechanism": "ui-image-plus-particles-mesh-tweens",
+   "media": "native-images",
+   "occurrences": 1,
+   "stories": 1,
+   "runtimeImages": [
+    "CJ_avg_hb (246x251)",
+    "Saga_Yuugiri_item (2048x2048)"
+   ],
+   "note": "Saga item showcase icon 2048x2048 + fx; low frequency.",
+   "prefabNameMismatch": {
+    "rawCode": "Saga_Yugiri_item",
+    "installedPrefab": "Saga_Yuugiri_item",
+    "note": "Native AVGPicPrefabs/Effects/Saga_Yugiri_item does not exist; assets extracted from canonical Saga_Yuugiri_item prefab only for optional intended fallback."
+   }
+  },
+  "Snowstorm_02": {
+   "family": "weather",
+   "mechanism": "particle-billboard-plus-stretched-snow-burst",
+   "media": "procedural-approx",
+   "occurrences": 3,
+   "stories": 1,
+   "priority": 6,
+   "runtimeImages": [
+    "dhsd_lz (128x128)",
+    "penqi_yan (128x128)"
+   ],
+   "shaders": [
+    "Legacy Shaders/Particles/Additive",
+    "Particles/Alpha Blended"
+   ],
+   "note": "One-shot 2-layer blizzard burst, no native PNG needed for reasonable proxy.",
+   "nativeParticles": [
+    {
+     "node": "xiaoxue",
+     "lengthSeconds": 2.5,
+     "looping": false,
+     "prewarm": false,
+     "maxParticles": 500,
+     "lifetime": [
+      1.0,
+      1.5
+     ],
+     "speed": {
+      "mode": 2,
+      "curve": [
+       [
+        0.0024,
+        0.141202,
+        2.4688,
+        2.4688
+       ],
+       [
+        0.2124,
+        0.406385,
+        1.5086,
+        1.5086
+       ],
+       [
+        0.3699,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.7205,
+        1.0,
+        -0.0253,
+        -0.0253
+       ],
+       [
+        1.0,
+        0.037465,
+        -3.036,
+        -3.036
+       ]
+      ]
+     },
+     "gravity": 0.0,
+     "startSize": [
+      0.20000000298023224,
+      0.4000000059604645
+     ],
+     "emissionRate": {
+      "mode": 1,
+      "curve": [
+       [
+        0.0,
+        0.014418,
+        0.1442,
+        0.1442
+       ],
+       [
+        0.2557,
+        0.27592,
+        1.2866,
+        1.2866
+       ],
+       [
+        0.4845,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.8798,
+        0.866621,
+        -0.7218,
+        -0.7218
+       ],
+       [
+        1.0,
+        0.262243,
+        -3.5778,
+        -3.5778
+       ]
+      ]
+     },
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      0.518
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      0.275
+     ],
+     "shapeType": 8,
+     "shapeAngle": 46.900001525878906,
+     "renderMode": 1,
+     "sortingOrder": 44,
+     "materials": [
+      "dhsd_lz"
+     ]
+    },
+    {
+     "node": "daxue",
+     "lengthSeconds": 1.5,
+     "looping": false,
+     "prewarm": false,
+     "maxParticles": 250,
+     "lifetime": [
+      0.800000011920929,
+      1.0
+     ],
+     "speed": {
+      "mode": 2,
+      "curve": [
+       [
+        0.0,
+        0.377515,
+        3.4279,
+        3.4279
+       ],
+       [
+        0.2745,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.5487,
+        1.0,
+        -0.0253,
+        -0.0253
+       ],
+       [
+        1.0,
+        0.037465,
+        -3.036,
+        -3.036
+       ]
+      ]
+     },
+     "gravity": 0.0,
+     "startSize": [
+      10.0,
+      14.0
+     ],
+     "emissionRate": {
+      "mode": 1,
+      "curve": [
+       [
+        0.0,
+        0.095103,
+        0.1442,
+        0.1442
+       ],
+       [
+        0.2175,
+        0.183705,
+        1.0239,
+        1.0239
+       ],
+       [
+        0.3771,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.844,
+        0.705241,
+        -1.4902,
+        -1.4902
+       ],
+       [
+        1.0,
+        0.268007,
+        -3.5778,
+        -3.5778
+       ]
+      ]
+     },
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      0.082
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      0.231
+     ],
+     "shapeType": 8,
+     "shapeAngle": 67.30000305175781,
+     "renderMode": 0,
+     "sortingOrder": 43,
+     "materials": [
+      "penqi_yan"
+     ]
+    }
+   ]
+  },
+  "Snowstorm_03": {
+   "family": "weather",
+   "mechanism": "particle-billboard-plus-stretched-snow-burst",
+   "media": "procedural-approx",
+   "occurrences": 1,
+   "stories": 1,
+   "priority": 14,
+   "runtimeImages": [
+    "dhsd_lz (128x128)",
+    "penqi_yan (128x128)"
+   ],
+   "shaders": [
+    "Legacy Shaders/Particles/Additive",
+    "Particles/Alpha Blended"
+   ],
+   "note": "Same as Snowstorm_02 with different cone angle.",
+   "nativeParticles": [
+    {
+     "node": "xiaoxue",
+     "lengthSeconds": 2.5,
+     "looping": false,
+     "prewarm": false,
+     "maxParticles": 500,
+     "lifetime": [
+      1.0,
+      1.5
+     ],
+     "speed": {
+      "mode": 2,
+      "curve": [
+       [
+        0.0024,
+        0.141202,
+        2.4688,
+        2.4688
+       ],
+       [
+        0.2124,
+        0.406385,
+        1.5086,
+        1.5086
+       ],
+       [
+        0.3699,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.7205,
+        1.0,
+        -0.0253,
+        -0.0253
+       ],
+       [
+        1.0,
+        0.037465,
+        -3.036,
+        -3.036
+       ]
+      ]
+     },
+     "gravity": 0.0,
+     "startSize": [
+      0.20000000298023224,
+      0.4000000059604645
+     ],
+     "emissionRate": {
+      "mode": 1,
+      "curve": [
+       [
+        0.0,
+        0.014418,
+        0.1442,
+        0.1442
+       ],
+       [
+        0.2557,
+        0.27592,
+        1.2866,
+        1.2866
+       ],
+       [
+        0.4845,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.8798,
+        0.866621,
+        -0.7218,
+        -0.7218
+       ],
+       [
+        1.0,
+        0.262243,
+        -3.5778,
+        -3.5778
+       ]
+      ]
+     },
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      0.518
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      0.275
+     ],
+     "shapeType": 8,
+     "shapeAngle": 75.0,
+     "renderMode": 1,
+     "sortingOrder": 44,
+     "materials": [
+      "dhsd_lz"
+     ]
+    },
+    {
+     "node": "daxue",
+     "lengthSeconds": 1.5,
+     "looping": false,
+     "prewarm": false,
+     "maxParticles": 250,
+     "lifetime": [
+      0.800000011920929,
+      1.0
+     ],
+     "speed": {
+      "mode": 2,
+      "curve": [
+       [
+        0.0,
+        0.377515,
+        3.4279,
+        3.4279
+       ],
+       [
+        0.2745,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.5487,
+        1.0,
+        -0.0253,
+        -0.0253
+       ],
+       [
+        1.0,
+        0.037465,
+        -3.036,
+        -3.036
+       ]
+      ]
+     },
+     "gravity": 0.0,
+     "startSize": [
+      10.0,
+      14.0
+     ],
+     "emissionRate": {
+      "mode": 1,
+      "curve": [
+       [
+        0.0,
+        0.095103,
+        0.1442,
+        0.1442
+       ],
+       [
+        0.2175,
+        0.183705,
+        1.0239,
+        1.0239
+       ],
+       [
+        0.3771,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.844,
+        0.705241,
+        -1.4902,
+        -1.4902
+       ],
+       [
+        1.0,
+        0.268007,
+        -3.5778,
+        -3.5778
+       ]
+      ]
+     },
+     "startColorMin": [
+      1.0,
+      1.0,
+      1.0,
+      0.082
+     ],
+     "startColorMax": [
+      1.0,
+      1.0,
+      1.0,
+      0.231
+     ],
+     "shapeType": 8,
+     "shapeAngle": 75.0,
+     "renderMode": 0,
+     "sortingOrder": 43,
+     "materials": [
+      "penqi_yan"
+     ]
+    }
+   ]
+  },
+  "changjing_huafen": {
+   "family": "ambient",
+   "mechanism": "particle-billboard-gold-speck-loop",
+   "media": "procedural-approx",
+   "occurrences": 7,
+   "stories": 6,
+   "priority": 8,
+   "runtimeImages": [
+    "qms_lz (10x9)"
+   ],
+   "shaders": [
+    "Legacy Shaders/Particles/Additive"
+   ],
+   "note": "Tiny 10x9 additive gold petal/dust texture; procedural specks credible.",
+   "nativeParticles": [
+    {
+     "node": "CJ_huafen",
+     "lengthSeconds": 5.0,
+     "looping": true,
+     "prewarm": true,
+     "maxParticles": 200,
+     "lifetime": [
+      5.0,
+      10.0
+     ],
+     "speed": [
+      0.5,
+      1.0
+     ],
+     "gravity": 0.0,
+     "startSize": [
+      0.05000000074505806,
+      0.10000000149011612
+     ],
+     "emissionRate": 200.0,
+     "startColorMin": [
+      1.0,
+      0.797,
+      0.132,
+      0.235
+     ],
+     "startColorMax": [
+      1.0,
+      0.704,
+      0.066,
+      0.328
+     ],
+     "shapeType": 4,
+     "shapeAngle": 0.0,
+     "renderMode": 0,
+     "sortingOrder": 100,
+     "materials": [
+      "qms_lz02"
+     ]
+    }
+   ]
+  }
+ }
+}
