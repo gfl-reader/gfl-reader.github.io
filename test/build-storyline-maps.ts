@@ -11,6 +11,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { organizeStorylineTrees } from './storyline-tree-structure';
 
 interface Story {
   name: string;
@@ -65,6 +66,8 @@ interface GeneratedMap {
   sourceGroup?: string;
   groups: string[][];
   edges: GeneratedEdge[];
+  /** Multiple authored trees are subtrees of one reader-facing chapter. */
+  nested?: boolean;
 }
 
 interface TypeStats {
@@ -1690,15 +1693,23 @@ function main() {
     // Do not invent reading-order bridges between unrelated flows. If there is
     // no evidence connecting two flows, they stay visibly separate lanes.
     const groups = flows.map((flow) => [flow[0]]);
+    const unsortedMap = {
+      type,
+      name: chapter.name,
+      source,
+      ...(source === 'interpreter' && primaryLabel ? { sourceGroup: primaryLabel } : {}),
+      groups,
+      edges,
+    };
+    const treeMap = organizeStorylineTrees(unsortedMap);
+    const generatedMap: GeneratedMap = {
+      ...unsortedMap,
+      groups: treeMap.groups,
+      edges: treeMap.edges,
+      ...(treeMap.nested ? { nested: true } : {}),
+    };
     return {
-      map: {
-        type,
-        name: chapter.name,
-        source,
-        ...(source === 'interpreter' && primaryLabel ? { sourceGroup: primaryLabel } : {}),
-        groups,
-        edges,
-      },
+      map: generatedMap,
       titleChanges,
       rawRemaining,
     };

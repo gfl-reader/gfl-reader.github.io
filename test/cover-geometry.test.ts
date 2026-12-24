@@ -5,6 +5,7 @@ import {
 } from '../src/story/coverGeometry';
 import safeBoundsData from '../src/data/cover-safe-bounds.json';
 import backgroundBoundsData from '../src/data/background-safe-bounds.json';
+import savedCoverCrops from '../src/data/cover-crops.json';
 
 const bounds = safeBoundsData as Record<string, {
   left: number; top: number; right: number; bottom: number;
@@ -95,6 +96,31 @@ describe('responsive cover geometry', () => {
     assert.ok(region.right <= safe.right + 1e-6);
     assert.ok(region.top >= safe.top - 1e-6);
     assert.ok(region.bottom <= safe.bottom + 1e-6);
+  });
+
+  test('Dual Randomness defaults to x=0 zoom=1.10 and stays inside its artwork band', () => {
+    const url = '/covers/ep-13-25-dual-randomness.png';
+    const crop = savedCoverCrops['EP. 13.25 Dual Randomness'];
+    assert.deepEqual(crop, { x: 0, y: 25, zoom: 1.1 });
+    const safe = bounds[url];
+    assert.ok(safe, 'Dual Randomness has measured artwork bounds');
+    const desktop = resolveCoverGeometry({
+      url, crop, boxWidth: 1047, boxHeight: 168, imageWidth: 1400, imageHeight: 788,
+    });
+    assert.deepEqual(desktop, crop, 'desktop keeps the requested left-anchored zoom');
+    [[1047, 168], [1400, 148], [1920, 260], [319, 101], [279, 92], [500, 500], [200, 400]]
+      .forEach(([width, height]) => {
+        const geometry = resolveCoverGeometry({
+          url, crop, boxWidth: width, boxHeight: height, imageWidth: 1400, imageHeight: 788,
+        });
+        const region = visibleRegion(geometry, width, height, 1400, 788);
+        assert.equal(geometry.x, 0, `left anchor retained at ${width}x${height}`);
+        assert.ok(geometry.zoom >= 1.1);
+        assert.ok(region.left >= safe.left - 1e-6, `no left border at ${width}x${height}`);
+        assert.ok(region.top >= safe.top - 1e-6, `no top border at ${width}x${height}`);
+        assert.ok(region.right <= safe.right + 1e-6, `no right border at ${width}x${height}`);
+        assert.ok(region.bottom <= safe.bottom + 1e-6, `no lower border at ${width}x${height}`);
+      });
   });
 
   test('ordinary artwork keeps its configured crop at any size', () => {

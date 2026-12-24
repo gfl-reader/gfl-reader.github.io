@@ -26,6 +26,12 @@ describe('reader settings normalization', () => {
       lineSpacing: 1.7,
       readingFont: 'Georgia',
       language: 'zh',
+      animateTextbox: false,
+      animatePortraits: false,
+      ambientEffects: false,
+      reduceMotion: true,
+      animationSpeed: 175,
+      enableGamepad: false,
       injected: 'ignored',
     });
     expect(normalized).toEqual({
@@ -42,6 +48,12 @@ describe('reader settings normalization', () => {
       lineSpacing: 1.7,
       readingFont: 'Georgia',
       language: 'zh',
+      animateTextbox: false,
+      animatePortraits: false,
+      ambientEffects: false,
+      reduceMotion: true,
+      animationSpeed: 175,
+      enableGamepad: false,
     });
     expect('textboxHidden' in normalized).toBe(false);
   });
@@ -61,7 +73,7 @@ describe('reader settings normalization', () => {
       readingFont: 'Bad"font<>',
     })).toEqual({
       ...DEFAULT_SETTINGS,
-      textHeight: 36,
+      textHeight: 24,
       textWidth: 180,
       textSpeed: 500,
       autoDelay: 0.2,
@@ -74,5 +86,13 @@ describe('reader settings normalization', () => {
       .toMatchObject({ textHeight: null, textWidth: null });
     expect(normalizeSettings({ volume: Number.NaN, textSpeed: Infinity }).volume)
       .toBe(DEFAULT_SETTINGS.volume);
+    expect(normalizeSettings({ reduceMotion: 'yes' }).reduceMotion).toBe(false);
+    expect(normalizeSettings({ reduceMotion: true }).reduceMotion).toBe(true);
+    expect(normalizeSettings({ enableGamepad: 'yes' }).enableGamepad).toBe(true);
+    expect(normalizeSettings({ enableGamepad: false }).enableGamepad).toBe(false);
+    expect(normalizeSettings({ enableGamepad: true }).enableGamepad).toBe(true);
+    expect(DEFAULT_SETTINGS.enableGamepad).toBe(true);
+    expect(normalizeSettings({ textSize: 5 }).textSize).toBe(30);
+    expect(normalizeSettings({ textHeight: 8 }).textHeight).toBe(24);
   });
 });

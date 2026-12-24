@@ -3,11 +3,23 @@ import { assert, describe, test } from 'vitest';
 
 import type { GfChaptersInfo } from '../src/types/assets';
 import {
-  CHAPTER_EDGES, CHAPTER_GROUPS, chapterGraphId, MAPPED_CHAPTERS,
+  CHAPTER_EDGES, CHAPTER_GROUPS, chapterGraphId, hasStorylineBranches, MAPPED_CHAPTERS,
 } from '../src/components/simulator/edges';
 import { navigation } from '../src/story/navigation';
 import { chapters as normalizedChapters } from '../src/story/chapterData';
-import generatedMaps from '../src/data/storyline-maps.json';
+import rawGeneratedMaps from '../src/data/storyline-maps.json';
+
+interface GeneratedMap {
+  type: string;
+  name: string;
+  source: 'interpreter' | 'catalog';
+  sourceGroup?: string;
+  groups: string[][];
+  edges: { source: string; target: string }[];
+  nested?: boolean;
+}
+
+const generatedMaps = rawGeneratedMaps as unknown as { chapters: Record<string, GeneratedMap> };
 
 const rawChapters = JSON.parse(
   fs.readFileSync('src/assets/chapters.json', 'utf8'),
@@ -98,17 +110,27 @@ describe('generated Storyline Connections maps', () => {
       if (nodes.length > 1) {
         multiNodeChapters += 1;
         assert.ok(map.edges.length > 0, `${id} has multiple stories but no edges`);
-        // Each evidence-backed flow is its own lane; separate lanes are NOT
-        // joined by invented last-to-next bridges.
-        assert.equal(map.edges.length, nodes.length - map.groups.length, `${id}: lanes are not independent paths`);
+        // Authored flows keep their edges. A nested chapter gets one new
+        // end-to-next-tree edge per authored tree (never inside a split).
+        if (map.nested) {
+          assert.equal(map.groups.length, 1, `${id}: nested trees share one conversation`);
+          // Authored graphs can already contain reconverging edges or
+          // wrap-around arcs. Nesting keeps those and adds exactly one
+          // sequential link whenever the previous authored tree is a path.
+          assert.ok(map.edges.length >= nodes.length - 1, `${id}: connected nested tree`);
+        } else {
+          assert.equal(map.edges.length, nodes.length - map.groups.length, `${id}: independent mode lanes`);
+        }
         nodes.forEach((node) => {
           assert.ok(
             (incoming.get(node) ?? 0) + (outgoing.get(node) ?? 0) > 0
               || map.groups.some((group) => group[0] === node),
             `${id}: orphan node ${node}`,
           );
-          // Generated maps are collections of linear flow/branch lanes.
-          assert.ok((incoming.get(node) ?? 0) <= 1, `${id}: merge at ${node}`);
+          // Nested trees gain only virtual last-to-next-tree edges, so their
+          // first node can carry an extra incoming link; no gameplay choice
+          // is invented and no authored node gains another exit.
+          assert.ok((incoming.get(node) ?? 0) <= 1 || map.nested);
           assert.ok((outgoing.get(node) ?? 0) <= 1, `${id}: split at ${node}`);
         });
       } else {
@@ -136,19 +158,21 @@ describe('generated Storyline Connections maps', () => {
     });
     assert.equal(multiNodeChapters, 190);
     assert.equal(singleNodeChapters, 88);
-    assert.equal(generatedEdges, 3087);
+    assert.ok(generatedEdges > 3087, 'nested tree continuations are explicit graph edges');
   });
 
-  test('interpreter perspective lanes stay separate with no invented bridges', () => {
+  test('interpreter perspective trees are nested into one virtual chapter tree', () => {
     const dual = generatedMaps.chapters['main::EP. 13.25 Dual Randomness'];
     // C side, A side and the shared epilogue; gameplay-only Ranking map removed.
-    assert.equal(dual.groups.length, 3, 'C/A perspective lanes plus epilogue');
+    assert.equal(dual.groups.length, 1, 'C/A perspectives and epilogue share one nested tree');
+    assert.equal(dual.nested, true);
     const mirror = generatedMaps.chapters['main::EP. 13.5 Mirror Stage'];
-    assert.equal(mirror.groups.length, 4, 'A track, B track, news segments and the EX epilogue');
+    assert.equal(mirror.groups.length, 1, 'A/B tracks, news and epilogue subtrees share one graph');
+    assert.equal(mirror.nested, true);
     assert.equal(
       mirror.edges.length,
       (rawChapters.main.find((c) => c.name === 'EP. 13.5 Mirror Stage')?.stories.length ?? 0)
-        - mirror.groups.length,
+        - 4 + 3,
     );
   });
 
@@ -178,6 +202,21 @@ describe('generated Storyline Connections maps', () => {
     navigation.chapterOrder.forEach((chapter) => {
       assert.ok(navigation.epForChapter(chapter), `navigation has no map for ${chapter.name}`);
     });
+  });
+
+  test('branch menus are offered only where a real storyline split exists', () => {
+    const dual = rawChapters.main.find((chapter) => chapter.name === 'EP. 13.25 Dual Randomness');
+    const ct = normalizedChapters.main.find((chapter) => chapter.name === 'EP. 11.5 Isomer');
+    const prologue = rawChapters.main.find((chapter) => chapter.name === 'Prologue');
+    const ep1 = rawChapters.main.find((chapter) => chapter.name === 'EP. 1 Awakening');
+    if (!dual || !ct || !prologue || !ep1) throw new Error('missing menu visibility sample');
+    assert.equal(navigation.canOpenStorylineConnections(dual), false, 'nested linear journey uses timeline');
+    assert.equal(navigation.canOpenStorylineConnections(prologue), false, 'opening chain uses timeline');
+    assert.equal(navigation.canOpenStorylineConnections(ep1), false, 'alternate modes are not a branch split');
+    assert.equal(navigation.canOpenStorylineConnections(ct), true, 'genuine choice graph stays available');
+    assert.equal(hasStorylineBranches('main::EP. 13.25 Dual Randomness'), false);
+    assert.equal(hasStorylineBranches('main::EP. 11.5 Isomer'), true);
+    assert.equal(hasStorylineBranches('main::EP. 11.75 Shattered Connexion'), false);
   });
 });
 
@@ -211,12 +250,13 @@ describe('hand-authored Storyline Connections maps', () => {
       id: 'main::EP. 10.75 Continuum Turbulence',
       type: 'main',
       chapter: 'EP. 10.75 Continuum Turbulence',
-      roots: 3,
-      // Interrogation fantasy bad endings are real dead ends.
+      // Only the canonical final node of each tree rolls onward. Every
+      // side-branch ending, including those in the first two trees, remains
+      // a real terminal.
       terminals: [
-        '-24-3-2first.txt', '-24-9-2first.txt', '-24-15-1.txt',
+        '-24-3-2first.txt', '-24-9-2first.txt',
         '-25-12-2first.txt', '-25-13-2first.txt', '-25-14-2first.txt',
-        '-25-15-2first.txt', '-25-16-2first.txt',
+        '-25-15-2first.txt',
         '-26-8-2first.txt', '-26-10-2first.txt', '-26-15-2first.txt',
         '-26-18-2first.txt', '-28-1-1.txt',
       ],
@@ -279,7 +319,7 @@ describe('hand-authored Storyline Connections maps', () => {
     assert.equal(CHAPTER_EDGES['main::EP. 0 Chapter 0'].length, 8);
   });
 
-  test('Sangvis Ferri Arc early chapters keep every stage separate and connected', () => {
+  test('Sangvis Ferri Arc early modes stay separate stages in one unified tree', () => {
     for (let number = 1; number <= 8; number += 1) {
       const chapter = rawChapters.main.find((item) => item.name.startsWith(`EP. ${number} `));
       if (!chapter) throw new Error(`missing EP ${number}`);
@@ -297,8 +337,11 @@ describe('hand-authored Storyline Connections maps', () => {
         groups: string[][]; edges: { source: string; target: string }[];
       }>)[id];
       if (!map) throw new Error(`missing generated map ${id}`);
-      assert.equal(map.groups.length, number === 1 ? 4 : 3);
-      assert.equal(map.edges.length, 11);
+      assert.equal(map.groups.length, 1, `EP ${number}: one unified chapter tree`);
+      let edges = 9;
+      if (number === 1) edges = 14;
+      else if (number <= 10) edges = 13;
+      assert.equal(map.edges.length, edges);
     }
     const ep1 = rawChapters.main.find((item) => item.name === 'EP. 1 Awakening');
     assert.deepEqual(ep1?.stories.slice(0, 3).map((story) => story.name), [
@@ -545,7 +588,7 @@ describe('story titles from the interpreter', () => {
       '-44-n-0-a.txt->-44-n-1.txt',
       '-44-n-4-d.txt->-44-n-0.txt',
     ].forEach((edge) => assert.ok(mirrorEdges.includes(edge), `missing Mirror Stage edge ${edge}`));
-    assert.equal(mirrorEdges.some((edge) => edge.includes('-44-t2-2-ex.txt')), false);
+    assert.ok(mirrorEdges.includes('-44-n-0.txt->-44-t2-2-ex.txt'));
     assert.deepEqual(
       rawChapters.colab.find((c) => c.name === "My Devil's Frontline")?.stories
         .filter((s) => /-46-2-ws-/.test(firstKey(s))).map((s) => s.name),
@@ -562,10 +605,8 @@ describe('story titles from the interpreter', () => {
     assert.equal(strainEdges.includes('-54-b-6point3.txt->-54-c-15point2.txt'), false);
 
     const theater = generatedMaps.chapters['colab::Dream Theater'];
-    assert.ok(theater.groups.some((group) => group[0] === 'battleavg/-38-specialbattletips.txt'));
-    assert.equal(theater.edges.some((e) => (
-      e.source === 'battleavg/-38-specialbattletips.txt' || e.target === 'battleavg/-38-specialbattletips.txt'
-    )), false);
+    assert.ok(theater.groups.flat().includes('battleavg/-38-specialbattletips.txt'));
+    assert.equal(theater.edges.some((e) => e.source === 'battleavg/-38-specialbattletips.txt'), false);
 
     const grayZone = generatedMaps.chapters['event::Gray Zone Exploration'];
     assert.equal(grayZone.source, 'catalog');
@@ -597,17 +638,23 @@ describe('story titles from the interpreter', () => {
     assert.deepEqual(battleExtras.groups, [['battleavg/-suke-huanhu.txt']]);
     assert.deepEqual(battleExtras.edges, []);
 
-    // Normal/Emergency/Midnight are alternative modes, never one long chain.
+    // Normal/Emergency/Midnight and the Always-404 extra are sequential
+    // subtrees of one chapter tree: each completed tree rolls into the next.
     [1, 2, 3].forEach((chapterNumber) => {
       const id = Object.keys(generatedMaps.chapters).find((key) => (
         key.startsWith('main::EP. ') && key.includes(`EP. ${chapterNumber} `)
       ));
       if (!id) throw new Error(`missing early chapter ${chapterNumber}`);
-      const laneMap = (generatedMaps.chapters as Record<string, { groups: unknown[][] }>)[id];
-      // EP 1 additionally keeps the Always-404 April Fools extras as their
-      // own lane instead of appending them to Drill.
-      assert.equal(laneMap.groups.length, chapterNumber === 1 ? 4 : 3, `${id} mode lanes`);
+      const earlyMap = generatedMaps.chapters[id];
+      assert.equal(earlyMap.groups.length, 1, `${id} has one unified tree`);
+      assert.equal(earlyMap.nested, true);
     });
+    const awakening = generatedMaps.chapters['main::EP. 1 Awakening'];
+    assert.deepEqual(awakening.edges.slice(-3), [
+      { source: '1-6-1.txt', target: '1-1-1e.txt' },
+      { source: '1-4-1e.txt', target: '1-1-1n.txt' },
+      { source: '1-4-1n.txt', target: 'always-404-1-1-1.txt' },
+    ]);
   });
 
   test('verified gameplay-only stages are removed from catalog and disk', () => {

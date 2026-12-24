@@ -2,7 +2,7 @@ import { assert, describe, test } from 'vitest';
 
 import type { Chapter, GfChaptersInfo, Story } from '../src/types/assets';
 import {
-  READING_ORDER, additionalChapters, resolveReadingOrder,
+  READING_ORDER, additionalChapters, mangaBundleKeys, resolveReadingOrder,
 } from '../src/story/readingOrder';
 import { Navigation } from '../src/story/navigation';
 import { readingEntryIsSideBranch, readingEntryTitle } from '../src/story/display';
@@ -24,6 +24,8 @@ const chapters: GfChaptersInfo = {
     chapter('EP. 4 Message', [story(['4-1.txt'])]),
     chapter('EP. 5 Kindling', [story(['5-1.txt'])]),
     chapter('EP. 5.5 Operation Cube', [story(['5.5-1.txt'])]),
+    chapter('EP. 7.5 Arctic Warfare', [story(['arctic-1.txt'])]),
+    chapter('EP. 7.75 Blindfold Theorem', [story(['blindfold-1.txt'])]),
     chapter('EP. 10.5 Singularity', [
       story(['-16-2-1.txt']),
       story(['-16-3-1.txt']),
@@ -62,6 +64,25 @@ describe('reading order', () => {
     assert.equal(chapter2?.chapters[0]?.name, 'EP. 2 Echo');
     const cube = resolved.find((entry) => entry.title === 'Operation Cube');
     assert.equal(cube?.chapters[0]?.name, 'EP. 5.5 Operation Cube');
+  });
+
+  test('manga read bundle excludes Arctic Warfare and Operation Cube Plus', () => {
+    const resolved = resolveReadingOrder(chapters);
+    const arctic = resolved.find((entry) => entry.title === 'Arctic Warfare');
+    const cubePlus = resolved.find((entry) => entry.title === 'Operation Cube+');
+    assert.equal(arctic?.chapters[0]?.name, 'EP. 7.5 Arctic Warfare');
+    assert.equal(cubePlus?.chapters[0]?.name, 'EP. 7.75 Blindfold Theorem');
+    assert.equal(arctic?.mangaBundle, false);
+    assert.equal(cubePlus?.mangaBundle, false);
+    const keys = mangaBundleKeys(resolved);
+    assert.ok(keys.includes('1-1.txt'));
+    assert.ok(keys.includes('5.5-1.txt'));
+    assert.ok(!keys.includes('arctic-1.txt'));
+    assert.ok(!keys.includes('blindfold-1.txt'));
+    // Neural upgrades are also outside the manga read bundle.
+    assert.ok(!keys.includes('memoir/m4a1.txt'));
+    // The entries remain visible in the reading order.
+    assert.ok(arctic && cubePlus);
   });
 
   test('matches chapters by name, including MOD stories', () => {
