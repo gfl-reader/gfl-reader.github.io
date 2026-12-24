@@ -3,9 +3,12 @@ import type { SelectLine, TextLine } from '@brocatel/mdc';
 import {
   computed, nextTick, onMounted, onUnmounted, reactive, ref, watch,
 } from 'vue';
-import { ScreenLockLandscapeFilled } from '@vicons/material';
+import {
+  ArrowForwardFilled, MusicNoteFilled, PlayCircleFilled, ScreenLockLandscapeFilled,
+} from '@vicons/material';
 
 import StoryScene from './StoryScene.vue';
+import StoryVideoLayer from './StoryVideoLayer.vue';
 import CommonEffectsLayer from './CommonEffectsLayer.vue';
 import NativeCommonFxOverlay from './NativeCommonFxOverlay.vue';
 import GlobalVisualEffectOverlay from './GlobalVisualEffectOverlay.vue';
@@ -28,7 +31,10 @@ import {
 } from '../../story/backgroundMoves';
 import { parseCompiledSpriteToken, parseSpriteEffects } from '../../story/spriteTransforms';
 import { nextCompiledFadeSuppression } from '../../story/contentFilters';
-import { timelineCurrentIndex, timelineProgressWidth } from '../../story/timelineProgress';
+import {
+  timelineCurrentIndex, timelineNodeWidthForViewport, timelineProgressWidth,
+} from '../../story/timelineProgress';
+import { defaultReaderTextHeight } from '../../story/readerLayout';
 import {
   planPortraitDelayUpdate, portraitDelayKey, type PortraitDelayPending,
 } from '../../story/portraitDelay';
@@ -36,7 +42,7 @@ import { nativeClipWallDuration, type NativeClipName } from '../../story/prologu
 import { EYE_OPEN_DURATION_MS } from '../../story/eyeOpenEffect';
 import { STORY_VIDEO_DEFINITIONS } from '../../story/pvCues';
 import {
-  StoryVideoRuntime, isStoryVideoSkippable, storyVideoSrc,
+  StoryVideoRuntime, isStoryVideoSkippable, type StoryVideoRequest,
 } from '../../story/storyVideoRuntime';
 import { getEnabledPrefabAudioTriggers } from '../../story/globalSfxCoverage';
 import { CgDelayGate, cgDelayGateMsFromDirective } from '../../story/cgDelayCues';
@@ -44,6 +50,7 @@ import {
   parseControllerShakeDirective, type ControllerShakeCommand,
 } from '../../story/controllerShake';
 import { parseNewShakeDirective } from '../../story/newShake';
+import type { EventMediaLink } from '../../story/eventMedia';
 import {
   flushProgress, getStoryProgress, loadProgress, progress,
   recordStoryState, setLastStory, setStoriesRead,
@@ -74,8 +81,10 @@ interface BranchChoice {
 interface TimelinePart {
   key: string;
   title: string;
-  status: 'unread' | 'reading' | 'read';
+  status: 'unread' | 'reading' | 'read' | 'media';
   current?: boolean;
+  /** Embedded PV or event ED node. */
+  kind?: 'pv' | 'song';
 }
 
 const props = withDefaults(defineProps<{
@@ -104,6 +113,8 @@ const props = withDefaults(defineProps<{
   endTitleOverride?: string,
   chapterComplete?: boolean,
   timeline?: TimelinePart[],
+  /** Event ED / PV links offered once the event is finished. */
+  eventEndMedia?: EventMediaLink[],
   /** Only show the GFL2 sequel link at the very end of the main story. */
   showNextGame?: boolean,
   /** Whether reopening a story may offer to resume the saved position. */
@@ -668,11 +679,9 @@ let fxGateTimer: ReturnType<typeof setTimeout> | undefined;
 let fxGateResolve: (() => void) | undefined;
 const videoRuntime = reactive(new StoryVideoRuntime());
 const activeVideo = computed(() => videoRuntime.active?.video ?? null);
-const activeVideoKind = computed(() => videoRuntime.active?.kind ?? 'cutscene');
 const videoSkippable = computed(() => (
   isStoryVideoSkippable(activeVideo.value, STORY_VIDEO_DEFINITIONS)
 ));
-const storyVideoEl = ref<HTMLVideoElement | null>(null);
 const commonFxCodes = ref<string[]>([]);
 const nativeFxFallbackCodes = ref<string[]>([]);
 const nativeFxCodes = computed(() => commonFxCodes.value.filter((code) => code in NATIVE_FX));
@@ -704,28 +713,10 @@ function closeStoryVideo() {
   videoRuntime.finish();
 }
 
-async function startStoryVideo() {
-  const video = storyVideoEl.value;
-  if (!video || !activeVideo.value) {
-    return;
-  }
-  const requested = activeVideo.value;
-  playPrefabAudioTriggers(requested);
-  video.muted = activeVideoKind.value !== 'transition';
-  try {
-    await video.play();
-  } catch {
-    // Unmuted ink playback can be blocked without a fresh user activation.
-    // Never leave the opaque video stage stuck covering the reader.
-    try {
-      video.muted = true;
-      await video.play();
-    } catch {
-      if (activeVideo.value === requested) {
-        closeStoryVideo();
-      }
-    }
-  }
+function onNativeVideoStart(request: StoryVideoRequest) {
+  // Playback itself (and its muted fallback) lives in the shared overlay;
+  // StoryTeller only owns the native prefab start-AudioTriggers.
+  playPrefabAudioTriggers(request.video);
 }
 
 function clearFxGate() {
@@ -1562,28 +1553,34 @@ const endTitle = computed(() => {
   return (props.branchChoices?.length ?? 0) > 0 ? 'Branch complete' : 'End of story';
 });
 
+const viewport = ref({ width: window.innerWidth, height: window.innerHeight });
+const coarsePointer = ref(window.matchMedia('(pointer: coarse)').matches);
+function updateViewport() {
+  viewport.value = { width: window.innerWidth, height: window.innerHeight };
+  coarsePointer.value = window.matchMedia('(pointer: coarse)').matches;
+}
+
 const timelineEntries = computed(() => props.timeline ?? []);
 const timelineIndex = computed(() => timelineCurrentIndex(timelineEntries.value, storyKey.value));
+const timelineNodeWidth = computed(() => {
+  const { width } = viewport.value;
+  return timelineNodeWidthForViewport(width, coarsePointer.value);
+});
 const timelineProgressPx = computed(() => {
   const entries = timelineEntries.value;
-  return timelineProgressWidth(entries, storyKey.value);
+  return timelineProgressWidth(entries, storyKey.value, timelineNodeWidth.value);
 });
 const timelinePosition = computed(() => {
   const parts = props.timeline ?? [];
   const index = timelineIndex.value;
   return index >= 0 ? `${index + 1}/${parts.length}` : '';
 });
-function updateTextWidth(width: number) {
-  settings.textWidth = width;
-}
-function resetTextWidth() {
-  settings.textWidth = null;
-}
-
-const viewport = ref({ width: window.innerWidth, height: window.innerHeight });
-function updateViewport() {
-  viewport.value = { width: window.innerWidth, height: window.innerHeight };
-}
+const timelineAriaLabel = computed(() => {
+  if (timelinePosition.value) {
+    return `Open story timeline, part ${timelinePosition.value}`;
+  }
+  return 'Open story timeline';
+});
 
 function fakeLandscapeActive() {
   return settings.landscapeLock && window.matchMedia('(orientation: portrait)').matches;
@@ -1596,8 +1593,9 @@ function defaultTextHeight() {
   const { width, height } = logicalViewport();
   // Native default outer box is 26.301vmin; borders (0.422vmin), narrator row
   // (3.657vmin) and the text top margin (4.45vmin) leave this text height.
-  const vmin = Math.min(width, height) / 100;
-  return 17.914 * vmin;
+  // Device-normalized vmin keeps both phone orientations at the same logical
+  // size and equals native 127.36px at the 1264x711 desktop reference.
+  return defaultReaderTextHeight(width, height);
 }
 
 const textHeight = computed(() => {
@@ -1638,12 +1636,10 @@ function measureTimelineOutline() {
   }
   const width = element.clientWidth;
   const height = element.clientHeight;
-  // Custom property is authored in vmin units; resolve it to CSS pixels.
-  const vmin = Math.min(window.innerWidth, window.innerHeight) / 100;
-  const chamferVmin = parseFloat(
+  // Fixed-pixel chamfer matching the fixed-size toolbar/timeline button.
+  const chamfer = parseFloat(
     getComputedStyle(element).getPropertyValue('--timeline-chamfer'),
-  ) || 0.984;
-  const chamfer = chamferVmin * vmin;
+  ) || 7;
   if (width <= 0 || height <= 0) {
     return;
   }
@@ -1796,6 +1792,8 @@ onMounted(() => {
     }
   });
   window.addEventListener('resize', updateViewport);
+  window.addEventListener('orientationchange', updateViewport);
+  window.visualViewport?.addEventListener('resize', updateViewport);
   window.addEventListener('pagehide', handlePageHide);
   document.addEventListener('visibilitychange', handleVisibilityChange);
   document.addEventListener('fullscreenchange', refreshFullscreen);
@@ -1815,6 +1813,8 @@ onUnmounted(() => {
   resetCgEffects();
   flushOnExit();
   window.removeEventListener('resize', updateViewport);
+  window.removeEventListener('orientationchange', updateViewport);
+  window.visualViewport?.removeEventListener('resize', updateViewport);
   window.removeEventListener('pagehide', handlePageHide);
   document.removeEventListener('visibilitychange', handleVisibilityChange);
   document.removeEventListener('fullscreenchange', refreshFullscreen);
@@ -1869,11 +1869,8 @@ onUnmounted(() => {
     :hide-text="hideText"
     resizable
     :text-height="textHeight"
-    :text-width="settings.textWidth"
     @update:text-height="updateTextHeight"
     @reset:text-height="resetTextHeight"
-    @update:text-width="updateTextWidth"
-    @reset:text-width="resetTextWidth"
   >
     <button v-if="menuButton" @click="emit('menu')">
       <svg class="native-menu-icon" xmlns="http://www.w3.org/2000/svg"
@@ -1948,14 +1945,8 @@ onUnmounted(() => {
           : `${(nodeTransitionActive ? 170 : 280)
             * (100 / Math.max(1, settings.animationSpeed))}ms` }"
         aria-hidden="true"></div>
-      <div v-if="activeVideo" class="pv-overlay" @click.stop="closeStoryVideo"
-        @mousedown.stop>
-        <video :key="activeVideo" ref="storyVideoEl" class="pv-video"
-          :src="storyVideoSrc(activeVideo)" autoplay
-          :muted="activeVideoKind !== 'transition'" playsinline
-          @loadeddata="startStoryVideo" @canplay="startStoryVideo"
-          @ended="closeStoryVideo" @error="closeStoryVideo" />
-      </div>
+      <story-video-layer :runtime="videoRuntime"
+        @native-start="onNativeVideoStart" />
       <div v-if="showResumePrompt && !loading && !preloading && !navigationPending"
         class="viewer-overlay" @click.stop @mousedown.stop>
         <div class="overlay-card resume-card">
@@ -2067,6 +2058,22 @@ onUnmounted(() => {
               {{ backToChoice.description }}
             </p>
           </div>
+          <div v-if="(eventEndMedia?.length ?? 0) > 0" class="end-action end-media">
+            <button v-for="media in eventEndMedia ?? []" :key="media.key"
+              type="button" class="end-media-link"
+              :title="`${media.title} - open in reader`"
+              :aria-label="`${media.title} - open in reader`"
+              @click="emit('navigate', media.key)">
+              <span class="end-media-icon" aria-hidden="true">
+                <play-circle-filled v-if="media.kind === 'pv'" />
+                <music-note-filled v-else />
+              </span>
+              <span class="end-media-copy">
+                <span class="btn-title">{{ media.title }}</span>
+              </span>
+              <arrow-forward-filled class="end-media-open" aria-hidden="true" />
+            </button>
+          </div>
           <div v-if="showNextGame" class="overlay-next-game">
             <img class="overlay-next-game-art" src="/covers/gfl2-exilium.jpg"
               alt="Girls' Frontline 2: Exilium" />
@@ -2092,32 +2099,26 @@ onUnmounted(() => {
     </template>
 
     <template #topRight>
-      <div v-if="(timeline && timeline.length > 1) || videoSkippable"
-        class="timeline-widget" :class="{ 'video-skip-mode': videoSkippable }">
+      <div v-if="!videoSkippable && timeline && timeline.length > 1"
+        class="timeline-widget"
+        :style="{ '--timeline-node-width': `${timelineNodeWidth}px` }">
         <button ref="timelineToggleEl" class="timeline-toggle"
-          :class="{ open: timelineOpen && !videoSkippable, 'video-skip': videoSkippable }"
-          :aria-label="videoSkippable ? 'Skip video'
-            : `Open story timeline, part ${timelinePosition}`"
-          :aria-expanded="videoSkippable ? undefined : timelineOpen"
-          @click="videoSkippable ? closeStoryVideo() : (timelineOpen = !timelineOpen)">
+          :class="{ open: timelineOpen }"
+          :aria-label="timelineAriaLabel"
+          :aria-expanded="timelineOpen"
+          @click="timelineOpen = !timelineOpen">
     <svg class="timeline-frame" aria-hidden="true" :viewBox="timelineViewBox"
       preserveAspectRatio="none">
             <path :d="timelineOutline" stroke-width="1"
               vector-effect="non-scaling-stroke" />
           </svg>
-          <template v-if="videoSkippable">
-            <span class="timeline-skip-label">Skip</span>
-            <span class="timeline-skip-chevron" aria-hidden="true">»</span>
-          </template>
-          <template v-else>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" />
               <circle cx="19" cy="12" r="1.8" />
             </svg>
             <span>Timeline</span>
-            <span class="timeline-position">{{ timelinePosition }}</span>
-          </template>
-          <i v-if="settings.enableGamepad && gamepadStatus.connected && !videoSkippable"
+            <span v-if="timelinePosition" class="timeline-position">{{ timelinePosition }}</span>
+          <i v-if="settings.enableGamepad && gamepadStatus.connected"
             class="gamepad-attached-prompt gamepad-attached-prompt--timeline" aria-hidden="true">
             <kbd class="gamepad-key gamepad-key--neutral">Select</kbd>
           </i>
@@ -2131,15 +2132,28 @@ onUnmounted(() => {
           <div class="timeline-track" @wheel="scrollTimelineWheel">
             <div class="timeline-track-inner"
               :data-current-index="timelineIndex"
-              :style="{ '--timeline-progress-width': `${timelineProgressPx}px` }">
-              <button v-for="part in timeline" :key="part.key"
-                class="timeline-node" :class="[part.status, {
-                  current: part.current !== undefined ? part.current : part.key === storyKey,
-                }]"
-                :title="part.title" @click="selectTimeline(part.key)">
-                <span class="timeline-node-dot"></span>
-                <span class="timeline-node-label">{{ part.title }}</span>
-              </button>
+              :style="{
+                '--timeline-progress-width': `${timelineProgressPx}px`,
+                '--timeline-progress-index': String(Math.max(0, timelineIndex)),
+              }">
+              <template v-for="part in timeline" :key="part.key">
+                <button v-if="part.status === 'media'"
+                  type="button" class="timeline-node media" :class="[part.kind ?? 'external']"
+                  :title="`${part.title} - open in reader`"
+                  :aria-label="`${part.title} - open in reader`"
+                  @click="selectTimeline(part.key)">
+                  <span class="timeline-node-dot"></span>
+                  <span class="timeline-node-label">{{ part.title }}</span>
+                </button>
+                <button v-else type="button"
+                  class="timeline-node" :class="[part.status, {
+                    current: part.current !== undefined ? part.current : part.key === storyKey,
+                  }]"
+                  :title="part.title" @click="selectTimeline(part.key)">
+                  <span class="timeline-node-dot"></span>
+                  <span class="timeline-node-label">{{ part.title }}</span>
+                </button>
+              </template>
             </div>
           </div>
         </div>
@@ -2150,9 +2164,10 @@ onUnmounted(() => {
 
 <style>
 .timeline-widget {
+  --timeline-node-width: 132px;
   position: absolute;
-  top: 2.531vmin;
-  right: 2.532vmin;
+  top: 18px;
+  right: 18px;
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -2174,16 +2189,17 @@ onUnmounted(() => {
   line-height: 1;
 }
 .timeline-toggle {
-  --timeline-chamfer: 0.984vmin;
+  /* Fixed native desktop metrics on every viewport/pointer type. */
+  --timeline-chamfer: 7px;
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  height: 3.516vmin;
+  height: 25px;
   box-sizing: border-box;
   /* Keep the right counter clear of the chamfer at every font/zoom. */
-  padding: 0 max(1.65vmin, calc(var(--timeline-chamfer) + 0.6vmin)) 0 1.69vmin;
+  padding: 0 max(12px, calc(var(--timeline-chamfer) + 4px)) 0 12px;
   color: #e1e1de;
   background: transparent;
   border: 0;
@@ -2191,7 +2207,7 @@ onUnmounted(() => {
   font: inherit;
   font-family: 'Bahnschrift', 'Arial Narrow', 'Roboto Condensed', sans-serif;
   font-stretch: condensed;
-  font-size: 3.094vmin;
+  font-size: 22px;
   line-height: 1;
   letter-spacing: 0.025em;
   text-transform: uppercase;
@@ -2243,7 +2259,7 @@ onUnmounted(() => {
 }
 .timeline-toggle > svg:not(.timeline-frame) {
   width: 1.7em;
-  height: 2.813vmin;
+  height: 20px;
   fill: #f0f2f1;
   stroke: none;
   transition: fill 0.15s ease;
@@ -2251,7 +2267,7 @@ onUnmounted(() => {
 .timeline-toggle > svg:not(.timeline-frame),
 .timeline-toggle > span {
   position: relative;
-  top: 0.22vmin;
+  top: 1.5px;
 }
 .timeline-position {
   padding-left: 0.4em;
@@ -2346,11 +2362,33 @@ onUnmounted(() => {
   background: #fdb300;
   z-index: 0;
 }
+.timeline-node.media {
+  text-decoration: none;
+}
+.timeline-node.media .timeline-node-dot {
+  background: #fdb300;
+  border-color: #fff;
+}
+.timeline-node.media .timeline-node-label {
+  color: #fdb300;
+  font-weight: 600;
+}
+.timeline-node.media.song .timeline-node-dot {
+  background: #ff8a65;
+}
+.timeline-node.media.song .timeline-node-label {
+  color: #ffab91;
+}
+.timeline-node.media:hover .timeline-node-label,
+.timeline-node.media:focus-visible .timeline-node-label {
+  color: #fff;
+  text-decoration: underline;
+}
 .timeline-node {
   position: relative;
   z-index: 1;
   box-sizing: border-box;
-  flex: 0 0 132px;
+  flex: 0 0 var(--timeline-node-width, 132px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2410,22 +2448,88 @@ onUnmounted(() => {
 .timeline-node:focus-visible .timeline-node-label {
   color: #ffd166;
 }
-@media (pointer: coarse) {
-  .timeline-track-inner {
-    /* .timeline-node padding-top (.25em at .76em font-size), expressed on the inner track. */
-    --timeline-node-pad-top: 0.19em;
+/* Compact chapter timeline for phones/narrow windows. The toggle button above
+ * stays at its fixed desktop metrics; only the expanded panel, nodes and rail
+ * cell width tighten so the popover fits the viewport without overflow. */
+@media (max-width: 900px), (pointer: coarse) {
+  .timeline-widget {
+    top: 8px;
+    right: 8px;
   }
-  .timeline-toggle {
-    height: 3.516vmin;
-    font-size: 3.516vmin;
+  .timeline-panel {
+    top: calc(100% + 6px);
+    box-sizing: border-box;
+    width: min(360px, calc(100dvw - 16px));
+    max-width: calc(100dvw - 16px);
+    padding: 6px 8px 8px;
+    box-shadow: 0 5px 14px #000b;
+  }
+  .timeline-panel-head {
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .timeline-stages {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 2px 7px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  .timeline-track {
+    padding: 5px 0 2px;
+    scrollbar-width: thin;
+  }
+  .timeline-track-inner::before,
+  .timeline-track-inner::after {
+    left: calc(var(--timeline-node-width, 92px) / 2);
+    top: calc(4px + var(--timeline-node-pad-top, 0px));
+    height: 2px;
+  }
+  .timeline-track-inner::before {
+    right: calc(var(--timeline-node-width, 92px) / 2);
+  }
+  .timeline-track-inner::after {
+    max-width: calc(100% - var(--timeline-node-width, 92px));
   }
   .timeline-node {
-    min-height: 4.8em;
-    padding-top: 0.25em;
-    padding-bottom: 0.25em;
+    flex: 0 0 var(--timeline-node-width, 92px);
+    gap: 3px;
+    min-height: 0;
+    padding: 0 2px;
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+  .timeline-node-dot {
+    width: 10px;
+    height: 10px;
+    border-width: 1.5px;
+  }
+  .timeline-node.current .timeline-node-dot {
+    box-shadow: 0 0 0 2.5px #fdb30033;
+    transform: scale(1.2);
   }
   .timeline-node-label {
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 2;
+  }
+}
+@media (orientation: portrait) {
+  html.force-landscape .timeline-widget {
+    top: 8px;
+  }
+  html.force-landscape .timeline-panel {
+    width: min(360px, calc(100dvh - 16px));
+    max-width: none;
+  }
+}
+@media (max-width: 560px) {
+  /* Both controls keep their fixed desktop size; on a narrow portrait phone
+   * the timeline toggle moves to its own row below the five-button toolbar. */
+  .timeline-widget {
+    top: 72px;
   }
 }
 .pv-overlay {
@@ -2627,6 +2731,65 @@ onUnmounted(() => {
   flex: 1 1 auto;
   padding: 0.4em 0.7em;
   font-size: 0.78em;
+}
+.viewer-overlay .end-media {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+.viewer-overlay .end-card .end-media-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  width: 100%;
+  padding: 0.5em 0.7em;
+  border: 1px solid #fdb300aa;
+  background: #1b170c;
+  color: #fff;
+  font: inherit;
+  font-size: 0.88em;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.viewer-overlay .end-card .end-media-link:hover {
+  background: #fdb3001f;
+  border-color: #fdb300;
+}
+.viewer-overlay .end-card .end-media-link:focus-visible {
+  outline: 2px solid #fdb300;
+  outline-offset: 2px;
+  border-color: #fdb300;
+  background: #fdb3001f;
+}
+.viewer-overlay .end-media-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.8em;
+  height: 1.8em;
+  color: #fdb300;
+}
+.viewer-overlay .end-media-icon svg {
+  width: 1.35em;
+  height: 1.35em;
+}
+.viewer-overlay .end-media-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.viewer-overlay .end-media-copy .btn-sub {
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+.viewer-overlay .end-media-open {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  color: #fdb300;
 }
 .viewer-overlay .overlay-next-game {
   margin-top: 1em;

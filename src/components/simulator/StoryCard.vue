@@ -4,7 +4,7 @@ import {
 } from 'vue';
 import {
   CheckCircleFilled, CircleOutlined, CloudDoneOutlined, CloudSyncOutlined,
-  ArrowDownwardOutlined, ErrorOutlineOutlined,
+  ArrowDownwardOutlined, ErrorOutlineOutlined, MusicNoteFilled, PlayCircleFilled,
 } from '@vicons/material';
 
 import {
@@ -13,6 +13,7 @@ import {
 } from '../../story/covers';
 import { resolveMediaUrl } from '../../story/remote';
 import { resolveCoverGeometry } from '../../story/coverGeometry';
+import type { EventMediaLink } from '../../story/eventMedia';
 
 const props = defineProps<{
   kicker: string,
@@ -33,6 +34,8 @@ const props = defineProps<{
   offlineStatus?: 'saving' | 'saved' | 'error',
   offlineProgress?: string,
   variant?: 'main' | 'side' | 'skin' | 'branch',
+  /** Embedded PV / ED nodes for this event, shown as edge buttons. */
+  media?: EventMediaLink[],
 }>();
 
 // eslint-disable-next-line no-spaced-func
@@ -40,7 +43,16 @@ const emit = defineEmits<{
   (event: 'open'): void,
   (event: 'toggle-read'): void,
   (event: 'toggle-offline'): void,
+  (event: 'open-media', media: EventMediaLink): void,
 }>();
+
+function mediaLabel(item: EventMediaLink): string {
+  if (item.kind === 'song') {
+    return 'ED';
+  }
+  const pvCount = (props.media ?? []).filter((link) => link.kind === 'pv').length;
+  return pvCount > 1 ? `PV${item.kindIndex + 1}` : 'PV';
+}
 
 const variant = props.variant ?? 'main';
 
@@ -188,6 +200,18 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
             </template>
           </h3>
           <p v-if="subtitle" class="card-meta">{{ subtitle }}</p>
+          <div v-if="media && media.length > 0" class="card-media-links">
+            <button v-for="item in media" :key="item.key" type="button" class="card-media-link"
+              :title="`${item.title} - open in reader`"
+              :aria-label="`${item.title} - open in reader`"
+              @click.stop="emit('open-media', item)">
+              <span class="card-media-icon" aria-hidden="true">
+                <play-circle-filled v-if="item.kind === 'pv'" />
+                <music-note-filled v-else />
+              </span>
+              <span class="card-media-label">{{ mediaLabel(item) }}</span>
+            </button>
+          </div>
         </div>
         <div class="card-footer">
           <span class="card-bar">
@@ -346,6 +370,96 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
     #0b0b0d29 48%,
     transparent 68%);
   pointer-events: none;
+}
+.card-media-links {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.7em;
+  margin-top: 1.8em;
+  pointer-events: auto;
+}
+.card-media-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #ff7a0d;
+  font: inherit;
+  cursor: pointer;
+  text-shadow: 0 1px 3px #000d, 0 0 6px #000a;
+}
+.card-media-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1em;
+  height: 2.1em;
+  border: 1.5px solid #ff7a0d;
+  border-radius: 50%;
+  background: #0b0b0dc4;
+  color: #ff7a0d;
+  backdrop-filter: blur(3px);
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.card-media-icon svg {
+  width: 1.45em;
+  height: 1.45em;
+}
+.card-media-label {
+  color: #ff7a0d;
+  font-size: 0.68em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.card-media-link:hover .card-media-icon,
+.card-media-link:focus-visible .card-media-icon {
+  border-color: #ffb066;
+  background: #2a1608;
+  color: #ffb066;
+  box-shadow: 0 0 0 3px #ff7a0d33;
+}
+.card-media-link:hover .card-media-label,
+.card-media-link:focus-visible .card-media-label {
+  color: #ffb066;
+}
+.card-media-link:focus-visible {
+  outline: none;
+}
+.variant-side .card-media-link,
+.variant-branch .card-media-link {
+  color: #6fb3e0;
+}
+.variant-side .card-media-icon,
+.variant-branch .card-media-icon {
+  border-color: #6fb3e0;
+  color: #6fb3e0;
+}
+.variant-side .card-media-label,
+.variant-branch .card-media-label {
+  color: #6fb3e0;
+}
+.variant-side .card-media-link:hover .card-media-icon,
+.variant-side .card-media-link:focus-visible .card-media-icon,
+.variant-branch .card-media-link:hover .card-media-icon,
+.variant-branch .card-media-link:focus-visible .card-media-icon {
+  border-color: #d4ecff;
+  background: #12212c;
+  color: #d4ecff;
+  box-shadow: 0 0 0 3px #6fb3e033;
+}
+.variant-side .card-media-link:hover .card-media-label,
+.variant-side .card-media-link:focus-visible .card-media-label,
+.variant-branch .card-media-link:hover .card-media-label,
+.variant-branch .card-media-link:focus-visible .card-media-label {
+  color: #d4ecff;
 }
 .card-content {
   position: relative;
@@ -596,6 +710,21 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   }
   .variant-side .card-cover {
     min-height: 82px;
+  }
+  .card-media-links {
+    gap: 0.5em;
+    margin-top: 1.25em;
+  }
+  .card-media-icon {
+    width: 1.85em;
+    height: 1.85em;
+  }
+  .card-media-icon svg {
+    width: 1.3em;
+    height: 1.3em;
+  }
+  .card-media-label {
+    font-size: 0.6em;
   }
 }
 </style>

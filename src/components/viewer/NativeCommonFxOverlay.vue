@@ -733,12 +733,33 @@ watch(
     startLoop();
   },
 );
+let resizeObserver: ResizeObserver | undefined;
+function handleViewportResize() {
+  if (rt.disposed) return;
+  if (visibleCodes.value.length > 0) {
+    paintCanvas();
+    updateLayers();
+  } else {
+    stageStyle.value = { width: '100%', height: '100%' };
+  }
+}
 onMounted(() => {
   rt.disposed = false;
   syncNow();
+  if (typeof ResizeObserver !== 'undefined' && canvasRef.value) {
+    resizeObserver = new ResizeObserver(handleViewportResize);
+    resizeObserver.observe(canvasRef.value);
+  } else {
+    window.addEventListener('resize', handleViewportResize);
+  }
+  window.addEventListener('orientationchange', handleViewportResize);
 });
 onUnmounted(() => {
   rt.disposed = true;
+  resizeObserver?.disconnect();
+  resizeObserver = undefined;
+  window.removeEventListener('resize', handleViewportResize);
+  window.removeEventListener('orientationchange', handleViewportResize);
   resetState();
   textures.clear();
   colorScratch = null;

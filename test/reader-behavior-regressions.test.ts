@@ -33,7 +33,7 @@ describe('reader interaction regressions', () => {
     expect(simulator).toContain('resumePromptAllowed.value = false;');
   });
 
-  it('adds a settings-aware node veil and keeps the resize pill subtle', () => {
+  it('adds a settings-aware node veil and limits vertical resizing to the speaker tab', () => {
     expect(teller).toContain('class="node-transition-veil"');
     expect(teller).toContain('const switchingNode = !restart && loadedStoryKey.value !== \'\';');
     expect(teller).toContain('await coverNodeTransition(generation);');
@@ -47,9 +47,13 @@ describe('reader interaction regressions', () => {
     expect(scene).toContain('.story-background.dialog-awaiting-reveal .dialog');
     expect(scene).toContain('clearNodeRevealTimer();');
     expect(scene).toContain('280 * (100 / Math.max(1, speed))');
-    expect(scene).toContain('background: rgba(255, 255, 255, 0.16);');
-    expect(scene).toContain('width: 2px;');
-    expect(scene).not.toContain('background: #fffa;');
+    // Width is normalized only; no right-edge pill/width handle or full-width
+    // vertical strip. The grab hitbox is the raised speaker/name tab.
+    expect(scene).not.toContain('resize-handle-side');
+    expect(scene).not.toContain('startWidthResize');
+    expect(scene).not.toContain('moveWidthResize');
+    expect(scene).toContain('width: min(100%, calc(45.08 * var(--dialog-vmin)));');
+    expect(scene).toContain('cursor: ns-resize;');
   });
 
   it('recomputes sprite geometry whenever an expression asset changes', () => {
