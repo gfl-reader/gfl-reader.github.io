@@ -28,6 +28,13 @@ OUTPUT = ROOT / "src/data/cover-safe-bounds.json"
 SAFE_INTERIOR = {
     "/covers/ep-10-5-singularity.png": (16, 17, 869, 497),
     "/covers/ep-8-5-deep-dive.png": (16, 17, 869, 497),
+    # Dual Randomness has an irregular black poster border with registration
+    # marks touching all four edges, so brightness alone cannot locate it.
+    # This is the measured artwork band along the left/top montage: sustained
+    # artwork is present through x=1331 between y=71 and y=447. Clamping to
+    # this band keeps the default x=0, zoom=1.10 crop off the black margin on
+    # taller/narrower cards (where it otherwise zooms to fit the vertical band).
+    "/covers/ep-13-25-dual-randomness.png": (0, 71, 1332, 448),
 }
 
 

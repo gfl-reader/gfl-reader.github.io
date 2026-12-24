@@ -7,8 +7,9 @@ import { PlayCircleFilled } from '@vicons/material';
 import type { Chapter, ChapterType } from '../../types/assets';
 import { navigation } from '../../story/navigation';
 import {
-  READING_ORDER_SAGAS, type ResolvedReadingEntry,
+  READING_ORDER_SAGAS, mangaBundleKeys, type ResolvedReadingEntry,
 } from '../../story/readingOrder';
+import { weightedReadingProgress } from '../../story/readingProgress';
 import {
   isStoryRead, progress, setStoriesRead, statsFor,
 } from '../../story/progress';
@@ -93,11 +94,7 @@ const sagas = computed(() => READING_ORDER_SAGAS.map((name) => ({
   entries: navigation.readingOrder.filter((entry) => entry.saga === name),
 })).filter((saga) => saga.entries.length > 0));
 
-const mangaArcKeys = computed(() => (
-  sagas.value.find((saga) => saga.name === 'Sangvis Ferri Arc')?.entries
-    .filter((entry) => entry.chapterType !== 'upgrading')
-    .flatMap((entry) => entry.keys) ?? []
-));
+const mangaArcKeys = computed(() => mangaBundleKeys(navigation.readingOrder));
 const mangaArcRead = computed(() => (
   mangaArcKeys.value.length > 0 && mangaArcKeys.value.every((key) => isStoryRead(key))
 ));
@@ -124,12 +121,12 @@ const activeTabLabel = computed(() => (
   TABS.find((tab) => tab.key === activeTab.value)?.label ?? ''
 ));
 
-const overall = computed(() => statsFor(
+const overallProgress = computed(() => weightedReadingProgress(
   [...new Set(navigation.readingOrder.flatMap((entry) => entry.keys))],
+  isStoryRead,
+  settings.language,
 ));
-const readingPercent = computed(() => (
-  overall.value.total > 0 ? Math.round((overall.value.read / overall.value.total) * 100) : 0
-));
+const readingPercent = computed(() => overallProgress.value.percent);
 const homeImportInput = ref<HTMLInputElement>();
 const homeBackupMessage = ref('');
 
@@ -206,8 +203,7 @@ function pad(n: number) {
 }
 
 function percent(keys: string[]) {
-  const stats = statsFor(keys);
-  return stats.total === 0 ? 0 : Math.round((stats.read / stats.total) * 100);
+  return weightedReadingProgress(keys, isStoryRead, settings.language).percent;
 }
 
 function allRead(keys: string[]) {
@@ -225,29 +221,12 @@ function openKeys(keys: string[]) {
   if (keys.length > 0 && allRead(keys)) {
     setStoriesRead(keys, false);
   }
-  // eslint-disable-next-line @typescript-eslint/no-use-before-define
-  const key = recommendedStart(keys);
+  // Choosing a chapter/entry always starts at its first node; mid-story
+  // progress resumes only through the explicit Continue/Resume action.
+  const key = keys.length > 0 ? navigation.storyStartKey(keys[0]) : undefined;
   if (key) {
     emit('select', key);
   }
-}
-
-function recommendedStart(keys: string[]): string | undefined {
-  if (keys.length === 0) {
-    return undefined;
-  }
-  const base = navigation.storyStartKey(keys[0]);
-  const route = navigation.routeForEntry(base);
-  if (route && route.steps.length > 0) {
-    for (let i = 0; i < route.steps.length; i += 1) {
-      const unread = route.steps[i].partKeys.find((key) => !isStoryRead(key));
-      if (unread) {
-        return unread;
-      }
-    }
-    return route.steps[0].partKeys[0] ?? base;
-  }
-  return keys.find((key) => !isStoryRead(key)) ?? keys[0];
 }
 
 function openEntry(entry: ResolvedReadingEntry) {
@@ -259,19 +238,8 @@ function openChapter(chapter: Chapter) {
     expandedChapter.value = chapter;
     return;
   }
-  if (resumeKey.value && resumeEntry.value?.chapter === chapter
-    && resumeRecord.value?.status === 'reading') {
-    emit('select', resumeKey.value);
-    return;
-  }
   const entries = navigation.entriesForChapter(chapter);
-  if (entries.length > 0 && entries.every((e) => isStoryRead(e.key))) {
-    setStoriesRead(entries.map((e) => e.key), false);
-  }
-  const key = recommendedStart(entries.map((e) => e.key));
-  if (key) {
-    emit('select', key);
-  }
+  openKeys(entries.map((e) => e.key));
 }
 
 function chapterBadge(chapter: Chapter) {

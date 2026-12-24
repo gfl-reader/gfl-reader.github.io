@@ -10,6 +10,11 @@
  * - CG pan (`<平移>`): native stretched 3540x2655 duplicate sweeping from
  *   x=+745 to x=-745 over 6s, then disappearing (one-shot).
  *
+ * Accessibility: `reduceMotion` (or `speed <= 0`) removes the animated
+ * Scratch, Spark and pan layers completely instead of freezing a still
+ * film-dust/ember frame. The static CGframe grunge matte is not motion and
+ * stays; switching reduced motion back on restarts live Scratch/Spark/pan.
+ *
  * No extracted native PNG is loaded: scratch marks are vector strokes built
  * from `scratchMark` descriptors and embers are drawn from a runtime canvas
  * gradient. The component is standalone, transparent, and never intercepts
@@ -30,7 +35,6 @@ import {
   SCRATCH_PLATES,
   SCRATCH_PLATE_HEIGHT,
   SCRATCH_PLATE_WIDTH,
-  SPARK_STATIC_AGE_SECONDS,
   generateGrungeFrameAlpha,
   nextScratchFrame,
   panCenterXAt,
@@ -56,11 +60,13 @@ const props = withDefaults(defineProps<{
   panKey?: string | number;
   /** Background image URL used as the stretching pan duplicate. */
   backgroundUrl?: string;
+  /** Keep the final translated viewport after the pan finishes (CG5). */
+  holdPan?: boolean;
   /** Master toggle for both effects. */
   enabled?: boolean;
-  /** Accessibility: render a single deterministic still, no timers or rAF. */
+  /** Accessibility: remove animated Scratch/Spark/pan layers (no timers or rAF). */
   reduceMotion?: boolean;
-  /** 1 = native speed, 0 (or less) = static still, larger = faster. */
+  /** 1 = native speed, 0 (or less) = animated overlays off, larger = faster. */
   speed?: number;
   /** Deterministic emitter/static frame seed. */
   seed?: number;
@@ -75,6 +81,7 @@ const props = withDefaults(defineProps<{
   pan: false,
   panKey: 0,
   backgroundUrl: '',
+  holdPan: false,
   enabled: true,
   reduceMotion: false,
   speed: 1,
@@ -88,26 +95,26 @@ const sparkCanvas = ref<HTMLCanvasElement | null>(null);
 const frameCanvas = ref<HTMLCanvasElement | null>(null);
 const panImage = ref<HTMLImageElement | null>(null);
 
-const scratchVisible = computed(() => props.enabled && props.scratch);
-const sparkVisible = computed(() => props.enabled && props.spark);
-const frameVisible = computed(() => props.enabled && props.frame);
-const staticMode = computed(() => props.reduceMotion || props.speed <= 0);
 const activeSpeed = computed(() => Math.max(0.01, props.speed));
-const panVisible = computed(() => props.enabled && props.pan
-  && !staticMode.value && !!props.backgroundUrl);
+/** Animated film-dust, sparks and pan only exist while motion is enabled. */
+const motionEnabled = computed(() => props.enabled && !props.reduceMotion
+  && props.speed > 0);
+const scratchVisible = computed(() => motionEnabled.value && props.scratch);
+const sparkVisible = computed(() => motionEnabled.value && props.spark);
+/** The grunge matte is a static native frame, not an animation. */
+const frameVisible = computed(() => props.enabled && props.frame);
+const panVisible = computed(() => motionEnabled.value && props.pan
+  && !!props.backgroundUrl);
 
 /** Native 128x128 particle quad aspects; drawn only inside this component. */
 const SCRATCH_PLATE_SCALE = 2;
-// Stretch-billboard flame streaks: keep their long diagonal reach legible at
-// every viewport scale and across the full visible background.
-const SPARK_LENGTH_SCALE = 2.5;
-const SPARK_HEIGHT_SCALE = 1.55;
-const SPARK_ALPHA_SCALE = 1;
-// Slight overscan keeps the diagonal emitter crossing the whole visible frame.
-const SPARK_FRAME_OVERSCAN = 1.12;
+const SPARK_LENGTH_SCALE = 1.65;
+const SPARK_HEIGHT_SCALE = 1.05;
+const SPARK_ALPHA_SCALE = 0.9;
 const MAX_DEVICE_PIXEL_RATIO = 2;
 
 const scratchPlateCache: HTMLCanvasElement[] = [];
+const nativeScratchImages: HTMLImageElement[] = [];
 let scratchTimer: number | undefined;
 let lastScratchFrame: ScratchFrame | null = null;
 let sparkSprite: HTMLCanvasElement | null = null;
@@ -119,6 +126,7 @@ let panFrameRequest = 0;
 let panStartTime = 0;
 let lastPanCenterX: number = CG_PAN_NATIVE.fromX;
 let grungeSprite: { seed: number; canvas: HTMLCanvasElement } | null = null;
+let nativeGrungeFrame: HTMLImageElement | null = null;
 let resizeObserver: ResizeObserver | undefined;
 let resizeListener: (() => void) | undefined;
 
@@ -202,7 +210,10 @@ function drawScratchFrame(frame: ScratchFrame): void {
   if (!canvas || !ctx || !fitted) {
     return;
   }
-  const plate = scratchPlate(frame.plate);
+  const nativePlate = nativeScratchImages[frame.plate];
+  const plate = nativePlate && nativePlate.complete && nativePlate.naturalWidth > 0
+    ? nativePlate
+    : scratchPlate(frame.plate);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = 'source-over';
   ctx.globalAlpha = 1;
@@ -210,25 +221,30 @@ function drawScratchFrame(frame: ScratchFrame): void {
   ctx.save();
   // Scale the 512x286 plate over the whole stage (native Image is Simple with
   // preserveAspect off), optionally flipped on either axis by ChangeSprite.
-  ctx.translate(frame.flipX ? canvas.width : 0, frame.flipY ? canvas.height : 0);
+  // The native 2048x1152 stage is uniformly cover-scaled and centered so the
+  // film marks never stretch or squash with the viewport aspect ratio.
+  const stageScale = Math.max(
+    fitted.width / CG_STAGE_WIDTH,
+    fitted.height / CG_STAGE_HEIGHT,
+  );
+  const stageWidth = CG_STAGE_WIDTH * stageScale;
+  const stageHeight = CG_STAGE_HEIGHT * stageScale;
+  const offsetX = (fitted.width - stageWidth) / 2;
+  const offsetY = (fitted.height - stageHeight) / 2;
+  ctx.setTransform(fitted.dpr, 0, 0, fitted.dpr, 0, 0);
+  ctx.translate(
+    offsetX + (frame.flipX ? stageWidth : 0),
+    offsetY + (frame.flipY ? stageHeight : 0),
+  );
   ctx.scale(
-    (frame.flipX ? -1 : 1) * (canvas.width / plate.width),
-    (frame.flipY ? -1 : 1) * (canvas.height / plate.height),
+    (frame.flipX ? -1 : 1) * (stageWidth / plate.width),
+    (frame.flipY ? -1 : 1) * (stageHeight / plate.height),
   );
   ctx.globalAlpha = SCRATCH_IMAGE_ALPHA;
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(plate, 0, 0);
   ctx.restore();
-}
-
-function seededRandom(seed: number): () => number {
-  let index = 0;
-  return () => {
-    index += 1;
-    const value = Math.sin(seed * 12.9898 + index * 78.233 + 37.719) * 43758.5453123;
-    return value - Math.floor(value);
-  };
 }
 
 function stopScratchTimer(): void {
@@ -241,20 +257,18 @@ function stopScratchTimer(): void {
 function startScratch(): void {
   stopScratchTimer();
   if (!scratchVisible.value) {
+    lastScratchFrame = null;
     clearCanvas(scratchCanvas.value);
     return;
   }
-  const random = staticMode.value ? seededRandom(props.seed) : Math.random;
   const paintNext = () => {
-    const frame = nextScratchFrame(lastScratchFrame?.plate ?? -1, random);
+    const frame = nextScratchFrame(lastScratchFrame?.plate ?? -1, Math.random);
     lastScratchFrame = frame;
     drawScratchFrame(frame);
   };
   paintNext();
-  if (!staticMode.value) {
-    const interval = Math.max(16, (SCRATCH_INTERVAL_SECONDS * 1000) / activeSpeed.value);
-    scratchTimer = window.setInterval(paintNext, interval);
-  }
+  const interval = Math.max(16, (SCRATCH_INTERVAL_SECONDS * 1000) / activeSpeed.value);
+  scratchTimer = window.setInterval(paintNext, interval);
 }
 
 /** Runtime-generated stand-in for texture 2045 `jiaopianhuohua 1`. */
@@ -325,15 +339,12 @@ function drawSparkFrame(ageSeconds: number): void {
   ctx.globalCompositeOperation = 'source-over';
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  const fittedScale = props.stageFit === 'contain'
+  const stageScale = props.stageFit === 'contain'
     ? Math.min(fitted.width / CG_STAGE_WIDTH, fitted.height / CG_STAGE_HEIGHT)
     : Math.max(fitted.width / CG_STAGE_WIDTH, fitted.height / CG_STAGE_HEIGHT);
-  const stageScale = fittedScale * SPARK_FRAME_OVERSCAN;
   const offsetX = (fitted.width - CG_STAGE_WIDTH * stageScale) / 2;
   const offsetY = (fitted.height - CG_STAGE_HEIGHT * stageScale) / 2;
-  const particles = staticMode.value
-    ? sparkParticlesAt(SPARK_STATIC_AGE_SECONDS, props.seed)
-    : sparkParticlesAt(ageSeconds, props.seed);
+  const particles = sparkParticlesAt(ageSeconds, props.seed);
 
   ctx.save();
   ctx.setTransform(fitted.dpr, 0, 0, fitted.dpr, 0, 0);
@@ -369,7 +380,7 @@ function stopSparkTimer(): void {
 }
 
 function animateSpark(now: number): void {
-  if (!sparkVisible.value || staticMode.value) {
+  if (!sparkVisible.value) {
     sparkFrameRequest = 0;
     return;
   }
@@ -384,14 +395,10 @@ function startSpark(): void {
     clearCanvas(sparkCanvas.value);
     return;
   }
-  if (staticMode.value) {
-    drawSparkFrame(0);
-    return;
-  }
   const delayMs = (Math.max(0, props.sparkDelay) / activeSpeed.value) * 1000;
   const begin = () => {
     sparkDelayTimer = undefined;
-    if (!sparkVisible.value || staticMode.value) {
+    if (!sparkVisible.value) {
       return;
     }
     sparkStartTime = performance.now();
@@ -438,15 +445,39 @@ function drawGrungeFrame(): void {
   if (!canvas || !ctx || !fitted) {
     return;
   }
-  const sprite = buildGrungeSprite();
+  const nativeReady = nativeGrungeFrame !== null && nativeGrungeFrame.complete
+    && nativeGrungeFrame.naturalWidth > 0;
+  const sprite = nativeReady ? nativeGrungeFrame as HTMLImageElement : buildGrungeSprite();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = 'source-over';
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  // Native Image is Simple/stretch, no material, filling the whole viewport.
-  ctx.drawImage(sprite, 0, 0, canvas.width, canvas.height);
+  // Keep the entire native dirty matte on screen at every aspect ratio.
+  // Uniformly contain the 16:9 art (never stretch or crop its edges); solid
+  // black outside it continues the native outer matte into the letterbox.
+  const stageScale = Math.min(
+    fitted.width / CG_STAGE_WIDTH,
+    fitted.height / CG_STAGE_HEIGHT,
+  );
+  const drawWidth = CG_STAGE_WIDTH * stageScale;
+  const drawHeight = CG_STAGE_HEIGHT * stageScale;
+  const offsetX = (fitted.width - drawWidth) / 2;
+  const offsetY = (fitted.height - drawHeight) / 2;
+  ctx.setTransform(fitted.dpr, 0, 0, fitted.dpr, 0, 0);
+  ctx.drawImage(sprite, offsetX, offsetY, drawWidth, drawHeight);
+  // Continue the matte's solid-black outer edge only in the letterbox
+  // margins; never paint behind the transparent centre where the CG shows.
+  ctx.fillStyle = '#000';
+  if (offsetY > 0) {
+    ctx.fillRect(0, 0, fitted.width, offsetY);
+    ctx.fillRect(0, offsetY + drawHeight, fitted.width, fitted.height - offsetY - drawHeight);
+  }
+  if (offsetX > 0) {
+    ctx.fillRect(0, offsetY, offsetX, drawHeight);
+    ctx.fillRect(offsetX + drawWidth, offsetY, fitted.width - offsetX - drawWidth, drawHeight);
+  }
 }
 
 function applyPanTransform(centerX: number): void {
@@ -498,8 +529,12 @@ function animatePan(now: number): void {
   lastPanCenterX = centerX;
   applyPanTransform(centerX);
   if (elapsed >= CG_PAN_NATIVE.defaultDurationSeconds) {
-    panActive.value = false;
+    lastPanCenterX = CG_PAN_NATIVE.toX;
+    applyPanTransform(lastPanCenterX);
     panFrameRequest = 0;
+    if (!props.holdPan) {
+      panActive.value = false;
+    }
     return;
   }
   panFrameRequest = window.requestAnimationFrame(animatePan);
@@ -528,9 +563,7 @@ function handleResize(): void {
     applyPanTransform(lastPanCenterX);
   }
   if (sparkVisible.value) {
-    if (staticMode.value) {
-      drawSparkFrame(0);
-    } else if (sparkStartTime > 0) {
+    if (sparkStartTime > 0) {
       drawSparkFrame(
         Math.max(0, ((performance.now() - sparkStartTime) / 1000) * activeSpeed.value),
       );
@@ -539,13 +572,12 @@ function handleResize(): void {
 }
 
 watch(
-  [scratchVisible, staticMode, activeSpeed, () => props.seed],
+  [scratchVisible, activeSpeed],
   () => startScratch(),
 );
 watch(
   [
     sparkVisible,
-    staticMode,
     activeSpeed,
     () => props.sparkDelay,
     () => props.sparkKey,
@@ -570,6 +602,31 @@ watch(
 );
 
 onMounted(() => {
+  // Original native Scratch film textures (Texture2D 1407/981/1349/1031/2261,
+  // 512x286 RGBA white with alpha). The vector plates stay only as a loading
+  // or error fallback.
+  [1407, 981, 1349, 1031, 2261].forEach((_textureId, index) => {
+    const plate = new Image();
+    plate.decoding = 'async';
+    plate.onload = () => {
+      if (lastScratchFrame && scratchVisible.value) {
+        drawScratchFrame(lastScratchFrame);
+      }
+    };
+    plate.src = `./cg-fx/scratch-plate-${index}.png`;
+    nativeScratchImages[index] = plate;
+  });
+  // Pixel-exact native CGframe texture (Unity Texture2D 1400, 512x288 RGBA:
+  // black RGB with alpha-only grunge matte). Falls back to the procedural
+  // approximation only while loading / if the asset is unavailable.
+  nativeGrungeFrame = new Image();
+  nativeGrungeFrame.decoding = 'async';
+  nativeGrungeFrame.onload = () => {
+    if (frameVisible.value) {
+      drawGrungeFrame();
+    }
+  };
+  nativeGrungeFrame.src = './cg-fx/CGframe.png';
   if (typeof ResizeObserver !== 'undefined') {
     resizeObserver = new ResizeObserver(handleResize);
     if (root.value) {
@@ -630,6 +687,10 @@ onBeforeUnmount(() => {
 .cg-dirty-effect {
   position: absolute;
   inset: 0;
+  /* Own stacking context: inner frame/scratch z-indexes stay under the
+   * dialogue and portrait layers instead of participating in .story directly. */
+  z-index: 0;
+  isolation: isolate;
   overflow: hidden;
   pointer-events: none;
 }

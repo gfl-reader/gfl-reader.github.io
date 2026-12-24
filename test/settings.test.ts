@@ -28,8 +28,10 @@ describe('reader settings normalization', () => {
       language: 'zh',
       animateTextbox: false,
       animatePortraits: false,
+      ambientEffects: false,
       reduceMotion: true,
       animationSpeed: 175,
+      enableGamepad: false,
       injected: 'ignored',
     });
     expect(normalized).toEqual({
@@ -48,8 +50,10 @@ describe('reader settings normalization', () => {
       language: 'zh',
       animateTextbox: false,
       animatePortraits: false,
+      ambientEffects: false,
       reduceMotion: true,
       animationSpeed: 175,
+      enableGamepad: false,
     });
     expect('textboxHidden' in normalized).toBe(false);
   });
@@ -84,6 +88,10 @@ describe('reader settings normalization', () => {
       .toBe(DEFAULT_SETTINGS.volume);
     expect(normalizeSettings({ reduceMotion: 'yes' }).reduceMotion).toBe(false);
     expect(normalizeSettings({ reduceMotion: true }).reduceMotion).toBe(true);
+    expect(normalizeSettings({ enableGamepad: 'yes' }).enableGamepad).toBe(true);
+    expect(normalizeSettings({ enableGamepad: false }).enableGamepad).toBe(false);
+    expect(normalizeSettings({ enableGamepad: true }).enableGamepad).toBe(true);
+    expect(DEFAULT_SETTINGS.enableGamepad).toBe(true);
     expect(normalizeSettings({ textSize: 5 }).textSize).toBe(30);
     expect(normalizeSettings({ textHeight: 8 }).textHeight).toBe(24);
   });

@@ -4,23 +4,36 @@ import {
 } from 'vue';
 
 // eslint-disable-next-line import/no-unresolved
-import layerBordArt from '../../assets/comm/LayerBord.svg?raw';
+import layerBordArt from '../../assets/comm/LayerBord_Graphic.svg?raw';
 // eslint-disable-next-line import/no-unresolved
 import layerBordTopArt from '../../assets/comm/LayerBord_Top.svg?raw';
+// eslint-disable-next-line import/no-unresolved
+import layerBordAudioArt from '../../assets/comm/LayerBord_Audio.svg?raw';
+// eslint-disable-next-line import/no-unresolved
+import layerBordLabelsArt from '../../assets/comm/LayerBord_Labels.svg?raw';
+// eslint-disable-next-line import/no-unresolved
+import lineArt from '../../assets/comm/line.svg?raw';
 import type { SpriteImage } from '../../story/interpreter';
 import type { CommBoxSlot } from '../../story/communicationBox';
 import { COMM_BOX_SLOT_X } from '../../story/communicationBox';
 import {
+  COMM_GLITCH_FRAME_STEP_SECONDS,
+  COMM_GLITCH_PRESENTATION_SCALE,
   COMM_SCAN_DEFAULTS,
+  COMM_SCAN_PRESENTATION_SPACING_FACTOR,
   COMM_SCAN_STRIPE_SPEED_NATIVE,
   commGlitchEnvelopeAtFrame,
   sampleCommGlitchBurst,
 } from '../../story/commScanEffect';
+import { settings } from '../../story/settings';
 import { effectivePortraitScale, resolvePortraitPrefab } from '../../story/portraitPrefabs';
 
 const svgUrl = (source: string) => `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}")`;
 const FRAME_ART_URL = svgUrl(layerBordArt);
+const AUDIO_ART_URL = svgUrl(layerBordAudioArt);
 const PATTERN_ART_URL = svgUrl(layerBordTopArt);
+const LABEL_ART_URL = svgUrl(layerBordLabelsArt);
+const LINE_ART_URL = svgUrl(lineArt);
 
 const MASK_HEIGHT_SETTLED = 825 - 94.7;
 const PORTRAIT_UNITS = 1024;
@@ -28,7 +41,11 @@ const PORTRAIT_UNITS = 1024;
  * _ScanDistance = 1.0 spans the settled mask height (825 - 94.7 = 730.3 u);
  * keep one scan disturbance in the mask at a time.
  */
-const SCAN_STRIPE_SPACING = MASK_HEIGHT_SETTLED / COMM_SCAN_DEFAULTS.scanDistance;
+const SCAN_STRIPE_SPACING = (MASK_HEIGHT_SETTLED * COMM_SCAN_PRESENTATION_SPACING_FACTOR)
+  / COMM_SCAN_DEFAULTS.scanDistance;
+const SCAN_SWEEP_SECONDS = SCAN_STRIPE_SPACING / COMM_SCAN_STRIPE_SPEED_NATIVE;
+const MAX_CANVAS_SIDE = 8192;
+const GLITCH_RGB_GAIN = 0.32;
 
 const props = defineProps<{
   sprite: SpriteImage,
@@ -72,15 +89,34 @@ const portraitStyle = computed(() => {
   };
 });
 
+/**
+ * Accessibility: no scan stripe, UV wobble, RGB split or glitch bursts while
+ * motion is reduced. The app setting is reactive; the OS preference is the
+ * same fallback the CSS scanline already honours.
+ */
+function prefersReducedMotion(): boolean {
+  return settings.reduceMotion === true || (typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+const motionReduced = computed(() => prefersReducedMotion());
+
 const rootStyle = computed<Record<string, string>>(() => ({
   '--cu': `${props.unit}px`,
   '--comm-raw': String(COMM_BOX_SLOT_X[slot.value]),
   '--comm-art': FRAME_ART_URL,
+  '--comm-audio': AUDIO_ART_URL,
   '--comm-top': PATTERN_ART_URL,
+  '--comm-labels': LABEL_ART_URL,
+  '--comm-scan-spacing': String(SCAN_STRIPE_SPACING),
+  '--comm-scan-duration': `${(SCAN_SWEEP_SECONDS / Math.max(0.05, settings.animationSpeed / 100)).toFixed(3)}s`,
 }));
 
 const canvasRef = ref<HTMLCanvasElement | null>(null);
+const rootRef = ref<HTMLDivElement | null>(null);
 const webglReady = ref(false);
+/** Shader output (and every procedural motion overlay) is suspended when reduced. */
+const shaderVisible = computed(() => webglReady.value && !motionReduced.value);
 
 const VERTEX_SHADER = `
 attribute vec2 a_pos;
@@ -114,67 +150,60 @@ uniform vec2 u_offB;
 uniform float u_scanDisturb;
 uniform vec3 u_scanColor;
 uniform float u_scanSpeed;
-uniform float u_scanSpacing;
+uniform float u_stripePos;
+uniform float u_stripeGap;
 uniform float u_glitchEnv;
 uniform float u_power;
 uniform float u_moveX;
 uniform float u_lineYMove;
   uniform float u_lineYPower;
-  uniform float u_step;
-  uniform float u_frameSeed;
+uniform float u_step;
+uniform float u_frameSeed;
+uniform float u_scanFocus;
+uniform sampler2D u_lineTex;
 
-float hash21(vec2 p) {
-  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
-}
-float vnoise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  float a = hash21(i);
-  float b = hash21(i + vec2(1.0, 0.0));
-  float c = hash21(i + vec2(0.0, 1.0));
-  float d = hash21(i + vec2(1.0, 1.0));
-  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
-}
 void main() {
   float maskY = u_portraitTop + v_uv.y * u_portraitH;
-  float wobble = sin(v_uv.x * 44.0 + u_time * 7.0) * 1.35
-    + sin(v_uv.x * 17.0 - u_time * 3.1 + v_uv.y * 4.0) * 1.0
-    + (vnoise(vec2(v_uv.x * 27.0, u_time * 2.4)) - 0.5) * 1.8;
-  float travelled = mod(maskY + wobble - u_time * u_scanSpeed, u_scanSpacing);
-  float d = travelled > u_scanSpacing * 0.5
-    ? travelled - u_scanSpacing : travelled;
-  float core = exp(-(d * d) / (2.0 * 1.55 * 1.55));
-  float halo = exp(-(d * d) / (2.0 * 7.5 * 7.5));
-  float band = clamp(core + halo * 0.34, 0.0, 1.0);
+  float wobble = sin(v_uv.x * 44.0 + u_time * 2.4) * 1.0
+    + sin(v_uv.x * 17.0 - u_time * 1.1 + v_uv.y * 4.0) * 0.7
+    + sin(v_uv.x * 9.0 + u_time * 0.7) * 0.5;
+  // Explicit stripe positions: the primary always moves down at a constant
+  // speed; a second stripe exists only in double mode, one period behind.
+  float d1 = maskY + wobble - u_stripePos;
+  float d2 = d1 - u_stripeGap;
+  // Thicker native scanline core; the distortion lobe is 3x wider vertically
+  // (sigma 6.75 vs the old 2.25 in mask units) but only half as intense.
+  float core = exp(-(d1 * d1) / (2.0 * 4.5 * 4.5));
+  float band = exp(-(d1 * d1) / (2.0 * 6.75 * 6.75));
+  if (u_stripeGap > 0.0) {
+    core = max(core, exp(-(d2 * d2) / (2.0 * 4.5 * 4.5)));
+    band = max(band, exp(-(d2 * d2) / (2.0 * 6.75 * 6.75)));
+  }
+  band = clamp(band + core * 0.25, 0.0, 1.0);
 
-  // Scan-disturb UV ripple concentrated around the stripe, with a faint idle
-  // breathing warp so the portrait is never perfectly rigid under the scan.
-  float n1 = vnoise(vec2(v_uv.y * u_portraitH * 0.055, u_time * 3.2));
-  float n2 = vnoise(vec2(v_uv.y * u_portraitH * 0.21 + 9.0, u_time * 6.0));
-  float ripple = (n1 - 0.5) * 2.1 + (n2 - 0.5) * 0.8
-    + sin(v_uv.y * u_portraitH * 0.23 + u_time * 21.0) * 0.34;
-  float warpX = band * u_scanDisturb * ripple * 1.9
-    + (n2 - 0.5) * u_scanDisturb * 0.08;
-  float warpY = band * u_scanDisturb * ripple * 0.32;
+  // Native scan disturbance is directional: pixels are pulled left by a
+  // steady offset, never alternating right on a sine lobe. It spans 3x the
+  // old vertical area above, at half the amplitude of the signed ripple.
+  float warpX = band * u_scanDisturb * 1.1875;
+  float warpY = 0.0;
   vec2 uvWarp = v_uv + vec2(warpX, warpY);
 
   // ShowMessageEffect: _MoveX, _LineYMove, _LineYPower and _Step randomize
-  // every frame with full power. They drive horizontal band/tear sampling
-  // while the RGB offsets below carry the compiled triangle-ish envelope.
+  // every frame with full power. They drive the _LineTex streak pattern and
+  // its horizontal slice displacement; RGB offsets carry the compiled envelope.
   float glitchAmt = clamp(u_glitchEnv / max(u_power, 0.001), 0.0, 1.0);
   vec2 tearWarp = vec2(0.0);
+  float lineMask = 0.0;
   if (glitchAmt > 0.001) {
-    float density = 0.3 + u_lineYPower * 0.09;
-    float gy = v_uv.y * density + u_lineYMove * 0.02 + u_step * 0.011;
-    float n = vnoise(vec2(gy * 3.1 + u_frameSeed, u_step * 0.17));
-    float n2g = vnoise(vec2(v_uv.y * 14.0 + u_lineYMove * 0.1,
-      u_step * 0.29 + u_frameSeed));
-    tearWarp.x = ((n - 0.5) * 0.16 + (n2g - 0.5) * 0.035) * glitchAmt;
-    tearWarp.y = (n - 0.5) * 0.016 * glitchAmt;
-    float row = floor(gy * 2.2 + u_frameSeed * 3.0);
-    float tear = step(0.7, hash21(vec2(row, floor(u_step))));
-    tearWarp.x += tear * (hash21(vec2(row, 7.3)) - 0.5) * 0.21 * glitchAmt;
+    vec2 luv = vec2(
+      v_uv.x * (0.8 + u_moveX * 0.07) + u_moveX * 0.05 + u_frameSeed * 0.13,
+      v_uv.y * (0.5 + u_lineYPower * 0.08) + u_lineYMove * 0.02
+        + u_step * 0.009
+    );
+    lineMask = texture2D(u_lineTex, fract(luv)).a;
+    float m = smoothstep(0.25, 0.8, lineMask);
+    tearWarp.x = (m - 0.3) * u_moveX * 0.0022 * glitchAmt;
+    tearWarp.y = (m - 0.3) * 0.003 * glitchAmt;
   }
   vec2 uvSample = uvWarp + tearWarp;
   vec4 base = texture2D(u_tex, uvSample);
@@ -187,35 +216,27 @@ void main() {
   if (base.a <= 0.001) {
     col = vec3(0.0);
   }
+  // Native comm portrait glow leans green-cyan: lift the source slightly and
+  // correct the channels so the character reads green-tinted, not blue.
+  col = col * 1.09 + vec3(0.0, 0.55, 0.6) * base.a
+    * (1.0 - min(col, vec3(1.0))) * 0.2;
+  col *= vec3(0.985, 1.035, 1.01);
 
   // _LineTex: sparse white horizontal tear streaks; density from _LineYPower,
   // row offset from _LineYMove, horizontal offset from _MoveX, row quantize
   // related to _Step.
-  float lineStrength = 0.0;
-  float active = step(0.0001, u_glitchEnv);
-  if (active > 0.5) {
-    float dens = max(u_lineYPower, 0.001) * 0.017;
-    float ly = v_uv.y * u_portraitH * dens + u_lineYMove * 0.021;
-    float row = floor(ly);
-    float local = fract(ly);
-    float thick = 0.09 + 0.08 * hash21(vec2(row, 3.17));
-    float stripe = smoothstep(0.0, thick, local)
-      - smoothstep(thick * 1.5, thick * 2.15, local);
-    float frag = v_uv.x * (13.0 + 19.0 * hash21(vec2(row, 7.71)));
-    float cell = floor(frag + hash21(vec2(row, 2.23)) * 37.0 + u_moveX * 2.0);
-    float present = step(0.74, hash21(vec2(row, cell)));
-    float grain = hash21(vec2(row + floor(u_step), cell + floor(u_time * 60.0)));
-    lineStrength = stripe * present * (0.3 + 0.7 * grain)
-      * clamp(u_glitchEnv / max(u_power, 0.001), 0.0, 1.0);
-  }
+  float lineStrength = lineMask * glitchAmt;
 
   // Draw the scan stripe inside the material: at transparent portrait pixels
   // it still contributes alpha, so the cyan line spans the full mask width.
-  float scanAlpha = clamp(core * 0.7 + halo * 0.08, 0.0, 1.0);
-  vec3 scanHue = u_scanColor * 1.35 + vec3(0.02, 0.16, 0.19);
-  col += scanHue * scanAlpha;
-  col += vec3(0.82, 0.97, 1.0) * lineStrength * 0.62;
-  float alpha = max(base.a, max(scanAlpha, lineStrength * 0.55));
+  // Only the thin core is drawn; the wide halo previously contributed a
+  // constant diffuse haze over the portrait.
+  float scanAlpha = clamp(core * (0.38 + 0.30 * core), 0.0, 1.0);
+  vec3 scanHue = u_scanColor * 1.0 + vec3(0.01, 0.07, 0.09);
+  float scanFocus = mix(0.08, 1.0, clamp(u_scanFocus, 0.0, 1.0));
+  col += scanHue * scanAlpha * scanFocus;
+  col += vec3(0.82, 0.97, 1.0) * lineStrength * 0.32;
+  float alpha = max(base.a, max(scanAlpha * scanFocus, lineStrength * 0.28));
   gl_FragColor = vec4(min(col, vec3(1.0)), clamp(alpha, 0.0, 1.0));
 }
 `;
@@ -224,7 +245,10 @@ interface GlTexture {
   gl: WebGLRenderingContext,
   program: WebGLProgram,
   texture: WebGLTexture,
+  lineTexture: WebGLTexture,
   canvas: HTMLCanvasElement,
+  sourceWidth: number,
+  sourceHeight: number,
   uniforms: Record<string, WebGLUniformLocation | null>,
 }
 interface GlitchUniforms {
@@ -249,12 +273,19 @@ const IDLE_GLITCH: GlitchUniforms = {
 };
 
 let glTexture: GlTexture | null = null;
-let glitchBurst: { frames: number, durationSeconds: number, power: number,
-  rgbRange: number, step: number } | null = null;
+let glitchBurst: { startedAt: number, durationSeconds: number, power: number,
+  rgbRange: number } | null = null;
 let raf = 0;
 let startTime = 0;
+/** Start one sweep above the mask so the stripe enters from the top. */
+const SCAN_EDGE_MARGIN = 90;
+let scanPosition = -SCAN_EDGE_MARGIN;
+let scanMode: 'single' | 'double' = 'single';
+let scanGapLeft = 0;
+let lastScanNow = 0;
 let disposed = false;
 let loadToken = 0;
+let classObserver: MutationObserver | undefined;
 
 function compileShader(
   gl: WebGLRenderingContext,
@@ -276,7 +307,11 @@ function compileShader(
 
 function initGl(canvas: HTMLCanvasElement): GlTexture | null {
   const gl = canvas.getContext('webgl', {
-    alpha: true, premultipliedAlpha: true, antialias: true,
+    alpha: true,
+    premultipliedAlpha: true,
+    antialias: false,
+    desynchronized: true,
+    powerPreference: 'high-performance',
   });
   if (!gl) {
     return null;
@@ -310,7 +345,8 @@ function initGl(canvas: HTMLCanvasElement): GlTexture | null {
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const texture = gl.createTexture();
-  if (!texture) {
+  const lineTexture = gl.createTexture();
+  if (!texture || !lineTexture) {
     return null;
   }
   gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -318,11 +354,19 @@ function initGl(canvas: HTMLCanvasElement): GlTexture | null {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, lineTexture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.activeTexture(gl.TEXTURE0);
   const uniformNames = [
     'u_tex', 'u_time', 'u_portraitH', 'u_portraitTop', 'u_offR', 'u_offG',
-    'u_offB', 'u_scanDisturb', 'u_scanColor', 'u_scanSpeed', 'u_scanSpacing',
+    'u_offB', 'u_scanDisturb', 'u_scanColor', 'u_scanSpeed',
+    'u_stripePos', 'u_stripeGap',
     'u_glitchEnv', 'u_power', 'u_moveX', 'u_lineYMove', 'u_lineYPower',
-    'u_step', 'u_frameSeed',
+    'u_step', 'u_frameSeed', 'u_lineTex', 'u_scanFocus',
   ];
   const uniforms: Record<string, WebGLUniformLocation | null> = {};
   uniformNames.forEach((name) => {
@@ -330,8 +374,16 @@ function initGl(canvas: HTMLCanvasElement): GlTexture | null {
   });
   gl.useProgram(program);
   gl.uniform1i(uniforms.u_tex, 0);
+  gl.uniform1i(uniforms.u_lineTex, 1);
   return {
-    gl, program, texture, canvas, uniforms,
+    gl,
+    program,
+    texture,
+    lineTexture,
+    canvas,
+    uniforms,
+    sourceWidth: props.sprite.image.naturalWidth || PORTRAIT_UNITS,
+    sourceHeight: props.sprite.image.naturalHeight || PORTRAIT_UNITS,
   };
 }
 
@@ -343,9 +395,19 @@ function resizeCanvas() {
   const rect = state.canvas.getBoundingClientRect();
   const cssWidth = rect.width || portrait.value.width;
   const cssHeight = rect.height || portrait.value.height;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-  const width = Math.max(1, Math.round(cssWidth * dpr));
-  const height = Math.max(1, Math.round(cssHeight * dpr));
+  let renderScale = Math.min((window.devicePixelRatio || 1) * 2, 3);
+  // Never magnify the 2048px source into a larger backing store: doing so was
+  // why the LINEAR-filtered portrait looked softer at high DPR. Rendering at
+  // most one canvas pixel per source texel keeps the canvas crisp and avoids
+  // wasted fragment work.
+  const sourceSide = Math.max(state.sourceWidth, state.sourceHeight);
+  const backingLimit = Math.min(MAX_CANVAS_SIDE, sourceSide);
+  const largestCssSide = Math.max(cssWidth, cssHeight);
+  if (largestCssSide * renderScale > backingLimit) {
+    renderScale = backingLimit / largestCssSide;
+  }
+  const width = Math.max(1, Math.round(cssWidth * renderScale));
+  const height = Math.max(1, Math.round(cssHeight * renderScale));
   if (state.canvas.width !== width || state.canvas.height !== height) {
     state.canvas.width = width;
     state.canvas.height = height;
@@ -354,21 +416,16 @@ function resizeCanvas() {
 }
 
 function triggerGlitch() {
-  if (disposed) {
-    return;
-  }
-  if (typeof window !== 'undefined'
-    && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (disposed || prefersReducedMotion()) {
     glitchBurst = null;
     return;
   }
   const burst = sampleCommGlitchBurst();
   glitchBurst = {
-    frames: burst.frames,
-    durationSeconds: burst.durationMs / 1000,
+    startedAt: performance.now(),
+    durationSeconds: (burst.durationMs / 1000) * COMM_GLITCH_PRESENTATION_SCALE,
     power: burst.power,
     rgbRange: burst.rgbRange,
-    step: 0,
   };
 }
 
@@ -389,6 +446,10 @@ function loadTexture(state: GlTexture) {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     webglReady.value = true;
     startTime = performance.now();
+    lastScanNow = startTime;
+    scanPosition = -SCAN_EDGE_MARGIN;
+    scanMode = 'single';
+    scanGapLeft = 0;
     resizeCanvas();
   };
   image.onerror = () => {
@@ -397,40 +458,86 @@ function loadTexture(state: GlTexture) {
   image.src = props.sprite.image.src;
 }
 
+function loadLineTexture(state: GlTexture) {
+  const image = new Image();
+  image.onload = () => {
+    if (disposed || glTexture !== state) {
+      return;
+    }
+    const { gl, lineTexture } = state;
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, lineTexture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    gl.activeTexture(gl.TEXTURE0);
+  };
+  image.src = LINE_ART_URL.slice(5, -2);
+}
+
 function drawFrame(now: number) {
   const state = glTexture;
-  if (!state) {
+  if (!state || prefersReducedMotion()) {
     return;
   }
   const {
     gl, uniforms,
   } = state;
   const time = (now - startTime) / 1000;
+  const scanSpeedScale = Math.max(0.05, settings.animationSpeed / 100);
+  const scanDt = Math.max(0, (now - lastScanNow) / 1000) * scanSpeedScale;
+  lastScanNow = now;
+  if (scanSpeedScale > 0) {
+    if (scanGapLeft > 0) {
+      // Nothing on screen between the single and the double pass.
+      scanGapLeft -= scanDt;
+      if (scanGapLeft <= 0) {
+        // Alternate modes only when the next sweep actually starts.
+        scanMode = scanMode === 'single' ? 'double' : 'single';
+        // A double sweep draws stripes at pos and pos + SCAN_STRIPE_SPACING,
+        // so start one spacing further above the mask to keep BOTH off-screen
+        // until they enter from the top edge (never pop in mid-box).
+        scanPosition = -SCAN_EDGE_MARGIN
+          - (scanMode === 'double' ? SCAN_STRIPE_SPACING : 0);
+      }
+    } else {
+      scanPosition += scanDt * COMM_SCAN_STRIPE_SPEED_NATIVE;
+      if (scanPosition > MASK_HEIGHT_SETTLED + SCAN_EDGE_MARGIN) {
+        // End of sweep: gap, then the other mode.
+        scanGapLeft = 2;
+      }
+    }
+  }
   let offsets = IDLE_GLITCH;
   if (glitchBurst) {
     const {
-      frames, durationSeconds, power, rgbRange, step,
+      startedAt, durationSeconds, power, rgbRange,
     } = glitchBurst;
-    const env = commGlitchEnvelopeAtFrame(step, durationSeconds, power);
-    const randomSigned = () => (Math.random() * 2 - 1) * rgbRange * env;
-    offsets = {
-      offR: [randomSigned(), randomSigned()],
-      offG: [randomSigned(), randomSigned()],
-      offB: [randomSigned(), randomSigned()],
-      moveX: (1.4 + Math.random() * 0.4) * power,
-      lineYMove: (Math.random() * 10 - 5) * power,
-      lineYPower: (1 + Math.random() * 1.5) * power,
-      step: Math.floor(120 + Math.random() * 140),
-      env,
-    };
-    glitchBurst.step += 1;
-    if (glitchBurst.step >= frames) {
+    const elapsedMs = Math.max(0, now - startedAt);
+    if (elapsedMs >= durationSeconds * 1000) {
       glitchBurst = null;
+      offsets = IDLE_GLITCH;
+    } else {
+      const step = elapsedMs / (COMM_GLITCH_FRAME_STEP_SECONDS * 1000);
+      const env = commGlitchEnvelopeAtFrame(step, durationSeconds, power);
+      const randomSigned = () => (Math.random() * 2 - 1) * rgbRange * env
+        * GLITCH_RGB_GAIN;
+      offsets = {
+        offR: [randomSigned(), randomSigned()],
+        offG: [randomSigned(), randomSigned()],
+        offB: [randomSigned(), randomSigned()],
+        moveX: (1.4 + Math.random() * 0.4) * power,
+        lineYMove: (Math.random() * 10 - 5) * power,
+        lineYPower: (1 + Math.random() * 1.5) * power,
+        step: Math.floor(120 + Math.random() * 140),
+        env,
+      };
     }
   }
   gl.useProgram(state.program);
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, state.texture);
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, state.lineTexture);
+  gl.activeTexture(gl.TEXTURE0);
   gl.uniform1f(uniforms.u_time, time);
   gl.uniform1f(uniforms.u_portraitH, portrait.value.nativeHeight);
   const portraitTop = MASK_HEIGHT_SETTLED / 2
@@ -442,21 +549,24 @@ function drawFrame(now: number) {
   gl.uniform1f(uniforms.u_scanDisturb, COMM_SCAN_DEFAULTS.scanDisturb);
   gl.uniform3fv(uniforms.u_scanColor, COMM_SCAN_DEFAULTS.scanColor.slice(0, 3));
   gl.uniform1f(uniforms.u_scanSpeed, COMM_SCAN_STRIPE_SPEED_NATIVE);
-  gl.uniform1f(uniforms.u_scanSpacing, SCAN_STRIPE_SPACING);
+  gl.uniform1f(uniforms.u_stripePos, scanPosition);
+  gl.uniform1f(uniforms.u_stripeGap, scanMode === 'double' ? SCAN_STRIPE_SPACING : 0);
   gl.uniform1f(uniforms.u_glitchEnv, offsets.env);
   gl.uniform1f(uniforms.u_power, 3);
   gl.uniform1f(uniforms.u_moveX, offsets.moveX);
   gl.uniform1f(uniforms.u_lineYMove, offsets.lineYMove);
   gl.uniform1f(uniforms.u_lineYPower, offsets.lineYPower);
   gl.uniform1f(uniforms.u_step, offsets.step);
-  gl.uniform1f(uniforms.u_frameSeed, Math.floor(time * 60) * 0.173);
+  gl.uniform1f(uniforms.u_frameSeed, Math.random() * 37.0);
+  gl.uniform1f(uniforms.u_scanFocus, props.dimmed ? 0 : 1);
   gl.clearColor(0, 0, 0, 0);
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
 
 function frame(now: number) {
-  if (disposed) {
+  if (disposed || !glTexture || prefersReducedMotion()) {
+    raf = 0;
     return;
   }
   if (webglReady.value) {
@@ -465,11 +575,42 @@ function frame(now: number) {
   raf = requestAnimationFrame(frame);
 }
 
-watch(() => props.sprite, () => {
-  if (webglReady.value) {
-    triggerGlitch();
+function stopShaderMotion() {
+  if (raf) {
+    cancelAnimationFrame(raf);
+    raf = 0;
   }
-}, { flush: 'post' });
+  glitchBurst = null;
+}
+
+/**
+ * (Re)start the animated shader from a clean state: the scan stripe re-enters
+ * from above the mask and the entrance glitch burst is sampled fresh instead
+ * of resuming a frozen mid-sweep frame or stale burst.
+ */
+function resumeShaderMotion() {
+  stopShaderMotion();
+  if (disposed || !glTexture || prefersReducedMotion()) {
+    return;
+  }
+  const now = performance.now();
+  startTime = now;
+  lastScanNow = now;
+  scanPosition = -SCAN_EDGE_MARGIN;
+  scanMode = 'single';
+  scanGapLeft = 0;
+  triggerGlitch();
+  raf = requestAnimationFrame(frame);
+}
+
+watch(motionReduced, (reduced) => {
+  if (reduced) {
+    stopShaderMotion();
+  } else if (glTexture) {
+    resumeShaderMotion();
+  }
+});
+
 watch(src, () => {
   if (glTexture) {
     loadTexture(glTexture);
@@ -492,12 +633,26 @@ onMounted(async () => {
   }
   glTexture = state;
   loadTexture(state);
-  triggerGlitch();
-  raf = requestAnimationFrame(frame);
+  loadLineTexture(state);
+  resumeShaderMotion();
+  if (rootRef.value) {
+    classObserver = new MutationObserver(() => {
+      // DesotrySelf calls CommunicationBoxEffect(false, false, this) and then
+      // PicControlEffect.ShowMessageEffect(0.5): the hide transition also
+      // starts a glitch burst.
+      if (rootRef.value?.classList.contains('sprite-leave-active')) {
+        triggerGlitch();
+      }
+    });
+    classObserver.observe(rootRef.value, {
+      attributes: true, attributeFilter: ['class'],
+    });
+  }
 });
 
 onUnmounted(() => {
   disposed = true;
+  classObserver?.disconnect();
   cancelAnimationFrame(raf);
   loadToken += 1;
   const state = glTexture;
@@ -505,39 +660,50 @@ onUnmounted(() => {
   if (state) {
     const { gl } = state;
     gl.deleteTexture(state.texture);
+    gl.deleteTexture(state.lineTexture);
     gl.deleteProgram(state.program);
   }
 });
 </script>
 
 <template>
-  <div class="sprite comm-box" :class="[`comm-slot-${slot}`, { 'comm-dimmed': dimmed }]"
+  <div ref="rootRef" class="sprite comm-box"
+    :class="[`comm-slot-${slot}`, {
+      'comm-dimmed': dimmed,
+      'comm-reduced-motion': motionReduced,
+    }]"
     :style="rootStyle" aria-hidden="true"
   >
     <div class="comm-card">
-      <div class="comm-base" aria-hidden="true"></div>
-      <!-- Root Image `LayerBord` (Sliced 256x208). Vector recreation of the
-           backing plate, white border, yellow frame, and pixel-font labels. -->
-      <div class="comm-back"></div>
-      <!-- 2DMask: 510.28 x (height - 94.7), centre offset (19.44, +27.6). -->
+      <!-- 1. WHOLE white box underneath; 2. portrait; 3. color backdrop;
+           4. WHOLE orange box over everything, casting downward shadow. -->
+      <div class="comm-white" aria-hidden="true"></div>
+      <!-- Semi-transparent black tint over the inner AUDIO layer. -->
+      <div class="comm-audio-tint" aria-hidden="true"></div>
+      <!-- CSS-only black inner tint for the underlying AUDIO layer. -->
       <div class="comm-mask">
+        <!-- Green-blue tint below the portrait, filling the whole mask. -->
+        <div class="comm-backdrop" aria-hidden="true"></div>
         <!-- Portrait Image carries Unlit/UGUITexEffect. The WebGL pass below
              renders scan distortion + RGB split + glitch lines directly into
              the character pixels, clipped by the mask. -->
-        <canvas v-show="webglReady" ref="canvasRef"
+        <canvas v-show="shaderVisible" ref="canvasRef"
           class="comm-canvas" :class="{ 'comm-canvas-dimmed': dimmed }"
           :style="portraitStyle"
         ></canvas>
-        <img v-if="!webglReady" class="comm-portrait" :class="{ 'comm-portrait-dimmed': dimmed }"
+        <img v-if="!shaderVisible" class="comm-portrait"
+          :class="{ 'comm-portrait-dimmed': dimmed }"
           :src="src" :style="portraitStyle" alt=""
         />
-        <!-- Fallback scan stripe when WebGL is unavailable. -->
-        <div v-if="!webglReady" class="comm-scanlines-fallback" aria-hidden="true"></div>
-        <!-- Point (LayerBord_Top, Tiled, borders T46 R11 B9 L49) is drawn
-             after the portrait, so its translucent blue tile + dots tint the
-             character and its fixed corner square sits over the top-left. -->
-        <div class="comm-pattern"></div>
+        <!-- Fallback scan stripe only when WebGL is unavailable and motion is allowed. -->
+        <div v-if="!webglReady && !motionReduced" class="comm-scanlines-fallback"
+          aria-hidden="true"></div>
       </div>
+      <div class="comm-back"></div>
+      <!-- Point (LayerBord_Top, Tiled) is drawn after portrait and backdrop. -->
+      <div class="comm-pattern" aria-hidden="true"></div>
+      <!-- Conthrax labels live in their own 9-sliced layer. -->
+      <div class="comm-labels" aria-hidden="true"></div>
     </div>
   </div>
 </template>
@@ -551,8 +717,8 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   transform: none !important;
-  opacity: 1 !important;
-  transition: none;
+  /* Same linear portrait color/focus envelope as ordinary sprites. */
+  transition: opacity var(--reader-portrait-move-duration, 233.333ms) linear;
   filter: none;
   overflow: visible;
   pointer-events: none;
@@ -575,7 +741,9 @@ onUnmounted(() => {
   overflow: hidden;
   transform: translate(-50%, -50%);
   translate: calc(var(--cu) * (var(--comm-raw) - 79)) 0;
+  transition: translate var(--reader-portrait-move-duration, 233.333ms) linear;
   background: transparent;
+  isolation: isolate;
   will-change: height, transform, opacity;
 }
 .sprite.comm-box.sprite-enter-active .comm-card {
@@ -584,20 +752,25 @@ onUnmounted(() => {
 .sprite.comm-box.sprite-leave-active .comm-card {
   animation: comm-hide var(--reader-portrait-move-duration, 233.333ms) linear both;
 }
-.comm-base {
+.comm-white {
   position: absolute;
-  left: calc(var(--cu) * 57.86);
-  top: calc(var(--cu) * 19.75);
-  width: calc(var(--cu) * 510.28);
-  bottom: calc(var(--cu) * 74.95);
-  z-index: 0;
-  background: #0e3443;
+  inset: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: calc(var(--cu) * 93) calc(var(--cu) * 111)
+    calc(var(--cu) * 132) calc(var(--cu) * 170);
+  border-image-source: var(--comm-audio);
+  border-image-slice: fill 70.8571 84.5714 100.5714 129.5238;
+  border-image-width: calc(var(--cu) * 93) calc(var(--cu) * 111)
+    calc(var(--cu) * 132) calc(var(--cu) * 170);
+  border-image-repeat: stretch;
   pointer-events: none;
 }
 .comm-back {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 5;
   box-sizing: border-box;
   border-style: solid;
   border-width: calc(var(--cu) * 93) calc(var(--cu) * 111)
@@ -608,6 +781,31 @@ onUnmounted(() => {
     calc(var(--cu) * 132) calc(var(--cu) * 170);
   border-image-repeat: stretch;
   pointer-events: none;
+  /* Downward shadow cast by the GRAPHIC/backdrop layer onto AUDIO. */
+  filter: drop-shadow(
+    0 calc(var(--cu) * 2.5) calc(var(--cu) * 3.5) rgba(0, 0, 0, 0.36)
+  ) drop-shadow(
+    0 calc(var(--cu) * 7) calc(var(--cu) * 9) rgba(0, 0, 0, 0.20)
+  );
+}
+.comm-backdrop {
+  /* Green-blue tint below the portrait: above AUDIO, fills the whole mask. */
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(11, 50, 60, 0.9);
+  pointer-events: none;
+}
+.comm-audio-tint {
+  /* Semi-transparent black tint over the inner AUDIO layer. */
+  position: absolute;
+  left: calc(var(--cu) * 10.5);
+  right: calc(var(--cu) * 48.56);
+  top: calc(var(--cu) * 48.825);
+  bottom: calc(var(--cu) * 34.91);
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.34);
+  pointer-events: none;
 }
 .comm-mask {
   position: absolute;
@@ -615,7 +813,7 @@ onUnmounted(() => {
   top: calc(var(--cu) * 19.75);
   width: calc(var(--cu) * 510.28);
   bottom: calc(var(--cu) * 74.95);
-  z-index: 2;
+  z-index: 3;
   overflow: hidden;
   isolation: isolate;
   pointer-events: none;
@@ -627,12 +825,19 @@ onUnmounted(() => {
   display: block;
   pointer-events: none;
   user-select: none;
+  transition: filter var(--reader-portrait-duration, 0.266667s) linear
+    var(--reader-portrait-focus-delay, 0.233333s);
 }
 .comm-portrait-dimmed {
   filter: brightness(0.4);
+  transition-delay: 0s;
+}
+.comm-portrait:not(.comm-portrait-dimmed) {
+  filter: brightness(1.10);
 }
 .comm-canvas-dimmed {
   filter: brightness(0.4);
+  transition-delay: 0s;
 }
 .comm-scanlines-fallback {
   position: absolute;
@@ -641,34 +846,65 @@ onUnmounted(() => {
   background-image: linear-gradient(
     180deg,
     transparent 0,
-    rgba(0, 163, 186, 0.24) calc(var(--cu) * 0.7),
-    rgba(132, 246, 255, 0.9) calc(var(--cu) * 2.1),
-    rgba(0, 163, 186, 0.5) calc(var(--cu) * 3.5),
-    transparent calc(var(--cu) * 4.4),
+    rgba(0, 163, 186, 0.12) calc(var(--cu) * 0.9),
+    rgba(170, 245, 245, 0.68) calc(var(--cu) * 4.8),
+    rgba(0, 163, 186, 0.22) calc(var(--cu) * 7.5),
+    transparent calc(var(--cu) * 9.3),
     transparent 100%
   );
-  background-size: 100% calc(var(--cu) * 730.3);
+  background-size: 100% calc(var(--cu) * var(--comm-scan-spacing));
   background-repeat: repeat-y;
   mix-blend-mode: screen;
-  animation: comm-scan-sweep 3.21s linear infinite;
+  animation: comm-scan-sweep var(--comm-scan-duration) linear infinite;
+}
+.comm-dimmed .comm-scanlines-fallback {
+  opacity: 0.08;
+}
+/* Reduced motion removes the scanline overlay entirely rather than pausing it. */
+.comm-reduced-motion .comm-scanlines-fallback {
+  display: none;
+  animation: none;
 }
 @keyframes comm-scan-sweep {
   from { background-position-y: 0; }
-  to { background-position-y: calc(var(--cu) * 730.3); }
+  to { background-position-y: calc(var(--cu) * var(--comm-scan-spacing)); }
 }
 .comm-pattern {
   position: absolute;
+  left: calc(var(--cu) * 57.86);
+  top: calc(var(--cu) * 19.75);
+  width: calc(var(--cu) * 510.28);
+  bottom: calc(var(--cu) * 74.95);
+  z-index: 6;
+  background-image: var(--comm-top);
+  background-repeat: repeat;
+  /* Native tile scale: 15.4x23.55 texture units at 1.3125 card units each. */
+  background-size: calc(var(--cu) * 20.2125) calc(var(--cu) * 30.90625);
+  pointer-events: none;
+}
+/* Fixed yellow corner square from the native pattern, drawn once. */
+.comm-pattern::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--cu) * 6.5625);
+  top: calc(var(--cu) * 6.5625);
+  width: calc(var(--cu) * 51.1875);
+  height: calc(var(--cu) * 51.1875);
+  background: #ffd800;
+}
+.comm-labels {
+  position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: 7;
   box-sizing: border-box;
   border-style: solid;
-  border-width: calc(var(--cu) * 46) calc(var(--cu) * 11)
-    calc(var(--cu) * 9) calc(var(--cu) * 49);
-  border-image-source: var(--comm-top);
-  border-image-slice: fill 46 11 9 49;
-  border-image-width: calc(var(--cu) * 46) calc(var(--cu) * 11)
-    calc(var(--cu) * 9) calc(var(--cu) * 49);
-  border-image-repeat: repeat;
+  border-width: calc(var(--cu) * 93) calc(var(--cu) * 111)
+    calc(var(--cu) * 132) calc(var(--cu) * 170);
+  border-image-source: var(--comm-labels);
+  border-image-slice: 70.8571 84.5714 100.5714 129.5238;
+  border-image-width: calc(var(--cu) * 93) calc(var(--cu) * 111)
+    calc(var(--cu) * 132) calc(var(--cu) * 170);
+  border-image-repeat: stretch;
   pointer-events: none;
 }
 @keyframes comm-show {

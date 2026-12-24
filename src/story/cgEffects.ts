@@ -22,6 +22,13 @@
  * component draws the vector/particle recreation from these constants.
  */
 
+import SPARK_CUES from '../data/spark-cues.json';
+import EYE_OPEN_CUES from '../data/eye-open-cues.json';
+import GLOBAL_FRAME_CUES from '../data/global-frame-cues.json';
+import { getStoryVideoCues } from './pvCues';
+import { getUnhandledCommonEffectCues } from './globalCommonEffectCues';
+import { getDroppedGlobalSfxCues } from './globalSfxCoverage';
+
 export const CG_STAGE_WIDTH = 2048;
 export const CG_STAGE_HEIGHT = 1152;
 
@@ -810,6 +817,28 @@ export function panCenterXAt(
 /* Raw script cue data                                                        */
 /* ------------------------------------------------------------------------- */
 
+interface GlobalSparkEvent {
+  line: number;
+  kind: 'spark-start' | 'spark-stop';
+  delay: number;
+  rawLine: number;
+}
+
+/** Other EN chapters with native Spark tags recovered from the installed raw scripts. */
+export const GLOBAL_SPARK_CUES = SPARK_CUES as unknown as {
+  schemaVersion: number;
+  counts: { stories: number; starts: number; stops: number };
+  stories: Record<string, GlobalSparkEvent[]>;
+  ignored: { story: string; rawLine: number; kind: string; reason: string }[];
+};
+
+/** Exact text-aligned native `<睁眼>` occurrences outside the prologue. */
+export const GLOBAL_EYE_OPEN_CUES = EYE_OPEN_CUES as unknown as {
+  schemaVersion: number;
+  counts: { totalMapped: number; stories: number; duplicateLines: number };
+  stories: Record<string, { line: number; rawLine: number; occurrence: number }[]>;
+};
+
 export type CgEffectDirectiveKind =
   | 'scratch-start'
   | 'scratch-stop'
@@ -829,12 +858,13 @@ export interface CgEffectDirective {
   index: number;
 }
 
-const CG_EFFECT_TAG_PATTERN = /<刮花>|<关闭火花>|<火焰销毁>|<边框>[0-9]+<\/边框>|<平移>|<火花>(?:([0-9]+(?:\.[0-9]+)?)(?:<\/火花>)?)?/g;
+const CG_EFFECT_TAG_PATTERN = /<刮花>|<关闭火花>|<边框>[0-9]+<\/边框>|<平移>|<火花>(?:([0-9]+(?:\.[0-9]+)?)(?:<\/火花>)?)?/g;
 
 /**
  * Extracts native CG effect directives from one decoded raw AVG line.
  * `<火花>1.7</火花>` carries a 1.7s AVGEffect delay; bare `<火花>` uses 0s.
- * `<刮花>` starts Scratch; `<关闭火花>`/`<火焰销毁>` stop Spark;
+ * `<刮花>` starts Scratch; `<关闭火花>` stops Spark. Native DecodeLine ignores
+ * authoring typos such as `<火焰销毁>` / `<火花关闭>`;
  * `<边框>2</边框>` starts the native CGframe matte and `<平移>` starts the
  * native 6s CG pan.
  */
@@ -848,7 +878,7 @@ export function parseCgEffectDirectives(rawLine: string): CgEffectDirective[] {
       directives.push({
         kind: 'scratch-start', delaySeconds: 0, tag, index: match.index,
       });
-    } else if (tag === '<关闭火花>' || tag === '<火焰销毁>') {
+    } else if (tag === '<关闭火花>') {
       directives.push({
         kind: 'spark-stop', delaySeconds: 0, tag, index: match.index,
       });
@@ -1033,13 +1063,13 @@ export const PROLOGUE_EFFECT_CUES: readonly CgEffectCue[] = [
     story: 'startavg/start0.txt',
     rawStories: ['startavg/start0.txt', '0-4-1.txt'],
     rawLine: 11,
-    compiledLine: 66,
+    compiledLine: 68,
     kind: 'spark-stop',
     tag: '<关闭火花>',
     delaySeconds: 0,
     background: '/images/background/打海猫.png',
     backgroundAfter: '/images/background/m16开枪.png',
-    trigger: 'On advancing past compiled line 66 ("...!", with the blank staging line 70 before the next background), stop Spark; the background changes to m16开枪.png at line 72.',
+    trigger: 'On advancing past compiled line 66 ("...!"), raw line 11 maps to compiled line 68 (:se RunStep) and staging line 70; stop Spark there, before the background changes to m16开枪.png at line 72.',
   },
   {
     id: 'prologue-grunge-frame',
@@ -1112,6 +1142,21 @@ export const PROLOGUE_NEIGHBOURING_TAGS = Object.freeze({
   ],
 });
 
+type GlobalFrameData = { stories: Record<string, [number, number][]> };
+const GLOBAL_FRAME_STORIES = (GLOBAL_FRAME_CUES as unknown as GlobalFrameData).stories;
+
+/** Compiled-line frame on/off transitions for a story (from every raw `<边框>2</边框>`). */
+export function getGlobalFrameEvents(storyKey: string): readonly (readonly [number, number])[] {
+  let key = storyKey.replace(/\\/g, '/').replace(/^\/+/, '');
+  if (key.startsWith('public/stories/')) {
+    key = key.slice('public/stories/'.length);
+  }
+  if (!key.endsWith('.txt')) {
+    key = `${key}.txt`;
+  }
+  return GLOBAL_FRAME_STORIES[key] ?? [];
+}
+
 /**
  * Attach the prologue's effect cues to mirrored script lines as reader tags,
  * independent of the (often renamed/fallback) background asset URLs.
@@ -1122,7 +1167,25 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
   const cues = PROLOGUE_EFFECT_CUES.filter((cue) => (
     cue.story === normalized || cue.rawStories.includes(normalized)
   ));
-  if (cues.length === 0) {
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  const secondarySe = PROLOGUE_SECONDARY_SE_CUES[normalized] ?? [];
+  const globalSpark = GLOBAL_SPARK_CUES.stories[normalized] ?? [];
+  const globalEye = GLOBAL_EYE_OPEN_CUES.stories[normalized] ?? [];
+  const storyVideos = getStoryVideoCues(normalized);
+  const commonFx = getUnhandledCommonEffectCues(normalized);
+  // Prologue aliases already carry their two explicit frame directives.
+  const globalFrames = ['startavg/start0.txt', '0-4-1.txt'].includes(normalized)
+    ? [] : getGlobalFrameEvents(normalized);
+  // Supplement same-line SE2 triggers the transpiler emitted into a single
+  // :se[] slot. Prologue/recollection already have explicit layered cues.
+  const droppedSfx = ['startavg/start0.txt', '0-4-1.txt', '8-1-2e.txt'].includes(normalized)
+    ? [] : getDroppedGlobalSfxCues(normalized).filter((cue) => (
+      cue.kind === 'se' && cue.compiledLine !== null
+      && !cue.value.startsWith('<') && cue.value !== ''
+    ));
+  if (cues.length === 0 && secondarySe.length === 0 && globalSpark.length === 0
+    && globalEye.length === 0 && storyVideos.length === 0 && commonFx.length === 0
+    && droppedSfx.length === 0 && globalFrames.length === 0) {
     return markdown;
   }
   const lines = markdown.split('\n');
@@ -1132,11 +1195,113 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
     directives.push(`${cue.kind},${cue.delaySeconds}`);
     byLine.set(cue.compiledLine, directives);
   });
+  globalSpark.forEach((event) => {
+    const directives = byLine.get(event.line) ?? [];
+    directives.push(`${event.kind},${event.delay}`);
+    byLine.set(event.line, directives);
+  });
+  globalEye.forEach((event) => {
+    const directives = byLine.get(event.line) ?? [];
+    directives.push('eye-open');
+    byLine.set(event.line, directives);
+  });
+  globalFrames.forEach(([line, on]) => {
+    const directives = byLine.get(line) ?? [];
+    directives.push(on === 1 ? 'frame-start' : 'frame-stop');
+    byLine.set(line, directives);
+  });
+  storyVideos.forEach((cue) => {
+    const directives = byLine.get(cue.line) ?? [];
+    directives.push(`video:${cue.video}:${cue.kind}:${cue.wait ? 1 : 0}`);
+    byLine.set(cue.line, directives);
+  });
+  commonFx.forEach((cue) => {
+    const directives = byLine.get(cue.firstCompiledLine) ?? [];
+    directives.push(`common_fx:${cue.code}:${cue.occurrence}`);
+    byLine.set(cue.firstCompiledLine, directives);
+  });
+  droppedSfx.forEach((cue) => {
+    const line = cue.compiledLine as number;
+    const directives = byLine.get(line) ?? [];
+    directives.push(`sfx_drop:${encodeURIComponent(cue.value)}`);
+    byLine.set(line, directives);
+  });
   byLine.forEach((directives, line) => {
     const index = line - 1;
     if (index >= 0 && index < lines.length) {
       lines[index] = `:cg_effect[${directives.join(';')}] ${lines[index]}`;
     }
   });
+  secondarySe.forEach(({ compiledLine, file }) => {
+    const directives = byLine.get(compiledLine) ?? [];
+    directives.push(`se:${file}`);
+    byLine.set(compiledLine, directives);
+  });
+  if (normalized === 'startavg/start0.txt' || normalized === '0-4-1.txt') {
+    const extra: Record<number, readonly string[]> = {
+      20: ['eye-open'],
+      28: ['clip:Shake:1'],
+      34: ['clip:BlackScale:1'],
+      40: ['clip:Shake:1'],
+      46: ['clip:BlackMask2:1'],
+      58: ['clip:BlackMask2:1'],
+      // Native listEffect1 at box-gone: RunFast freezes and animates the
+      // current backdrop; StoryTeller gates the next line until it finishes.
+      70: ['clip:RunFast:1'],
+      78: ['clip:BlackMask2:4', 'clip:Fire:1'],
+      84: ['clip:Fire:1', 'clip:BlackPoint1:1'],
+      86: ['clip:BlackPoint2:1'],
+    };
+    Object.entries(extra).forEach(([line, directives]) => {
+      const compiledLine = Number(line);
+      const existing = byLine.get(compiledLine) ?? [];
+      existing.push(...directives);
+      byLine.set(compiledLine, existing);
+    });
+  }
+  const recollection: Record<number, readonly string[]> = normalized === '8-1-2e.txt'
+    ? {
+      30: ['clip:Shake:1'],
+      56: ['clip:RunFast:1'],
+      58: ['clip:BlackMask2:4', 'clip:Fire:1'],
+    }
+    : {};
+  Object.entries(recollection).forEach(([line, directives]) => {
+    const compiledLine = Number(line);
+    const existing = byLine.get(compiledLine) ?? [];
+    existing.push(...directives);
+    byLine.set(compiledLine, existing);
+  });
+  byLine.forEach((directives, line) => {
+    const index = line - 1;
+    if (index >= 0 && index < lines.length) {
+      // byLine iteration may revisit a line that already received the first
+      // cg_effect prefix above; replace that prefix with the merged directive.
+      lines[index] = lines[index].replace(/^:cg_effect\[[^\]]*\]\s?/, '');
+      lines[index] = `:cg_effect[${directives.join(';')}] ${lines[index]}`;
+    }
+  });
   return lines.join('\n');
 }
+
+/**
+ * Native `<SE2>` effects dropped from the mirrored compiled scripts. They play
+ * alongside the already-mirrored `<SE1>` event on the same physical line.
+ */
+export const PROLOGUE_SECONDARY_SE_CUES: Readonly<Record<string, readonly {
+  compiledLine: number;
+  file: string;
+}[]>> = Object.freeze({
+  'startavg/start0.txt': [
+    // Attach to the text/staging line processed with the :se event; custom
+    // tags placed on a standalone :se line are not carried into TextLine.tags.
+    { compiledLine: 28, file: 'm4a1_013a' },
+    { compiledLine: 40, file: 'm4a1_013b' },
+    { compiledLine: 84, file: 'TiexueDie' },
+  ],
+  '0-4-1.txt': [
+    { compiledLine: 28, file: 'm4a1_013a' },
+    { compiledLine: 40, file: 'm4a1_013b' },
+    { compiledLine: 84, file: 'TiexueDie' },
+  ],
+});

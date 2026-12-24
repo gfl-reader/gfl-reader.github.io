@@ -354,11 +354,10 @@ describe('raw prologue effect directives and cues', () => {
         kind: 'spark-stop', delaySeconds: 0, tag: '<关闭火花>', index: 0,
       },
     ]);
-    expect(parseCgEffectDirectives('<火焰销毁>')).toEqual([
-      {
-        kind: 'spark-stop', delaySeconds: 0, tag: '<火焰销毁>', index: 0,
-      },
-    ]);
+    // Native DecodeLine recognizes only <关闭火花> as Spark stop; these
+    // authoring typos are ignored rather than ending the emitter.
+    expect(parseCgEffectDirectives('<火焰销毁></火焰销毁>')).toEqual([]);
+    expect(parseCgEffectDirectives('<火花关闭>')).toEqual([]);
     expect(parseCgEffectDirectives(
       '<黑屏2><刮花><边框>2</边框><火花>0.5</火花><关闭火花>',
     ).map((directive) => [directive.kind, directive.delaySeconds, directive.index])).toEqual([
@@ -480,7 +479,7 @@ describe('raw prologue effect directives and cues', () => {
   });
 
   it('injects frame and pan directives alongside scratch at compiled lines 42 and 54', () => {
-    const markdown = Array.from({ length: 60 }, (_, index) => `line ${index + 1}`).join('\n');
+    const markdown = Array.from({ length: 100 }, (_, index) => `line ${index + 1}`).join('\n');
     const injected = injectCgEffectTags(markdown, 'startavg/start0.txt').split('\n');
     expect(injected[41]).toBe(
       ':cg_effect[scratch-start,0;frame-start,0;pan-start,0] line 42',
@@ -488,8 +487,22 @@ describe('raw prologue effect directives and cues', () => {
     expect(injected[53]).toBe(
       ':cg_effect[scratch-stop,0;spark-start,0;frame-stop,0] line 54',
     );
-    expect(injected[19]).toBe(':cg_effect[spark-start,1.7] line 20');
-    expect(injected[39]).toBe(':cg_effect[spark-stop,0] line 40');
+    expect(injected[19]).toBe(':cg_effect[spark-start,1.7;eye-open] line 20');
+    expect(injected[27]).toBe(':cg_effect[se:m4a1_013a;clip:Shake:1] line 28');
+    expect(injected[39]).toBe(':cg_effect[spark-stop,0;se:m4a1_013b;clip:Shake:1] line 40');
+    expect(injected[33]).toBe(':cg_effect[clip:BlackScale:1] line 34');
+    // RunFast is native listEffect1 at box-gone (line 70); StoryTeller gates
+    // line 72+ until the clip finishes on the frozen backdrop.
+    expect(injected[69]).toBe(':cg_effect[clip:RunFast:1] line 70');
+    expect(injected[77]).toBe(':cg_effect[clip:BlackMask2:4;clip:Fire:1] line 78');
+    expect(injected[83]).toBe(
+      ':cg_effect[se:TiexueDie;clip:Fire:1;clip:BlackPoint1:1] line 84',
+    );
+    expect(injected[85]).toBe(':cg_effect[clip:BlackPoint2:1] line 86');
+    // Raw line 11's stop belongs to the advance after "...!" (compiled 66),
+    // landing on the RunStep/staging lines 68–70, not on the exclamation line.
+    expect(injected[65]).toBe('line 66');
+    expect(injected[67]).toBe(':cg_effect[spark-stop,0] line 68');
   });
 
   it('keeps the repository-wide Scratch occurrence inventory and neighbour tags', () => {

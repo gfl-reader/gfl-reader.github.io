@@ -1,0 +1,127 @@
+/**
+ * Pure timeline model for the native animated common-effect overlay.
+ *
+ * The installed AVG effects prefab bundle serializes each UI Animator's clip
+ * duration and Canvas sortingOrder (see .scratch/common-effect-research/
+ * prefab_profiles.json and 16_ui_layout*.txt). Runtime motion is CSS-driven;
+ * this module exposes those constants plus layout metadata to the Vue layer.
+ */
+export const NATIVE_UI_TIMELINES = {
+  '202407_TVOff': {
+    layers: [
+      { node: 'Black', file: 'avg_black.png', width: 1024, height: 1024, char: 'static', clipSeconds: null },
+      { node: 'White', file: '202407_tvoff.png', width: 1024, height: 153, char: 'animated', clipSeconds: 0.25 },
+    ],
+    windowSeconds: 0.25,
+    canvasOrder: 0,
+  },
+  '202406_Hit': {
+    layers: [
+      { node: 'hit', file: '202406_hit.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 1.5833333730697632 },
+      { node: 'zhezhao', file: '202406_zhezhao.png', width: 1628, height: 1024, char: 'animated', clipSeconds: 2.8333332538604736 },
+    ],
+    windowSeconds: 2.8333332538604736,
+    canvasOrder: 50,
+  },
+  '202410_Nele_2': {
+    layers: [
+      { node: '202410_Nele_a3', file: '202410_nele_a.png', width: 1024, height: 1024, char: 'static', clipSeconds: null },
+      { node: '202410_Nele_b', file: '202410_nele_b.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 1 / 6 },
+      { node: '202410_Nele_b2', file: '202410_nele_b2.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 0.2 },
+    ],
+    windowSeconds: 2.5,
+    canvasOrder: 50,
+  },
+  '202410_Nele_1': {
+    layers: [
+      { node: '202410_Nele_a', file: '202410_nele_a.png', width: 1024, height: 1024, char: 'static', clipSeconds: null },
+      { node: '202410_Nele_a2', file: '202410_nele_a2.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 5 },
+      { node: '202410_Black', file: 'avg_black.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 1.5 },
+    ],
+    windowSeconds: 5,
+    canvasOrder: 45,
+  },
+  '202406_Lunasia': {
+    layers: [
+      { node: 'Image_BG', file: 'avg_spiral.png', width: 2048, height: 2048, char: 'animated', clipSeconds: 119.8, loop: true },
+      { node: 'starrysky', file: '202406_starry_sky.png', width: 1024, height: 576, char: 'static', clipSeconds: null },
+      { node: 'M4', file: '202406_m4.png', width: 1024, height: 1024, char: 'static', clipSeconds: null },
+      { node: 'tarot', file: '202406_tarotcard.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 59.96666717529297, loop: true },
+      { node: 'black', file: 'avg_black.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 3 },
+    ],
+    windowSeconds: 120,
+    canvasOrder: 50,
+  },
+  '2024074_RPKDeath': {
+    layers: [
+      { node: 'RPK', file: '202406_rpkdeath.png', width: 2048, height: 1153, char: 'animated', clipSeconds: 13.5 },
+      { node: 'RPKb', file: '202406_rpkdeath_b.png', width: 1024, height: 577, char: 'animated', clipSeconds: 3.4 },
+      { node: 'blood1', file: '202407_blood.png', width: 89, height: 93, char: 'animated', clipSeconds: 1.5833333730697632 },
+      { node: 'blood2', file: '202407_blood.png', width: 89, height: 93, char: 'animated', clipSeconds: 1.8333333730697632 },
+      { node: 'blood3', file: '202407_blood2.png', width: 110, height: 101, char: 'animated', clipSeconds: 3.383333444595337 },
+      { node: 'RPKBLACK', file: 'avg_black.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 6 },
+    ],
+    windowSeconds: 13.5,
+    canvasOrder: 0,
+  },
+  '202407_AK12': {
+    layers: [
+      { node: 'AK12', file: '202407_ak12b.png', width: 2048, height: 1152, char: 'animated', clipSeconds: 10 },
+      { node: 'Black', file: 'avg_black.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 1 },
+    ],
+    windowSeconds: 10,
+    canvasOrder: 42,
+  },
+  '202407_Henshin': {
+    layers: [
+      { node: 'henshin_A', file: '202407_henshin_a.png', width: 2048, height: 2048, char: 'animated', clipSeconds: 1 },
+      { node: 'henshin_B', file: '202407_henshin_b.png', width: 2048, height: 2048, char: 'animated', clipSeconds: 9.65 },
+    ],
+    windowSeconds: 10,
+    canvasOrder: 42,
+  },
+  '202407_Stealth': {
+    layers: [
+      { node: 'A', file: '202407_stealth_b.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 1 },
+      { node: 'B', file: '202407_stealth_c.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 6.083333492279053 },
+      { node: 'C', file: '202407_stealth_a.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 6.9 },
+      { node: 'Black', file: 'avg_black.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 2 },
+    ],
+    windowSeconds: 6.9,
+    canvasOrder: 42,
+  },
+  '202410_City_1': {
+    layers: [
+      { node: '202410_NightSky_a', file: '202410_nightsky_a.png', width: 1024, height: 1024, char: 'static', clipSeconds: null },
+      { node: '202410_City_a', file: '202410_city_a.png', width: 1024, height: 1024, char: 'static', clipSeconds: null },
+      { node: '202410_City_a2', file: '202410_city_a.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 14 },
+      { node: '202410_Bomb', file: '202410_bomb.png', width: 512, height: 512, char: 'animated', clipSeconds: 17.433332443237305 },
+      { node: '202410_Bomb2', file: '202410_bomb.png', width: 512, height: 512, char: 'animated', clipSeconds: 21.46666717529297 },
+      { node: '202410_Bomb3', file: '202410_bomb.png', width: 512, height: 512, char: 'animated', clipSeconds: 20.100000381469727 },
+      { node: '202410_CityBlack', file: 'avg_black.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 1 },
+    ],
+    windowSeconds: 21.46666717529297,
+    canvasOrder: 50,
+  },
+  '202410_City_2': {
+    layers: [
+      { node: '202410_NightSky_a', file: '202410_nightsky_a.png', width: 1024, height: 1024, char: 'static', clipSeconds: null },
+      { node: '202410_NightSky_b', file: '202410_nightsky_b.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 0.9833333492279053 },
+      { node: '202410_NightSky_c', file: '202410_nightsky_c.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 20 },
+      { node: '202410_NightSky_d', file: '202410_nightsky_d.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 9.4 },
+      { node: '202410_City_b', file: '202410_city_b.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 8.2 },
+    ],
+    windowSeconds: 20,
+    canvasOrder: 55,
+  },
+  '202412_UAV_a': {
+    layers: [
+      { node: '202412_UAM_MAP_a', file: '202412_uam_map_a.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 200.8333282470703, loop: true },
+      { node: '202412_UAV_TV', file: '202407_tv.png', width: 1024, height: 1024, char: 'static', clipSeconds: null },
+      { node: '202412_UAV_HUD', file: '202412_camera_a.png', width: 1024, height: 1024, char: 'static', clipSeconds: null },
+      { node: '202412_UAV_Black', file: 'avg_black.png', width: 1024, height: 1024, char: 'animated', clipSeconds: 1 },
+    ],
+    windowSeconds: 8.5,
+    canvasOrder: 0,
+  },
+} as const;

@@ -29,6 +29,38 @@ Object.entries(rawAliases).forEach(([label, entries]) => {
 
 export interface SpeakingCandidate {
   id?: string;
+  effects?: string[];
+}
+
+/**
+ * Native compiled sprite effects `<同时置暗>` and `<同时点亮>` (also the
+ * `<同时置亮>` spelling) override per-speaker focus for every visible
+ * portrait on the line. The transpiler places the marker on one sprite token,
+ * so any occurrence applies to the whole cast simultaneously.
+ */
+export function focusOverrideForSprites(
+  sprites: readonly SpeakingCandidate[],
+): 'dim' | 'bright' | null {
+  let dim = false;
+  let bright = false;
+  sprites.forEach((sprite) => {
+    (sprite.effects ?? []).forEach((effect) => {
+      if (effect === '同时置暗') dim = true;
+      if (effect === '同时点亮' || effect === '同时置亮') bright = true;
+    });
+  });
+  if (bright) return 'bright';
+  return dim ? 'dim' : null;
+}
+
+/**
+ * Stable portrait transition key: the character owner, independent of the
+ * expression asset (`NPC/8` → `NPC/4`). Expression swaps must not trigger the
+ * enter/leave slide/fade used when a character actually joins or leaves.
+ */
+export function portraitTransitionKey(sprite: { id?: string }, index: number): string {
+  const character = sprite.id?.split('/')[0] ?? '';
+  return character !== '' ? character : `anonymous-${index}`;
 }
 
 /**
@@ -80,10 +112,15 @@ export function isDimmedPortrait<T extends SpeakingCandidate>(
   sprite: T,
   sprites: readonly T[],
   narrator: string,
+  retainedSpeakerId?: string | null,
 ): boolean {
   if (sprites.filter((item) => item.id && !item.id.startsWith('/0/')).length < 2) {
     return false;
   }
   const active = findSpeakingSprite(sprites, narrator);
-  return active !== undefined && active !== sprite;
+  const activeId = active?.id ?? (
+    retainedSpeakerId && sprites.some((item) => item.id === retainedSpeakerId)
+      ? retainedSpeakerId : undefined
+  );
+  return activeId !== undefined && activeId !== sprite.id;
 }

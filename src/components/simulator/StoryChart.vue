@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import dagre from '@dagrejs/dagre';
 import {
   BaseEdge, VueFlow, useVueFlow, ConnectionMode, ConnectionLineType,
   Position,
@@ -14,10 +13,13 @@ import '@vue-flow/core/dist/style.css';
 import '@vue-flow/core/dist/theme-default.css';
 import '@vue-flow/minimap/dist/style.css';
 
-import { CHAPTER_EDGES, CHAPTER_GROUPS } from './edges';
+import { CHAPTER_GROUPS } from './edges';
 import StoryNode from './StoryNode.vue';
-import { alignColumnLeft, alignNearbyRows, routedNodeEdgePath } from './edgeRouting';
+import {
+  gridEdgePath, layoutStoryChart, storyNodeWidth, type GridNode,
+} from './chartLayout';
 import { getStoryProgress } from '../../story/progress';
+import { navigation } from '../../story/navigation';
 import { chapters as chapterPresets } from '../../story/chapterData';
 
 function chapterForGraph(id: string) {
@@ -27,7 +29,9 @@ function chapterForGraph(id: string) {
   }
   const type = id.slice(0, separator) as keyof typeof chapterPresets;
   const name = id.slice(separator + 2);
-  return chapterPresets[type]?.find((chapter) => chapter.name === name);
+  return chapterPresets[type]?.find((chapter) => (
+    chapter.name === name && navigation.epForChapter(chapter) === id
+  ));
 }
 
 const props = defineProps<{
@@ -37,7 +41,7 @@ const props = defineProps<{
   editable?: boolean;
 }>();
 const emit = defineEmits<{
-  'update:value': [value: string],
+  'update:value': [value: string];
 }>();
 
 interface NodeData {
@@ -87,209 +91,89 @@ onNodeClick((event) => {
   emit('update:value', event.node.id);
 });
 
-function newGraph() {
-  const graph = new dagre.graphlib.Graph<{
-    id: string,
-    label: string,
-    group?: number,
-  }>();
-  graph.setDefaultEdgeLabel(() => ({}));
-  graph.setGraph({ rankdir: 'LR' });
-  return graph;
-}
-
 function layout(chapter: string) {
-  const connectivity = newGraph();
-  const stories = chapterForGraph(chapter)?.stories;
-  stories?.forEach((story) => {
-    const id = typeof story.files[0] === 'string' ? story.files[0] : story.files[0][0];
-    const label = story.name;
-    // Leave enough horizontal room for the rendered label, icon and status
-    // mark so neighbouring stage boxes never touch.
-    const width = Math.max(160, 88 + label.length * 8);
-    connectivity.setNode(id, {
-      id, label, width, height: 36,
-    });
-  });
-  const chapterEdges = CHAPTER_EDGES[chapter] ?? [];
-  if (!stories || stories.length === 0) {
+  const chapterEntry = chapterForGraph(chapter);
+  const stories = chapterEntry?.stories;
+  if (!chapterEntry || !stories || stories.length === 0) {
     return { nodes: [], edges: [], bounds: null };
   }
-  chapterEdges.forEach((edge) => connectivity.setEdge(edge.source, edge.target));
-  let groupMinY: number[][] = [];
-  if (CHAPTER_GROUPS[chapter]) {
-    let paddingTop = 0;
-    const sections = CHAPTER_GROUPS[chapter];
-    const routedPaths = new Map<string, string>();
-    // Each section is laid out on its own lane. A generated map connects the
-    // end of one lane to the start of the next (curated reading order); that
-    // cross-lane edge is drawn by Vue Flow but must not pull the next lane's
-    // nodes into this dagre layout.
-    const sectionRoots = new Set(sections.map((group) => group[0]));
-    groupMinY = sections.map((group, i) => {
-      const graph = newGraph();
-      function copyDeep(id: string) {
-        graph.setNode(id, connectivity.node(id));
-        (connectivity.successors(id) as unknown as string[])?.forEach((next) => {
-          if (!sectionRoots.has(next)) {
-            copyDeep(next);
-          }
-        });
-        connectivity.outEdges(id)?.forEach(({ v, w }) => {
-          if (graph.hasNode(v) && graph.hasNode(w)) {
-            graph.setEdge(v, w);
-          }
-        });
-      }
-      group.forEach(copyDeep);
-      dagre.layout(graph);
-      alignNearbyRows(graph);
-      if (chapter === 'main::EP. 10.75 Continuum Turbulence') {
-        // The three endings right of Black Doll share one tidy left edge.
-        alignColumnLeft(graph, '-25-11-1.txt');
-      }
-      graph.edges().forEach(({ v, w }) => {
-        const edgeData = graph.edge(v, w) as { points?: { x: number; y: number }[] };
-        const sourceNode = graph.node(v);
-        const targetNode = graph.node(w);
-        if (!edgeData?.points || !sourceNode || !targetNode) {
-          return;
-        }
-        const waypoints = edgeData.points.slice(1, -1).map((point) => ({
-          x: point.x, y: point.y + paddingTop,
-        }));
-        routedPaths.set(`${v}->${w}`, routedNodeEdgePath(
-          { x: sourceNode.x, y: sourceNode.y + paddingTop, width: sourceNode.width },
-          { x: targetNode.x, y: targetNode.y + paddingTop, width: targetNode.width },
-          waypoints,
-        ));
-      });
-      let maxX = 0;
-      let maxY = 0;
-      graph.nodes().forEach((id) => {
-        const {
-          x, y, width, height,
-        } = graph.node(id);
-        maxX = Math.max(maxX, x + width);
-        maxY = Math.max(maxY, y + height);
-        connectivity.setNode(id, {
-          ...connectivity.node(id), x, y: y + paddingTop, group: i,
-        });
-      });
-      const rect = [0, paddingTop, maxX, maxY + 20];
-      paddingTop += maxY + 100;
-      return rect;
-    });
-    // Return below with these routed paths in scope.
-    const groupedNodes = connectivity.nodes().map((node): Node<NodeData> => {
-      const {
-        x, y, width, height, label, id,
-      } = connectivity.node(node);
-      const successors = connectivity.successors(node)?.length ?? 0;
-      return {
-        id,
-        type: 'story',
-        targetPosition: Position.Left,
-        sourcePosition: Position.Right,
-        // Dagre coordinates are box centers; Vue Flow positions are top-left.
-        position: { x: x - width / 2, y: y - height / 2 },
-        data: {
-          label,
-          type: successors >= 2 ? 'star' : 'square',
-          status: readStatus(id),
-        },
-      };
-    }).concat(groupMinY.map(([x, y, w, h], i) => ({
-      id: `group-${i}`,
-      position: { x, y },
-      width: w,
-      height: h,
-      focusable: false,
-      selectable: false,
-      draggable: false,
-    })));
-    let minX = Number.POSITIVE_INFINITY;
-    let minY = Number.POSITIVE_INFINITY;
-    let maxX = Number.NEGATIVE_INFINITY;
-    let maxY = Number.NEGATIVE_INFINITY;
-    connectivity.nodes().forEach((node) => {
-      const {
-        x, y, width, height,
-      } = connectivity.node(node);
-      minX = Math.min(minX, x - width / 2);
-      minY = Math.min(minY, y - height / 2);
-      maxX = Math.max(maxX, x + width / 2);
-      maxY = Math.max(maxY, y + height / 2);
-    });
+  const inputs = stories.map((story) => {
+    const id = typeof story.files[0] === 'string' ? story.files[0] : story.files[0][0];
+    // Leave enough horizontal room for the rendered label, icon and status
+    // mark so neighbouring stage boxes never touch.
     return {
-      nodes: groupedNodes,
-      edges: chapterEdges.map((edge) => {
-        const path = routedPaths.get(`${edge.source}->${edge.target}`);
-        return path ? { ...edge, type: 'routed', data: { path } } : edge;
-      }),
-      bounds: {
-        minX, minY, maxX, maxY,
+      id, label: story.name, width: storyNodeWidth(story.name),
+    };
+  });
+  // The chart must use the same chapter edges as the branch chooser and reader
+  // navigation instead of indexing the raw edge map directly.
+  const chapterEdges = navigation.edgesForChapter(chapterEntry);
+  const activeEdgeIds = new Set<string>();
+  const activeRoute = props.focusKey ? navigation.routeForEntry(props.focusKey) : undefined;
+  if (activeRoute && activeRoute.steps.length > 1) {
+    for (let index = 0; index + 1 < activeRoute.steps.length; index += 1) {
+      const source = activeRoute.steps[index].nodeKey;
+      const target = activeRoute.steps[index + 1].nodeKey;
+      const id = `${source}_${target}`;
+      if (chapterEdges.some((edge) => edge.source === source && edge.target === target)) {
+        activeEdgeIds.add(id);
+      }
+    }
+  }
+  const result = layoutStoryChart(inputs, chapterEdges);
+  const gridById = new Map(result.nodes.map((node) => [node.id, node]));
+  const groupedNodes = result.nodes.map((node): Node<NodeData> => {
+    const successors = new Set(chapterEdges
+      .filter((edge) => edge.source === node.id)
+      .map((edge) => edge.target));
+    return {
+      id: node.id,
+      type: 'story',
+      targetPosition: Position.Left,
+      sourcePosition: Position.Right,
+      // Grid coordinates are already top-left box positions for Vue Flow.
+      position: { x: node.x, y: node.y },
+      data: {
+        label: node.label,
+        type: successors.size >= 2 ? 'star' : 'square',
+        status: readStatus(node.id),
       },
     };
-  }
-  stories?.forEach((story, i) => {
-    const id = typeof story.files[0] === 'string' ? story.files[0] : story.files[0][0];
-    connectivity.setNode(id, {
-      ...connectivity.node(id),
-      x: (i % 5) * 280,
-      y: Math.floor(i / 5) * 72,
-    });
   });
+  const mappedEdges = chapterEdges.map((edge) => {
+    const source = gridById.get(edge.source);
+    const target = gridById.get(edge.target);
+    const id = `${edge.source}_${edge.target}`;
+    if (!source || !target) {
+      return {
+        ...edge, id, class: 'route-muted', data: { active: false },
+      };
+    }
+    const active = activeEdgeIds.has(id);
+    return {
+      ...edge,
+      id,
+      class: active ? 'route-active' : 'route-muted',
+      type: 'routed',
+      data: {
+        path: gridEdgePath(source as GridNode, target as GridNode, result.nodes),
+        active,
+      },
+    };
+  });
+  // Active route edges paint last so their gold glow stays on top of muted lines.
+  mappedEdges.sort((left, right) => (
+    Number(Boolean(left.data?.active)) - Number(Boolean(right.data?.active))
+  ));
   return {
-    nodes: connectivity.nodes().map((node): Node<NodeData> => {
-      const {
-        x, y, label, id,
-      } = connectivity.node(node);
-      const successors = connectivity.successors(node)?.length ?? 0;
-      return {
-        id,
-        type: 'story',
-        targetPosition: Position.Left,
-        sourcePosition: Position.Right,
-        position: { x, y },
-        data: {
-          label,
-          type: successors >= 2 ? 'star' : 'square',
-          status: readStatus(id),
-        },
-      };
-    }).concat(groupMinY.map(([x, y, w, h], i) => ({
-      id: `group-${i}`,
-      position: { x, y },
-      width: w,
-      height: h,
-      focusable: false,
-      selectable: false,
-      draggable: false,
-    }))),
-    edges: chapterEdges,
-    bounds: connectivity.nodes().reduce((result, node) => {
-      const {
-        x, y, width, height,
-      } = connectivity.node(node);
-      return {
-        minX: Math.min(result.minX, x),
-        minY: Math.min(result.minY, y),
-        maxX: Math.max(result.maxX, x + (width ?? 160)),
-        maxY: Math.max(result.maxY, y + (height ?? 36)),
-      };
-    }, {
-      minX: Number.POSITIVE_INFINITY,
-      minY: Number.POSITIVE_INFINITY,
-      maxX: Number.NEGATIVE_INFINITY,
-      maxY: Number.NEGATIVE_INFINITY,
-    }),
+    nodes: groupedNodes,
+    edges: mappedEdges,
+    bounds: result.bounds,
   };
 }
 
 function updateChart(chapter: string) {
   if (!chapterForGraph(chapter)
-    || !Object.prototype.hasOwnProperty.call(CHAPTER_EDGES, chapter)
     || !Object.prototype.hasOwnProperty.call(CHAPTER_GROUPS, chapter)) {
     nodes.value = [];
     edges.value = [];
@@ -379,8 +263,22 @@ window.exportChart = () => {
   stroke: #fdb30088;
   stroke-width: 1.5;
 }
-.story-chart :deep(.vue-flow__edge:hover .vue-flow__edge-path) {
-  stroke: #fdb300;
+.story-chart :deep(.vue-flow__edge.route-muted .vue-flow__edge-path) {
+  stroke: #fdb30066;
+  stroke-width: 1.5;
+}
+.story-chart :deep(.vue-flow__edge.route-muted:hover .vue-flow__edge-path) {
+  stroke: #fdb300cc;
+}
+.story-chart :deep(.vue-flow__edge.route-active .vue-flow__edge-path) {
+  stroke: #ffb000;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px #fdb30055);
+}
+.story-chart :deep(.vue-flow__edge.route-active:hover .vue-flow__edge-path) {
+  stroke: #ffd166;
 }
 .story-chart :deep(.vue-flow__node-default) {
   border: 1px dashed #fdb30044;

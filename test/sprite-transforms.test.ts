@@ -1,6 +1,8 @@
 import { assert, test } from 'vitest';
 
-import { applySpriteScaleOverrides, parseSpriteEffects } from '../src/story/spriteTransforms';
+import {
+  applySpriteScaleOverrides, parseCompiledSpriteToken, parseSpriteEffects,
+} from '../src/story/spriteTransforms';
 
 test('original numeric Scale values survive into sprite effects and stay CSS-class-safe', () => {
   assert.deepEqual(parseSpriteEffects('scale=0.9,position'), {
@@ -55,4 +57,18 @@ test('sprite tokens without a Scale tag can still receive a numeric override', (
     applySpriteScaleOverrides(':sprites[KAC/4/scale,position]', 'not-a-story.txt'),
     ':sprites[KAC/4/scale,position]',
   );
+});
+
+test('malformed transpiler path segments do not discard the native bare Shake', () => {
+  const token = parseCompiledSpriteToken('NPC-Tarot_Chalice/0/position/0/position,shake');
+  assert.deepEqual(token, {
+    name: 'NPC-Tarot_Chalice', variant: '0', effectsRaw: 'position,shake',
+  });
+  assert.deepEqual(parseSpriteEffects(token.effectsRaw).names, ['position', 'shake']);
+  assert.deepEqual(parseCompiledSpriteToken('IWS2000/0/shake,position'), {
+    name: 'IWS2000', variant: '0', effectsRaw: 'shake,position',
+  });
+  assert.deepEqual(parseCompiledSpriteToken('/0/'), {
+    name: '', variant: '0', effectsRaw: '',
+  });
 });

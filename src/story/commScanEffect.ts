@@ -95,6 +95,14 @@ export const COMM_GLITCH_RGB_MIN = 0.004;
 export const COMM_GLITCH_RGB_MAX = 0.0052;
 /** PlayEffect advances its local time by a fixed 0.032 per rendered frame. */
 export const COMM_GLITCH_FRAME_STEP_SECONDS = 0.032;
+/** Reader presentation trim: the recovered 0.4–0.6 s burst is shown 20% shorter. */
+export const COMM_GLITCH_PRESENTATION_SCALE = 0.8;
+/**
+ * Native spacing is ~419 units for a 730-unit mask (~0.574 mask heights), so a
+ * stripe is always on screen and passes a fixed point every ~1.84 s. Larger
+ * factors leave the mask empty for seconds at a time.
+ */
+export const COMM_SCAN_PRESENTATION_SPACING_FACTOR = 0.574;
 export const COMM_GLITCH_MIN_FRAMES = Math.ceil(
   COMM_GLITCH_TIME_MIN_SECONDS / COMM_GLITCH_FRAME_STEP_SECONDS,
 );

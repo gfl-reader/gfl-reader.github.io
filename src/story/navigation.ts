@@ -4,7 +4,7 @@ import type {
 
 import { chapters as chapterPresets } from './chapterData';
 import {
-  CHAPTER_EDGES, CHAPTER_GROUPS, chapterGraphId,
+  CHAPTER_EDGES, CHAPTER_GROUPS, chapterGraphId, hasStorylineBranches,
 } from '../components/simulator/edges';
 import {
   buildChapterBranchGraph,
@@ -180,6 +180,15 @@ export class Navigation {
     return ordered;
   }
 
+  /** Raw compiled/catalog edges for the chapter; excerpts stay linear. */
+  edgesForChapter(chapter: Chapter): { source: string; target: string }[] {
+    const ep = this.epForChapter(chapter);
+    if (!ep) {
+      return [];
+    }
+    return CHAPTER_EDGES[ep] ?? [];
+  }
+
   /** Pure branch graph for a mapped stage chapter, if it has any edges. */
   branchGraphForChapter(chapter: Chapter): ChapterBranchGraph | undefined {
     if (this.branchGraphByChapter.has(chapter)) {
@@ -187,7 +196,7 @@ export class Navigation {
     }
     const ep = this.epForChapter(chapter);
     const entries = this.entriesForChapter(chapter);
-    const edges = (ep ? CHAPTER_EDGES[ep] : undefined) ?? [];
+    const edges = this.edgesForChapter(chapter);
     const graph = ep && edges.length > 0 && entries.length > 1
       ? buildChapterBranchGraph({
         ep,
@@ -245,17 +254,27 @@ export class Navigation {
     return id && Object.prototype.hasOwnProperty.call(CHAPTER_EDGES, id) ? id : undefined;
   }
 
+  /** Chapters with a genuine graph split can open Storyline Connections;
+   *  linear chains (including nested sequential trees) rely on the timeline. */
+  canOpenStorylineConnections(chapter: Chapter): boolean {
+    if (hasStorylineBranches(this.epForChapter(chapter))) {
+      return true;
+    }
+    const sources = new Set<string>();
+    return this.edgesForChapter(chapter).some((edge) => {
+      if (sources.has(edge.source)) return true;
+      sources.add(edge.source);
+      return false;
+    });
+  }
+
   graphSuccessors(key: string): StoryEntry[] {
     const entry = this.getEntry(key);
     if (!entry) {
       return [];
     }
-    const ep = this.epForChapter(entry.chapter);
-    if (!ep) {
-      return [];
-    }
     const node = graphNodeKey(entry);
-    const targets = (CHAPTER_EDGES[ep] ?? [])
+    const targets = this.edgesForChapter(entry.chapter)
       .filter((edge) => edge.source === node)
       .map((edge) => edge.target);
     const seen = new Set<string>();
@@ -274,12 +293,8 @@ export class Navigation {
     if (!entry) {
       return [];
     }
-    const ep = this.epForChapter(entry.chapter);
-    if (!ep) {
-      return [];
-    }
     const node = graphNodeKey(entry);
-    const sources = (CHAPTER_EDGES[ep] ?? [])
+    const sources = this.edgesForChapter(entry.chapter)
       .filter((edge) => edge.target === node)
       .map((edge) => edge.source);
     const seen = new Set<string>();

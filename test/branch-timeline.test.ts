@@ -10,28 +10,39 @@ import { compileMarkdown } from '../src/story/compiler';
 import { StoryInterpreter } from '../src/story/interpreter';
 
 describe('branch timeline routes', () => {
-  test('Continuum Turbulence canonical route avoids dead ends', () => {
+  test('Continuum Turbulence is one route through all three sequential trees', () => {
     const route = navigation.routeForEntry('-24-1-1.txt');
     if (!route) throw new Error('missing canonical route');
     assert.deepEqual(route.steps.map((step) => step.title), [
       'Ground Zero', 'Waste', 'Safe House', 'Auxiliary Power', 'Reserve Outpost',
       'The Last Day', 'Peaceful Negotiations', 'Fortunate?', 'Sangvis Elite Outpost',
       'Neural Fragments', 'Darkest Desire', 'Final Destination',
+      'Unknown Enemy', '"Support"', 'Griffin Expendables', 'Defense Outpost 2',
+      'Defense Outpost 3', 'Defense Outpost 4', 'Exploratory Attack', 'For the Future',
+      'Black Doll', 'Final Flight', 'ELID-Infected', 'Signal Flare', 'Yellow Zone', 'Mark',
+      'A New Hope', 'Vile Rats', 'Bad News', 'IED',
+      'Stumbling Block', 'White Doll', 'Hurricane Rescue', 'Exile',
     ]);
     assert.equal(route.deadEnd, false);
     assert.equal(route.sectionEnd, true);
-    assert.equal(route.nextSectionRootKey, '-25-1-1.txt');
-    assert.equal(route.nextSectionTitle, 'Unknown Enemy');
+    assert.equal(route.nextSectionRootKey, undefined);
+    assert.equal(route.steps[route.currentStepIndex + 1].nodeKey, '-24-2-1.txt');
+    assert.equal(route.steps[11].nodeKey, '-24-15-1.txt');
+    assert.equal(route.steps[12].nodeKey, '-25-1-1.txt');
+    assert.equal(route.steps[21].nodeKey, '-25-16-2first.txt');
+    assert.equal(route.steps[22].nodeKey, '-26-1-1.txt');
+    assert.equal(route.steps[33].nodeKey, '-28-1-1.txt');
     assert.equal(route.steps[0].partKeys[0], '-24-1-1.txt');
   });
 
-  test('choosing a dead-end branch switches the timeline to that branch', () => {
+  test('side-branch endings of the first two trees stay real dead ends', () => {
     const nightfall = navigation.routeForEntry('-24-3-2first.txt');
     if (!nightfall) throw new Error('missing Nightfall route');
     assert.deepEqual(nightfall.steps.map((step) => step.title), [
       'Ground Zero', 'Waste', 'Nightfall',
     ]);
     assert.equal(nightfall.deadEnd, true);
+    assert.equal(nightfall.sectionEnd, false);
     assert.equal(nightfall.splitNodeKey, '-24-2-1.txt');
     assert.equal(nightfall.splitTargetKey, '-24-3-2first.txt');
 
@@ -42,26 +53,36 @@ describe('branch timeline routes', () => {
       'Farewell, Scarecrow', 'Bloodless Battlefield',
     ]);
     assert.equal(bloodless.deadEnd, true);
+    assert.equal(bloodless.sectionEnd, false);
     assert.equal(bloodless.splitNodeKey, '-24-6-1.txt');
+    const safeAndSound = navigation.routeForEntry('-25-14-2first.txt');
+    if (!safeAndSound) throw new Error('missing second-tree branch ending');
+    assert.equal(safeAndSound.deadEnd, true);
+    assert.equal(safeAndSound.splitNodeKey, '-25-11-1.txt');
+    assert.equal(safeAndSound.steps.at(-1)?.nodeKey, '-25-14-2first.txt');
   });
 
   test('a reconverging branch keeps going to the canonical ending', () => {
     const redZone = navigation.routeForEntry('-26-3-1.txt');
     if (!redZone) throw new Error('missing Red Zone route');
-    assert.deepEqual(redZone.steps.map((step) => step.title), [
-      'ELID-Infected', 'Signal Flare', 'Red Zone', 'Yellow Zone', 'Mark',
-      'A New Hope', 'Vile Rats', 'Bad News', 'IED', 'Stumbling Block', 'White Doll',
-      'Hurricane Rescue', 'Exile',
+    assert.deepEqual(redZone.steps.slice(redZone.currentStepIndex).map((step) => step.title), [
+      'Red Zone', 'Yellow Zone', 'Mark', 'A New Hope', 'Vile Rats', 'Bad News', 'IED',
+      'Stumbling Block', 'White Doll', 'Hurricane Rescue', 'Exile',
     ]);
     assert.equal(redZone.deadEnd, false);
     assert.equal(redZone.sectionEnd, true);
+    assert.equal(redZone.steps.length, 35);
+    assert.equal(redZone.steps[0].nodeKey, '-24-1-1.txt');
   });
 
-  test('a dead end picked after another branch returns to its latest split', () => {
+  test('endings of the final tree remain real dead ends with their latest split', () => {
     const finalOrder = navigation.routeForEntry('-26-15-2first.txt');
     if (!finalOrder) throw new Error('missing Final Order route');
-    assert.deepEqual(finalOrder.steps.map((step) => step.title), [
-      'ELID-Infected', 'Signal Flare', 'Red Zone', 'Final Order',
+    assert.equal(finalOrder.steps.length, 26);
+    assert.equal(finalOrder.currentStepIndex, 25);
+    const finalTail = finalOrder.steps.slice(finalOrder.currentStepIndex);
+    assert.deepEqual(finalTail.map((step) => step.title), [
+      'Final Order',
     ]);
     assert.equal(finalOrder.deadEnd, true);
     assert.equal(finalOrder.splitNodeKey, '-26-3-1.txt');
@@ -285,19 +306,25 @@ describe('in-script route choice mapping', () => {
   test('reconverging choices keep the split they were picked at', () => {
     const viaDo3 = navigation.routeForTransition('-25-5-1.txt', '-25-6-1.txt');
     if (!viaDo3) throw new Error('missing Do3 -> Just Kidding route');
-    assert.deepEqual(viaDo3.steps.map((step) => step.title), [
+    assert.deepEqual(viaDo3.steps.slice(12, 21).map((step) => step.title), [
       'Unknown Enemy', '"Support"', 'Griffin Expendables', 'Defense Outpost 2',
       'Defense Outpost 3', 'Just Kidding', 'General Offensive', 'Black Doll', 'Final Flight',
     ]);
     assert.equal(viaDo3.deadEnd, false);
     assert.equal(viaDo3.sectionEnd, true);
+    assert.equal(viaDo3.steps.length, 33);
+    assert.equal(viaDo3.steps[21].nodeKey, '-26-1-1.txt');
+    assert.equal(viaDo3.steps[32].nodeKey, '-28-1-1.txt');
     const viaDo4 = navigation.routeForTransition('-25-7-1.txt', '-25-6-1.txt');
     if (!viaDo4) throw new Error('missing Do4 -> Just Kidding route');
-    assert.deepEqual(viaDo4.steps.map((step) => step.title), [
+    assert.deepEqual(viaDo4.steps.slice(12, 22).map((step) => step.title), [
       'Unknown Enemy', '"Support"', 'Griffin Expendables', 'Defense Outpost 2',
       'Defense Outpost 3', 'Defense Outpost 4', 'Just Kidding', 'General Offensive',
       'Black Doll', 'Final Flight',
     ]);
+    assert.equal(viaDo4.steps.length, 34);
+    assert.equal(viaDo4.steps[22].nodeKey, '-26-1-1.txt');
+    assert.equal(viaDo4.steps[33].nodeKey, '-28-1-1.txt');
   });
 
   test('interpreter state saved at a choice can restore and pick a branch', async () => {

@@ -1,0 +1,178 @@
+import { readFileSync } from 'node:fs';
+
+import { assert, test } from 'vitest';
+
+const readAsset = (name: string) => readFileSync(
+  new URL(`../src/assets/comm/${name}`, import.meta.url),
+  'utf8',
+);
+const component = readFileSync(
+  new URL('../src/components/media/CommBoxArt.vue', import.meta.url),
+  'utf8',
+);
+
+test('whole white box and whole orange box are separate full-frame vector layers', () => {
+  const white = readAsset('LayerBord_Audio.svg');
+  const orange = readAsset('LayerBord_Graphic.svg');
+  [white, orange].forEach((svg) => {
+    assert.include(svg, 'width="256" height="208"');
+    assert.notInclude(svg, '<image');
+    assert.notInclude(svg, 'data:image');
+    assert.notInclude(svg, '<filter');
+  });
+  // AUDIO bar spans the inner rim (x8..219) and is thinner than before.
+  assert.include(white, '<rect x="8" y="187" width="212" height="12.5" fill="#e1e1e1"/>');
+  // The inner box around the dark media panel is part of the white layer
+  // and uses the same white as the outer audio brackets.
+  assert.include(white, '<rect x="8" y="37.2" width="211" height="162.2" fill="none" stroke="#ffffff" stroke-width="1.6"/>');
+  assert.notInclude(white, '#c9d0d3');
+  assert.notInclude(white, '#fff7e7');
+  assert.notInclude(white, '#ffd900');
+  assert.notInclude(white, 'opacity');
+  // Orange layer owns every yellow element and nothing white/teal.
+  assert.notInclude(orange, '#ffffff');
+  assert.notInclude(orange, '#0c3644');
+  // The wide orange bar stays inside the inner frame (right edge x243).
+  // The wide orange bar's bottom edge (166) meets the inner frame lines.
+  assert.include(orange, 'x="42" y="151.5" width="201" height="14.5"');
+  // The left inner orange line starts flush with the top line (x42).
+  assert.include(orange, 'x="42" y="13.5" width="1.7" height="152.5"');
+  assert.notInclude(orange, 'x="42.35"');
+  assert.include(orange, 'x="241.63" y="13.5" width="1.45" height="152.5"');
+});
+
+test('outer L brackets end in a seamless stepped fork: outside shorter, inside longer', () => {
+  const white = readAsset('LayerBord_Audio.svg');
+  const orange = readAsset('LayerBord_Graphic.svg');
+  // Every outer bracket is one fused outline: the outside two-unit line of
+  // each arm stops 2 units before the inside line, so there is no gap or
+  // antialiasing seam between the two lines and no separate overlay.
+  [
+    // top-left
+    '<path d="M28 0H89V2H91V4H32V63H30V61H28Z"/>',
+    // top-right
+    '<path d="M195.8 0H256V61H254V63H252V4H193.8V2H195.8Z"/>',
+    // bottom-left
+    '<path d="M29 118H31V116H33V173.2H91V175.2H89V177.2H29Z"/>',
+    // bottom-right
+    '<path d="M252 116H254V118H256V177.2H194.8V175.2H192.8V173.2H252Z"/>',
+  ].forEach((line) => assert.include(orange, line));
+  [
+    // top-left
+    '<path d="M0 29H60.4V31H62.4V33H4V90.6H2V88.6H0Z"/>',
+    // top-right
+    '<path d="M166.8 29H227.4V88.6H225.4V90.6H223.4V33H164.8V31H166.8Z"/>',
+    // bottom-left
+    '<path d="M0 147H2V145H4V204H62.4V206H60.4V208H0Z"/>',
+    // bottom-right
+    '<path d="M223.4 145H225.4V147H227.4V208H166.8V206H164.8V204H223.4Z"/>',
+  ].forEach((line) => assert.include(white, line));
+  // Each bracket is a single filled outline rather than two touching paths.
+  assert.equal(orange.match(/<path /g)?.length, 4);
+  assert.equal(white.match(/<path /g)?.length, 4);
+  // No unsplit outer-bracket rectangles remain in either frame layer.
+  assert.notInclude(orange, '<rect x="28" y="0" width="63" height="4"/>');
+  assert.notInclude(white, '<rect x="0" y="29" width="42" height="4"/>');
+});
+
+test('labels are a separate layer with one font, size, tracking and weight', () => {
+  const labels = readAsset('LayerBord_Labels.svg');
+  assert.include(labels, 'width="256" height="208"');
+  assert.notInclude(labels, '<text');
+  assert.notInclude(labels, '<image');
+  assert.equal(labels.match(/<path /g)?.length, 4);
+  // One weight for all four labels: no per-label scale or stroke differences.
+  assert.equal(labels.match(/fill="#111"/g)?.length, 4);
+  assert.notInclude(labels, 'stroke');
+  assert.notInclude(labels, 'transform=');
+  // Labels are not baked into the frame artwork any more.
+  assert.notInclude(readAsset('LayerBord_Graphic.svg'), '<path transform=');
+  assert.notInclude(readAsset('LayerBord_Audio.svg'), '<path transform=');
+  // The layer is mounted above the frame and uses the same 9-slice.
+  assert.include(component, 'LayerBord_Labels.svg?raw');
+  assert.include(component, '\'--comm-labels\': LABEL_ART_URL,');
+  assert.isAbove(component.indexOf('class="comm-labels"'), component.indexOf('class="comm-pattern"'));
+  const labelsRule = component.slice(
+    component.indexOf('.comm-labels {'),
+    component.indexOf('@keyframes comm-show'),
+  );
+  assert.include(labelsRule, 'border-image-source: var(--comm-labels);');
+  assert.include(labelsRule, 'border-image-slice: 70.8571 84.5714 100.5714 129.5238;');
+});
+
+test('portrait sits above white box and below tinted video layer and orange box', () => {
+  const white = component.indexOf('class="comm-white"');
+  const mask = component.indexOf('class="comm-mask"');
+  const backdrop = component.indexOf('class="comm-backdrop"');
+  const orange = component.indexOf('class="comm-back"');
+  const pattern = component.indexOf('class="comm-pattern"');
+  assert.isAbove(mask, white);
+  assert.isAbove(backdrop, mask);
+  assert.isAbove(orange, backdrop);
+  assert.isAbove(pattern, orange);
+  assert.include(component, '--comm-audio');
+  assert.include(component, 'LayerBord_Graphic.svg?raw');
+  const backdropRule = component.slice(
+    component.indexOf('.comm-backdrop {'),
+    component.indexOf('.comm-mask {'),
+  );
+  assert.include(backdropRule, 'background: rgba(11, 50, 60, 0.9);');
+  assert.notInclude(backdropRule, 'mix-blend-mode');
+  assert.include(backdropRule, 'inset: 0;');
+  // The inner AUDIO-layer tint is part of the rendered stack again.
+  assert.include(component, 'class="comm-audio-tint"');
+  assert.include(component, 'background: rgba(0, 0, 0, 0.34);');
+  const backRule = component.slice(
+    component.indexOf('.comm-back {'),
+    component.indexOf('.comm-backdrop {'),
+  );
+  assert.include(backRule, 'filter: drop-shadow(');
+  // No duplicated shader grade: hue is supplied by the layer stack.
+});
+
+test('scanline is dimmer and thicker; distortion is rightward at half strength', () => {
+  assert.include(component, 'float core = exp(-(d1 * d1) / (2.0 * 4.5 * 4.5));');
+  assert.include(component, 'float warpX = band * u_scanDisturb * 1.1875;');
+  assert.include(component, 'float warpY = 0.0;');
+  assert.include(component, 'float scanAlpha = clamp(core * (0.38 + 0.30 * core), 0.0, 1.0)');
+  // One stripe, a two-second gap, then two stripes, repeating.
+  assert.include(component, "scanMode === 'double' ? SCAN_STRIPE_SPACING : 0");
+  assert.include(component, 'scanGapLeft = 2;');
+  // A double sweep starts one spacing higher so the second stripe also enters
+  // from the top edge instead of popping in mid-mask.
+  assert.include(component, '- (scanMode === \'double\' ? SCAN_STRIPE_SPACING : 0);');
+  assert.include(component, 'u_scanColor * 1.0 + vec3(0.01, 0.07, 0.09)');
+  assert.include(component, 'vec3(0.0, 0.55, 0.6) * base.a');
+  assert.include(component, 'col *= vec3(0.985, 1.035, 1.01);');
+  assert.notInclude(component, 'float ripple =');
+});
+
+test('canvas backing never magnifies the source texture', () => {
+  assert.include(component, 'const sourceSide = Math.max(state.sourceWidth, state.sourceHeight);');
+  assert.include(component, 'const backingLimit = Math.min(MAX_CANVAS_SIDE, sourceSide);');
+  assert.include(component, 'renderScale = backingLimit / largestCssSide;');
+});
+
+test('dot tile uses the measured lattice and native blue alpha', () => {
+  const top = readAsset('LayerBord_Top.svg');
+  // One seamless 2x3 period tile instead of a sliced 75x79 texture.
+  assert.include(top, 'width="15.4" height="23.55"');
+  assert.include(top, 'fill="#96b8ff" fill-opacity=".102"');
+  assert.include(top, 'fill-opacity=".26"');
+  assert.notInclude(top, 'fill="#ffd800"');
+  assert.include(component, 'background-size: calc(var(--cu) * 20.2125) calc(var(--cu) * 30.90625);');
+  assert.include(component, 'background: #ffd800;');
+});
+
+test('comm card slides between slots and suppresses scanlines when unfocused', () => {
+  const cardRule = component.slice(
+    component.indexOf('.comm-card {'),
+    component.indexOf('.sprite.comm-box.sprite-enter-active .comm-card {'),
+  );
+  assert.include(cardRule, 'transition: translate var(--reader-portrait-move-duration, 233.333ms) linear;');
+  assert.include(component, 'uniform float u_scanFocus;');
+  assert.include(component, 'float scanFocus = mix(0.08, 1.0, clamp(u_scanFocus, 0.0, 1.0));');
+  assert.include(component, 'col += scanHue * scanAlpha * scanFocus;');
+  assert.include(component, 'gl.uniform1f(uniforms.u_scanFocus, props.dimmed ? 0 : 1);');
+  assert.include(component, '.comm-dimmed .comm-scanlines-fallback {\n  opacity: 0.08;\n}');
+});

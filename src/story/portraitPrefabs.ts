@@ -1,4 +1,14 @@
 import prefabData from '../data/portrait-prefabs.json';
+import artworkData from '../data/portrait-artwork-normalization.json';
+
+interface ArtworkNormalization {
+  /** Reader-only multiplier that equalizes painted-figure scale across repacked canvases. */
+  scale: number;
+  /** Reader-only logical stage offset that aligns the painted bbox centre. */
+  offsetY?: number;
+}
+
+const artworkTable = artworkData as unknown as Record<string, ArtworkNormalization>;
 
 interface NativePrefab {
   /** Root RectTransform localScale.x when no per-picture override applies. */
@@ -36,6 +46,13 @@ export interface EffectivePortraitPrefab {
   position: [number, number];
   directory: string;
   picture: string;
+  /**
+   * Reader artwork normalization on top of the native prefab scale. 1 for
+   * native-consistent assets; see artworkTable for the exceptions.
+   */
+  artworkScale: number;
+  /** Painted-figure recentering in logical stage units, [x, y] y-up. */
+  artworkOffset: [number, number];
 }
 
 /**
@@ -71,6 +88,7 @@ export function resolvePortraitPrefab(
   }
   const override = prefab.overrides?.[picture];
   const scripted = typeof scriptScale === 'number' && scriptScale > 0 ? scriptScale : undefined;
+  const artwork = artworkTable[`${directory}/${picture}`];
   return {
     rootScale: prefab.scale,
     scale: override ? override[0] : prefab.scale,
@@ -81,6 +99,8 @@ export function resolvePortraitPrefab(
     position: prefab.position ?? [0, 0],
     directory,
     picture,
+    artworkScale: artwork?.scale ?? 1,
+    artworkOffset: [0, artwork?.offsetY ?? 0],
   };
 }
 
@@ -98,7 +118,11 @@ export function effectivePortraitScale(imageSrc: string, scriptScale: number): n
   if (!prefab) {
     return scriptScale > 0 ? scriptScale : 1;
   }
-  return prefab.scriptScale !== undefined
+  // Artwork normalization is a reader-side correction for assets whose canvas
+  // padding differs from their native-consistent reference artwork. It scales
+  // both the orderScale/root result and positive script Scale uniformly.
+  const nativeScale = prefab.scriptScale !== undefined
     ? prefab.scriptScale * prefab.rootScale
     : prefab.scale;
+  return nativeScale * prefab.artworkScale;
 }
