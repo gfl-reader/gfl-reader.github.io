@@ -17,6 +17,7 @@ import GamepadControls from './GamepadControls.vue';
 import { parseReaderRoute, storyHash } from '../../story/links';
 import ReadingOrderView from './ReadingOrderView.vue';
 import StoryTeller from '../viewer/StoryTeller.vue';
+import EventMediaView from '../viewer/EventMediaView.vue';
 import { compileMarkdown } from '../../story/compiler';
 import { applySpriteScaleOverrides, applySpriteScaleOverridesCn } from '../../story/spriteTransforms';
 import {
@@ -35,6 +36,10 @@ import { injectNewShakeTags, injectNewShakeTagsCn } from '../../story/newShake';
 import stripCrossBaseSpoilerText from '../../story/contentFilters';
 import { stripExcerptAdvisoryText } from '../../story/excerpts';
 import { injectCnEffectTags } from '../../story/cnEffectInjection';
+import {
+  eventEndLinks, eventMediaByKey, eventMediaForChapter, eventStartLinks,
+  finaleMediaLinks, type EventMediaLink,
+} from '../../story/eventMedia';
 import type { ResolvedReadingEntry } from '../../story/readingOrder';
 import {
   chapterDisplayName, readingEntryKicker, readingEntryTitle,
@@ -52,6 +57,12 @@ import {
   REMOTE_CHINESE_STORY_ORIGIN, REMOTE_MEDIA_ORIGIN, USE_REMOTE_MEDIA,
 } from '../../story/remote';
 import type { StorySection } from './chapterLabels';
+
+interface MediaJump {
+  key: string;
+  title: string;
+  label: string;
+}
 
 const chunk = ref('');
 const html = ref('');
@@ -254,6 +265,15 @@ watch(() => value.value, (file) => {
   if (file === '') {
     return;
   }
+  if (eventMediaByKey(file)) {
+    showMenu.value = false;
+    showHome.value = false;
+    loading.value = false;
+    pendingReset.value = [];
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    syncUrl(file);
+    return;
+  }
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   const target = prepareStoryKey(file);
   if (target !== file) {
@@ -313,7 +333,7 @@ function syncUrl(key: string | null, replace = false) {
 }
 
 watch(() => settings.language, () => {
-  if (value.value !== '') {
+  if (value.value !== '' && !eventMediaByKey(value.value)) {
     switchStory();
   }
 });
@@ -329,14 +349,16 @@ function openStory(
   if (!preserveRouteContext) {
     routeDecision.value = undefined;
   }
-  const target = prepareStoryKey(key);
-  if (!preserveProgress) {
+  const target = eventMediaByKey(key) ? key : prepareStoryKey(key);
+  if (!eventMediaByKey(target) && !preserveProgress) {
     applySequentialReadingCheckpoint(target);
   }
   resumePromptAllowed.value = true;
   showHome.value = false;
   if (value.value === target) {
-    switchStory();
+    if (!eventMediaByKey(target)) {
+      switchStory();
+    }
     syncUrl(target);
     return;
   }
@@ -428,6 +450,11 @@ function syncPageTitle() {
     document.title = 'GFL1 Reader';
     return;
   }
+  const media = eventMediaByKey(value.value);
+  if (media) {
+    document.title = `${media.title} · ${formatChapterLabel(media.chapter)}`;
+    return;
+  }
   document.title = formatSectionLabel(value.value);
 }
 watch([showHome, value], syncPageTitle, { immediate: true });
@@ -435,6 +462,127 @@ function formatReadingLabel(reading: ResolvedReadingEntry) {
   return [readingEntryKicker(reading), readingEntryTitle(reading)]
     .filter(Boolean).join(' · ');
 }
+function readingEntryStartKey(reading: ResolvedReadingEntry): string | undefined {
+  const chapter = reading.chapters[0];
+  const start = chapter ? eventStartLinks(chapter.name)[0] : undefined;
+  const hasRead = reading.keys.some((key) => isStoryRead(key));
+  if (start && !hasRead) {
+    return start.key;
+  }
+  return navigation.firstKeyOfReadingEntry(reading, isStoryRead)
+    ?? reading.keys[0]
+    ?? start?.key;
+}
+const currentMedia = computed(() => (
+  value.value !== '' ? eventMediaByKey(value.value) : undefined
+));
+const currentMediaChapter = computed(() => {
+  const media = currentMedia.value;
+  return media
+    ? navigation.chapterOrder.find((chapter) => chapter.name === media.chapter)
+    : undefined;
+});
+const currentMediaNavigation = computed<{ previous?: MediaJump; next?: MediaJump }>(() => {
+  const media = currentMedia.value;
+  if (!media) {
+    return {};
+  }
+  const group = media.start
+    ? eventStartLinks(media.chapter)
+    : eventEndLinks(media.chapter);
+  const index = group.findIndex((link) => link.key === media.key);
+  const previousLink = index > 0 ? group[index - 1] : undefined;
+  const previous = previousLink ? {
+    key: previousLink.key,
+    title: previousLink.title,
+    label: previousLink.kind === 'pv' ? 'Previous PV' : 'Previous ED',
+  } : undefined;
+  const nextLink = index >= 0 ? group[index + 1] : undefined;
+  if (nextLink) {
+    return {
+      previous,
+      next: {
+        key: nextLink.key,
+        title: nextLink.title,
+        label: nextLink.kind === 'pv' ? 'Next PV' : 'Event ED',
+      },
+    };
+  }
+  const chapter = currentMediaChapter.value;
+  if (!chapter) {
+    return { previous };
+  }
+  if (media.start) {
+    const first = navigation.flowOrderForChapter(chapter)[0]
+      ?? navigation.entriesForChapter(chapter)[0];
+    if (first) {
+      return {
+        previous,
+        next: {
+          key: first.key,
+          title: formatSectionLabel(first.key, false),
+          label: 'Continue to the story',
+        },
+      };
+    }
+    return { previous };
+  }
+  const reading = navigation.readingEntryForChapter(chapter);
+  if (reading) {
+    const startIndex = navigation.readingOrder.indexOf(reading);
+    for (let i = startIndex + 1; i < navigation.readingOrder.length; i += 1) {
+      const nextEntry = navigation.readingOrder[i];
+      const key = readingEntryStartKey(nextEntry);
+      if (key) {
+        const nextMedia = eventMediaByKey(key);
+        let nextLabel = 'Next chapter';
+        if (nextMedia) {
+          nextLabel = nextMedia.kind === 'pv' ? 'Next event PV' : 'Next event ED';
+        }
+        return {
+          previous,
+          next: {
+            key,
+            title: nextMedia?.title ?? formatReadingLabel(nextEntry),
+            label: nextLabel,
+          },
+        };
+      }
+    }
+    const finale = finaleMediaLinks()[0];
+    if (finale) {
+      return {
+        previous,
+        next: {
+          key: finale.key,
+          title: finale.title,
+          label: 'Bonus',
+        },
+      };
+    }
+    return { previous };
+  }
+  const chapterIndex = navigation.chapterOrder.indexOf(chapter);
+  for (let i = chapterIndex + 1; i < navigation.chapterOrder.length; i += 1) {
+    const nextChapter = navigation.chapterOrder[i];
+    const start = eventStartLinks(nextChapter.name)[0];
+    const firstEntry = navigation.flowOrderForChapter(nextChapter)[0]
+      ?? navigation.entriesForChapter(nextChapter)[0];
+    const key = start?.key ?? firstEntry?.key;
+    if (key) {
+      return {
+        previous,
+        next: {
+          key,
+          title: start?.title
+            ?? (firstEntry ? formatSectionLabel(firstEntry.key, false) : nextChapter.name),
+          label: start ? 'Next event PV' : 'Next chapter',
+        },
+      };
+    }
+  }
+  return { previous };
+});
 const currentChapterLabel = computed(() => {
   const entry = currentEntry.value;
   return entry ? formatChapterLabel(entry.chapter.name) : '';
@@ -619,6 +767,24 @@ const atStorylineEnd = computed(() => {
   return !!route?.sectionEnd && route.terminal
     && route.currentStepIndex === route.steps.length - 1;
 });
+/** True only at the final part of the chapter's last storyline section. */
+const atEventEnd = computed(() => {
+  const entry = currentEntry.value;
+  if (!entry) {
+    return false;
+  }
+  const route = activeRoute.value;
+  if (route) {
+    const lastStep = route.steps[route.steps.length - 1];
+    const lastKey = lastStep?.partKeys[lastStep.partKeys.length - 1];
+    return route.sectionEnd && route.terminal
+      && route.sectionIndex === route.sectionCount - 1
+      && route.currentStepIndex === route.steps.length - 1
+      && entry.key === lastKey;
+  }
+  const flow = navigation.flowOrderForChapter(entry.chapter);
+  return flow.length > 0 && flow[flow.length - 1].key === entry.key;
+});
 const nextChapterSuggestion = computed(() => {
   if (!chapterComplete.value && !atStorylineEnd.value) {
     return undefined;
@@ -628,10 +794,10 @@ const nextChapterSuggestion = computed(() => {
     return undefined;
   }
   const next = navigation.readingOrder[index + 1];
-  const key = next.keys[0];
+  const key = readingEntryStartKey(next);
   return key ? {
     key,
-    title: formatReadingLabel(next),
+    title: eventMediaByKey(key)?.title ?? formatReadingLabel(next),
     description: isStoryRead(key) ? 'Already read - open to reread' : 'Next in reading order',
     kind: 'chapter' as const,
     sameChapter: false,
@@ -646,11 +812,13 @@ const nextUnreadSuggestion = computed(() => {
     return undefined;
   }
   for (let i = index + 1; i < navigation.readingOrder.length; i += 1) {
-    const unread = navigation.readingOrder[i].keys.find((key) => !isStoryRead(key));
+    const entry = navigation.readingOrder[i];
+    const unread = entry.keys.find((key) => !isStoryRead(key));
     if (unread) {
+      const key = readingEntryStartKey(entry) ?? unread;
       return {
-        key: unread,
-        title: formatReadingLabel(navigation.readingOrder[i]),
+        key,
+        title: eventMediaByKey(key)?.title ?? formatReadingLabel(entry),
         description: 'Next unread chapter in reading order',
         kind: 'chapter' as const,
         sameChapter: false,
@@ -869,9 +1037,32 @@ const chapterTimeline = computed(() => {
       };
     });
   }
+  const media = eventMediaForChapter(entry.chapter.name);
+  const mediaPart = (link: EventMediaLink) => ({
+    key: link.key,
+    title: link.label,
+    status: 'media' as const,
+    kind: link.kind,
+  });
   // Huge event chapters have hundreds of tiny parts; a compact timeline is
-  // no longer usable there, so omit it entirely.
-  return items.length > 130 ? [] : items;
+  // no longer usable there, so only keep their event media links.
+  if (items.length > 130) {
+    return [...media.start.map(mediaPart), ...media.end.map(mediaPart)];
+  }
+  return [
+    ...media.start.map(mediaPart),
+    ...items,
+    ...media.end.map(mediaPart),
+  ];
+});
+
+/** Event ED / ending links offered once the event's story is finished. */
+const chapterEndMedia = computed<EventMediaLink[]>(() => {
+  const entry = currentEntry.value;
+  if (!entry || !atEventEnd.value) {
+    return [];
+  }
+  return eventMediaForChapter(entry.chapter.name).end;
 });
 
 function updateFromLocation() {
@@ -883,7 +1074,9 @@ function updateFromLocation() {
     resumePromptAllowed.value = false;
     showHome.value = false;
     if (value.value === route.key) {
-      switchStory();
+      if (!eventMediaByKey(route.key)) {
+        switchStory();
+      }
     } else {
       value.value = route.key;
     }
@@ -1095,6 +1288,11 @@ async function importBackup(event: Event) {
         @select="openStoryFromMenu" @resume="resumeStoryFromHome"
         @open-menu="showMenu = true" @open-map="openMapForEp">
       </reading-order-view>
+      <event-media-view v-else-if="currentMedia"
+        :media="currentMedia"
+        :next="currentMediaNavigation.next"
+        @home="goHome"
+        @navigate="handleNavigate" />
       <story-teller v-else ref="teller"
         menu-button navigation-enabled
         :story-key="value"
@@ -1110,6 +1308,7 @@ async function importBackup(event: Event) {
         :end-title-override="endTitleOverride"
         :chapter-complete="chapterComplete"
         :timeline="chapterTimeline"
+        :event-end-media="chapterEndMedia"
         :allow-resume="resumePromptAllowed"
         :story-language="loadedLanguage"
         :show-next-game="isFinalPart"

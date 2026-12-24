@@ -3,7 +3,9 @@ import type { SelectLine, TextLine } from '@brocatel/mdc';
 import {
   computed, nextTick, onMounted, onUnmounted, reactive, ref, watch,
 } from 'vue';
-import { ScreenLockLandscapeFilled } from '@vicons/material';
+import {
+  ArrowForwardFilled, MusicNoteFilled, PlayCircleFilled, ScreenLockLandscapeFilled,
+} from '@vicons/material';
 
 import StoryScene from './StoryScene.vue';
 import CommonEffectsLayer from './CommonEffectsLayer.vue';
@@ -44,6 +46,7 @@ import {
   parseControllerShakeDirective, type ControllerShakeCommand,
 } from '../../story/controllerShake';
 import { parseNewShakeDirective } from '../../story/newShake';
+import type { EventMediaLink } from '../../story/eventMedia';
 import {
   flushProgress, getStoryProgress, loadProgress, progress,
   recordStoryState, setLastStory, setStoriesRead,
@@ -74,8 +77,10 @@ interface BranchChoice {
 interface TimelinePart {
   key: string;
   title: string;
-  status: 'unread' | 'reading' | 'read';
+  status: 'unread' | 'reading' | 'read' | 'media';
   current?: boolean;
+  /** Embedded PV or event ED node. */
+  kind?: 'pv' | 'song';
 }
 
 const props = withDefaults(defineProps<{
@@ -104,6 +109,8 @@ const props = withDefaults(defineProps<{
   endTitleOverride?: string,
   chapterComplete?: boolean,
   timeline?: TimelinePart[],
+  /** Event ED / PV links offered once the event is finished. */
+  eventEndMedia?: EventMediaLink[],
   /** Only show the GFL2 sequel link at the very end of the main story. */
   showNextGame?: boolean,
   /** Whether reopening a story may offer to resume the saved position. */
@@ -1573,6 +1580,11 @@ const timelinePosition = computed(() => {
   const index = timelineIndex.value;
   return index >= 0 ? `${index + 1}/${parts.length}` : '';
 });
+const timelineAriaLabel = computed(() => (
+  timelinePosition.value
+    ? `Open story timeline, part ${timelinePosition.value}`
+    : 'Open story timeline'
+));
 function updateTextWidth(width: number) {
   settings.textWidth = width;
 }
@@ -2067,6 +2079,22 @@ onUnmounted(() => {
               {{ backToChoice.description }}
             </p>
           </div>
+          <div v-if="(eventEndMedia?.length ?? 0) > 0" class="end-action end-media">
+            <button v-for="media in eventEndMedia ?? []" :key="media.key"
+              type="button" class="end-media-link"
+              :title="`${media.title} - open in reader`"
+              :aria-label="`${media.title} - open in reader`"
+              @click="emit('navigate', media.key)">
+              <span class="end-media-icon" aria-hidden="true">
+                <play-circle-filled v-if="media.kind === 'pv'" />
+                <music-note-filled v-else />
+              </span>
+              <span class="end-media-copy">
+                <span class="btn-title">{{ media.title }}</span>
+              </span>
+              <arrow-forward-filled class="end-media-open" aria-hidden="true" />
+            </button>
+          </div>
           <div v-if="showNextGame" class="overlay-next-game">
             <img class="overlay-next-game-art" src="/covers/gfl2-exilium.jpg"
               alt="Girls' Frontline 2: Exilium" />
@@ -2096,12 +2124,11 @@ onUnmounted(() => {
         class="timeline-widget" :class="{ 'video-skip-mode': videoSkippable }">
         <button ref="timelineToggleEl" class="timeline-toggle"
           :class="{ open: timelineOpen && !videoSkippable, 'video-skip': videoSkippable }"
-          :aria-label="videoSkippable ? 'Skip video'
-            : `Open story timeline, part ${timelinePosition}`"
+          :aria-label="videoSkippable ? 'Skip video' : timelineAriaLabel"
           :aria-expanded="videoSkippable ? undefined : timelineOpen"
           @click="videoSkippable ? closeStoryVideo() : (timelineOpen = !timelineOpen)">
-    <svg class="timeline-frame" aria-hidden="true" :viewBox="timelineViewBox"
-      preserveAspectRatio="none">
+          <svg class="timeline-frame" aria-hidden="true" :viewBox="timelineViewBox"
+            preserveAspectRatio="none">
             <path :d="timelineOutline" stroke-width="1"
               vector-effect="non-scaling-stroke" />
           </svg>
@@ -2115,7 +2142,7 @@ onUnmounted(() => {
               <circle cx="19" cy="12" r="1.8" />
             </svg>
             <span>Timeline</span>
-            <span class="timeline-position">{{ timelinePosition }}</span>
+            <span v-if="timelinePosition" class="timeline-position">{{ timelinePosition }}</span>
           </template>
           <i v-if="settings.enableGamepad && gamepadStatus.connected && !videoSkippable"
             class="gamepad-attached-prompt gamepad-attached-prompt--timeline" aria-hidden="true">
@@ -2132,14 +2159,24 @@ onUnmounted(() => {
             <div class="timeline-track-inner"
               :data-current-index="timelineIndex"
               :style="{ '--timeline-progress-width': `${timelineProgressPx}px` }">
-              <button v-for="part in timeline" :key="part.key"
-                class="timeline-node" :class="[part.status, {
-                  current: part.current !== undefined ? part.current : part.key === storyKey,
-                }]"
-                :title="part.title" @click="selectTimeline(part.key)">
-                <span class="timeline-node-dot"></span>
-                <span class="timeline-node-label">{{ part.title }}</span>
-              </button>
+              <template v-for="part in timeline" :key="part.key">
+                <button v-if="part.status === 'media'"
+                  type="button" class="timeline-node media" :class="[part.kind ?? 'external']"
+                  :title="`${part.title} - open in reader`"
+                  :aria-label="`${part.title} - open in reader`"
+                  @click="selectTimeline(part.key)">
+                  <span class="timeline-node-dot"></span>
+                  <span class="timeline-node-label">{{ part.title }}</span>
+                </button>
+                <button v-else type="button"
+                  class="timeline-node" :class="[part.status, {
+                    current: part.current !== undefined ? part.current : part.key === storyKey,
+                  }]"
+                  :title="part.title" @click="selectTimeline(part.key)">
+                  <span class="timeline-node-dot"></span>
+                  <span class="timeline-node-label">{{ part.title }}</span>
+                </button>
+              </template>
             </div>
           </div>
         </div>
@@ -2345,6 +2382,28 @@ onUnmounted(() => {
   max-width: calc(100% - 132px);
   background: #fdb300;
   z-index: 0;
+}
+.timeline-node.media {
+  text-decoration: none;
+}
+.timeline-node.media .timeline-node-dot {
+  background: #fdb300;
+  border-color: #fff;
+}
+.timeline-node.media .timeline-node-label {
+  color: #fdb300;
+  font-weight: 600;
+}
+.timeline-node.media.song .timeline-node-dot {
+  background: #ff8a65;
+}
+.timeline-node.media.song .timeline-node-label {
+  color: #ffab91;
+}
+.timeline-node.media:hover .timeline-node-label,
+.timeline-node.media:focus-visible .timeline-node-label {
+  color: #fff;
+  text-decoration: underline;
 }
 .timeline-node {
   position: relative;
@@ -2627,6 +2686,65 @@ onUnmounted(() => {
   flex: 1 1 auto;
   padding: 0.4em 0.7em;
   font-size: 0.78em;
+}
+.viewer-overlay .end-media {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+.viewer-overlay .end-card .end-media-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  width: 100%;
+  padding: 0.5em 0.7em;
+  border: 1px solid #fdb300aa;
+  background: #1b170c;
+  color: #fff;
+  font: inherit;
+  font-size: 0.88em;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.viewer-overlay .end-card .end-media-link:hover {
+  background: #fdb3001f;
+  border-color: #fdb300;
+}
+.viewer-overlay .end-card .end-media-link:focus-visible {
+  outline: 2px solid #fdb300;
+  outline-offset: 2px;
+  border-color: #fdb300;
+  background: #fdb3001f;
+}
+.viewer-overlay .end-media-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.8em;
+  height: 1.8em;
+  color: #fdb300;
+}
+.viewer-overlay .end-media-icon svg {
+  width: 1.35em;
+  height: 1.35em;
+}
+.viewer-overlay .end-media-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.viewer-overlay .end-media-copy .btn-sub {
+  font-size: 0.8em;
+  opacity: 0.75;
+}
+.viewer-overlay .end-media-open {
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  color: #fdb300;
 }
 .viewer-overlay .overlay-next-game {
   margin-top: 1em;
