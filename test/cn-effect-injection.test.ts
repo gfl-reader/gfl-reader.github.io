@@ -98,14 +98,14 @@ describe('CN effect injection mapping', () => {
   });
 
   it('covers every injected directive family including CGDelay and merged prefixes', () => {
-    expect(CN_EFFECT_COUNTS.cueOccurrences).toBe(43070);
-    expect(CN_EFFECT_COUNTS.mappedOccurrences).toBe(42826);
-    expect(CN_EFFECT_COUNTS.unmappedOccurrences).toBe(244);
-    expect(CN_EFFECT_COUNTS.byFamily.cg_delay).toEqual({ total: 2915, mapped: 2906, unmapped: 9 });
-    expect(CN_EFFECT_COUNTS.byFamily['visual:white-in'].mapped).toBe(308);
+    expect(CN_EFFECT_COUNTS.cueOccurrences).toBe(44011);
+    expect(CN_EFFECT_COUNTS.mappedOccurrences).toBe(43759);
+    expect(CN_EFFECT_COUNTS.unmappedOccurrences).toBe(252);
+    expect(CN_EFFECT_COUNTS.byFamily.cg_delay).toEqual({ total: 2906, mapped: 2897, unmapped: 9 });
+    expect(CN_EFFECT_COUNTS.byFamily['visual:white-in'].mapped).toBe(307);
     expect(CN_EFFECT_COUNTS.byFamily['visual:flicker'].mapped).toBe(126);
-    expect(CN_EFFECT_COUNTS.byFamily['avg:BlackMask1'].mapped).toBe(10156);
-    expect(CN_EFFECT_COUNTS.byFamily['avg:BlackMask2'].mapped).toBe(7511);
+    expect(CN_EFFECT_COUNTS.byFamily['avg:BlackMask1'].mapped).toBe(10152);
+    expect(CN_EFFECT_COUNTS.byFamily['avg:BlackMask2'].mapped).toBe(7506);
     expect(CN_EFFECT_COUNTS.byFamily.bg_move.mapped).toBe(116);
     expect(CN_EFFECT_COUNTS.byFamily.common_fx.mapped).toBe(307);
     expect(CN_EFFECT_COUNTS.byFamily.sfx_drop.mapped).toBe(572);
@@ -119,7 +119,8 @@ describe('CN effect injection mapping', () => {
     expect(CN_EFFECT_COUNTS.byFamily['frame-stop'].mapped).toBe(178);
     expect(CN_EFFECT_COUNTS.byFamily.tips).toEqual({ total: 8, mapped: 8, unmapped: 0 });
     expect(CN_EFFECT_COUNTS.byFamily['bin-slow-in']).toEqual({ total: 7, mapped: 7, unmapped: 0 });
-    expect(CN_EFFECT_COUNTS.byFamily['box-gone-last']).toEqual({ total: 13462, mapped: 13384, unmapped: 78 });
+    expect(CN_EFFECT_COUNTS.byFamily['box-gone-last']).toEqual({ total: 13456, mapped: 13378, unmapped: 78 });
+    expect(CN_EFFECT_COUNTS.byFamily['narrator-mode']).toEqual({ total: 968, mapped: 960, unmapped: 8 });
     // BIN_SlowIn relocates onto the corresponding CN background lines.
     const slowInCn = injectCnEffectTags(readCn('-20-3-2end.txt'), '-20-3-2end.txt').split('\n');
     [414, 420, 424, 430, 434, 440, 466].forEach((line) => {
@@ -138,8 +139,8 @@ describe('CN effect injection mapping', () => {
   });
 
   it('reports unmapped reasons and never injects into the wrong extra CN line', () => {
-    expect(CN_EFFECT_COUNTS.unmappedReasons['divergent-cn-counterpart']).toBe(235);
-    expect(CN_EFFECT_COUNTS.unmappedReasons['no-corresponding-cn-line']).toBe(5);
+    expect(CN_EFFECT_COUNTS.unmappedReasons['divergent-cn-counterpart']).toBe(242);
+    expect(CN_EFFECT_COUNTS.unmappedReasons['no-corresponding-cn-line']).toBe(6);
     expect(CN_EFFECT_COUNTS.unmappedReasons['low-confidence-alignment']).toBe(3);
     expect(CN_EFFECT_COUNTS.unmappedReasons['no-cn-counterpart-story']).toBe(1);
     // -44-t2-2-ex CN keeps only the first battle hint; EN epilogue cues are not mapped.

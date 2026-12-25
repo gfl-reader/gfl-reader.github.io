@@ -23,33 +23,33 @@ interface CutsceneAnchor {
   story: string;
   rawLine: number;
   line: number;
-  textLine: number;
+  textLine: number | null;
 }
 
 describe('native AVG story video cues', () => {
   it('accounts for every confirmed raw AVG movie-triggering common_effect and Credits2 cue', () => {
     const all = Object.values(STORY_VIDEO_CUE_DATA.stories).flat();
     expect(STORY_VIDEO_CUE_DATA.counts).toEqual({
-      totalCues: 43,
-      stories: 36,
-      distinctVideosUsed: 23,
-      cutsceneCues: 20,
-      cutsceneStories: 20,
+      totalCues: 44,
+      stories: 37,
+      distinctVideosUsed: 24,
+      cutsceneCues: 21,
+      cutsceneStories: 21,
       transitionCues: 7,
       overlayCues: 16,
       installedAvgVideoPrefabs: 19,
-      credits2Cues: 10,
-      credits2Stories: 9,
-      credits2Videos: 7,
-      unresolvedCredits2Cues: 5,
+      credits2Cues: 11,
+      credits2Stories: 10,
+      credits2Videos: 8,
+      unresolvedCredits2Cues: 4,
       excludedTestCredits2Cues: 1,
     });
-    expect(all).toHaveLength(43);
-    expect(all.filter((cue) => cue.kind === 'cutscene')).toHaveLength(20);
+    expect(all).toHaveLength(44);
+    expect(all.filter((cue) => cue.kind === 'cutscene')).toHaveLength(21);
     expect(all.filter((cue) => cue.kind === 'transition')).toHaveLength(7);
     expect(all.filter((cue) => cue.kind === 'overlay')).toHaveLength(16);
-    expect(new Set(all.map((cue) => cue.video))).toHaveLength(23);
-    expect(Object.keys(STORY_VIDEO_CUE_DATA.videos)).toHaveLength(26);
+    expect(new Set(all.map((cue) => cue.video))).toHaveLength(24);
+    expect(Object.keys(STORY_VIDEO_CUE_DATA.videos)).toHaveLength(27);
   });
 
   it('maps every cue onto an existing compiled chunk and a known installed movie', () => {
@@ -154,19 +154,10 @@ describe('native AVG story video cues', () => {
     });
   });
 
-  it('anchors all ten installed Credits2 ending films at their exact compiled lines', () => {
+  it('anchors the active installed Credits2 ending films at their exact compiled lines', () => {
     const expected: Record<string, (CutsceneAnchor & {
       code: string; wait: boolean; endBackgroundId: null;
     })[]> = {
-      '-74-a-38.txt': [{
-        story: '-74-a-38.txt',
-        rawLine: 23,
-        line: 90,
-        textLine: 92,
-        code: '202412Activity_ED',
-        wait: true,
-        endBackgroundId: null,
-      }],
       '-74-s-1.txt': [{
         story: '-74-s-1.txt',
         rawLine: 2,
@@ -235,8 +226,19 @@ describe('native AVG story video cues', () => {
           story: '-77-a-46.txt',
           rawLine: 76,
           line: 296,
-          textLine: 298,
+          textLine: null,
           code: '202509Activity_ED1',
+          wait: true,
+          endBackgroundId: null,
+        },
+      ],
+      '-77-a-46-postcredits.txt': [
+        {
+          story: '-77-a-46-postcredits.txt',
+          rawLine: 90,
+          line: 56,
+          textLine: null,
+          code: '202509Activity_ED2',
           wait: true,
           endBackgroundId: null,
         },
@@ -259,7 +261,8 @@ describe('native AVG story video cues', () => {
     expect(getStoryPvCues('-44-a1-1-1.txt')).toEqual([]);
     expect(getStoryPvCues('-77-a-46.txt').map((cue) => cue.video))
       .toEqual(['202509Activity_ED1']);
-    expect(getStoryPvCues('-77-a-46-postcredits.txt')).toEqual([]);
+    expect(getStoryPvCues('-77-a-46-postcredits.txt').map((cue) => cue.video))
+      .toEqual(['202509Activity_ED2']);
   });
 
   it('keeps ink transitions, noise overlays and unused test prefabs out of PV cues', () => {
@@ -355,6 +358,7 @@ describe('native AVG story video cues', () => {
         .filter(([, definition]) => definition.opcode === 'Credits2'),
     );
     expect(Object.keys(credits2).sort()).toEqual([
+      '2023SpringEd_2',
       '202412Activity_ED', '202412Activity_Video1', '202412Activity_Video2',
       '202412Activity_Video3', '202412Activity_Video4',
       '202509Activity_ED1', '202509Activity_ED2',
@@ -417,13 +421,12 @@ describe('native AVG story video cues', () => {
 
   it('documents unresolved legacy Credits2 cues without fabricating definitions', () => {
     const unresolved = STORY_VIDEO_CUE_DATA.unresolvedCredits2;
-    expect(unresolved).toHaveLength(5);
+    expect(unresolved).toHaveLength(4);
     expect(unresolved.map((cue) => [cue.story, cue.line, cue.rawLine, cue.textLine, cue.video]))
       .toEqual([
         ['-48-6-12.txt', 382, 119, 382, '2021Summer_Credit'],
         ['-51-4-14.txt', 456, 131, 456, '2022Winter_Credit'],
         ['-54-o-15.txt', 222, 58, 222, '2022Summer_Credit'],
-        ['-58-3-f20.txt', 322, 98, 322, '2023Spring_Credit'],
         ['-70-a-22.txt', 338, 95, 338, '202407Activity_Credit'],
       ]);
     unresolved.forEach((cue) => {

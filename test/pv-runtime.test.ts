@@ -62,7 +62,7 @@ describe('injected story-video directives', () => {
       });
     });
     expect(checked).toBe(allCues.length);
-    expect(checked).toBe(43);
+    expect(checked).toBe(44);
   });
 
   it('injects cutscene, transition and overlay kinds with their native wait flags', () => {
@@ -95,14 +95,15 @@ describe('injected story-video directives', () => {
   });
 
   it('injects Credits2 ending films as blocking cutscene cues at their audio/staging chunks', () => {
+    // Convolutional Kernel's local in-game ED was removed; its hosted YouTube
+    // Event ED remains separate and this script no longer injects a local cue.
     const ending = injectCgEffectTags(
       readFileSync(resolve(storiesDir, '-74-a-38.txt'), 'utf8'),
       '-74-a-38.txt',
     ).split('\n');
-    // Raw line 23 carries <BGM>BGM_Empty</BGM> before <名单2>202412Activity_ED</名单2>.
-    expect(effectPrefix(ending[89])?.filter((entry) => entry.startsWith('video:')))
-      .toEqual(['video:202412Activity_ED:cutscene:1']);
-    expect(ending[89]).toContain(':audio[] /audio/bgm/BGM_Empty.m4a');
+    expect(ending.flatMap((line) => (
+      (effectPrefix(line) ?? []).filter((entry) => entry.startsWith('video:'))
+    ))).toEqual([]);
     expect((effectPrefix(ending[91]) ?? []).filter((entry) => entry.startsWith('video:')))
       .toEqual([]);
     const story = injectCgEffectTags(
@@ -117,7 +118,6 @@ describe('injected story-video directives', () => {
     ).split('\n');
     expect(effectPrefix(perfectWorld[295])?.filter((entry) => entry.startsWith('video:')))
       .toEqual(['video:202509Activity_ED1:cutscene:1']);
-    // Only raw lines that actually carry <名单2> are injected.
     const injectedVideos = perfectWorld.flatMap((line) => (
       (effectPrefix(line) ?? []).filter((entry) => entry.startsWith('video:'))
     ));
@@ -126,9 +126,21 @@ describe('injected story-video directives', () => {
       readFileSync(resolve(storiesDir, '-77-a-46-postcredits.txt'), 'utf8'),
       '-77-a-46-postcredits.txt',
     ).split('\n');
+    // Activity ED2 is its own native inline film inside Post-credits after
+    // the final narrator line, not the hosted Event ED stage node.
+    expect(postCredits[45]).toContain('All we need to do is keep living');
+    expect((effectPrefix(postCredits[45]) ?? []).filter((entry) => entry.startsWith('video:')))
+      .toEqual([]);
+    expect(postCredits[47]).toContain('Perhaps, one day in the future');
+    expect(postCredits[53]).toContain('The place that filled us all with warmth');
+    expect((effectPrefix(postCredits[53]) ?? []).filter((entry) => entry.startsWith('video:')))
+      .toEqual([]);
+    expect(effectPrefix(postCredits[55])?.filter((entry) => entry.startsWith('video:')))
+      .toEqual(['video:202509Activity_ED2:cutscene:1']);
+    expect(postCredits[55]).toContain(':audio[] /audio/bgm/BGM_Empty.m4a');
     expect(postCredits.flatMap((line) => (
       (effectPrefix(line) ?? []).filter((entry) => entry.startsWith('video:'))
-    ))).toEqual([]);
+    ))).toEqual(['video:202509Activity_ED2:cutscene:1']);
   });
 });
 
@@ -142,7 +154,7 @@ describe('story-video directive parsing', () => {
       });
       expect(isValidStoryVideoName(cue.video)).toBe(true);
     });
-    expect(allCues.filter((cue) => cue.kind === 'cutscene')).toHaveLength(20);
+    expect(allCues.filter((cue) => cue.kind === 'cutscene')).toHaveLength(21);
     expect(allCues.filter((cue) => cue.kind === 'transition')).toHaveLength(7);
     expect(allCues.filter((cue) => cue.kind === 'overlay')).toHaveLength(16);
   });
@@ -198,8 +210,10 @@ describe('story-video directive parsing', () => {
 
 describe('mirrored /pv media mapping', () => {
   it('maps every cue videoCode to an existing non-empty /pv/<video>.mp4 file', () => {
+    const hostedOnYouTube = new Set(['202412Activity_ED', '202509Activity_ED1']);
     allCues.forEach((cue) => {
       expect(storyVideoSrc(cue.video)).toBe(`/pv/${cue.video}.mp4`);
+      if (hostedOnYouTube.has(cue.video)) return;
       const file = resolve(pvDir, `${cue.video}.mp4`);
       expect(existsSync(file), file).toBe(true);
       expect(statSync(file).size).toBeGreaterThan(1024);
@@ -208,14 +222,22 @@ describe('mirrored /pv media mapping', () => {
     });
   });
 
-  it('ships exactly the 25 non-test installed movies as H.264 MP4 mirrors', () => {
+  it('ships the 24 active non-test movies as H.264 MP4 mirrors', () => {
+    // Two activity EDs are hosted on YouTube and deliberately not mirrored;
+    // their archive definitions stay for provenance but are not active cues.
+    const removedLocalFilms = ['202412Activity_ED', '202509Activity_ED1'];
     const expected = Object.values(STORY_VIDEO_DEFINITIONS)
-      .filter((definition) => definition.kind !== 'test')
+      .filter((definition) => definition.kind !== 'test'
+        && !removedLocalFilms.includes(definition.videoCode))
       .map((definition) => `${definition.videoCode}.mp4`)
       .sort();
     const mirrored = readdirSync(pvDir).filter((name) => name.endsWith('.mp4')).sort();
-    expect(expected).toHaveLength(25);
+    expect(expected).toHaveLength(24);
     expect(mirrored).toEqual(expected);
+    removedLocalFilms.forEach((film) => {
+      expect(STORY_VIDEO_DEFINITIONS[film]).toBeDefined();
+      expect(mirrored).not.toContain(`${film}.mp4`);
+    });
     // AVGVideo_Test01 is a documented test prefab and intentionally has no mirror.
     expect(STORY_VIDEO_DEFINITIONS.AVGVideo_Test01).toMatchObject({
       videoCode: 'GLN_GC_white', kind: 'test',

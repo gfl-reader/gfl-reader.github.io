@@ -3,12 +3,11 @@ import type { SelectLine, TextLine } from '@brocatel/mdc';
 import {
   computed, nextTick, onMounted, onUnmounted, reactive, ref, watch,
 } from 'vue';
-import {
-  ArrowForwardFilled, MusicNoteFilled, PlayCircleFilled, ScreenLockLandscapeFilled,
-} from '@vicons/material';
+import { ScreenLockLandscapeFilled } from '@vicons/material';
 
 import StoryScene from './StoryScene.vue';
 import StoryVideoLayer from './StoryVideoLayer.vue';
+import ChapterEndCard from './ChapterEndCard.vue';
 import CommonEffectsLayer from './CommonEffectsLayer.vue';
 import NativeCommonFxOverlay from './NativeCommonFxOverlay.vue';
 import GlobalVisualEffectOverlay from './GlobalVisualEffectOverlay.vue';
@@ -54,6 +53,7 @@ import {
 import { nativeClipWallDuration, type NativeClipName } from '../../story/prologueEffects';
 import { EYE_OPEN_DURATION_MS } from '../../story/eyeOpenEffect';
 import { STORY_VIDEO_DEFINITIONS, storyVideoEndBackground } from '../../story/pvCues';
+import { findInGameEdMarker } from '../../story/inGameEdMarkers';
 import { getCreditsSequence } from '../../story/storyCredits';
 import { isDualRandomnessHubKey } from '../../story/dualRandomness';
 import { isIsomerHubKey } from '../../story/isomer';
@@ -67,40 +67,12 @@ import {
 } from '../../story/controllerShake';
 import { parseNewShakeDirective } from '../../story/newShake';
 import type { EventMediaLink } from '../../story/eventMedia';
+import type { BranchChoice, NextSuggestion } from './chapterEnd';
 import {
   clearSavedPosition, flushProgress, getStoryCheckpoint, getStoryProgress, loadProgress,
   progress, recordStoryState, setLastStory, setStoriesRead,
   type StoryProgress, type StorySnapshot,
 } from '../../story/progress';
-
-interface NextSuggestion {
-  key: string;
-  title: string;
-  kind: 'continue' | 'chapter';
-  sameChapter?: boolean;
-  /** The player already picked this branch through an in-script route choice. */
-  resolvedBranch?: boolean;
-  /** An unread sibling branch should be read before entering the shared continuation. */
-  alternativeBranch?: boolean;
-  /** Every unread branch waiting at this convergence, topmost first. */
-  alternativeBranches?: { key: string; title: string; label?: string }[];
-  /** Heading used instead of the generic unread-branch wording. */
-  alternativeLabel?: string;
-  description?: string;
-  /** Night Battle side chapter - optional content, shown blue. */
-  nightStage?: boolean;
-  /** Deep Dive Audio Files - optional side chapter, shown blue. */
-  audioFiles?: boolean;
-  /** Overrides the generic continue-button label (e.g. Return to Part I). */
-  actionLabel?: string;
-}
-
-interface BranchChoice {
-  key: string;
-  title: string;
-  description?: string;
-  accent?: 'primary' | 'branch';
-}
 
 interface TimelinePart {
   key: string;
@@ -248,6 +220,8 @@ const hideText = ref(false);
 /** Native <hide_dialogue>/<tips> state for the currently displayed line only. */
 const hideDialogueBox = ref(false);
 const nativeDialogueTip = ref('');
+/** Native raw `<narrator>` mode: centered text without the dialogue box. */
+const narratorMode = ref(false);
 const scene = ref<InstanceType<typeof StoryScene>>();
 
 const ready = Promise.all([loadSettings(), loadProgress()]);
@@ -702,6 +676,8 @@ let pendingBoxGoneVisualGateDeadline = 0;
 let pendingFxGateMs = 0;
 let pendingFxDisplayGateMs = 0;
 let nativeMaskCueOnTurn = false;
+/** Set by the `narrator-mode` directive on the compiled narration line. */
+let currentLineNarratorMode = false;
 /** Unscaled <CGDelay> (type 31) hold for the outgoing displayed line. */
 const cgDelayGate = new CgDelayGate();
 let currentCgDelayGateMs = 0;
@@ -854,8 +830,10 @@ const videoRuntime = reactive(new StoryVideoRuntime());
 /** Native endBackgroundId path to restore when the active AVG movie closes. */
 let nativeVideoRestoreBackground: string | null = null;
 const activeVideo = computed(() => videoRuntime.active?.video ?? null);
+const activeEndingMarker = computed(() => videoRuntime.endingMarker !== null);
 const videoSkippable = computed(() => (
-  isStoryVideoSkippable(activeVideo.value, STORY_VIDEO_DEFINITIONS)
+  activeEndingMarker.value
+  || isStoryVideoSkippable(activeVideo.value, STORY_VIDEO_DEFINITIONS)
 ));
 const commonFxCodes = ref<string[]>([]);
 const nativeFxFallbackCodes = ref<string[]>([]);
@@ -1113,6 +1091,8 @@ function applyCgEffectTag(raw: string) {
       cgPanKey.value += 1;
     } else if (kind === 'bin-slow-in') {
       backgroundSlowInRequested = true;
+    } else if (kind === 'narrator-mode') {
+      currentLineNarratorMode = true;
     } else if (kind === 'eye-open') {
       nativeMaskCueOnTurn = true;
       eyeOpenRevision.value += 1;
@@ -1146,6 +1126,13 @@ function applyCgEffectTag(raw: string) {
       // Native wait=1 holds following AVG lines; ink transitions proceed.
       // Playback is always real-time and controlled by the shared overlay.
       videoRuntime.startFromDirective(entry);
+    } else if (kind.startsWith('ed-marker:')) {
+      const marker = findInGameEdMarker(kind.slice('ed-marker:'.length));
+      if (marker) {
+        // The native ending film is absent locally: hold its position with a
+        // visible, skippable marker instead of requesting a missing movie.
+        videoRuntime.startEndingMarker(marker);
+      }
     } else if (kind.startsWith('credits:')) {
       const missionId = kind.slice('credits:'.length);
       if (/^\d+$/.test(missionId)) {
@@ -1421,6 +1408,7 @@ async function nextLine(option?: number) {
     nativeDialogueTip.value = '';
     currentLineEndsBoxGoneNode = false;
     backgroundSlowInRequested = false;
+    currentLineNarratorMode = false;
     if (cgEffectTag) {
       applyCgEffectTag(cgEffectTag);
     }
@@ -1540,6 +1528,7 @@ async function nextLine(option?: number) {
         nativeMaskCueOnTurn,
       );
       navigationPending.value = false;
+      narratorMode.value = currentLineNarratorMode;
       updateLine(line.text, tags);
       hasDisplayedDialogue = true;
       afterAdvance();
@@ -1735,7 +1724,7 @@ function requestNextLine(option?: number) {
     // Wait for the credit song to actually begin before accepting input.
     return;
   }
-  if (activeVideo.value || videoRuntime.waiting) {
+  if (activeVideo.value || activeEndingMarker.value || videoRuntime.waiting) {
     // The opaque movie stage owns advance input: Space/Enter/auto dismiss the
     // overlay instead of advancing dialogue hidden underneath it.
     closeStoryVideo();
@@ -1816,7 +1805,7 @@ function requestFastAdvance() {
   if (pendingCreditsStart) {
     return;
   }
-  if (activeVideo.value || videoRuntime.waiting) {
+  if (activeVideo.value || activeEndingMarker.value || videoRuntime.waiting) {
     closeStoryVideo();
     return;
   }
@@ -1948,6 +1937,7 @@ async function dismissCreditsWithFade() {
 
 function resetScene() {
   cancelBackgroundSlowIn();
+  narratorMode.value = false;
   background.value = '';
   style.value = 'cover';
   classes.value = [];
@@ -1978,7 +1968,7 @@ function advanceHoldTick(): boolean {
     }
     return false;
   }
-  const dismissingVideo = !!activeVideo.value || videoRuntime.waiting;
+  const dismissingVideo = !!activeVideo.value || activeEndingMarker.value || videoRuntime.waiting;
   if (dismissingVideo) {
     // One hold press dismisses the movie overlay; it must not then run
     // through the dialogue hidden behind it at repeat cadence.
@@ -2147,6 +2137,7 @@ function chooseDisplayedOption(option: number) {
 
 function applySnapshot(snapshot: StorySnapshot) {
   cancelBackgroundSlowIn();
+  narratorMode.value = false;
   background.value = snapshot.background;
   style.value = snapshot.style;
   classes.value = [...snapshot.classes];
@@ -2754,6 +2745,7 @@ onUnmounted(() => {
     :history="showingHistory"
     :hide-text="hideText"
     :hide-dialogue="hideDialogueBox"
+    :narrator-mode="narratorMode"
     resizable
     :text-height="textHeight"
     @update:text-height="updateTextHeight"
@@ -2850,163 +2842,28 @@ onUnmounted(() => {
           </div>
         </div>
       </div>
-      <div v-else-if="ended && !endPanelDismissed && !autoContinues
+      <chapter-end-card v-else-if="ended && !endPanelDismissed && !autoContinues
         && !loading && !preloading && !navigationPending"
-        class="viewer-overlay" @click.stop @mousedown.stop>
-        <div class="overlay-card end-card">
-          <h3>{{ endTitle }}</h3>
-          <p v-if="chapterLabel" class="overlay-chapter">{{ chapterLabel }}</p>
-          <p class="overlay-subtitle">{{ sectionLabel || currentTitle }}</p>
-          <div v-if="nextStoryline" class="end-action end-action-primary">
-            <p class="end-action-label">Next storyline in this chapter</p>
-            <button class="btn-primary" @click="navigateTo(nextStoryline.key)">
-              <span class="btn-title">Switch to next storyline</span>
-              <span class="btn-sub">{{ nextStoryline.title }}</span>
-            </button>
-            <p v-if="nextStoryline.description" class="end-action-desc">
-              {{ nextStoryline.description }}
-            </p>
-          </div>
-          <div v-if="nextSuggestion" class="end-action end-action-primary">
-            <p class="end-action-label">
-              {{ nextSuggestion.alternativeLabel
-                ?? (nextSuggestion.alternativeBranch
-                  ? ((nextSuggestion.alternativeBranches?.length ?? 0) > 1
-                    ? 'More branches to read'
-                    : 'Unread branch available')
-                  : 'Continue reading') }}
-            </p>
-            <template v-if="nextSuggestion.alternativeBranch">
-              <p v-if="nextSuggestion.description" class="end-action-desc">
-                {{ nextSuggestion.description }}
-              </p>
-              <div class="branch-options">
-                <button v-for="(branch, index) in nextSuggestion.alternativeBranches ?? []"
-                  :key="branch.key"
-                  :class="['btn-branch', index === 0 ? 'is-main' : 'is-alternate']"
-                  @click="navigateTo(branch.key)">
-                  <span class="btn-title">{{ branch.title }}</span>
-                  <span v-if="branch.label" class="btn-sub">{{ branch.label }}</span>
-                </button>
-              </div>
-            </template>
-            <template v-else>
-              <button class="btn-primary" @click="navigateTo(nextSuggestion.key)">
-                <span class="btn-title">
-                  {{ nextSuggestion.actionLabel ?? (nextSuggestion.kind === 'chapter'
-                    ? 'Next chapter' : 'Continue to next section') }}
-                </span>
-                <span class="btn-sub">{{ nextSuggestion.title }}</span>
-              </button>
-              <p v-if="nextSuggestion.description" class="end-action-desc">
-                {{ nextSuggestion.description }}
-              </p>
-            </template>
-          </div>
-          <div v-if="nextUnreadChapter || nextChapter" class="end-action-group">
-            <div v-if="nextUnreadChapter" class="end-action end-action-primary">
-              <p class="end-action-label">Next unread chapter</p>
-              <button class="btn-primary" @click="navigateTo(nextUnreadChapter.key)">
-                <span class="btn-title">Next unread chapter</span>
-                <span class="btn-sub">{{ nextUnreadChapter.title }}</span>
-              </button>
-              <p v-if="nextUnreadChapter.description" class="end-action-desc">
-                {{ nextUnreadChapter.description }}
-              </p>
-            </div>
-            <div v-if="nextChapter && nextChapter.key !== nextUnreadChapter?.key"
-              class="end-action end-action-secondary">
-              <p class="end-action-label">Next chapter in reading order</p>
-              <button class="btn-muted" @click="navigateTo(nextChapter.key)">
-                <span class="btn-title">Next chapter</span>
-                <span class="btn-sub">{{ nextChapter.title }}</span>
-              </button>
-              <p v-if="nextChapter.description" class="end-action-desc">
-                {{ nextChapter.description }}
-              </p>
-            </div>
-            <div v-if="nextNightStage" class="end-action end-action-night">
-              <p class="end-action-label">
-                {{
-                  nextNightStage.audioFiles
-                    ? 'Optional audio files'
-                    : nextNightStage.nightStage ? 'Optional night stage' : 'Optional side story'
-                }}
-              </p>
-              <button class="btn-night" @click="navigateTo(nextNightStage.key)">
-                <span class="btn-title">
-                  {{
-                    nextNightStage.audioFiles
-                      ? 'Audio Files'
-                      : nextNightStage.nightStage ? 'Night stage' : 'Side story'
-                  }}
-                </span>
-                <span class="btn-sub">{{ nextNightStage.title }}</span>
-              </button>
-              <p v-if="nextNightStage.description" class="end-action-desc">
-                {{ nextNightStage.description }}
-              </p>
-            </div>
-          </div>
-          <div v-if="(branchChoices?.length ?? 0) > 0" class="end-action end-action-branch">
-            <p class="end-action-label">Choose a branch</p>
-            <div class="branch-options">
-              <button v-for="branch in branchChoices ?? []" :key="branch.key"
-                :class="['btn-branch', branch.accent === 'primary' ? 'is-main' : 'is-alternate']"
-                @click="navigateTo(branch.key)">
-                <span class="btn-title">{{ branch.title }}</span>
-                <span v-if="branch.description" class="btn-sub">{{ branch.description }}</span>
-              </button>
-            </div>
-          </div>
-          <div v-if="backToChoice" class="end-action end-action-branch">
-            <p class="end-action-label">Back to the branch split</p>
-            <button class="btn-accent" @click="emit('back-to-choice', backToChoice.key)">
-              <span class="btn-title">Back to the choice</span>
-              <span class="btn-sub">{{ backToChoice.title }}</span>
-            </button>
-            <p v-if="backToChoice.description" class="end-action-desc">
-              {{ backToChoice.description }}
-            </p>
-          </div>
-          <div v-if="(eventEndMedia?.length ?? 0) > 0" class="end-action end-media">
-            <button v-for="media in eventEndMedia ?? []" :key="media.key"
-              type="button" class="end-media-link"
-              :title="`${media.title} - open in reader`"
-              :aria-label="`${media.title} - open in reader`"
-              @click="emit('navigate', media.key)">
-              <span class="end-media-icon" aria-hidden="true">
-                <play-circle-filled v-if="media.kind === 'pv'" />
-                <music-note-filled v-else />
-              </span>
-              <span class="end-media-copy">
-                <span class="btn-title">{{ media.title }}</span>
-              </span>
-              <arrow-forward-filled class="end-media-open" aria-hidden="true" />
-            </button>
-          </div>
-          <div v-if="showNextGame" class="overlay-next-game">
-            <img class="overlay-next-game-art" src="/covers/gfl2-exilium.jpg"
-              alt="Girls' Frontline 2: Exilium" />
-            <p class="overlay-subtitle">
-              The story continues in Girls' Frontline 2: Exilium.
-            </p>
-            <a href="https://ogas.app/gf2/story/" target="_blank" rel="noopener">
-              Read Girls' Frontline 2 on ogas.app
-            </a>
-          </div>
-          <div class="overlay-actions end-footer-actions">
-            <button v-if="navigationEnabled" class="btn-muted" @click="emit('home')">
-              Home
-            </button>
-            <button v-if="navigationEnabled && canOpenMap" class="btn-muted"
-              @click="emit('open-map')">
-              Stage selection
-            </button>
-            <button class="btn-muted" @click="endPanelDismissed = true">Stay here</button>
-          </div>
-        </div>
-      </div>
+        :title="endTitle"
+        :chapter-label="chapterLabel"
+        :subtitle="sectionLabel || currentTitle"
+        :next-storyline="nextStoryline"
+        :next-suggestion="nextSuggestion"
+        :next-unread-chapter="nextUnreadChapter"
+        :next-chapter="nextChapter"
+        :next-night-stage="nextNightStage"
+        :branch-choices="branchChoices"
+        :back-to-choice="backToChoice"
+        :event-end-media="eventEndMedia"
+        :show-next-game="showNextGame"
+        :navigation-enabled="navigationEnabled"
+        :can-open-map="canOpenMap"
+        @navigate="navigateTo"
+        @home="emit('home')"
+        @open-map="emit('open-map')"
+        @back-to-choice="emit('back-to-choice', $event)"
+        @stay="endPanelDismissed = true"
+      />
     </template>
 
     <template #topRight>
@@ -3512,270 +3369,6 @@ onUnmounted(() => {
   height: 100%;
   object-fit: contain;
   background: #000;
-}
-.viewer-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #0007;
-  padding: 1em;
-}
-.viewer-overlay .overlay-card {
-  width: min(32em, 100%);
-  max-height: 80%;
-  overflow-y: auto;
-  background: #111d;
-  border: 1px solid #fdb300c0;
-  box-shadow: 0 0 12px #000a;
-  padding: 1em 1.2em;
-  color: white;
-  font-family: 'Noto Sans SC', sans-serif;
-}
-.viewer-overlay .overlay-card h3 {
-  margin: 0 0 0.3em 0;
-  font-weight: normal;
-  font-size: 1.2em;
-}
-.viewer-overlay .overlay-subtitle {
-  margin: 0 0 0.6em 0;
-  opacity: 0.75;
-  font-size: 0.9em;
-}
-.viewer-overlay .overlay-chapter {
-  margin: 0 0 0.15em 0;
-  color: #fdb300;
-  font-size: 0.78em;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-}
-.viewer-overlay .resume-preview {
-  margin: 0 0 1em 0;
-  padding: 0.4em 0.6em;
-  border-left: 2px solid #fdb300c0;
-  background: #0006;
-  max-height: 6em;
-  overflow: hidden;
-}
-.viewer-overlay .overlay-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5em;
-  margin-top: 0.6em;
-}
-.viewer-overlay .overlay-actions button,
-.viewer-overlay .overlay-branches button {
-  background: #0006;
-  color: white;
-  border: 1px solid #fdb300c0;
-  padding: 0.45em 0.8em;
-  cursor: pointer;
-  text-align: left;
-}
-.viewer-overlay .overlay-actions button:hover,
-.viewer-overlay .overlay-branches button:hover {
-  background: #000c;
-}
-.viewer-overlay .overlay-actions button.secondary,
-.viewer-overlay .overlay-branches button {
-  border-color: #fff6;
-}
-.viewer-overlay .overlay-branches {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35em;
-  margin-top: 0.8em;
-}
-.viewer-overlay .end-action {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35em;
-  margin-top: 0.7em;
-  padding-top: 0.6em;
-  border-top: 1px solid #ffffff1a;
-}
-.viewer-overlay .end-action-group {
-  display: flex;
-  flex-direction: column;
-}
-.viewer-overlay .end-action-label {
-  margin: 0;
-  color: #ffffffaa;
-  font-size: 0.7em;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.viewer-overlay .end-action-desc {
-  margin: 0;
-  color: #ffffff99;
-  font-size: 0.78em;
-  line-height: 1.4;
-}
-.viewer-overlay .branch-options {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4em;
-}
-.viewer-overlay .end-card button {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.12em;
-  width: 100%;
-  padding: 0.55em 0.75em;
-  border: 1px solid #fdb300c0;
-  background: #0006;
-  color: #fff;
-  font: inherit;
-  font-size: 0.88em;
-  text-align: left;
-  cursor: pointer;
-}
-.viewer-overlay .end-card button:hover {
-  background: #000c;
-}
-.viewer-overlay .end-card button .btn-title {
-  font-weight: 600;
-}
-.viewer-overlay .end-card button .btn-sub {
-  font-size: 0.84em;
-  opacity: 0.8;
-}
-.viewer-overlay .end-card button.btn-primary {
-  border-color: #fdb300;
-  background: #fdb300;
-  color: #111;
-}
-.viewer-overlay .end-card button.btn-primary .btn-sub {
-  opacity: 0.75;
-}
-.viewer-overlay .end-card button.btn-primary:hover {
-  background: #ffd166;
-  color: #111;
-}
-.viewer-overlay .end-card button.btn-muted {
-  border-color: #fff6;
-  color: #ddd;
-}
-.viewer-overlay .end-card button.btn-muted:hover {
-  background: #000c;
-  color: #fff;
-}
-.viewer-overlay .end-card button.btn-night {
-  border-color: #6fb3e080;
-  color: #9ecbff;
-}
-.viewer-overlay .end-card button.btn-night:hover {
-  background: #12212c;
-  color: #d4ecff;
-  border-color: #6fb3e0;
-}
-.viewer-overlay .end-card button.btn-branch {
-  border-color: #fff6;
-  color: #ddd;
-}
-.viewer-overlay .end-card button.btn-branch.is-main {
-  border-color: #fdb300c0;
-  color: #fff;
-}
-.viewer-overlay .end-card button.btn-branch.is-alternate {
-  border-color: #fff6;
-  color: #ddd;
-}
-.viewer-overlay .end-card .end-footer-actions {
-  margin-top: 1em;
-  padding-top: 0.65em;
-  border-top: 1px solid #ffffff1a;
-}
-.viewer-overlay .end-card .end-footer-actions button {
-  width: auto;
-  flex: 1 1 auto;
-  padding: 0.4em 0.7em;
-  font-size: 0.78em;
-}
-.viewer-overlay .end-media {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4em;
-}
-.viewer-overlay .end-card .end-media-link {
-  display: flex;
-  align-items: center;
-  gap: 0.65em;
-  width: 100%;
-  padding: 0.5em 0.7em;
-  border: 1px solid #fdb300aa;
-  background: #1b170c;
-  color: #fff;
-  font: inherit;
-  font-size: 0.88em;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-}
-.viewer-overlay .end-card .end-media-link:hover {
-  background: #fdb3001f;
-  border-color: #fdb300;
-}
-.viewer-overlay .end-card .end-media-link:focus-visible {
-  outline: 2px solid #fdb300;
-  outline-offset: 2px;
-  border-color: #fdb300;
-  background: #fdb3001f;
-}
-.viewer-overlay .end-media-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 1.8em;
-  height: 1.8em;
-  color: #fdb300;
-}
-.viewer-overlay .end-media-icon svg {
-  width: 1.35em;
-  height: 1.35em;
-}
-.viewer-overlay .end-media-copy {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 1;
-}
-.viewer-overlay .end-media-copy .btn-sub {
-  font-size: 0.8em;
-  opacity: 0.75;
-}
-.viewer-overlay .end-media-open {
-  flex: none;
-  width: 1.05em;
-  height: 1.05em;
-  color: #fdb300;
-}
-.viewer-overlay .overlay-next-game {
-  margin-top: 1em;
-  padding-top: 0.6em;
-  border-top: 1px solid #ffffff1a;
-}
-.viewer-overlay .overlay-next-game-art {
-  display: block;
-  width: 100%;
-  max-height: 92px;
-  object-fit: cover;
-  margin-bottom: 0.6em;
-  border: 1px solid #ffffff22;
-}
-.viewer-overlay .overlay-next-game a {
-  display: inline-block;
-  color: #fdb300;
-  border: 1px solid #fdb300c0;
-  padding: 0.35em 0.7em;
-  text-decoration: none;
-}
-.viewer-overlay .overlay-next-game a:hover {
-  background: #fdb30022;
 }
 </style>
 

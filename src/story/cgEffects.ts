@@ -28,6 +28,7 @@ import GLOBAL_FRAME_CUES from '../data/global-frame-cues.json';
 import NATIVE_UI_CUES from '../data/native-ui-cues.json';
 import NATIVE_CG_CUES from '../data/native-cg-cues.json';
 import NATIVE_BG_SLOW_IN_DATA from '../data/native-bg-slow-in-cues.json';
+import NATIVE_NARRATOR_DATA from '../data/native-narrator-cues.json';
 import BOX_GONE_LAST_LINES from '../data/box-gone-last-lines.json';
 import { getStoryVideoCues } from './pvCues';
 import { getUnhandledCommonEffectCues } from './globalCommonEffectCues';
@@ -1162,6 +1163,13 @@ export const NATIVE_BG_SLOW_IN_CUES = NATIVE_BG_SLOW_IN_DATA as unknown as {
   }[];
 };
 
+/** Raw `<narrator>` tag: textboxless centered narration on compiled lines. */
+export const NATIVE_NARRATOR_CUES = NATIVE_NARRATOR_DATA as unknown as {
+  schemaVersion: number;
+  counts: { stories: number; rawTagLines: number; compiledLines: number };
+  stories: Record<string, number[]>;
+};
+
 /** Compiled-line frame on/off transitions for a story (from every raw `<边框>2</边框>`). */
 export function getGlobalFrameEvents(storyKey: string): readonly (readonly [number, number])[] {
   let key = storyKey.replace(/\\/g, '/').replace(/^\/+/, '');
@@ -1194,6 +1202,7 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
   const nativeScratch = NATIVE_CG_CUES.scratch.filter((cue) => cue.story === normalized);
   const nativePan = NATIVE_CG_CUES.pan.filter((cue) => cue.story === normalized);
   const nativeBgSlowIn = NATIVE_BG_SLOW_IN_CUES.cues.filter((cue) => cue.story === normalized);
+  const narratorModeLines = NATIVE_NARRATOR_CUES.stories[normalized] ?? [];
   // Prologue/recollection clips are injected explicitly (clip:...) and queue
   // immediately; their generic avg_anim data is ignored, so no batch markers.
   const boxGoneLast = ['startavg/start0.txt', '0-4-1.txt', '8-1-2e.txt'].includes(normalized)
@@ -1216,7 +1225,7 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
     && globalEye.length === 0 && storyVideos.length === 0 && commonFx.length === 0
     && droppedSfx.length === 0 && globalFrames.length === 0 && nativeUi.length === 0
     && nativeScratch.length === 0 && nativePan.length === 0 && nativeBgSlowIn.length === 0
-    && boxGoneLast.size === 0) {
+    && narratorModeLines.length === 0 && boxGoneLast.size === 0) {
     return markdown;
   }
   const lines = markdown.split('\n');
@@ -1261,6 +1270,11 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
     const directive = byLine.get(cue.line) ?? [];
     if (!directive.includes('bin-slow-in')) directive.push('bin-slow-in');
     byLine.set(cue.line, directive);
+  });
+  narratorModeLines.forEach((line) => {
+    const directive = byLine.get(line) ?? [];
+    if (!directive.includes('narrator-mode')) directive.push('narrator-mode');
+    byLine.set(line, directive);
   });
   globalFrames.forEach(([line, on]) => {
     const directives = byLine.get(line) ?? [];

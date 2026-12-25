@@ -84,6 +84,8 @@ const props = defineProps<{
   hideText?: boolean,
   /** Native <hide_dialogue>: hide the dialogue box for this line only. */
   hideDialogue?: boolean,
+  /** Native raw `<narrator>`: centered text flowing without a dialogue box. */
+  narratorMode?: boolean,
   resizable?: boolean,
 
   history?: HistoryLine[];
@@ -1770,7 +1772,7 @@ watch(() => props.history, async (history) => {
         >
         </button>
       </div>
-      <div class="dialog" :class="{ 'is-history': !!history }"
+      <div class="dialog" :class="{ 'is-history': !!history, 'narrator-mode': narratorMode }"
         v-show="(!hideText && !hideDialogue) || history"
         >
         <div ref="dialogBg" class="dialog-bg" aria-hidden="true">
@@ -2283,6 +2285,40 @@ watch(() => props.history, async (history) => {
  * raised speaker/name tab hitbox below; no right-edge or full-width handle. */
 .dialog .text p {
   margin: 0;
+}
+
+/* Native raw `<narrator>` mode: the textbox frame, name tab and continue
+ * corner are absent; paragraph text flows in a centered mid-screen block. */
+.dialog.narrator-mode {
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  margin: 0 auto;
+  width: min(
+    calc(100% - var(--dialog-safe-left) - var(--dialog-safe-right)),
+    calc(88 * var(--dialog-vmin))
+  );
+  min-width: 0;
+  padding: calc(2.5 * var(--dialog-vmin)) calc(3.5 * var(--dialog-vmin));
+  border: 0;
+}
+.dialog.narrator-mode .dialog-bg,
+.dialog.narrator-mode .narrator-box,
+.dialog.narrator-mode .corner {
+  display: none;
+}
+.dialog.narrator-mode .text {
+  /* Centered narration has no fixed box to shrink into: keep the same native
+   * dialogue font metrics at full text scale instead of applying story-fit. */
+  font-size: calc(3.646 * var(--dialog-vmin) * var(--reader-text-scale, 1));
+  line-height: calc(4.371 * var(--dialog-vmin) * var(--reader-text-scale, 1));
+  height: auto !important;
+  max-height: 72vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 }
 /* Native ShowLog: the DialogueBorder frame stretches upward to 1055/1404
  * aspect, Word alpha hides the live line, and a scroll viewport shows cloned
