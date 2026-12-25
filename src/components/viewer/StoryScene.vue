@@ -2296,10 +2296,10 @@ watch(() => props.history, async (history) => {
   margin: 0 auto;
   width: min(
     calc(100% - var(--dialog-safe-left) - var(--dialog-safe-right)),
-    calc(88 * var(--dialog-vmin))
+    calc(120 * var(--dialog-vmin))
   );
   min-width: 0;
-  padding: calc(2.5 * var(--dialog-vmin)) calc(3.5 * var(--dialog-vmin));
+  padding: 0;
   border: 0;
 }
 .dialog.narrator-mode .dialog-bg,
@@ -2317,7 +2317,7 @@ watch(() => props.history, async (history) => {
   margin: 0;
   padding: 0;
   overflow-y: auto;
-  text-align: center;
+  text-align: left;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 }
 /* Native ShowLog: the DialogueBorder frame stretches upward to 1055/1404
