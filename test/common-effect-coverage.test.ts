@@ -14,6 +14,8 @@ const catalog = JSON.parse(
   readFileSync(new URL('../src/data/common-effect-catalog.json', import.meta.url), 'utf8'),
 ) as { codes: Record<string, CatalogCode> };
 const layerSource = readFileSync(new URL('../src/components/viewer/CommonEffectsLayer.vue', import.meta.url), 'utf8');
+const tellerSource = readFileSync(new URL('../src/components/viewer/StoryTeller.vue', import.meta.url), 'utf8');
+const sceneSource = readFileSync(new URL('../src/components/viewer/StoryScene.vue', import.meta.url), 'utf8');
 
 const proceduralCodes = [
   'RedScreen', 'CJ_rain', 'AVG_xiaxue', 'CJ_snow', 'Snowstorm_02', 'Snowstorm_03',
@@ -144,12 +146,35 @@ describe('common-effect catalog runtime coverage', () => {
     expect(newsCodes.reduce((sum, [, value]) => sum + value.occurrences, 0)).toBe(41);
     expect(layerSource).toContain('NATIVE_ITEM_CODES');
     expect(layerSource).toContain("code !== '202410_FrontSight'");
+    // Opaque Image_BG news plates are isolated below the VN UI, while
+    // translucent filter/particle overlays (weather, tints, LCD scanlines,
+    // heat haze) intentionally render over the textbox.
+    expect(layerSource).toContain('const NPC_NEWS_CODE = /^NPC_TV_\\d+$/;');
+    expect(layerSource).toContain('class="native-static-layer"');
+    expect(layerSource).toMatch(/\.common-fx-backdrop \{[\s\S]*?z-index: var\(--z-backdrop-fx, 1\);[\s\S]*?isolation: isolate;/);
+    expect(layerSource).toMatch(/\.common-effects-layer \{[\s\S]*?z-index: var\(--z-filter-fx, 5\);/);
+    expect(layerSource).toMatch(/\.common-heat-haze \{[\s\S]*?z-index: calc\(var\(--z-filter-fx, 5\) \+ 1\);/);
+    expect(layerSource).toMatch(/\.native-news-layer \{[\s\S]*?z-index: 0;/);
+    expect(sceneSource).toContain('--z-backdrop-fx: 1;');
+    expect(sceneSource).toContain('--z-vn-stage: 2;');
+    expect(sceneSource).toContain('--z-vn-toolbar: 3;');
+    expect(sceneSource).toContain('--z-vn-timeline: 4;');
+    expect(sceneSource).toContain('--z-filter-fx: 5;');
     // 41 NPC news + 10 item showcase + 2 single-image event cut-ins.
     expect(53).toBeGreaterThan(0);
     newsCodes.forEach(([name]) => {
       const index = Number(name.split('_').at(-1));
       expect(existsSync(new URL(`../public/common-fx/npc-news-${index}.png`, import.meta.url)), name).toBe(true);
     });
+  });
+
+  it('combines different overlays while keeping single-instance slots', () => {
+    // Unrelated overlays combine (news plate + LCD filter + weather); only
+    // duplicate codes and same-slot Image_BG news plates are single-instance.
+    // The 1024px news PNGs are ~71% opaque, so stacked plates would cover
+    // ~99% of the underlying stage.
+    expect(tellerSource).toContain('addCommonFxCode(commonFxCodes.value, code)');
+    expect(layerSource).toContain('return [...new Set(props.codes)].flatMap((code) => {');
   });
 
   it('injects supplementary same-line SE layers lost by the single :se slot', () => {

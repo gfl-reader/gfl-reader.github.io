@@ -1606,7 +1606,7 @@ watch(() => props.history, async (history) => {
   flex-direction: row;
   flex-wrap: wrap;
   align-content: center;
-  z-index: 3;
+  z-index: var(--z-vn-toolbar);
   /* Native 1264×711 frame: 58px squares at x18/y12, 31px horizontal gap. */
   margin: 12px 0 0 18px;
   gap: 11px;
@@ -1748,7 +1748,7 @@ watch(() => props.history, async (history) => {
 
 .story-background .background-image, .story-background > .background-image > img {
   position: absolute;
-  z-index: 0;
+  z-index: var(--z-background);
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1762,7 +1762,20 @@ watch(() => props.history, async (history) => {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  z-index: 2;
+  z-index: var(--z-vn-stage);
+}
+
+/* Stacking contract for the reader stage: background < opaque backdrop FX
+ * (native Image_BG news plates, isolated below the VN UI) < portraits/dialogue
+ * < toolbar < timeline < translucent filter/cinematic overlays (weather,
+ * tints, LCD scanlines, heat haze, native cut-ins) which may cover the textbox. */
+.story-background {
+  --z-background: 0;
+  --z-backdrop-fx: 1;
+  --z-vn-stage: 2;
+  --z-vn-toolbar: 3;
+  --z-vn-timeline: 4;
+  --z-filter-fx: 5;
 }
 
 /* Keep the sprite drop shadow off the translucent dialogue frame: a filtered
@@ -1797,7 +1810,7 @@ watch(() => props.history, async (history) => {
   position: absolute;
   width: 100%;
   height: calc(100% - 10em);
-  z-index: 3;
+  z-index: var(--z-vn-toolbar);
   filter: drop-shadow(1px 1px 2px #000);
 }
 .story .options button {
