@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { micromark } from 'micromark';
-import { directive, directiveHtml } from 'micromark-extension-directive';
 import {
   NConfigProvider,
   NDrawer, NDrawerContent,
@@ -9,55 +7,106 @@ import {
   type MenuInst,
 } from 'naive-ui';
 import {
-  computed, onMounted, ref, watch,
+  computed, defineAsyncComponent, onMounted, ref, watch,
 } from 'vue';
 
-import StoryList from './StoryList.vue';
-import StoryChart from './StoryChart.vue';
 import GamepadControls from './GamepadControls.vue';
 import { parseReaderRoute, storyHash } from '../../story/links';
 import ReadingOrderView from './ReadingOrderView.vue';
-import StoryTeller from '../viewer/StoryTeller.vue';
-import EventMediaView from '../viewer/EventMediaView.vue';
-import { compileMarkdown } from '../../story/compiler';
-import { applySpriteScaleOverrides, applySpriteScaleOverridesCn } from '../../story/spriteTransforms';
+import type StoryTellerComponent from '../viewer/StoryTeller.vue';
 import {
-  STORY_PATH_PREFIX,
+  STORY_PATH_PREFIX, type Chapter,
 } from '../../types/assets';
 import { navigation } from '../../story/navigation';
 import { prioritizeBranchOptions, type RouteInfo } from '../../story/branches';
-import { sequentialCheckpointPlan } from '../../story/readingCheckpoint';
-import { injectBackgroundMoveTags } from '../../story/backgroundMoves';
-import { injectCgEffectTags } from '../../story/cgEffects';
-import { injectGlobalVisualEffectTags } from '../../story/globalVisualEffects';
-import { injectGlobalAvgEffectTags } from '../../story/globalAvgMotionCues';
-import { injectCgDelayTags } from '../../story/cgDelayCues';
-import { injectControllerShakeTags, injectControllerShakeTagsCn } from '../../story/controllerShake';
-import { injectNewShakeTags, injectNewShakeTagsCn } from '../../story/newShake';
-import stripCrossBaseSpoilerText from '../../story/contentFilters';
-import { stripExcerptAdvisoryText } from '../../story/excerpts';
-import { injectCnEffectTags } from '../../story/cnEffectInjection';
+import { isResumableReadingRecord, sequentialCheckpointPlan } from '../../story/readingCheckpoint';
 import {
   eventEndLinks, eventMediaByKey, eventMediaForChapter, eventStartLinks,
   finaleMediaLinks, type EventMediaLink,
 } from '../../story/eventMedia';
-import type { ResolvedReadingEntry } from '../../story/readingOrder';
 import {
-  chapterDisplayName, readingEntryKicker, readingEntryTitle,
+  creditsTimelineKey, getStoryCreditsCues, injectStoryCreditsTags,
+  parseCreditsTimelineKey,
+} from '../../story/storyCredits';
+import {
+  READING_ORDER_BONUS_SAGA, readingEntryIsOptional, type ResolvedReadingEntry,
+} from '../../story/readingOrder';
+import {
+  chapterCardKicker, chapterCardTitle, chapterDisplayName, readingEntryIsAudioFiles,
+  readingEntryIsNightStage, readingEntryKicker, readingEntryTitle, storyNodeTitle,
 } from '../../story/display';
 import {
   hasMappedRouteChoice, resolveRouteChoice, type RouteChoiceDecision,
 } from '../../story/routeChoices';
 import {
-  isStoryRead, loadProgress, progress, setStoriesRead,
+  DUAL_RANDOMNESS_PARTS,
+  DUAL_RANDOMNESS_POSTCREDITS_KEY,
+  dualRandomnessCreditsReady,
+  dualRandomnessEndingPart,
+  dualRandomnessFirstUnreadInLane,
+  dualRandomnessHubKey,
+  dualRandomnessLaneCompletion,
+  dualRandomnessLaneRead,
+  dualRandomnessLocation,
+  dualRandomnessPart,
+  dualRandomnessPovChoice,
+  dualRandomnessSelectorLabel,
+  dualRandomnessShouldInjectCredits,
+  isDualRandomnessChapterName,
+  isDualRandomnessLaneEnd,
+  parseDualRandomnessHubKey,
+} from '../../story/dualRandomness';
+import {
+  ISOMER_PARTS,
+  ISOMER_EPILOGUE_KEY,
+  ISOMER_PROLOGUE_KEY,
+  isIsomerChapterName,
+  isIsomerLaneEnd,
+  isomerFirstUnreadInLane,
+  isomerHubKey,
+  isomerLaneCompletion,
+  isomerLaneRead,
+  isomerLocation,
+  isomerPart,
+  isomerPovChoice,
+  isomerSelectorLabel,
+  parseIsomerHubKey,
+} from '../../story/isomer';
+import {
+  LOVE_BAKERY_LEAD_INS,
+  LOVE_BAKERY_PERSICA_KEY,
+  LOVE_BAKERY_WHITE_CELEBRATION_KEY,
+  isLoveBakeryChapterName,
+  loveBakeryLaneCompletion,
+  loveBakeryLocation,
+  loveBakeryPovChoice,
+  loveBakerySelectorLanes,
+} from '../../story/loveBakery';
+import { dualRandomnessCreditsKey } from './dualRandomnessChart';
+import {
+  LONGITUDINAL_STRAIN_CHAPTER,
+} from '../../story/longitudinalStrain';
+import {
+  isMediaPlayed, isStoryRead, loadProgress, progress, setStoriesRead,
 } from '../../story/progress';
 import { exportBackupData, importBackupData } from '../../story/backup';
-import { loadSettings, resolveMotion, settings } from '../../story/settings';
+import {
+  loadSettings, resolveAnimationControls, resolveMotion, settings,
+} from '../../story/settings';
+import { ANIMATION_EFFECTS, type AnimationEffectId } from '../../story/animationControls';
 import { gamepadStatus } from '../../story/gamepadStatus';
 import {
   REMOTE_CHINESE_STORY_ORIGIN, REMOTE_MEDIA_ORIGIN, USE_REMOTE_MEDIA,
 } from '../../story/remote';
 import type { StorySection } from './chapterLabels';
+
+// The home screen does not need the reader/compiler/chart implementation.
+// Async component and dynamic-import chunks keep those megabytes out of the
+// startup heap until the user opens a chapter, the story picker, or the map.
+const StoryList = defineAsyncComponent(() => import('./StoryList.vue'));
+const StoryChart = defineAsyncComponent(() => import('./StoryChart.vue'));
+const StoryTeller = defineAsyncComponent(() => import('../viewer/StoryTeller.vue'));
+const EventMediaView = defineAsyncComponent(() => import('../viewer/EventMediaView.vue'));
 
 interface MediaJump {
   key: string;
@@ -66,8 +115,7 @@ interface MediaJump {
 }
 
 const chunk = ref('');
-const html = ref('');
-const teller = ref<InstanceType<typeof StoryTeller>>();
+const teller = ref<InstanceType<typeof StoryTellerComponent>>();
 const loading = ref(false);
 const showHome = ref(true);
 const loadedLanguage = ref<'en' | 'zh'>(settings.language);
@@ -137,6 +185,7 @@ async function loadAvailableFonts() {
 }
 function resetAppearance() {
   settings.textSize = 100;
+  settings.uiSize = 100;
   settings.lineSpacing = 1.4;
   settings.readingFont = '';
   settings.zoomBackgrounds = true;
@@ -146,31 +195,46 @@ function resetAppearance() {
   settings.animatePortraits = true;
   settings.ambientEffects = true;
   settings.reduceMotion = false;
-  settings.animationSpeed = 100;
+  settings.holdToSkim = true;
+  settings.animationEffects = {};
 }
 /**
- * Effective motion controls: Reduce motion is the master off switch. While it
- * is on, the per-effect checkboxes read as off and are disabled, but their
- * persisted preferences stay untouched for when the master is switched off.
+ * Effective motion controls: "Disable animations" is the master off switch.
+ * While it is on, the per-effect checkboxes read as off and are disabled, but
+ * their persisted preferences stay untouched for when it is switched off.
  */
 const motionState = computed(() => resolveMotion(settings));
-const textboxMotionEnabled = computed({
-  get: () => motionState.value.textbox,
-  set: (enabled: boolean) => { settings.animateTextbox = enabled; },
-});
-const portraitMotionEnabled = computed({
-  get: () => motionState.value.portraits,
-  set: (enabled: boolean) => { settings.animatePortraits = enabled; },
-});
-const ambientMotionEnabled = computed({
-  get: () => motionState.value.ambient,
-  set: (enabled: boolean) => { settings.ambientEffects = enabled; },
-});
+const effectControls = computed(() => resolveAnimationControls(settings).effects);
+function effectEnabled(id: AnimationEffectId): boolean {
+  return effectControls.value[id].enabled;
+}
+function updateEffectOverride(id: AnimationEffectId, enabled: boolean) {
+  const current = settings.animationEffects[id] ?? {};
+  settings.animationEffects = {
+    ...settings.animationEffects,
+    [id]: { ...current, enabled },
+  };
+}
+function onEffectToggleChange(id: AnimationEffectId, event: Event) {
+  const target = event.target as HTMLInputElement | null;
+  if (target) updateEffectOverride(id, target.checked);
+}
 const value = ref('');
+/** Whether a played event PV may continue into its chapter when it ends. */
+const mediaAutoContinue = ref(true);
 const pendingReset = ref<string[]>([]);
+/**
+ * Drop the last compiled story before leaving the reader UI. A remounted
+ * StoryTeller must not render the previous chapter while the next chunk is
+ * still being fetched/compiled.
+ */
+function clearCompiledStory() {
+  chunk.value = '';
+}
 const autoResumeNext = ref(false);
 const resumeAtChoice = ref(false);
 const resumeAtBranchEnd = ref(false);
+const trackReadingProgress = ref(true);
 const routeDecision = ref<RouteChoiceDecision>();
 async function fetchStory(path: string): Promise<string | undefined> {
   try {
@@ -202,6 +266,33 @@ async function fetchStoryForLanguage(key: string, language: 'en' | 'zh') {
 async function switchStory() {
   loading.value = true;
   try {
+    const [
+      { compileMarkdown },
+      { applySpriteScaleOverrides, applySpriteScaleOverridesCn },
+      { injectBackgroundMoveTags },
+      { injectCgEffectTags },
+      { injectGlobalVisualEffectTags },
+      { injectGlobalAvgEffectTags },
+      { injectCgDelayTags },
+      { injectControllerShakeTags, injectControllerShakeTagsCn },
+      { injectNewShakeTags, injectNewShakeTagsCn },
+      { default: stripCrossBaseSpoilerText },
+      { stripExcerptAdvisoryText },
+      { injectCnEffectTags },
+    ] = await Promise.all([
+      import('../../story/compiler'),
+      import('../../story/spriteTransforms'),
+      import('../../story/backgroundMoves'),
+      import('../../story/cgEffects'),
+      import('../../story/globalVisualEffects'),
+      import('../../story/globalAvgMotionCues'),
+      import('../../story/cgDelayCues'),
+      import('../../story/controllerShake'),
+      import('../../story/newShake'),
+      import('../../story/contentFilters'),
+      import('../../story/excerpts'),
+      import('../../story/cnEffectInjection'),
+    ]);
     const key = value.value;
     const languages: ('en' | 'zh')[] = settings.language === 'zh' ? ['zh', 'en'] : ['en', 'zh'];
     let markdown: string | undefined;
@@ -235,22 +326,10 @@ async function switchStory() {
     const cgDelayAnnotated = usedLanguage === 'en'
       ? injectControllerShakeTags(injectCgDelayTags(annotated, key), key)
       : injectControllerShakeTagsCn(injectCnEffectTags(annotated, key), key);
-    chunk.value = await compileMarkdown(cgDelayAnnotated);
-    html.value = micromark(readableMarkdown, {
-      allowDangerousHtml: true,
-      extensions: [directive()],
-      htmlExtensions: [directiveHtml({
-        // eslint-disable-next-line func-names
-        '*': function (d) {
-          this.tag('<span');
-          this.tag(` class="${d.name} directive"`);
-          this.tag('>');
-          this.raw(d.label ?? '');
-          this.tag('</span>');
-          return true;
-        },
-      })],
-    });
+    const creditsAnnotated = dualRandomnessShouldInjectCredits(key, isStoryRead)
+      ? injectStoryCreditsTags(cgDelayAnnotated, key, usedLanguage)
+      : cgDelayAnnotated;
+    chunk.value = await compileMarkdown(creditsAnnotated);
     loading.value = false;
   } catch (e) {
     loading.value = false;
@@ -264,13 +343,93 @@ const menu = ref<MenuInst>();
 const showStageMap = ref(false);
 const stageMapEp = ref('');
 const stageMapFocus = ref('');
+const showDualPartMenu = ref(false);
+const dualPartMenuId = ref('');
+const dualPartMenuNotice = ref('');
+const showIsomerPartMenu = ref(false);
+const isomerPartMenuId = ref('');
+const isomerPartMenuNotice = ref('');
+/** Credits roll requested from the stage selector, started after its story loads. */
+let pendingCreditsFromMap: {
+  storyKey: string;
+  missionId: string;
+  nextKey?: string;
+} | null = null;
+
+function creditsNextStoryKey(cueStoryKey: string): string | undefined {
+  const entry = navigation.getEntry(cueStoryKey);
+  if (!entry) return undefined;
+  if (isDualRandomnessChapterName(entry.chapter.name)) {
+    // The shared Dual Randomness credits are followed by the event ED, not
+    // by another story in the chapter.
+    return navigation.getEntry(DUAL_RANDOMNESS_POSTCREDITS_KEY)?.key
+      ?? eventMediaForChapter(entry.chapter.name).end[0]?.key;
+  }
+  const storyKey = navigation.storyStartKey(cueStoryKey);
+  return navigation.edgesForChapter(entry.chapter)
+    .find((edge) => edge.source === storyKey && navigation.getEntry(edge.target) !== undefined)
+    ?.target;
+}
+
+function playCreditsFromStageMap(key: string): void {
+  const target = parseCreditsTimelineKey(key);
+  if (!target) return;
+  const entry = navigation.getEntry(target.storyKey);
+  if (!entry) return;
+  if (isDualRandomnessChapterName(entry.chapter.name)
+    && !dualRandomnessCreditsReady(isStoryRead)) {
+    showStageMap.value = false;
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    openDualPartMenu(
+      dualRandomnessEndingPart().id,
+      'Read both Ending POVs before watching the credits.',
+    );
+    return;
+  }
+  const storyKey = navigation.storyStartKey(target.storyKey);
+  const nextKey = creditsNextStoryKey(target.storyKey);
+  const pending = { storyKey, missionId: target.cue.missionId, nextKey };
+  if (value.value === storyKey && teller.value) {
+    teller.value.playCredits(pending.missionId, pending.nextKey);
+    return;
+  }
+  pendingCreditsFromMap = pending;
+  mediaAutoContinue.value = true;
+  // Preserve the reader's progress: the selector is only previewing the roll.
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  openStory(storyKey, false, true);
+  trackReadingProgress.value = false;
+  resumePromptAllowed.value = false;
+}
+
 function selectStageFromMap(key: string) {
   if (key === '') {
     return;
   }
   showStageMap.value = false;
+  const hubPart = parseDualRandomnessHubKey(key);
+  if (hubPart) {
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    openDualPartMenu(hubPart.id);
+    return;
+  }
+  const isomerHubPart = parseIsomerHubKey(key);
+  if (isomerHubPart) {
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    openIsomerPartMenu(isomerHubPart.id);
+    return;
+  }
+  if (parseCreditsTimelineKey(key)) {
+    playCreditsFromStageMap(key);
+    return;
+  }
+  if (eventMediaByKey(key)) {
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    openMediaFromMenu(key);
+    return;
+  }
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
-  openStoryFromMenu(key);
+  openStoryKeyDirect(key);
 }
 watch(() => value.value, (file) => {
   if (file === '') {
@@ -281,6 +440,7 @@ watch(() => value.value, (file) => {
     showHome.value = false;
     loading.value = false;
     pendingReset.value = [];
+    clearCompiledStory();
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
     syncUrl(file);
     return;
@@ -308,9 +468,20 @@ function prepareStoryKey(key: string): string {
  * Going forward checks in everything before the target. Going back clears the
  * target and everything after it. Resuming a saved node never calls this.
  */
+const INDEPENDENT_COLLECTION_TYPES = [
+  'anniversary', 'anniversary3', 'anniversary4', 'anniversary5', 'help',
+] as const;
+
+function isIndependentCollectionChapter(chapter: Chapter): boolean {
+  return INDEPENDENT_COLLECTION_TYPES.some((type) => (
+    (navigation.chapters[type] ?? []).includes(chapter)
+  ));
+}
+
 function applySequentialReadingCheckpoint(targetKey: string) {
   const target = navigation.getEntry(targetKey);
-  if (!target || navigation.canOpenStorylineConnections(target.chapter)) {
+  if (!target || navigation.canOpenStorylineConnections(target.chapter)
+    || isIndependentCollectionChapter(target.chapter)) {
     return;
   }
   const ordered = navigation.flowOrderForChapter(target.chapter).map((entry) => entry.key);
@@ -361,6 +532,7 @@ function openStory(
     routeDecision.value = undefined;
   }
   const target = eventMediaByKey(key) ? key : prepareStoryKey(key);
+  trackReadingProgress.value = true;
   if (!eventMediaByKey(target) && !preserveProgress) {
     applySequentialReadingCheckpoint(target);
   }
@@ -377,14 +549,59 @@ function openStory(
   syncUrl(target);
 }
 
-/** Chapter/story card selection starts fresh at the first node (no resume prompt). */
+/**
+ * Homescreen/story-menu selection: an unfinished last-read node opens on that
+ * node and lets the reader choose Resume or Start over. Fresh or finished
+ * chapters start at the first node.
+ */
+function openStoryKeyDirect(key: string) {
+  mediaAutoContinue.value = true;
+  const resume = isResumableReadingRecord(progress.stories[key]);
+  autoResumeNext.value = false;
+  openStory(key, false, resume);
+  resumePromptAllowed.value = true;
+}
+
 function openStoryFromMenu(key: string) {
+  const target = eventMediaByKey(key) ? undefined : navigation.getEntry(key);
+  if (target && !eventMediaByKey(key)) {
+    if (isDualRandomnessChapterName(target.chapter.name)
+      && !isResumableReadingRecord(progress.stories[target.key])) {
+      const location = dualRandomnessLocation(target.key);
+      // Starting the chapter or reaching the first story of the next POV
+      // lands on its POV selector instead of auto-opening that story.
+      if (location && location.index === 0) {
+        // eslint-disable-next-line @typescript-eslint/no-use-before-define
+        openDualPartMenu(location.part.id);
+        return;
+      }
+    }
+    if (isIsomerChapterName(target.chapter.name)
+      && !isResumableReadingRecord(progress.stories[target.key])) {
+      const location = isomerLocation(target.key);
+      if (location && location.index === 0) {
+        // eslint-disable-next-line @typescript-eslint/no-use-before-define
+        openIsomerPartMenu(location.part.id);
+        return;
+      }
+    }
+  }
+  openStoryKeyDirect(key);
+}
+
+/** Dedicated PV/ED button: never auto-advance a PV into the chapter. */
+function openMediaFromMenu(key: string) {
+  mediaAutoContinue.value = eventMediaByKey(key)?.kind !== 'pv';
+  autoResumeNext.value = false;
   openStory(key, false, false);
   resumePromptAllowed.value = false;
 }
 
 function resumeStoryFromHome(key: string) {
+  // Home's Resume action restores the saved line directly; only chapter-card
+  // and menu opens keep the explicit Resume / Start over prompt.
   autoResumeNext.value = true;
+  resumePromptAllowed.value = true;
   openStory(key, false, true);
 }
 
@@ -414,6 +631,11 @@ function onStoryLoaded() {
   autoResumeNext.value = false;
   resumeAtChoice.value = false;
   resumeAtBranchEnd.value = false;
+  const pending = pendingCreditsFromMap;
+  pendingCreditsFromMap = null;
+  if (pending && value.value === pending.storyKey) {
+    teller.value?.playCredits(pending.missionId, pending.nextKey);
+  }
 }
 
 function openMapForEp(ep: string, focusKey = '') {
@@ -429,6 +651,101 @@ function openMap() {
   const entry = value.value !== '' ? navigation.getEntry(value.value) : undefined;
   const ep = entry ? navigation.epForChapter(entry.chapter) ?? '' : '';
   openMapForEp(ep);
+}
+
+function openDualPartMenu(partId: string, notice = '') {
+  const part = dualRandomnessPart(partId);
+  if (!part) return;
+  if (part.lanes.length === 1 && part.id !== dualRandomnessEndingPart().id) {
+    const lane = part.lanes[0];
+    const targetKey = dualRandomnessFirstUnreadInLane(lane, isStoryRead) ?? lane.nodes[0];
+    showDualPartMenu.value = false;
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    openStoryKeyDirect(targetKey);
+    return;
+  }
+  showStageMap.value = false;
+  dualPartMenuId.value = part.id;
+  dualPartMenuNotice.value = notice;
+  showDualPartMenu.value = true;
+}
+
+const dualPartMenuPart = computed(() => dualRandomnessPart(dualPartMenuId.value));
+const dualPartMenuChoices = computed(() => {
+  const part = dualPartMenuPart.value;
+  if (!part) return [];
+  const lanes = part.lanes.map((lane) => {
+    const read = dualRandomnessLaneRead(lane, isStoryRead);
+    return {
+      id: lane.id,
+      read,
+      ...dualRandomnessPovChoice(lane, isStoryRead),
+    };
+  });
+  // Favor the unread POV, Commander first when both are unread (or both read).
+  const preferred = lanes.find((lane) => !lane.read && lane.id === 'commander')
+    ?? lanes.find((lane) => !lane.read)
+    ?? lanes.find((lane) => lane.id === 'commander')
+    ?? lanes[0];
+  return lanes.map((lane) => ({
+    key: lane.key,
+    title: lane.title,
+    accent: lane.id === preferred?.id ? 'primary' as const : 'branch' as const,
+  }));
+});
+
+function chooseDualPartBranch(targetKey: string) {
+  showDualPartMenu.value = false;
+  dualPartMenuNotice.value = '';
+  showStageMap.value = false;
+  openStoryKeyDirect(targetKey);
+}
+
+function openIsomerPartMenu(partId: string, notice = '') {
+  const part = isomerPart(partId);
+  if (!part) return;
+  if (part.lanes.length === 1) {
+    const lane = part.lanes[0];
+    const targetKey = isomerFirstUnreadInLane(lane, isStoryRead) ?? lane.nodes[0];
+    showIsomerPartMenu.value = false;
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    openStoryKeyDirect(targetKey);
+    return;
+  }
+  showStageMap.value = false;
+  showDualPartMenu.value = false;
+  isomerPartMenuId.value = part.id;
+  isomerPartMenuNotice.value = notice;
+  showIsomerPartMenu.value = true;
+}
+
+const isomerPartMenuPart = computed(() => isomerPart(isomerPartMenuId.value));
+const isomerPartMenuChoices = computed(() => {
+  const part = isomerPartMenuPart.value;
+  if (!part) return [];
+  const lanes = part.lanes.map((lane) => {
+    const read = isomerLaneRead(lane, isStoryRead);
+    return {
+      id: lane.id,
+      read,
+      ...isomerPovChoice(lane, isStoryRead),
+    };
+  });
+  // Favor the first unread POV in visual route order; otherwise the first
+  // POV route (Commander in Parts I-III).
+  const preferred = lanes.find((lane) => !lane.read) ?? lanes[0];
+  return lanes.map((lane) => ({
+    key: lane.key,
+    title: lane.title,
+    accent: lane.id === preferred?.id ? 'primary' as const : 'branch' as const,
+  }));
+});
+
+function chooseIsomerPartBranch(targetKey: string) {
+  showIsomerPartMenu.value = false;
+  isomerPartMenuNotice.value = '';
+  showStageMap.value = false;
+  openStoryKeyDirect(targetKey);
 }
 
 const currentEntry = computed(() => (
@@ -456,7 +773,7 @@ function formatSectionLabel(key: string, includePart = true) {
   const part = includePart && target.story.files.length > 1 && target.partLabel
     ? ` · ${target.partLabel}`
     : '';
-  return `${chapter} — ${target.story.name}${part}`;
+  return `${chapter} — ${storyNodeTitle(target.chapter.name, target.story)}${part}`;
 }
 function syncPageTitle() {
   if (showHome.value || value.value === '') {
@@ -477,14 +794,17 @@ function formatReadingLabel(reading: ResolvedReadingEntry) {
 }
 function readingEntryStartKey(reading: ResolvedReadingEntry): string | undefined {
   const chapter = reading.chapters[0];
-  const start = chapter ? eventStartLinks(chapter.name)[0] : undefined;
-  const hasRead = reading.keys.some((key) => isStoryRead(key));
-  if (start && !hasRead) {
+  const start = chapter
+    ? eventStartLinks(chapter.name).find((link) => !isMediaPlayed(link.key))
+    : undefined;
+  // An unplayed chapter-start PV runs before the chapter even when some of its
+  // story nodes were already opened (e.g. a partially read chapter); only
+  // played PVs are skipped.
+  if (start) {
     return start.key;
   }
   return navigation.firstKeyOfReadingEntry(reading, isStoryRead)
-    ?? reading.keys[0]
-    ?? start?.key;
+    ?? reading.keys[0];
 }
 const currentMedia = computed(() => (
   value.value !== '' ? eventMediaByKey(value.value) : undefined
@@ -511,13 +831,18 @@ const currentMediaNavigation = computed<{ previous?: MediaJump; next?: MediaJump
     label: previousLink.kind === 'pv' ? 'Previous PV' : 'Previous ED',
   } : undefined;
   const nextLink = index >= 0 ? group[index + 1] : undefined;
-  if (nextLink) {
+  // Chapter-start PVs may be replayed manually, but automatic progression
+  // never replays an already watched PV in a multi-PV event.
+  const nextUnplayedStart = media.start
+    ? group.slice(index + 1).find((link) => !isMediaPlayed(link.key))
+    : nextLink;
+  if (nextUnplayedStart) {
     return {
       previous,
       next: {
-        key: nextLink.key,
-        title: nextLink.title,
-        label: nextLink.kind === 'pv' ? 'Next PV' : 'Event ED',
+        key: nextUnplayedStart.key,
+        title: nextUnplayedStart.title,
+        label: nextUnplayedStart.kind === 'pv' ? 'Next PV' : 'Event ED',
       },
     };
   }
@@ -525,7 +850,34 @@ const currentMediaNavigation = computed<{ previous?: MediaJump; next?: MediaJump
   if (!chapter) {
     return { previous };
   }
+  if (!media.start && chapter.name === 'EP. 15.9 Quantum Fluctuation') {
+    // The Event ED sits inside Perfect World before its post-credits epilogue.
+    // Ending or skipping it must follow the stage chart into Post-credits,
+    // never fall through to the reading-order Bonus finale.
+    const postCredits = navigation.getEntry('-77-a-46-postcredits.txt');
+    if (postCredits) {
+      return {
+        previous,
+        next: {
+          key: postCredits.key,
+          title: storyNodeTitle(postCredits.chapter.name, postCredits.story),
+          label: 'Continue to Post-credits',
+        },
+      };
+    }
+  }
   if (media.start) {
+    if (isDualRandomnessChapterName(chapter.name)) {
+      const firstPart = DUAL_RANDOMNESS_PARTS[0];
+      return {
+        previous,
+        next: {
+          key: dualRandomnessHubKey(firstPart.id),
+          title: dualRandomnessSelectorLabel(firstPart),
+          label: 'Choose a POV',
+        },
+      };
+    }
     const first = navigation.flowOrderForChapter(chapter)[0]
       ?? navigation.entriesForChapter(chapter)[0];
     if (first) {
@@ -545,21 +897,25 @@ const currentMediaNavigation = computed<{ previous?: MediaJump; next?: MediaJump
     const startIndex = navigation.readingOrder.indexOf(reading);
     for (let i = startIndex + 1; i < navigation.readingOrder.length; i += 1) {
       const nextEntry = navigation.readingOrder[i];
-      const key = readingEntryStartKey(nextEntry);
-      if (key) {
-        const nextMedia = eventMediaByKey(key);
-        let nextLabel = 'Next chapter';
-        if (nextMedia) {
-          nextLabel = nextMedia.kind === 'pv' ? 'Next event PV' : 'Next event ED';
+      // Optional side entries (night stages, Audio Files) are never the
+      // automatic continuation of the previous chapter.
+      if (!readingEntryIsOptional(nextEntry)) {
+        const key = readingEntryStartKey(nextEntry);
+        if (key) {
+          const nextMedia = eventMediaByKey(key);
+          let nextLabel = 'Next chapter';
+          if (nextMedia) {
+            nextLabel = nextMedia.kind === 'pv' ? 'Next event PV' : 'Next event ED';
+          }
+          return {
+            previous,
+            next: {
+              key,
+              title: nextMedia?.title ?? formatReadingLabel(nextEntry),
+              label: nextLabel,
+            },
+          };
         }
-        return {
-          previous,
-          next: {
-            key,
-            title: nextMedia?.title ?? formatReadingLabel(nextEntry),
-            label: nextLabel,
-          },
-        };
       }
     }
     const finale = finaleMediaLinks()[0];
@@ -606,12 +962,19 @@ const currentSectionLabel = computed(() => {
     return '';
   }
   const part = entry.partLabel ? ` · ${entry.partLabel}` : '';
-  return `${entry.story.name}${part}`;
+  return `${storyNodeTitle(entry.chapter.name, entry.story)}${part}`;
 });
 const activeRoute = computed<RouteInfo | undefined>(() => {
   const entry = currentEntry.value;
   if (!entry) {
     return undefined;
+  }
+  // Dual Randomness is read one lane at a time; branch choices between trees
+  // are offered in nextSuggestion rather than script-level route decisions.
+  if (isDualRandomnessChapterName(entry.chapter.name)
+    || isIsomerChapterName(entry.chapter.name)
+    || isLoveBakeryChapterName(entry.chapter.name)) {
+    return navigation.routeForEntry(entry.key);
   }
   const route = navigation.routeForEntry(entry.key);
   if (!route) {
@@ -675,6 +1038,198 @@ const nextSuggestion = computed(() => {
   if (!current) {
     return undefined;
   }
+  if (isIsomerChapterName(current.chapter.name)) {
+    if (isIsomerLaneEnd(current.key)) {
+      const completion = isomerLaneCompletion(current.key, isStoryRead);
+      if (!completion) return undefined;
+      const { part, lane, nextPart } = completion;
+      if (!completion.partComplete) {
+        const choices = completion.unreadOtherLanes.map((other) => (
+          isomerPovChoice(other, isStoryRead)
+        ));
+        const other = completion.unreadOtherLanes[0];
+        const nextLabel = nextPart?.label ?? 'the next part';
+        if (choices.length > 1) {
+          return {
+            key: choices[0].key,
+            title: isomerSelectorLabel(part),
+            description: `You finished ${lane.label}'s POV. Choose another unread POV before continuing to ${nextLabel}.`,
+            kind: 'continue' as const,
+            sameChapter: false,
+            alternativeBranch: true,
+            alternativeBranches: choices,
+            alternativeLabel: 'Choose a POV',
+          };
+        }
+        return {
+          key: completion.otherUnreadKey ?? isomerHubKey(part.id),
+          title: isomerSelectorLabel(part),
+          description: `You finished ${lane.label}'s POV. Read ${other?.label ?? 'the other'}'s POV before continuing to ${nextLabel}.`,
+          kind: 'continue' as const,
+          sameChapter: false,
+          actionLabel: `Read ${other?.label ?? 'the other'}'s POV`,
+        };
+      }
+      if (!nextPart) return undefined;
+      if (nextPart.lanes.length === 1) {
+        const linearLane = nextPart.lanes[0];
+        return {
+          key: isomerFirstUnreadInLane(linearLane, isStoryRead) ?? linearLane.nodes[0],
+          title: nextPart.label,
+          description: `All ${part.label} POVs are read. Continue to ${nextPart.label}.`,
+          kind: 'continue' as const,
+          sameChapter: false,
+          actionLabel: `Continue to ${nextPart.label}`,
+        };
+      }
+      return {
+        key: isomerHubKey(nextPart.id),
+        title: isomerSelectorLabel(nextPart),
+        description: `All ${part.label} POVs are read. Continue to ${nextPart.label}.`,
+        kind: 'continue' as const,
+        sameChapter: false,
+        actionLabel: `Continue to ${nextPart.label}`,
+      };
+    }
+  }
+  if (isLoveBakeryChapterName(current.chapter.name)) {
+    const location = loveBakeryLocation(current.key);
+    if (location && location.index === location.lane.nodes.length - 1) {
+      const completion = loveBakeryLaneCompletion(current.key, isStoryRead);
+      if (completion && !completion.allComplete) {
+        const choices = completion.unreadOtherLanes.map((other) => (
+          loveBakeryPovChoice(other, isStoryRead)
+        ));
+        const other = completion.unreadOtherLanes[0];
+        if (other) {
+          if (choices.length > 1) {
+            return {
+              key: choices[0].key,
+              title: 'White Celebration',
+              description: `You finished ${completion.lane.label}'s POV. Choose another unread POV before finishing Love Bakery.`,
+              kind: 'continue' as const,
+              sameChapter: false,
+              alternativeBranch: true,
+              alternativeBranches: choices,
+              alternativeLabel: 'Choose a POV',
+            };
+          }
+          return {
+            key: completion.otherUnreadKey ?? other.nodes[0],
+            title: 'White Celebration',
+            description: `You finished ${completion.lane.label}'s POV. Read ${other.label}'s POV before finishing Love Bakery.`,
+            kind: 'continue' as const,
+            sameChapter: false,
+            actionLabel: `Read ${other.label}'s POV`,
+          };
+        }
+      }
+    }
+  }
+  if (isDualRandomnessChapterName(current.chapter.name)
+    && isDualRandomnessLaneEnd(current.key)) {
+    const completion = dualRandomnessLaneCompletion(current.key, isStoryRead);
+    if (!completion) return undefined;
+    const { part, lane } = completion;
+    if (part.id === dualRandomnessEndingPart().id) {
+      if (!completion.partComplete) {
+        const choices = completion.unreadOtherLanes.map((other) => (
+          dualRandomnessPovChoice(other, isStoryRead)
+        ));
+        const other = completion.unreadOtherLanes[0];
+        if (choices.length > 1) {
+          return {
+            key: choices[0].key,
+            title: part.label,
+            description: `You finished ${lane.label}'s ending POV. Choose another unread ending POV before watching the credits.`,
+            kind: 'continue' as const,
+            sameChapter: false,
+            alternativeBranch: true,
+            alternativeBranches: choices,
+            alternativeLabel: 'Choose a POV',
+          };
+        }
+        return {
+          key: completion.otherUnreadKey ?? dualRandomnessHubKey(part.id),
+          title: part.label,
+          description: `You finished ${lane.label}'s ending POV. Read ${other?.label ?? 'the other'}'s ending POV before watching the credits.`,
+          kind: 'continue' as const,
+          sameChapter: false,
+          actionLabel: `Read ${other?.label ?? 'the other'}'s POV`,
+        };
+      }
+      if (!completion.isBridgeLane) {
+        return {
+          key: dualRandomnessCreditsKey(),
+          title: 'Credits',
+          description: 'Both ending POVs are read. Watch the credits.',
+          kind: 'continue' as const,
+          sameChapter: false,
+          actionLabel: 'Watch credits',
+        };
+      }
+      const postCredits = navigation.getEntry(DUAL_RANDOMNESS_POSTCREDITS_KEY);
+      if (postCredits && !isStoryRead(postCredits.key)) {
+        return {
+          key: postCredits.key,
+          title: storyNodeTitle(postCredits.chapter.name, postCredits.story),
+          description: 'Continue to the post-credits scene.',
+          kind: 'continue' as const,
+          sameChapter: true,
+          actionLabel: 'Continue to Post-credits',
+        };
+      }
+      return undefined;
+    }
+    if (!completion.partComplete) {
+      const choices = completion.unreadOtherLanes.map((other) => (
+        dualRandomnessPovChoice(other, isStoryRead)
+      ));
+      const other = completion.unreadOtherLanes[0];
+      const nextPartLabel = completion.nextPart?.label ?? 'the next Part';
+      if (choices.length > 1) {
+        return {
+          key: choices[0].key,
+          title: part.label,
+          description: `You finished ${lane.label}'s POV. Choose another unread POV before continuing to ${nextPartLabel}.`,
+          kind: 'continue' as const,
+          sameChapter: false,
+          alternativeBranch: true,
+          alternativeBranches: choices,
+          alternativeLabel: 'Choose a POV',
+        };
+      }
+      return {
+        key: completion.otherUnreadKey ?? dualRandomnessHubKey(part.id),
+        title: part.label,
+        description: `You finished ${lane.label}'s POV. Read ${other?.label ?? 'the other'}'s POV before continuing to ${nextPartLabel}.`,
+        kind: 'continue' as const,
+        sameChapter: false,
+        actionLabel: `Read ${other?.label ?? 'the other'}'s POV`,
+      };
+    }
+    const { nextPart } = completion;
+    if (!nextPart) return undefined;
+    if (nextPart.lanes.length === 1) {
+      const linearLane = nextPart.lanes[0];
+      return {
+        key: dualRandomnessFirstUnreadInLane(linearLane, isStoryRead) ?? linearLane.nodes[0],
+        title: nextPart.label,
+        description: `Both POVs are read. Continue to ${nextPart.label}.`,
+        kind: 'continue' as const,
+        sameChapter: false,
+        actionLabel: `Continue to ${nextPart.label}`,
+      };
+    }
+    return {
+      key: dualRandomnessHubKey(nextPart.id),
+      title: nextPart.label,
+      description: `Both POVs are read. Continue to ${nextPart.label}.`,
+      kind: 'continue' as const,
+      sameChapter: false,
+      actionLabel: `Continue to ${nextPart.label}`,
+    };
+  }
   const decision = route && routeDecision.value?.sourceKey === current.key
     ? routeDecision.value
     : undefined;
@@ -725,10 +1280,15 @@ const nextSuggestion = computed(() => {
       const alternatives = unreadMerge.branches.flatMap((branch) => {
         const branchParts = graph.parts.get(branch.targetKey) ?? [];
         const targetPart = branchParts.find((part) => !isStoryRead(part.key)) ?? branchParts[0];
+        const namedPov = current.chapter.name === LONGITUDINAL_STRAIN_CHAPTER
+          && branch.label !== undefined
+          && !branch.label.startsWith('Branch ');
         return targetPart ? [{
           key: targetPart.key,
-          title: formatSectionLabel(targetPart.key),
-          label: branch.label ?? 'Unread branch',
+          title: namedPov
+            ? `Read ${branch.label}'s POV`
+            : formatSectionLabel(targetPart.key),
+          label: namedPov ? undefined : branch.label ?? 'Unread branch',
         }] : [];
       });
       if (alternatives.length > 0) {
@@ -786,6 +1346,26 @@ const atEventEnd = computed(() => {
   if (!entry) {
     return false;
   }
+  if (isDualRandomnessChapterName(entry.chapter.name)) {
+    if (entry.key === DUAL_RANDOMNESS_POSTCREDITS_KEY) {
+      return chapterComplete.value;
+    }
+    const location = dualRandomnessLocation(entry.key);
+    const lastPart = dualRandomnessEndingPart();
+    const lastLane = lastPart.lanes[lastPart.lanes.length - 1];
+    return chapterComplete.value
+      && location !== undefined
+      && lastLane !== undefined
+      && location.part.id === lastPart.id
+      && location.lane.id === lastLane.id
+      && location.index === lastLane.nodes.length - 1;
+  }
+  if (isIsomerChapterName(entry.chapter.name)) {
+    return chapterComplete.value && entry.key === ISOMER_EPILOGUE_KEY;
+  }
+  if (isLoveBakeryChapterName(entry.chapter.name)) {
+    return chapterComplete.value && entry.key === LOVE_BAKERY_PERSICA_KEY;
+  }
   const route = activeRoute.value;
   if (route) {
     const lastStep = route.steps[route.steps.length - 1];
@@ -802,22 +1382,116 @@ const nextChapterSuggestion = computed(() => {
   if (!chapterComplete.value && !atStorylineEnd.value) {
     return undefined;
   }
-  const index = currentReadingIndex.value;
-  if (index < 0 || index + 1 >= navigation.readingOrder.length) {
+  const current = currentEntry.value;
+  if (current && (isDualRandomnessChapterName(current.chapter.name)
+    || isIsomerChapterName(current.chapter.name)
+    || isLoveBakeryChapterName(current.chapter.name)) && !atEventEnd.value) {
     return undefined;
   }
-  const next = navigation.readingOrder[index + 1];
-  const key = readingEntryStartKey(next);
-  return key ? {
-    key,
-    title: eventMediaByKey(key)?.title ?? formatReadingLabel(next),
-    description: isStoryRead(key) ? 'Already read - open to reread' : 'Next in reading order',
+  const index = currentReadingIndex.value;
+  if (index < 0) {
+    return undefined;
+  }
+  // Skip night stages: the main continuation is the next numbered chapter.
+  let result: { key: string; title: string; description: string; kind: 'chapter'; sameChapter: boolean } | undefined;
+  for (let i = index + 1; i < navigation.readingOrder.length && result === undefined; i += 1) {
+    const next = navigation.readingOrder[i];
+    if (!readingEntryIsOptional(next)) {
+      const key = readingEntryStartKey(next);
+      result = key ? {
+        key,
+        title: eventMediaByKey(key)?.title ?? formatReadingLabel(next),
+        description: isStoryRead(key) ? 'Already read - open to reread' : 'Next in reading order',
+        kind: 'chapter' as const,
+        sameChapter: false,
+      } : undefined;
+    }
+  }
+  return result;
+});
+
+/** Optional side chapter right after the current one (night stages etc.). */
+const nightStageSuggestion = computed(() => {
+  if (!chapterComplete.value && !atStorylineEnd.value) {
+    return undefined;
+  }
+  const currentEntryNow = currentEntry.value;
+  if (currentEntryNow && (isDualRandomnessChapterName(currentEntryNow.chapter.name)
+    || isIsomerChapterName(currentEntryNow.chapter.name)
+    || isLoveBakeryChapterName(currentEntryNow.chapter.name))
+    && !atEventEnd.value) {
+    return undefined;
+  }
+  const index = currentReadingIndex.value;
+  const nextInReading = index >= 0 ? navigation.readingOrder[index + 1] : undefined;
+  if (nextInReading && readingEntryIsOptional(nextInReading) && !nextInReading.bonus) {
+    const key = readingEntryStartKey(nextInReading);
+    if (!key) {
+      return undefined;
+    }
+    const isNight = readingEntryIsNightStage(nextInReading);
+    const isAudioFiles = readingEntryIsAudioFiles(nextInReading);
+    let description = 'Optional side story - can be skipped';
+    if (isNight) {
+      description = 'Optional night stage - can be skipped';
+    } else if (isAudioFiles) {
+      description = 'Optional audio files - can be skipped';
+    }
+    return {
+      key,
+      title: eventMediaByKey(key)?.title ?? formatReadingLabel(nextInReading),
+      description,
+      kind: 'chapter' as const,
+      sameChapter: false,
+      nightStage: isNight,
+      audioFiles: isAudioFiles,
+    };
+  }
+  const current = currentEntry.value;
+  if (!current || /night stage$/i.test(current.chapter.name)) {
+    return undefined;
+  }
+  const number = /^EP\.\s*(\d+(?:\.\d+)?)\s/i.exec(current.chapter.name)?.[1];
+  if (!number) {
+    return undefined;
+  }
+  const nightChapter = (navigation.chapters.main ?? []).find((chapter) => (
+    chapter.name === `EP. ${number} Night Stage`
+  ));
+  if (!nightChapter) {
+    return undefined;
+  }
+  // Curated night chapters are offered only through their reading-order
+  // position (mandatory Night 4 or the optional/bonus entries). The fallback
+  // below is just for unlisted night chapters still in the library.
+  if (navigation.readingEntryForChapter(nightChapter)) {
+    return undefined;
+  }
+  const first = navigation.flowOrderForChapter(nightChapter)[0]
+    ?? navigation.entriesForChapter(nightChapter)[0];
+  if (!first) {
+    return undefined;
+  }
+  const nightKicker = chapterCardKicker(nightChapter, 'main');
+  const nightName = chapterCardTitle(nightChapter, 'main');
+  const nightTitle = `${nightKicker} · ${nightName}`;
+  return {
+    key: first.key,
+    title: eventMediaByKey(first.key)?.title ?? nightTitle,
+    description: 'Optional night stage - can be skipped',
     kind: 'chapter' as const,
     sameChapter: false,
-  } : undefined;
+    nightStage: true,
+  };
 });
 const nextUnreadSuggestion = computed(() => {
   if (!chapterComplete.value) {
+    return undefined;
+  }
+  const current = currentEntry.value;
+  if (current && (isDualRandomnessChapterName(current.chapter.name)
+    || isIsomerChapterName(current.chapter.name)
+    || isLoveBakeryChapterName(current.chapter.name)) && !atEventEnd.value) {
     return undefined;
   }
   const index = currentReadingIndex.value;
@@ -826,16 +1500,19 @@ const nextUnreadSuggestion = computed(() => {
   }
   for (let i = index + 1; i < navigation.readingOrder.length; i += 1) {
     const entry = navigation.readingOrder[i];
-    const unread = entry.keys.find((key) => !isStoryRead(key));
-    if (unread) {
-      const key = readingEntryStartKey(entry) ?? unread;
-      return {
-        key,
-        title: eventMediaByKey(key)?.title ?? formatReadingLabel(entry),
-        description: 'Next unread chapter in reading order',
-        kind: 'chapter' as const,
-        sameChapter: false,
-      };
+    // Night stages are optional side content - never offered as "next unread".
+    if (!readingEntryIsOptional(entry)) {
+      const unread = entry.keys.find((key) => !isStoryRead(key));
+      if (unread) {
+        const key = readingEntryStartKey(entry) ?? unread;
+        return {
+          key,
+          title: eventMediaByKey(key)?.title ?? formatReadingLabel(entry),
+          description: 'Next unread chapter in reading order',
+          kind: 'chapter' as const,
+          sameChapter: false,
+        };
+      }
     }
   }
   return undefined;
@@ -859,13 +1536,48 @@ const branchChoices = computed(() => {
   if (!choices || choices.options.length < 2) {
     return [];
   }
-  const options = choices.options.map((option) => {
-    const unread = navigation.storyPartEntries(option.key)
+  const isLoveHub = isLoveBakeryChapterName(current.chapter.name)
+    && current.key === LOVE_BAKERY_WHITE_CELEBRATION_KEY;
+  const loveLanes = isLoveHub ? loveBakerySelectorLanes(isStoryRead) : [];
+  const branchOptions = [...choices.options];
+  if (isLoveHub && loveLanes.some((lane) => lane.secret)) {
+    branchOptions.push({
+      key: LOVE_BAKERY_PERSICA_KEY,
+      label: 'Persica',
+      length: 1,
+      title: 'Persica',
+      deadEnd: false,
+      reconverges: false,
+      canonical: false,
+    });
+  }
+  const options = branchOptions.map((option) => {
+    const isomerPovLane = isIsomerChapterName(current.chapter.name)
+      && current.key === ISOMER_PROLOGUE_KEY
+      ? ISOMER_PARTS[0].lanes.find((lane) => lane.nodes[0] === option.key)
+      : undefined;
+    const lovePovLane = isLoveHub
+      ? loveLanes.find((lane) => lane.nodes[0] === option.key)
+      : undefined;
+    let povChoice: { key: string; title: string } | undefined;
+    if (lovePovLane) {
+      povChoice = loveBakeryPovChoice(lovePovLane, isStoryRead);
+    } else if (isomerPovLane) {
+      povChoice = isomerPovChoice(isomerPovLane, isStoryRead);
+    }
+    const targetKey = povChoice?.key ?? option.key;
+    const unread = navigation.storyPartEntries(targetKey)
       .some((part) => !isStoryRead(part.key));
+    const namedPov = (current.chapter.name === LONGITUDINAL_STRAIN_CHAPTER
+      || isIsomerChapterName(current.chapter.name)
+      || isLoveBakeryChapterName(current.chapter.name))
+      && !option.label.startsWith('Branch ');
     return {
-      key: option.key,
-      title: formatSectionLabel(option.key, false),
-      description: option.label,
+      key: targetKey,
+      title: namedPov
+        ? (povChoice?.title ?? `Read ${option.label}'s POV`)
+        : formatSectionLabel(option.key, false),
+      description: namedPov ? undefined : option.label,
       accent: 'branch' as 'primary' | 'branch',
       unread,
       length: option.length,
@@ -873,9 +1585,13 @@ const branchChoices = computed(() => {
       deadEnd: option.deadEnd,
     };
   });
-  // Unread branches first, dead ends favored ahead of live routes, then the
-  // map's top-to-bottom order (not route length).
-  const orderedOptions = prioritizeBranchOptions(options);
+  // Named POV splits keep the stage selector's top-to-bottom lane order even
+  // when some lanes are already read. Generic branches still put unread and
+  // dead-end choices first.
+  const namedPovSplit = isLoveHub
+    || isIsomerChapterName(current.chapter.name)
+    || current.chapter.name === LONGITUDINAL_STRAIN_CHAPTER;
+  const orderedOptions = namedPovSplit ? options : prioritizeBranchOptions(options);
   const primaryIndex = orderedOptions.some((option) => option.unread)
     ? orderedOptions.findIndex((option) => option.unread)
     : orderedOptions.findIndex((option) => option.canonical);
@@ -912,6 +1628,20 @@ const nextStoryline = computed(() => {
 });
 
 function handleNavigate(key: string) {
+  const hubPart = parseDualRandomnessHubKey(key);
+  if (hubPart) {
+    openDualPartMenu(hubPart.id);
+    return;
+  }
+  const isomerHubPart = parseIsomerHubKey(key);
+  if (isomerHubPart) {
+    openIsomerPartMenu(isomerHubPart.id);
+    return;
+  }
+  if (parseCreditsTimelineKey(key)) {
+    playCreditsFromStageMap(key);
+    return;
+  }
   const current = currentEntry.value;
   const targetEntry = navigation.getEntry(navigation.storyStartKey(key));
   let preservesRoute = false;
@@ -927,11 +1657,42 @@ function handleNavigate(key: string) {
   // Route decisions resolve to a branch target; keep that context while the
   // reader advances along the chosen route. Explicit menu/home navigation
   // calls openStory without this flag and starts a fresh context.
+  mediaAutoContinue.value = true;
   openStory(key, preservesRoute);
 }
 const endTitleOverride = computed(() => {
   if (branchChoices.value.length > 0) {
     return 'Branch point';
+  }
+  const current = currentEntry.value;
+  if (current && isDualRandomnessChapterName(current.chapter.name)) {
+    const completion = dualRandomnessLaneCompletion(current.key, isStoryRead);
+    if (completion) {
+      if (completion.part.id === dualRandomnessEndingPart().id) {
+        return completion.partComplete
+          ? 'Ending complete'
+          : `${completion.lane.label} ending POV complete`;
+      }
+      return completion.partComplete
+        ? `${completion.part.label} complete`
+        : `${completion.lane.label} POV complete`;
+    }
+  }
+  if (current && isIsomerChapterName(current.chapter.name)) {
+    const completion = isomerLaneCompletion(current.key, isStoryRead);
+    if (completion) {
+      return completion.partComplete
+        ? `${completion.part.label} complete`
+        : `${completion.lane.label} POV complete`;
+    }
+  }
+  if (current && isLoveBakeryChapterName(current.chapter.name)) {
+    const completion = loveBakeryLaneCompletion(current.key, isStoryRead);
+    if (completion) {
+      return completion.allComplete
+        ? 'Love Bakery complete'
+        : `${completion.lane.label} POV complete`;
+    }
   }
   if (nextSuggestion.value?.alternativeBranch) {
     return 'More branches to read';
@@ -951,7 +1712,12 @@ const endTitleOverride = computed(() => {
 const storyTitle = computed(() => currentEntry.value?.title ?? value.value);
 
 const isFinalPart = computed(() => {
-  const last = navigation.readingOrder[navigation.readingOrder.length - 1];
+  // Pre-GFL2 bonus content lives after the sequel notice; the main story's
+  // final chapter still closes with the "story continues in GFL2" prompt.
+  const mainEntries = navigation.readingOrder.filter(
+    (entry) => entry.saga !== READING_ORDER_BONUS_SAGA,
+  );
+  const last = mainEntries[mainEntries.length - 1];
   return last !== undefined && value.value !== ''
     && last.keys[last.keys.length - 1] === value.value;
 });
@@ -995,6 +1761,46 @@ function markEarlierTimelineRead(targetKey: string) {
 }
 
 function timelineSelect(key: string) {
+  const hubPart = parseDualRandomnessHubKey(key);
+  if (hubPart) {
+    openDualPartMenu(hubPart.id);
+    return;
+  }
+  const isomerHubPart = parseIsomerHubKey(key);
+  if (isomerHubPart) {
+    openIsomerPartMenu(isomerHubPart.id);
+    return;
+  }
+  const creditsTarget = parseCreditsTimelineKey(key);
+  if (creditsTarget) {
+    const creditEntry = navigation.getEntry(creditsTarget.storyKey);
+    if (creditEntry && isDualRandomnessChapterName(creditEntry.chapter.name)
+      && !dualRandomnessCreditsReady(isStoryRead)) {
+      openDualPartMenu(
+        dualRandomnessEndingPart().id,
+        'Read both Ending POVs before watching the credits.',
+      );
+      return;
+    }
+    // Like an ED node: play the roll from the timeline and, when it ends or
+    // is skipped, continue to the next story node in this chapter timeline.
+    // timelineSelect only runs after setup has initialised chapterTimeline.
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    const items = chapterTimeline.value;
+    const index = items.findIndex((item) => item.key === key);
+    let nextKey: string | undefined;
+    if (index >= 0) {
+      for (let i = index + 1; i < items.length; i += 1) {
+        const item = items[i];
+        if (item.status !== 'media' && navigation.getEntry(item.key)) {
+          nextKey = item.key;
+          break;
+        }
+      }
+    }
+    teller.value?.playCredits(creditsTarget.cue.missionId, nextKey);
+    return;
+  }
   const current = value.value;
   const entry = navigation.getEntry(current);
   // Timeline entries are already exact part keys (including each individual
@@ -1006,6 +1812,10 @@ function timelineSelect(key: string) {
     return;
   }
   markEarlierTimelineRead(targetKey);
+  if (eventMediaByKey(targetKey)) {
+    // Timeline PV/ED buttons are replays, not a chapter-start handoff.
+    mediaAutoContinue.value = eventMediaByKey(targetKey)?.kind !== 'pv';
+  }
   openStory(targetKey);
 }
 
@@ -1015,9 +1825,24 @@ const chapterTimeline = computed(() => {
     return [];
   }
   const route = activeRoute.value;
-  let items;
+  const dual = isDualRandomnessChapterName(entry.chapter.name);
+  const creditsParts = (partKeys: readonly string[]) => partKeys.flatMap((storyKey) => (
+    getStoryCreditsCues(storyKey).map((cue, index) => ({
+      key: creditsTimelineKey(storyKey, index),
+      title: 'Credits',
+      status: 'media' as const,
+      kind: 'credits' as const,
+    }))
+  ));
+  let items: {
+    key: string;
+    title: string;
+    status: 'unread' | 'reading' | 'read' | 'media';
+    current?: boolean;
+    kind?: 'pv' | 'song' | 'credits' | 'hub';
+  }[];
   if (route && route.steps.length > 0) {
-    items = route.steps.map((step, index) => {
+    items = route.steps.flatMap((step, index) => {
       const records = step.partKeys.map((key) => progress.stories[key]);
       let status: 'unread' | 'reading' | 'read' = 'unread';
       if (step.partKeys.length > 0
@@ -1026,15 +1851,17 @@ const chapterTimeline = computed(() => {
       } else if (records.some(Boolean)) {
         status = 'reading';
       }
-      return {
+      const item = {
         key: step.partKeys[0],
         title: step.title,
         status,
         current: index === route.currentStepIndex,
       };
+      // Dual Randomness keeps its shared credits out of individual POV lanes.
+      return dual ? [item] : [item, ...creditsParts(step.partKeys)];
     });
   } else {
-    items = navigation.flowOrderForChapter(entry.chapter).map((part) => {
+    items = navigation.flowOrderForChapter(entry.chapter).flatMap((part) => {
       const record = progress.stories[part.key];
       let status: 'unread' | 'reading' | 'read' = 'unread';
       if (record?.status === 'read') {
@@ -1042,12 +1869,15 @@ const chapterTimeline = computed(() => {
       } else if (record) {
         status = 'reading';
       }
-      return {
-        key: part.key,
-        title: part.title,
-        status,
-        current: part.key === entry.key,
-      };
+      return [
+        {
+          key: part.key,
+          title: part.title,
+          status,
+          current: part.key === entry.key,
+        },
+        ...creditsParts([part.key]),
+      ];
     });
   }
   const media = eventMediaForChapter(entry.chapter.name);
@@ -1057,10 +1887,179 @@ const chapterTimeline = computed(() => {
     status: 'media' as const,
     kind: link.kind,
   });
+  if (dual) {
+    const location = dualRandomnessLocation(entry.key);
+    if (!location && entry.key !== DUAL_RANDOMNESS_POSTCREDITS_KEY) return [];
+    // The timeline follows the POV the reader is currently in: Part selector
+    // nodes plus that POV's lane stories, in the same order as the stage map.
+    const currentPov = location?.lane.id ?? 'angelia';
+    const otherLaneStarted = location?.part.lanes.some((lane) => (
+      lane.id !== location.lane.id
+      && lane.nodes.some((key) => progress.stories[key] !== undefined)
+    )) ?? false;
+    // PV connects only into Part I's selector; hide it once the first branch
+    // has been chosen and another POV is being read, or after Part I.
+    const includePv = location?.part.index === 0 && !otherLaneStarted;
+    const timelineItems: {
+      key: string;
+      title: string;
+      status: 'unread' | 'reading' | 'read' | 'media';
+      current?: boolean;
+      kind?: 'pv' | 'song' | 'credits' | 'hub';
+    }[] = [];
+    DUAL_RANDOMNESS_PARTS.forEach((part) => {
+      const hasSelector = part.lanes.length > 1 || part.id === dualRandomnessEndingPart().id;
+      if (hasSelector) {
+        timelineItems.push({
+          key: dualRandomnessHubKey(part.id),
+          title: dualRandomnessSelectorLabel(part),
+          status: 'media',
+          kind: 'hub',
+        });
+      }
+      const lane = part.lanes.find((item) => item.id === currentPov) ?? part.lanes[0];
+      if (!lane) return;
+      lane.nodes.forEach((nodeKey) => {
+        const story = navigation.getEntry(nodeKey);
+        const record = progress.stories[nodeKey];
+        let status: 'unread' | 'reading' | 'read' = 'unread';
+        if (record?.status === 'read') status = 'read';
+        else if (record) status = 'reading';
+        timelineItems.push({
+          key: nodeKey,
+          title: story ? storyNodeTitle(story.chapter.name, story.story) : nodeKey,
+          status,
+          current: nodeKey === entry.key,
+        });
+      });
+    });
+    // Shared credits and Event ED connect only after both Ending POVs are read.
+    if (dualRandomnessCreditsReady(isStoryRead)) {
+      timelineItems.push({
+        key: dualRandomnessCreditsKey(),
+        title: 'Credits',
+        status: 'media',
+        kind: 'credits',
+      });
+      const postCredits = navigation.getEntry(DUAL_RANDOMNESS_POSTCREDITS_KEY);
+      if (postCredits) {
+        const record = progress.stories[postCredits.key];
+        let status: 'unread' | 'reading' | 'read' = 'unread';
+        if (record?.status === 'read') status = 'read';
+        else if (record) status = 'reading';
+        timelineItems.push({
+          key: postCredits.key,
+          title: storyNodeTitle(postCredits.chapter.name, postCredits.story),
+          status,
+          current: postCredits.key === entry.key,
+        });
+      }
+      timelineItems.push(...media.end.map(mediaPart));
+    }
+    return [
+      ...(includePv ? media.start.map(mediaPart) : []),
+      ...timelineItems,
+    ];
+  }
+  if (isIsomerChapterName(entry.chapter.name)) {
+    const location = isomerLocation(entry.key);
+    const activePov = location?.lane.id ?? ISOMER_PARTS[0].lanes[0].id;
+    const timelineItems: {
+      key: string;
+      title: string;
+      status: 'unread' | 'reading' | 'read' | 'media';
+      current?: boolean;
+      kind?: 'pv' | 'song' | 'credits' | 'hub';
+    }[] = [];
+    const prologue = navigation.getEntry(ISOMER_PROLOGUE_KEY);
+    if (prologue) {
+      const record = progress.stories[prologue.key];
+      let status: 'unread' | 'reading' | 'read' = 'unread';
+      if (record?.status === 'read') status = 'read';
+      else if (record) status = 'reading';
+      timelineItems.push({
+        key: prologue.key,
+        title: storyNodeTitle(prologue.chapter.name, prologue.story),
+        status,
+        current: prologue.key === entry.key,
+      });
+    }
+    ISOMER_PARTS.forEach((part) => {
+      // Follow the POV currently being read. A route only appears in Parts
+      // where that team has a POV; the single Part IV lane is the common
+      // finale and stays visible for every earlier route.
+      const lane = part.lanes.length === 1
+        ? part.lanes[0]
+        : part.lanes.find((item) => item.id === activePov);
+      lane?.nodes.forEach((nodeKey) => {
+        const story = navigation.getEntry(nodeKey);
+        const record = progress.stories[nodeKey];
+        let status: 'unread' | 'reading' | 'read' = 'unread';
+        if (record?.status === 'read') status = 'read';
+        else if (record) status = 'reading';
+        timelineItems.push({
+          key: nodeKey,
+          title: story ? storyNodeTitle(story.chapter.name, story.story) : nodeKey,
+          status,
+          current: nodeKey === entry.key,
+        });
+        timelineItems.push(...creditsParts([nodeKey]));
+      });
+    });
+    return [
+      ...media.start.map(mediaPart),
+      ...timelineItems,
+    ];
+  }
+  if (isLoveBakeryChapterName(entry.chapter.name)) {
+    const timelineItems: {
+      key: string;
+      title: string;
+      status: 'unread' | 'reading' | 'read';
+      current?: boolean;
+    }[] = [];
+    const pushNode = (nodeKey: string) => {
+      const story = navigation.getEntry(nodeKey);
+      const record = progress.stories[nodeKey];
+      let status: 'unread' | 'reading' | 'read' = 'unread';
+      if (record?.status === 'read') status = 'read';
+      else if (record) status = 'reading';
+      timelineItems.push({
+        key: nodeKey,
+        title: story ? storyNodeTitle(story.chapter.name, story.story) : nodeKey,
+        status,
+        current: nodeKey === entry.key,
+      });
+    };
+    LOVE_BAKERY_LEAD_INS.forEach((item) => pushNode(item.key));
+    const activeLane = loveBakeryLocation(entry.key)?.lane;
+    activeLane?.nodes.forEach(pushNode);
+    return [
+      ...media.start.map(mediaPart),
+      ...timelineItems,
+      ...media.end.map(mediaPart),
+    ];
+  }
+  if (entry.chapter.name === 'EP. 15.9 Quantum Fluctuation') {
+    // The Event ED plays between Perfect World and its post-credits script.
+    const itemsWithEd = [...items];
+    const perfectWorld = itemsWithEd.findIndex((item) => item.key === '-77-a-46.txt');
+    if (perfectWorld >= 0) {
+      itemsWithEd.splice(perfectWorld + 1, 0, ...media.end.map(mediaPart));
+    }
+    return [
+      ...media.start.map(mediaPart),
+      ...itemsWithEd,
+    ];
+  }
   // Huge event chapters have hundreds of tiny parts; a compact timeline is
   // no longer usable there, so only keep their event media links.
   if (items.length > 130) {
-    return [...media.start.map(mediaPart), ...media.end.map(mediaPart)];
+    return [
+      ...media.start.map(mediaPart),
+      ...creditsParts(navigation.chapterKeys(entry.chapter)),
+      ...media.end.map(mediaPart),
+    ];
   }
   return [
     ...media.start.map(mediaPart),
@@ -1075,6 +2074,15 @@ const chapterEndMedia = computed<EventMediaLink[]>(() => {
   if (!entry || !atEventEnd.value) {
     return [];
   }
+  if (entry.chapter.name === 'EP. 15.9 Quantum Fluctuation') {
+    // Its Event ED was already offered/played inside Perfect World. Reaching
+    // the ending of Re; instead offers the bonus finale the same way other
+    // completed events offer their ending media here.
+    return finaleMediaLinks().map((link) => ({
+      ...link,
+      title: `Bonus: ${link.title}`,
+    }));
+  }
   return eventMediaForChapter(entry.chapter.name).end;
 });
 
@@ -1084,7 +2092,11 @@ function updateFromLocation() {
     if (value.value === route.key && !showHome.value) {
       return;
     }
-    resumePromptAllowed.value = false;
+    resumePromptAllowed.value = true;
+    autoResumeNext.value = false;
+    resumeAtChoice.value = false;
+    resumeAtBranchEnd.value = false;
+    trackReadingProgress.value = true;
     showHome.value = false;
     if (value.value === route.key) {
       if (!eventMediaByKey(route.key)) {
@@ -1098,6 +2110,7 @@ function updateFromLocation() {
     showHome.value = true;
     showMenu.value = false;
     homeTab.value = 'reading';
+    clearCompiledStory();
     syncUrl(null, true);
   }
 }
@@ -1119,8 +2132,6 @@ onMounted(() => {
   });
 });
 
-const showText = ref(false);
-
 function goHome() {
   const entry = currentEntry.value;
   if (entry) {
@@ -1139,6 +2150,7 @@ function goHome() {
   showMenu.value = false;
   showHome.value = true;
   homeTab.value = 'reading';
+  clearCompiledStory();
   syncUrl(null);
 }
 
@@ -1175,8 +2187,13 @@ async function importBackup(event: Event) {
           <div class="drawer-setting drawer-appearance-heading">Reading</div>
           <div class="drawer-setting">
             <span>Text size</span>
-            <input type="range" min="30" max="180" step="5" v-model.number="settings.textSize" />
+            <input type="range" min="60" max="180" step="5" v-model.number="settings.textSize" />
             <span class="drawer-setting-value">{{ settings.textSize }}%</span>
+          </div>
+          <div class="drawer-setting drawer-ui-size-setting">
+            <span>UI size</span>
+            <input type="range" min="50" max="150" step="5" v-model.number="settings.uiSize" />
+            <span class="drawer-setting-value">{{ settings.uiSize }}%</span>
           </div>
           <div class="drawer-setting">
             <span>Line spacing</span>
@@ -1204,6 +2221,20 @@ async function importBackup(event: Event) {
             <input type="range" min="0.2" max="4" step="0.1" v-model.number="settings.autoDelay" />
             <span class="drawer-setting-value">{{ settings.autoDelay.toFixed(1) }}s</span>
           </div>
+          <label class="drawer-setting drawer-toggle-setting">
+            <input type="checkbox" v-model="settings.holdToSkim" />
+            <span>Hold Space/Enter to skim</span>
+          </label>
+          <label class="drawer-setting drawer-toggle-setting">
+            <input type="checkbox" v-model="settings.enableGamepad" />
+            <span>Enable gamepad</span>
+          </label>
+          <p v-if="settings.enableGamepad && gamepadStatus.connected"
+            class="drawer-message drawer-gamepad-status"
+            aria-live="polite">
+            Connected: {{ gamepadStatus.name }}
+            <template v-if="gamepadStatus.compatibilityLayout"> (compatibility layout)</template>
+          </p>
           <div class="drawer-setting drawer-appearance-heading">Audio</div>
           <div class="drawer-setting">
             <span>Volume</span>
@@ -1226,54 +2257,22 @@ async function importBackup(event: Event) {
             <span class="drawer-setting-value">{{ settings.cgVisible }}%</span>
           </div>
           <div class="drawer-setting drawer-appearance-heading">Motion &amp; effects</div>
-          <div class="drawer-setting" :class="{ 'drawer-setting-disabled': !motionState.enabled }">
-            <span>Animation speed</span>
-            <input type="range" min="25" max="300" step="25"
-              v-model.number="settings.animationSpeed" :disabled="!motionState.enabled" />
-            <span class="drawer-setting-value">
-              {{ motionState.enabled ? `${motionState.animationSpeed}%` : 'Off' }}
-            </span>
-          </div>
           <label class="drawer-setting drawer-toggle-setting drawer-master-motion">
             <input type="checkbox" v-model="settings.reduceMotion" />
-            <span>Reduce motion (master switch: turn all motion off)</span>
+            <span>Disable animations</span>
           </label>
-          <p v-if="settings.reduceMotion" class="drawer-message drawer-motion-note">
-            All motion is off. The effect toggles below are disabled and remember your
-            choices until this is turned off.
-          </p>
-          <label class="drawer-setting drawer-toggle-setting"
-            :class="{ 'drawer-setting-disabled': !motionState.enabled }">
-            <input type="checkbox" v-model="textboxMotionEnabled"
-              :disabled="!motionState.enabled" />
-            <span>Textbox transitions</span>
-          </label>
-          <label class="drawer-setting drawer-toggle-setting"
-            :class="{ 'drawer-setting-disabled': !motionState.enabled }">
-            <input type="checkbox" v-model="portraitMotionEnabled"
-              :disabled="!motionState.enabled" />
-            <span>Portrait focus &amp; transitions</span>
-          </label>
-          <label class="drawer-setting drawer-toggle-setting"
-            :class="{ 'drawer-setting-disabled': !motionState.enabled }">
-            <input type="checkbox" v-model="ambientMotionEnabled"
-              :disabled="!motionState.enabled" />
-            <span>Ambient particle &amp; overlay effects</span>
+          <label v-for="effect in ANIMATION_EFFECTS" :key="effect.id"
+            class="drawer-setting drawer-toggle-setting drawer-effect-toggle"
+            :class="{ 'drawer-setting-disabled': !motionState.enabled }"
+            :data-effect="effect.id">
+            <input type="checkbox" :checked="effectEnabled(effect.id)"
+              :disabled="!motionState.enabled"
+              @change="onEffectToggleChange(effect.id, $event)" />
+            <span>{{ effect.label }}</span>
           </label>
           <button class="drawer-reset-appearance" @click="resetAppearance">
             Reset reading &amp; display
           </button>
-          <div class="drawer-setting drawer-appearance-heading">Input</div>
-          <label class="drawer-setting drawer-toggle-setting">
-            <input type="checkbox" v-model="settings.enableGamepad" />
-            <span>Enable gamepad</span>
-          </label>
-          <p v-if="settings.enableGamepad && gamepadStatus.connected"
-            class="drawer-message drawer-gamepad-status"
-            aria-live="polite">
-            Connected: {{ gamepadStatus.name }}
-            <template v-if="gamepadStatus.compatibilityLayout"> (compatibility layout)</template>
-          </p>
           <div class="drawer-setting drawer-appearance-heading">Language &amp; data</div>
           <div class="drawer-setting drawer-language">
             <span>Language</span>
@@ -1292,19 +2291,19 @@ async function importBackup(event: Event) {
           </div>
           <p v-if="backupMessage" class="drawer-message">{{ backupMessage }}</p>
           <story-list :value="value"
-            :section="homeTab" @update:value="openStoryFromMenu"
-            @open-map="(ep) => openMapForEp(ep, '')" />
-          <button class="script-button" @click="showText = true">View script</button>
+            :section="homeTab" @update:value="openStoryFromMenu" />
         </n-drawer-content>
       </n-drawer>
       <reading-order-view v-if="showHome"
         v-model:active-tab="homeTab"
-        @select="openStoryFromMenu" @resume="resumeStoryFromHome"
+        @select="openStoryFromMenu" @open-media="openMediaFromMenu"
+        @resume="resumeStoryFromHome"
         @open-menu="showMenu = true" @open-map="openMapForEp">
       </reading-order-view>
       <event-media-view v-else-if="currentMedia"
         :media="currentMedia"
         :next="currentMediaNavigation.next"
+        :auto-continue="mediaAutoContinue"
         @home="goHome"
         @navigate="handleNavigate" />
       <story-teller v-else ref="teller"
@@ -1316,6 +2315,7 @@ async function importBackup(event: Event) {
         :next-suggestion="nextSuggestion"
         :next-chapter="nextChapterSuggestion"
         :next-unread-chapter="nextUnreadSuggestion"
+        :next-night-stage="nightStageSuggestion"
         :branch-choices="branchChoices"
         :back-to-choice="backToChoice"
         :next-storyline="nextStoryline"
@@ -1324,6 +2324,7 @@ async function importBackup(event: Event) {
         :timeline="chapterTimeline"
         :event-end-media="chapterEndMedia"
         :allow-resume="resumePromptAllowed"
+        :track-progress="trackReadingProgress"
         :story-language="loadedLanguage"
         :show-next-game="isFinalPart"
         :can-open-map="canOpenMap"
@@ -1343,12 +2344,6 @@ async function importBackup(event: Event) {
       >
       </story-teller>
       <n-modal
-        v-model:show="showText" preset="card" size="huge"
-        style="max-width: 90vw; max-height: 90vh; overflow-y: auto"
-      >
-        <div class="plain-text" v-html="html"></div>
-      </n-modal>
-      <n-modal
         v-model:show="showStageMap" preset="card" size="huge"
         class="story-map-modal"
       >
@@ -1358,14 +2353,59 @@ async function importBackup(event: Event) {
         <story-chart v-if="showStageMap" :ep-name="stageMapEp"
           :focus-key="stageMapFocus" @update:value="selectStageFromMap" />
       </n-modal>
+      <div v-if="showDualPartMenu && dualPartMenuPart"
+        class="viewer-overlay dual-part-menu" @click.stop @mousedown.stop>
+        <div class="overlay-card end-card">
+          <h3>{{ dualPartMenuPart.label }}</h3>
+          <p v-if="dualPartMenuNotice" class="end-action-desc">
+            {{ dualPartMenuNotice }}
+          </p>
+          <div class="end-action end-action-branch">
+            <p class="end-action-label">Choose a branch</p>
+            <div class="branch-options">
+              <button v-for="branch in dualPartMenuChoices" :key="branch.key"
+                type="button"
+                :class="['btn-branch', branch.accent === 'primary' ? 'is-main' : 'is-alternate']"
+                @click="chooseDualPartBranch(branch.key)">
+                <span class="btn-title">{{ branch.title }}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div v-if="showIsomerPartMenu && isomerPartMenuPart"
+        class="viewer-overlay dual-part-menu" @click.stop @mousedown.stop>
+        <div class="overlay-card end-card">
+          <h3>{{ isomerSelectorLabel(isomerPartMenuPart) }}</h3>
+          <p v-if="isomerPartMenuNotice" class="end-action-desc">
+            {{ isomerPartMenuNotice }}
+          </p>
+          <div class="end-action end-action-branch">
+            <p class="end-action-label">Choose a POV</p>
+            <div class="branch-options">
+              <button v-for="branch in isomerPartMenuChoices" :key="branch.key"
+                type="button"
+                :class="['btn-branch', branch.accent === 'primary' ? 'is-main' : 'is-alternate']"
+                @click="chooseIsomerPartBranch(branch.key)">
+                <span class="btn-title">{{ branch.title }}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </n-modal-provider>
   </n-config-provider>
 </template>
 
 <style>
-#app,
-.story-background {
+#app {
   height: 100vh;
+}
+
+/* The reader and its styles load lazily, after this component's styles.
+ * Give their wrapper the explicit height that StoryScene's 100% root fills. */
+#app > .n-config-provider {
+  height: 100%;
 }
 
 .n-drawer {
@@ -1394,25 +2434,6 @@ async function importBackup(event: Event) {
 }
 
 .n-drawer a {
-  color: #63e2b7;
-}
-
-.plain-text {
-  max-width: 90vw;
-}
-
-.script-button {
-  margin-top: 0.5em;
-  background: none;
-  border: 1px solid #ffffff33;
-  color: #ddd;
-  padding: 0.3em 0.6em;
-  font-size: 0.85em;
-  cursor: pointer;
-}
-
-.script-button:hover {
-  border-color: #63e2b7;
   color: #63e2b7;
 }
 
@@ -1458,9 +2479,6 @@ async function importBackup(event: Event) {
 .drawer-master-motion {
   color: #f0f0f2;
   font-weight: 600;
-}
-.drawer-motion-note {
-  margin-top: -0.3em;
 }
 .drawer-setting-disabled {
   opacity: 0.45;
@@ -1557,65 +2575,6 @@ async function importBackup(event: Event) {
   color: #111;
 }
 
-.plain-text .directive.audio::before {
-  content: "BGM：";
-}
-.plain-text .directive.background::before {
-  content: "Background: ";
-}
-.plain-text .directive.se::before {
-  content: "SFX: ";
-}
-.plain-text .directive.audio::before,
-.plain-text .directive.background::before,
-.plain-text .directive.se::before {
-  font-style: italic;
-}
-
-.plain-text .directive.classes,
-.plain-text .directive.color,
-.plain-text .directive.remote,
-.plain-text .directive.sprites,
-.plain-text pre code.language-lua {
-  display: none;
-}
-.plain-text > p {
-  margin-left: 2em;
-}
-.plain-text .directive.narrator:not(:empty) {
-  font-size: 1.1em;
-  font-weight: bold;
-  margin-left: -2em;
-  border-left: 2px solid orange;
-  padding-left: 0.5em;
-}
-
-.plain-text > ul::before {
-  content: "Settings：";
-  font-weight: bold;
-  font-style: italic;
-  margin-left: -2em;
-}
-
-.plain-text p > code {
-  font-size: 0.8em;
-}
-.plain-text p > code:last-child::before {
-  content: "Jump to branch：";
-  font-weight: bold;
-  font-style: italic;
-}
-.plain-text p > code:first-child:not(:last-child)::before {
-  content: "Branches：";
-  font-weight: bold;
-  font-style: italic;
-  margin-left: -2em;
-}
-.plain-text p > code:first-child::after {
-  display: block;
-  content: "";
-}
-
 .story-map-modal.n-card {
   background: #0b0b0d;
   border: 1px solid #ffffff14;
@@ -1638,8 +2597,12 @@ async function importBackup(event: Event) {
   .story-map-modal .n-card-header {
     padding: 10px 12px;
   }
-  .story-map-modal .n-card__content {
+.story-map-modal .n-card__content {
     padding: 8px;
   }
+}
+.dual-part-menu {
+  position: fixed;
+  z-index: 20;
 }
 </style>

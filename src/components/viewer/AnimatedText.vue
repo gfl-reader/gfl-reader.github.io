@@ -4,6 +4,8 @@ import { nextTick, ref, watch } from 'vue';
 const props = defineProps<{
   html: string,
   durationMs?: number,
+  /** False renders the complete line immediately (no pop-char timers). */
+  enabled?: boolean,
   animating?: boolean,
 }>();
 const emit = defineEmits<{
@@ -45,6 +47,21 @@ function startAnimation() {
     return;
   }
   instantHtml = undefined;
+  const instant = props.enabled === false || !((props.durationMs ?? 42) > 0);
+  if (instant) {
+    // Typewriter disabled or zero/negative interval: render the full HTML in
+    // one commit, with no timers/rAF and no animating state.
+    generation += 1;
+    active = false;
+    currentTexts = [];
+    const instantDiv = textBox.value;
+    if (instantDiv) {
+      instantDiv.style.display = '';
+      instantDiv.innerHTML = props.html;
+    }
+    emit('update:animating', false);
+    return;
+  }
   active = true;
   generation += 1;
   const myGeneration = generation;
@@ -132,6 +149,15 @@ defineExpose({ showInstant, skip });
 
 startAnimation();
 watch(() => props.html, startAnimation);
+watch(
+  () => props.enabled === false || !((props.durationMs ?? 42) > 0),
+  (instant) => {
+    // Turning the typewriter off (or making the interval non-positive) while a
+    // line is still typing must complete that line immediately.
+    if (!instant) return;
+    startAnimation();
+  },
+);
 watch(() => props.animating, (animating) => {
   if (animating) {
     return;

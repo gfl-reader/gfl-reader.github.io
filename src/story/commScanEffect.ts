@@ -4,9 +4,18 @@
  * `PicControlEffect` (template prefab GO 15638, resources.assets) switches the
  * portrait Image material to the shipped shader `Unlit/UGUITexEffect`
  * (resources.assets external `globalgamemanagers.assets`, Shader path 37).
- * `ShowMessageEffect(time)` is called by AVGPicController.UpdatePic for
- * AVGEffect type 8 (CommunicationBox); `SpCommunicationBox` (type 24) calls
- * `DoVibrate()` instead.
+ * UpdatePic dispatch (RVA 0x1DF5E4F.. / 0x1DF61F7..): when the pic's effect
+ * list contains AVGEffect type 8 (CommunicationBox) it calls
+ * `CommunicationBoxEffect(show=true, isSp=false)` then
+ * `PicControlEffect.ShowMessageEffect(0.5)`; otherwise (only type 24,
+ * SpCommunicationBox) it calls `CommunicationBoxEffect(show=true, isSp=true)`
+ * then `PicControlEffect.DoVibrate()`. The isSp flag only selects the
+ * `SpCommunication`/`Communication` PicEffectFinish name; both types use the
+ * same 273->825 show / 825->270 hide Loop targets. Type 24 starts a separate
+ * PlayVibrate coroutine (deltaTime*10 time accumulator, random 0.5-2 s
+ * windows, per-frame random RGB offset bursts) instead of PlayEffect; it is
+ * not modelled here. Every mirrored EN/CN story still uses only the raw
+ * `通讯框` tag (type 8), so no shipped line reaches the type-24 branch.
  *
  * Serialized template values (raw fields of MB 220641):
  *   LineTex      -> Texture2D 844  `line`  (256x256 horizontal glitch streaks)
@@ -95,8 +104,6 @@ export const COMM_GLITCH_RGB_MIN = 0.004;
 export const COMM_GLITCH_RGB_MAX = 0.0052;
 /** PlayEffect advances its local time by a fixed 0.032 per rendered frame. */
 export const COMM_GLITCH_FRAME_STEP_SECONDS = 0.032;
-/** Reader presentation trim: the recovered 0.4–0.6 s burst is shown 20% shorter. */
-export const COMM_GLITCH_PRESENTATION_SCALE = 0.8;
 /**
  * Native spacing is ~419 units for a 730-unit mask (~0.574 mask heights), so a
  * stripe is always on screen and passes a fixed point every ~1.84 s. Larger

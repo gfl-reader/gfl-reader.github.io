@@ -27,12 +27,53 @@ const CORRECTED_MEDIA: Record<string, string> = {
   '/images/background/storycg5.png': '/covers/storycg5-fixed.png',
 };
 
+/**
+ * Valid mirrored audio that is absent from the community remote media host.
+ * These files are vendored in Git so GitHub Pages serves them locally even
+ * when VITE_REMOTE_MEDIA=1; the deployed resolver must not prefix them with
+ * the remote origin.
+ */
+export const VENDORED_MEDIA_PATHS: ReadonlySet<string> = new Set([
+  '/audio/bgm/Room.m4a',
+  '/audio/se/AVG_20Winter_Error.m4a',
+  '/audio/se/AVG_20Winter_Open_Light.m4a',
+  '/audio/se/AVG_Division_Camera.m4a',
+  '/audio/se/AVG_Division_Flare_Gun.m4a',
+  '/audio/se/AVG_The_Division_Grenade_Explosion.m4a',
+  '/audio/se/Gunfire.m4a',
+  '/audio/se/UI_Omnivision_Eye_00.m4a',
+  '/audio/se/UI_Omnivision_Eye_01.m4a',
+  '/audio/se/UI_Omnivision_Eye_02.m4a',
+  '/audio/se/UI_Omnivision_Eye_03.m4a',
+]);
+
+/**
+ * Reject malformed compiled asset paths whose basename has no stem, such as
+ * `/images/background/.png`. These come from stray closing tags in raw scripts
+ * (e.g. a lone `</BIN>` in `-20-3-2end.txt` raw line 15) that the native
+ * decoder ignores; dev/static hosts answer the resulting request with an HTML
+ * SPA fallback, so it must never be preloaded or applied as a background.
+ */
+export function isUsableAssetPath(url: string): boolean {
+  const trimmed = url.trim();
+  if (trimmed === '') {
+    return false;
+  }
+  const path = trimmed.split(/[?#]/, 1)[0].replace(/\\/g, '/');
+  const name = path.slice(path.lastIndexOf('/') + 1);
+  if (name === '' || name === '.' || name === '..') {
+    return false;
+  }
+  const stem = name.replace(/\.[^.]*$/, '');
+  return stem !== '' && !/^\.+$/.test(stem);
+}
+
 /** Resolve mirrored `/images` and `/audio` paths to the configured asset host. */
 export function resolveMediaUrl(url: string): string {
   if (CORRECTED_MEDIA[url]) {
     return CORRECTED_MEDIA[url];
   }
-  if (!USE_REMOTE_MEDIA) {
+  if (!USE_REMOTE_MEDIA || VENDORED_MEDIA_PATHS.has(url)) {
     return url;
   }
   if (url.startsWith('/images/') || url.startsWith('/audio/')) {

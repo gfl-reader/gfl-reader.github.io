@@ -3,6 +3,7 @@ import { BrocatelCompiler } from '@brocatel/mdc';
 import { type Character, type CharacterSprite } from '../types/character';
 import { type GfStory, type SceneLine, type TextLine } from '../types/lines';
 import { db } from '../db/media';
+import { collectNodeAssetManifest } from './nodeAssets';
 
 export type CompactSprite = Omit<CharacterSprite, 'id'> & { id?: unknown };
 export type CompactCharacter = Omit<Omit<Omit<Character, 'sprites'>, 'imported'> & { sprites: CompactSprite[] }, 'id'>;
@@ -122,6 +123,9 @@ export function importMarkdownString(markdown: string) {
 const compiler = new BrocatelCompiler({});
 
 export async function compileMarkdown(markdown: string) {
+  const nodeAssets = collectNodeAssetManifest(markdown);
   const file = await compiler.compileAll('main', async () => markdown);
-  return file.toString();
+  // Embed the node's complete asset manifest in the compiled chunk. It is
+  // evaluated before the first line and consumed by StoryInterpreter.reload().
+  return `extern.defineNodeAssets(${JSON.stringify(JSON.stringify(nodeAssets))})\n${file.toString()}`;
 }

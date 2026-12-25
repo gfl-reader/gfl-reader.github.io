@@ -311,17 +311,17 @@ describe('recovered Shake delays in the compiled EN corpus', () => {
     assert.deepEqual(data.issues, []);
     assert.equal(data.counts.rawPrefixOpeningTags, 1379);
     assert.equal(data.counts.rawPositiveOpeningTags, 521);
-    assert.equal(data.counts.rawBareOrZeroOpeningTags, 857);
+    assert.equal(data.counts.rawBareOrZeroOpeningTags, 859);
     assert.equal(data.counts.rawInvalidOpeningTags, 1);
     assert.equal(data.counts.rawPositiveStories, 226);
-    assert.equal(data.counts.compiledTokens, 1798);
-    assert.equal(data.counts.compiledLines, 1794);
-    assert.equal(data.counts.compiledFiles, 636);
+    assert.equal(data.counts.compiledTokens, 1800);
+    assert.equal(data.counts.compiledLines, 1796);
+    assert.equal(data.counts.compiledFiles, 638);
     assert.equal(data.counts.compiledCharacterIds, 328);
     assert.equal(data.counts.delayedTokens, 634);
-    assert.equal(data.counts.immediateTokens, 1164);
+    assert.equal(data.counts.immediateTokens, 1166);
     assert.equal(data.counts.delayedLines, 634);
-    assert.equal(data.counts.delayedStories, 226);
+    assert.equal(data.counts.delayedStories, 227);
     assert.equal(
       data.counts.delayedTokens + data.counts.immediateTokens,
       data.counts.compiledTokens,
@@ -442,9 +442,10 @@ describe('recovered Shake delays in the compiled EN corpus', () => {
     assert.ok(component.includes('parsePortraitShake, portraitShakeTiming, samplePortraitShake'));
     assert.ok(component.includes('const shakeEffect = computed'));
     assert.ok(component.includes('if (!effect || gradientEffect.value) {'));
-    assert.ok(component.includes('animatePortraits: settings.animatePortraits'));
+    assert.ok(component.includes('resolveAnimationControls(settings).effects.portraits'));
+    assert.ok(component.includes('animatePortraits: control.enabled,'));
     assert.ok(component.includes('reduceMotion: settings.reduceMotion'));
-    assert.ok(component.includes('animationSpeed: settings.animationSpeed'));
+    assert.ok(component.includes('animationSpeed: control.enabled ? NATIVE_ANIMATION_SPEED : 0,'));
     assert.ok(component.includes('props.sprite, shakeSignature.value'));
     assert.ok(component.includes('cancelShakeAnimation();'));
     assert.ok(component.includes('frame.style.transform = `translateX('));
@@ -465,9 +466,9 @@ describe('relocated portrait shake delays in the compiled CN corpus', () => {
       enCueDelayedTokens: 634,
       compiledTokens: 1818,
       compiledLines: 1814,
-      compiledStories: 641,
+      compiledStories: 642,
       compiledCharacterIds: 330,
-      mappedStories: 225,
+      mappedStories: 226,
       mappedLines: 632,
       mappedTokens: 632,
       immediateTokens: 1186,

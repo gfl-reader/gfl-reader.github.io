@@ -8,6 +8,7 @@ import {
 import { navigation } from '../src/story/navigation';
 import { chapters as normalizedChapters } from '../src/story/chapterData';
 import rawGeneratedMaps from '../src/data/storyline-maps.json';
+import { PLAYLIST_TREES } from './storyline-playlist-curation';
 
 interface GeneratedMap {
   type: string;
@@ -17,6 +18,7 @@ interface GeneratedMap {
   groups: string[][];
   edges: { source: string; target: string }[];
   nested?: boolean;
+  virtualNodes?: { key: string; label: string }[];
 }
 
 const generatedMaps = rawGeneratedMaps as unknown as { chapters: Record<string, GeneratedMap> };
@@ -29,9 +31,7 @@ const types = Object.keys(rawChapters) as (keyof GfChaptersInfo)[];
 const HAND_AUTHORED = [
   'main::Prologue',
   'main::EP. 0 Chapter 0',
-  'main::EP. 10.5 Singularity',
   'main::EP. 10.75 Continuum Turbulence',
-  'main::EP. 11.5 Isomer',
   'main::EP. 11.75 Shattered Connexion',
   'main::EP. 12.5 Polarized Light',
 ];
@@ -53,7 +53,7 @@ describe('generated Storyline Connections maps', () => {
     const all = types.flatMap((type) => rawChapters[type].map((chapter) => (
       chapterGraphId(type, chapter.name)
     )));
-    assert.equal(all.length, 285);
+    assert.equal(all.length, 297);
     all.forEach((id) => {
       assert.ok(Object.prototype.hasOwnProperty.call(CHAPTER_EDGES, id), `${id} has no edges entry`);
       assert.ok(Object.prototype.hasOwnProperty.call(CHAPTER_GROUPS, id), `${id} has no groups entry`);
@@ -72,7 +72,7 @@ describe('generated Storyline Connections maps', () => {
         ))).filter((id) => !HAND_AUTHORED.includes(id)).sort()
       ),
     );
-    assert.equal(Object.keys(generatedMaps.chapters).length, 278);
+    assert.equal(Object.keys(generatedMaps.chapters).length, 292);
     HAND_AUTHORED.forEach((id) => {
       assert.equal(Object.prototype.hasOwnProperty.call(generatedMaps.chapters, id), false);
       assert.ok((CHAPTER_EDGES[id] ?? []).length > 0, `${id} hand-authored edges missing`);
@@ -89,7 +89,10 @@ describe('generated Storyline Connections maps', () => {
       const chapter = (rawChapters[type as keyof GfChaptersInfo] ?? [])
         .find((item) => item.name === name);
       if (!chapter) throw new Error(`generated chapter ${id} is missing from catalog`);
-      const nodes = chapter.stories.map(firstKey);
+      const nodes = [
+        ...chapter.stories.map(firstKey),
+        ...(map.virtualNodes ?? []).map((node) => node.key),
+      ];
       const nodeSet = new Set(nodes);
       const outgoing = new Map(nodes.map((node) => [node, 0]));
       const incoming = new Map(nodes.map((node) => [node, 0]));
@@ -131,7 +134,9 @@ describe('generated Storyline Connections maps', () => {
           // first node can carry an extra incoming link; no gameplay choice
           // is invented and no authored node gains another exit.
           assert.ok((incoming.get(node) ?? 0) <= 1 || map.nested);
-          assert.ok((outgoing.get(node) ?? 0) <= 1, `${id}: split at ${node}`);
+          if (!Object.prototype.hasOwnProperty.call(PLAYLIST_TREES, id)) {
+            assert.ok((outgoing.get(node) ?? 0) <= 1, `${id}: split at ${node}`);
+          }
         });
       } else {
         singleNodeChapters += 1;
@@ -156,8 +161,8 @@ describe('generated Storyline Connections maps', () => {
       assert.ok(map.groups.length >= 1);
       assert.ok(['interpreter', 'catalog'].includes(map.source));
     });
-    assert.equal(multiNodeChapters, 190);
-    assert.equal(singleNodeChapters, 88);
+    assert.equal(multiNodeChapters, 203);
+    assert.equal(singleNodeChapters, 89);
     assert.ok(generatedEdges > 3087, 'nested tree continuations are explicit graph edges');
   });
 
@@ -210,7 +215,7 @@ describe('generated Storyline Connections maps', () => {
     const prologue = rawChapters.main.find((chapter) => chapter.name === 'Prologue');
     const ep1 = rawChapters.main.find((chapter) => chapter.name === 'EP. 1 Awakening');
     if (!dual || !ct || !prologue || !ep1) throw new Error('missing menu visibility sample');
-    assert.equal(navigation.canOpenStorylineConnections(dual), false, 'nested linear journey uses timeline');
+    assert.equal(navigation.canOpenStorylineConnections(dual), true, 'Dual Randomness uses its POV selector map');
     assert.equal(navigation.canOpenStorylineConnections(prologue), false, 'opening chain uses timeline');
     assert.equal(navigation.canOpenStorylineConnections(ep1), false, 'alternate modes are not a branch split');
     assert.equal(navigation.canOpenStorylineConnections(ct), true, 'genuine choice graph stays available');
@@ -241,12 +246,6 @@ describe('hand-authored Storyline Connections maps', () => {
       terminals: ['0-4-2.txt'],
     },
     {
-      id: 'main::EP. 10.5 Singularity',
-      type: 'main',
-      chapter: 'EP. 10.5 Singularity',
-      terminals: ['-18-8-1.txt'],
-    },
-    {
       id: 'main::EP. 10.75 Continuum Turbulence',
       type: 'main',
       chapter: 'EP. 10.75 Continuum Turbulence',
@@ -260,12 +259,6 @@ describe('hand-authored Storyline Connections maps', () => {
         '-26-8-2first.txt', '-26-10-2first.txt', '-26-15-2first.txt',
         '-26-18-2first.txt', '-28-1-1.txt',
       ],
-    },
-    {
-      id: 'main::EP. 11.5 Isomer',
-      type: 'main',
-      chapter: 'EP. 11.5 Isomer',
-      terminals: ['-31-4-1.txt'],
     },
     {
       id: 'main::EP. 11.75 Shattered Connexion',
@@ -323,14 +316,16 @@ describe('hand-authored Storyline Connections maps', () => {
     for (let number = 1; number <= 8; number += 1) {
       const chapter = rawChapters.main.find((item) => item.name.startsWith(`EP. ${number} `));
       if (!chapter) throw new Error(`missing EP ${number}`);
-      const modes = chapter.stories.filter((story) => story.name !== 'Always-404');
-      assert.equal(modes.length, 14, `EP ${number}: six Normal + four Emergency + four Night stages`);
-      modes.forEach((story, index) => {
-        assert.equal(
-          story.files.length,
-          number === 8 && index === 11 ? 3 : 2,
-          `EP ${number} ${story.name}: all parts of its own stage`,
-        );
+      // Night Battle stages moved into their own "EP. N Night Stage" chapters,
+      // so the parent chapter keeps Normal + Emergency modes only.
+      const modes = chapter.stories.filter((story) => (
+        story.name !== 'Always-404' && story.description !== 'Night Battle'
+      ));
+      assert.equal(modes.length, 10, `EP ${number}: six Normal + four Emergency stages`);
+      modes.forEach((story) => {
+        // EP. 8's three-file night stages moved to their own chapters; every
+        // remaining stage has two parts.
+        assert.equal(story.files.length, 2, `EP ${number} ${story.name}: all parts of its own stage`);
       });
       const id = chapterGraphId('main', chapter.name);
       const map = (generatedMaps.chapters as Record<string, {
@@ -338,10 +333,9 @@ describe('hand-authored Storyline Connections maps', () => {
       }>)[id];
       if (!map) throw new Error(`missing generated map ${id}`);
       assert.equal(map.groups.length, 1, `EP ${number}: one unified chapter tree`);
-      let edges = 9;
-      if (number === 1) edges = 14;
-      else if (number <= 10) edges = 13;
-      assert.equal(map.edges.length, edges);
+      // Normal 6 stages chain (5 edges) + Emergency 4 stages chain (3 edges) +
+      // one Normal-to-Emergency bridge.
+      assert.equal(map.edges.length, number === 1 ? 10 : 9);
     }
     const ep1 = rawChapters.main.find((item) => item.name === 'EP. 1 Awakening');
     assert.deepEqual(ep1?.stories.slice(0, 3).map((story) => story.name), [
@@ -415,29 +409,12 @@ describe('hand-authored Storyline Connections maps', () => {
       );
     });
   });
-
-  test('Isomer side branches reconverge and its epilogue is attached', () => {
-    const edges = new Set((CHAPTER_EDGES['main::EP. 11.5 Isomer'] ?? [])
-      .map((edge) => `${edge.source}->${edge.target}`));
-    [
-      '-31-1a11-1.txt->-31-1a2-1.txt',
-      '-31-1a21-1.txt->-31-1a3-1.txt',
-      '-31-1b31-1.txt->-31-1b4-1.txt',
-      '-31-2a12-1.txt->-31-2a2-1.txt',
-      '-31-2a21-1.txt->-31-2a3-1.txt',
-      '-31-2b11-1.txt->-31-2b2-1.txt',
-      '-31-3c21-1.txt->-31-3c3-1.txt',
-      '-31-3a3-1.txt->-31-3c1-1.txt',
-      '-31-3c61-1.txt->-31-4-1.txt',
-      '-31-3c62-1.txt->-31-4-1.txt',
-    ].forEach((edge) => assert.ok(edges.has(edge), `missing Isomer wrap ${edge}`));
-  });
 });
 
 describe('story titles from the interpreter', () => {
   test('raw filenames are replaced with interpreter titles or cleaned fallbacks', () => {
     const titles = new Map(allStoryNames().map((entry) => [entry.file, entry.name]));
-    assert.equal(titles.get('-44-n-0.txt'), 'Aktuelle Kamera: The Bremen Disappearance');
+    assert.equal(titles.get('-44-n-0.txt'), 'AM 10:00');
     assert.equal(titles.get('-44-a1-1first.txt'), 'An Arrow in Flight II');
     assert.equal(titles.has('-56-15-begin.txt'), false, 'tiny Battle Begin absorbed into preceding scene');
     assert.equal(titles.get('-51-4-1-env.txt'), undefined);
@@ -451,14 +428,14 @@ describe('story titles from the interpreter', () => {
     assert.equal(titles.get('-76-a-10.txt'), 'Accolade');
     assert.equal(titles.get('-76-a-12.txt'), 'Bloodstained Venus');
     assert.equal(titles.get('-76-a-14.txt'), 'King vs King');
-    assert.equal(titles.get('-76-a-16.txt'), "Reichenbach's Symphony Ⅰ");
-    assert.equal(titles.get('-76-a-18.txt'), "Reichenbach's Symphony Ⅱ");
+    assert.equal(titles.get('-76-a-16.txt'), "Reichenbach's Symphony I");
+    assert.equal(titles.get('-76-a-18.txt'), "Reichenbach's Symphony II");
     assert.equal(titles.get('-76-a-20.txt'), 'Player');
-    assert.equal(titles.get('-77-a-2.txt'), 'All the Lights in the Sky Are Stars');
+    assert.equal(titles.get('-77-a-2.txt'), '"All The Lights in the Sky Are Stars"');
     assert.equal(titles.get('memoir/13_1.txt'), 'Type 92 · 1');
     assert.equal(titles.get('memoir/66_4.txt'), 'Type 56-1 A · 4');
     assert.equal(titles.get('returnplayer/1.txt'), 'Rendezvous Point A');
-    assert.equal(titles.get('-48-5-1.txt'), '1');
+    assert.equal(titles.get('-48-5-1.txt'), 'Darkest Decline 1');
     assert.equal(titles.get('memoir/6_1.txt'), 'TT33 · 1');
     assert.equal(titles.get('memoir/6_4.txt'), 'TT33 · 4');
   });
@@ -471,23 +448,26 @@ describe('story titles from the interpreter', () => {
       '-77-a-10.txt', '-77-a-12.txt', '-77-a-14.txt', '-77-a-16.txt',
       '-77-a-18.txt', '-77-a-20.txt', '-77-a-22.txt', '-77-a-24.txt',
       '-77-a-26.txt', '-77-a-28.txt', '-77-a-30.txt', '-77-a-32.txt',
-      '-77-a-34.txt', '-77-a-44.txt', '-77-a-46.txt', '-77-a-48.txt',
+      '-77-a-34.txt', '-77-a-44.txt', '-77-a-46.txt',
+      '-77-a-46-postcredits.txt', '-77-a-48.txt',
     ];
     assert.deepEqual(finalChapter.stories.map(firstKey), expectedFiles);
     assert.deepEqual(finalChapter.stories.map((s) => s.name), [
-      'All the Lights in the Sky Are Stars', 'New World', 'Past the Infinite Darkness',
-      'Achievement Point', 'The Real Folk Blues, Part I', 'The Real Folk Blues, Part II',
-      'The Vision of Youth', 'Coming of the Promised Day', 'My Very Best Friend',
-      'The Challengers', 'Eclipse', 'Hellfire', 'Awakening', 'Initialize',
-      'Farewell to Tenderness', 'From the New World',
-      'Seeing a Dream Through to the End', "Journey's End", 'Perfect World', 'Re;',
+      '"All The Lights in the Sky Are Stars"', '"New World"',
+      '"Past The Infinite Darkness"', '"Achievement Point"',
+      '"The Real Folk Blues, Part I"', '"The Real Folk Blues, Part II"',
+      '"The Vision of Youth"', '"Coming of the Promised Day"', '"My Very Best Friend"',
+      '"The Challengers"', '"Eclipse"', '"Hellfire"', '"Awakening"', '"Initialize"',
+      '"Farewell To Tenderness"', '"From the New World"',
+      '"Seeing A Dream Through to the End"', '"Journey\'s End"', '"Perfect World"',
+      'Post-credits', '"Re;"',
     ]);
     const dream = finalChapter.stories.find((s) => firstKey(s) === '-77-a-34.txt');
-    assert.equal(dream?.name, 'Seeing a Dream Through to the End');
+    assert.equal(dream?.name, '"Seeing A Dream Through to the End"');
     assert.deepEqual(dream?.files, [
       '-77-a-34.txt', '-77-a-36.txt', '-77-a-38.txt', '-77-a-40.txt', '-77-a-42.txt',
     ]);
-    assert.equal(finalChapter.stories.find((s) => firstKey(s) === '-77-a-48.txt')?.name, 'Re;');
+    assert.equal(finalChapter.stories.find((s) => firstKey(s) === '-77-a-48.txt')?.name, '"Re;"');
     assert.deepEqual(
       finalChapter.stories.find((s) => firstKey(s) === '-77-a-48.txt')?.files,
       ['-77-a-48.txt', '-78-8-0.txt', '-78-8-1.txt', '-78-8-2.txt', '-78-8-3.txt'],
@@ -550,17 +530,18 @@ describe('story titles from the interpreter', () => {
       '-61-3-2.txt': 'Cognitive Dimension',
       '-61-3-3.txt': 'Perfect Promotion',
       '-44-a1-1-1.txt': 'An Arrow in Flight I',
-      '-44-t2-2-ex.txt': 'No Goodbyes',
-      '-48-5-5.txt': '101',
+      '-48-5-5.txt': 'Darkest Decline 101',
+      '-48-1-0.txt': 'Decreasing Entropy ①',
+      '-48-3-1.txt': 'Reversing Entropy IA',
+      '-48-4-1.txt': 'Falling Star Alpha',
+      '-48-6-1.txt': 'Endgame Chaos Pico',
       '-48-2-1-gd-1.txt': 'No. 10876',
       '-48-d2-3-1-gd-4.txt': 'The Order Manifest',
       '-51-4-2-tip.txt': 'Not on the List',
       '-51-4-4-ponit3.txt': 'A Little Red',
       '-54-c-15point2.txt': 'The Antique Wristwatch',
       '-54-t-1.txt': 'Étude No. 2',
-      '-75-a-14.txt': 'White Zone -',
-      '-46-2-ws-1.txt': 'The Last Shaved Ice',
-      '-46-2-ws-2.txt': 'The Life-Size Dummy',
+      '-75-a-14.txt': 'White Zone',
     };
     Object.entries(expected).forEach(([file, title]) => {
       assert.equal(titles.get(file), title, `${file} title`);
@@ -585,28 +566,58 @@ describe('story titles from the interpreter', () => {
       '-44-a1-1-1.txt->-44-a1-1first.txt',
       '-44-b2-2-1.txt->battleavg/-suke-rogue.txt',
       'battleavg/-suke-rogue.txt->-44-b2-2-2.txt',
+      '-44-n-0.txt->-44-n-0-a.txt',
       '-44-n-0-a.txt->-44-n-1.txt',
-      '-44-n-4-d.txt->-44-n-0.txt',
+      '-44-n-4-c.txt->-44-n-4-d.txt',
     ].forEach((edge) => assert.ok(mirrorEdges.includes(edge), `missing Mirror Stage edge ${edge}`));
-    assert.ok(mirrorEdges.includes('-44-n-0.txt->-44-t2-2-ex.txt'));
+    assert.equal(mirrorEdges.includes('-44-n-4-d.txt->-44-n-0.txt'), false, 'news no longer wraps');
     assert.deepEqual(
       rawChapters.colab.find((c) => c.name === "My Devil's Frontline")?.stories
         .filter((s) => /-46-2-ws-/.test(firstKey(s))).map((s) => s.name),
-      ['The Last Shaved Ice', 'The Life-Size Dummy'],
+      ['Frozen'],
     );
 
     const strain = generatedMaps.chapters['main::EP. 13.9 Longitudinal Strain'];
     const strainEdges = strain.edges.map((e) => `${e.source}->${e.target}`);
     [
-      '-54-c-14.txt->-54-c-15point2.txt',
-      '-54-c-15point2.txt->-54-c-16.txt',
-      '-54-b-6point3.txt->-54-b-7.txt',
+      '-54-o-3.txt->-54-a-1.txt',
+      '-54-a-1.txt->-54-a-3.txt',
+      '-54-a-3.txt->-54-a-4.txt',
+      '-54-a-4.txt->-54-o-4.txt',
+      '-54-b-1.txt->-54-b-3.txt',
+      '-54-b-3.txt->-54-o-4.txt',
+      '-54-c-1.txt->-54-c-3.txt',
+      '-54-c-3.txt->-54-c-4.txt',
+      '-54-c-4.txt->-54-o-4.txt',
+      '-54-o-5.txt->-54-a-5.txt',
+      '-54-a-5.txt->-54-a-7.txt',
+      '-54-a-7.txt->-54-o-6.txt',
+      '-54-o-5.txt->-54-b-4.txt',
+      '-54-b-4.txt->-54-b-5.txt',
+      '-54-b-5.txt->-54-b-7.txt',
+      '-54-b-7.txt->-54-o-6.txt',
+      '-54-o-5.txt->-54-c-5.txt',
+      '-54-c-5.txt->-54-c-7.txt',
+      '-54-c-7.txt->-54-c-8point1.txt',
+      '-54-c-8point1.txt->-54-o-6.txt',
+      '-54-o-15.txt->-54-t-1.txt',
+      '-54-t-1.txt->-54-t-2.txt',
+      '-54-t-2.txt->-54-t-3.txt',
+      '-54-t-3.txt->-54-t-4.txt',
+      '-54-t-4.txt->-54-a-15.txt',
+      '-54-o-15.txt->-54-d-1.txt',
+      '-54-d-1.txt->-54-d-2.txt',
+      '-54-d-2.txt->-54-d-3.txt',
+      '-54-d-3.txt->-54-d-4.txt',
+      '-54-d-4.txt->-54-a-15.txt',
+      '-54-a-15.txt->-54-a-13point1.txt',
     ].forEach((edge) => assert.ok(strainEdges.includes(edge), `missing Longitudinal Strain edge ${edge}`));
-    assert.equal(strainEdges.includes('-54-b-6point3.txt->-54-c-15point2.txt'), false);
+    assert.equal(strainEdges.includes('-54-b-6point3.txt->-54-c-15point2.txt'), true);
 
     const theater = generatedMaps.chapters['colab::Dream Theater'];
-    assert.ok(theater.groups.flat().includes('battleavg/-38-specialbattletips.txt'));
-    assert.equal(theater.edges.some((e) => e.source === 'battleavg/-38-specialbattletips.txt'), false);
+    assert.deepEqual(theater.groups, [['-38-0-1.txt']]);
+    assert.ok(theater.edges.some((e) => e.target === 'battleavg/-38-specialbattletips.txt'));
+    assert.ok(theater.edges.some((e) => e.source === 'battleavg/-38-specialbattletips.txt'));
 
     const grayZone = generatedMaps.chapters['event::Gray Zone Exploration'];
     assert.equal(grayZone.source, 'catalog');
@@ -650,11 +661,24 @@ describe('story titles from the interpreter', () => {
       assert.equal(earlyMap.nested, true);
     });
     const awakening = generatedMaps.chapters['main::EP. 1 Awakening'];
+    // Midnight (night battle) stages now live in their own chapters, so the
+    // parent chapter rolls from Normal into Emergency, then straight to the
+    // Always-404 extra - never into a night stage.
     assert.deepEqual(awakening.edges.slice(-3), [
+      { source: '1-3-1e.txt', target: '1-4-1e.txt' },
       { source: '1-6-1.txt', target: '1-1-1e.txt' },
-      { source: '1-4-1e.txt', target: '1-1-1n.txt' },
-      { source: '1-4-1n.txt', target: 'always-404-1-1-1.txt' },
+      { source: '1-4-1e.txt', target: 'always-404-1-1-1.txt' },
     ]);
+    // Each night stage is its own standalone chain of four stories.
+    [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].forEach((chapterNumber) => {
+      const id = Object.keys(generatedMaps.chapters).find((key) => (
+        key === `main::EP. ${chapterNumber} Night Stage`
+      ));
+      if (!id) throw new Error(`missing night stage chapter EP. ${chapterNumber} Night Stage`);
+      const nightMap = generatedMaps.chapters[id];
+      assert.equal(nightMap.groups.length, 1, `${id} is a single tree`);
+      assert.equal(nightMap.edges.length, 3, `${id} chains four night stories`);
+    });
   });
 
   test('verified gameplay-only stages are removed from catalog and disk', () => {
@@ -694,13 +718,12 @@ describe('story titles from the interpreter', () => {
     assert.equal(titles.has('battleavg/-41-specoalbattletips.txt'), false);
     assert.equal(titles.has('-41-4-4-ex99point92686.txt'), false);
     assert.equal(titles.get('-36-5-ex.txt'), 'Escape Acceleration EX-II');
-    assert.equal(titles.get('-44-t2-2-ex.txt'), 'No Goodbyes');
     assert.equal(titles.has('-75-ext-04.txt'), false, 'tiny Ext absorbed into preceding scene');
     assert.equal(titles.has('-76-ext-02.txt'), false, 'tiny Ext absorbed into preceding scene');
     assert.equal(titles.get('theater/theaterguide.txt'), 'Theater Briefing');
     [
       '-68-point-1.txt', '-51-4-2-tip.txt', '-33-59-4-point13290.txt',
-      '-36-5-ex.txt', '-44-t2-2-ex.txt',
+      '-36-5-ex.txt',
       '-75-ext-04.txt', '-76-ext-02.txt', 'theater/theaterguide.txt',
     ].forEach((file) => assert.ok(fs.existsSync(`public/stories/${file}`), `${file} kept on disk`));
   });
@@ -756,19 +779,24 @@ describe('story titles from the interpreter', () => {
     assert.deepEqual(bad, []);
   });
 
-  test('existing good titles, including numeric doll names, are preserved', () => {
+  test('existing good titles are preserved and collection dolls use IOP canonical names', () => {
     const titles = new Map(allStoryNames().map((entry) => [entry.file, entry.name]));
     assert.equal(titles.get('1-1-1.txt'), 'Drill');
     assert.equal(titles.get('-24-2-1.txt'), 'Waste');
-    assert.equal(titles.get('anniversary/65.txt'), '416');
-    assert.equal(titles.get('letters/65.txt'), '416');
+    assert.equal(titles.get('anniversary/65.txt'), 'HK416');
+    assert.equal(titles.get('letters/65.txt'), 'HK416');
+    assert.equal(titles.get('anniversary/270.txt'), 'Type 4');
+    assert.equal(titles.get('letters/270.txt'), 'Type 4');
+    assert.equal(titles.get('anniversary/1.txt'), 'Colt Revolver');
+    assert.equal(titles.get('anniversary/243.txt'), 'Howa Type 64');
+    assert.equal(titles.get('anniversary/290.txt'), 'Howa Type 89');
     assert.equal(titles.get('skin/301.txt'), 'Wish Upon A Star');
     assert.equal(titles.get('memoir/1_1.txt'), 'Part 1');
     // Normalized UI labels use the same updated chapter data as the map.
     const chartChapter = normalizedChapters.main.find((c) => c.name === 'EP. 13.5 Mirror Stage');
     assert.equal(
       chartChapter?.stories.find((s) => firstKey(s) === '-44-n-0.txt')?.name,
-      'Aktuelle Kamera: The Bremen Disappearance',
+      'AM 10:00',
     );
   });
 
@@ -780,21 +808,22 @@ describe('story titles from the interpreter', () => {
 });
 
 describe('event archive curation', () => {
-  test('Uncategorized and the C.E. calendar prefixes are gone; official order is kept', () => {
+  test('Uncategorized and the C.E. calendar prefixes are gone; release order is used', () => {
     assert.deepEqual(rawChapters.event.map((chapter) => chapter.name), [
       'Freaky Pandemic',
       'A Snowy Night Capriccio',
       'The Photo Studio Mystery',
       'Far Side of the Sea',
       'Butterfly in a Cocoon',
-      'One Coin Short',
       'The Waves Wrangler',
+      'One Coin Short',
       'Love Bakery',
       'Lycan Sanctuary',
+      'Maze Guess',
       'Lost in Thoughts',
       'Permitted! Reloading...',
-      'Maze Guess',
       'Silent Sandtable',
+      'Steel Rain Salute - Prelude',
       'Gray Zone Exploration',
       'Returning Commander',
       'Theater',
@@ -842,7 +871,49 @@ describe('event archive curation', () => {
     );
   });
 
-  test('Love Bakery Giving Chocolates vignettes follow their interpreter pairs', () => {
+  test('collaborations and Griffin Memories keep their original release order', () => {
+    assert.deepEqual(rawChapters.colab.map((chapter) => chapter.name), [
+      'Operation Rabbit Hunt',
+      'Only Master',
+      'Glory Day',
+      'Valhalla',
+      'Dream Theater',
+      'Bounty Feast',
+      "My Devil's Frontline",
+      'The Glistening Bloom',
+      'Through the Looking-Glass',
+      'Lorenz Butterfly',
+    ]);
+    assert.deepEqual(rawChapters.bonding.map((chapter) => chapter.name), [
+      'Becoming a Star',
+      'Weekend Poker Night',
+      'Operation Starchaser',
+      'Her Smile',
+    ]);
+  });
+
+  test('Steel Rain Salute - Prelude is present with its merged Elmo/interpreter stages', () => {
+    const steel = rawChapters.event.find((chapter) => (
+      chapter.name === 'Steel Rain Salute - Prelude'
+    ));
+    assert.ok(steel, 'Steel Rain Salute - Prelude is missing from the event catalog');
+    if (!steel) return;
+    assert.equal(steel.stories.length, 1);
+    assert.equal(steel.stories[0].name, 'Steel Rain Salute - Prelude');
+    assert.deepEqual(steel.stories[0].files, [
+      '-79-1-0.txt', '-79-1-1.txt', '-79-ext-01.txt',
+    ]);
+    const map = generatedMaps.chapters['event::Steel Rain Salute - Prelude'];
+    assert.ok(map);
+    assert.equal(map.edges.length, 0);
+    assert.deepEqual(map.groups, [['-79-1-0.txt']]);
+    steel.stories[0].files.forEach((file) => {
+      assert.equal(typeof file, 'string');
+      assert.ok(fs.existsSync(`public/stories/${file}`), `${file} missing from EN mirror`);
+    });
+  });
+
+  test('Love Bakery forks into separate doll POV lanes: Giving Chocolates then side story', () => {
     const love = rawChapters.event.find((chapter) => chapter.name === 'Love Bakery');
     const filesFor = (name: string) => love?.stories.find((story) => story.name === name)
       ?.files.map((file) => (typeof file === 'string' ? file : file[0]));
@@ -850,19 +921,32 @@ describe('event archive curation', () => {
       '-50-1-4.txt', '-50-ext-1-4-1.txt', '-50-ext-1-4-2.txt', '-50-ext-1-4-3.txt',
       '-50-ext-1-4-4.txt', '-50-ext-1-4-5.txt', '-50-ext-1-4-6.txt', '-50-3-1.txt',
     ]);
-    assert.deepEqual(filesFor('Innovative Items'), ['-50-2-1.txt', '-50-3-2.txt']);
-    assert.deepEqual(filesFor('Song of Home'), ['-50-2-2.txt', '-50-3-3.txt']);
-    assert.deepEqual(filesFor('Knew You My Heart More'), ['-50-2-10.txt', '-50-3-11.txt']);
+    assert.deepEqual(filesFor('Lewis'), ['-50-3-2.txt']);
+    assert.deepEqual(filesFor('Innovative Items'), ['-50-2-1.txt']);
+    assert.deepEqual(filesFor('Falcon'), ['-50-3-3.txt']);
+    assert.deepEqual(filesFor('Song of Home'), ['-50-2-2.txt']);
+    assert.deepEqual(filesFor('T77'), ['-50-3-11.txt']);
+    assert.deepEqual(filesFor('Knew You My Heart More'), ['-50-2-10.txt']);
     assert.deepEqual(filesFor('Persica'), ['-50-3-12.txt']);
-    assert.equal(love?.stories.length, 15);
+    assert.equal(love?.stories.length, 25);
     const map = generatedMaps.chapters['event::Love Bakery'];
     assert.equal(map.source, 'interpreter');
     assert.deepEqual(map.groups, [['-50-1-1.txt']]);
-    assert.equal(map.edges.length, 14);
-    assert.deepEqual(map.edges[map.edges.length - 1], {
-      source: '-50-2-10.txt',
-      target: '-50-3-12.txt',
+    assert.equal(map.edges.length, 24);
+    const edges = new Set(map.edges.map((edge) => `${edge.source}->${edge.target}`));
+    const branches: [string, string][] = [
+      ['-50-3-2.txt', '-50-2-1.txt'], ['-50-3-3.txt', '-50-2-2.txt'],
+      ['-50-3-4.txt', '-50-2-3.txt'], ['-50-3-5.txt', '-50-2-4.txt'],
+      ['-50-3-6.txt', '-50-2-5.txt'], ['-50-3-7.txt', '-50-2-6.txt'],
+      ['-50-3-8.txt', '-50-2-7.txt'], ['-50-3-9.txt', '-50-2-8.txt'],
+      ['-50-3-10.txt', '-50-2-9.txt'], ['-50-3-11.txt', '-50-2-10.txt'],
+    ];
+    branches.forEach(([giving, side]) => {
+      assert.ok(edges.has(`-50-1-4.txt->${giving}`), `Love Bakery missing choice ${giving}`);
+      assert.ok(edges.has(`${giving}->${side}`), `Love Bakery missing paired side ${side}`);
+      assert.equal(map.edges.some((edge) => edge.source === side), false, `${side} is a terminal POV lane`);
     });
+    assert.ok(edges.has('-50-1-4.txt->-50-3-12.txt'), 'Persica secret branch forks from White Celebration');
   });
 
   test('zongzi mirror duplicates are removed and canonical memoirs stay under upgrading', () => {

@@ -1,0 +1,165 @@
+<script setup lang="ts">
+import {
+  computed, nextTick, onMounted, onUnmounted, ref,
+} from 'vue';
+
+import { settings } from '../../story/settings';
+import { resolveAnimationControls } from '../../story/animationControls';
+import type { CreditsSequence, CreditsSpan } from '../../story/storyCredits';
+
+const props = defineProps<{
+  credits: CreditsSequence;
+  /** Remaining credit-song seconds at roll start (falls back to full song). */
+  durationSeconds?: number;
+}>();
+
+// eslint-disable-next-line no-spaced-func
+const emit = defineEmits<{
+  /** The roll reached its natural end and is now holding there. */
+  (event: 'hold'): void;
+}>();
+
+const controls = computed(() => resolveAnimationControls(settings));
+/** The roll spans the whole credit song so the last line scrolls off naturally. */
+const baseDurationSeconds = computed(() => props.durationSeconds
+  ?? props.credits.bgmDurationSeconds
+  ?? Math.min(95, Math.max(14, props.credits.lines.length * 0.5)));
+/**
+ * The master "Disable animations" switch turns the roll into the static
+ * scrollable list; there is no separate credits-roll toggle or speed setting.
+ */
+const creditsStatic = computed(() => !controls.value.enabled);
+const durationMs = computed(() => (creditsStatic.value ? 0 : baseDurationSeconds.value * 1000));
+
+const stageEl = ref<HTMLElement | null>(null);
+const rollEl = ref<HTMLElement | null>(null);
+const held = ref(false);
+let rafHandle: number | undefined;
+let startedAt = 0;
+let scrollDistance = 0;
+
+function markHeld() {
+  if (held.value) {
+    return;
+  }
+  held.value = true;
+  emit('hold');
+}
+
+function animateRoll(now: number) {
+  const roll = rollEl.value;
+  if (!roll) {
+    return;
+  }
+  const elapsed = now - startedAt;
+  const progress = durationMs.value > 0 ? Math.min(1, elapsed / durationMs.value) : 1;
+  roll.style.transform = `translateY(${(-scrollDistance * progress).toFixed(2)}px)`;
+  if (progress < 1) {
+    rafHandle = window.requestAnimationFrame(animateRoll);
+    return;
+  }
+  rafHandle = undefined;
+  markHeld();
+}
+
+onMounted(() => {
+  nextTick(() => {
+    if (creditsStatic.value || durationMs.value <= 0) {
+      // Reduced-motion / effects-off view shows the full list without rolling;
+      // it is already at the end state so click/Space can dismiss it.
+      markHeld();
+      return;
+    }
+    const stage = stageEl.value;
+    const roll = rollEl.value;
+    if (!stage || !roll) {
+      return;
+    }
+    // Start just below the viewport and scroll until the entire roll has
+    // passed above the top; no line is ever paused or centred.
+    scrollDistance = (stage.clientHeight || window.innerHeight) + roll.offsetHeight;
+    startedAt = window.performance.now();
+    rafHandle = window.requestAnimationFrame(animateRoll);
+  });
+});
+
+onUnmounted(() => {
+  if (rafHandle !== undefined) {
+    window.cancelAnimationFrame(rafHandle);
+    rafHandle = undefined;
+  }
+});
+
+function spanStyle(span: CreditsSpan): Record<string, string> {
+  const style: Record<string, string> = {};
+  if (span.color) {
+    style.color = span.color;
+  }
+  if (span.size) {
+    style.fontSize = `${(span.size / 45).toFixed(3)}em`;
+  }
+  if (span.bold) {
+    style.fontWeight = '700';
+  }
+  return style;
+}
+</script>
+
+<template>
+  <div ref="stageEl" class="credits-stage" :class="{ static: creditsStatic, held }"
+    role="dialog" aria-modal="true" :aria-label="credits.label" @mousedown.stop>
+    <div ref="rollEl" class="credits-roll">
+      <div v-for="(line, lineIndex) in credits.lines" :key="lineIndex" class="credits-line">
+        <template v-if="line.spans.length > 0">
+          <span v-for="(span, spanIndex) in line.spans" :key="spanIndex"
+            :style="spanStyle(span)">{{ span.text }}</span>
+        </template>
+        <span v-else>&nbsp;</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style>
+.credits-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #fff;
+  /* Native AVGCreditsController renders centered serif text on black. */
+  font-family: 'Times New Roman', Times, Georgia, serif;
+  font-size: clamp(16px, 3.516vw, 120px);
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: center;
+  cursor: default;
+}
+.credits-stage.static {
+  overflow-y: auto;
+  padding: 3.4em 6vw 5em;
+  cursor: default;
+}
+.credits-roll {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 0 6vw;
+  will-change: transform;
+}
+.credits-stage.static .credits-roll {
+  position: static;
+  animation: none;
+  padding: 0;
+  transform: none !important;
+}
+.credits-line {
+  min-height: 1.25em;
+  text-align: center;
+  /* The raw credits pad lines with leading spaces; keep them for alignment. */
+  white-space: pre;
+}
+.credits-stage.held {
+  cursor: default;
+}
+</style>

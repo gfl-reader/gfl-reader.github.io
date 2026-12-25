@@ -22,8 +22,14 @@ import {
   sampleVisualOpacity,
   visualCommandFinished,
   visualCommandWallMs,
+  visualCommandEffectId,
   type VisualEffectCommand,
 } from '../../story/globalVisualEffects';
+import type {
+  AnimationEffectId, ResolvedEffectControl,
+} from '../../story/animationControls';
+
+type EffectControls = Readonly<Record<AnimationEffectId, ResolvedEffectControl>>;
 
 const props = withDefaults(defineProps<{
   /** Latest visual command; undefined/null clears the overlay. */
@@ -34,12 +40,15 @@ const props = withDefaults(defineProps<{
   /** 100 = native timing. */
   animationSpeed?: number;
   ambientEffects?: boolean;
+  /** Resolved per-effect controls; when present they override the legacy props. */
+  effectControls?: EffectControls;
 }>(), {
   command: null,
   resetKey: 0,
   reduceMotion: false,
   animationSpeed: 100,
   ambientEffects: true,
+  effectControls: undefined,
 });
 
 const opacity = ref(0);
@@ -63,13 +72,51 @@ function clearVisual(): void {
 
 const background = computed(() => ({ opacity: opacity.value }));
 
+function commandControl(command: VisualEffectCommand): ResolvedEffectControl | undefined {
+  return props.effectControls?.[visualCommandEffectId(command.kind)];
+}
+
+function commandOptions(command: VisualEffectCommand) {
+  const control = commandControl(command);
+  if (control) {
+    return {
+      reduceMotion: props.reduceMotion,
+      enabled: control.enabled,
+      animationSpeed: 100,
+      ambientEffects: control.enabled,
+    };
+  }
+  return {
+    reduceMotion: props.reduceMotion,
+    animationSpeed: props.animationSpeed,
+    ambientEffects: props.ambientEffects,
+  };
+}
+
+/** Playback scale for elapsed clip time; 0 while the owning effect is off. */
+function commandScale(command: VisualEffectCommand): number {
+  const control = commandControl(command);
+  if (control) {
+    return control.enabled ? 1 : 0;
+  }
+  if (props.reduceMotion) {
+    return 0;
+  }
+  const speed = props.animationSpeed ?? 100;
+  return speed > 0 && Number.isFinite(speed) ? speed / 100 : 0;
+}
+
 function step(now: number): void {
   const { command } = props;
   if (!command) {
     frame = 0;
     return;
   }
-  const scale = props.reduceMotion ? 0 : Math.max(1, props.animationSpeed ?? 100) / 100;
+  const scale = commandScale(command);
+  if (!(scale > 0)) {
+    clearVisual();
+    return;
+  }
   const elapsed = ((now - startedAt) / 1000) * scale;
   opacity.value = sampleVisualOpacity(command, elapsed);
   if (opacity.value > 0) {
@@ -93,11 +140,7 @@ function playCommand(command: VisualEffectCommand | null | undefined): void {
     clearVisual();
     return;
   }
-  const wallMs = visualCommandWallMs(command, {
-    reduceMotion: props.reduceMotion,
-    animationSpeed: props.animationSpeed,
-    ambientEffects: props.ambientEffects,
-  });
+  const wallMs = visualCommandWallMs(command, commandOptions(command));
   if (wallMs <= 0) {
     clearVisual();
     return;
@@ -115,6 +158,10 @@ function playCommand(command: VisualEffectCommand | null | undefined): void {
 watch(
   () => props.command,
   (command) => {
+    if (props.reduceMotion) {
+      clearVisual();
+      return;
+    }
     // A new command replaces the current native Animator state immediately.
     playCommand(command);
   },
@@ -124,21 +171,34 @@ watch(
   () => clearVisual(),
 );
 watch(
-  () => props.animationSpeed,
+  () => {
+    const { command } = props;
+    if (!command) {
+      return '';
+    }
+    const control = commandControl(command);
+    if (control) {
+      return String(control.enabled);
+    }
+    if (command.kind === 'flicker' || command.kind === 'white-pulse') {
+      return `${props.animationSpeed}:${props.ambientEffects}`;
+    }
+    return String(props.animationSpeed);
+  },
   () => {
     if (props.command) {
       playCommand(props.command);
     }
   },
 );
-watch(
-  () => props.ambientEffects,
-  () => {
-    if (props.command && (props.command.kind === 'flicker' || props.command.kind === 'white-pulse')) {
-      playCommand(props.command);
-    }
-  },
-);
+
+/** Advance/input skip: snap the full-stage flash/mask away immediately. */
+function skipVisualEffect(): boolean {
+  const running = frame !== 0 || visible.value || opacity.value > 0;
+  clearVisual();
+  return running;
+}
+defineExpose({ skipVisualEffect });
 
 onMounted(() => {
   if (props.command) {

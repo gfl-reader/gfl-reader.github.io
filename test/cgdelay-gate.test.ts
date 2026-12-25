@@ -430,11 +430,11 @@ describe('StoryTeller native CGDelay runtime wiring', () => {
     expect(advanceAfterHideSource).not.toContain('settings.');
     expect(advanceAfterHideSource).not.toContain('reduceMotion');
     expect(tellerSource).toMatch(
-      /sceneRef\.playDialogHide\(\(\) => \{\s*flushBoxGoneClips\(\);\s*advanceAfterDialogHide\(option\);\s*\}\);/,
+      /sceneRef\.playDialogHide\(\(\) => \{\s*flushBoxGoneClipsAtAdvance\(\);\s*advanceAfterDialogHide\(option\);\s*\}\);/,
     );
     // Motion-disabled, no-scene and same-speaker paths still honour CGDelay.
     expect(tellerSource).toMatch(
-      /sceneRef\.keepDialogOpenForNextLine\?\.\(\);\s*flushBoxGoneClips\(\);\s*advanceAfterDialogHide\(option\);\s*return;/,
+      /sceneRef\.keepDialogOpenForNextLine\?\.\(\);\s*flushBoxGoneClipsAtAdvance\(\);\s*advanceAfterDialogHide\(option\);\s*return;/,
     );
     expect(requestNextLineSource.match(/advanceAfterDialogHide\(option\);/g)).toHaveLength(4);
     expect(requestNextLineSource).not.toMatch(
@@ -454,13 +454,19 @@ describe('StoryTeller native CGDelay runtime wiring', () => {
 
 describe('StorySimulator native CGDelay directive injection wiring', () => {
   it('injects :cg_delay into EN and relocated CN markdown before compileMarkdown', () => {
-    expect(simulatorSource).toContain("import { injectCgDelayTags } from '../../story/cgDelayCues';");
+    // Injection modules load lazily when a story opens, keeping the home bundle
+    // small; the directive is still wired into the annotation pipeline.
+    expect(simulatorSource).toContain("import('../../story/cgDelayCues')");
+    expect(simulatorSource).toContain('{ injectCgDelayTags }');
     expect(simulatorSource).toMatch(
       /const cgDelayAnnotated = usedLanguage === 'en'\s*\? injectControllerShakeTags\(injectCgDelayTags\(annotated, key\), key\)\s*: injectControllerShakeTagsCn\(injectCnEffectTags\(annotated, key\), key\);/,
     );
-    expect(simulatorSource).toContain("import { injectCnEffectTags } from '../../story/cnEffectInjection';");
+    expect(simulatorSource).toContain("import('../../story/cnEffectInjection')");
+    expect(simulatorSource).toContain('{ injectCnEffectTags }');
     expect(simulatorSource).not.toContain('injectCnEffectTags(source, key)');
-    expect(simulatorSource).toContain('chunk.value = await compileMarkdown(cgDelayAnnotated);');
+    expect(simulatorSource).toContain(
+      'injectStoryCreditsTags(cgDelayAnnotated, key, usedLanguage)',
+    );
     expect(simulatorSource).not.toContain('injectCgDelayTags(source, key)');
   });
 });

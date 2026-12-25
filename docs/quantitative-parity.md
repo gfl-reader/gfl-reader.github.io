@@ -259,3 +259,61 @@ Same 640x360 JPEG q92 ROI/method; see `.scratch/fxmotion/**` for captures and me
 - Snow is routed through NativeCommonFxOverlay (not the procedural fallback) when native assets load. Snow-only presentation tuning increases particle capacity/emission, uses direct original `xuehua.png` drawing, rounder/larger flakes and slower composited fall/lower alpha to avoid overexposure; native lifetime, size range, prewarm and alpha curve remain preserved. Other emitters (including fire) keep their prior branch. Final live native capture reached ~10.3 fps after removing the per-particle offscreen recolour.
 - Snow residual: mean absdiff/sec is 3.90 vs reference 0.435 (per-frame 0.369 vs 0.0145). The archived reference's residual is dominated by slow background/camera/tree drift across a static scene, whereas the reader background is static and motion comes from flakes. Temporal std/active area now match closely, but matching both smooth background delta and cumulative temporal std is unresolved. Procedural fallback residual: mean temporal std -6%, active>1 -5%, active>2 -15%, p50 -20%.
 - The comm measurements above are retained as the baseline; comm work is being handled separately and was not modified in this pass. Prologue burning-CG steady motion and fire custom-shader transfer remain open gaps, as do full-corpus traversal and native-frame pixel certification.
+
+## Goal round 1 live timing/geometry traces (2026-12-25)
+
+Headless Edge CDP against the existing localhost:5173 reader (1280×720 unless
+noted); scripts under `.scratch/round1-audit/` (`live-mask.mjs`,
+`live-video.mjs`, `check-live*.mjs`). These are DOM-timing and painted-pixel
+checks, not native-frame pixel certificates.
+
+| Effect | Measured live result | Native/expected |
+|---|---|---|
+| `BlackMask1` fade (`-17-17-2first.txt`, advance on `...Bang!`) | mask opacity 0.0208 @387 ms, 0.0693 @466, 0.2572 @629, 0.4633 @822, 0.6027 @973, 0.8269 @1240, **1.0000 @1394 ms**; old text remains until the opaque frame, new line text commits at 1394 ms | linear 0→1 over 1.0 s + finish gate; measured rise ≈1007 ms from first visible sample to opaque, then next line's `BlackMask2` falls 1.000@1394 →0.7258@2003 →0.1678@2327 →0 |
+| Delayed `BlackPoint1` data | 3 cues carry delay 4 s / 3 s / 3 s and `queueFxClip` now adds `delayMs` to the listEffect1 gate | previously played immediately; new gate includes delay |
+| `202406_Hudie` | live canvas paints 3,350 sampled pixels inside bbox x528–738, y304–434 at 1280×720 (cell expected x523–757, y207–441 at anchor (640, 323.7)); reduced-motion canvas 0×0 / 0 painted pixels | native 375-unit particle in 10-row atlas; painted bbox lies inside the expected cell |
+| `CJX_avg_hb` | DOM image `cj_avg_hb.png` natural 246×251, `object-fit: fill`, opacity 1, box x345 y196 w591 h328 | native quad 945×525 stage units → 590.625×328.125 at 1280×720 (344.7,195.9) |
+| `202412_LIVE` | original `202407_tv.png` natural 1024×1024 in native 2048×2880 `contain` box: `[0,-540,1280,1800]` at 1280×720; `[-100,-675,1600,2250]` at 1400×900; `[-171,-576,1365,1920]` at 1024×768 | native full-width preserveAspect square on the uniform cover stage |
+| `ink2` transition (`-44-a2-1.txt`) | video `/pv/ink2.mp4`, `muted:false`, playing (t=0.685 s), background `fullwhite.png`; after Space skip background `black.png`, overlay closed | native closeAudio=false and `endBackgroundId=9 → black` |
+| `Credits2` endings (`-74-s-1`, `-74-s-3`) | `202412Activity_Video2.mp4` / `Video1.mp4` play in overlay (muted:false for Video2), Skip visible, close onto following dialogue | blocking native ending video; no end-background change |
+
+### Goal round 2 item-showcase live traces (`item-live.mjs`, animationSpeed 25% so the 0.5 s native tween runs ~2 s wall)
+
+| Item | Live geometry/transform samples | Native expectation |
+|---|---|---|
+| `Saga_Sakura_item` 1280×720 | embedded `cj_avg_hb.png` fill box `[377.5,212.3,525.0,295.4]`; icon `saga_sakura_item.png` (`contain`, natural 2048²) scale `0.304@188 ms → 0.4612@660 → 0.74856@1223 → 0.95451@1903 → 1.0@2523`, final box `[0,-280,1280,1280]` | mesh 840×472.704 stage ×0.625 = 525×295.44 centred; icon box 2048² ×0.625 =1280² centred; TweenPlay .304→1 over .5 s |
+| `Saga_Junko_item` 1400×900 | mesh box `[371.9,265.4,656.2,369.3]`; icon scale `.304→.51908@665→.78988@1229→.96839@1903→1.0@2511`, final box `[75,-175,1250,1250]` | prefab variant box 1600² → 1250 px at stage scale .78125, centred on stage x=700; mesh 840×472.704 ×.78125=656.25×369.3 |
+| `Medal_item` 1280×720 | `avg_medal.png` natural 1248×1460 scale `0@135/259 → .19654@667 → .47675@1205 → .71298@1927 → .75@2515`, final box `[347.5,17.8,585,684.4]` | root TweenPlay 0→1 OutSine .5 s × prefab scale .75; 1248×1460 ×.75 ×.625 =585×684.375 centred |
+
+### Goal round 2 staging-only box-gone traces
+
+- **Chaos' Abyss III `-44-b4-4-2.txt`** (raw1 empty `<黑屏1>0,10>`, raw2 galatea with `BlackMask2`): live initial and first four advances keep `.prologue-black-mask` opacity `0`, background `/images/background/2021white_galatea_old.png`, text advances normally, zero browser errors. Previously opacity went opaque after the first advance and stayed black.
+- **`-25-12-2first.txt` staging raw8** (`<闪屏><黑屏1>` empty text between BOOM raw7 and raw9 narration): after advancing from `BOOM!`, mask opacity `0.0747@400 ms → 0.4869@800 → 0.9112@1250` while BOOM stays displayed; raw9 narration then loads on `black.png` with the queued Shake clip resetting mask to 0, and raw10 `BlackMask2` reveals afterwards. No stuck pending fade.
+
+### Goal rounds 9-19 live quantitative traces
+- **Comm entrance glitch (anniversary/388 first line, 1920x1920 WebGL canvas):** post-fix Wall-Clock burst sampled active RGB differences at ~408 ms and ~638 ms after mount, idle diffs 0 at 784 ms/1505 ms; earlier broken per-rAF version completed in ~0.1 s on fast refresh and skip-motion collapsed CSS lifecycle to 0.0001 ms, now removed. Native frame count 13-19 x 0.032 s => 0.416-0.608 s.
+- **Departure Time I `-41-1-1first.txt`:** pre-fix first visible narration under mask opacity 1.0; post-fix initial + advances mask 0.0 on black.png narration visible; later raw4 background 作战室avg.png reveals.
+- **Chaos' Abyss III `-44-b4-4-2.txt`:** initial + 4 advances mask 0.0 on 2021white_galatea_old.png, zero errors.
+- **Singularity `-16-2-1.txt`:** mask 0.0 through opening raw2 '+' pages (p1-p3); after final page advance mask rises 0.1473 (BlackMask1 start), no early/repeated fade.
+- **Blank-speaker dimming `-44-a4-1a.txt`:** c20 AN94/5 lit dimmed=false, RPK16/5 dimmed=true; blank narrator c22 pre-fix both dimmed=true (remote Set{''}), post-fix AN94/5 dimmed=false RPK16/5 dimmed=true, remote Set empty.
+
+### Goal rounds 28-30 comm exit lifecycle trace
+- `anniversary/388.txt` live advance: comm root initially `sprite comm-box comm-slot-M`, computed display `block`; on leaving it enters `sprite-leave-from sprite-leave-active` with computed display `block` (not hidden), so comm-hide lifecycle/exit burst remain visible after scoping ordinary portrait exit hide to `:not(.comm-box)`.
+
+## Goal round 38 native `BIN_SlowIn` timing reference (binary-derived, not yet live/frame-captured)
+
+Source of truth: installed EN build `resources.assets` TweenFade 229053 on `BackGroundTemp` GameObject 13354 + `GameAssembly.dll` bodies `TweenFade.Play` RVA 0x11A0690, `EaseManager.Evaluate` RVA 0x2F14600, `AVGBackgroundController.BackgroundSlowIn` RVA 0x1A31DA0, `OnBackgroundSlowInFinish` RVA 0x1A351F0. Serialized `duration=1.5f`, `delay=0`, `easeType=0` (Ease.Unset -> default OutQuad `u*(2-u)`), `from=0`, target = OriginalAlpha 1; invoke constant at VA 0x183D0F1DC = bytes `00 00 c0 3f` = 1.5f. Clone is destroyed only at the 1.5 s handoff, after alpha reaches 1.0, so there is no last-frame jump.
+
+Reader model `binSlowInOpacityAt(elapsedMs, 1500)` in `src/story/binSlowIn.ts`; exact rational samples pinned in `test/bin-slow-in.test.ts`:
+
+| elapsed ms | u=elapsed/1500 | OutQuad u*(2-u) | alpha / overlay opacity |
+|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 |
+| 250 | 1/6 | 11/36 | 0.305556 |
+| 500 | 1/3 | 5/9 | 0.555556 |
+| 750 | 1/2 | 3/4 | 0.750000 |
+| 1000 | 2/3 | 8/9 | 0.888889 |
+| 1250 | 5/6 | 35/36 | 0.972222 |
+| 1500 | 1 | 1 | 1.000000 |
+
+Coverage: 7/7 EN raw occurrences in `-20-3-2end.txt` mapped to compiled background lines [408,414,418,424,428,434,460]; 7/7 CN relocated tokens mapped to CN lines [414,420,424,430,434,440,466]. Static DOM wiring asserts the overlay is rendered above the base image and all advance/skim/disable paths finish the handoff. **Unverified this round:** no archived native frames were available for a pixel diff and the reader dev server was not running, so live DOM opacity samples and native-frame pixel identity for this transition remain open (the binary-derived duration/easing are exact, implementation wiring is unit-tested only).

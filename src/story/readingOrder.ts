@@ -24,29 +24,105 @@ export interface ReadingOrderEntry {
    * official manga does not cover).
    */
   mangaBundle?: boolean;
+  /** Night Battle ("Midnight") side chapter, matched to its own Night Stage chapter. */
+  nightStage?: boolean;
+  /** Optional side entry: skipped by automatic progression and excluded from read %. */
+  optional?: boolean;
+  /**
+   * Pre-GFL2 bonus content: listed after the GFL2 sequel notice on the home
+   * page and skipped by automatic next-chapter / next-unread suggestions.
+   */
+  bonus?: boolean;
 }
 
 type OrderEntry = Omit<ReadingOrderEntry, 'saga'>;
 
 export const READING_ORDER_TITLE = 'GFL1 Reader';
 
-export const READING_ORDER_SAGAS = [
+export const READING_ORDER_ARC_SAGAS = [
   'Sangvis Ferri Arc',
   'KCCO Arc',
   'Berlin Arc',
+  'Avernus Arc',
   'Frankfurt Arc',
 ] as const;
 
+export const READING_ORDER_BONUS_SAGA = 'Pre-GFL2 Bonus Content';
+
+export const READING_ORDER_SAGAS = [
+  ...READING_ORDER_ARC_SAGAS,
+  READING_ORDER_BONUS_SAGA,
+] as const;
+
+/** Optional side content: shown blue and never required for the reading %. */
+export function readingEntryIsOptional(
+  entry: Pick<ReadingOrderEntry, 'optional' | 'bonus'>,
+): boolean {
+  return entry.optional === true || entry.bonus === true;
+}
+
+/** File keys that count toward the reading percentage (optional entries do not). */
+export function mandatoryReadingKeys(
+  entries: readonly Pick<ResolvedReadingEntry, 'keys' | 'optional' | 'bonus'>[],
+): string[] {
+  return [...new Set(
+    entries
+      .filter((entry) => !readingEntryIsOptional(entry))
+      .flatMap((entry) => entry.keys),
+  )];
+}
+
+/**
+ * First mandatory reading-order entry with unread content. Selection starts at
+ * the beginning of the reading order rather than at the last-read chapter, so
+ * unfinished earlier chapters are not skipped. Pass the chapter being offered
+ * as Resume to exclude it from the Next chapter action.
+ */
+export function nextUnfinishedReadingEntry<
+  T extends Pick<ResolvedReadingEntry, 'keys' | 'optional' | 'bonus'>,
+>(
+  entries: readonly T[],
+  isRead: (key: string) => boolean,
+  exclude?: T,
+): T | undefined {
+  return entries.find((entry) => (
+    entry !== exclude
+    && !readingEntryIsOptional(entry)
+    && entry.keys.some((key) => !isRead(key))
+  ));
+}
+
 function main(title: string, chapter: number, note?: string): OrderEntry {
   return { title, chapterNumber: chapter, note };
+}
+
+/** Night Battle ("Midnight") side chapter, matched to its own Night Stage chapter. */
+function night(title: string, chapter: number): OrderEntry {
+  return {
+    title,
+    chapterNumber: chapter,
+    note: 'Night Stage',
+    nightStage: true,
+    mangaBundle: false,
+  };
 }
 
 function mod(title: string, ...names: string[]): OrderEntry {
   return { title, chapterType: 'upgrading', chapterNames: names };
 }
 
-const BEGINNING: OrderEntry[] = [
-  { title: 'Opening', chapterNames: ['Prologue'] },
+const BONUS_ENTRY = { bonus: true } as const;
+const bonusNight = (title: string, chapter: number): OrderEntry => ({
+  ...night(title, chapter),
+  ...BONUS_ENTRY,
+});
+const bonusMod = (name: string): OrderEntry => ({
+  ...mod(`${name} MOD`, name),
+  ...BONUS_ENTRY,
+});
+
+const SANGFIS: OrderEntry[] = [
+  { title: 'Prologue', chapterNames: ['Prologue'] },
   main('Chapter 0', 0),
   main('Chapter 1', 1),
   main('Chapter 2', 2),
@@ -55,36 +131,44 @@ const BEGINNING: OrderEntry[] = [
   main('Chapter 5', 5),
   main('Operation Cube', 5.5, '5.5'),
   main('Chapter 6', 6),
+  night('One-Week Teammates', 4),
   main('Chapter 7', 7),
   { ...main('Arctic Warfare', 7.5, '7.5'), mangaBundle: false },
   { ...main('Operation Cube+', 7.75, '7.75'), mangaBundle: false },
   main('Chapter 8', 8),
-  main('Deep Dive', 8.5, '8.5'),
   main('Chapter 9', 9),
+  main('Deep Dive', 8.5, '8.5'),
+  {
+    title: 'Audio Files',
+    chapterNames: ['EP. 8.5 Audio Files'],
+    mangaBundle: false,
+    nightStage: true,
+    optional: true,
+  },
   main('Chapter 10', 10),
+  { ...main('Singularity', 10.5, '10.5'), mangaBundle: false },
   mod('ST AR-15 MOD', 'ST AR-15'),
+  mod('M4A1 MOD', 'M4A1'),
 ];
 
-const SINGULARITY: OrderEntry[] = [
-  main('Singularity', 10.5, '10.5'),
-  mod('M4A1 MOD', 'M4A1'),
+const KCCO: OrderEntry[] = [
   main('Continuum Turbulence', 10.75, '10.75'),
   mod('UMP45 MOD', 'UMP45'),
   mod('M4 SOPMOD II MOD', 'M4 SOPMOD II', 'SOPMOD II'),
   main('Chapter 11', 11),
-  main('Isomer', 11.5, '11.5'),
   mod('UMP9 MOD', 'UMP9'),
   mod('HK416 MOD', '416', 'HK416'),
+  main('Isomer', 11.5, '11.5'),
   main('Shattered Connexion', 11.75, '11.75'),
   main('Chapter 12', 12),
   main('Polarized Light', 12.5, '12.5'),
   mod('M950A MOD', 'M950A'),
   mod('M500 MOD', 'M500'),
-  main('Chapter 13', 13),
-  mod('RO635 MOD', 'RO635'),
 ];
 
-const LATER: OrderEntry[] = [
+const BERLIN: OrderEntry[] = [
+  main('Chapter 13', 13),
+  mod('RO635 MOD', 'RO635'),
   main('Dual Randomness', 13.25, '13.25'),
   mod('G11 MOD', 'Gr G11', 'G11'),
   main('Mirror Stage', 13.5, '13.5'),
@@ -92,14 +176,17 @@ const LATER: OrderEntry[] = [
   mod('AN-94 MOD', 'AN-94'),
   mod('AK-15 MOD', 'AK-15'),
   main('Fixed Point', 13.8, '13.8'),
+];
+
+const AVERNUS: OrderEntry[] = [
   main('Longitudinal Strain', 13.9, '13.9'),
   main('Eclipses & Saros', 13.95, '13.95'),
   { title: 'Maze Guess', chapterNames: ['Maze Guess'], chapterType: 'event' },
   main('Slow Shock', 14, '14'),
-  { title: 'Lost in Thoughts', chapterNames: ['Lost in Thoughts'], chapterType: 'event' },
 ];
 
 const FRANKFURT: OrderEntry[] = [
+  { title: 'Lost in Thoughts', chapterNames: ['Lost in Thoughts'], chapterType: 'event' },
   main('The Summer Garden of Forking Paths', 15.1, '15.1'),
   main('Cartesian Theater', 15.2, '15.2'),
   main('Zero Charge', 15.3, '15.3'),
@@ -112,15 +199,62 @@ const FRANKFURT: OrderEntry[] = [
   main('Quantum Fluctuation', 15.9, '15.9'),
 ];
 
+/**
+ * Pre-GFL2 bonus material, ordered by the featured character's first GFL2
+ * appearance (CN release) and then by original GFL1 release order when
+ * characters debuted together:
+ * - 2023-12 launch: Groza/Nagant/Mosin-Nagant → Night 3; Mosin-Nagant &
+ *   Nagant Revolver MODs (GFL2 batch 2, Apr 2018); Stechkin MOD (batch 7,
+ *   Dec 2019); Sabrina/SPAS-12 → SPAS-12 MOD (released after batch 18).
+ * - 2024-01 Centaureissi/G36 → G36 MOD (batch 4, Nov 2018).
+ * - 2024-04 Makiatto/WA2000 → Night 1 (2016-09-22) then Night 10 (2019-11-07).
+ * - 2024-07 Dushevnaya/KSVK → KSVK MOD (batch 8, Apr 2020).
+ * - 2024-08 Papasha/PPSh-41 → PPSh-41 MOD (batch 14, Jan 2022).
+ * - Suomi debuted 2024-06 but her MOD story features Papasha's and
+ *   Mosin-Nagant's released MOD material, so Suomi MOD (batch 15) follows
+ *   PPSh-41 MOD by exception.
+ * - 2024-12 Peri/MP5 → MP5 MOD (batch 6, Aug 2019).
+ * - 2025-01 Qiuhua/Type 97 Shotgun → Night 5 (2017-02-23) then Type 97
+ *   Shotgun MOD (batch 9, Aug 2020; its older Type 64 MOD reference is not
+ *   part of the GFL2 bonus list).
+ * - 2025-09 Helen/DP-12 → DP-12 MOD (batch 17, 2023); the Stechkin MOD
+ *   material it references is already listed earlier.
+ * - 2026-05 Welrod → Night 8 (2018-05-24) then Welrod MkII MOD (batch 11,
+ *   Feb 2021).
+ * Only GFL2 playable returnees not already in the five arcs are included.
+ * M1895 appears as the Nagant Revolver chapter.
+ */
+const BONUS: OrderEntry[] = [
+  bonusNight('Anonymous Rescue', 3),
+  bonusMod('Mosin-Nagant'),
+  bonusMod('Nagant Revolver'),
+  bonusMod('Stechkin'),
+  bonusMod('SPAS-12'),
+  bonusMod('G36'),
+  bonusNight('Petite Courier', 1),
+  bonusNight('The Battlefield without Her', 10),
+  bonusMod('KSVK'),
+  bonusMod('PPSh-41'),
+  bonusMod('Suomi'),
+  bonusMod('MP5'),
+  bonusNight('Peculiar Vendor', 5),
+  bonusMod('Type 97 Shotgun'),
+  bonusMod('DP-12'),
+  bonusNight('Eagle and the Jackdaw', 8),
+  bonusMod('Welrod MkII'),
+];
+
 function withSaga(entries: OrderEntry[], saga: string): ReadingOrderEntry[] {
   return entries.map((entry) => ({ ...entry, saga }));
 }
 
 export const READING_ORDER: ReadingOrderEntry[] = [
-  ...withSaga(BEGINNING, READING_ORDER_SAGAS[0]),
-  ...withSaga(SINGULARITY, READING_ORDER_SAGAS[1]),
-  ...withSaga(LATER, READING_ORDER_SAGAS[2]),
-  ...withSaga(FRANKFURT, READING_ORDER_SAGAS[3]),
+  ...withSaga(SANGFIS, READING_ORDER_ARC_SAGAS[0]),
+  ...withSaga(KCCO, READING_ORDER_ARC_SAGAS[1]),
+  ...withSaga(BERLIN, READING_ORDER_ARC_SAGAS[2]),
+  ...withSaga(AVERNUS, READING_ORDER_ARC_SAGAS[3]),
+  ...withSaga(FRANKFURT, READING_ORDER_ARC_SAGAS[4]),
+  ...withSaga(BONUS, READING_ORDER_BONUS_SAGA),
 ];
 
 /**
@@ -130,7 +264,7 @@ export const READING_ORDER: ReadingOrderEntry[] = [
  */
 export function mangaBundleKeys(entries: readonly ResolvedReadingEntry[]): string[] {
   return entries
-    .filter((entry) => entry.saga === READING_ORDER_SAGAS[0]
+    .filter((entry) => entry.saga === READING_ORDER_ARC_SAGAS[0]
       && entry.chapterType !== 'upgrading'
       && entry.mangaBundle !== false)
     .flatMap((entry) => entry.keys);
@@ -182,23 +316,39 @@ export function resolveReadingOrder(chapters: GfChaptersInfo): ResolvedReadingEn
   return READING_ORDER.map((entry, index) => {
     let matched: Chapter | undefined;
     if (entry.chapterNumber !== undefined) {
-      const candidates = (chapters.main ?? []).filter(
+      let candidates = (chapters.main ?? []).filter(
         (chapter) => parseChapterNumber(chapter.name) === entry.chapterNumber,
       );
+      if (entry.nightStage) {
+        const nightCandidates = candidates.filter((chapter) => (
+          /night stage$/i.test(chapter.name)
+        ));
+        if (nightCandidates.length > 0) {
+          candidates = nightCandidates;
+        }
+      }
       matched = candidates.find((chapter) => !used.has(chapter)) ?? candidates[0];
     } else if (entry.chapterNames) {
       const types: ChapterType[] = entry.chapterType
         ? [entry.chapterType]
         : (['main', 'event', 'colab', 'upgrading', 'bonding'] as ChapterType[]);
       const pool = types.flatMap((type) => chapters[type] ?? []);
+      // Prefer an exact chapter-name match before fuzzy alias matching, so
+      // e.g. "G36" never resolves to the shorter "G3" chapter.
+      for (let i = 0; i < entry.chapterNames.length && !matched; i += 1) {
+        const target = normalizeName(entry.chapterNames[i]);
+        matched = pool.find(
+          (chapter) => !used.has(chapter) && normalizeName(chapter.name) === target,
+        );
+      }
       for (let i = 0; i < entry.chapterNames.length; i += 1) {
+        if (matched) {
+          break;
+        }
         const alias = entry.chapterNames[i];
         matched = pool.find(
           (chapter) => !used.has(chapter) && nameMatches(chapter.name, alias),
         );
-        if (matched) {
-          break;
-        }
       }
     }
     const matchedChapters = matched ? [matched] : [];

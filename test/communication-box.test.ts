@@ -25,6 +25,8 @@ import {
   commBoxPortraitRect,
   commBoxSlotForIndex,
   commBoxStateAtTime,
+  commFocusSpeakerId,
+  isCommDimmedPortrait,
 } from '../src/story/communicationBox';
 
 const close = (actual: number, expected: number, tolerance = 1e-9) => {
@@ -87,6 +89,32 @@ test('slot allocation follows the reader portrait convention', () => {
     [commBoxSlotForIndex(0, 3), commBoxSlotForIndex(1, 3), commBoxSlotForIndex(2, 3)],
     ['L', 'M', 'R'],
   );
+});
+
+test('comm focus dims the live speaker and the framed portrait by who is speaking', () => {
+  // Ground Zero -24-1-1 lines 26/28/30: one live stage portrait plus one
+  // framed comm portrait; native dims whichever one is not the active speaker.
+  const kalina = 'NPC-Kalin/8';
+  const m1928 = 'M1928A1/0';
+  const comm91 = '9A91/0';
+  const remote = new Set([m1928]);
+  // Thompson (alias M1928A1) speaks from the comm box: Kalina dims, card bright.
+  assert.equal(isCommDimmedPortrait(kalina, m1928, remote), true);
+  assert.equal(isCommDimmedPortrait(m1928, m1928, remote), false);
+  // Kalina speaks on the live stage: the framed comm portrait dims instead.
+  assert.equal(isCommDimmedPortrait(kalina, kalina, remote), false);
+  assert.equal(isCommDimmedPortrait(m1928, kalina, remote), true);
+  // 9A-91 remote line / Kalina answering with the 9A-91 card still on screen.
+  assert.equal(isCommDimmedPortrait(comm91, comm91, new Set([comm91])), false);
+  assert.equal(isCommDimmedPortrait(comm91, kalina, new Set([comm91])), true);
+  // A generic/unmapped speaker label on a lone remote card keeps that card lit
+  // and dims the stage, instead of leaving every stage portrait bright.
+  assert.equal(commFocusSpeakerId(undefined, new Set([m1928])), m1928);
+  assert.equal(isCommDimmedPortrait(kalina, undefined, new Set([m1928])), true);
+  assert.equal(isCommDimmedPortrait(m1928, undefined, new Set([m1928])), false);
+  // No comm box, or an unresolved multi-remote cast: no comm focus override.
+  assert.equal(commFocusSpeakerId(kalina, new Set()), undefined);
+  assert.equal(isCommDimmedPortrait(kalina, undefined, new Set([m1928, comm91])), false);
 });
 
 test('show height grows 273 to 825 over four native Update samples', () => {

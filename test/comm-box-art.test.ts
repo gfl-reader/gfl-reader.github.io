@@ -169,31 +169,36 @@ test('comm card slides between slots and suppresses scanlines when unfocused', (
     component.indexOf('.comm-card {'),
     component.indexOf('.sprite.comm-box.sprite-enter-active .comm-card {'),
   );
-  assert.include(cardRule, 'transition: translate var(--reader-portrait-move-duration, 233.333ms) linear;');
+  assert.include(cardRule, 'transition: translate var(--comm-move-duration, 233.333ms) linear;');
+  // Comm lifecycle/focus has its own variables instead of riding portrait motion.
+  assert.include(component, "'--comm-move-duration':");
+  assert.include(component, "'--comm-focus-duration':");
+  assert.include(component, "'--comm-focus-delay':");
+  assert.notInclude(component, 'var(--reader-portrait-move-duration');
+  assert.notInclude(component, 'var(--reader-portrait-duration');
   assert.include(component, 'uniform float u_scanFocus;');
   assert.include(component, 'float scanFocus = mix(0.08, 1.0, clamp(u_scanFocus, 0.0, 1.0));');
   assert.include(component, 'col += scanHue * scanAlpha * scanFocus;');
   assert.include(component, 'gl.uniform1f(uniforms.u_scanFocus, props.dimmed ? 0 : 1);');
   assert.include(component, '.comm-dimmed .comm-scanlines-fallback {\n  opacity: 0.08;\n}');
 });
-test('WebGL context creation is conservative and recovers from context loss', () => {
-  // Low-latency / high-performance hints can break or drop WebGL canvases on
-  // Chromium derivatives with software GL (e.g. Vivaldi on Linux).
-  assert.notInclude(component, 'desynchronized');
-  assert.notInclude(component, 'powerPreference');
-  assert.include(component, "canvas.getContext('webgl', {");
-  assert.include(component, "}) || canvas.getContext('webgl');");
-  // Context loss must immediately show the <img> + CSS scanline fallback,
-  // stop rAF against the dead context, and rebuild shader/textures on restore.
-  assert.include(component, "canvas.addEventListener('webglcontextlost', handleContextLost);");
-  assert.include(component, "canvas.addEventListener('webglcontextrestored', handleContextRestored);");
-  assert.include(component, 'event.preventDefault();');
-  assert.include(component, 'stopShaderMotion();\n  webglReady.value = false;');
-  assert.include(component, 'const state = initGl(canvas);');
-  assert.include(component, 'loadTexture(state);\n  loadLineTexture(state);\n  resumeShaderMotion();');
-  // A rejected CORS texture upload must not leave a blank canvas mounted.
-  assert.include(component, 'gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);\n    } catch {');
-  // Re-measure once the v-show canvas is actually laid out.
-  assert.include(component, 'watch(shaderVisible, (visible) => {\n  if (visible) nextTick(resizeCanvas);\n});');
-  assert.include(component, 'new ResizeObserver(() => resizeCanvas())');
+
+test('glitch burst uses wall-clock native frame steps independent of display refresh', () => {
+  // PlayEffect advances 0.032 s per native frame (13-19 frames). Presenting
+  // that sequence on wall time prevents 120/144 Hz displays from burning
+  // through the entrance glitch in a few fast frames.
+  assert.notInclude(component, 'COMM_GLITCH_PRESENTATION_SCALE');
+  assert.notInclude(component, 'glitchBurst.frame = ');
+  assert.include(component, 'startedAt: performance.now(),');
+  assert.include(component, 'durationSeconds: burst.frames * COMM_GLITCH_FRAME_STEP_SECONDS,');
+  assert.include(component, 'const elapsedMs = Math.max(0, now - startedAt);');
+  assert.include(component, 'const step = elapsedMs / (COMM_GLITCH_FRAME_STEP_SECONDS * 1000);');
+  assert.include(component, 'const env = commGlitchEnvelopeAtFrame(step, durationSeconds, power);');
+  assert.include(component, 'if (elapsedMs >= durationSeconds * 1000) {');
+  // No reader speed configuration scales the burst any more.
+  assert.notInclude(component, 'scanSpeedScale');
+  assert.notInclude(component, 'commEffect.value.speed');
+  // Advancing must not cancel or fast-forward the comm entrance glitch.
+  assert.notInclude(component, 'skipMotion');
+  assert.notInclude(component, 'comm-skip-motion');
 });

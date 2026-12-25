@@ -1,4 +1,7 @@
-import { routedNodeEdgePath } from './edgeRouting';
+import { COLUMN_GAP, NODE_HEIGHT, ROW_PITCH } from './gridMetrics';
+import { routeSingleGridEdge } from './gridRouting';
+
+export { COLUMN_GAP, NODE_HEIGHT, ROW_PITCH } from './gridMetrics';
 
 /**
  * Deterministic grid layout for Storyline Connections.
@@ -10,13 +13,6 @@ import { routedNodeEdgePath } from './edgeRouting';
  * merge centres between its incoming lanes, and a chain with a single
  * predecessor/successor keeps its lane. Coordinates are top-left of the box.
  */
-/** Rendered .story-node box height: 20px content + 8px padding + 2px borders. */
-export const NODE_HEIGHT = 30;
-/** Tight but non-touching row rhythm: 30px box + 28px gap. */
-export const ROW_PITCH = 58;
-/** Clear horizontal gap between the widest boxes of adjacent columns. */
-export const COLUMN_GAP = 32;
-
 export interface ChartNodeInput {
   id: string;
   label: string;
@@ -81,7 +77,284 @@ export function centeredOffset(count: number, index: number): number {
   return index < count / 2 ? index - count / 2 : index - count / 2 + 1;
 }
 
-function layoutGraph(nodes: ChartNodeInput[], edges: ChartEdgeInput[]): GridLayout {
+/**
+ * Compact lane assignment for branching (non-dead-end) chapters.
+ *
+ * The greedy column sweep above is a good initial guess but can push one
+ * fork's children several lanes away when another fork occupies its preferred
+ * lane. Here lanes are refined globally so every fork keeps the same small
+ * centred split (odd counts may keep a middle child), while single-child
+ * chains stay straight unless a small bend is needed to avoid a collision.
+ * The search is deterministic (seeded local search) and runs only for the few
+ * chapters that actually contain forks.
+ */
+function optimizeForkRows(
+  nodes: ChartNodeInput[],
+  columns: string[][],
+  predecessors: Map<string, string[]>,
+  successors: Map<string, string[]>,
+  initialRows: Map<string, number>,
+): Map<string, number> {
+  const ids = nodes.map((node) => node.id);
+  const indexById = new Map(ids.map((id, index) => [id, index]));
+  const count = ids.length;
+  const nodeColumn = ids.map((id) => {
+    const column = columns.findIndex((list) => list.includes(id));
+    return column >= 0 ? column : 0;
+  });
+  const nodeInitialRow = ids.map((id) => initialRows.get(id) ?? 0);
+  const pred: number[][] = ids.map(() => []);
+  const succ: number[][] = ids.map(() => []);
+  ids.forEach((id, index) => {
+    predecessors.get(id)?.forEach((predId) => {
+      const predIndex = indexById.get(predId);
+      if (predIndex !== undefined) pred[index].push(predIndex);
+    });
+    successors.get(id)?.forEach((succId) => {
+      const succIndex = indexById.get(succId);
+      if (succIndex !== undefined) succ[index].push(succIndex);
+    });
+    pred[index].sort((left, right) => left - right);
+    succ[index].sort((left, right) => left - right);
+  });
+
+  // A lane family is one straight chain. It ends at a fork, starts again at
+  // each fork child, and starts again at a merge. Every node in a family
+  // shares one row, so moving a branch never bends it in the middle.
+  const lanes = ids.map((_, index) => index);
+  const findLane = (index: number): number => {
+    let root = index;
+    while (lanes[root] !== root) root = lanes[root];
+    let current = index;
+    while (lanes[current] !== current) {
+      const next = lanes[current];
+      lanes[current] = root;
+      current = next;
+    }
+    return root;
+  };
+  const joinLane = (left: number, right: number) => {
+    const leftRoot = findLane(left);
+    const rightRoot = findLane(right);
+    if (leftRoot !== rightRoot) lanes[rightRoot] = leftRoot;
+  };
+  for (let node = 0; node < count; node += 1) {
+    if (succ[node].length === 1) {
+      const next = succ[node][0];
+      if (pred[next].length === 1) joinLane(node, next);
+    }
+  }
+  const familyByRoot = new Map<number, number>();
+  const familyOf = new Array<number>(count).fill(0);
+  const families: number[][] = [];
+  for (let index = 0; index < count; index += 1) {
+    const root = findLane(index);
+    let familyId = familyByRoot.get(root);
+    if (familyId === undefined) {
+      familyId = families.length;
+      familyByRoot.set(root, familyId);
+      families.push([]);
+    }
+    familyOf[index] = familyId;
+    families[familyId].push(index);
+  }
+
+  const initialBases = families.map((members) => {
+    const candidates = members.map((index) => nodeInitialRow[index])
+      .sort((left, right) => left - right);
+    return candidates[Math.floor(candidates.length / 2)];
+  });
+  const bases = [...initialBases];
+  const rows = new Array<number>(count).fill(0);
+  const occ: Map<number, number>[] = columns.map(() => new Map<number, number>());
+  const applyDelta = (familyId: number, delta: number) => {
+    bases[familyId] += delta;
+    families[familyId].forEach((index) => {
+      const columnRows = occ[nodeColumn[index]];
+      const oldRow = rows[index];
+      const oldCount = columnRows.get(oldRow) ?? 0;
+      if (oldCount <= 1) columnRows.delete(oldRow);
+      else columnRows.set(oldRow, oldCount - 1);
+      const nextRow = oldRow + delta;
+      rows[index] = nextRow;
+      columnRows.set(nextRow, (columnRows.get(nextRow) ?? 0) + 1);
+    });
+  };
+  const reset = (source: readonly number[]) => {
+    occ.forEach((map) => map.clear());
+    bases.splice(0, bases.length, ...source);
+    for (let index = 0; index < count; index += 1) {
+      const row = bases[familyOf[index]];
+      rows[index] = row;
+      const columnRows = occ[nodeColumn[index]];
+      columnRows.set(row, (columnRows.get(row) ?? 0) + 1);
+    }
+  };
+
+  const forks = ids.map((_, index) => index)
+    .filter((index) => succ[index].length >= 2)
+    .map((index) => ({
+      parent: index,
+      children: succ[index],
+      desired: succ[index].map((_, order) => centeredOffset(succ[index].length, order)),
+    }));
+  const merges: number[] = ids.map((_, index) => index)
+    .filter((index) => pred[index].length > 1);
+  const branchSubtrees = forks.map((fork) => fork.children.map((child) => {
+    const nodesInBranch: number[] = [];
+    const seen = new Set<number>();
+    const stack = [child];
+    while (stack.length > 0) {
+      const node = stack.pop()!;
+      if (!seen.has(node) && pred[node].length <= 1) {
+        seen.add(node);
+        nodesInBranch.push(node);
+        stack.push(...succ[node]);
+      }
+    }
+    return nodesInBranch;
+  }));
+  const forkWeight = 800;
+  const mergeWeight = 800;
+  const collisionWeight = 5000000;
+  const orderingPenalty = 5000000;
+  const signPenalty = 5000000;
+  const crossingPenalty = 5000000;
+  const branchCrossingCost = () => {
+    let crossings = 0;
+    branchSubtrees.forEach((subtree) => {
+      for (let upper = 0; upper < subtree.length; upper += 1) {
+        const upperByColumn = new Map<number, number>();
+        subtree[upper].forEach((node) => {
+          const column = nodeColumn[node];
+          const previous = upperByColumn.get(column);
+          const row = previous === undefined ? rows[node] : Math.max(previous, rows[node]);
+          upperByColumn.set(column, row);
+        });
+        for (let lower = upper + 1; lower < subtree.length; lower += 1) {
+          const lowerByColumn = new Map<number, number>();
+          subtree[lower].forEach((node) => {
+            const column = nodeColumn[node];
+            const previous = lowerByColumn.get(column);
+            const row = previous === undefined ? rows[node] : Math.min(previous, rows[node]);
+            lowerByColumn.set(column, row);
+          });
+          const crossingsHere = Array.from(upperByColumn.entries()).filter(([column, upperRow]) => {
+            const lowerRow = lowerByColumn.get(column);
+            return lowerRow !== undefined && upperRow >= lowerRow;
+          }).length;
+          crossings += crossingsHere;
+        }
+      }
+    });
+    return crossings * crossingPenalty;
+  };
+  const energy = () => {
+    let total = 0;
+    forks.forEach((fork) => {
+      let previousRow = Number.NEGATIVE_INFINITY;
+      fork.children.forEach((child, order) => {
+        const actual = rows[child] - rows[fork.parent];
+        const desired = fork.desired[order];
+        total += Math.abs(actual - desired) * forkWeight;
+        if (desired !== 0 && Math.sign(actual) !== Math.sign(desired)) total += signPenalty;
+        if (rows[child] <= previousRow) total += orderingPenalty;
+        previousRow = rows[child];
+      });
+    });
+    merges.forEach((merge) => {
+      const predRows = pred[merge].map((index) => rows[index]);
+      const target = (Math.min(...predRows) + Math.max(...predRows)) / 2;
+      total += Math.abs(rows[merge] - target) * mergeWeight;
+    });
+    total += branchCrossingCost();
+    rows.forEach((row, index) => {
+      if (pred[index].length === 0) total += Math.abs(row - nodeInitialRow[index]) * 2;
+      total += 0.01 * row * row;
+    });
+    occ.forEach((columnRows) => {
+      columnRows.forEach((occupancy) => {
+        if (occupancy > 1) total += (occupancy - 1) * collisionWeight;
+      });
+    });
+    return total;
+  };
+
+  let globalBest = Number.POSITIVE_INFINITY;
+  let globalBestBases = [...initialBases];
+  const restarts = 6;
+  const steps = 50000;
+  for (let restart = 0; restart < restarts; restart += 1) {
+    reset(initialBases);
+    let current = energy();
+    let best = current;
+    let bestBases = [...bases];
+    let seed = 12345 + count * 97 + restart * 7919;
+    const random = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+    const startTemperature = 900;
+    const endTemperature = 0.1;
+    for (let step = 0; step < steps; step += 1) {
+      const temperature = startTemperature
+        * (endTemperature / startTemperature) ** (step / steps);
+      const familyId = Math.floor(random() * families.length);
+      const direction = random() < 0.5 ? -1 : 1;
+      const move = random() < 0.08 ? direction * 2 : direction;
+      const nextBase = bases[familyId] + move;
+      if (nextBase >= -Math.max(25, count) && nextBase <= Math.max(25, count)) {
+        applyDelta(familyId, move);
+        const next = energy();
+        if (next <= current || random() < Math.exp((current - next) / temperature)) {
+          current = next;
+          if (next < best - 1e-9) {
+            best = next;
+            bestBases = [...bases];
+          }
+        } else {
+          applyDelta(familyId, -move);
+        }
+      }
+    }
+    if (best < globalBest) {
+      globalBest = best;
+      globalBestBases = [...bestBases];
+    }
+  }
+  reset(globalBestBases);
+  let current = energy();
+  let improved = true;
+  while (improved) {
+    improved = false;
+    for (let familyId = 0; familyId < families.length; familyId += 1) {
+      let bestDelta = 0;
+      let bestEnergy = current;
+      for (let delta = -4; delta <= 4; delta += 1) {
+        if (delta !== 0) {
+          applyDelta(familyId, delta);
+          const candidate = energy();
+          applyDelta(familyId, -delta);
+          if (candidate < bestEnergy - 1e-9) {
+            bestEnergy = candidate;
+            bestDelta = delta;
+          }
+        }
+      }
+      if (bestDelta !== 0) {
+        applyDelta(familyId, bestDelta);
+        current = bestEnergy;
+        improved = true;
+      }
+    }
+  }
+  return new Map(ids.map((id, index) => [id, rows[index]]));
+}
+function layoutGraph(
+  nodes: ChartNodeInput[],
+  edges: ChartEdgeInput[],
+  canonicalRoute?: readonly string[],
+): GridLayout {
   const indexById = new Map(nodes.map((node, index) => [node.id, index]));
   const byId = new Map(nodes.map((node) => [node.id, node]));
   const successors = new Map<string, string[]>();
@@ -172,131 +445,238 @@ function layoutGraph(nodes: ChartNodeInput[], edges: ChartEdgeInput[]): GridLayo
 
   const rowOf = new Map<string, number>();
   const isRoot = (id: string) => predecessors.get(id)!.length === 0;
-  columns.forEach((columnNodes) => {
-    const anchored = columnNodes.filter((id) => !isRoot(id));
-    const roots = columnNodes.filter(isRoot);
-    if (anchored.length > 0) {
+  const canonicalNodes = (canonicalRoute ?? []).filter((id) => byId.has(id));
+  const canonicalSet = new Set(canonicalNodes);
+  if (canonicalSet.size >= 2) {
+    // Dead-end chapters: keep the canonical route on one straight lane and
+    // stack every split-off (side branch or dead end) on lanes above it.
+    canonicalSet.forEach((id) => rowOf.set(id, 0));
+    columns.forEach((columnNodes) => {
+      const sideNodes = columnNodes.filter((id) => !canonicalSet.has(id));
+      if (sideNodes.length === 0) return;
       const desired = new Map<string, number>();
-      const anchor = new Map<string, number>();
-      anchored.forEach((id) => {
+      sideNodes.forEach((id) => {
+        const sidePredRows = predecessors.get(id)!
+          .filter((pred) => !canonicalSet.has(pred) && rowOf.has(pred))
+          .flatMap((pred) => {
+            const parentRow = rowOf.get(pred)!;
+            const siblings = successors.get(pred)!;
+            // A side fork keeps the normal centred even-fan symmetry: when
+            // a non-canonical parent has an even number of children, its
+            // off-lane child splits one lane further out rather than sitting
+            // on the parent's own row. This keeps nested dead ends (e.g.
+            // Continuum Turbulence's Red Zone/Vengeance -> Final Order)
+            // visually distinguishable from a straight continuation.
+            if (siblings.length >= 2 && siblings.length % 2 === 0) {
+              // Dead-end chapters only allow split-offs above their straight
+              // canonical lane, so count this node among the off-lane
+              // siblings (catalog order may place the canonical child first).
+              const sideSiblings = siblings.filter((child) => !canonicalSet.has(child));
+              return [parentRow - sideSiblings.indexOf(id) - 1];
+            }
+            return [parentRow];
+          });
+        let lane = -1;
+        if (sidePredRows.length > 0) {
+          lane = Math.round(
+            (Math.min(...sidePredRows) + Math.max(...sidePredRows)) / 2,
+          );
+        }
+        desired.set(id, Math.min(-1, lane));
+      });
+      const used = new Set<number>();
+      [...sideNodes].sort((left, right) => (
+        (desired.get(left)! - desired.get(right)!)
+          || ((indexById.get(left) ?? 0) - (indexById.get(right) ?? 0))
+      )).forEach((id) => {
+        const target = desired.get(id)!;
+        let bestLane = target;
+        let bestDistance = Number.POSITIVE_INFINITY;
+        const lowest = -sideNodes.length - Math.abs(target) - 2;
+        for (let lane = -1; lane >= lowest; lane -= 1) {
+          if (!used.has(lane)) {
+            const distance = Math.abs(lane - target);
+            if (distance < bestDistance) {
+              bestDistance = distance;
+              bestLane = lane;
+            }
+          }
+        }
+        used.add(bestLane);
+        rowOf.set(id, bestLane);
+      });
+    });
+  } else {
+    columns.forEach((columnNodes) => {
+      const forkParentRow = new Map<string, number>();
+      columnNodes.forEach((id) => {
         const preds = predecessors.get(id)!;
-        if (preds.length === 1) {
-          const parent = preds[0];
-          const parentRow = rowOf.get(parent)!;
-          const siblings = successors.get(parent)!;
-          const offset = centeredOffset(siblings.length, siblings.indexOf(id));
-          desired.set(id, parentRow + offset);
-          anchor.set(id, parentRow);
-          return;
+        if (preds.length !== 1) return;
+        const parent = preds[0];
+        if (successors.get(parent)!.length >= 2
+        && successors.get(parent)!.length % 2 === 0 && rowOf.has(parent)) {
+          forkParentRow.set(id, rowOf.get(parent)!);
         }
-        // A merge stays centred between its incoming story lanes. Independent
-        // excerpt roots fanning into a convergence do not drag the main route
-        // off its lane, so prefer the anchored predecessors' lanes.
-        const anchoredRows = preds.filter((pred) => !isRoot(pred))
-          .map((pred) => rowOf.get(pred)!);
-        const rows = anchoredRows.length > 0
-          ? anchoredRows
-          : preds.map((pred) => rowOf.get(pred)!);
-        const middle = (Math.min(...rows) + Math.max(...rows)) / 2;
-        desired.set(id, middle);
-        anchor.set(id, middle);
       });
-      // Nodes wanting the same lane form a collision group. Place the group in
-      // the contiguous block of lanes closest to its desired row, breaking ties
-      // toward the lanes its parents already occupy. This keeps single-child
-      // side tracks on their own lane instead of pushing a whole column down.
-      const groups = new Map<number, string[]>();
-      anchored.forEach((id) => {
-        const target = Math.floor(desired.get(id)! + 0.5);
-        if (!groups.has(target)) {
-          groups.set(target, []);
-        }
-        groups.get(target)!.push(id);
-      });
-      let previous = Number.NEGATIVE_INFINITY;
-      [...groups.keys()].sort((left, right) => left - right).forEach((target) => {
-        const group = groups.get(target)!.sort((left, right) => (
-          (desired.get(left)! - desired.get(right)!)
+      const anchored = columnNodes.filter((id) => !isRoot(id));
+      const roots = columnNodes.filter(isRoot);
+      if (anchored.length > 0) {
+        const desired = new Map<string, number>();
+        const anchor = new Map<string, number>();
+        anchored.forEach((id) => {
+          const preds = predecessors.get(id)!;
+          if (preds.length === 1) {
+            const parent = preds[0];
+            const parentRow = rowOf.get(parent)!;
+            const siblings = successors.get(parent)!;
+            const offset = centeredOffset(siblings.length, siblings.indexOf(id));
+            desired.set(id, parentRow + offset);
+            anchor.set(id, parentRow);
+            return;
+          }
+          // A merge stays centred between its incoming story lanes. Independent
+          // excerpt roots fanning into a convergence do not drag the main route
+          // off its lane, so prefer the anchored predecessors' lanes.
+          const anchoredRows = preds.filter((pred) => !isRoot(pred))
+            .map((pred) => rowOf.get(pred)!);
+          const rows = anchoredRows.length > 0
+            ? anchoredRows
+            : preds.map((pred) => rowOf.get(pred)!);
+          const middle = (Math.min(...rows) + Math.max(...rows)) / 2;
+          desired.set(id, middle);
+          anchor.set(id, middle);
+        });
+        // Nodes wanting the same lane form a collision group. Place the group in
+        // the contiguous block of lanes closest to its desired row, breaking ties
+        // toward the lanes its parents already occupy. This keeps single-child
+        // side tracks on their own lane instead of pushing a whole column down.
+        const groups = new Map<number, string[]>();
+        anchored.forEach((id) => {
+          const target = Math.floor(desired.get(id)! + 0.5);
+          if (!groups.has(target)) {
+            groups.set(target, []);
+          }
+          groups.get(target)!.push(id);
+        });
+        let previous = Number.NEGATIVE_INFINITY;
+        [...groups.keys()].sort((left, right) => left - right).forEach((target) => {
+          const group = groups.get(target)!.sort((left, right) => (
+            (desired.get(left)! - desired.get(right)!)
             || (anchor.get(left)! - anchor.get(right)!)
             || ((indexById.get(left) ?? 0) - (indexById.get(right) ?? 0))
-        ));
-        const firstStart = Number.isFinite(previous)
-          ? previous + 1
-          : target - group.length - 2;
-        const lastStart = Math.max(target + group.length + 2, firstStart);
-        let bestStart = firstStart;
-        let bestPrimary = Number.POSITIVE_INFINITY;
-        let bestSecondary = Number.POSITIVE_INFINITY;
-        let bestCentre = Number.POSITIVE_INFINITY;
-        for (let start = firstStart; start <= lastStart; start += 1) {
-          let primary = 0;
-          let secondary = 0;
-          group.forEach((id, offset) => {
-            const lane = start + offset;
-            primary += Math.abs(lane - desired.get(id)!);
-            secondary += Math.abs(lane - anchor.get(id)!);
-          });
-          const centre = Math.abs(start + (group.length - 1) / 2 - target);
-          if (primary < bestPrimary - 1e-9
-            || (Math.abs(primary - bestPrimary) <= 1e-9 && secondary < bestSecondary - 1e-9)
-            || (Math.abs(primary - bestPrimary) <= 1e-9
-              && Math.abs(secondary - bestSecondary) <= 1e-9 && centre < bestCentre - 1e-9)) {
-            bestPrimary = primary;
-            bestSecondary = secondary;
-            bestCentre = centre;
-            bestStart = start;
+          ));
+          const firstStart = Number.isFinite(previous)
+            ? previous + 1
+            : target - group.length - 2;
+          let lastStart = Math.max(target + group.length + 2, firstStart);
+          const forkViolations = (start: number) => group.reduce((count, id, offset) => {
+            const forbidden = forkParentRow.get(id);
+            return count + (forbidden !== undefined && start + offset === forbidden ? 1 : 0);
+          }, 0);
+          const hasFreeStart = () => {
+            for (let start = firstStart; start <= lastStart; start += 1) {
+              if (forkViolations(start) === 0) return true;
+            }
+            return false;
+          };
+          while (!hasFreeStart() && lastStart - firstStart < 1000) {
+            lastStart += group.length + 2;
           }
-        }
-        group.forEach((id, offset) => {
-          const row = bestStart + offset;
-          rowOf.set(id, row === 0 ? 0 : row);
+          let bestStart = firstStart;
+          let bestViolations = Number.POSITIVE_INFINITY;
+          let bestPrimary = Number.POSITIVE_INFINITY;
+          let bestSecondary = Number.POSITIVE_INFINITY;
+          let bestCentre = Number.POSITIVE_INFINITY;
+          for (let start = firstStart; start <= lastStart; start += 1) {
+            const violations = forkViolations(start);
+            let primary = 0;
+            let secondary = 0;
+            group.forEach((id, offset) => {
+              const lane = start + offset;
+              primary += Math.abs(lane - desired.get(id)!);
+              secondary += Math.abs(lane - anchor.get(id)!);
+            });
+            const centre = Math.abs(start + (group.length - 1) / 2 - target);
+            const better = violations < bestViolations
+            || (violations === bestViolations && primary < bestPrimary - 1e-9)
+            || (violations === bestViolations && Math.abs(primary - bestPrimary) <= 1e-9
+              && secondary < bestSecondary - 1e-9)
+            || (violations === bestViolations && Math.abs(primary - bestPrimary) <= 1e-9
+              && Math.abs(secondary - bestSecondary) <= 1e-9 && centre < bestCentre - 1e-9);
+            if (better) {
+              bestViolations = violations;
+              bestPrimary = primary;
+              bestSecondary = secondary;
+              bestCentre = centre;
+              bestStart = start;
+            }
+          }
+          group.forEach((id, offset) => {
+            const row = bestStart + offset;
+            rowOf.set(id, row === 0 ? 0 : row);
+          });
+          previous = bestStart + group.length - 1;
         });
-        previous = bestStart + group.length - 1;
-      });
-    }
-    if (roots.length > 0) {
+      }
+      if (roots.length > 0) {
       // Roots with no incoming story sit in the free lanes around the lane
       // their convergence (or first downstream anchored story) occupies.
-      const occupied = new Set(anchored.map((id) => rowOf.get(id)!));
-      const rootGroups = new Map<number, string[]>();
-      roots.forEach((id) => {
-        let anchorRow = 0;
-        for (let index = 0; index < successors.get(id)!.length; index += 1) {
-          const successor = successors.get(id)![index];
-          const known = predecessors.get(successor)!
-            .filter((pred) => !isRoot(pred) && rowOf.has(pred))
-            .map((pred) => rowOf.get(pred)!);
-          if (known.length > 0) {
-            anchorRow = (Math.min(...known) + Math.max(...known)) / 2;
-            break;
-          }
-        }
-        const target = Math.floor(anchorRow + 0.5);
-        if (!rootGroups.has(target)) {
-          rootGroups.set(target, []);
-        }
-        rootGroups.get(target)!.push(id);
-      });
-      [...rootGroups.keys()].sort((left, right) => left - right).forEach((target) => {
-        const group = rootGroups.get(target)!.sort(byCatalog);
-        const chosen: number[] = [];
-        for (let offset = 0; chosen.length < group.length; offset += 1) {
-          const candidates = offset === 0 ? [target] : [target - offset, target + offset];
-          candidates.forEach((lane) => {
-            if (chosen.length < group.length && !occupied.has(lane) && !chosen.includes(lane)) {
-              chosen.push(lane);
+        const occupied = new Set(anchored.map((id) => rowOf.get(id)!));
+        const rootGroups = new Map<number, string[]>();
+        roots.forEach((id) => {
+          let anchorRow = 0;
+          for (let index = 0; index < successors.get(id)!.length; index += 1) {
+            const successor = successors.get(id)![index];
+            const known = predecessors.get(successor)!
+              .filter((pred) => !isRoot(pred) && rowOf.has(pred))
+              .map((pred) => rowOf.get(pred)!);
+            if (known.length > 0) {
+              anchorRow = (Math.min(...known) + Math.max(...known)) / 2;
+              break;
             }
-          });
-        }
-        chosen.sort((left, right) => left - right);
-        group.forEach((id, index) => {
-          const row = chosen[index];
-          rowOf.set(id, row === 0 ? 0 : row);
+          }
+          const target = Math.floor(anchorRow + 0.5);
+          if (!rootGroups.has(target)) {
+            rootGroups.set(target, []);
+          }
+          rootGroups.get(target)!.push(id);
         });
-        chosen.forEach((lane) => occupied.add(lane));
-      });
-    }
-  });
+        [...rootGroups.keys()].sort((left, right) => left - right).forEach((target) => {
+          const group = rootGroups.get(target)!.sort(byCatalog);
+          const chosen: number[] = [];
+          for (let offset = 0; chosen.length < group.length; offset += 1) {
+            const candidates = offset === 0 ? [target] : [target - offset, target + offset];
+            candidates.forEach((lane) => {
+              if (chosen.length < group.length && !occupied.has(lane) && !chosen.includes(lane)) {
+                chosen.push(lane);
+              }
+            });
+          }
+          chosen.sort((left, right) => left - right);
+          group.forEach((id, index) => {
+            const row = chosen[index];
+            rowOf.set(id, row === 0 ? 0 : row);
+          });
+          chosen.forEach((lane) => occupied.add(lane));
+        });
+      }
+    });
+  }
+  // Refine fork lanes once after the whole greedy sweep has finished. Running
+  // the annealer inside the per-column loop repeated the same expensive
+  // search once per column; one pass gives the same settled layout without
+  // blocking the stage map for seconds.
+  const forkNeedsRepair = canonicalSet.size < 2
+    && [...successors.entries()].some(([parent, list]) => (
+      list.length >= 2 && list.some((child, index) => (
+        (rowOf.get(child) ?? 0) - (rowOf.get(parent) ?? 0)
+          !== centeredOffset(list.length, index)
+      ))
+    ));
+  if (forkNeedsRepair) {
+    const optimized = optimizeForkRows(nodes, columns, predecessors, successors, rowOf);
+    optimized.forEach((row, id) => rowOf.set(id, row));
+  }
 
   // One uniform column pitch per chapter: only as wide as its widest label
   // needs, so short-label chapters pack tightly while every column stays aligned.
@@ -358,101 +738,43 @@ function layoutGraph(nodes: ChartNodeInput[], edges: ChartEdgeInput[]): GridLayo
  * Lay out a chapter's stage graph on the fixed grid. Returns nodes in the
  * catalog order they were supplied.
  */
+const LAYOUT_CACHE_LIMIT = 96;
+const LAYOUT_CACHE = new Map<string, GridLayout>();
+
 export function layoutStoryChart(
   nodes: ChartNodeInput[],
   edges: ChartEdgeInput[],
+  options?: { canonicalRoute?: readonly string[] },
 ): GridLayout {
-  return layoutGraph(nodes, edges);
-}
-
-function center(node: GridNode) {
-  return {
-    x: node.x + node.width / 2,
-    y: node.y + node.height / 2,
-    width: node.width,
-  };
-}
-
-function cubicAt(
-  p0: { x: number; y: number },
-  p1: { x: number; y: number },
-  p2: { x: number; y: number },
-  p3: { x: number; y: number },
-  t: number,
-) {
-  const inverse = 1 - t;
-  return {
-    x: inverse ** 3 * p0.x + 3 * inverse ** 2 * t * p1.x
-      + 3 * inverse * t ** 2 * p2.x + t ** 3 * p3.x,
-    y: inverse ** 3 * p0.y + 3 * inverse ** 2 * t * p1.y
-      + 3 * inverse * t ** 2 * p2.y + t ** 3 * p3.y,
-  };
-}
-
-function hitsAnotherBox(
-  point: { x: number; y: number },
-  nodes: GridNode[],
-  source: GridNode,
-  target: GridNode,
-) {
-  return nodes.some((node) => (
-    node.id !== source.id && node.id !== target.id
-    && point.x > node.x - 2 && point.x < node.x + node.width + 2
-    && point.y > node.y - 2 && point.y < node.y + node.height + 2
-  ));
-}
-
-/** Whether the direct centre-to-left-edge S-curve would cut through another box. */
-function directCurveIsBlocked(source: GridNode, target: GridNode, nodes: GridNode[]): boolean {
-  const start = center(source);
-  const targetLeft = target.x;
-  const targetCenter = center(target);
-  const middle = (start.x + targetLeft) / 2;
-  const p1 = { x: middle, y: start.y };
-  const p2 = { x: middle, y: targetCenter.y };
-  const p3 = { x: targetLeft, y: targetCenter.y };
-  for (let step = 1; step < 48; step += 1) {
-    if (hitsAnotherBox(cubicAt(start, p1, p2, p3, step / 48), nodes, source, target)) {
-      return true;
+  let cacheKey = '';
+  nodes.forEach((node) => {
+    cacheKey += `${node.id}|${node.label}|${node.width ?? ''}|${node.height ?? ''};`;
+  });
+  cacheKey += '#';
+  edges.forEach((edge) => {
+    cacheKey += `${edge.source}>${edge.target};`;
+  });
+  cacheKey += `#${(options?.canonicalRoute ?? []).join(',')}`;
+  const cached = LAYOUT_CACHE.get(cacheKey);
+  if (cached) {
+    return cached;
+  }
+  const result = layoutGraph(nodes, edges, options?.canonicalRoute);
+  if (LAYOUT_CACHE.size >= LAYOUT_CACHE_LIMIT) {
+    const oldest = LAYOUT_CACHE.keys().next().value;
+    if (oldest !== undefined) {
+      LAYOUT_CACHE.delete(oldest);
     }
   }
-  return false;
+  LAYOUT_CACHE.set(cacheKey, result);
+  return result;
 }
 
 /**
- * Route one grid edge. Adjacent columns and clear rails are a single straight
- * line or smooth S-curve. Only an edge whose direct curve would cut through an
- * intervening stage box detours through the free half-lane between rows.
+ * Route one grid edge in isolation. StoryChart routes the whole chapter at
+ * once through `routeGridEdges` so neighbouring lines can negotiate lanes
+ * together; this single-edge entry point shares the same geometry rules.
  */
 export function gridEdgePath(source: GridNode, target: GridNode, nodes: GridNode[]): string {
-  const span = target.column - source.column;
-  let corridorRow: number | null = null;
-  if (span >= 2) {
-    if (source.row === target.row) {
-      const blocked = nodes.some((node) => (
-        node.id !== source.id && node.id !== target.id
-        && node.row === source.row
-        && node.column > source.column && node.column < target.column
-      ));
-      if (blocked) {
-        // Hop the free half-lane above the row: a below-row detour crossed
-        // Yellow Zone -> Vengeance / A New Hope curves in Continuum Turbulence.
-        corridorRow = source.row - 0.5;
-      }
-    } else if (directCurveIsBlocked(source, target, nodes)) {
-      // Stay on the half-lane between the endpoint rows: never overshoot past
-      // the target row (the old detour dipped below and hooked back up).
-      corridorRow = target.row > source.row ? target.row - 0.5 : target.row + 0.5;
-    }
-  }
-  if (corridorRow === null) {
-    return routedNodeEdgePath(center(source), center(target), []);
-  }
-  const corridorY = corridorRow * ROW_PITCH + NODE_HEIGHT / 2;
-  const corridorStart = source.x + source.width + COLUMN_GAP / 2;
-  const corridorEnd = target.x - COLUMN_GAP / 2;
-  return routedNodeEdgePath(center(source), center(target), [
-    { x: corridorStart, y: corridorY },
-    { x: corridorEnd, y: corridorY },
-  ]);
+  return routeSingleGridEdge(source, target, nodes);
 }

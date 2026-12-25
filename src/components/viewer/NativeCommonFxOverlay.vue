@@ -21,6 +21,7 @@ import {
   NATIVE_FX,
   atlasColumn,
   createSeededRandom,
+  easeTweenProgress,
   lerp,
   nativeFxDescriptor,
   nativeFxFileUrl,
@@ -38,6 +39,7 @@ import {
   nativeSnowSpeed,
   tuneNativeSnowSpec,
 } from './nativeSnowFx';
+import { getCachedImage } from '../../story/assetCache';
 
 const props = defineProps<{
   codes: string[];
@@ -60,6 +62,7 @@ interface LayerView {
   background: string | null;
   opacity: number;
   filter: string;
+  objectFit?: 'contain' | 'fill';
   left: string;
   top: string;
   width: string;
@@ -129,7 +132,6 @@ const stageStyle = ref<{ width: string; height: string }>({ width: '100%', heigh
 const enabled = computed(() => props.ambientEffects !== false
   && props.reduceMotion !== true && (props.animationSpeed ?? 100) > 0);
 const visibleCodes = computed(() => (enabled.value ? props.codes : []));
-const textures = new Map<string, HTMLImageElement>();
 const failedCodes = new Set<string>();
 let colorScratch: HTMLCanvasElement | null = null;
 const codeStarts: Record<string, number> = {};
@@ -157,7 +159,8 @@ function clockNow(): number {
 function textureFailed(file: string) {
   Object.values(NATIVE_FX).forEach((entry) => {
     const uses = entry.layers.some((layer) => layer.file === file)
-      || entry.particles.some((particle) => particle.file === file);
+      || entry.particles.some((particle) => particle.file === file)
+      || entry.meshes.some((mesh) => mesh.file === file);
     if (uses && props.codes.includes(entry.code) && !failedCodes.has(entry.code)) {
       failedCodes.add(entry.code);
       emit('native-fallback', entry.code);
@@ -166,15 +169,8 @@ function textureFailed(file: string) {
   rt.pools = rt.pools.filter((pool) => !failedCodes.has(pool.code));
 }
 function texture(file: string): HTMLImageElement | null {
-  if (typeof Image === 'undefined') return null;
-  const old = textures.get(file);
-  if (old) return old;
-  const img = new Image();
-  img.decoding = 'async';
-  img.src = nativeFxFileUrl(file);
-  img.addEventListener('error', () => textureFailed(file));
-  textures.set(file, img);
-  return img;
+  const img = getCachedImage(nativeFxFileUrl(file));
+  return img && img.complete && img.naturalWidth > 0 ? img : null;
 }
 /**
  * Colourise one native texture/atlas cell into a reusable scratch canvas:
@@ -401,8 +397,18 @@ function warmPool(pool: Pool): { particles: ParticleState[]; carry: number; fire
   }
   return { particles, carry, firedBursts };
 }
-function makePool(code: string, spec: FxParticleSpec, index: number, start: number): Pool {
+function makePool(
+  code: string,
+  spec: FxParticleSpec,
+  index: number,
+  start: number,
+  broken: Set<string>,
+): Pool | null {
   const tunedSpec = tuneNativeSnowSpec(code, spec);
+  if (!texture(tunedSpec.file)) {
+    broken.add(spec.file);
+    return null;
+  }
   const pool: Pool = {
     code,
     spec: tunedSpec,
@@ -412,7 +418,6 @@ function makePool(code: string, spec: FxParticleSpec, index: number, start: numb
     random: createSeededRandom(spec.seed + index * 131),
     start,
   };
-  texture(tunedSpec.file);
   if (tunedSpec.prewarm) {
     const warm = warmPool(pool);
     pool.particles = warm.particles;
@@ -422,14 +427,18 @@ function makePool(code: string, spec: FxParticleSpec, index: number, start: numb
   return pool;
 }
 
-function addNewPools(code: string, list: Pool[]) {
+function addNewPools(code: string, list: Pool[], broken: Set<string>) {
   const entry = descriptor(code);
   if (!entry) return;
   entry.layers.forEach((layer) => {
-    if (layer.file) texture(layer.file);
+    if (layer.file && !texture(layer.file)) broken.add(layer.file);
+  });
+  entry.meshes.forEach((mesh) => {
+    if (!texture(mesh.file)) broken.add(mesh.file);
   });
   entry.particles.forEach((spec, index) => {
-    list.push(makePool(code, spec, index, rt.elapsed));
+    const pool = makePool(code, spec, index, rt.elapsed, broken);
+    if (pool) list.push(pool);
   });
 }
 /** Reconcile codes: preserve existing phases; retrigger added/duplicated codes. */
@@ -455,10 +464,12 @@ function reconcilePools() {
   Object.keys(previousCount).forEach((code) => {
     if (currentCount[code] === undefined) delete codeStarts[code];
   });
+  const broken = new Set<string>();
   retriggered.forEach((code) => {
     codeStarts[code] = rt.elapsed;
-    addNewPools(code, rt.pools);
+    addNewPools(code, rt.pools, broken);
   });
+  broken.forEach((file) => textureFailed(file));
   rt.lastKey = key;
 }
 
@@ -504,7 +515,7 @@ function paintParticles(ctx: CanvasRenderingContext2D, w: number, h: number) {
   const stageScale = nativeCoverStage(w, h).scale;
   rt.pools.forEach((pool) => {
     const { spec } = pool;
-    const img = textures.get(spec.file);
+    const img = texture(spec.file);
     if (!img) return;
     ctx.globalCompositeOperation = spec.blend === 1 ? 'lighter' : 'source-over';
     const sourceW = img.naturalWidth;
@@ -600,6 +611,24 @@ function updateLayers() {
     if (!entry) return;
     const t = Math.max(0, rt.elapsed - (codeStarts[code] ?? rt.elapsed));
     if (entry.windowSeconds !== null && t >= entry.windowSeconds) return;
+    entry.meshes.forEach((mesh) => {
+      texture(mesh.file);
+      if (mesh.opacity <= 0.0015) return;
+      next.push({
+        id: `${code}:mesh:${mesh.node}`,
+        kind: 'image',
+        file: mesh.file,
+        background: null,
+        opacity: Math.max(0, Math.min(1, mesh.opacity)),
+        filter: 'none',
+        objectFit: 'fill',
+        left: '50%',
+        top: '50%',
+        width: `${((mesh.boxW / STAGE_W) * 100).toFixed(4)}%`,
+        height: `${((mesh.boxH / STAGE_H) * 100).toFixed(4)}%`,
+        cssTransform: 'translate(-50%,-50%)',
+      });
+    });
     entry.layers.forEach((layer) => {
       if (layer.file) texture(layer.file);
       const clipTime = layer.clip && layer.loop && layer.durationSeconds
@@ -617,6 +646,18 @@ function updateLayers() {
       }
       if (sample?.sizeY !== null && sample && layer.sizeY > 0) {
         sy *= sample.sizeY / layer.sizeY;
+      }
+      if (layer.tween) {
+        const local = t - layer.tween.delaySeconds;
+        const progress = layer.tween.durationSeconds > 0
+          ? Math.max(0, Math.min(1, local / layer.tween.durationSeconds)) : 1;
+        const tweenScale = lerp(
+          layer.tween.from,
+          layer.tween.to,
+          easeTweenProgress(layer.tween.ease, progress),
+        );
+        sx *= tweenScale;
+        sy *= tweenScale;
       }
       const rotationX = sample?.eulerX ?? 0;
       const rotationY = sample?.eulerY ?? 0;
@@ -761,7 +802,6 @@ onUnmounted(() => {
   window.removeEventListener('resize', handleViewportResize);
   window.removeEventListener('orientationchange', handleViewportResize);
   resetState();
-  textures.clear();
   colorScratch = null;
 });
 </script>
@@ -785,6 +825,7 @@ onUnmounted(() => {
           top: entry.top,
           width: entry.width,
           height: entry.height,
+          objectFit: entry.objectFit ?? 'contain',
           transform: entry.cssTransform,
           filter: entry.filter,
         }"

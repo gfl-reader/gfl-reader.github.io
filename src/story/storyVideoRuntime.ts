@@ -1,4 +1,5 @@
 import type { StoryVideoDefinition, StoryVideoKind } from './pvCues';
+import type { CreditsSequence } from './storyCredits';
 
 export interface StoryVideoRequest {
   video: string;
@@ -24,7 +25,16 @@ export interface EmbeddedStoryMedia {
   url: string;
 }
 
-export type StoryMedia = StoryVideoRequest | EmbeddedStoryMedia;
+/** Native in-chapter `<名单>` credits roll, rendered by the shared PV overlay. */
+export interface StoryCreditsMedia {
+  key: string;
+  kind: 'credits';
+  credits: CreditsSequence;
+  /** Remaining credit-song time when the roll starts; defaults to full song. */
+  durationSeconds?: number;
+}
+
+export type StoryMedia = StoryVideoRequest | EmbeddedStoryMedia | StoryCreditsMedia;
 
 /** Why the shared overlay closed; event media navigates on ended/skip only. */
 export type StoryVideoFinishReason = 'ended' | 'error' | 'skip' | 'dismissed';
@@ -34,7 +44,11 @@ export function isNativeStoryVideo(media: StoryMedia): media is StoryVideoReques
 }
 
 export function isEmbeddedStoryMedia(media: StoryMedia): media is EmbeddedStoryMedia {
-  return !isNativeStoryVideo(media);
+  return 'url' in media;
+}
+
+export function isStoryCreditsMedia(media: StoryMedia): media is StoryCreditsMedia {
+  return 'credits' in media;
 }
 
 /** Movie names are file stems under `public/pv`; no dots, slashes or spaces. */
@@ -104,6 +118,12 @@ export class StoryVideoRuntime {
   /** Active hosted event PV/ED node (EventMediaView route only). */
   embedded: EmbeddedStoryMedia | null = null;
 
+  /** Active in-chapter `<名单>` credits roll. */
+  credits: StoryCreditsMedia | null = null;
+
+  /** True once the roll has stopped with the thank-you section centered. */
+  creditsAtEnd = false;
+
   /** Last prefab whose start AudioTriggers were queued; cleared on finish. */
   audioRequestedFor: string | null = null;
 
@@ -115,18 +135,18 @@ export class StoryVideoRuntime {
     return this.waitResolver !== null;
   }
 
-  /** True only for native `wait=1` movies; ink/eye inserts keep running through. */
+  /** Native `wait=1` movies and credits hold following lines; ink inserts do not. */
   get blocksNextLine(): boolean {
-    return this.active?.wait === true;
+    return this.credits !== null || this.active?.wait === true;
   }
 
   /** The single media item owning the overlay, if any. */
   get media(): StoryMedia | null {
-    return this.embedded ?? this.active;
+    return this.embedded ?? this.active ?? this.credits;
   }
 
   get isIdle(): boolean {
-    return this.active === null && this.embedded === null;
+    return this.active === null && this.embedded === null && this.credits === null;
   }
 
   startFromDirective(entry: string): StoryVideoRequest | null {
@@ -136,6 +156,8 @@ export class StoryVideoRuntime {
     }
     // One overlay owner at a time: a native cue replaces hosted media.
     this.embedded = null;
+    this.credits = null;
+    this.creditsAtEnd = false;
     this.active = request;
     return request;
   }
@@ -146,7 +168,7 @@ export class StoryVideoRuntime {
    * rather than left to race with the hosted player.
    */
   startEmbeddedMedia(media: EmbeddedStoryMedia): EmbeddedStoryMedia {
-    if (this.active !== null || this.waiting) {
+    if (this.active !== null || this.credits !== null || this.waiting) {
       this.finish();
     }
     const request: EmbeddedStoryMedia = {
@@ -157,7 +179,36 @@ export class StoryVideoRuntime {
       url: media.url,
     };
     this.embedded = request;
+    this.creditsAtEnd = false;
     return request;
+  }
+
+  /**
+   * Put an in-chapter credits roll on the shared overlay. It blocks following
+   * lines until finished/skipped, exactly like a native `wait=1` movie.
+   */
+  startCredits(credits: CreditsSequence, durationSeconds?: number): StoryCreditsMedia {
+    if (this.active !== null || this.embedded !== null || this.credits !== null || this.waiting) {
+      this.finish();
+    }
+    const request: StoryCreditsMedia = {
+      key: `credits:${credits.id}`,
+      kind: 'credits',
+      credits,
+      ...(durationSeconds !== undefined && Number.isFinite(durationSeconds)
+        ? { durationSeconds: Math.max(0, durationSeconds) }
+        : {}),
+    };
+    this.credits = request;
+    this.creditsAtEnd = false;
+    return request;
+  }
+
+  /** The credits scroll reached its held thank-you state. */
+  markCreditsAtEnd(): void {
+    if (this.credits !== null) {
+      this.creditsAtEnd = true;
+    }
   }
 
   claimAudioTriggers(video: string): boolean {
@@ -181,6 +232,8 @@ export class StoryVideoRuntime {
   finish(): void {
     this.active = null;
     this.embedded = null;
+    this.credits = null;
+    this.creditsAtEnd = false;
     this.audioRequestedFor = null;
     const resolve = this.waitResolver;
     this.waitResolver = null;
@@ -197,7 +250,10 @@ export class StoryVideoRuntime {
 export interface StoryVideoRuntimeHandle {
   active: StoryVideoRequest | null;
   embedded: EmbeddedStoryMedia | null;
+  credits: StoryCreditsMedia | null;
+  creditsAtEnd: boolean;
   readonly media: StoryMedia | null;
   readonly isIdle: boolean;
+  markCreditsAtEnd(): void;
   finish(): void;
 }

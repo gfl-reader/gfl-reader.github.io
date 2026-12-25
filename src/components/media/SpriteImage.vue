@@ -12,9 +12,13 @@ import {
   parsePortraitShake, portraitShakeTiming, samplePortraitShake,
 } from '../../story/portraitEffects';
 import {
-  parsePortraitGradient, portraitGradientWallDurationMs, samplePortraitGradient,
+  finalPortraitGradientBrightness, parsePortraitGradient,
+  portraitGradientWallDurationMs, samplePortraitGradient,
 } from '../../story/portraitGradient';
 import { settings } from '../../story/settings';
+import {
+  NATIVE_ANIMATION_SPEED, resolveAnimationControls,
+} from '../../story/animationControls';
 import CommBoxArt from './CommBoxArt.vue';
 
 const props = defineProps<{
@@ -29,6 +33,18 @@ const url = computed(() => `url(${props.sprite.image.src})`);
 const commUnit = ref(0);
 const resolvedCommSlot = computed<CommBoxSlot>(() => props.commSlot ?? 'M');
 const frameEl = ref<HTMLDivElement>();
+/** Resolved per-effect portrait enable/speed (master + legacy fallback applied). */
+const portraitControl = computed(() => resolveAnimationControls(settings).effects.portraits);
+
+function portraitMotionOptions() {
+  const control = portraitControl.value;
+  return {
+    animatePortraits: control.enabled,
+    reduceMotion: settings.reduceMotion,
+    animationSpeed: control.enabled ? NATIVE_ANIMATION_SPEED : 0,
+  };
+}
+
 const gradientEffect = computed(() => {
   if (props.framed) return null;
   return parsePortraitGradient(props.sprite.effects);
@@ -43,9 +59,8 @@ const gradientSignature = computed(() => {
   return [
     effect.kind,
     effect.nativeDurationMs,
-    settings.animatePortraits,
+    portraitControl.value.enabled,
     settings.reduceMotion,
-    settings.animationSpeed,
   ].join('|');
 });
 let gradientRaf: number | undefined;
@@ -79,11 +94,10 @@ function startGradientAnimation() {
     if (frame) frame.style.filter = '';
     return;
   }
-  const wallDurationMs = portraitGradientWallDurationMs(effect.nativeDurationMs, {
-    animatePortraits: settings.animatePortraits,
-    reduceMotion: settings.reduceMotion,
-    animationSpeed: settings.animationSpeed,
-  });
+  const wallDurationMs = portraitGradientWallDurationMs(
+    effect.nativeDurationMs,
+    portraitMotionOptions(),
+  );
   if (wallDurationMs <= 0) {
     // Reduced motion / portrait animations off / zero speed: snap to the
     // tween's final colour (white for show, opaque black for hide).
@@ -104,6 +118,18 @@ function startGradientAnimation() {
   gradientRaf = requestAnimationFrame(tick);
 }
 
+/** Advance skip: complete an in-flight gradient at its final colour. */
+function finishGradientAnimation(): boolean {
+  const effect = gradientEffect.value;
+  if (!effect) return false;
+  const running = gradientRaf !== undefined;
+  cancelGradientAnimation();
+  if (running) {
+    paintGradientBrightness(finalPortraitGradientBrightness(effect.kind));
+  }
+  return running;
+}
+
 const shakeEffect = computed(() => {
   if (props.framed) return null;
   return parsePortraitShake(props.sprite.effects);
@@ -118,9 +144,8 @@ const shakeSignature = computed(() => {
   return [
     effect.delaySeconds,
     effect.nativeDurationMs,
-    settings.animatePortraits,
+    portraitControl.value.enabled,
     settings.reduceMotion,
-    settings.animationSpeed,
   ].join('|');
 });
 let shakeRaf: number | undefined;
@@ -160,11 +185,7 @@ function startShakeAnimation() {
     paintShakeOffset(0);
     return;
   }
-  const timing = portraitShakeTiming(effect, {
-    animatePortraits: settings.animatePortraits,
-    reduceMotion: settings.reduceMotion,
-    animationSpeed: settings.animationSpeed,
-  });
+  const timing = portraitShakeTiming(effect, portraitMotionOptions());
   if (!timing) {
     paintShakeOffset(0);
     return;
@@ -183,6 +204,51 @@ function startShakeAnimation() {
   };
   shakeRaf = requestAnimationFrame(tick);
 }
+
+/** Advance skip: snap an in-flight PicShake back to its rest slot. */
+function finishShakeAnimation(): boolean {
+  const running = shakeRaf !== undefined;
+  cancelShakeAnimation();
+  if (running) {
+    paintShakeOffset(0);
+  }
+  return running;
+}
+
+/**
+ * Fast-forward CSS enter/leave/slide/focus transitions for a short window so
+ * an advance doesn't wait behind a slow portrait transition.
+ */
+const cssSkipMotion = ref(false);
+let cssSkipTimer: ReturnType<typeof setTimeout> | undefined;
+const PORTRAIT_SKIP_WINDOW_MS = 120;
+function beginCssSkipMotion() {
+  cssSkipMotion.value = true;
+  if (cssSkipTimer !== undefined) {
+    clearTimeout(cssSkipTimer);
+  }
+  cssSkipTimer = setTimeout(() => {
+    cssSkipTimer = undefined;
+    cssSkipMotion.value = false;
+  }, PORTRAIT_SKIP_WINDOW_MS);
+}
+
+/** Advance/input skip for this portrait (PicShake, gradient and CSS tweens). */
+function skipPortraitMotion(): boolean {
+  let skipped = false;
+  if (finishGradientAnimation()) skipped = true;
+  if (finishShakeAnimation()) skipped = true;
+  // Comm appearance has its own native entrance glitch and quick CSS
+  // lifecycle; advancing must never fast-forward or cancel it.
+  if (!props.framed) {
+    // CSS transitions are not introspectable here; applying the short
+    // fast-forward class is harmless when nothing is moving.
+    beginCssSkipMotion();
+    skipped = true;
+  }
+  return skipped;
+}
+defineExpose({ skipPortraitMotion });
 
 function computeImageProperties() {
   const { sprite } = props;
@@ -279,6 +345,10 @@ onUnmounted(() => {
   containerObserver = undefined;
   cancelGradientAnimation();
   cancelShakeAnimation();
+  if (cssSkipTimer !== undefined) {
+    clearTimeout(cssSkipTimer);
+    cssSkipTimer = undefined;
+  }
 });
 watch(() => [props.framed, props.container], () => {
   observeContainer();
@@ -305,6 +375,7 @@ watch(
     :class="[sprite.effects ?? [], {
       'speaker-dimmed': dimmed && !gradientEffect,
       'portrait-gradient-active': !!gradientEffect,
+      'sprite-skip-motion': cssSkipMotion,
     }]"
     :style="{ left: `${center}px`, ...portraitMotionStyle(center, container.clientWidth) }"
   >
@@ -433,6 +504,19 @@ watch(
 }
 .sprite.sprite-leave-active {
   pointer-events: none;
+}
+/* Removed ordinary portraits must disappear into the scene transition
+ * instead of staying painted over the incoming background. Comm boxes keep
+ * their native comm-hide lifecycle and exit glitch burst. */
+.sprite.sprite-leave-active:not(.comm-box) {
+  display: none !important;
+}
+.sprite.sprite-skip-motion,
+.sprite.sprite-skip-motion * {
+  animation-duration: 0.0001ms !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.0001ms !important;
+  transition-delay: 0s !important;
 }
 /* Native gradient lines take the PicGradientShow/Hide branch instead of
  * SetPicActEffect, so a portrait that first appears with the effect does not

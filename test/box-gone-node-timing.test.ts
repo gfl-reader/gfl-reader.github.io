@@ -1,0 +1,43 @@
+import fs from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { injectCgEffectTags } from '../src/story/cgEffects';
+
+const data = JSON.parse(fs.readFileSync(new URL('../src/data/box-gone-last-lines.json', import.meta.url), 'utf8')) as {
+  stories: Record<string, number[]>;
+};
+
+function injected(story: string): string[] {
+  return injectCgEffectTags(fs.readFileSync(`public/stories/${story}`, 'utf8'), story).split('\n');
+}
+
+describe('box-gone clip batches follow raw-node pages', () => {
+  it('marks only the final compiled paragraph of each raw node that carries a box-gone cue', () => {
+    expect(data.stories['-16-2-1.txt']).toEqual([20, 78, 88, 94, 104, 112, 266]);
+    const lines = injected('-16-2-1.txt');
+    // Singularity Starting Point raw2 BlackMask1: raw has three '+' pages
+    // (c16/c18/c20). Only c20 ends the node, so the fade flushes after page 3.
+    expect(lines[15]).not.toContain('box-gone-last');
+    expect(lines[17]).not.toContain('box-gone-last');
+    expect(lines[19]).toContain('box-gone-last');
+    // raw13 carries BlackMask2 lineStart + BlackMask1 box-gone over 3 pages.
+    expect(lines[83]).not.toContain('box-gone-last');
+    expect(lines[85]).not.toContain('box-gone-last');
+    expect(lines[87]).toContain('box-gone-last');
+    // raw14's two narration pages: BlackMask1 only after the second page.
+    expect(lines[91]).not.toContain('box-gone-last');
+    expect(lines[93]).toContain('box-gone-last');
+  });
+
+  it('holds pending batches on internal advances and flushes on the marked final paragraph', () => {
+    const teller = fs.readFileSync(new URL('../src/components/viewer/StoryTeller.vue', import.meta.url), 'utf8');
+    expect(teller).toContain("} else if (kind === 'box-gone-last') {\n      currentLineEndsBoxGoneNode = true;");
+    expect(teller).toContain('function flushBoxGoneClipsAtAdvance() {');
+    expect(teller).toContain('if (currentLineEndsBoxGoneNode) {\n    flushBoxGoneClips();');
+    const advance = teller.slice(teller.indexOf('function requestNextLine'), teller.indexOf('async function getGlobalStory'));
+    expect(advance.match(/flushBoxGoneClipsAtAdvance\(\);/g)?.length).toBe(5);
+    expect(advance).not.toContain('flushBoxGoneClips();');
+    // A new raw line's avg_anim boundary flushes any still-pending batch.
+    const apply = teller.slice(teller.indexOf('function applyAvgAnimTag'), teller.indexOf('function flushBoxGoneClips'));
+    expect(apply).toContain('flushBoxGoneClips();');
+  });
+});

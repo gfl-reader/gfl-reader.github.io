@@ -213,7 +213,9 @@ describe('global native mask cue inventory', () => {
       黑屏1: 10218, 黑屏2: 7563, 黑点1: 2950, 黑点2: 2453,
     });
     expect(GLOBAL_AVG_MASK_COUNTS.mappedStories).toEqual({
-      黑屏1: 2947, 黑屏2: 1988, 黑点1: 1232, 黑点2: 1022,
+      // Mirror Stage's Chaos' Abyss III epilogue and Dual Randomness's Bridge
+      // of Eternity epilogue moved to their own post-credits scripts.
+      黑屏1: 2949, 黑屏2: 1990, 黑点1: 1232, 黑点2: 1022,
     });
     expect(GLOBAL_AVG_MASK_COUNTS.noEnMirrorOccurrences).toEqual({
       黑屏1: 143, 黑屏2: 107, 黑点1: 33, 黑点2: 24,
@@ -222,7 +224,7 @@ describe('global native mask cue inventory', () => {
       黑屏1: 21, 黑屏2: 18, 黑点1: 0, 黑点2: 1,
     });
     expect(GLOBAL_AVG_MASK_COUNTS.totalMappedEffects).toBe(23184);
-    expect(GLOBAL_AVG_MASK_COUNTS.totalMappedStories).toBe(2992);
+    expect(GLOBAL_AVG_MASK_COUNTS.totalMappedStories).toBe(2994);
     expect(GLOBAL_AVG_MASK_CUES).toHaveLength(23184);
     expect(Object.keys(GLOBAL_AVG_CUES_BY_STORY).length).toBeGreaterThan(2992);
   });
@@ -359,5 +361,82 @@ describe('global AVG cue lookup and reader injection format', () => {
     expect(injected[105]).toBe(':avg_anim[BlackMask2,8,0] line 106');
     const first = injectGlobalAvgEffectTags(markdown, '-24-1-1.txt').split('\n');
     expect(first[5]).toBe(':avg_anim[BlackMask1,10,0] line 6');
+  });
+
+  it('keeps native delays for box-gone clips and includes them in the gate', () => {
+    const delayed = GLOBAL_AVG_MASK_CUES
+      .filter((cue) => cue.clip === 'BlackPoint1' && cue.delay > 0)
+      .map((cue) => [cue.story, cue.firstCompiledLine, cue.delay] as const)
+      .sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1]);
+    expect(delayed).toEqual([
+      ['-19-2-2first.txt', 568, 4],
+      ['-19-3-1.txt', 58, 3],
+      ['-19-3-1.txt', 80, 3],
+    ]);
+    expect(getGlobalAvgCuesAtLine('-19-3-1.txt', 58).map((cue) => [
+      cue.clip, cue.speed, cue.delay, cue.phase,
+    ])).toEqual([['BlackPoint1', 1, 3, 'dialogueBoxDisappear']]);
+    // The injected directive always carried the delay; the old runtime queue
+    // dropped it for dialogueBoxDisappear clips. Pin both the queue shape and
+    // the wall-clock gate inclusion in the consumer.
+    const teller = readFileSync(resolve(process.cwd(), 'src/components/viewer/StoryTeller.vue'), 'utf8');
+    expect(teller).toContain('let pendingBoxGoneClips: { name: string; speed: number; delaySeconds: number }[] = [];');
+    expect(teller).toContain('delaySeconds: Math.max(0, Number(delay) || 0),');
+    expect(teller).toContain('clips.forEach(({ name, speed, delaySeconds }) => queueFxClip(name, speed, delaySeconds));');
+    const queue = teller.slice(teller.indexOf('function queueFxClip'), teller.indexOf('function applyAvgAnimTag'));
+    expect(queue).toContain('const delayMs = Math.max(0, Number(delaySeconds) || 0) * 1000;');
+    expect(queue).toContain("pendingFxGateMs = delayMs + wallMs('RunFast', Number(speed) || 1);");
+    expect(queue).toContain("pendingFxGateMs = delayMs + wallMs('BlackPoint1', Number(speed) || 1) + fireMs;");
+    expect(queue).toContain("pendingFxDisplayGateMs = delayMs + wallMs('BlackPoint2', Number(speed) || 1);");
+  });
+
+  it('queues BlackMask1 at box disappearance with the native 1.0s finish gate', () => {
+    const blackMask1 = GLOBAL_AVG_MASK_CUES.filter((cue) => cue.clip === 'BlackMask1');
+    expect(blackMask1.length).toBe(10218);
+    expect(getGlobalAvgCuesAtLine('-24-1-1.txt', 6).find((cue) => cue.clip === 'BlackMask1')?.phase)
+      .toBe('dialogueBoxDisappear');
+    expect(GLOBAL_AVG_MASK_CUES.filter((cue) => cue.clip === 'BlackMask1' && cue.delay > 0))
+      .toHaveLength(96);
+    const teller = readFileSync(resolve(process.cwd(), 'src/components/viewer/StoryTeller.vue'), 'utf8');
+    expect(teller).toContain("const valid = ['Shake', 'Fire', 'RunFast', 'BlackScale', 'BlackMask1', 'BlackMask2',");
+    expect(teller).toContain("if (['RunFast', 'BlackPoint1', 'BlackMask1'].includes(clip)) {");
+    const queue = teller.slice(teller.indexOf('function queueFxClip'), teller.indexOf('function applyAvgAnimTag'));
+    expect(queue).toContain("if (name === 'BlackMask1' && motionOn) {");
+    expect(queue).toContain("pendingFxGateMs = delayMs + wallMs('BlackMask1', Number(speed) || 1);");
+    // The gate is armed by flushBoxGoneClips just before nextLine(); nextLine
+    // must not wipe it after story.next() or the following line renders while
+    // the mask is still fading in (live trace regression).
+    const nextLine = teller.slice(
+      teller.indexOf('async function nextLine'),
+      teller.indexOf('function advanceAfterDialogHide'),
+    );
+    expect(nextLine).toContain('let l = story.next(option);');
+    expect(nextLine).not.toContain('let l = story.next(option);\n  pendingFxGateMs = 0;');
+  });
+
+  it('flushes staging-only box-gone clips and keeps node batches only through internal paragraphs', () => {
+    // Regression for Chaos' Abyss III (-44-b4-4-2.txt): raw1 has empty text
+    // plus <黑屏1>0,10> (compiled line 6, speed 10) and raw2 supplies the
+    // line-start BlackMask2 reveal at compiled line 12. The reader skips the
+    // empty turn, so raw1's box-gone cue must not survive into the first
+    // visible line's advance and leave the mask opaque forever.
+    const story = readFileSync(resolve(process.cwd(), 'public/stories/-44-b4-4-2.txt'), 'utf8').split('\n');
+    expect(story[5]).toContain('/images/background/black.png');
+    expect(story[9]).toContain('<p></p>');
+    expect(story[11]).toContain('/images/background/2021white_galatea_old.png');
+    const cues = getGlobalAvgCues('-44-b4-4-2.txt');
+    expect(cues.slice(0, 2).map((cue) => [cue.firstCompiledLine, cue.clip, cue.speed, cue.phase]))
+      .toEqual([
+        [6, 'BlackMask1', 10, 'dialogueBoxDisappear'],
+        [12, 'BlackMask2', 1, 'lineStart'],
+      ]);
+    const teller = readFileSync(resolve(process.cwd(), 'src/components/viewer/StoryTeller.vue'), 'utf8');
+    expect(teller).toContain('if (!specialized\n    && (pendingBoxGoneClips.length > 0 || pendingBoxGoneVisuals.length > 0)) {');
+    // Staging-only blank paragraphs (no visible dialogue turn) fire their
+    // box-gone effects immediately instead of carrying them into a later line.
+    expect(teller).toContain('else if (pendingBoxGoneClips.length > 0 || pendingBoxGoneVisuals.length > 0) {');
+    const apply = teller.slice(teller.indexOf('function applyAvgAnimTag'), teller.indexOf('function flushBoxGoneClips'));
+    expect(apply).toContain('flushBoxGoneClips();');
+    expect(apply).not.toContain('pendingBoxGoneClips = [];');
   });
 });

@@ -4,6 +4,7 @@ import {
 } from 'vue';
 
 import type { EventMediaLink } from '../../story/eventMedia';
+import { markMediaPlayed } from '../../story/progress';
 import {
   StoryVideoRuntime, type StoryVideoFinishReason,
 } from '../../story/storyVideoRuntime';
@@ -18,6 +19,8 @@ interface MediaJump {
 const props = defineProps<{
   media: EventMediaLink;
   next?: MediaJump;
+  /** Chapter-start playback continues into the chapter; dedicated PV buttons do not. */
+  autoContinue?: boolean;
 }>();
 
 // eslint-disable-next-line no-spaced-func
@@ -42,7 +45,9 @@ function advanceAfterMedia(reason: StoryVideoFinishReason) {
   if (reason !== 'ended' && reason !== 'skip') {
     return;
   }
-  if (props.next) {
+  // Mark the media as played so it is skipped on re-visit.
+  markMediaPlayed(props.media.key);
+  if (props.autoContinue !== false && props.next) {
     emit('navigate', props.next.key);
   } else {
     emit('home');

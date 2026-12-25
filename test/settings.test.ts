@@ -21,8 +21,10 @@ describe('reader settings normalization', () => {
       cgVisible: 85,
       textSpeed: 180,
       autoDelay: 2.3,
+      holdToSkim: false,
       volume: 0.85,
       textSize: 125,
+      uiSize: 80,
       lineSpacing: 1.7,
       readingFont: 'Georgia',
       language: 'zh',
@@ -30,6 +32,7 @@ describe('reader settings normalization', () => {
       animatePortraits: false,
       ambientEffects: false,
       reduceMotion: true,
+      // Removed speed config from older backups is dropped, not persisted.
       animationSpeed: 175,
       enableGamepad: false,
       injected: 'ignored',
@@ -43,8 +46,10 @@ describe('reader settings normalization', () => {
       cgVisible: 85,
       textSpeed: 180,
       autoDelay: 2.3,
+      holdToSkim: false,
       volume: 0.85,
       textSize: 125,
+      uiSize: 80,
       lineSpacing: 1.7,
       readingFont: 'Georgia',
       language: 'zh',
@@ -52,10 +57,11 @@ describe('reader settings normalization', () => {
       animatePortraits: false,
       ambientEffects: false,
       reduceMotion: true,
-      animationSpeed: 175,
+      animationEffects: {},
       enableGamepad: false,
     });
     expect('textboxHidden' in normalized).toBe(false);
+    expect('animationSpeed' in normalized).toBe(false);
   });
 
   it('clamps numeric ranges and rejects wrong types', () => {
@@ -69,6 +75,7 @@ describe('reader settings normalization', () => {
       landscapeLock: 1,
       language: 'fr',
       textSize: 500,
+      uiSize: 1000,
       lineSpacing: 9,
       readingFont: 'Bad"font<>',
     })).toEqual({
@@ -79,6 +86,7 @@ describe('reader settings normalization', () => {
       autoDelay: 0.2,
       volume: 1,
       textSize: 180,
+      uiSize: 150,
       lineSpacing: 2.2,
       readingFont: 'Badfont',
     });
@@ -92,7 +100,37 @@ describe('reader settings normalization', () => {
     expect(normalizeSettings({ enableGamepad: false }).enableGamepad).toBe(false);
     expect(normalizeSettings({ enableGamepad: true }).enableGamepad).toBe(true);
     expect(DEFAULT_SETTINGS.enableGamepad).toBe(true);
-    expect(normalizeSettings({ textSize: 5 }).textSize).toBe(30);
+    expect(DEFAULT_SETTINGS.holdToSkim).toBe(true);
+    expect(normalizeSettings({ holdToSkim: 'yes' }).holdToSkim).toBe(true);
+    expect(normalizeSettings({ holdToSkim: false }).holdToSkim).toBe(false);
+    expect(normalizeSettings({ textSize: 5 }).textSize).toBe(60);
+    expect(normalizeSettings({ textSize: 30 }).textSize).toBe(60);
+    expect(DEFAULT_SETTINGS.uiSize).toBe(100);
+    expect(normalizeSettings({ uiSize: 1 }).uiSize).toBe(50);
+    expect(normalizeSettings({ uiSize: 'big' }).uiSize).toBe(100);
     expect(normalizeSettings({ textHeight: 8 }).textHeight).toBe(24);
+  });
+
+  it('normalizes sparse per-effect animation overrides', () => {
+    expect(DEFAULT_SETTINGS.animationEffects).toEqual({});
+    expect(normalizeSettings({
+      animationEffects: {
+        textbox: { enabled: false, speed: 50, injected: 'ignored' },
+        'camera-shake': { speed: 9999 },
+        credits: { enabled: 'yes', speed: Number.NaN },
+        video: { enabled: false },
+        unknown: { enabled: false },
+      },
+    }).animationEffects).toEqual({
+      textbox: { enabled: false },
+    });
+    // Legacy settings/backups without per-effect data normalize to an empty map.
+    expect(normalizeSettings({
+      reduceMotion: false,
+      animationSpeed: 100,
+      animateTextbox: false,
+      animatePortraits: true,
+      ambientEffects: false,
+    }).animationEffects).toEqual({});
   });
 });

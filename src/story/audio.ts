@@ -1,11 +1,14 @@
 /**
- * Warms the browser's audio cache for the current story.
+ * In-memory audio cache for the current story node.
  *
- * Loading an audio file only when it is first played causes a noticeable
- * stutter on mobile (network fetch + demux + decode on the main thread while
- * the text is being displayed). Preloading every audio resource of the stage
- * in the background spreads that work out and makes playback immediate.
+ * StoryInterpreter preloads every audio URL a node can play and awaits it
+ * before the first line is shown. Each file is fetched completely into a Blob
+ * (so HTMLAudioElement can never issue a range request mid-node), then loaded
+ * into a detached element ready for immediate playback. assetCache.ts manages
+ * the lifecycle: entries shared with the next node stay resident, entries no
+ * longer used are released on the node transition.
  */
+import { resolveMediaUrl } from './remote';
 
 const AUDIO_EXTENSION = /\.(m4a|mp3|ogg|oga|wav|aac|flac|opus)(?:[?#].*)?$/i;
 
@@ -13,94 +16,188 @@ export function isAudioResource(url: string): boolean {
   return url.startsWith('/audio/') || AUDIO_EXTENSION.test(url);
 }
 
-const cache = new Map<string, HTMLAudioElement>();
-const queued = new Set<string>();
-const queue: string[] = [];
-let active = 0;
-const MAX_CONCURRENT = 4;
-const MAX_CACHED = 160;
-let pumpHandle: ReturnType<typeof setTimeout> | undefined;
-
-function priority(url: string): number {
-  if (url.includes('/bgm/')) {
-    return 0;
+/**
+ * Repair mirrored case mismatches and malformed tag remnants before lookup.
+ * The same normalization is used by the collector and playback call sites so
+ * their cache keys always agree.
+ */
+export function normalizeAudioPath(path: string): string {
+  let normalized = path.trim();
+  if (normalized.endsWith('/Runstep.m4a')) {
+    normalized = `${normalized.slice(0, -'Runstep.m4a'.length)}RunStep.m4a`;
+  } else if (normalized.endsWith('/AVG_Gray_Hand_Mech.m4a')) {
+    normalized = `${normalized.slice(0, -'AVG_Gray_Hand_Mech.m4a'.length)}AVG_Grey_Hand_Mech.m4a`;
+  } else if (/\/GF_caf[eé]\.m4a$/i.test(normalized)) {
+    // The remote mirror only carries the ASCII spelling used by the native
+    // resource; mirrored scripts also contain accented/case variants.
+    normalized = normalized.replace(/\/GF_caf[eé]\.m4a$/i, '/GF_Cafe.m4a');
+  } else if (normalized.endsWith('/AVG_tinnitus.m4a')) {
+    normalized = `${normalized.slice(0, -'AVG_tinnitus.m4a'.length)}AVG_Tinnitus.m4a`;
   }
-  if (url.includes('/voice/')) {
-    return 2;
-  }
-  return 1;
+  return normalized;
 }
 
-function remember(url: string, audio: HTMLAudioElement) {
-  cache.set(url, audio);
-  while (cache.size > MAX_CACHED) {
-    const oldest = cache.keys().next().value;
-    if (oldest === undefined || oldest === url) {
-      break;
-    }
-    cache.delete(oldest);
-  }
+/** Pause/resume are BGM transport commands, not audio files to preload. */
+export function isAudioControlPath(raw: string): boolean {
+  const control = raw.trim().toLowerCase();
+  return control === '/audio/bgm/bgm_pause.m4a'
+    || control === '/audio/bgm/bgm_unpause.m4a';
 }
 
-function load(url: string): Promise<void> {
-  return new Promise((resolve) => {
-    const audio = new Audio();
-    audio.preload = 'auto';
+/** Resolve an audio script path to the stable key used by the cache. */
+export function canonicalAudioUrl(raw: string): string {
+  let path = normalizeAudioPath(raw.replace(/<[^>]*>/g, ''));
+  if (path.startsWith('./')) {
+    path = path.slice(1);
+  }
+  if (path !== '' && !path.startsWith('/') && !/^[a-z][a-z0-9+.-]*:/i.test(path)) {
+    path = `/${path}`;
+  }
+  return resolveMediaUrl(path);
+}
+
+interface CachedAudio {
+  element?: HTMLAudioElement;
+  blobUrl?: string;
+  controller?: AbortController;
+  ready: Promise<HTMLAudioElement | undefined>;
+}
+
+const cache = new Map<string, CachedAudio>();
+
+function waitForAudioReady(audio: HTMLAudioElement, source: string): Promise<HTMLAudioElement> {
+  const media = audio;
+  return new Promise<HTMLAudioElement>((resolve) => {
     let settled = false;
     const finish = () => {
       if (settled) {
         return;
       }
       settled = true;
-      resolve();
+      resolve(audio);
     };
-    audio.addEventListener('canplaythrough', finish, { once: true });
-    audio.addEventListener('loadeddata', () => setTimeout(finish, 0), { once: true });
-    audio.addEventListener('error', finish, { once: true });
-    remember(url, audio);
-    audio.src = url;
-    audio.load();
+    media.addEventListener('canplaythrough', finish, { once: true });
+    media.addEventListener('error', finish, { once: true });
+    media.addEventListener('abort', finish, { once: true });
+    media.src = source;
+    media.load();
   });
 }
 
-function pump() {
-  const done = () => {
-    active -= 1;
-    pump();
-  };
-  while (active < MAX_CONCURRENT && queue.length > 0) {
-    const url = queue.shift() as string;
-    queued.delete(url);
-    if (!cache.has(url)) {
-      active += 1;
-      load(url).finally(done);
+async function loadAudioElement(
+  entry: CachedAudio,
+  url: string,
+): Promise<HTMLAudioElement | undefined> {
+  const record = entry;
+  if (typeof Audio === 'undefined') {
+    return undefined;
+  }
+  let source = url;
+  let blobUrl: string | undefined;
+  if (typeof fetch === 'function' && typeof URL !== 'undefined'
+    && typeof URL.createObjectURL === 'function') {
+    const controller = typeof AbortController !== 'undefined'
+      ? new AbortController() : undefined;
+    record.controller = controller;
+    try {
+      const response = await fetch(url, controller ? { signal: controller.signal } : undefined);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} for audio ${url}`);
+      }
+      const blob = await response.blob();
+      if (cache.get(url) !== entry) {
+        return undefined;
+      }
+      blobUrl = URL.createObjectURL(blob);
+      record.blobUrl = blobUrl;
+      source = blobUrl;
+    } catch {
+      if (cache.get(url) !== entry) {
+        return undefined;
+      }
+      // CORS/offline fetch failure: let the media element load the original
+      // URL as a best-effort fallback instead of leaving the node unplayable.
+      source = url;
     }
   }
+  if (cache.get(url) !== entry) {
+    if (blobUrl) {
+      URL.revokeObjectURL(blobUrl);
+    }
+    return undefined;
+  }
+  const audio = new Audio();
+  audio.preload = 'auto';
+  audio.loop = false;
+  record.element = audio;
+  const loaded = await waitForAudioReady(audio, source);
+  return cache.get(url) === entry ? loaded : undefined;
 }
 
 /**
- * Queues audio resources for background preloading. Music is loaded first,
- * then sound effects. Already cached URLs are skipped.
+ * Load one audio file completely into memory and resolve once its detached
+ * media element can play through. Already-cached URLs share one promise and
+ * element.
  */
-export function preloadAudioResources(urls: string[]) {
-  const unique = [...new Set(urls.filter(isAudioResource))]
-    .sort((a, b) => priority(a) - priority(b));
-  unique.forEach((url) => {
-    if (cache.has(url) || queued.has(url)) {
-      return;
+export function preloadAudio(rawUrl: string): Promise<HTMLAudioElement | undefined> {
+  const url = canonicalAudioUrl(rawUrl);
+  if (url === '') {
+    return Promise.resolve(undefined);
+  }
+  const existing = cache.get(url);
+  if (existing) {
+    return existing.ready;
+  }
+  if (typeof Audio === 'undefined') {
+    return Promise.resolve(undefined);
+  }
+  const entry = {} as CachedAudio;
+  entry.ready = loadAudioElement(entry, url);
+  cache.set(url, entry);
+  return entry.ready;
+}
+
+export function getPreloadedAudio(rawUrl: string): HTMLAudioElement | undefined {
+  const url = canonicalAudioUrl(rawUrl);
+  return url === '' ? undefined : cache.get(url)?.element;
+}
+
+/** Immediately drop one cached element and abort/release its media resource. */
+export function releaseAudio(rawUrl: string): void {
+  const url = canonicalAudioUrl(rawUrl);
+  const entry = cache.get(url);
+  if (!entry) {
+    return;
+  }
+  cache.delete(url);
+  entry.controller?.abort();
+  if (entry.element) {
+    try {
+      entry.element.pause();
+      entry.element.removeAttribute('src');
+      entry.element.load();
+    } catch {
+      // The detached element may already be closed by the browser.
     }
-    queued.add(url);
-    queue.push(url);
-  });
-  if (pumpHandle === undefined && queue.length > 0) {
-    // Let the first line render before competing for bandwidth.
-    pumpHandle = setTimeout(() => {
-      pumpHandle = undefined;
-      pump();
-    }, 50);
+  }
+  if (entry.blobUrl) {
+    try {
+      URL.revokeObjectURL(entry.blobUrl);
+    } catch {
+      // Object URL support can be absent in lightweight environments.
+    }
   }
 }
 
-export function getPreloadedAudio(url: string): HTMLAudioElement | undefined {
-  return cache.get(url);
+/** Keep only audio used by the active node; everything else is released. */
+export function releaseAudioExcept(keep: ReadonlySet<string>): void {
+  Array.from(cache.keys()).forEach((url) => {
+    if (!keep.has(url)) {
+      releaseAudio(url);
+    }
+  });
+}
+
+export function releaseAllAudio(): void {
+  releaseAudioExcept(new Set());
 }

@@ -137,7 +137,7 @@ describe('event media links', () => {
     assert.equal(youtubeVideoId('https://example.com/watch?v=abc'), undefined);
     assert.equal(
       youtubeEmbedUrl('https://www.youtube.com/watch?v=QFpj6GdAIAc'),
-      'https://www.youtube-nocookie.com/embed/QFpj6GdAIAc?rel=0&autoplay=1&playsinline=1&enablejsapi=1',
+      'https://www.youtube-nocookie.com/embed/QFpj6GdAIAc?autoplay=1&playsinline=1&cc_load_policy=0&enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&rel=0',
     );
     assert.equal(youtubeEmbedUrl(`java${'script'}:alert(1)`), undefined);
   });

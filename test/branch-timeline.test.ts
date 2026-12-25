@@ -4,6 +4,13 @@ import { assert, describe, test } from 'vitest';
 import { navigation } from '../src/story/navigation';
 import { prioritizeBranchOptions } from '../src/story/branches';
 import {
+  ISOMER_PARTS, isomerLaneCompletion, isomerPovChoice,
+} from '../src/story/isomer';
+import {
+  LOVE_BAKERY_LEAD_INS, LOVE_BAKERY_LANES, loveBakeryLaneCompletion,
+  loveBakeryPovChoice, loveBakerySelectorLanes,
+} from '../src/story/loveBakery';
+import {
   contextualRouteLabel, hasMappedRouteChoice, resolveRouteChoice, ROUTE_CHOICES,
 } from '../src/story/routeChoices';
 import { compileMarkdown } from '../src/story/compiler';
@@ -163,80 +170,109 @@ describe('branch reading order and convergence', () => {
     ]);
   });
 
-  test('a merge lists every unread branch frontier, topmost on the map first', () => {
-    const chapter = (navigation.chapters.main ?? [])
-      .find((candidate) => candidate.name === 'EP. 11.5 Isomer');
-    if (!chapter) throw new Error('missing Isomer chapter');
-    const graph = navigation.branchGraphForChapter(chapter);
-    if (!graph) throw new Error('missing Isomer graph');
-    const read = new Set(graph.nodeKeys.filter((key) => (
-      key !== '-31-3a2-1.txt' && key !== '-31-1a11-1.txt'
-    )));
-    const choice = graph.convergingUnreadBranches('-31-3b7-1.txt', (key) => read.has(key));
-    assert.deepEqual(choice, {
-      mergeKey: '-31-3c1-1.txt',
-      branches: [
-        // Illusory Peace I Branch (order 5) sits above Lost Bargaining Chip II (31).
-        { targetKey: '-31-1a11-1.txt', label: 'Branch A2' },
-        { targetKey: '-31-3a2-1.txt', label: undefined },
-      ],
-    });
+  test('Isomer POV completions prompt every unread teammate route before the next Part', () => {
+    const part = ISOMER_PARTS[0];
+    const read = new Set(part.lanes[0].nodes);
+    const selectorChoices = part.lanes.map((lane) => isomerPovChoice(lane, () => false));
+    const firstCompletion = isomerLaneCompletion('-31-1a5-1.txt', (key) => read.has(key));
+    if (!firstCompletion) throw new Error('missing first Isomer lane completion');
+    assert.equal(firstCompletion.partComplete, false);
+    assert.deepEqual(firstCompletion.unreadOtherLanes.map((lane) => lane.label), [
+      'Task Force DEFY', 'Angelia',
+    ]);
+    assert.equal(firstCompletion.otherUnreadKey, '-31-1b1-1.txt');
+    // The end prompt keeps every selector choice except the finished lane.
+    assert.deepEqual(
+      firstCompletion.unreadOtherLanes.map((lane) => isomerPovChoice(lane, (key) => read.has(key))),
+      selectorChoices.filter((choice) => choice.title !== "Read Commander's POV"),
+    );
+    assert.equal(firstCompletion.nextPart?.label, 'Part II');
+    part.lanes[1].nodes.forEach((key) => read.add(key));
+    const secondCompletion = isomerLaneCompletion('-31-1b4-1.txt', (key) => read.has(key));
+    if (!secondCompletion) throw new Error('missing second Isomer lane completion');
+    assert.deepEqual(secondCompletion.unreadOtherLanes.map((lane) => lane.label), ['Angelia']);
+    assert.deepEqual(
+      secondCompletion.unreadOtherLanes.map((lane) => (
+        isomerPovChoice(lane, (key) => read.has(key))
+      )),
+      selectorChoices.filter((choice) => (
+        choice.title !== "Read Commander's POV" && choice.title !== "Read Task Force DEFY's POV"
+      )),
+    );
+    part.lanes[2].nodes.forEach((key) => read.add(key));
+    const completed = isomerLaneCompletion('-31-1c4-1.txt', (key) => read.has(key));
+    if (!completed) throw new Error('missing completed Isomer Part I lane');
+    assert.equal(completed.partComplete, true);
+    assert.deepEqual(completed.unreadOtherLanes, []);
+    assert.equal(completed.otherUnreadKey, undefined);
+    assert.equal(completed.nextPart?.label, 'Part II');
   });
 
-  test('finishing a branch offers every unread feeder before the shared continuation', () => {
-    const chapter = (navigation.chapters.main ?? [])
-      .find((candidate) => candidate.name === 'EP. 11.5 Isomer');
-    if (!chapter) throw new Error('missing Isomer chapter');
-    const graph = navigation.branchGraphForChapter(chapter);
-    if (!graph) throw new Error('missing Isomer graph');
-    const routeA = [
-      '-31-0-1.txt', '-31-1a1-1.txt', '-31-1a2-1.txt', '-31-1a21-1.txt',
-      '-31-1a11-1.txt', '-31-1a3-1.txt', '-31-1a4-1.txt', '-31-1a5-1.txt', '-31-2a1-1.txt',
-      '-31-2a11-1.txt', '-31-2a12-1.txt', '-31-2a2-1.txt', '-31-2a21-1.txt',
-      '-31-2a3-1.txt', '-31-3a1-1.txt', '-31-3a2-1.txt', '-31-3a3-1.txt',
-    ];
-    const routeB = [
-      '-31-1b1-1.txt', '-31-1b2-1.txt', '-31-1b3-1.txt', '-31-1b31-1.txt',
-      '-31-1b4-1.txt', '-31-2b1-1.txt', '-31-2b11-1.txt', '-31-2b2-1.txt',
-      '-31-2b3-1.txt', '-31-2b4-1.txt', '-31-3b1-1.txt', '-31-3b2-1.txt',
-      '-31-3b3-1.txt', '-31-3b4-1.txt', '-31-3b5-1.txt', '-31-3b6-1.txt',
-      '-31-3b7-1.txt',
-    ];
-    const afterA = new Set(routeA);
-    // Finished Lost Bargaining Chip III: both Cat and Mouse I (B) and Beyond
-    // the Border I (C) are unread, so both are offered with B highlighted first.
+  test('Isomer EX stages are linear between numbered stages, not nested branches', () => {
+    const route = ISOMER_PARTS[0].lanes[0];
+    assert.deepEqual(route.nodes.slice(0, 5), [
+      '-31-1a1-1.txt', '-31-1a11-1.txt', '-31-1a2-1.txt', '-31-1a21-1.txt', '-31-1a3-1.txt',
+    ]);
+    assert.equal(navigation.branchChoicesFor('-31-1a1-1.txt'), undefined);
+    assert.equal(navigation.branchChoicesFor('-31-1a2-1.txt'), undefined);
+  });
+
+  test('Love Bakery offers doll-named POV lanes at White Celebration and Persica after all dolls', () => {
+    const root = navigation.branchChoicesFor('-50-1-4.txt');
+    if (!root) throw new Error('missing Love Bakery POV choices');
+    assert.deepEqual(root.options.map((option) => option.label), [
+      'Lewis', 'Falcon', 'Type 79', 'Type 97', 'Hunter',
+      'LWMMG', 'K5', 'M1 Garand', 'P22', 'T77',
+    ]);
+    assert.deepEqual(root.options.map((option) => option.key), [
+      '-50-3-2.txt', '-50-3-3.txt', '-50-3-4.txt', '-50-3-5.txt', '-50-3-6.txt',
+      '-50-3-7.txt', '-50-3-8.txt', '-50-3-9.txt', '-50-3-10.txt', '-50-3-11.txt',
+    ]);
+    assert.deepEqual(LOVE_BAKERY_LANES.find((lane) => lane.label === 'Lewis')?.nodes, [
+      '-50-3-2.txt', '-50-2-1.txt',
+    ]);
+    const read = new Set<string>(['-50-3-2.txt', '-50-2-1.txt']);
+    const selectorChoices = loveBakerySelectorLanes(() => false)
+      .map((lane) => loveBakeryPovChoice(lane, () => false));
+    const first = loveBakeryLaneCompletion('-50-2-1.txt', (key) => read.has(key));
+    if (!first) throw new Error('missing Lewis completion');
+    assert.equal(first.allComplete, false);
+    assert.equal(first.unreadOtherLanes[0]?.label, 'Falcon');
+    assert.equal(first.otherUnreadKey, '-50-3-3.txt');
+    // Every remaining doll is offered in stage-selection top-to-bottom order;
+    // nothing finished.
+    assert.deepEqual(first.unreadOtherLanes.map((lane) => lane.label), [
+      'Falcon', 'Type 79', 'Type 97', 'Hunter', 'LWMMG', 'K5', 'M1 Garand', 'P22', 'T77',
+    ]);
     assert.deepEqual(
-      graph.convergingUnreadBranches('-31-3a3-1.txt', (key) => afterA.has(key)),
-      {
-        mergeKey: '-31-3c1-1.txt',
-        branches: [
-          { targetKey: '-31-1b1-1.txt', label: 'Branch B' },
-          { targetKey: '-31-1c1-1.txt', label: 'Branch C' },
-        ],
-      },
+      first.unreadOtherLanes.map((lane) => loveBakeryPovChoice(lane, (key) => read.has(key))),
+      selectorChoices.filter((choice) => choice.title !== "Read Lewis's POV"),
     );
-    const afterAB = new Set([...routeA, ...routeB]);
+    // An unfinished lane resumes at its first unread node instead of restarting.
+    const partial = new Set([...read, '-50-3-3.txt']);
+    const partialChoice = loveBakeryPovChoice(
+      LOVE_BAKERY_LANES.find((lane) => lane.label === 'Falcon')!,
+      (key) => partial.has(key),
+    );
+    assert.deepEqual(partialChoice, { key: '-50-2-2.txt', title: "Read Falcon's POV" });
+    LOVE_BAKERY_LANES.filter((lane) => !lane.secret)
+      .forEach((lane) => lane.nodes.forEach((key) => read.add(key)));
+    assert.deepEqual(loveBakerySelectorLanes((key) => read.has(key)).map((lane) => lane.label), [
+      ...LOVE_BAKERY_LANES.map((lane) => lane.label),
+    ]);
+    const lastDoll = loveBakeryLaneCompletion('-50-2-10.txt', (key) => read.has(key));
+    if (!lastDoll) throw new Error('missing T77 completion');
+    assert.deepEqual(lastDoll.unreadOtherLanes.map((lane) => lane.label), ['Persica']);
+    assert.equal(lastDoll.otherUnreadKey, '-50-3-12.txt');
     assert.deepEqual(
-      graph.convergingUnreadBranches('-31-3a3-1.txt', (key) => afterAB.has(key))?.branches,
-      [{ targetKey: '-31-1c1-1.txt', label: 'Branch C' }],
+      lastDoll.unreadOtherLanes.map((lane) => loveBakeryPovChoice(lane, (key) => read.has(key))),
+      [{ key: '-50-3-12.txt', title: "Read Persica's POV" }],
     );
-    // A branch that merged into the middle of this route still counts: after
-    // reading A then C/Shark, B is the only unread feeder left.
-    const routeC = [
-      '-31-1c1-1.txt', '-31-1c2-1.txt', '-31-1c3-1.txt', '-31-1c4-1.txt',
-      '-31-2c1-1.txt', '-31-2c2-1.txt',
-    ];
-    const shark = routeB.slice(routeB.indexOf('-31-3b1-1.txt'));
-    const afterAC = new Set([...routeA, ...routeC, ...shark]);
-    assert.deepEqual(
-      graph.convergingUnreadBranches('-31-3b7-1.txt', (key) => afterAC.has(key))?.branches,
-      [{ targetKey: '-31-1b1-1.txt', label: 'Branch B' }],
-    );
-    // Once every feeder is read, the merge is no longer held back.
-    assert.equal(
-      graph.convergingUnreadBranches('-31-3b7-1.txt', () => true),
-      undefined,
-    );
+    read.add('-50-3-12.txt');
+    const final = loveBakeryLaneCompletion('-50-3-12.txt', (key) => read.has(key));
+    assert.equal(final?.allComplete, true);
+    assert.deepEqual(final?.unreadOtherLanes, []);
+    assert.equal(LOVE_BAKERY_LEAD_INS[3].key, '-50-1-4.txt');
   });
 });
 
@@ -356,30 +392,23 @@ describe('in-script route choice mapping', () => {
     assert.ok(second && 'text' in second && second.text.includes('Sangvis command post'));
   });
 
-  test('branch labels nest contextually and expose route lengths', () => {
+  test('Isomer Souvenir exposes team-named Part I POV choices and route lengths', () => {
     const root = navigation.branchChoicesFor('-31-0-1.txt');
-    if (!root) throw new Error('missing Isomer root split');
+    if (!root) throw new Error('missing Isomer Souvenir POV choices');
     assert.deepEqual(root.options.map((option) => option.label), [
-      'Branch A', 'Branch B', 'Branch C',
+      'Commander', 'Task Force DEFY', 'Angelia',
     ]);
-    // Side branches now wrap into the following numbered part, so every
-    // Isomer route reaches the finale instead of stopping at a dead end.
+    assert.deepEqual(root.options.map((option) => option.length), [7, 5, 4]);
+    assert.deepEqual(root.options.map((option) => option.key), [
+      '-31-1a1-1.txt', '-31-1b1-1.txt', '-31-1c1-1.txt',
+    ]);
     root.options.forEach((option) => {
-      assert.ok(option.length > 0);
       assert.equal(option.deadEnd, false);
+      assert.equal(option.reconverges, false);
     });
-    assert.equal(root.options[0].reconverges, true);
-    assert.equal(root.options[1].reconverges, true);
-    assert.equal(root.options[2].canonical, true);
-    const nested = navigation.branchChoicesFor('-31-1a1-1.txt');
-    if (!nested) throw new Error('missing nested Isomer split');
-    assert.deepEqual(nested.options.map((option) => option.label), [
-      'Branch A1', 'Branch A2',
-    ]);
-    nested.options.forEach((option) => assert.equal(option.deadEnd, false));
-    const deeper = navigation.branchChoicesFor('-31-1a2-1.txt');
-    assert.deepEqual(deeper?.options.map((option) => option.label), [
-      'Branch A1a', 'Branch A1b',
-    ]);
+    assert.equal(root.options[0].canonical, true);
+    assert.equal(root.options[1].canonical, false);
+    assert.equal(root.options[2].canonical, false);
+    assert.equal(navigation.branchChoicesFor('-31-1a1-1.txt'), undefined);
   });
 });

@@ -198,5 +198,23 @@ export function youtubeVideoId(url: string): string | undefined {
 
 export function youtubeEmbedUrl(url: string): string | undefined {
   const id = youtubeVideoId(url);
-  return id ? `https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1&playsinline=1&enablejsapi=1` : undefined;
+  return id
+    ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&cc_load_policy=0&enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&rel=0`
+    : undefined;
 }
+
+/**
+ * YouTube embed parameters are only part of the control model:
+ *
+ * - `controls=0` removes the bottom control bar; `disablekb=1`, `fs=0` and
+ *   `iv_load_policy=3` disable keyboard input, fullscreen and annotations.
+ * - `cc_load_policy=0` is only YouTube's default hint and does not switch off
+ *   captions. StoryVideoLayer.vue sends the IFrame API's
+ *   `unloadModule('captions')` command exactly once, after playback progress
+ *   shows the caption module is live.
+ * - YouTube still renders fixed-pixel chrome (title, channel, pause/rewind,
+ *   Copy link, Watch on YouTube, end screen) on top of the video regardless of
+ *   these parameters. StoryVideoLayer.vue mounts the iframe enlarged and
+ *   scales it back down, so that chrome collapses to sub-pixel size while the
+ *   percentage-sized video still fills the stage.
+ */

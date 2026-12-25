@@ -25,6 +25,10 @@
 import SPARK_CUES from '../data/spark-cues.json';
 import EYE_OPEN_CUES from '../data/eye-open-cues.json';
 import GLOBAL_FRAME_CUES from '../data/global-frame-cues.json';
+import NATIVE_UI_CUES from '../data/native-ui-cues.json';
+import NATIVE_CG_CUES from '../data/native-cg-cues.json';
+import NATIVE_BG_SLOW_IN_DATA from '../data/native-bg-slow-in-cues.json';
+import BOX_GONE_LAST_LINES from '../data/box-gone-last-lines.json';
 import { getStoryVideoCues } from './pvCues';
 import { getUnhandledCommonEffectCues } from './globalCommonEffectCues';
 import { getDroppedGlobalSfxCues } from './globalSfxCoverage';
@@ -1145,6 +1149,19 @@ export const PROLOGUE_NEIGHBOURING_TAGS = Object.freeze({
 type GlobalFrameData = { stories: Record<string, [number, number][]> };
 const GLOBAL_FRAME_STORIES = (GLOBAL_FRAME_CUES as unknown as GlobalFrameData).stories;
 
+/** Raw `<BIN_SlowIn>` cues anchored to each story's compiled `:background` line. */
+export const NATIVE_BG_SLOW_IN_CUES = NATIVE_BG_SLOW_IN_DATA as unknown as {
+  schemaVersion: number;
+  counts: { stories: number; occurrences: number };
+  cues: {
+    story: string;
+    rawLine: number;
+    line: number;
+    bin: number;
+    background: string;
+  }[];
+};
+
 /** Compiled-line frame on/off transitions for a story (from every raw `<边框>2</边框>`). */
 export function getGlobalFrameEvents(storyKey: string): readonly (readonly [number, number])[] {
   let key = storyKey.replace(/\\/g, '/').replace(/^\/+/, '');
@@ -1173,19 +1190,33 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
   const globalEye = GLOBAL_EYE_OPEN_CUES.stories[normalized] ?? [];
   const storyVideos = getStoryVideoCues(normalized);
   const commonFx = getUnhandledCommonEffectCues(normalized);
+  const nativeUi = NATIVE_UI_CUES.cues.filter((cue) => cue.story === normalized);
+  const nativeScratch = NATIVE_CG_CUES.scratch.filter((cue) => cue.story === normalized);
+  const nativePan = NATIVE_CG_CUES.pan.filter((cue) => cue.story === normalized);
+  const nativeBgSlowIn = NATIVE_BG_SLOW_IN_CUES.cues.filter((cue) => cue.story === normalized);
+  // Prologue/recollection clips are injected explicitly (clip:...) and queue
+  // immediately; their generic avg_anim data is ignored, so no batch markers.
+  const boxGoneLast = ['startavg/start0.txt', '0-4-1.txt', '8-1-2e.txt'].includes(normalized)
+    ? new Set<number>()
+    : new Set<number>(
+      (BOX_GONE_LAST_LINES.stories as Record<string, number[]>)[normalized] ?? [],
+    );
   // Prologue aliases already carry their two explicit frame directives.
   const globalFrames = ['startavg/start0.txt', '0-4-1.txt'].includes(normalized)
     ? [] : getGlobalFrameEvents(normalized);
   // Supplement same-line SE2 triggers the transpiler emitted into a single
-  // :se[] slot. Prologue/recollection already have explicit layered cues.
+  // :se[] slot, plus later same-line BGM tags that the single :audio[] slot
+  // dropped. Prologue/recollection already have explicit layered cues.
   const droppedSfx = ['startavg/start0.txt', '0-4-1.txt', '8-1-2e.txt'].includes(normalized)
     ? [] : getDroppedGlobalSfxCues(normalized).filter((cue) => (
-      cue.kind === 'se' && cue.compiledLine !== null
+      (cue.kind === 'se' || cue.kind === 'bgm') && cue.compiledLine !== null
       && !cue.value.startsWith('<') && cue.value !== ''
     ));
   if (cues.length === 0 && secondarySe.length === 0 && globalSpark.length === 0
     && globalEye.length === 0 && storyVideos.length === 0 && commonFx.length === 0
-    && droppedSfx.length === 0 && globalFrames.length === 0) {
+    && droppedSfx.length === 0 && globalFrames.length === 0 && nativeUi.length === 0
+    && nativeScratch.length === 0 && nativePan.length === 0 && nativeBgSlowIn.length === 0
+    && boxGoneLast.size === 0) {
     return markdown;
   }
   const lines = markdown.split('\n');
@@ -1205,6 +1236,32 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
     directives.push('eye-open');
     byLine.set(event.line, directives);
   });
+  nativeUi.forEach((cue) => {
+    const directives = byLine.get(cue.line) ?? [];
+    if (cue.hideDialogue) directives.push('hide-dialogue');
+    if (cue.tips) directives.push(`tips:${encodeURIComponent(cue.tips)}`);
+    byLine.set(cue.line, directives);
+  });
+  nativeScratch.forEach((cue) => {
+    const start = byLine.get(cue.startLine) ?? [];
+    start.push('scratch-start');
+    byLine.set(cue.startLine, start);
+    if (cue.stopLine !== null) {
+      const stop = byLine.get(cue.stopLine) ?? [];
+      stop.push('scratch-stop');
+      byLine.set(cue.stopLine, stop);
+    }
+  });
+  nativePan.forEach((cue) => {
+    const directive = byLine.get(cue.line) ?? [];
+    directive.push('pan-start');
+    byLine.set(cue.line, directive);
+  });
+  nativeBgSlowIn.forEach((cue) => {
+    const directive = byLine.get(cue.line) ?? [];
+    if (!directive.includes('bin-slow-in')) directive.push('bin-slow-in');
+    byLine.set(cue.line, directive);
+  });
   globalFrames.forEach(([line, on]) => {
     const directives = byLine.get(line) ?? [];
     directives.push(on === 1 ? 'frame-start' : 'frame-stop');
@@ -1223,7 +1280,9 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
   droppedSfx.forEach((cue) => {
     const line = cue.compiledLine as number;
     const directives = byLine.get(line) ?? [];
-    directives.push(`sfx_drop:${encodeURIComponent(cue.value)}`);
+    directives.push(cue.kind === 'bgm'
+      ? `sfx_drop:bgm:${encodeURIComponent(cue.value)}`
+      : `sfx_drop:${encodeURIComponent(cue.value)}`);
     byLine.set(line, directives);
   });
   byLine.forEach((directives, line) => {
@@ -1262,8 +1321,20 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
   const recollection: Record<number, readonly string[]> = normalized === '8-1-2e.txt'
     ? {
       30: ['clip:Shake:1'],
+      34: ['clip:BlackMask2:1'],
+      42: ['clip:BlackMask2:1'],
       56: ['clip:RunFast:1'],
       58: ['clip:BlackMask2:4', 'clip:Fire:1'],
+      66: ['clip:BlackMask2:1'],
+      80: ['clip:BlackMask2:1'],
+      92: ['clip:BlackMask2:1'],
+      98: ['clip:BlackMask2:1'],
+      104: ['clip:BlackMask2:1'],
+      108: ['clip:BlackMask2:1'],
+      116: ['clip:BlackMask2:1'],
+      120: ['clip:BlackMask2:1'],
+      124: ['clip:BlackMask2:1'],
+      142: ['clip:BlackMask2:1'],
     }
     : {};
   Object.entries(recollection).forEach(([line, directives]) => {
@@ -1271,6 +1342,22 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
     const existing = byLine.get(compiledLine) ?? [];
     existing.push(...directives);
     byLine.set(compiledLine, existing);
+  });
+  // 0-4-1.txt extends the shared prologue script with a final BlackMask2
+  // (raw 21) mapped to compiled line 102. The generic global avg_anim pass
+  // is intentionally ignored for specialized stories, so inject it here.
+  if (normalized === '0-4-1.txt') {
+    const existing = byLine.get(102) ?? [];
+    existing.push('clip:BlackMask2:1');
+    byLine.set(102, existing);
+  }
+  // Every raw node that queues a dialogue-box-disappear clip/visual keeps one
+  // pending batch until its FINAL displayed paragraph; mark that paragraph so
+  // an earlier '+' page advance cannot fire the fade to black too early.
+  boxGoneLast.forEach((line) => {
+    const existing = byLine.get(line) ?? [];
+    if (!existing.includes('box-gone-last')) existing.push('box-gone-last');
+    byLine.set(line, existing);
   });
   byLine.forEach((directives, line) => {
     const index = line - 1;
@@ -1303,5 +1390,11 @@ export const PROLOGUE_SECONDARY_SE_CUES: Readonly<Record<string, readonly {
     { compiledLine: 28, file: 'm4a1_013a' },
     { compiledLine: 40, file: 'm4a1_013b' },
     { compiledLine: 84, file: 'TiexueDie' },
+  ],
+  // Recollection raw5: <SE1>Rope</SE1><SE2>m4a1_013a</SE2>; the transpiler
+  // emitted only SE1 on line 28. The text/staging chunk of the same raw line
+  // is compiled line 30 ("Cough...").
+  '8-1-2e.txt': [
+    { compiledLine: 30, file: 'm4a1_013a' },
   ],
 });

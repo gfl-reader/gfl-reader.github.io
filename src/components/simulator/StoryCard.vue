@@ -24,6 +24,10 @@ const props = defineProps<{
   doll?: ModDoll,
   /** Featured artwork for Skin Stories cards (transparent doll sprite). */
   art?: string,
+  /** Target face width in cqw when sharing the Skin Stories bust alignment. */
+  artFaceWidth?: number,
+  /** Let wide anniversary/letters busts crop at the card edge instead of shrinking. */
+  artOverflow?: boolean,
   badge?: string,
   percent: number,
   readCount: number,
@@ -55,6 +59,39 @@ function mediaLabel(item: EventMediaLink): string {
 }
 
 const variant = props.variant ?? 'main';
+
+const cardEl = ref<HTMLElement | null>(null);
+/**
+ * Only cards near the scroll viewport keep their image elements mounted.
+ * Removing an offscreen <img> drops its decoded bitmap (and GPU texture) from
+ * the page; scrolling it back in re-mounts it from the browser HTTP cache.
+ */
+const nearViewport = ref(false);
+let viewportObserver: IntersectionObserver | undefined;
+
+function observeViewport() {
+  viewportObserver?.disconnect();
+  viewportObserver = undefined;
+  const card = cardEl.value;
+  if (!card) {
+    return;
+  }
+  if (typeof IntersectionObserver === 'undefined') {
+    nearViewport.value = true;
+    return;
+  }
+  const root = card.closest('.reading-home');
+  viewportObserver = new IntersectionObserver((entries) => {
+    const entry = entries[entries.length - 1];
+    if (entry) {
+      nearViewport.value = entry.isIntersecting;
+    }
+  }, {
+    root,
+    rootMargin: '400px 0px',
+  });
+  viewportObserver.observe(card);
+}
 
 const coverEl = ref<HTMLImageElement | null>(null);
 const coverBox = ref({ width: 0, height: 0 });
@@ -93,12 +130,19 @@ function observeCover() {
   measureCover();
 }
 
-onMounted(observeCover);
+onMounted(() => {
+  observeViewport();
+  observeCover();
+});
 onUnmounted(() => {
+  viewportObserver?.disconnect();
+  viewportObserver = undefined;
   coverObserver?.disconnect();
   coverEl.value?.removeEventListener('load', measureCover);
 });
-watch(() => props.cover, async () => {
+watch([() => props.cover, nearViewport], async () => {
+  coverObserver?.disconnect();
+  coverEl.value?.removeEventListener('load', measureCover);
   await nextTick();
   observeCover();
 });
@@ -149,7 +193,9 @@ const dollStyle = computed(() => {
 
 // Skin Stories bust: scale from the detected face width and anchor the face
 // at the same line/height on every skin card.
-const artStyle = computed(() => skinArtStyle(props.art));
+const artStyle = computed(() => (
+  skinArtStyle(props.art, props.artFaceWidth, !props.artOverflow)
+));
 const offlineTitle = computed(() => {
   if (props.offlineStatus === 'saving') {
     return `Saving for offline${props.offlineProgress ? ` – ${props.offlineProgress}` : '…'}`;
@@ -164,32 +210,48 @@ const offlineTitle = computed(() => {
 });
 
 /** Native chapter ticker: CH. + display number + title flow on one baseline row. */
-const chapterBanner = computed<{ prefix: string, number?: string, title: string }>(() => {
+const isNightStage = /night/i.test(props.kicker);
+
+const chapterBanner = computed<{
+  prefix: string, number?: string, title: string, night?: boolean,
+}>(() => {
   const chapter = /^Chapter\s+([0-9]+(?:\.[0-9]+)?)\b/i.exec(props.kicker);
   if (chapter) {
-    return { prefix: 'CH.', number: chapter[1], title: props.title };
+    return {
+      prefix: 'CH.',
+      number: chapter[1],
+      night: isNightStage,
+      title: props.title,
+    };
+  }
+  if (isNightStage) {
+    return { prefix: 'NIGHT', number: undefined, title: props.title };
   }
   return { prefix: props.kicker && props.kicker !== props.title ? props.kicker : '', title: props.title };
 });
 </script>
 
 <template>
-  <article class="story-card" :class="[`variant-${variant}`, { read }]">
+  <article ref="cardEl" class="story-card" :class="[`variant-${variant}`, { read }]">
     <div class="card-inner">
-      <div class="card-cover">
-        <img v-if="cover" ref="coverEl" class="card-image"
-          :src="resolveMediaUrl(cover)" :style="coverStyle" loading="lazy" alt="" />
+      <div class="card-cover" :class="{ 'night-stage': isNightStage }">
+        <img v-if="nearViewport && cover" ref="coverEl" class="card-image"
+          :src="resolveMediaUrl(cover)" :style="coverStyle"
+          loading="lazy" decoding="async" alt="" />
         <div class="card-shade"></div>
-        <img v-if="art" class="card-art" :src="resolveMediaUrl(art)" :style="artStyle"
-          alt="" loading="lazy" />
-        <img v-if="dollSrc" class="card-doll" :src="resolveMediaUrl(dollSrc)" :style="dollStyle"
-          alt="" />
+        <img v-if="nearViewport && art" class="card-art"
+          :src="resolveMediaUrl(art)" :style="artStyle" alt=""
+          loading="lazy" decoding="async" />
+        <img v-if="nearViewport && dollSrc" class="card-doll"
+          :src="resolveMediaUrl(dollSrc)" :style="dollStyle" alt=""
+          loading="lazy" decoding="async" />
         <div class="card-content">
           <span v-if="badge" class="card-badge">{{ badge }}</span>
           <h3 class="card-title" :class="{ 'chapter-banner': chapterBanner.number }">
             <template v-if="chapterBanner.number">
               <span class="card-chapter-prefix">{{ chapterBanner.prefix }}</span>
               <span class="card-chapter-number">{{ chapterBanner.number }}</span>
+              <span v-if="chapterBanner.night" class="card-chapter-night">NIGHT</span>
               <span class="card-chapter-name">{{ chapterBanner.title }}</span>
             </template>
             <template v-else>
@@ -213,26 +275,28 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
             </button>
           </div>
         </div>
-        <div class="card-footer">
-          <span class="card-bar">
-            <span :style="{ width: `${percent}%` }"></span>
-          </span>
-          <span class="card-count">{{ readCount }}/{{ total }}</span>
-          <button v-if="showOffline" class="offline-button" :class="offlineStatus"
-            :title="offlineTitle" :aria-label="offlineTitle"
-            @click.stop="emit('toggle-offline')">
-            <cloud-sync-outlined v-if="offlineStatus === 'saving'" class="offline-spin" />
-            <cloud-done-outlined v-else-if="offlineStatus === 'saved'" />
-            <error-outline-outlined v-else-if="offlineStatus === 'error'" />
-            <arrow-downward-outlined v-else />
-          </button>
-          <button v-if="total > 0" class="mark-button"
-            :title="read ? 'Mark as unread' : 'Mark as read'"
-            @click.stop="emit('toggle-read')">
-            <check-circle-filled v-if="read" />
-            <circle-outlined v-else />
-          </button>
-        </div>
+      </div>
+      <!-- Footer stays outside .card-cover so a night cover's isolated blend
+           context cannot trap its controls below .card-hit. -->
+      <div class="card-footer">
+        <span class="card-bar">
+          <span :style="{ width: `${percent}%` }"></span>
+        </span>
+        <span class="card-count">{{ readCount }}/{{ total }}</span>
+        <button v-if="showOffline" class="offline-button" :class="offlineStatus"
+          :title="offlineTitle" :aria-label="offlineTitle"
+          @click.stop="emit('toggle-offline')">
+          <cloud-sync-outlined v-if="offlineStatus === 'saving'" class="offline-spin" />
+          <cloud-done-outlined v-else-if="offlineStatus === 'saved'" />
+          <error-outline-outlined v-else-if="offlineStatus === 'error'" />
+          <arrow-downward-outlined v-else />
+        </button>
+        <button v-if="total > 0" class="mark-button"
+          :title="read ? 'Mark as unread' : 'Mark as read'"
+          @click.stop="emit('toggle-read')">
+          <check-circle-filled v-if="read" />
+          <circle-outlined v-else />
+        </button>
       </div>
       <button class="card-hit" :disabled="disabled"
         :aria-label="`Read ${title}`" @click="emit('open')">
@@ -282,6 +346,11 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
 }
 .card-inner::before {
   content: "";
+  position: relative;
+  /* Above the cover art (still z-index auto, so zoomed crops cannot spill
+   * over the strip), but level with the later-painted portrait layer so MOD
+   * character portraits keep crossing over the top of the cover. */
+  z-index: 1;
   display: block;
   box-sizing: border-box;
   height: 10px;
@@ -297,6 +366,17 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   position: relative;
   /* Matches the pre-strip card's cover box: 118px content + 1em/2.6em padding. */
   min-height: calc(118px + 3.6em);
+}
+/* Same night-stage recipe as StoryScene: blue multiply over the cover.
+ * Keep the blend group on the cover itself (restoring the original filter
+ * strength); the footer is a sibling of the cover, not a child, so it stays
+ * above .card-hit and remains clickable. */
+.card-cover.night-stage {
+  background-color: #00f8;
+  isolation: isolate;
+}
+.card-cover.night-stage .card-image {
+  mix-blend-mode: multiply;
 }
 .card-cover::after {
   content: "";
@@ -379,7 +459,9 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   align-items: flex-start;
   gap: 0.7em;
   margin-top: 1.8em;
-  pointer-events: auto;
+  /* The layout row itself must stay click-through; only the media controls
+   * should intercept clicks instead of locking out the title/card hit area. */
+  pointer-events: none;
 }
 .card-media-link {
   display: inline-flex;
@@ -392,6 +474,7 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   color: #ff7a0d;
   font: inherit;
   cursor: pointer;
+  pointer-events: auto;
   text-shadow: 0 1px 3px #000d, 0 0 6px #000a;
 }
 .card-media-icon {
@@ -548,6 +631,17 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 0.94;
+}
+.card-chapter-night {
+  color: #cdd1d8;
+  font-size: 1.08em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 0.94;
+  /* Pull NIGHT closer to the big number; the matching right margin keeps the
+   * chapter title at the same distance from the number as before. */
+  margin-left: -0.18em;
+  margin-right: 0.18em;
 }
 .card-chapter-number {
   color: #eef1f5;

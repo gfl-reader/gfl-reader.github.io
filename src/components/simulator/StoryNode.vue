@@ -2,6 +2,9 @@
 import { NIcon } from 'naive-ui';
 import { Handle, Position } from '@vue-flow/core';
 import { computed } from 'vue';
+import {
+  ArticleFilled, MusicNoteFilled, PlayCircleFilled,
+} from '@vicons/material';
 
 // eslint-disable-next-line import/no-unresolved
 import circSvg from '../../assets/map-circ.svg?raw';
@@ -16,6 +19,7 @@ const props = defineProps<{
     label: string,
     group?: number;
     status?: 'unread' | 'reading' | 'read';
+    media?: 'pv' | 'song' | 'credits';
   },
 }>();
 const svg = computed(() => {
@@ -30,9 +34,15 @@ const svg = computed(() => {
 });
 </script>
 <template>
-  <div class="story-node" :class="`status-${data.status ?? 'unread'}`">
+  <div class="story-node"
+    :class="[`status-${data.status ?? 'unread'}`, data.media ? `media-${data.media}` : '']">
     <handle type="target" :position="Position.Left" />
-    <n-icon size="20"><span v-html="svg"></span></n-icon>
+    <n-icon size="20">
+      <play-circle-filled v-if="data.media === 'pv'" />
+      <music-note-filled v-else-if="data.media === 'song'" />
+      <article-filled v-else-if="data.media === 'credits'" />
+      <span v-else v-html="svg"></span>
+    </n-icon>
     <span class="label">{{ data.label }}</span>
     <span v-if="data.status === 'read'" class="status-mark">✓</span>
     <span v-else-if="data.status === 'reading'" class="status-mark">•</span>
@@ -63,6 +73,27 @@ const svg = computed(() => {
 }
 .story-node.status-reading {
   border-color: #fdb30099;
+}
+.story-node.media-pv {
+  border-color: #64b5f6aa;
+}
+.story-node.media-pv > .label {
+  color: #90caf9;
+  font-weight: 600;
+}
+.story-node.media-song {
+  border-color: #ff8a65aa;
+}
+.story-node.media-song > .label {
+  color: #ffab91;
+  font-weight: 600;
+}
+.story-node.media-credits {
+  border-color: #ff8a65aa;
+}
+.story-node.media-credits > .label {
+  color: #ffab91;
+  font-weight: 600;
 }
 .story-node > .label {
   margin-left: 2px;

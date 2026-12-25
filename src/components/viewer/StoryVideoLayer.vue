@@ -4,11 +4,14 @@ import {
 } from 'vue';
 
 import { youtubeEmbedUrl } from '../../story/eventMedia';
-import { STORY_VIDEO_DEFINITIONS } from '../../story/pvCues';
+import { settings } from '../../story/settings';
+import { STORY_VIDEO_DEFINITIONS, findStoryVideoDefinition } from '../../story/pvCues';
+import { preloadedVideoUrl } from '../../story/assetCache';
 import {
   isStoryVideoSkippable, storyVideoSrc,
   type StoryVideoFinishReason, type StoryVideoRequest, type StoryVideoRuntimeHandle,
 } from '../../story/storyVideoRuntime';
+import StoryCreditsLayer from './StoryCreditsLayer.vue';
 
 const props = defineProps<{
   /** Shared runtime: native StoryTeller cues and event PV/ED routes. */
@@ -19,15 +22,32 @@ const props = defineProps<{
 const emit = defineEmits<{
   /** Native movie reached its first frame: StoryTeller queues prefab audio. */
   (event: 'native-start', request: StoryVideoRequest): void,
+  /** Credits finished holding / Skip pressed: StoryTeller fades them out. */
+  (event: 'credits-dismiss'): void,
   /** Overlay closed through this layer (ended, error, skip or click). */
   (event: 'finish', reason: StoryVideoFinishReason): void,
 }>();
 
 const embedded = computed(() => props.runtime.embedded);
 const native = computed(() => props.runtime.active);
+const credits = computed(() => props.runtime.credits);
 const overlayMedia = computed(() => props.runtime.media);
+const nativeSrc = computed(() => {
+  const video = native.value?.video;
+  return video ? preloadedVideoUrl(storyVideoSrc(video)) : undefined;
+});
+/**
+ * Native AVG movies play with closeAudio=false: an embedded audio track
+ * (ink transitions, Credits2 endings, activity epilogues) must be unmuted.
+ * Movies without an embedded track rely on their separate prefab
+ * AudioTriggers (AllSeeingEye/DoomsdayClock/NoiseVideo) and stay silent.
+ */
+const nativeMuted = computed(() => {
+  if (!native.value) return true;
+  return !findStoryVideoDefinition(native.value.video)?.embeddedAudio;
+});
 const skipVisible = computed(() => {
-  if (embedded.value) {
+  if (embedded.value || credits.value) {
     return true;
   }
   return isStoryVideoSkippable(native.value?.video, STORY_VIDEO_DEFINITIONS);
@@ -46,9 +66,42 @@ const embedUrl = computed(() => {
   return origin ? `${base}&origin=${encodeURIComponent(origin)}` : base;
 });
 const iframeAllow = [
-  'accelerometer', 'autoplay', 'clipboard-write', 'encrypted-media',
-  'gyroscope', 'picture-in-picture', 'web-share',
+  'autoplay', 'encrypted-media',
 ].join('; ');
+
+/**
+ * Hosted YouTube playback lives in a cross-origin iframe. A Vite hot update
+ * during development remounts the reader component tree, which destroys and
+ * recreates the iframe and makes YouTube start the video over. The dev-only
+ * guard injected by vite.config.ts queues HMR messages while this flag is set;
+ * release it only after playback/overlay closes so the queued updates apply
+ * afterwards instead of interrupting the movie.
+ */
+interface VideoHmrWindow extends Window {
+  gflVideoPlaying?: boolean;
+  gflFlushHmr?: () => void;
+}
+
+function deferHotUpdates(active: boolean) {
+  if (typeof window === 'undefined') {
+    return;
+  }
+  const target = window as VideoHmrWindow;
+  if (typeof target.gflFlushHmr !== 'function') {
+    return;
+  }
+  target.gflVideoPlaying = active;
+  if (active) {
+    return;
+  }
+  // Defer to a macrotask: automatic PV/ED progression starts the following
+  // media in the same tick and should keep updates queued until it finishes.
+  window.setTimeout(() => {
+    if (target.gflVideoPlaying !== true) {
+      target.gflFlushHmr?.();
+    }
+  }, 0);
+}
 
 const iframeEl = ref<HTMLIFrameElement | null>(null);
 const videoEl = ref<HTMLVideoElement | null>(null);
@@ -59,6 +112,43 @@ const skipBoxHeight = ref(0);
 const skipViewBox = computed(() => `0 0 ${skipBoxWidth.value || 1} ${skipBoxHeight.value || 1}`);
 let skipOutlineObserver: ResizeObserver | undefined;
 let embeddedFinished = false;
+let captionsDisabled = false;
+/** Wait for real playback progress before one-shot caption unload. */
+const CAPTION_UNLOAD_AT_SECONDS = 1;
+
+function postPlayerCommand(func: string, args: unknown[] = []) {
+  const win = iframeEl.value?.contentWindow;
+  if (!win) {
+    return;
+  }
+  win.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+}
+
+function syncVolume() {
+  const volume = Math.round(Math.min(1, Math.max(0, settings.volume)) * 100);
+  postPlayerCommand('setVolume', [volume]);
+  postPlayerCommand(settings.volume > 0 ? 'unMute' : 'mute');
+}
+
+/**
+ * YouTube keeps a caption track loaded by default even with cc_load_policy=0,
+ * so subtitles must be actively disabled in the player. Commands sent before
+ * the caption module initialises are dropped, and repeated commands can make
+ * the player restart playback. Send it exactly once, after real playback
+ * progress shows the module is live.
+ */
+function disableCaptions() {
+  if (captionsDisabled) {
+    return;
+  }
+  captionsDisabled = true;
+  postPlayerCommand('unloadModule', ['captions']);
+}
+
+function resetEmbeddedPlayerState() {
+  embeddedFinished = false;
+  captionsDisabled = false;
+}
 
 function measureSkipOutline() {
   const element = skipButtonEl.value;
@@ -110,7 +200,20 @@ function onOverlayClick() {
   // iframe owns its own clicks; only its Skip control (or natural end) closes it.
   if (native.value) {
     finish('dismissed');
+  } else if (credits.value && props.runtime.creditsAtEnd) {
+    // After the roll holds on the thank-you section, clicking the screen
+    // returns to the story through StoryTeller's fade transition.
+    emit('credits-dismiss');
   }
+}
+
+function onSkipClick() {
+  if (credits.value) {
+    // Credits dismiss through StoryTeller so they fade out before returning.
+    emit('credits-dismiss');
+    return;
+  }
+  finish('skip');
 }
 
 function listenToPlayer() {
@@ -122,8 +225,9 @@ function listenToPlayer() {
 }
 
 function onPlayerLoaded() {
-  embeddedFinished = false;
+  resetEmbeddedPlayerState();
   listenToPlayer();
+  window.setTimeout(syncVolume, 300);
 }
 
 function handlePlayerMessage(event: MessageEvent) {
@@ -135,7 +239,7 @@ function handlePlayerMessage(event: MessageEvent) {
   }
   let payload: {
     event?: string;
-    info?: number | { playerState?: number };
+    info?: number | { playerState?: number; currentTime?: number };
   };
   try {
     payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
@@ -144,6 +248,20 @@ function handlePlayerMessage(event: MessageEvent) {
   }
   if (!payload) {
     return;
+  }
+  if (payload.event === 'onReady') {
+    syncVolume();
+  }
+  const info = typeof payload.info === 'object' && payload.info !== null
+    ? payload.info
+    : undefined;
+  if (
+    !captionsDisabled
+    && payload.event === 'infoDelivery'
+    && typeof info?.currentTime === 'number'
+    && info.currentTime >= CAPTION_UNLOAD_AT_SECONDS
+  ) {
+    disableCaptions();
   }
   let state: number | undefined;
   if (payload.event === 'onStateChange' && typeof payload.info === 'number') {
@@ -162,7 +280,15 @@ function handlePlayerMessage(event: MessageEvent) {
 }
 
 watch(() => embedded.value?.key, () => {
-  embeddedFinished = false;
+  resetEmbeddedPlayerState();
+});
+
+watch([embedUrl, () => embedded.value?.key], ([url, key]) => {
+  deferHotUpdates(!!url && !!key);
+}, { immediate: true });
+
+watch(() => settings.volume, () => {
+  syncVolume();
 });
 
 async function startNativeVideo() {
@@ -173,7 +299,7 @@ async function startNativeVideo() {
   }
   const requested = request.video;
   emit('native-start', request);
-  video.muted = request.kind !== 'transition';
+  video.muted = !findStoryVideoDefinition(requested)?.embeddedAudio;
   try {
     await video.play();
   } catch {
@@ -199,38 +325,47 @@ onUnmounted(() => {
   skipOutlineObserver?.disconnect();
   skipOutlineObserver = undefined;
   window.removeEventListener('message', handlePlayerMessage);
+  deferHotUpdates(false);
   // Route changes unmounting the host must never leave a movie gate behind.
   props.runtime.finish();
 });
 </script>
 
 <template>
-  <div v-if="overlayMedia" class="pv-overlay" :class="{ 'event-media-overlay': embedded }"
+  <div v-if="overlayMedia" class="pv-overlay"
+    :class="{ 'event-media-overlay': embedded, 'credits-overlay': credits }"
     @click.stop="onOverlayClick" @mousedown.stop>
-    <template v-if="embedded">
+    <story-credits-layer v-if="credits" :key="credits.key" :credits="credits.credits"
+      :duration-seconds="credits.durationSeconds"
+      @hold="runtime.markCreditsAtEnd()" />
+    <template v-else-if="embedded">
       <div v-if="embedUrl" class="pv-video event-media-embed">
-        <iframe :key="embedded.key" id="event-media-player" ref="iframeEl" :src="embedUrl"
-          :title="embedded.title"
-          loading="eager"
-          :allow="iframeAllow"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen @load="onPlayerLoaded"></iframe>
+        <div class="event-media-stage">
+          <iframe :key="embedded.key" id="event-media-player" ref="iframeEl" :src="embedUrl"
+            :title="embedded.title"
+            loading="eager"
+            :allow="iframeAllow"
+            referrerpolicy="strict-origin-when-cross-origin"
+            tabindex="-1" aria-hidden="true"
+            @load="onPlayerLoaded"></iframe>
+        </div>
       </div>
       <a v-else class="event-media-fallback" :href="embedded.url" target="_blank"
         rel="noopener noreferrer">
         Open media on YouTube (opens in a new tab)
       </a>
     </template>
-    <video v-else-if="native" :key="native.video" ref="videoEl" class="pv-video"
-      :src="storyVideoSrc(native.video)" autoplay
-      :muted="native.kind !== 'transition'" playsinline
+  <video v-else-if="native" :key="native.video" ref="videoEl" class="pv-video"
+    :src="nativeSrc" autoplay
+    :muted="nativeMuted" playsinline
       @loadeddata="startNativeVideo" @canplay="startNativeVideo"
       @ended="finish('ended')" @error="finish('error')" />
   </div>
 
   <div v-if="skipVisible" class="timeline-widget video-skip-mode">
     <button ref="skipButtonEl" type="button" class="timeline-toggle video-skip"
-      :aria-label="embedded ? 'Skip media' : 'Skip video'" @click="finish('skip')">
+      :aria-label="credits ? 'Skip credits' : embedded ? 'Skip media' : 'Skip video'"
+      @click="onSkipClick">
       <svg class="timeline-frame" aria-hidden="true" :viewBox="skipViewBox"
         preserveAspectRatio="none">
         <path :d="skipOutline" stroke-width="1"
@@ -263,12 +398,34 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
 }
-.event-media-embed iframe {
-  display: block;
+.event-media-stage {
+  position: relative;
   width: min(100vw, calc(100vh * 1.77778));
   height: min(100vh, calc(100vw * 0.5625));
+  overflow: hidden;
+  background: #000;
+}
+/*
+ * YouTube lays out its player chrome (title, channel, pause/rewind controls,
+ * Copy link, Watch on YouTube, end screen) in CSS pixels, while the video
+ * itself fills the iframe in percentages. Mounting the cross-origin iframe
+ * 128x larger and scaling it back down by 1/128 keeps the video at stage size
+ * but collapses every piece of YouTube chrome to sub-pixel size. The stage
+ * clips the oversized mount; pointer-events:none also blocks player input.
+ */
+.event-media-stage iframe {
+  --event-player-scale: 128;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: calc(var(--event-player-scale) * 100%);
+  height: calc(var(--event-player-scale) * 100%);
   border: 0;
   background: #000;
+  pointer-events: none;
+  transform: scale(calc(1 / var(--event-player-scale)));
+  transform-origin: 0 0;
 }
 .event-media-fallback {
   display: flex;

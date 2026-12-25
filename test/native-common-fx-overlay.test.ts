@@ -6,6 +6,7 @@ import {
   NATIVE_UI_ANIMATION_CLIPS,
   atlasColumn,
   createSeededRandom,
+  easeTweenProgress,
   lerp,
   nativeCoverStage,
   nativeFxDescriptor,
@@ -16,6 +17,16 @@ import {
   sampleUiAnimation,
   sampleUiCurve,
 } from '../src/story/nativeCommonFx';
+
+function rawMaterial(code: string, node: string) {
+  const raw = JSON.parse(readFileSync(
+    new URL('../src/data/native-common-fx-emitters.json', import.meta.url),
+    'utf8',
+  )) as {
+    emitters: Record<string, { node: string; material: { name: string; shader?: string } }[]>;
+  };
+  return raw.emitters[code]?.find((entry) => entry.node === node)?.material;
+}
 
 describe('native common-effect runtime descriptors', () => {
   it('uses original artwork in native sibling order, including solid flash layers', () => {
@@ -315,6 +326,216 @@ describe('native common-effect runtime descriptors', () => {
     expect(overlay).toContain('rotateY(');
     expect(overlay).toContain('rotationY.toFixed(4)');
     expect(overlay).toContain('drawImage(');
+  });
+
+  it('restores the recovered Hudie sparkle, LIVE sprite and CJX_avg_hb mesh layer', () => {
+    // 202406_Hudie (-69-a-24.txt): ParticleSystem AVG_HUDIE, additive
+    // Legacy/Particles/Additive, burst 2 capped to max 1, 10-row UV sheet.
+    const hudie = nativeFxDescriptor('202406_Hudie');
+    expect(hudie?.layers).toEqual([]);
+    expect(hudie?.particles).toHaveLength(1);
+    expect(hudie?.windowSeconds).toBeNull();
+    const spark = hudie?.particles[0];
+    expect(spark).toMatchObject({
+      node: 'AVG_HUDIE',
+      file: 'avg_hudie.png',
+      anchor: [0.5, 0.4496],
+      blend: 1,
+      maxParticles: 1,
+      life: [1, 1],
+      size: [2500, 2500],
+      speed: [0, 0],
+      bursts: [[0, 2, 1]],
+      loop: true,
+      prewarm: false,
+    });
+    expect(spark?.renderScale).toBeCloseTo(0.15, 8);
+    expect(spark?.atlas).toMatchObject({
+      tilesX: 1, tilesY: 10, cycles: 1, randomRow: true,
+    });
+    expect(spark?.atlas?.frameKeys?.length).toBe(2);
+    expect(existsSync(resolve(process.cwd(), 'public/common-fx/avg_hudie.png'))).toBe(true);
+    // The additive material is now classified from its recovered shader; the
+    // procedural layer previously never rendered this code at all.
+    expect(rawMaterial('202406_Hudie', 'AVG_HUDIE')).toMatchObject({
+      name: 'AVG_HUDIE', shader: 'Legacy Shaders/Particles/Additive',
+    });
+
+    // 202412_LIVE (5 occurrences): single static ExImage 202407_TV 1024x1024,
+    // full-width RectTransform 2048x2880 preserveAspect -> 2048px square
+    // centred on the 2048x1152 stage. Previously a synthetic canvas ticker.
+    const live = nativeFxDescriptor('202412_LIVE');
+    expect(live?.windowSeconds).toBeNull();
+    expect(live?.layers).toHaveLength(1);
+    expect(live?.layers[0]).toMatchObject({
+      node: 'Image_BG',
+      file: '202407_tv.png',
+      solid: false,
+      width: 1024,
+      height: 1024,
+      boxW: 2048,
+      boxH: 2880,
+      x: 0,
+      y: 0,
+      sx: 1,
+      sy: 1,
+      clip: null,
+    });
+    expect(live?.layers[0].color).toEqual([1, 1, 1, 1]);
+    expect(existsSync(resolve(process.cwd(), 'public/common-fx/202407_tv.png'))).toBe(true);
+    // The 20 NPC news plates and FrontSight share the same native full-width
+    // 2048x2880 preserveAspect ExImage layout; they now use the native stage
+    // instead of the old viewport-cover static image layer.
+    for (let index = 0; index < 20; index += 1) {
+      const code = `NPC_TV_${index}`;
+      const news = nativeFxDescriptor(code);
+      expect(news?.windowSeconds, code).toBeNull();
+      expect(news?.layers, code).toHaveLength(1);
+      expect(news?.layers[0], code).toMatchObject({
+        node: 'Image_BG',
+        file: `npc-news-${index}.png`,
+        width: 1024,
+        height: 1024,
+        boxW: 2048,
+        boxH: 2880,
+        x: 0,
+        y: 0,
+        sx: 1,
+        sy: 1,
+        clip: null,
+      });
+      expect(existsSync(resolve(process.cwd(), 'public/common-fx', `npc-news-${index}.png`)), code).toBe(true);
+    }
+    const frontSight = nativeFxDescriptor('202410_FrontSight');
+    expect(frontSight?.windowSeconds).toBeNull();
+    expect(frontSight?.layers).toHaveLength(1);
+    expect(frontSight?.layers[0]).toMatchObject({
+      node: 'FrontSight',
+      file: '202410_frontsight_a.png',
+      width: 1024,
+      height: 1024,
+      boxW: 2048,
+      boxH: 2880,
+      x: 0,
+      y: 0,
+      sx: 1,
+      sy: 1,
+      clip: null,
+    });
+
+    // CJX_avg_hb (-48-2-4.txt, -48-2-15.txt): MeshRenderer, alpha-blended
+    // 246x251 vignette texture stretched over the 945x525 hierarchy-scaled quad.
+    const hb = nativeFxDescriptor('CJX_avg_hb');
+    expect(hb?.layers).toEqual([]);
+    expect(hb?.particles).toEqual([]);
+    expect(hb?.windowSeconds).toBeNull();
+    expect(hb?.meshes).toHaveLength(1);
+    expect(hb?.meshes[0]).toMatchObject({
+      node: 'CJ_avg_hb',
+      file: 'cj_avg_hb.png',
+      width: 246,
+      height: 251,
+      boxW: 945,
+      boxH: 525,
+      opacity: 1,
+      blend: 0,
+      loop: true,
+    });
+    expect(hb?.meshes[0].durationSeconds).toBeCloseTo(0.416667, 5);
+    expect(existsSync(resolve(process.cwd(), 'public/common-fx/cj_avg_hb.png'))).toBe(true);
+
+    // Both codes are routed to the native overlay by StoryTeller's existing
+    // `code in NATIVE_FX` check, and the overlay renders descriptor.meshes.
+    const overlay = readFileSync(new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url), 'utf8');
+    expect(overlay).toContain('entry.meshes.forEach((mesh) => {');
+    expect(overlay).toContain('entry.meshes.some((mesh) => mesh.file === file)');
+    expect(overlay).toContain("objectFit: entry.objectFit ?? 'contain'");
+  });
+
+  it('renders native item-showcase icons with prefab boxes, enabled scale tweens and embedded hb mesh', () => {
+    const saga = [
+      ['Saga_Ai_item', 'saga_ai_item.png', 2048],
+      ['Saga_Junko_item', 'saga_junko_item.png', 1600],
+      ['Saga_Lily_item', 'saga_lily_item.png', 2048],
+      ['Saga_Saki_item', 'saga_saki_item.png', 1800],
+      ['Saga_Sakura_item', 'saga_sakura_item.png', 2048],
+      ['Saga_Tae_item', 'saga_tae_item.png', 2048],
+      ['Saga_Yugiri_item', 'saga_yuugiri_item.png', 1024],
+    ] as const;
+    saga.forEach(([code, file, box]) => {
+      const descriptor = nativeFxDescriptor(code);
+      expect(descriptor?.windowSeconds, code).toBeNull();
+      expect(descriptor?.layers, code).toHaveLength(1);
+      expect(descriptor?.layers[0], code).toMatchObject({
+        node: 'Img_icon',
+        file,
+        width: 2048,
+        height: 2048,
+        boxW: box,
+        boxH: box,
+        sx: 1,
+        sy: 1,
+        x: 0,
+        y: 0,
+        clip: null,
+        loop: false,
+      });
+      expect(descriptor?.layers[0].tween, code).toEqual({
+        ease: 0,
+        from: 0.30399999022483826,
+        to: 1,
+        durationSeconds: 0.5,
+        delaySeconds: 0,
+        loop: false,
+      });
+      expect(existsSync(resolve(process.cwd(), 'public/common-fx', file)), code).toBe(true);
+      expect(descriptor?.meshes, code).toHaveLength(1);
+      expect(descriptor?.meshes[0], code).toMatchObject({
+        node: 'CJ_avg_hb',
+        file: 'cj_avg_hb.png',
+        width: 246,
+        height: 251,
+        boxW: 840,
+        boxH: 105 * 4.5019402503967285,
+        opacity: 1,
+        blend: 0,
+        loop: true,
+      });
+    });
+    const medal = nativeFxDescriptor('Medal_item');
+    expect(medal?.windowSeconds).toBeNull();
+    expect(medal?.layers).toHaveLength(1);
+    expect(medal?.layers[0]).toMatchObject({
+      node: 'Img_HZ',
+      file: 'avg_medal.png',
+      width: 1248,
+      height: 1460,
+      boxW: 1248,
+      boxH: 1460,
+      sx: 0.75,
+      sy: 0.75,
+      clip: null,
+    });
+    expect(medal?.layers[0].tween).toEqual({
+      ease: 3,
+      from: 0,
+      to: 1,
+      durationSeconds: 0.5,
+      delaySeconds: 0,
+      loop: false,
+    });
+    expect(medal?.meshes).toEqual([]);
+    expect(existsSync(resolve(process.cwd(), 'public/common-fx/avg_medal.png'))).toBe(true);
+    expect(easeTweenProgress(1, 0.5)).toBe(0.5);
+    expect(easeTweenProgress(0, 0)).toBe(0);
+    expect(easeTweenProgress(0, 0.5)).toBe(0.75); // DOTween default OutQuad
+    expect(easeTweenProgress(0, 1)).toBe(1);
+    expect(easeTweenProgress(3, 0.5)).toBeCloseTo(Math.sin(Math.PI / 4), 10); // OutSine
+    expect(easeTweenProgress(3, 1)).toBeCloseTo(1, 10);
+    const overlay = readFileSync(new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url), 'utf8');
+    expect(overlay).toContain('easeTweenProgress(layer.tween.ease, progress)');
+    expect(overlay).toContain('sx *= tweenScale;');
+    expect(overlay).toContain('sy *= tweenScale;');
   });
 
   it('projects particles and DOM layers through one uniform cover stage', () => {

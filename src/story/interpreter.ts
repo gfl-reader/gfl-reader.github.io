@@ -1,8 +1,14 @@
 import { StoryRunner } from '@brocatel/mdc';
 
 import type { Character, CharacterSprite } from '../types/character';
-import { isAudioResource, preloadAudioResources } from './audio';
-import { resolveMediaUrl } from './remote';
+import {
+  disposeNodeAssets, getCachedImage, loadNodeAssets,
+} from './assetCache';
+import {
+  fallbackNodeAssetManifest, type NodeAssetManifest,
+} from './nodeAssets';
+import { isUsableAssetPath, resolveMediaUrl } from './remote';
+import { isAudioControlPath } from './audio';
 
 export type Tags = {
   classes?: string,
@@ -34,23 +40,6 @@ export type HistoryLine = {
   line: string,
 };
 
-function fetchSpriteImage(character: string, s: CharacterSprite) {
-  const image = new Image();
-  return new Promise<[string, SpriteImage]>((resolve) => {
-    image.src = s.url;
-    const sprite = s as SpriteImage;
-    sprite.image = image;
-    const result = [`${character}/${s.name}`, sprite] as [string, SpriteImage];
-    image.onload = () => resolve(result);
-    image.onerror = () => {
-      if (image.src !== '') {
-        image.classList.add('failed');
-      }
-      resolve(result);
-    };
-  });
-}
-
 export class StoryInterpreter {
   story: StoryRunner;
 
@@ -59,6 +48,10 @@ export class StoryInterpreter {
   resources: string[];
 
   preloadedImages: Record<string, SpriteImage>;
+
+  private nodeAssets?: NodeAssetManifest;
+
+  private reloadToken = 0;
 
   constructor() {
     this.characters = [];
@@ -69,6 +62,10 @@ export class StoryInterpreter {
   }
 
   async reload(chunk: string, preload: boolean = true) {
+    const token = this.reloadToken + 1;
+    this.reloadToken = token;
+    this.nodeAssets = undefined;
+    this.preloadedImages = {};
     await this.story.loadStory(chunk, undefined, {
       defineCharacters: (characters: string) => {
         this.characters = JSON.parse(characters);
@@ -83,38 +80,70 @@ export class StoryInterpreter {
         });
       },
       preloadResources: (resources: string) => {
-        this.resources = JSON.parse(resources);
+        const parsed: unknown = JSON.parse(resources);
+        this.resources = Array.isArray(parsed)
+          ? parsed.filter((item): item is string => (
+            typeof item === 'string' && isUsableAssetPath(item)
+              && !isAudioControlPath(item)
+          ))
+          : [];
+      },
+      defineNodeAssets: (assets: string) => {
+        try {
+          const parsed = JSON.parse(assets) as NodeAssetManifest;
+          this.nodeAssets = {
+            images: Array.isArray(parsed.images) ? parsed.images : [],
+            audio: Array.isArray(parsed.audio) ? parsed.audio : [],
+            videos: Array.isArray(parsed.videos) ? parsed.videos : [],
+          };
+        } catch {
+          this.nodeAssets = undefined;
+        }
       },
     });
-    if (preload) {
-      await this.preloadResources();
+    if (token !== this.reloadToken || !preload) {
+      return;
     }
+    const manifest = this.nodeAssets
+      ?? fallbackNodeAssetManifest(this.characters, this.resources);
+    const applied = await loadNodeAssets(manifest);
+    if (!applied || token !== this.reloadToken) {
+      return;
+    }
+    const images: Record<string, SpriteImage> = {};
+    this.characters.forEach((character) => {
+      character.sprites.forEach((sprite) => {
+        if (!sprite.url) {
+          return;
+        }
+        const image = getCachedImage(sprite.url);
+        if (!image) {
+          return;
+        }
+        images[`${character.name}/${sprite.name}`] = {
+          ...sprite,
+          image,
+        } as SpriteImage;
+      });
+    });
+    this.preloadedImages = images;
   }
 
   getImage(s: string): SpriteImage {
     return this.preloadedImages[s];
   }
 
-  async preloadResources() {
+  /** Close the Lua engine and release all node assets when unmounting. */
+  dispose() {
+    this.reloadToken += 1;
     this.preloadedImages = {};
-    // Audio used to be loaded as an Image, which wasted a request per file and
-    // competed with the real playback. Warm the audio cache separately.
-    const resolved = this.resources.map(resolveMediaUrl);
-    const audio = resolved.filter(isAudioResource);
-    const pictures = resolved.filter((s) => !isAudioResource(s));
-    preloadAudioResources(audio);
-    const images = this.characters.flatMap((c) => c.sprites.map(
-      (s) => fetchSpriteImage(c.name, s),
-    ));
-    this.preloadedImages = Object.fromEntries(await Promise.all(images.concat(
-      pictures.map((s) => fetchSpriteImage(s, {
-        name: '',
-        url: s,
-        center: [0, 0],
-        scale: 0,
-        id: '',
-      })),
-    )));
+    this.nodeAssets = undefined;
+    try {
+      this.story.close();
+    } catch {
+      // The engine may already have been closed by a superseded load.
+    }
+    disposeNodeAssets();
   }
 
   next(option?: number) {

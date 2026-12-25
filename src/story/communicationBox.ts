@@ -143,6 +143,53 @@ export function commBoxSlotForIndex(index: number, count: number): CommBoxSlot {
   return index >= count - 1 ? 'R' : 'M';
 }
 
+/**
+ * Portrait that owns focus while one or more portraits are framed as comm
+ * boxes. Native `AVGPicController.FocusOrDefocus` keeps only the currently
+ * speaking/active portrait bright; the comm frame itself is not a permanent
+ * exemption. When the speaker label cannot be resolved to a displayed sprite,
+ * a lone remote-framed portrait is the only remaining evidence of who owns
+ * the active channel (native comm lines with a generic speaker label).
+ *
+ * Returns `undefined` when no comm focus state applies (no framed portrait, or
+ * an unresolved multi-portrait comm cast).
+ */
+export function commFocusSpeakerId(
+  activeSpeakerId: string | undefined,
+  remote: ReadonlySet<string> | undefined,
+): string | undefined {
+  if (!remote) {
+    return undefined;
+  }
+  // `:remote[]` used to produce Set{''}; an empty id is never a speaker.
+  const remoteIds = [...remote].filter((id) => id !== '');
+  if (remoteIds.length === 0) {
+    return undefined;
+  }
+  if (activeSpeakerId !== undefined && activeSpeakerId !== '') {
+    return activeSpeakerId;
+  }
+  if (remoteIds.length === 1) {
+    return remoteIds[0];
+  }
+  return undefined;
+}
+
+/**
+ * While a comm box is displayed, every non-speaking stage portrait dims
+ * (native TweenColor to #666666 = 40% neutral multiply). This includes the
+ * comm-framed portrait when a live stage speaker talks: the framed card dims
+ * exactly like any other non-speaker.
+ */
+export function isCommDimmedPortrait(
+  spriteId: string | undefined,
+  activeSpeakerId: string | undefined,
+  remote: ReadonlySet<string> | undefined,
+): boolean {
+  const speakerId = commFocusSpeakerId(activeSpeakerId, remote);
+  return speakerId !== undefined && speakerId !== '' && spriteId !== speakerId;
+}
+
 export type CommBoxDirection = 'show' | 'hide';
 
 export interface CommBoxFrame {

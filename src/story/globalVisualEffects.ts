@@ -191,6 +191,32 @@ export function evaluateWhiteMaskAlpha(tag: WhiteMaskTag, clipTimeSeconds: numbe
 
 export type VisualCommandKind = VisualCueKind;
 
+export type VisualEffectPhase = 'lineStart' | 'dialogueBoxDisappear';
+
+/**
+ * Native AVGController.DecodeLine files effect tags by typeId: typeId=1 goes
+ * to BackgroundInfo.listEffect1 (dispatched by AnimatorEventDialogueBoxDisappear
+ * once the outgoing dialogue box has finished collapsing) and typeId=2 goes
+ * to listEffect2 (invoked from PlayOneLine when the tagged line starts).
+ * `白屏1` (WhiteMask1, effect type 32) is written with typeId 1 (DecodeLine
+ * block 0x181A3E60E..: ebx=1 is reused for 黑屏1/白屏1/黑点1/CGDelay/快跑).
+ * `白屏2/3/4`, `闪屏` and the `白屏闪光` heuristic are typeId=2 line-start cues.
+ */
+export function visualEffectPhase(kind: VisualCommandKind): VisualEffectPhase {
+  return kind === 'white-in' ? 'dialogueBoxDisappear' : 'lineStart';
+}
+
+/**
+ * Which per-effect animation control owns a visual command:
+ * white-mask fades/wipes belong to `masks`; screen flicker/pulse flashes are
+ * ambient presentation effects. Kept pure so every overlay/fixture agrees.
+ */
+export type VisualEffectControlId = 'masks' | 'ambient-particles';
+
+export function visualCommandEffectId(kind: VisualCommandKind): VisualEffectControlId {
+  return kind === 'flicker' || kind === 'white-pulse' ? 'ambient-particles' : 'masks';
+}
+
 export interface VisualEffectCommand {
   /** Monotonic token so repeated identical commands still replay. */
   readonly seq: number;
@@ -429,15 +455,21 @@ export function visualCommandWallMs(command: VisualEffectCommand, options: {
   reduceMotion?: boolean;
   animationSpeed?: number;
   ambientEffects?: boolean;
+  /** Explicit per-effect enable; false skips the command entirely. */
+  enabled?: boolean;
 } = {}): number {
-  if (options.reduceMotion) {
+  if (options.reduceMotion || options.enabled === false) {
     return 0;
   }
   if (!(options.ambientEffects ?? true)
     && (command.kind === 'flicker' || command.kind === 'white-pulse')) {
     return 0;
   }
-  const speed = Math.max(1, options.animationSpeed ?? 100);
+  const speed = options.animationSpeed ?? 100;
+  // Non-positive/non-finite speed is a real off switch, never a 1% crawl.
+  if (!(speed > 0) || !Number.isFinite(speed)) {
+    return 0;
+  }
   let nativeSeconds = 0;
   if (command.kind === 'flicker') {
     const totalFrames = visualCommandNativeFrames(command);

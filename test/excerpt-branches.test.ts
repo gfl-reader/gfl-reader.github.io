@@ -109,13 +109,13 @@ describe('excerpt advisory detection (EN/CN mirrors)', () => {
 });
 
 describe('excerpts remain in the original LINEAR catalog flow', () => {
-  test('Dual Randomness uses raw linear edges: no excerpt branch choices or splits', () => {
+  test('Dual Randomness keeps raw linear lane edges: no excerpt branch choices or splits', () => {
     const chapter = navigation.chapters.main
       .find((candidate) => candidate.name === 'EP. 13.25 Dual Randomness');
     if (!chapter) throw new Error('missing Dual Randomness chapter');
-    assert.equal(navigation.canOpenStorylineConnections(chapter), false);
+    assert.equal(navigation.canOpenStorylineConnections(chapter), true, 'POV selector map is available');
     const edges = navigation.edgesForChapter(chapter);
-    assert.equal(edges.length, 47, 'raw generated linear map has 47 edges');
+    assert.equal(edges.length, 48, 'raw generated linear map has 48 edges');
     const edgeSet = new Set(edges.map((edge) => `${edge.source}->${edge.target}`));
     DUALS.forEach((spec) => {
       assert.ok(edgeSet.has(`${spec.target}->${spec.excerpts[0]}`), `${spec.target} -> first excerpt`);
@@ -137,7 +137,7 @@ describe('excerpts remain in the original LINEAR catalog flow', () => {
     );
   });
 
-  test('routes and chapter flow walk Beginning, every excerpt, then End in catalog order', () => {
+  test('routes stay inside their POV lane while the raw flow still lists every excerpt in order', () => {
     const chapter = navigation.chapters.main
       .find((candidate) => candidate.name === 'EP. 13.25 Dual Randomness');
     if (!chapter) throw new Error('missing Dual Randomness chapter');
@@ -149,14 +149,16 @@ describe('excerpts remain in the original LINEAR catalog flow', () => {
       const route = navigation.routeForEntry(spec.target);
       if (!route) throw new Error(`missing route for ${spec.target}`);
       const keys = route.steps.map((step) => step.nodeKey);
-      assert.deepEqual(keys.slice(at, at + expected.length), expected);
+      assert.deepEqual(keys, expected, `${spec.target}: lane route is the complete POV lane`);
+      assert.equal(route.currentStepIndex, 0);
       assert.equal(route.deadEnd, false);
       assert.equal(route.splitNodeKey, undefined);
-      spec.excerpts.forEach((excerptKey) => {
+      spec.excerpts.forEach((excerptKey, index) => {
         const excerptRoute = navigation.routeForEntry(excerptKey);
         if (!excerptRoute) throw new Error(`missing route for ${excerptKey}`);
         const excerptKeys = excerptRoute.steps.map((step) => step.nodeKey);
-        assert.deepEqual(excerptKeys.slice(at, at + expected.length), expected);
+        assert.deepEqual(excerptKeys, expected, `${excerptKey}: same POV lane`);
+        assert.equal(excerptRoute.currentStepIndex, index + 1);
         assert.equal(excerptRoute.deadEnd, false);
         assert.equal(excerptRoute.splitNodeKey, undefined);
       });

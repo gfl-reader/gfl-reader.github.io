@@ -5,7 +5,10 @@ import {
   COLUMN_GAP, NODE_HEIGHT, ROW_PITCH,
   centeredOffset, gridEdgePath, layoutStoryChart, storyNodeWidth,
 } from '../src/components/simulator/chartLayout';
-import { CHAPTER_GROUPS } from '../src/components/simulator/edges';
+import { CHAPTER_GROUPS, CHAPTER_VIRTUAL_NODES } from '../src/components/simulator/edges';
+import {
+  canonicalRouteForDeadEnds, chapterHasDeadEnds,
+} from '../src/components/simulator/stageChartGraph';
 import { navigation } from '../src/story/navigation';
 import type { Chapter } from '../src/types/assets';
 
@@ -26,8 +29,20 @@ function chapterGraph(chapter: Chapter) {
       id: firstKey(story), label, width: storyNodeWidth(label),
     };
   });
+  const id = navigation.epForChapter(chapter) ?? '';
+  (CHAPTER_VIRTUAL_NODES[id] ?? []).forEach(({ key, label }) => {
+    inputs.push({ id: key, label, width: storyNodeWidth(label) });
+  });
   const edges = navigation.edgesForChapter(chapter);
-  return { inputs, edges, layout: layoutStoryChart(inputs, edges) };
+  const branchGraph = navigation.branchGraphForChapter(chapter);
+  const canonicalRoute = canonicalRouteForDeadEnds(branchGraph);
+  return {
+    inputs,
+    edges,
+    canonicalRoute,
+    deadEnd: chapterHasDeadEnds(branchGraph),
+    layout: layoutStoryChart(inputs, edges, { canonicalRoute }),
+  };
 }
 
 const mappedChapters = (
@@ -70,17 +85,19 @@ describe('deterministic fixed-grid Storyline Connections layout', () => {
     const parallel = layoutStoryChart(parallelNodes, parallelEdges);
     const rows = new Map(parallel.nodes.map((node) => [node.id, node]));
     assert.equal(rows.get('root')!.row, 0);
+    const branchRows = [1, 2, 3, 4, 5].map((index) => rows.get(`branch-${index}`)!.row);
     assert.deepEqual(
-      [1, 2, 3, 4, 5].map((index) => rows.get(`branch-${index}`)!.row),
+      branchRows,
       [-2, -1, 0, 1, 2],
-      'five parallel branches fan symmetrically around the parent lane',
+      'five parallel branches fan symmetrically with a middle branch on the parent lane',
     );
+    assert.equal(branchRows[2], rows.get('root')!.row, 'odd fan-out may keep a middle branch');
     assert.deepEqual(
       [1, 2, 3, 4, 5].map((index) => rows.get(`branch-${index}`)!.column),
       [1, 1, 1, 1, 1],
     );
     assert.equal(rows.get('join')!.column, 2);
-    assert.equal(rows.get('join')!.row, 0, 'fan-in merge returns to the parent lane');
+    assert.equal(rows.get('join')!.row, 0, 'fan-in merge returns to the centre of the fan lanes');
     assert.equal(rows.get('tail')!.row, 0, 'tail stays collinear with the merge');
     assert.ok(rows.get('tail')!.column > rows.get('join')!.column);
 
@@ -174,12 +191,14 @@ describe('deterministic fixed-grid Storyline Connections layout', () => {
   });
 
   test('all mapped chapters use discrete grid cells with no overlapping boxes', () => {
-    assert.equal(mappedChapters.length, 285);
+    assert.equal(mappedChapters.length, 297);
     const seenChapters = new Set<string>();
     let totalNodes = 0;
     mappedChapters.forEach(({ id, chapter }) => {
-      const { inputs, edges, layout } = chapterGraph(chapter);
-      const again = layoutStoryChart(inputs, edges);
+      const {
+        inputs, edges, layout, canonicalRoute,
+      } = chapterGraph(chapter);
+      const again = layoutStoryChart(inputs, edges, { canonicalRoute });
       assert.deepEqual(again, layout, `${id}: layout must be deterministic`);
       assert.equal(layout.nodes.length, inputs.length, `${id}: every story is placed`);
       assert.equal(
@@ -231,7 +250,7 @@ describe('deterministic fixed-grid Storyline Connections layout', () => {
       });
       seenChapters.add(id);
     });
-    assert.equal(seenChapters.size, 285);
+    assert.equal(seenChapters.size, 297);
     assert.ok(totalNodes > 3700, 'layout covers the full mapped catalog');
   });
 
@@ -270,10 +289,23 @@ describe('deterministic fixed-grid Storyline Connections layout', () => {
     assert.ok(linearChapters >= 280, `expected linear chapters, got ${linearChapters}`);
   });
 
-  test('Continuum Turbulence tail is linear and Black Doll fan is centred on lanes', () => {
+  test('Continuum Turbulence canonical line is straight and every split-off sits above it', () => {
     const chapter = chapterById('main::EP. 10.75 Continuum Turbulence');
-    const { layout } = chapterGraph(chapter);
+    const { layout, canonicalRoute } = chapterGraph(chapter);
     const byId = new Map(layout.nodes.map((node) => [node.id, node]));
+    const canon = new Set(canonicalRoute ?? []);
+    assert.equal(canon.size, 34);
+    const canonicalNodes = [...canon].map((id) => byId.get(id)!);
+    assert.equal(canonicalNodes.every((node) => node.row === 0), true, 'canonical route shares one lane');
+    canonicalNodes.forEach((node, index) => {
+      if (index === 0) return;
+      assert.ok(node.column > canonicalNodes[index - 1].column, `${node.label} advances along the canon`);
+    });
+    const sideNodes = layout.nodes.filter((node) => !canon.has(node.id));
+    assert.equal(sideNodes.length, 15);
+    sideNodes.forEach((node) => {
+      assert.ok(node.row < 0, `${node.label} must sit above the canonical lane`);
+    });
     const tail = [
       '-26-13-1.txt', '-26-14-1.txt', '-27-1-1.txt', '-28-1-1.txt',
     ].map((id) => byId.get(id)!);
@@ -293,20 +325,13 @@ describe('deterministic fixed-grid Storyline Connections layout', () => {
       endings.map((node) => node.column),
       [blackDoll.column + 1, blackDoll.column + 1, blackDoll.column + 1],
     );
-    assert.deepEqual(
-      endings.map((node) => node.row),
-      [blackDoll.row - 1, blackDoll.row, blackDoll.row + 1],
-    );
-    // Two-child fans around a branch keep the parent between its children.
-    [
-      ['-24-2-1.txt', ['-24-3-2first.txt', '-24-4-1.txt']],
-      ['-24-6-1.txt', ['-24-7-1.txt', '-24-8-1.txt']],
-      ['-25-2-1.txt', ['-25-3-1.txt', '-25-12-2first.txt']],
-    ].forEach(([parentId, childIds]) => {
-      const parent = byId.get(parentId as string)!;
-      const rows = (childIds as string[]).map((id) => byId.get(id)!.row).sort((a, b) => a - b);
-      assert.equal(parent.row, (rows[0] + rows[rows.length - 1]) / 2, `${parent.label} centred between fan lanes`);
-    });
+    assert.equal(blackDoll.row, 0, 'Black Doll is on the canonical line');
+    assert.deepEqual(endings.map((node) => node.row), [-1, -2, 0]);
+    assert.equal(endings[2].row, blackDoll.row, 'Final Flight continues the straight canonical line');
+    assert.ok(endings[0].row < 0 && endings[1].row < 0, 'both dead ends sit above the canon');
+    assert.equal(byId.get('-26-5-1.txt')!.row, -1, 'Vengeance sits one lane above the canon');
+    assert.equal(byId.get('-26-15-2first.txt')!.row, -2, 'Final Order splits off above Vengeance under even-fan symmetry');
+    assert.equal(byId.get('-26-15-2first.txt')!.row < byId.get('-26-5-1.txt')!.row, true);
   });
 
   test('Dual Randomness chart follows the native generated linear chain', () => {
@@ -314,8 +339,8 @@ describe('deterministic fixed-grid Storyline Connections layout', () => {
     const { inputs, edges, layout } = chapterGraph(chapter);
     const edgeSet = new Set(edges.map((edge: { source: string; target: string }) => `${edge.source}->${edge.target}`));
     // excerptmeta reverted to raw generated CHAPTER_EDGES: native linear flow.
-    assert.equal(edges.length, 47);
-    assert.equal(inputs.length, 48);
+    assert.equal(edges.length, 48);
+    assert.equal(inputs.length, 49);
     const chain = [
       '-41-3-7.txt', '-41-3-8.txt', '-41-3-9.txt', '-41-3-10.txt',
       '-41-3-11.txt', '-41-3-12.txt',
@@ -371,22 +396,104 @@ describe('deterministic fixed-grid Storyline Connections layout', () => {
   });
 
   test('long skip edges route through a clear corridor between rows', () => {
-    const chapter = chapterById('main::EP. 10.75 Continuum Turbulence');
-    const { layout } = chapterGraph(chapter);
-    const byId = new Map(layout.nodes.map((node) => [node.id, node]));
-    // Red Zone -> Final Order skips two columns on the same row as Vengeance.
-    const redZone = byId.get('-26-3-1.txt')!;
-    const finalOrder = byId.get('-26-15-2first.txt')!;
-    const vengeance = byId.get('-26-5-1.txt')!;
-    assert.equal(redZone.row, finalOrder.row, 'skip edge endpoints share a row');
-    assert.equal(vengeance.row, redZone.row, 'Vengeance box blocks the direct straight line');
-    const path = gridEdgePath(redZone, finalOrder, layout.nodes);
+    const gridNode = (id: string, column: number, row: number) => ({
+      id,
+      label: id,
+      width: 176,
+      height: NODE_HEIGHT,
+      column,
+      row,
+      columnPitch: 208,
+      x: column * 208,
+      y: row * ROW_PITCH,
+    });
+    // A long same-row skip with a stage box sitting between its endpoints.
+    const source = gridNode('source', 0, 0);
+    const blocker = gridNode('blocker', 1, 0);
+    const target = gridNode('target', 3, 0);
+    const path = gridEdgePath(source, target, [source, blocker, target]);
     assert.equal(path.startsWith('M '), true);
     assert.ok(path.includes(' C '), 'blocked rail detours with smooth curves');
-    const corridorY = (redZone.row - 0.5) * ROW_PITCH + NODE_HEIGHT / 2;
-    assert.ok(path.includes(` ${corridorY} `), 'route travels along the half-lane corridor');
+    const corridorAbove = (source.row - 0.5) * ROW_PITCH + NODE_HEIGHT / 2;
+    const corridorBelow = (source.row + 0.5) * ROW_PITCH + NODE_HEIGHT / 2;
+    assert.ok(
+      path.includes(` ${corridorAbove} `) || path.includes(` ${corridorBelow} `),
+      'route travels along a half-lane corridor between rows',
+    );
     // An adjacent same-row edge is still one straight segment.
-    const straight = gridEdgePath(byId.get('-24-1-1.txt')!, byId.get('-24-2-1.txt')!, layout.nodes);
+    const adjacent = gridNode('adjacent', 1, 0);
+    const straight = gridEdgePath(source, adjacent, [source, adjacent]);
     assert.equal(straight.includes(' C '), false);
+  });
+
+  test('fork children split off the parent lane except straight dead-end canonical lines', () => {
+    let forks = 0;
+    mappedChapters.forEach(({ id, chapter }) => {
+      const {
+        edges, layout, deadEnd, canonicalRoute,
+      } = chapterGraph(chapter);
+      const byId = new Map(layout.nodes.map((node) => [node.id, node]));
+      const canon = new Set(canonicalRoute ?? []);
+      const successors = new Map<string, string[]>();
+      edges.forEach((edge: { source: string; target: string }) => {
+        if (!byId.has(edge.source) || !byId.has(edge.target)) return;
+        successors.set(edge.source, [...(successors.get(edge.source) ?? []), edge.target]);
+      });
+      successors.forEach((targets, source) => {
+        if (targets.length < 2) return;
+        forks += 1;
+        const parent = byId.get(source)!;
+        targets.forEach((target) => {
+          const child = byId.get(target)!;
+          if (deadEnd) {
+            if (canon.has(target)) return;
+            assert.ok(child.row < 0, `${id}: ${parent.label}->${child.label} sits above canon`);
+          } else if (targets.length % 2 === 0) {
+            assert.notEqual(child.row, parent.row, `${id}: ${parent.label}->${child.label} splits off`);
+          } else {
+            const rows = targets.map((key) => byId.get(key)!.row).sort((a, b) => a - b);
+            const middle = rows[(rows.length - 1) / 2];
+            assert.equal(middle, parent.row, `${id}: ${parent.label} keeps its middle branch`);
+          }
+        });
+      });
+    });
+    assert.ok(forks > 30, `expected forks across mapped chapters, got ${forks}`);
+    const { layout } = chapterGraph(chapterById('main::EP. 10.5 Singularity'));
+    const byId = new Map(layout.nodes.map((node) => [node.id, node]));
+    [
+      ['-17-4-1.txt', ['-17-5-2first.txt', '-17-6-2first.txt']],
+      ['-17-12-2first.txt', ['-17-13-1.txt', '-17-14-1.txt']],
+      ['-16-3-1.txt', ['-16-4-1.txt', '-16-8-4-point5627.txt']],
+      ['-16-10-1.txt', ['-16-11-2first.txt', '-16-12-2first.txt']],
+    ].forEach(([parentId, childIds]) => {
+      const parent = byId.get(parentId as string)!;
+      (childIds as string[]).forEach((childId) => {
+        assert.notEqual(byId.get(childId)!.row, parent.row, `${parent.label} -> ${childId}`);
+      });
+    });
+  });
+
+  test('only Continuum Turbulence uses canonical dead-end layout; Lorenz and Eclipses do not', () => {
+    const ct = chapterGraph(chapterById('main::EP. 10.75 Continuum Turbulence'));
+    assert.equal(ct.deadEnd, true);
+    assert.ok(ct.canonicalRoute?.length);
+    ['colab::Lorenz Butterfly', 'main::EP. 13.95 Eclipses & Saros'].forEach((id) => {
+      const graph = chapterGraph(chapterById(id));
+      assert.equal(graph.deadEnd, false, `${id}: no canonical dead-end treatment`);
+      assert.equal(graph.canonicalRoute, undefined, `${id}: no canonical route`);
+    });
+    const lorenz = chapterGraph(chapterById('colab::Lorenz Butterfly'));
+    assert.equal(lorenz.layout.nodes.length, 21);
+    const eclipses = chapterGraph(chapterById('main::EP. 13.95 Eclipses & Saros'));
+    assert.equal(eclipses.deadEnd, false);
+    assert.equal(eclipses.canonicalRoute, undefined);
+    assert.equal(eclipses.layout.nodes.length, 19);
+    assert.equal(new Set(eclipses.layout.nodes.map((node) => node.row)).size, 1, 'Eclipses is one straight chain');
+    assert.equal(new Set(eclipses.layout.nodes.map((node) => node.row)).has(0), true);
+    const chartSource = fs.readFileSync('src/components/simulator/StoryChart.vue', 'utf8');
+    assert.ok(chartSource.includes('chapterHasDeadEnds(branchGraph)'));
+    assert.ok(chartSource.includes('canonicalRouteForDeadEnds(branchGraph)'));
+    assert.ok(chartSource.includes('deadEndChapter && props.focusKey'));
   });
 });

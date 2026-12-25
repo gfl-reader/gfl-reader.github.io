@@ -9,8 +9,9 @@ import CgDirtyEffect from './CgDirtyEffect.vue';
 import SpriteImageView from '../media/SpriteImage.vue';
 import type { HistoryLine, SpriteImage } from '../../story/interpreter';
 import { isCgArtwork, resolveCoverGeometry } from '../../story/coverGeometry';
-import { commBoxSlotForIndex } from '../../story/communicationBox';
+import { commBoxSlotForIndex, isCommDimmedPortrait } from '../../story/communicationBox';
 import type { BackgroundRectState } from '../../story/backgroundMoves';
+import type { BackgroundSlowInOverlay } from '../../story/binSlowIn';
 import {
   controllerShakeCssTransform, ControllerShakeSampler, controllerShakeTiming,
   type ControllerShakeCommand, type ControllerShakeParams, type ControllerShakeTiming,
@@ -32,10 +33,16 @@ import {
 } from '../../story/reminiscenceMask';
 import { settings } from '../../story/settings';
 import { gamepadStatus } from '../../story/gamepadStatus';
-import { readerDialogVmin } from '../../story/readerLayout';
+import { readerDialogVmin, readerUsesNormalizedLayout } from '../../story/readerLayout';
+import {
+  NATIVE_ANIMATION_SPEED,
+  type AnimationEffectId, type ResolvedEffectControl,
+} from '../../story/animationControls';
 
 // eslint-disable-next-line import/no-unresolved
-import circleSvg from '../../assets/circle.svg?raw';
+import circleOuterSvg from '../../assets/circle-outer.svg?raw';
+// eslint-disable-next-line import/no-unresolved
+import circleInnerSvg from '../../assets/circle-inner.svg?raw';
 // eslint-disable-next-line import/no-unresolved
 import gfSystemSvg from '../../assets/G.F.system.svg?raw';
 // eslint-disable-next-line import/no-unresolved
@@ -53,6 +60,8 @@ const props = defineProps<{
   backgroundRect?: BackgroundRectState | null,
   backgroundUrl: string,
   backgroundStyle: 'contain' | 'cover' | string,
+  /** Native `<BIN_SlowIn>` clone fading in above the old base background. */
+  backgroundSlowIn?: BackgroundSlowInOverlay | null,
   zoomBackgrounds?: boolean,
   zoomCgs?: boolean,
   cgVisible?: number,
@@ -68,9 +77,13 @@ const props = defineProps<{
   textHtml: string,
   textHeight?: string,
   popCharAnimationInterval?: number,
+  /** Typewriter reveal enabled; false renders every new line instantly. */
+  typewriterEnabled?: boolean,
 
   loading?: boolean,
   hideText?: boolean,
+  /** Native <hide_dialogue>: hide the dialogue box for this line only. */
+  hideDialogue?: boolean,
   resizable?: boolean,
 
   history?: HistoryLine[];
@@ -82,8 +95,6 @@ const props = defineProps<{
   nodeTransitionActive?: boolean,
   /** Native mask/white overlay handles this turn's fade instead of CSS. */
   suppressCompiledFade?: boolean,
-  /** Percentage multiplier for presentation animations (100 = native). */
-  animationSpeed?: number,
   /** Disable all presentation motion for reduced-motion preferences. */
   reduceMotion?: boolean,
   /** Changes when text size/line spacing/font settings change; triggers refit. */
@@ -100,7 +111,40 @@ const props = defineProps<{
   eyeOpenRevision?: number,
   /** Native AVGBackgroundController.ControlledShake cues for the current line. */
   controllerShake?: ControllerShakeCommand | null,
+  /** Resolved per-effect controls; when present they supersede legacy props. */
+  effectControls?: Readonly<Record<AnimationEffectId, ResolvedEffectControl>>,
 }>();
+
+/**
+ * Per-effect presentation capabilities. StoryTeller passes resolved controls;
+ * the old coarse props remain only as a compatibility fallback.
+ */
+const textboxControl = computed<ResolvedEffectControl | undefined>(
+  () => props.effectControls?.textbox,
+);
+const textboxEnabled = computed(() => {
+  const control = textboxControl.value;
+  if (control) return control.enabled;
+  return props.animateTextbox !== false && props.reduceMotion !== true;
+});
+const masksControl = computed(() => props.effectControls?.masks);
+const masksEnabled = computed(() => {
+  const control = masksControl.value;
+  if (control) return control.enabled;
+  return props.reduceMotion !== true;
+});
+const cameraControl = computed(() => props.effectControls?.['camera-shake']);
+const cameraEnabled = computed(() => {
+  const control = cameraControl.value;
+  if (control) return control.enabled;
+  return props.reduceMotion !== true;
+});
+const cgFxControl = computed(() => props.effectControls?.['cg-fx']);
+const cgFxEnabled = computed(() => cgFxControl.value?.enabled ?? props.reduceMotion !== true);
+const typewriterEnabled = computed(() => {
+  if (props.typewriterEnabled !== undefined) return props.typewriterEnabled;
+  return props.reduceMotion !== true;
+});
 
 const textBox = ref<HTMLDivElement>();
 const narratorName = ref<HTMLDivElement>();
@@ -119,10 +163,11 @@ function fitNarratorName() {
   element.style.setProperty('--narrator-fit', '1');
   const span = element.querySelector('span') as HTMLElement | null;
   const natural = span?.getBoundingClientRect().width ?? element.scrollWidth;
-  const vmin = readerDialogVmin(window.innerWidth, window.innerHeight);
-  // Raised tab ends at the 45.08vmin bevel; text starts 4.3vmin in.
-  // Leave comfortable clearance before the bevel/yellow accent.
-  const available = Math.max(1, (45.08 - 4.3 - 2.8) * vmin);
+  const vmin = readerDialogVmin(window.innerWidth, window.innerHeight, readerUsesNormalizedLayout() ? 'normalized' : 'native');
+  // Raised tab ends at the 45.08vmin bevel; text starts 4.3vmin in. Both
+  // scale with the UI size, while the name font also scales with text size.
+  const uiScale = settings.uiSize / 100;
+  const available = Math.max(1, (45.08 * uiScale - 4.3 - 2.8) * vmin);
   const fit = Math.min(1, Math.max(0.34, (available / Math.max(1, natural)) * 0.97));
   element.style.setProperty('--narrator-fit', String(fit));
 }
@@ -163,7 +208,19 @@ function isPortraitDimmed(sprite: SpriteImage, index: number): boolean {
     }
   }
   let dimmed: boolean;
-  if (focusOverride.value === 'dim') {
+  // Native: while a comm box is active only the active speaker stays bright;
+  // every other portrait dims to the 40% neutral multiply, including a framed
+  // comm portrait when a live stage speaker is the one talking.
+  if (props.remote?.size > 0) {
+    const activeSpeaker = findSpeakingSprite(props.sprites, props.speaker ?? '');
+    // Speaker-less lines between dialogue keep the last lit portrait lit even
+    // while a comm card is on stage.
+    dimmed = isCommDimmedPortrait(
+      sprite.id,
+      activeSpeaker?.id ?? retainedSpeakerId.value ?? undefined,
+      props.remote,
+    );
+  } else if (focusOverride.value === 'dim') {
     dimmed = true;
   } else if (focusOverride.value === 'bright') {
     dimmed = false;
@@ -177,6 +234,21 @@ let fxRaf: number | undefined;
 let fxDelayTimer: ReturnType<typeof setTimeout> | undefined;
 let eyeOpenRaf: number | undefined;
 let clipQueue: { name: string; speed: number; delaySeconds?: number }[] = [];
+type FxClipRequest = { name: string; speed: number; delaySeconds?: number };
+let activeFxClip: FxClipRequest | null = null;
+const MASK_FX_CLIP_NAMES: ReadonlySet<string> = new Set([
+  'BlackMask1', 'BlackMask2', 'BlackPoint1', 'BlackPoint2',
+]);
+/** Motion source of a native clip: mask wipes vs camera transforms. */
+function clipControl(name: string): { enabled: boolean } {
+  const resolved = MASK_FX_CLIP_NAMES.has(name) ? masksControl.value : cameraControl.value;
+  if (resolved) {
+    return { enabled: resolved.enabled };
+  }
+  return {
+    enabled: MASK_FX_CLIP_NAMES.has(name) ? masksEnabled.value : cameraEnabled.value,
+  };
+}
 
 function resetFxVisuals() {
   fxBackgroundStyle.value = {};
@@ -246,9 +318,11 @@ function startControllerShakeCommand(command: ControllerShakeCommand) {
   cancelControllerShake();
   if (command.cues.length === 0) return;
   const generation = controllerShakeGeneration;
+  const camera = cameraControl.value;
   const options = {
+    enabled: camera ? camera.enabled : undefined,
     reduceMotion: props.reduceMotion === true,
-    animationSpeed: props.animationSpeed ?? 100,
+    animationSpeed: NATIVE_ANIMATION_SPEED,
   };
   let invocationAtMs = 0;
   command.cues.forEach((cue) => {
@@ -281,7 +355,7 @@ watch(() => props.controllerShake, (command) => {
   lastControllerShakeRevision = command.revision;
   startControllerShakeCommand(command);
 });
-watch(() => [props.reduceMotion, props.animationSpeed], () => {
+watch(() => [props.reduceMotion, cameraEnabled.value], () => {
   // Active timelines used the previous timing; stop cleanly at rest.
   cancelControllerShake();
 });
@@ -367,11 +441,14 @@ function startNextFxClip() {
   }
   const request = clipQueue.shift();
   if (!request) {
+    activeFxClip = null;
     return;
   }
-  resetFxVisuals();
-  const speed = props.reduceMotion ? 0 : (props.animationSpeed ?? 100);
-  if (speed <= 0) {
+  activeFxClip = request;
+  const control = clipControl(request.name);
+  if (!control.enabled) {
+    activeFxClip = null;
+    resetFxVisuals();
     startNextFxClip();
     return;
   }
@@ -380,7 +457,7 @@ function startNextFxClip() {
     const started = performance.now();
     const step = (now: number) => {
       const clip = request.name as NativeClipName;
-      const frame = samplePrologueClip(clip, now - started, request.speed, speed);
+      const frame = samplePrologueClip(clip, now - started, request.speed, NATIVE_ANIMATION_SPEED);
       const {
         scaleX, scaleY, rotationDeg, positionX, positionY,
       } = frame;
@@ -392,6 +469,7 @@ function startNextFxClip() {
       fxBlackPoint.value = frame.blackPointX === null ? null : blackPointPanels(frame.blackPointX);
       if (frame.done) {
         fxRaf = undefined;
+        activeFxClip = null;
         if (clipQueue.length > 0) {
           startNextFxClip();
         }
@@ -421,19 +499,55 @@ watch(() => props.fxClips, (clips) => {
   }
   if (!clips?.length) {
     clipQueue = [];
+    activeFxClip = null;
     resetFxVisuals();
     return;
   }
   // StoryTeller keeps an append-only cue log; play only newly added clips.
   const fresh = clips.filter(({ revision }) => revision > lastPlayedFxRevision);
   if (fresh.length === 0) {
+    activeFxClip = null;
     return;
   }
+  activeFxClip = null;
   lastPlayedFxRevision = fresh[fresh.length - 1].revision;
   clipQueue = fresh.map(({ name, speed, delaySeconds }) => ({ name, speed, delaySeconds }));
-  resetFxVisuals();
+  // Keep the previous clip's final painted frame (e.g. BlackPoint1's opaque
+  // halftone cover) until the incoming clip's first sampled frame replaces it.
+  // Clearing here exposed the new background for a frame between the cover and
+  // the reveal wipe (BlackPoint2). resetFxVisuals() still runs on skip/unmount.
   startNextFxClip();
 });
+
+/** Stop the active clip (only when it belongs to the disabled effect). */
+function stopActiveFxClipFor(name: string): void {
+  if (!activeFxClip || MASK_FX_CLIP_NAMES.has(activeFxClip.name)
+    !== MASK_FX_CLIP_NAMES.has(name)) {
+    return;
+  }
+  if (fxDelayTimer !== undefined) {
+    clearTimeout(fxDelayTimer);
+    fxDelayTimer = undefined;
+  }
+  if (fxRaf !== undefined) {
+    cancelAnimationFrame(fxRaf);
+    fxRaf = undefined;
+  }
+  activeFxClip = null;
+  resetFxVisuals();
+  startNextFxClip();
+}
+
+/** Stop eye-open and clear its overlay/background transform. */
+function cancelEyeOpen(): void {
+  if (eyeOpenRaf !== undefined) {
+    cancelAnimationFrame(eyeOpenRaf);
+    eyeOpenRaf = undefined;
+  }
+  eyeOverlay.value = null;
+  eyeRevealPending.value = false;
+  fxBackgroundStyle.value = {};
+}
 
 watch(() => props.eyeOpenRevision, (revision) => {
   if (eyeOpenRaf !== undefined) {
@@ -445,11 +559,16 @@ watch(() => props.eyeOpenRevision, (revision) => {
     eyeRevealPending.value = false;
     return;
   }
+  if (!masksEnabled.value) {
+    eyeRevealPending.value = false;
+    return;
+  }
   eyeRevealPending.value = true;
   const started = performance.now();
   const step = (now: number) => {
     const sampled = sampleEyeOpenAtMs(now - started, {
-      animationSpeed: props.animationSpeed ?? 100,
+      enabled: masksEnabled.value,
+      animationSpeed: NATIVE_ANIMATION_SPEED,
       reduceMotion: props.reduceMotion,
     });
     const { state } = sampled;
@@ -484,12 +603,13 @@ const dialogOutlinePoints = computed(() => {
   if (width <= 0 || height <= 0 || unit <= 0) {
     return '';
   }
+  const uiScale = settings.uiSize / 100;
   const edge = unit * 0.211;
   const half = edge / 2;
   const bevelK = Math.SQRT2 - 1;
-  const bevelStart = unit * 41.42;
-  const bevelEnd = unit * 45.08;
-  const bevelY = unit * 3.657;
+  const bevelStart = unit * 41.42 * uiScale;
+  const bevelEnd = unit * 45.08 * uiScale;
+  const bevelY = unit * 3.657 * uiScale;
   const points: [number, number][] = [
     [half, half],
     [bevelStart - bevelK * half, half],
@@ -509,7 +629,7 @@ function measureDialogFrame() {
   const style = getComputedStyle(element);
   const width = Number.parseFloat(style.width);
   const height = Number.parseFloat(style.height);
-  const unit = readerDialogVmin(window.innerWidth, window.innerHeight);
+  const unit = readerDialogVmin(window.innerWidth, window.innerHeight, readerUsesNormalizedLayout() ? 'normalized' : 'native');
   if (!Number.isFinite(width) || !Number.isFinite(height) || unit <= 0) {
     return;
   }
@@ -521,6 +641,23 @@ function measureDialogFrame() {
   }
 }
 const animatedText = ref<InstanceType<typeof AnimatedText>>();
+interface PortraitMotionHandle {
+  skipPortraitMotion?: () => boolean;
+}
+/** Live portrait/comm component handles for advance-skip of JS/CSS motion. */
+const spriteMotionViews: (PortraitMotionHandle | null)[] = [];
+function registerSpriteMotionView(index: number, view: unknown): void {
+  spriteMotionViews[index] = (view as PortraitMotionHandle | null) ?? null;
+}
+function skipPortraitMotions(): boolean {
+  let skipped = false;
+  spriteMotionViews.forEach((view) => {
+    if (view?.skipPortraitMotion?.()) {
+      skipped = true;
+    }
+  });
+  return skipped;
+}
 const backgroundImage = ref<HTMLImageElement | null>(null);
 const backgroundBox = ref({ width: 0, height: 0 });
 const backgroundNatural = ref({ width: 0, height: 0 });
@@ -562,7 +699,7 @@ function observeBackground() {
  * pan the cover crop just enough that the artwork, rather than its padding,
  * fills the current viewport aspect ratio.
  */
-const backgroundImageStyle = computed(() => {
+function resolveBackgroundImageStyle(url: string, backgroundStyle: string) {
   if (props.backgroundRect) {
     return {
       objectFit: 'fill' as const,
@@ -571,9 +708,8 @@ const backgroundImageStyle = computed(() => {
       transformOrigin: '50% 50%',
     };
   }
-  const { backgroundStyle } = props;
   if (backgroundStyle === '' || backgroundStyle === 'cover') {
-    const isCg = isCgArtwork(props.backgroundUrl);
+    const isCg = isCgArtwork(url);
     const zoomEnabled = isCg ? props.zoomCgs !== false : props.zoomBackgrounds !== false;
     if (!zoomEnabled) {
       // Turning CG auto-zoom off leaves the whole illustration visible
@@ -586,7 +722,7 @@ const backgroundImageStyle = computed(() => {
     const { width: boxWidth, height: boxHeight } = backgroundBox.value;
     const { width: imageWidth, height: imageHeight } = backgroundNatural.value;
     const geometry = resolveCoverGeometry({
-      url: props.backgroundUrl,
+      url,
       crop: { x: 50, y: 50, zoom: 1 },
       boxWidth,
       boxHeight,
@@ -607,6 +743,16 @@ const backgroundImageStyle = computed(() => {
     return { objectFit: 'contain' as const };
   }
   return backgroundStyle;
+}
+const backgroundImageStyle = computed(() => (
+  resolveBackgroundImageStyle(props.backgroundUrl, props.backgroundStyle)
+));
+/** Native BackGroundTemp clone uses its own incoming image/fit above the base. */
+const backgroundSlowInImageStyle = computed(() => {
+  const overlay = props.backgroundSlowIn;
+  return overlay
+    ? resolveBackgroundImageStyle(overlay.url, overlay.style)
+    : {};
 });
 const viewportSize = ref({ width: window.innerWidth, height: window.innerHeight });
 function countViewportResize() {
@@ -655,6 +801,7 @@ function showTextInstant(html: string) {
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{
   (event: 'click'): void,
+  (event: 'fast-advance'): void,
   (event: 'close-history'): void,
   (event: 'choose', option: number): void,
   (event: 'animation-finished'): void,
@@ -714,6 +861,10 @@ let heldDialogAnimations: Animation[] = [];
 let dialogTimer: ReturnType<typeof setTimeout> | undefined;
 let suppressNextDialogReveal = false;
 const nodeRevealPending = ref(false);
+/** Fresh mounts start with no line yet: keep the empty box hidden until its reveal. */
+const dialogPreReveal = ref(true);
+/** Held skim keeps the box open/visible: only background/portrait motion runs. */
+const skimReading = ref(false);
 let nodeRevealTimer: ReturnType<typeof setTimeout> | undefined;
 
 function clearNodeRevealTimer() {
@@ -756,10 +907,7 @@ function clearHeldDialogAnimations() {
 }
 
 function dialogMotionEnabled(): boolean {
-  return props.animateTextbox !== false
-    && props.reduceMotion !== true
-    && (props.animationSpeed ?? 100) > 0
-    && !props.history;
+  return textboxEnabled.value && !props.history && !skimReading.value;
 }
 
 function animateDialogWord(
@@ -779,30 +927,45 @@ function playDialogReveal() {
   clearNodeRevealTimer();
   cancelRunningDialog();
   clearHeldDialogAnimations();
+  if (skimReading.value) {
+    // Fast-reading keeps the dialogue box open instead of collapsing between
+    // turns; new lines simply swap their text in place.
+    nodeRevealPending.value = false;
+    dialogPreReveal.value = false;
+    suppressNextDialogReveal = false;
+    return;
+  }
   if (props.nodeTransitionActive) {
     // The incoming node is already committed behind an opaque veil. Hold its
     // box in the pre-reveal state and play the normal DialogueBoxIn animation
     // only after the veil has completely faded out.
     nodeRevealPending.value = true;
+    dialogPreReveal.value = false;
     suppressNextDialogReveal = false;
     return;
   }
   nodeRevealPending.value = false;
   if (suppressNextDialogReveal) {
     suppressNextDialogReveal = false;
+    dialogPreReveal.value = false;
     return;
   }
   if (!dialogMotionEnabled()) {
+    dialogPreReveal.value = false;
     return;
   }
   const background = dialogBg.value;
   if (!background) {
     return;
   }
-  const duration = dialogAnimationDurationMs(props.animationSpeed ?? 100);
+  const duration = dialogAnimationDurationMs(NATIVE_ANIMATION_SPEED);
   if (!(duration > 0)) {
+    dialogPreReveal.value = false;
     return;
   }
+  // Unhide and start the WAAPI reveal in the same tick so the first painted
+  // frame is the collapsed/transparent keyframe, not the rest box.
+  dialogPreReveal.value = false;
   const keyframes = dialogAnimationKeyframes('in');
   const animations = [
     background.animate(keyframes.box, { duration, easing: 'linear', fill: 'forwards' }),
@@ -838,7 +1001,7 @@ function playDialogHide(onDone: () => void): boolean {
   }
   cancelRunningDialog();
   clearHeldDialogAnimations();
-  const duration = dialogAnimationDurationMs(props.animationSpeed ?? 100);
+  const duration = dialogAnimationDurationMs(NATIVE_ANIMATION_SPEED);
   if (!(duration > 0)) {
     onDone();
     return true;
@@ -912,6 +1075,13 @@ watch(() => props.lineRevision, (revision, previous) => {
     playDialogReveal();
   }
 }, { immediate: true });
+watch(() => props.textHtml, (html) => {
+  // An empty script renders the "End of story" placeholder without bumping
+  // lineRevision; it still needs the box visible.
+  if (dialogPreReveal.value && html.trim() !== '') {
+    dialogPreReveal.value = false;
+  }
+});
 watch(() => props.nodeTransitionActive, (active, previous) => {
   clearNodeRevealTimer();
   if (active || !previous || !nodeRevealPending.value) {
@@ -919,9 +1089,7 @@ watch(() => props.nodeTransitionActive, (active, previous) => {
   }
   // Hold the pre-reveal state until the 280ms veil fade has fully finished,
   // then play the ordinary DialogueBoxIn animation on the stable new scene.
-  const speed = props.animationSpeed ?? 100;
-  const fadeMs = props.reduceMotion || speed <= 0
-    ? 0 : 280 * (100 / Math.max(1, speed));
+  const fadeMs = masksEnabled.value ? 280 : 0;
   nodeRevealTimer = setTimeout(() => {
     nodeRevealTimer = undefined;
     if (props.nodeTransitionActive || !nodeRevealPending.value) {
@@ -931,8 +1099,8 @@ watch(() => props.nodeTransitionActive, (active, previous) => {
     playDialogReveal();
   }, fadeMs);
 });
-watch(() => [props.animateTextbox, props.animationSpeed, props.reduceMotion], () => {
-  if (!props.animateTextbox || props.reduceMotion || (props.animationSpeed ?? 100) <= 0) {
+watch(textboxEnabled, (enabled) => {
+  if (!enabled) {
     cancelRunningDialog();
     clearHeldDialogAnimations();
   }
@@ -950,6 +1118,7 @@ function skipPresentationAnimation() {
   if (fxDelayTimer !== undefined) {
     clearTimeout(fxDelayTimer);
     fxDelayTimer = undefined;
+    activeFxClip = null;
     clipQueue = [];
     resetFxVisuals();
     skipped = true;
@@ -960,6 +1129,7 @@ function skipPresentationAnimation() {
       cancelAnimationFrame(fxRaf);
       fxRaf = undefined;
     }
+    activeFxClip = null;
     clipQueue = [];
     resetFxVisuals();
     skipped = true;
@@ -977,6 +1147,9 @@ function skipPresentationAnimation() {
     cancelControllerShake();
     skipped = true;
   }
+  if (skipPortraitMotions()) {
+    skipped = true;
+  }
   return skipped;
 }
 
@@ -989,6 +1162,7 @@ function stopActivePrologueMotion() {
   if (fxDelayTimer !== undefined) {
     clearTimeout(fxDelayTimer);
     fxDelayTimer = undefined;
+    activeFxClip = null;
     clipQueue = [];
     resetFxVisuals();
   } else if (fxRaf !== undefined || clipQueue.length > 0) {
@@ -996,6 +1170,7 @@ function stopActivePrologueMotion() {
       cancelAnimationFrame(fxRaf);
       fxRaf = undefined;
     }
+    activeFxClip = null;
     clipQueue = [];
     resetFxVisuals();
   }
@@ -1013,15 +1188,17 @@ watch(() => props.reduceMotion, (reduced) => {
     stopActivePrologueMotion();
   }
 });
-
-defineExpose({
-  showTextInstant,
-  playDialogHide,
-  keepDialogOpenForNextLine,
-  skipDialogTransition,
-  skipPresentationAnimation,
-  cancelControllerShake,
+watch(masksEnabled, () => {
+  if (masksEnabled.value) return;
+  cancelEyeOpen();
+  stopActiveFxClipFor('BlackMask1');
 });
+watch(cameraEnabled, () => {
+  if (cameraEnabled.value) return;
+  cancelControllerShake();
+  stopActiveFxClipFor('Shake');
+});
+
 watch(() => textAnimating.value, (animating) => {
   if (!animating) {
     emit('animation-finished');
@@ -1064,6 +1241,60 @@ function next() {
   }
   emit('click');
 }
+/** Held skim: keep the box visible, cancel only its collapse/reveal animation. */
+function setSkimReading(active: boolean): void {
+  if (skimReading.value === active) {
+    return;
+  }
+  skimReading.value = active;
+  if (!active) {
+    return;
+  }
+  cancelRunningDialog();
+  clearHeldDialogAnimations();
+  clearNodeRevealTimer();
+  nodeRevealPending.value = false;
+  dialogPreReveal.value = false;
+}
+/** One physical Space/Enter press: restore hidden UI or take one normal step. */
+function advanceFromKey(): boolean {
+  if (unhideUiIfHidden()) {
+    return false;
+  }
+  if (props.options.length > 0) {
+    return false;
+  }
+  next();
+  return true;
+}
+/**
+ * One held-skip tick: complete active text/dialog motion and advance the turn
+ * in the same tick. Returns false when held input should stop (choices/hidden
+ * UI); presentation animations remain enabled for every new line.
+ */
+function advanceFast(): boolean {
+  if (unhideUiIfHidden() || props.options.length > 0) {
+    return false;
+  }
+  animatedText.value?.skip();
+  if (skipDialogTransition()) {
+    // Completing a running hide already runs its onDone -> next line.
+    return true;
+  }
+  emit('fast-advance');
+  return true;
+}
+defineExpose({
+  showTextInstant,
+  playDialogHide,
+  keepDialogOpenForNextLine,
+  skipDialogTransition,
+  skipPresentationAnimation,
+  advanceFromKey,
+  advanceFast,
+  setSkimReading,
+  cancelControllerShake,
+});
 function emitClick(event: MouseEvent) {
   if (props.history) {
     // The root handler closes the history view when the click is outside the
@@ -1272,6 +1503,13 @@ function handleKeyPress(event: KeyboardEvent) {
     event.preventDefault();
     return;
   }
+  // Physical Space/Enter are handled directly on keydown in StoryTeller:
+  // canceling keydown's default action suppresses the browser's later
+  // keypress, so waiting for keypress would silently swallow the press.
+  // Untrusted synthetic keypresses (gamepad A) still use this path.
+  if (event.isTrusted) {
+    return;
+  }
   if (props.hideText && !props.history) {
     if (!event.altKey && !event.ctrlKey && !event.metaKey) {
       emit('unhide');
@@ -1282,18 +1520,19 @@ function handleKeyPress(event: KeyboardEvent) {
   if (props.options.length > 0) {
     return;
   }
-  if (document.activeElement?.tagName === 'BODY'
-    && (event.key === 'Enter' || event.key === ' ')) {
-    next();
+  if (!event.repeat && (event.key === 'Enter' || event.key === ' '
+    || event.code === 'Space' || event.code === 'NumpadEnter')) {
+    advanceFromKey();
   }
 }
 /**
- * Space always advances the story. Reader-chrome buttons can regain focus from
- * pointer clicks or when the menu drawer closes; cancel their native Space
- * activation and blur them before the advance keypress is handled.
+ * Space/Enter always belong to the story when the reader toolbar or timeline
+ * owns focus. Cancel their native button activation and blur the control before
+ * StoryTeller's keydown listener checks the advance context.
  */
-function defuseChromeSpace(event: KeyboardEvent) {
-  if (event.key !== ' ' || event.altKey || event.ctrlKey || event.metaKey) {
+function defuseChromeAdvance(event: KeyboardEvent) {
+  if ((event.key !== ' ' && event.key !== 'Enter')
+    || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
     return;
   }
   const active = document.activeElement as HTMLElement | null;
@@ -1362,7 +1601,7 @@ onMounted(() => {
   if (typeof document !== 'undefined' && document.fonts?.ready) {
     document.fonts.ready.then(() => scheduleTextFit()).catch(() => undefined);
   }
-  document.addEventListener('keydown', defuseChromeSpace, true);
+  document.addEventListener('keydown', defuseChromeAdvance, true);
   document.addEventListener('keypress', handleKeyPress);
   window.addEventListener('resize', countViewportResize);
   window.addEventListener('orientationchange', countViewportResize);
@@ -1398,7 +1637,7 @@ onUnmounted(() => {
   clearNodeRevealTimer();
   clearHeldDialogAnimations();
   backgroundImage.value?.removeEventListener('load', measureBackground);
-  document.removeEventListener('keydown', defuseChromeSpace, true);
+  document.removeEventListener('keydown', defuseChromeAdvance, true);
   document.removeEventListener('keypress', handleKeyPress);
   window.removeEventListener('resize', countViewportResize);
   window.removeEventListener('orientationchange', countViewportResize);
@@ -1424,8 +1663,7 @@ watch(() => props.history, async (history) => {
       textBox.value.scrollTop = textBox.value.scrollHeight;
     }
   }
-  const speed = props.animationSpeed ?? 100;
-  if (!dialog || props.reduceMotion || speed <= 0) {
+  if (!dialog || !textboxEnabled.value) {
     return;
   }
   const endHeight = dialog.getBoundingClientRect().height;
@@ -1436,7 +1674,7 @@ watch(() => props.history, async (history) => {
   // upward (or retracts) linearly over 333.333 ms with its bottom edge fixed.
   const animation = dialog.animate(
     [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
-    { duration: (1000 / 3) * (100 / speed), easing: 'linear' },
+    { duration: 1000 / 3, easing: 'linear' },
   );
   historyHeightAnimation = animation;
   animation.onfinish = () => {
@@ -1454,9 +1692,13 @@ watch(() => props.history, async (history) => {
       'reminiscence-active': reminiscenceActive,
       'is-node-switching': nodeTransitionActive,
       'dialog-awaiting-reveal': nodeRevealPending,
+      'dialog-pre-reveal': dialogPreReveal,
       'node-swap-reveal-pending': nodeRevealPending,
       'eye-reveal-pending': eyeRevealPending,
-      'native-mask-transition': suppressCompiledFade }]"
+      'native-mask-transition': suppressCompiledFade,
+      'skim-reading': skimReading,
+      'motion-disabled': reduceMotion }]"
+    @click.capture="releaseToolbarFocus"
     @click="handleRootClick">
     <!-- Native <回忆>/<关闭蒙版> palette. The filters are exact RGB channel
       * multipliers (AVGPicController.FocusOrDefocus Image.color targets);
@@ -1484,6 +1726,11 @@ watch(() => props.history, async (history) => {
         :src="backgroundUrl"
         :style="backgroundImageStyle"
       />
+      <img v-if="backgroundSlowIn" class="background-slow-in"
+        :src="backgroundSlowIn.url"
+        :style="[backgroundSlowInImageStyle, { opacity: String(backgroundSlowIn.opacity) }]"
+        alt="" aria-hidden="true"
+      />
     </div>
     <div ref="backgroundSpace" class="story"
       @click="emitClick"
@@ -1500,13 +1747,13 @@ watch(() => props.history, async (history) => {
         :spark="!!cgSpark"
         :spark-delay="cgSparkDelay ?? 0"
         :spark-key="cgSparkKey ?? 0"
-        :enabled="true"
+        :enabled="cgFxEnabled"
         :reduce-motion="!!reduceMotion"
-        :speed="(animationSpeed ?? 100) / 100"
       />
       <transition-group name="sprite" tag="div" class="sprites" v-if="backgroundSpace">
         <sprite-image-view
           v-for="sprite, i in sprites"
+          :ref="(el) => registerSpriteMotionView(i, el)"
           :sprite="sprite"
           :center="computeCenter(i)"
           :container="backgroundSpace!"
@@ -1523,7 +1770,8 @@ watch(() => props.history, async (history) => {
         >
         </button>
       </div>
-      <div class="dialog" :class="{ 'is-history': !!history }" v-show="!hideText || history"
+      <div class="dialog" :class="{ 'is-history': !!history }"
+        v-show="(!hideText && !hideDialogue) || history"
         >
         <div ref="dialogBg" class="dialog-bg" aria-hidden="true">
           <div class="narrator-corner"></div>
@@ -1553,6 +1801,7 @@ watch(() => props.history, async (history) => {
           }">
           <animated-text ref="animatedText" v-show="!history"
             :html="textHtml" :duration-ms="popCharAnimationInterval"
+            :enabled="typewriterEnabled"
             v-model:animating="textAnimating">
           </animated-text>
           <div v-if="history">
@@ -1571,7 +1820,11 @@ watch(() => props.history, async (history) => {
             class="loaded-circle gamepad-advance-glyph" v-show="!textAnimating" aria-hidden="true">
             <kbd class="gamepad-key gamepad-key--a">A</kbd>
           </span>
-          <span v-else class="loaded-circle" v-html="circleSvg" v-show="!textAnimating" />
+          <span v-else class="loaded-circle continue-ring" v-show="!textAnimating"
+            aria-hidden="true">
+            <span class="continue-ring__outer" v-html="circleOuterSvg"></span>
+            <span class="continue-ring__inner" v-html="circleInnerSvg"></span>
+          </span>
         </div>
         <i v-if="settings.enableGamepad && gamepadStatus.connected && history"
           class="gamepad-attached-prompt gamepad-attached-prompt--closelog" aria-hidden="true">
@@ -1586,7 +1839,10 @@ watch(() => props.history, async (history) => {
     </div>
     <img v-if="eyeOverlay" class="prologue-eye-overlay"
       :src="eyeOverlay.url" :style="{ opacity: eyeOverlay.opacity }" alt="" aria-hidden="true" />
-    <div v-if="loading" class="loading-spinner" v-html="circleSvg" />
+    <div v-if="loading" class="loading-spinner" aria-hidden="true">
+      <span class="loading-spinner__outer" v-html="circleOuterSvg"></span>
+      <span class="loading-spinner__inner" v-html="circleInnerSvg"></span>
+    </div>
     <slot name="overlay"></slot>
     <slot name="timeline"></slot>
   </div>
@@ -1624,7 +1880,8 @@ watch(() => props.history, async (history) => {
 /* Cross-node swap: the old box is already collapsed, the incoming box waits
  * for its normal reveal until the black veil is fully gone, and old/new
  * sprites do not run enter/leave tweens behind the veil. */
-.story-background.dialog-awaiting-reveal .dialog {
+.story-background.dialog-awaiting-reveal .dialog,
+.story-background.dialog-pre-reveal .dialog {
   visibility: hidden;
 }
 .story-background.eye-reveal-pending .dialog,
@@ -1833,7 +2090,10 @@ watch(() => props.history, async (history) => {
   /* Device-normalized design unit: equals 1vmin (7.11px) at the 1264x711
    * native desktop frame, shares one logical size across both phone
    * orientations (long edge / 1264), and keeps a readability floor. */
-  --dialog-vmin: max(4.6215px, calc(max(100vw, 100vh) * 0.005625));
+  --dialog-vmin: 1vmin;
+  /* Speaker-tab chrome unit: the raised name tab, its text box and the
+   * orange accent shrink together with the UI size setting. */
+  --dialog-ui-vmin: calc(var(--dialog-vmin) * var(--reader-ui-scale, 1));
   --dialog-min-inset: 10px;
   --dialog-safe-left: max(
     clamp(var(--dialog-min-inset), calc(2 * var(--dialog-vmin)), 16px),
@@ -1887,9 +2147,9 @@ watch(() => props.history, async (history) => {
     transparent calc(0.134 * var(--dialog-vmin)));
   background-size: calc(0.872 * var(--dialog-vmin)) calc(0.872 * var(--dialog-vmin));
   background-position: calc(0.25 * var(--dialog-vmin)) calc(0.25 * var(--dialog-vmin));
-  clip-path: polygon(0 0, calc(41.42 * var(--dialog-vmin)) 0,
-    calc(45.08 * var(--dialog-vmin)) calc(3.657 * var(--dialog-vmin)),
-    100% calc(3.657 * var(--dialog-vmin)), 100% 100%, 0 100%);
+  clip-path: polygon(0 0, calc(41.42 * var(--dialog-ui-vmin)) 0,
+    calc(45.08 * var(--dialog-ui-vmin)) calc(3.657 * var(--dialog-ui-vmin)),
+    100% calc(3.657 * var(--dialog-ui-vmin)), 100% 100%, 0 100%);
 }
 .dialog-outline {
   position: absolute;
@@ -1903,16 +2163,16 @@ watch(() => props.history, async (history) => {
 .dialog-bg .dialog-logo {
   position: absolute;
   z-index: 5;
-  right: 7px;
-  bottom: 11.4px;
-  width: 85px;
-  height: 15px;
+  right: calc(7px * var(--reader-ui-scale, 1));
+  bottom: calc(11.4px * var(--reader-ui-scale, 1));
+  width: calc(85px * var(--reader-ui-scale, 1));
+  height: calc(15px * var(--reader-ui-scale, 1));
   line-height: 0;
 }
 .dialog-bg .dialog-logo svg {
   display: block;
-  width: 85px;
-  height: 15px;
+  width: 100%;
+  height: 100%;
 }
 .dialog-bg .narrator-corner {
   display: block;
@@ -1922,9 +2182,9 @@ watch(() => props.history, async (history) => {
   width: 100%;
   height: 100%;
   background: rgba(255, 178, 0, 0.702);
-  clip-path: polygon(calc(45.08 * var(--dialog-vmin)) calc(3.657 * var(--dialog-vmin)),
-    100% calc(3.657 * var(--dialog-vmin)), 100% calc(5.345 * var(--dialog-vmin)),
-    calc(46.77 * var(--dialog-vmin)) calc(5.345 * var(--dialog-vmin)));
+  clip-path: polygon(calc(45.08 * var(--dialog-ui-vmin)) calc(3.657 * var(--dialog-ui-vmin)),
+    100% calc(3.657 * var(--dialog-ui-vmin)), 100% calc(5.345 * var(--dialog-ui-vmin)),
+    calc(46.77 * var(--dialog-ui-vmin)) calc(5.345 * var(--dialog-ui-vmin)));
   box-shadow: none;
   pointer-events: none;
 }
@@ -1950,6 +2210,25 @@ watch(() => props.history, async (history) => {
   transform: scale(1.583333);
   transform-origin: center;
 }
+/* Continue-reading rings are two layered SVGs spinning at different speeds;
+ * the gamepad A prompt is a separate kbd glyph and never matches these. */
+.dialog .corner .continue-ring {
+  position: relative;
+}
+.dialog .corner .continue-ring__outer,
+.dialog .corner .continue-ring__inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+.dialog .corner .continue-ring__outer svg {
+  animation: continue-spin 6s linear infinite;
+}
+.dialog .corner .continue-ring__inner svg {
+  animation: continue-spin 2s linear infinite;
+}
 @media (max-height: 20rem) {
   .dialog {
     font-size: 0.8em;
@@ -1969,7 +2248,7 @@ watch(() => props.history, async (history) => {
   );
   /* Keep glyphs clear of the right resize pill/logo and the frame edge. */
   margin:
-    calc(4.45 * var(--dialog-vmin))
+    calc(4.45 * var(--dialog-ui-vmin))
     calc(3.4 * var(--dialog-vmin))
     0
     calc(4.5 * var(--dialog-vmin));
@@ -1982,7 +2261,11 @@ watch(() => props.history, async (history) => {
   -ms-overflow-style: none;
   /* Unscaled 5em height: shrinking --reader-text-fit must not also shrink
      the target box, or overflow can never reliably resolve. */
-  height: calc(18.23 * var(--dialog-vmin) * var(--reader-text-scale, 1));
+  height: calc(
+    18.23 * var(--dialog-vmin) * var(--reader-text-scale, 1)
+    + 8.107 * var(--dialog-vmin) * var(--reader-text-scale, 1)
+    - 8.107 * var(--dialog-ui-vmin) * var(--reader-text-scale, 1)
+  );
   transition: height 0.2s;
 }
 .dialog .text::-webkit-scrollbar {
@@ -2083,17 +2366,21 @@ watch(() => props.history, async (history) => {
 .narrator-box {
   position: relative;
   z-index: 1;
-  height: calc(3.657 * var(--dialog-vmin));
+  height: calc(3.657 * var(--dialog-ui-vmin));
 }
 .narrator-box .narrator {
   display: inline-block;
   height: 100%;
   vertical-align: top;
+  font-family: var(--reader-font, 'Noto Sans SC', sans-serif);
+  font-size: calc(
+    3.75 * var(--dialog-vmin) * var(--reader-text-scale, 1)
+  );
 }
 .narrator-box.box-resizable {
   /* Only the raised speaker/name tab is draggable; the rest of the textbox
    * top edge stays transparent to pointer/touch input. */
-  width: min(100%, calc(45.08 * var(--dialog-vmin)));
+  width: min(100%, calc(45.08 * var(--dialog-ui-vmin)));
   cursor: ns-resize;
   touch-action: none;
 }
@@ -2111,9 +2398,12 @@ watch(() => props.history, async (history) => {
   color: #f5f6f5;
   white-space: nowrap;
 }
-@keyframes loading-spin {
-  from { transform: rotate(0); }
-  50% { transform: rotate(180deg); }
+@keyframes continue-spin {
+  from { transform: scale(1.583333) rotate(0deg); }
+  to { transform: scale(1.583333) rotate(360deg); }
+}
+@keyframes loading-ring-spin {
+  from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 .prologue-black-mask {
@@ -2152,10 +2442,25 @@ watch(() => props.history, async (history) => {
   z-index: 10;
   margin: 1em
 }
-.story-background .loading-spinner svg {
+.story-background .loading-spinner__outer,
+.story-background .loading-spinner__inner {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-  animation: loading-spin 4s linear infinite;
+}
+.story-background .loading-spinner svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+.story-background .loading-spinner__outer svg {
+  animation: loading-ring-spin 6s linear infinite;
+}
+.story-background .loading-spinner__inner svg {
+  animation: loading-ring-spin 2s linear infinite;
 }
 
 /* All kinds of effects. */
@@ -2213,14 +2518,36 @@ watch(() => props.history, async (history) => {
     opacity: 1;
   }
 }
-.fade-in.story-background .background-image, .fade-in.story-background .sprites {
+/* A blank scene keeps its background hidden; animating it would briefly flash
+ * the background before opacity 0 wins again at animation end. The dialogue
+ * box fades with the scene instead of popping in ahead of the background. */
+.fade-in.story-background:not(.blank) .background-image,
+.fade-in.story-background .sprites,
+.fade-in.story-background .dialog {
   animation: fade-in 1s linear 0s 1;
 }
 /* When a recovered native mask/eye/white overlay owns a transition, do not
  * also play the transpiler-era CSS background/sprite fade. */
 .native-mask-transition.story-background .background-image,
 .native-mask-transition.story-background .background-image > img,
-.native-mask-transition.story-background .sprites {
+.native-mask-transition.story-background .sprites,
+.native-mask-transition.story-background .dialog {
+  animation: none !important;
+  transition: none !important;
+}
+/* Master "Disable animations" switch: stop CSS fades and the spin as well. */
+.story-background.motion-disabled .background-image,
+.story-background.motion-disabled .sprites,
+.story-background.motion-disabled .dialog,
+.story-background.motion-disabled .dialog .corner .loaded-circle svg,
+.story-background.motion-disabled .loading-spinner svg {
+  animation: none !important;
+  transition: none !important;
+}
+/* Held fast-reading keeps the textbox visible in place rather than fading it
+ * or letting a script fade-in hide the text between skips. */
+.story-background.skim-reading .dialog {
+  visibility: visible !important;
   animation: none !important;
   transition: none !important;
 }
@@ -2229,6 +2556,13 @@ watch(() => props.history, async (history) => {
   /* Slightly wider side inset on touch screens (safe-area env() still wins). */
   .dialog {
     --dialog-min-inset: 12px;
+  }
+}
+@media (max-width: 700px), (pointer: coarse) {
+  /* Only phones/compact layouts use long-edge device normalization; desktop
+   * aspects keep the original vmin geometry (including 16:10 and ultrawide). */
+  .dialog {
+    --dialog-vmin: max(4.6215px, calc(max(100vw, 100vh) * 0.005625));
   }
 }
 
