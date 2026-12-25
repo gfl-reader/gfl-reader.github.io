@@ -4,7 +4,7 @@ import type {
 
 import { chapters as chapterPresets } from './chapterData';
 import {
-  CHAPTER_EDGES, CHAPTER_GROUPS, chapterGraphId, hasStorylineBranches,
+  CHAPTER_EDGES, CHAPTER_GROUPS, CHAPTER_VIRTUAL_NODES, chapterGraphId, hasStorylineBranches,
 } from '../components/simulator/edges';
 import {
   buildChapterBranchGraph,
@@ -12,10 +12,38 @@ import {
 } from './branches';
 import {
   additionalChapters,
+  readingEntryIsOptional,
   resolveReadingOrder,
   type ResolvedReadingEntry,
 } from './readingOrder';
-import { chapterDisplayName } from './display';
+import { storyNodeTitle } from './display';
+import {
+  LONGITUDINAL_STRAIN_CHAPTER, longitudinalBranchLabel,
+} from './longitudinalStrain';
+import {
+  DUAL_RANDOMNESS_PARTS,
+  dualRandomnessLocation,
+  dualRandomnessNextKey,
+  dualRandomnessNextUnreadKey,
+  DUAL_RANDOMNESS_POSTCREDITS_KEY,
+  isDualRandomnessChapterName,
+} from './dualRandomness';
+import {
+  ISOMER_PARTS,
+  ISOMER_PROLOGUE_KEY,
+  isIsomerChapterName,
+  isomerLocation,
+  isomerNextKey,
+  isomerNextUnreadKey,
+} from './isomer';
+import {
+  LOVE_BAKERY_PRIMARY_LANES,
+  LOVE_BAKERY_WHITE_CELEBRATION_KEY,
+  isLoveBakeryChapterName,
+  loveBakeryLocation,
+  loveBakeryNextKey,
+  loveBakeryNextUnreadKey,
+} from './loveBakery';
 
 export const CHAPTER_TYPE_ORDER: ChapterType[] = [
   'main', 'event', 'colab', 'upgrading', 'bonding',
@@ -32,7 +60,7 @@ export interface StoryEntry {
   fileIndex: number;
   /** "Part 2" when a story entry contains several files. */
   partLabel?: string;
-  /** Human readable "Chapter - Story - Part". */
+  /** Human readable node label and optional part, without the chapter name. */
   title: string;
 }
 
@@ -41,8 +69,24 @@ export interface ChapterGroup {
   chapters: Chapter[];
 }
 
+/** One visible stage-map node: a catalog story with all of its script parts. */
+export interface ChapterNode {
+  /** First script file, the node id used by stage maps and route graphs. */
+  key: string;
+  /** Every script file belonging to the node in reading order. */
+  files: string[];
+}
+
 function filesOf(story: Story): string[] {
   return story.files.map((file) => (typeof file === 'string' ? file : file[0]));
+}
+
+/** Visible stage-map nodes for a chapter, one per catalog story. */
+export function chapterNodes(chapter: Chapter): ChapterNode[] {
+  return chapter.stories.map((story) => {
+    const files = filesOf(story);
+    return { key: files[0] ?? '', files };
+  }).filter((node) => node.files.length > 0);
 }
 
 function graphNodeKey(entry: StoryEntry): string {
@@ -93,7 +137,7 @@ export class Navigation {
           const files = filesOf(story);
           files.forEach((key, fileIndex) => {
             const partLabel = files.length > 1 ? `Part ${fileIndex + 1}` : undefined;
-            const title = [chapterDisplayName(chapter.name), story.name, partLabel]
+            const title = [storyNodeTitle(chapter.name, story), partLabel]
               .filter(Boolean).join(' - ');
             const entry: StoryEntry = {
               key,
@@ -136,6 +180,22 @@ export class Navigation {
       .filter((part): part is StoryEntry => part !== undefined);
   }
 
+  /** First reading node of a chapter in canonical story-flow order. */
+  chapterStartKey(chapter: Chapter): string | undefined {
+    const first = this.flowOrderForChapter(chapter)[0];
+    return first ? this.storyStartKey(first.key) : undefined;
+  }
+
+  /** A reading entry's file keys ordered by canonical chapter flow. */
+  readingEntryFlowKeys(entry: ResolvedReadingEntry): string[] {
+    if (entry.chapters.length === 0) {
+      return entry.keys;
+    }
+    return entry.chapters.flatMap((chapter) => (
+      this.flowOrderForChapter(chapter).map((part) => part.key)
+    ));
+  }
+
   getAllKeys(): string[] {
     return this.entries.map((entry) => entry.key);
   }
@@ -170,7 +230,9 @@ export class Navigation {
         return;
       }
       visited.add(nodeKey);
-      (graph.parts.get(nodeKey) ?? []).forEach((part) => ordered.push(part));
+      (graph.parts.get(nodeKey) ?? []).forEach((part) => {
+        if (part.storyIndex >= 0 && part.story.files.length > 0) ordered.push(part);
+      });
     };
     graph.sections.forEach((section) => {
       section.canonicalRoute.forEach(pushNode);
@@ -191,6 +253,11 @@ export class Navigation {
 
   /** Pure branch graph for a mapped stage chapter, if it has any edges. */
   branchGraphForChapter(chapter: Chapter): ChapterBranchGraph | undefined {
+    if (isDualRandomnessChapterName(chapter.name)
+      || isIsomerChapterName(chapter.name)
+      || isLoveBakeryChapterName(chapter.name)) {
+      return undefined;
+    }
     if (this.branchGraphByChapter.has(chapter)) {
       return this.branchGraphByChapter.get(chapter);
     }
@@ -203,6 +270,10 @@ export class Navigation {
         entries,
         edges,
         groups: CHAPTER_GROUPS[ep] ?? [],
+        virtualNodes: CHAPTER_VIRTUAL_NODES[ep] ?? [],
+        ...(chapter.name === LONGITUDINAL_STRAIN_CHAPTER
+          ? { branchLabel: longitudinalBranchLabel }
+          : {}),
       })
       : undefined;
     this.branchGraphByChapter.set(chapter, graph);
@@ -215,11 +286,163 @@ export class Navigation {
     if (!entry) {
       return undefined;
     }
+    if (isDualRandomnessChapterName(entry.chapter.name)) {
+      return this.dualRouteForEntry(entry);
+    }
+    if (isIsomerChapterName(entry.chapter.name)) {
+      return this.isomerRouteForEntry(entry);
+    }
+    if (isLoveBakeryChapterName(entry.chapter.name)) {
+      return this.loveBakeryRouteForEntry(entry);
+    }
     const graph = this.branchGraphForChapter(entry.chapter);
     if (!graph) {
       return undefined;
     }
     return graph.routeForNode(graphNodeKey(entry));
+  }
+
+  /** Route within one Dual Randomness POV lane; the hub chooses between lanes. */
+  private dualRouteForEntry(entry: StoryEntry): RouteInfo | undefined {
+    if (entry.key === DUAL_RANDOMNESS_POSTCREDITS_KEY) {
+      const ending = DUAL_RANDOMNESS_PARTS[DUAL_RANDOMNESS_PARTS.length - 1];
+      return {
+        nodeKey: entry.key,
+        sectionIndex: ending?.index ?? 0,
+        sectionCount: DUAL_RANDOMNESS_PARTS.length,
+        steps: [{
+          nodeKey: entry.key,
+          title: storyNodeTitle(entry.chapter.name, entry.story),
+          partKeys: filesOf(entry.story),
+          canonical: true,
+        }],
+        currentStepIndex: 0,
+        canonicalNodeKeys: [entry.key],
+        deadEnd: false,
+        sectionEnd: false,
+        terminal: true,
+      };
+    }
+    const location = dualRandomnessLocation(entry.key);
+    if (!location) return undefined;
+    const steps = location.lane.nodes.map((nodeKey) => {
+      const part = this.getEntry(nodeKey);
+      return {
+        nodeKey,
+        // Timeline labels match the short story names on the stage selector,
+        // not the long "Chapter 13.25 - Dual Randomness - ..." menu titles.
+        title: part ? storyNodeTitle(part.chapter.name, part.story) : nodeKey,
+        partKeys: part ? filesOf(part.story) : [nodeKey],
+        canonical: true,
+      };
+    });
+    return {
+      nodeKey: entry.key,
+      sectionIndex: location.part.index,
+      sectionCount: DUAL_RANDOMNESS_PARTS.length,
+      steps,
+      currentStepIndex: location.index,
+      canonicalNodeKeys: [...location.lane.nodes],
+      deadEnd: false,
+      sectionEnd: false,
+      terminal: location.index === location.lane.nodes.length - 1,
+    };
+  }
+
+  /** Route within one Isomer POV lane; Part selectors choose between lanes. */
+  private isomerRouteForEntry(entry: StoryEntry): RouteInfo | undefined {
+    if (entry.key === ISOMER_PROLOGUE_KEY) {
+      return {
+        nodeKey: entry.key,
+        sectionIndex: 0,
+        sectionCount: ISOMER_PARTS.length,
+        steps: [{
+          nodeKey: entry.key,
+          title: storyNodeTitle(entry.chapter.name, entry.story),
+          partKeys: filesOf(entry.story),
+          canonical: true,
+        }],
+        currentStepIndex: 0,
+        canonicalNodeKeys: [entry.key],
+        deadEnd: false,
+        sectionEnd: false,
+        terminal: true,
+      };
+    }
+    const location = isomerLocation(entry.key);
+    if (!location) return undefined;
+    const steps = location.lane.nodes.map((nodeKey) => {
+      const part = this.getEntry(nodeKey);
+      return {
+        nodeKey,
+        title: part ? storyNodeTitle(part.chapter.name, part.story) : nodeKey,
+        partKeys: part ? filesOf(part.story) : [nodeKey],
+        canonical: true,
+      };
+    });
+    return {
+      nodeKey: entry.key,
+      sectionIndex: location.part.index,
+      sectionCount: ISOMER_PARTS.length,
+      steps,
+      currentStepIndex: location.index,
+      canonicalNodeKeys: [...location.lane.nodes],
+      deadEnd: false,
+      sectionEnd: false,
+      terminal: location.index === location.lane.nodes.length - 1,
+    };
+  }
+
+  /** Route inside one Love Bakery doll POV; White Celebration is the hub. */
+  private loveBakeryRouteForEntry(entry: StoryEntry): RouteInfo | undefined {
+    const location = loveBakeryLocation(entry.key);
+    if (!location) {
+      const leadKeys = [
+        '-50-1-1.txt', '-50-1-2.txt', '-50-1-3.txt', LOVE_BAKERY_WHITE_CELEBRATION_KEY,
+      ];
+      const index = leadKeys.indexOf(entry.key);
+      if (index < 0) return undefined;
+      const steps = leadKeys.map((nodeKey) => {
+        const lead = this.getEntry(nodeKey);
+        return {
+          nodeKey,
+          title: lead ? storyNodeTitle(lead.chapter.name, lead.story) : nodeKey,
+          partKeys: lead ? filesOf(lead.story) : [nodeKey],
+          canonical: true,
+        };
+      });
+      return {
+        nodeKey: entry.key,
+        sectionIndex: 0,
+        sectionCount: 1,
+        steps,
+        currentStepIndex: index,
+        canonicalNodeKeys: leadKeys,
+        deadEnd: false,
+        sectionEnd: false,
+        terminal: false,
+      };
+    }
+    const steps = location.lane.nodes.map((nodeKey) => {
+      const part = this.getEntry(nodeKey);
+      return {
+        nodeKey,
+        title: part ? storyNodeTitle(part.chapter.name, part.story) : nodeKey,
+        partKeys: part ? filesOf(part.story) : [nodeKey],
+        canonical: true,
+      };
+    });
+    return {
+      nodeKey: entry.key,
+      sectionIndex: 0,
+      sectionCount: 1,
+      steps,
+      currentStepIndex: location.index,
+      canonicalNodeKeys: [...location.lane.nodes],
+      deadEnd: false,
+      sectionEnd: false,
+      terminal: location.index === location.lane.nodes.length - 1,
+    };
   }
 
   /** Route after picking targetKey at the story containing fromKey. */
@@ -240,6 +463,45 @@ export class Navigation {
     if (!entry) {
       return undefined;
     }
+    if (isIsomerChapterName(entry.chapter.name) && entry.key === ISOMER_PROLOGUE_KEY) {
+      const part = ISOMER_PARTS[0];
+      return {
+        nodeKey: entry.key,
+        options: part.lanes.map((lane, index) => {
+          const targetKey = lane.nodes[0];
+          return {
+            key: targetKey,
+            label: lane.label,
+            length: lane.nodes.length,
+            title: (() => {
+              const target = this.getEntry(targetKey);
+              return target ? storyNodeTitle(target.chapter.name, target.story) : lane.label;
+            })(),
+            deadEnd: false,
+            reconverges: false,
+            canonical: index === 0,
+          };
+        }),
+      };
+    }
+    if (isLoveBakeryChapterName(entry.chapter.name)
+      && entry.key === LOVE_BAKERY_WHITE_CELEBRATION_KEY) {
+      return {
+        nodeKey: entry.key,
+        options: LOVE_BAKERY_PRIMARY_LANES.map((lane, index) => ({
+          key: lane.nodes[0],
+          label: lane.label,
+          length: lane.nodes.length,
+          title: (() => {
+            const target = this.getEntry(lane.nodes[0]);
+            return target ? storyNodeTitle(target.chapter.name, target.story) : lane.label;
+          })(),
+          deadEnd: false,
+          reconverges: false,
+          canonical: index === 0,
+        })),
+      };
+    }
     const graph = this.branchGraphForChapter(entry.chapter);
     return graph?.branchChoices(graphNodeKey(entry));
   }
@@ -257,6 +519,11 @@ export class Navigation {
   /** Chapters with a genuine graph split can open Storyline Connections;
    *  linear chains (including nested sequential trees) rely on the timeline. */
   canOpenStorylineConnections(chapter: Chapter): boolean {
+    if (isDualRandomnessChapterName(chapter.name)
+      || isIsomerChapterName(chapter.name)
+      || isLoveBakeryChapterName(chapter.name)) {
+      return true;
+    }
     if (hasStorylineBranches(this.epForChapter(chapter))) {
       return true;
     }
@@ -322,14 +589,22 @@ export class Navigation {
     return entry ? this.readingEntryForChapter(entry.chapter) : undefined;
   }
 
+  /** Optional side reading entries (night stages, Audio Files) are skipped by navigation. */
+  private isOptionalChapter(chapter: Chapter): boolean {
+    const reading = this.readingEntryForChapter(chapter);
+    if (reading) {
+      return readingEntryIsOptional(reading);
+    }
+    return /night stage$/i.test(chapter.name);
+  }
+
   /** First unread key of a reading order entry, falling back to its first key. */
-  // eslint-disable-next-line class-methods-use-this
   firstKeyOfReadingEntry(
     entry: ResolvedReadingEntry,
     isRead: (key: string) => boolean,
   ): string | undefined {
-    const unread = entry.keys.find((key) => !isRead(key));
-    return unread ?? entry.keys[0];
+    const ordered = this.readingEntryFlowKeys(entry);
+    return ordered.find((key) => !isRead(key)) ?? ordered[0];
   }
 
   /**
@@ -344,6 +619,30 @@ export class Navigation {
   findNextUnread(key: string, isRead: (key: string) => boolean): StoryEntry | undefined {
     const entry = this.getEntry(key);
     if (!entry) {
+      return undefined;
+    }
+    if (isDualRandomnessChapterName(entry.chapter.name)) {
+      const nextKey = dualRandomnessNextUnreadKey(key, isRead);
+      if (nextKey) {
+        const next = this.getEntry(nextKey);
+        if (next) return next;
+      }
+      return undefined;
+    }
+    if (isIsomerChapterName(entry.chapter.name)) {
+      const nextKey = isomerNextUnreadKey(key, isRead);
+      if (nextKey) {
+        const next = this.getEntry(nextKey);
+        if (next) return next;
+      }
+      return undefined;
+    }
+    if (isLoveBakeryChapterName(entry.chapter.name)) {
+      const nextKey = loveBakeryNextUnreadKey(key, isRead);
+      if (nextKey) {
+        const next = this.getEntry(nextKey);
+        if (next) return next;
+      }
       return undefined;
     }
     const chapterEntries = this.flowOrderForChapter(entry.chapter);
@@ -386,19 +685,25 @@ export class Navigation {
     const readingIndex = this.readingIndexForChapter(entry.chapter);
     if (readingIndex !== undefined) {
       for (let i = readingIndex + 1; i < this.readingOrder.length; i += 1) {
-        const candidate = this.firstKeyOfReadingEntry(this.readingOrder[i], isRead);
-        const candidateEntry = candidate ? this.getEntry(candidate) : undefined;
-        if (candidateEntry && !isRead(candidateEntry.key)) {
-          return candidateEntry;
+        // Night stages and other optional side entries are never "next unread".
+        if (!readingEntryIsOptional(this.readingOrder[i])) {
+          const candidate = this.firstKeyOfReadingEntry(this.readingOrder[i], isRead);
+          const candidateEntry = candidate ? this.getEntry(candidate) : undefined;
+          if (candidateEntry && !isRead(candidateEntry.key)) {
+            return candidateEntry;
+          }
         }
       }
     }
 
     const chapterIndex = this.chapterOrder.indexOf(entry.chapter);
     for (let i = chapterIndex + 1; i < this.chapterOrder.length; i += 1) {
-      const candidate = unreadIn(this.entriesForChapter(this.chapterOrder[i]));
-      if (candidate) {
-        return candidate;
+      const nextChapter = this.chapterOrder[i];
+      if (!this.isOptionalChapter(nextChapter)) {
+        const candidate = unreadIn(this.entriesForChapter(nextChapter));
+        if (candidate) {
+          return candidate;
+        }
       }
     }
     return undefined;
@@ -410,21 +715,38 @@ export class Navigation {
     if (!entry) {
       return undefined;
     }
+    if (isDualRandomnessChapterName(entry.chapter.name)) {
+      const nextKey = dualRandomnessNextKey(entry.key);
+      if (nextKey) return this.getEntry(nextKey);
+    }
+    if (isIsomerChapterName(entry.chapter.name)) {
+      const nextKey = isomerNextKey(entry.key);
+      if (nextKey) return this.getEntry(nextKey);
+    }
+    if (isLoveBakeryChapterName(entry.chapter.name)) {
+      const nextKey = loveBakeryNextKey(entry.key);
+      if (nextKey) return this.getEntry(nextKey);
+    }
     const readingIndex = this.readingIndexForChapter(entry.chapter);
     if (readingIndex !== undefined) {
       for (let i = readingIndex + 1; i < this.readingOrder.length; i += 1) {
-        const candidate = this.firstKeyOfReadingEntry(this.readingOrder[i], () => false);
-        const candidateEntry = candidate ? this.getEntry(candidate) : undefined;
-        if (candidateEntry) {
-          return candidateEntry;
+        if (!readingEntryIsOptional(this.readingOrder[i])) {
+          const candidate = this.firstKeyOfReadingEntry(this.readingOrder[i], () => false);
+          const candidateEntry = candidate ? this.getEntry(candidate) : undefined;
+          if (candidateEntry) {
+            return candidateEntry;
+          }
         }
       }
     }
     const chapterIndex = this.chapterOrder.indexOf(entry.chapter);
     for (let i = chapterIndex + 1; i < this.chapterOrder.length; i += 1) {
-      const candidate = this.entriesForChapter(this.chapterOrder[i])[0];
-      if (candidate) {
-        return candidate;
+      const nextChapter = this.chapterOrder[i];
+      if (!this.isOptionalChapter(nextChapter)) {
+        const candidate = this.entriesForChapter(nextChapter)[0];
+        if (candidate) {
+          return candidate;
+        }
       }
     }
     return undefined;

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import initJieba, { cut as cutJieba } from 'jieba-wasm';
 import {
-  NButton, NEllipsis, NFlex, NIcon,
+  NButton, NFlex, NIcon,
   NInput, NMenu, NModal, NPopover, NSpin,
   type MenuOption, type TreeSelectOption,
 } from 'naive-ui';
@@ -13,17 +13,17 @@ import {
 // eslint-disable-next-line import/no-unresolved
 import jiebaUrl from '@/../node_modules/jieba-wasm/pkg/web/jieba_rs_wasm_bg.wasm?url';
 
-import {
-  type Chapter, type ChapterType,
-} from '../../types/assets';
-import { chapterGraphId } from './edges';
-import CHAPTER_TYPE_LABELS, { type StorySection } from './chapterLabels';
+import { type StorySection } from './chapterLabels';
 import { navigation } from '../../story/navigation';
+import {
+  isMediaPlayed, isStoryRead, progress, setStoriesRead, statsFor,
+} from '../../story/progress';
+import { eventStartLinks } from '../../story/eventMedia';
 import { READING_ORDER_SAGAS } from '../../story/readingOrder';
-import { statsFor } from '../../story/progress';
-import { chapterLabel, readingEntryLabel } from '../../story/display';
-
-import { chapters as chapterPresets } from '../../story/chapterData';
+import { unfinishedReadingTarget } from '../../story/readingCheckpoint';
+import {
+  homeLibraryChapters, homeMenu,
+} from '../../story/homeCatalog';
 
 type StoryMenuOption = MenuOption & TreeSelectOption & {
   /** Story file keys whose progress is shown next to this entry. */
@@ -37,7 +37,6 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{
   'update:value': [value: string],
-  'open-map': [ep: string],
 }>();
 
 const filter = ref('');
@@ -46,109 +45,9 @@ onMounted(() => nextTick(() => {
   preventAutofocus.value = false;
 }));
 
-function generateLeafOption(
-  pair: string | string[],
-  i: number,
-): StoryMenuOption {
-  const description = '';
-  if (typeof pair === 'string') {
-    return {
-      key: pair, label: `Part ${i + 1}`, description, progressKeys: [pair],
-    };
-  }
-  return {
-    key: pair[0], label: pair[1], description, progressKeys: [pair[0]],
-  };
-}
-
-function generateStoryOptions(chapter: Chapter, type: ChapterType) {
-  const stories: StoryMenuOption[] = chapter.stories.map((story) => {
-    const key = typeof story.files[0] === 'string' ? story.files[0] : story.files[0][0];
-    const keys = story.files.map((file) => (typeof file === 'string' ? file : file[0]));
-    if (story.files.length === 0) {
-      return {
-        key, label: story.name, disabled: true, progressKeys: [],
-      };
-    }
-    if (story.files.length === 1) {
-      return {
-        key, label: story.name, description: story.description, progressKeys: keys,
-      };
-    }
-    return {
-      key: `:${key}`,
-      label: story.name,
-      description: story.description,
-      progressKeys: keys,
-      children: story.files.map((file, k) => generateLeafOption(file, k)),
-    };
-  });
-  const ep = chapterGraphId(type, chapter.name);
-  if (navigation.canOpenStorylineConnections(chapter)) {
-    stories.unshift(generateLeafOption([`map|${ep}`, 'Stage selection'], 0));
-  }
-  return stories;
-}
-function generateChapterOption(label: ChapterType, name: string): StoryMenuOption {
-  const chapters = chapterPresets[label];
-  return {
-    key: label,
-    label: name,
-    children: chapters.map((chapter, i) => ({
-      key: `${label}-${i}`,
-      label: chapterLabel(chapter.name),
-      description: chapter.description,
-      progressKeys: navigation.chapterKeys(chapter),
-      children: generateStoryOptions(chapter, label),
-    })),
-  };
-}
-
-function generateReadingOrderOption(): StoryMenuOption {
-  return {
-    type: 'group',
-    key: 'reading-order-group',
-    label: 'Reading Order',
-    children: READING_ORDER_SAGAS.map((saga, sagaIndex) => {
-      const entries = navigation.readingOrder.filter((entry) => entry.saga === saga);
-      return {
-        key: `reading-saga|${sagaIndex}`,
-        label: saga,
-        progressKeys: [...new Set(entries.flatMap((entry) => entry.keys))],
-        children: entries.map((entry) => ({
-          key: `reading|${entry.index}`,
-          label: readingEntryLabel(entry),
-          progressKeys: entry.keys,
-          disabled: entry.chapters.length === 0,
-        })),
-      };
-    }),
-  };
-}
-
-const rawData = computed<StoryMenuOption[]>(() => {
-  const section = props.section ?? 'all';
-  if (section === 'reading') {
-    return [generateReadingOrderOption()];
-  }
-  if (section === 'all') {
-    return [
-      generateReadingOrderOption(),
-      {
-        type: 'group',
-        key: 'all-stories-group',
-        label: 'All Stories',
-        children: (
-          [
-            'main', 'event', 'colab', 'upgrading', 'bonding',
-            'anniversary', 'anniversary5', 'anniversary4', 'anniversary3', 'help', 'skin',
-          ] as ChapterType[]
-        ).map((type) => generateChapterOption(type, CHAPTER_TYPE_LABELS[type])),
-      },
-    ];
-  }
-  return [generateChapterOption(section, CHAPTER_TYPE_LABELS[section])];
-});
+const rawData = computed<StoryMenuOption[]>(() => (
+  homeMenu(props.section ?? 'all') as StoryMenuOption[]
+));
 function filterOptions(
   options: StoryMenuOption[],
 ): StoryMenuOption[] {
@@ -176,11 +75,24 @@ const selectedKey = computed(() => {
   if (props.value === '') {
     return undefined;
   }
-  if (props.section === 'reading') {
+  const section = props.section ?? 'all';
+  if (section === 'reading') {
     const entry = navigation.readingEntryForKey(props.value);
     return entry ? `reading|${entry.index}` : undefined;
   }
-  return props.value;
+  const entry = navigation.getEntry(props.value);
+  if (!entry) {
+    return undefined;
+  }
+  if (entry.chapterType === 'skin') {
+    return section === 'skin' || section === 'all' ? props.value : undefined;
+  }
+  const chapterType = section === 'all' ? entry.chapterType : section;
+  if (entry.chapterType !== chapterType) {
+    return undefined;
+  }
+  const index = homeLibraryChapters(chapterType).indexOf(entry.chapter);
+  return index >= 0 ? `home-chapter|${chapterType}|${index}` : undefined;
 });
 
 function findPath(
@@ -249,20 +161,55 @@ function progressMarker(keys?: string[]) {
 
 function renderLabel(option: StoryMenuOption) {
   const label = h('span', { className: 'story-heading' }, { default: () => option.label });
-  const content = [progressMarker(option.progressKeys), label];
-  if (!option.description || (option.description as string).trim() === '') {
-    return h('span', { className: 'story-label' }, content);
-  }
-  return h(NEllipsis, { trigger: 'hover' }, {
-    default: () => [...content, option.description as string],
-  });
+  return h('span', { className: 'story-label' }, [
+    progressMarker(option.progressKeys),
+    label,
+  ]);
 }
 
 const showSearch = ref(false);
 
 function selectItem(v: string) {
+  const openHomeChapter = (section: StorySection, index: number) => {
+    const chapter = homeLibraryChapters(section)[index];
+    if (!chapter) return;
+    const keys = navigation.chapterKeys(chapter);
+    if (keys.length === 0) return;
+    const stats = statsFor(keys);
+    const wasAllRead = stats.total > 0 && stats.read === stats.total;
+    const startMedia = eventStartLinks(chapter.name)
+      .find((link) => !isMediaPlayed(link.key));
+    const untouched = !keys.some((key) => isStoryRead(key));
+    if (wasAllRead) {
+      setStoriesRead(keys, false);
+    }
+    // Same targets as home chapter cards: resume unfinished reading, or start
+    // at the first unplayed PV / canonical node. Cards mirror the home tab.
+    const flowKeys = navigation.flowOrderForChapter(chapter)
+      .map((entry) => entry.key);
+    const unfinished = unfinishedReadingTarget(flowKeys, progress.stories);
+    if (unfinished) {
+      showSearch.value = false;
+      emit('update:value', unfinished.key);
+      return;
+    }
+    const start = startMedia && (untouched || wasAllRead) ? startMedia.key : undefined;
+    const key = start
+      ?? navigation.chapterStartKey(chapter)
+      ?? navigation.storyStartKey(keys[0]);
+    if (!key) return;
+    showSearch.value = false;
+    emit('update:value', key);
+  };
   const openStoryStart = (keys: string[]) => {
-    const key = keys.length > 0 ? navigation.storyStartKey(keys[0]) : undefined;
+    const chapter = keys.length > 0 ? navigation.getEntry(keys[0])?.chapter : undefined;
+    const flowKeys = chapter
+      ? navigation.flowOrderForChapter(chapter).map((entry) => entry.key)
+      : keys;
+    const unfinished = unfinishedReadingTarget(flowKeys, progress.stories);
+    const key = unfinished?.key
+      ?? (chapter ? navigation.chapterStartKey(chapter) : undefined)
+      ?? (keys.length > 0 ? navigation.storyStartKey(keys[0]) : undefined);
     if (!key) return;
     showSearch.value = false;
     emit('update:value', key);
@@ -284,8 +231,9 @@ function selectItem(v: string) {
     if (first) openStoryStart(first.keys);
     return;
   }
-  if (v.startsWith('map|')) {
-    emit('open-map', v.split('|')[1]);
+  if (v.startsWith('home-chapter|')) {
+    const [, section, index] = v.split('|');
+    openHomeChapter(section as StorySection, Number(index));
     return;
   }
   showSearch.value = false;
@@ -336,14 +284,11 @@ async function search() {
     await pf.init();
     pagefind.value = pf;
     reverseTitleIndex.value = Object.fromEntries(
-      Object.values(chapterPresets)
-        .flat()
-        .flatMap((chapter) => chapter.stories.flatMap((story) => story.files.map((f) => {
-          if (typeof f === 'string') {
-            return [f, `${chapter.name} - ${story.name}`];
-          }
-          return [f[0], `${chapter.name} - ${story.name} - ${f[1]}`];
-        }))),
+      navigation.entries.map((entry) => [
+        entry.key,
+        [entry.chapter.name, entry.story.name, entry.partLabel]
+          .filter(Boolean).join(' - '),
+      ]),
     );
   }
   const index = await pagefind.value!.search(cutJieba(filter.value, false).join(' '));

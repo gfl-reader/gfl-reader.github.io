@@ -12,6 +12,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { organizeStorylineTrees } from './storyline-tree-structure';
+import {
+  PLAYLIST_CHAPTER_IDS,
+  PLAYLIST_NODE_RENAMES,
+  PLAYLIST_STORY_OVERRIDES,
+  PLAYLIST_TREES,
+} from './storyline-playlist-curation';
 
 interface Story {
   name: string;
@@ -68,6 +74,8 @@ interface GeneratedMap {
   edges: GeneratedEdge[];
   /** Multiple authored trees are subtrees of one reader-facing chapter. */
   nested?: boolean;
+  /** Empty selector/convergence nodes between routes; no script file exists. */
+  virtualNodes?: { key: string; label: string }[];
 }
 
 interface TypeStats {
@@ -96,12 +104,14 @@ const chapterTypes: ChapterType[] = [
 const HAND_AUTHORED = new Set([
   'main::Prologue',
   'main::EP. 0 Chapter 0',
-  'main::EP. 10.5 Singularity',
   'main::EP. 10.75 Continuum Turbulence',
-  'main::EP. 11.5 Isomer',
   'main::EP. 11.75 Shattered Connexion',
   'main::EP. 12.5 Polarized Light',
 ]);
+
+// Playlist-described chapters keep every real script node (including short
+// interludes restored from previously over-eager upstream bundling).
+const PLAYLIST_PROTECTED = new Set(PLAYLIST_CHAPTER_IDS);
 
 // Operation Cube was renumbered from -6-* to -1-* in the mirrored script
 // bundle. Its interpreter group also contains the later -7-* Blindfold files.
@@ -269,19 +279,12 @@ const MIRROR_TITLES: Record<string, string> = {
   // AN-94/Grig epilogue. Neither the CN catalog nor Elmo Library gives this
   // scene a title, so this is descriptive (from its closing line).
   '-77-a-50.txt': 'A Question for Grig',
-  // EP. 13.5 Mirror Stage: the unlabelled news broadcasts and 416's EX
-  // epilogue. Titles are descriptive, derived from each scene's content.
-  '-44-n-0.txt': 'Aktuelle Kamera: The Bremen Disappearance',
-  '-44-n-0-a.txt': 'Breaking News: The Green Zone Blackout',
-  '-44-n-1.txt': "Aktuelle Kamera: Galatea's Medical Station",
-  '-44-n-2-1.txt': "Aktuelle Kamera: Galatea's Centennial",
-  '-44-n-2-2.txt': 'Aktuelle Kamera: The Idunn Serum',
-  '-44-n-3-a.txt': 'Breaking News: The Gray Institute Explosion',
-  '-44-n-4-c.txt': 'Breaking News: The Mansion Shootout',
-  '-44-n-4-d.txt': "Shadowless's Farewell Broadcast",
+  // EP. 13.5 Mirror Stage: the 14 news broadcasts are separate playlist nodes
+  // named with the video's broadcast timestamps (see
+  // storyline-playlist-curation.ts); this EX epilogue keeps its title.
   '-44-a1-1-1.txt': 'An Arrow in Flight I',
-  // EP. 13.75: binary episode labels from CN/Elmo replace the repeated
-  // interpreter episode name; the GD/D interludes have no official titles.
+  // EP. 13.75: binary/roman/symbol stage labels from CN/Elmo; the playlist
+  // curation layer prefixes them with the video's act titles.
   '-48-5-1.txt': '1',
   '-48-5-3.txt': '11',
   '-48-5-5.txt': '101',
@@ -572,6 +575,19 @@ const NIGHT_STAGE_TITLES: Record<number, string> = {
 // Normal stages end in .txt and Emergency stages end in -e.txt.
 const NIGHT_FILE = /^\d+-\d+-\d+n\.txt$/;
 
+// Deep Dive's extracted in-game audio transcripts ("【Audio file #NNN】") are
+// standalone archival clips kept as their own optional chapter right after
+// Deep Dive, one story node per clip. They are short by design but are not
+// scene fragments, so the short-scene collapse rule below must not merge them
+// into each other.
+const AUDIO_FILE_CHAPTER = 'EP. 8.5 Audio Files';
+const AUDIO_FILE_NAME = /^-85-audio-(\d+)\.txt$/i;
+
+function audioFileNumber(file: string): number | undefined {
+  const match = AUDIO_FILE_NAME.exec(file);
+  return match ? Number(match[1]) : undefined;
+}
+
 /**
  * Pull the Midnight (night battle) stories out of each early main-story
  * chapter (EP. 1 through EP. 10) and give them their own chapter,
@@ -592,13 +608,10 @@ function splitNightStages(chapters: Chapters): void {
   while (i < mainList.length) {
     const chapter = mainList[i];
     const number = chapterNumber(chapter.name);
-    // Skip chapters that are already night stage chapters - they are the
-    // output of a previous idempotent run and must not be duplicated.
-    if (/Night Stage$/i.test(chapter.name)) {
-      i += 1;
-      continue;
-    }
-    if (number !== undefined && (number in NIGHT_STAGE_TITLES)) {
+    // Chapters already named "Night Stage" are the output of a previous
+    // idempotent run and must not be split or duplicated again.
+    if (!/Night Stage$/i.test(chapter.name)
+      && number !== undefined && (number in NIGHT_STAGE_TITLES)) {
       const nightStories: Story[] = [];
       const kept: Story[] = [];
       chapter.stories.forEach((story) => {
@@ -626,28 +639,59 @@ function splitNightStages(chapters: Chapters): void {
   }
 }
 
-// Official English event order (Elmo Library event archive, cross-checked with
-// the Chinese campaign catalog). Feature/side-story books that used to live in
-// the Uncategorized dump follow the named events in their own archival order.
-const EVENT_ORDER = [
+// Original (CN) release order from IOP Wiki's event periods. Seasonal/minor
+// story campaigns are interleaved by their actual release dates rather than
+// the EN archive listing: Waves Wrangler (2021-07-01) precedes One Coin Short
+// (2021-12-16), and Maze Guess (2023-01-17) precedes Lost in Thoughts
+// (2023-07-20) and Permitted! Reloading... (2023-09-28). Silent Sandtable
+// belongs to the final chapter (2025-10). Permanent feature/side-story books
+// and the editorial Battle Voice archive follow the dated campaigns.
+const EVENT_RELEASE_ORDER = [
   'Freaky Pandemic',
   'A Snowy Night Capriccio',
   'The Photo Studio Mystery',
   'Far Side of the Sea',
   'Butterfly in a Cocoon',
-  'One Coin Short',
   'The Waves Wrangler',
+  'One Coin Short',
   'Love Bakery',
   'Lycan Sanctuary',
+  'Maze Guess',
   'Lost in Thoughts',
   'Permitted! Reloading...',
-  'Maze Guess',
   'Silent Sandtable',
+  'Steel Rain Salute - Prelude',
   'Gray Zone Exploration',
   'Returning Commander',
   'Theater',
   'Protocol Assimilation',
   'Battle Voice Extras',
+];
+
+// Original (CN) collaboration release order: Operation Rabbit Hunt (2017-06),
+// Hitoribocchi/Only Master (2017-11), Glory Day (2018-04), Valhalla (2019-06),
+// Dream Theater (2020-07), Bounty Feast (2020-11), My Devil's Frontline
+// (2021-07), The Glistening Bloom (2023-02), Through the Looking-Glass
+// (2024-02), Lorenz Butterfly (2024-11).
+const COLAB_RELEASE_ORDER = [
+  'Operation Rabbit Hunt',
+  'Only Master',
+  'Glory Day',
+  'Valhalla',
+  'Dream Theater',
+  'Bounty Feast',
+  "My Devil's Frontline",
+  'The Glistening Bloom',
+  'Through the Looking-Glass',
+  'Lorenz Butterfly',
+];
+
+// Griffin Memories stories in their numbered release order (C121..C124).
+const BONDING_RELEASE_ORDER = [
+  'Becoming a Star',
+  'Weekend Poker Night',
+  'Operation Starchaser',
+  'Her Smile',
 ];
 
 const TOKAREV_MEMOIR_FILES = [
@@ -753,18 +797,42 @@ const filesOf = (story: Story) => story.files.map((file) => (
   typeof file === 'string' ? file : file[0]
 ));
 
-// Canonical English Doll names from the cutscene interpreter's doll table
-// (keyed by its internalName / sprite data). The old mirrored catalogs leaked
-// internal names and romanisations: "416", "100 Shiki", "4 Shiki", "HMG21",
-// "QJY-88", faction prefixes and compressed Type numbers.
+// Canonical English Doll names from IOP Wiki's T-Doll Index (its global
+// data-server-doll names) plus the cutscene interpreter's doll table. The old
+// mirrored catalogs leaked internal names, EN-only romanisations and faction
+// prefixes: "416", "100 Shiki", "4 Shiki", "64 Shiki", "HMG21", "Ingram",
+// "SKS" and compressed Type numbers.
 const CANONICAL_DOLL_NAMES: Record<string, string> = {
   '100 Shiki': 'Type 100',
   '4 Shiki': 'Type 4',
   416: 'HK416',
+  433: 'HK433',
+  512: 'HK512',
+  '62 Shiki': 'Type 62',
+  '64 Shiki': 'Howa Type 64',
+  '89 Shiki': 'Howa Type 89',
+  AK74M: 'AK-74M',
+  'Alma Armas': 'Alma',
+  'Am KSG': 'KSG',
+  'Am RFB': 'RFB',
+  Astra: 'Astra Revolver',
+  'Carcano M91/38': 'Carcano M91∕38',
+  'CF-05': 'CF05',
+  CZ100: 'CZ 100',
+  'Dana Zane': 'Dana',
+  'Dorothy Haze': 'Dorothy',
+  'El Clear': 'Clear',
+  'El Fail': 'Fail',
+  'Fedorov Avtomat': 'Fedorov',
+  'FF F2000': 'F2000',
   'FF FN49': 'FN-49',
   'FF FNC': 'FNC',
+  'FF FNP9': 'FNP-9',
+  'FF M249SAW': 'M249 SAW',
+  'FI M82': 'M82',
   'Five-seven': 'Five-seveN',
   'Fr FAMAS': 'FAMAS',
+  G17: 'Glock 17',
   'Gd DSR-50': 'DSR-50',
   'Gr G11': 'G11',
   'Gr G28': 'G28',
@@ -772,45 +840,141 @@ const CANONICAL_DOLL_NAMES: Record<string, string> = {
   'Gr G36': 'G36',
   'Gr G36c': 'G36C',
   'Gr G41': 'G41',
+  'Gr HK33': 'HK33',
+  'Gr HK45': 'HK45',
+  'Gr MG23': 'HK23',
   'Gr MG36': 'MG36',
   'Gr MG4': 'MG4',
   'Gr MG5': 'MG5',
   'Gr Mk23': 'Mk23',
   'Gr MP5': 'MP5',
   'Gr MP7': 'MP7',
+  'Gr P30': 'P30',
   'Gr PSG-1': 'PSG-1',
+  'Gr SL8': 'SL8',
+  'Gr USPCompact': 'USP Compact',
+  'Gr VP70': 'VP70',
   Grizzly: 'Grizzly MkV',
   HMG21: 'HK21',
+  Ingram: 'MAC-10',
+  'Jill Stingray': 'Jill',
+  'K-PDW': 'KAC-PDW',
   'Lee Enfield': 'Lee-Enfield',
-  // The third memoir is the Nagant revolver (纳甘左轮), not the M1895 CB MG.
+  LTLX7000: 'LTLX 7000',
+  // The Nagant revolver memoir is not the M1895 CB machine gun.
   M1895: 'Nagant Revolver',
   M38: 'Beretta Model 38',
+  'Martini–Henry': 'Martini-Henry',
+  'Model 99': 'Savage 99',
+  'Mondragon M1908': 'Mondragon',
+  Nova: 'Supernova',
+  Pekola: 'Pekora',
+  PM5: 'V-PM5',
   PzB39: 'PzB 39',
   'QJY-88': 'Type 88',
+  'S-ACR': 'Steyr ACR',
   SAA: 'Colt Revolver',
+  Scout: 'Steyr Scout',
+  'Sei Asagiri': 'Sei',
+  SKS: 'Simonov',
+  SR2: 'SR-2',
+  SSG3000: 'SSG 3000',
+  'Stella Hoshii': 'Stella',
+  'STEN MkII': 'Sten MkII',
   'STEN MkⅡ': 'Sten MkII',
+  TFQ: 'TF-Q',
+  Type53: 'Type 53',
   'Type56-1': 'Type 56-1',
   Type56R: 'Type 56',
+  Type59: 'Type 59',
+  Type03: 'Type 03',
+  Type63: 'Type 63',
   Type64: 'Type 64',
   Type79: 'Type 79',
   Type80: 'Type 80',
   Type81R: 'Type 81 Carbine',
   Type88: 'Hanyang Type 88',
   Type92: 'Type 92',
+  Type95: 'Type 95',
+  Type97: 'Type 97',
   Type97S: 'Type 97 Shotgun',
+  VM59: 'BM59',
   'Welrod MkⅡ': 'Welrod MkII',
 };
 
+// Restore the real script bundles that the playlist sources (interpreter part
+// names, Elmo Library chapter index, IOP Wiki story table) list as separate
+// nodes. Local-only bonus scenes stay in their own nodes or remain attached to
+// the story that owns them.
+function applyPlaylistStoryOverrides(chapters: Chapters): void {
+  chapterTypes.forEach((type) => {
+    (chapters[type] ?? []).forEach((chapter) => {
+      const id = chapterId(type, chapter.name);
+      const targetChapter = chapter;
+      const override = PLAYLIST_STORY_OVERRIDES[id];
+      if (override) {
+        const oldStories = chapter.stories;
+        const oldFiles = new Map<string, Story>();
+        oldStories.forEach((story) => filesOf(story).forEach((file) => oldFiles.set(file, story)));
+        targetChapter.stories = override.map((entry) => {
+          const files = entry.files ?? [];
+          const primary = Array.isArray(files[0]) ? files[0][0] : (files[0] ?? '');
+          const host = oldFiles.get(primary)
+            ?? files.map((file) => oldFiles.get(Array.isArray(file) ? file[0] : file))
+              .find((story): story is Story => story !== undefined);
+          return {
+            name: entry.name,
+            description: host?.description ?? '',
+            files,
+          };
+        });
+      }
+      const tree = PLAYLIST_TREES[id];
+      const { stories } = targetChapter;
+      const firstGroup = tree?.groups[0] ?? [];
+      const edgeTargets = tree?.edges.map(([, target]) => target) ?? [];
+      const linear = tree !== undefined
+        && firstGroup.length === 1
+        && tree.edges.length === stories.length - 1
+        && new Set(tree.edges.map(([source]) => source)).size === tree.edges.length
+        && new Set(edgeTargets).size === edgeTargets.length;
+      if (!tree || !linear) return;
+      // Linear playlist trees are the final reading order, so keep the
+      // catalog stories in that same order (branch graphs keep authored order).
+      const byKey = new Map(stories.map((story) => {
+        const first = story.files[0];
+        return [Array.isArray(first) ? first[0] : first, story];
+      }));
+      const order = [...firstGroup, ...edgeTargets];
+      if (order.length !== stories.length
+        || new Set(order).size !== stories.length
+        || order.some((key) => !byKey.has(key))) return;
+      targetChapter.stories = order.map((key) => byKey.get(key)!);
+    });
+  });
+}
+
 function main() {
   const chapters = JSON.parse(fs.readFileSync(chapterPath, 'utf8')) as Chapters;
-  // Only the Doll Library cards are renamed; story text, file paths and
-  // reading-order IDs are untouched. Idempotent: canonical names have no key.
+  // Only the Doll Library cards and collection doll names are renamed; story
+  // text, file paths and reading-order IDs are untouched. Idempotent: canonical
+  // names have no key.
   (['upgrading', 'skin'] as const).forEach((type) => {
     (chapters[type] ?? []).forEach((chapter) => {
       const targetChapter = chapter;
       targetChapter.name = CANONICAL_DOLL_NAMES[targetChapter.name] ?? targetChapter.name;
     });
   });
+  (['anniversary', 'anniversary3', 'anniversary4', 'anniversary5', 'help'] as const)
+    .forEach((type) => {
+      (chapters[type] ?? []).forEach((chapter) => {
+        chapter.stories.forEach((story) => {
+          const targetStory = story;
+          const normalized = targetStory.name.replace(/\u00a0/g, ' ');
+          targetStory.name = CANONICAL_DOLL_NAMES[normalized] ?? normalized;
+        });
+      });
+    });
   const db = JSON.parse(fs.readFileSync(databasePath, 'utf8')) as InterpDb;
   const originalFiles = new Set<string>();
   chapterTypes.forEach((type) => {
@@ -1136,15 +1300,48 @@ function main() {
       chapters.event.splice(bucketIndex, 1);
     }
 
-    const rank = new Map(EVENT_ORDER.map((name, index) => [name, index]));
-    chapters.event = chapters.event
-      .map((chapter, index) => ({ chapter, index }))
-      .sort((left, right) => (
-        (rank.get(left.chapter.name) ?? EVENT_ORDER.length)
-        - (rank.get(right.chapter.name) ?? EVENT_ORDER.length)
-        || left.index - right.index
-      ))
-      .map(({ chapter }) => chapter);
+    // Steel Rain Salute - Prelude is the first standalone ranking-map story
+    // (CN 2026-02-05). Its scripts are sourced from the EN game data mirror;
+    // the live cutscene interpreter lists Stage 1-0 and the story under
+    // episode "1" followed by EXT. Only the narrative event is catalogued; the
+    // short tutorial and rules parts fold into it through the normal collapse
+    // pass (Elmo titles: "Stage 1-0", "Steel Rain Salute - Prelude",
+    // "79-EXT-01").
+    if (!chapters.event.some((chapter) => chapter.name === 'Steel Rain Salute - Prelude')) {
+      const steelRainScripts = ['-79-1-0.txt', '-79-1-1.txt', '-79-ext-01.txt'];
+      steelRainScripts.forEach((file) => {
+        if (!fs.existsSync(path.join(root, 'public/stories', file))) {
+          throw new Error(`Steel Rain Salute - Prelude script missing: ${file}`);
+        }
+      });
+      chapters.event.push({
+        name: 'Steel Rain Salute - Prelude',
+        description: '',
+        stories: [
+          { name: 'Stage 1-0', description: '', files: ['-79-1-0.txt'] },
+          { name: 'Steel Rain Salute - Prelude', description: '', files: ['-79-1-1.txt'] },
+          { name: '79-EXT-01', description: '', files: ['-79-ext-01.txt'] },
+        ],
+      });
+    }
+
+    const sortByReleaseOrder = (
+      list: Chapter[],
+      names: string[],
+    ): Chapter[] => {
+      const rank = new Map(names.map((name, index) => [name, index]));
+      return list
+        .map((chapter, index) => ({ chapter, index }))
+        .sort((left, right) => (
+          (rank.get(left.chapter.name) ?? names.length)
+          - (rank.get(right.chapter.name) ?? names.length)
+          || left.index - right.index
+        ))
+        .map(({ chapter }) => chapter);
+    };
+    chapters.event = sortByReleaseOrder(chapters.event, EVENT_RELEASE_ORDER);
+    chapters.colab = sortByReleaseOrder(chapters.colab, COLAB_RELEASE_ORDER);
+    chapters.bonding = sortByReleaseOrder(chapters.bonding, BONDING_RELEASE_ORDER);
   }
 
   // Rehome Love Bakery's paired White Day vignettes (idempotent: after the
@@ -1194,9 +1391,148 @@ function main() {
     }
   }
 
+  // Deep Dive Audio Files: one standalone story per extracted in-game audio
+  // transcript. Self-healing and idempotent: if an earlier build's short-scene
+  // collapse folded clips together (e.g. #017/#018 onto #016), every
+  // -85-audio-NNN.txt file is pulled back out into its own node, and the
+  // chapter always sits immediately after Deep Dive.
+  function normalizeAudioFilesChapter(): void {
+    const audioFiles = new Set<string>();
+    chapters.main.forEach((chapter) => {
+      chapter.stories.forEach((story) => {
+        filesOf(story).forEach((file) => {
+          if (AUDIO_FILE_NAME.test(file)) {
+            audioFiles.add(file);
+          }
+        });
+      });
+    });
+    if (audioFiles.size === 0) {
+      return;
+    }
+    chapters.main.forEach((chapter) => {
+      const target = chapter;
+      target.stories = target.stories
+        .map((story) => ({
+          ...story,
+          files: story.files.filter((file) => {
+            const key = typeof file === 'string' ? file : file[0];
+            return !AUDIO_FILE_NAME.test(key);
+          }),
+        }))
+        .filter((story) => story.files.length > 0);
+    });
+    const stories: Story[] = [...audioFiles]
+      .sort((left, right) => (audioFileNumber(left) ?? 0) - (audioFileNumber(right) ?? 0))
+      .map((file) => ({
+        name: `Audio File #${String(audioFileNumber(file) ?? 0).padStart(3, '0')}`,
+        description: '',
+        files: [file],
+      }));
+    let audioChapter = chapters.main.find((chapter) => chapter.name === AUDIO_FILE_CHAPTER);
+    if (!audioChapter) {
+      const deepDiveIndex = chapters.main.findIndex(
+        (chapter) => chapter.name === 'EP. 8.5 Deep Dive',
+      );
+      if (deepDiveIndex < 0) {
+        throw new Error('Audio Files chapter: missing EP. 8.5 Deep Dive');
+      }
+      audioChapter = { name: AUDIO_FILE_CHAPTER, description: '', stories: [] };
+      chapters.main.splice(deepDiveIndex + 1, 0, audioChapter);
+    }
+    audioChapter.stories = stories;
+    const currentIndex = chapters.main.indexOf(audioChapter);
+    const deepDiveIndex = chapters.main.findIndex(
+      (chapter) => chapter.name === 'EP. 8.5 Deep Dive',
+    );
+    if (currentIndex !== deepDiveIndex + 1) {
+      const [removed] = chapters.main.splice(currentIndex, 1);
+      const anchor = chapters.main.findIndex((chapter) => chapter.name === 'EP. 8.5 Deep Dive');
+      chapters.main.splice(anchor + 1, 0, removed);
+    }
+  }
+
+  // Singularity's credits roll sits at the end of the "Endgame" story node
+  // (-18-6-2first.txt). The train battleavg node that follows it
+  // (battleavg/-18-day3-6b.txt, paired with -6c) is the Post-credits node.
+  // The official playlist calls that train battle "Second Moon"; the reader
+  // keeps it directly after Endgame and labels it "Post-credits" so the
+  // reading flow Endgame -> credits -> Post-credits -> Goodbye, Dragon Palace
+  // stays clear.
+  function applyCreditsPostStoryNames(): void {
+    const singularity = chapters.main.find((chapter) => (
+      chapter.name === 'EP. 10.5 Singularity'
+    ));
+    if (!singularity) return;
+    const postCredits = singularity.stories.find((story) => (
+      filesOf(story).some((file) => file.toLowerCase() === 'battleavg/-18-day3-6b.txt')
+    ));
+    if (postCredits) {
+      postCredits.name = 'Post-credits';
+      // Keep the catalog order in step with the graph: the post-credits train
+      // episode follows Endgame (the credits-bearing node), not Messenger.
+      const postIndex = singularity.stories.indexOf(postCredits);
+      const endgameIndex = singularity.stories.findIndex((story) => (
+        filesOf(story).includes('-18-6-1.txt')
+      ));
+      if (endgameIndex >= 0 && postIndex !== endgameIndex + 1) {
+        singularity.stories.splice(postIndex, 1);
+        const anchor = singularity.stories.findIndex((story) => (
+          filesOf(story).includes('-18-6-1.txt')
+        ));
+        singularity.stories.splice(anchor + 1, 0, postCredits);
+      }
+    }
+  }
+
+  // Restore the separate Post-credits node that plays after a credits roll
+  // when the epilogue lines live in a dedicated mirrored script
+  // (<credit-story>-postcredits.txt). Both files are real extracted scripts:
+  // the credits-bearing node stops at the roll cue and the epilogue follows
+  // as its own node in the catalog/map/reading timeline.
+  const CREDITS_POST_STORY_FILES: Record<string, { after: string; name: string }[]> = {
+    'EP. 13.5 Mirror Stage': [
+      { after: '-44-b4-4-2.txt', name: '-44-b4-4-2-postcredits.txt' },
+    ],
+    'EP. 13.25 Dual Randomness': [
+      { after: '-41-6-2.txt', name: '-41-6-2-postcredits.txt' },
+    ],
+    'EP. 15.9 Quantum Fluctuation': [
+      { after: '-77-a-46.txt', name: '-77-a-46-postcredits.txt' },
+    ],
+  };
+
+  function applyCreditsPostStoryNodes(): void {
+    Object.entries(CREDITS_POST_STORY_FILES).forEach(([chapterName, specs]) => {
+      const chapter = chapters.main.find((item) => item.name === chapterName);
+      if (!chapter) return;
+      specs.forEach(({ after, name }) => {
+        if (chapter.stories.some((story) => filesOf(story).includes(name))) {
+          return;
+        }
+        const afterIndex = chapter.stories.findIndex((story) => (
+          filesOf(story).includes(after)
+        ));
+        if (afterIndex < 0) return;
+        chapter.stories.splice(afterIndex + 1, 0, {
+          name: 'Post-credits',
+          description: '',
+          files: [name],
+        });
+      });
+    });
+  }
+
   applyCatalogStructure();
+  normalizeAudioFilesChapter();
+  applyCreditsPostStoryNames();
   applyEventCatalogStructure();
   applyLoveBakeryStructure();
+  applyPlaylistStoryOverrides(chapters);
+  // Official playlist titles are applied last, so re-assert the requested
+  // post-credits label after them.
+  applyCreditsPostStoryNames();
+  applyCreditsPostStoryNodes();
 
   let mirrorTitlesApplied = 0;
   let ordinalTitlesChanged = 0;
@@ -1486,8 +1822,57 @@ function main() {
       });
     }
 
+    // Playlist-derived names are final for nodes that exist locally; values
+    // follow the video wording, with German umlauts restored where the video
+    // transliterated them.
+    const playlistRenames = PLAYLIST_NODE_RENAMES[id] ?? {};
+    nodes.forEach((node) => {
+      const target = playlistRenames[node.key];
+      if (target && target !== node.story.name) {
+        titleChanges.push({ from: node.story.name, to: target });
+        const targetStory = node.story;
+        targetStory.name = target;
+      }
+    });
+    // The Singularity node that plays after the credits roll is labelled
+    // "Post-credits" by request, even though the official playlist titles the
+    // train battle node "Second Moon".
+    nodes.forEach((node) => {
+      if (node.key.toLowerCase() === 'battleavg/-18-day3-6b.txt'
+        && node.story.name !== 'Post-credits') {
+        titleChanges.push({ from: node.story.name, to: 'Post-credits' });
+        const targetStory = node.story;
+        targetStory.name = 'Post-credits';
+      }
+    });
+
     if (HAND_AUTHORED.has(id)) {
       return { map: undefined, titleChanges, rawRemaining };
+    }
+
+    const curatedTree = PLAYLIST_TREES[id];
+    if (curatedTree) {
+      const curatedSource: GeneratedMap['source'] = (
+        primaryGroup && nodePosition.size > 0 ? 'interpreter' : 'catalog'
+      );
+      const curatedMap: GeneratedMap = {
+        type,
+        name: chapter.name,
+        source: curatedSource,
+        nested: true,
+        ...(curatedTree.virtualNodes?.length
+          ? { virtualNodes: curatedTree.virtualNodes.map((node) => ({ ...node })) }
+          : {}),
+        ...(curatedSource === 'interpreter' && primaryLabel
+          ? { sourceGroup: primaryLabel }
+          : {}),
+        groups: curatedTree.groups.map((group) => [...group]),
+        edges: curatedTree.edges.map(([sourceKey, targetKey]) => ({
+          source: sourceKey,
+          target: targetKey,
+        })),
+      };
+      return { map: curatedMap, titleChanges, rawRemaining };
     }
 
     let flows: string[][] = [];
@@ -1717,7 +2102,11 @@ function main() {
         filesOf(story).reduce((sum, file) => sum + paragraphs(file), 0) < 10
       )).map(([key]) => key),
     );
-    if (['main', 'event', 'colab'].includes(type)) {
+    // Audio Files are discrete archival clips, not scene fragments, so they
+    // keep one node per clip even when below the paragraph threshold.
+    if (['main', 'event', 'colab'].includes(type)
+      && chapter.name !== AUDIO_FILE_CHAPTER
+      && !PLAYLIST_PROTECTED.has(id)) {
       const sourceChapter = chapter;
       flows = flows.map((flow) => {
         const kept: string[] = [];

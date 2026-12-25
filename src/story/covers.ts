@@ -6,6 +6,8 @@ import jsonCoverChoices from '../data/cover-choices.json';
 import jsonCoverCandidates from '../data/chapter-cover-candidates.json';
 import jsonModDolls from '../data/mod-dolls.json';
 import jsonSkinFaceAnchors from '../data/skin-face-anchors.json';
+import jsonCollectionFaceAnchors from '../data/collection-face-anchors.json';
+import jsonCollectionPortraits from '../data/collection-portraits.json';
 
 export interface CoverCrop {
   /** Horizontal object position, 0-100. */
@@ -251,7 +253,29 @@ export interface SkinFaceAnchor {
   figure: [number, number, number, number];
 }
 
-const skinFaceAnchors = jsonSkinFaceAnchors as unknown as Record<string, SkinFaceAnchor>;
+const skinFaceAnchors = {
+  ...(jsonSkinFaceAnchors as unknown as Record<string, SkinFaceAnchor>),
+  ...(jsonCollectionFaceAnchors as unknown as Record<string, SkinFaceAnchor>),
+};
+
+interface CollectionStoryMedia {
+  portrait?: string;
+  cover?: string;
+}
+
+const collectionStoryMedia = (
+  jsonCollectionPortraits as unknown as { stories: Record<string, CollectionStoryMedia> }
+).stories;
+
+/** Transparent in-chapter portrait for an anniversary/letters story card. */
+export function collectionPortraitForStory(storyKey: string): string | undefined {
+  return collectionStoryMedia[storyKey]?.portrait;
+}
+
+/** Default cover for an anniversary/letters story card (its chapter background). */
+export function collectionCoverForStory(storyKey: string): string | undefined {
+  return collectionStoryMedia[storyKey]?.cover;
+}
 
 /** Face line for SKIN bust cards, as a percentage of card width (same as MOD). */
 export const SKIN_FACE_LINE = 68;
@@ -259,14 +283,16 @@ export const SKIN_FACE_LINE = 68;
 const SKIN_FACE_HEIGHT = 40;
 /** On a 964px-wide card this makes the detected face box about 38px wide. */
 const SKIN_FACE_WIDTH_CQW = 3.94;
+/** Anniversary/letters use the same bust alignment with a larger, fuller bust. */
+export const COLLECTION_FACE_WIDTH_CQW = 6.5;
 /** Keep about 5px between the opaque art and the card's right edge. */
 const SKIN_RIGHT_MARGIN_CQW = 0.52;
 
 const roundCqw = (value: number) => Math.round(value * 100) / 100;
 
 /**
- * Placement for a Skin Stories bust. Skin sprites are mostly full-body
- * illustrations, so unlike the MOD sprites they are scaled per artwork: the
+ * Placement for a transparent doll bust (Skin Stories and the anniversary /
+ * letters doll cards). Full-body illustrations are scaled per artwork: the
  * square sprite is sized from its detected face width so every face is about
  * the same size, while `left` + `translateX` put the eye midpoint on the face
  * line (68% of card width) and `top` puts it at 40% of the card height. The
@@ -274,18 +300,24 @@ const roundCqw = (value: number) => Math.round(value * 100) / 100;
  * never pushed past the right edge. Lengths use cqw (1% of the card width), so
  * the artwork keeps its proportions and stays aligned in any card width.
  */
-export function skinArtStyle(url?: string): Record<string, string> | undefined {
+export function skinArtStyle(
+  url?: string,
+  faceWidthCqw = SKIN_FACE_WIDTH_CQW,
+  keepFigureInCard = true,
+): Record<string, string> | undefined {
   const anchor = url ? skinFaceAnchors[url] : undefined;
   if (!anchor || anchor.faceW <= 0) {
     return undefined;
   }
   const [, , x1] = anchor.figure;
   // Square sprite side in cqw: face width on screen = faceW * size.
-  const idealSize = SKIN_FACE_WIDTH_CQW / anchor.faceW;
+  const idealSize = faceWidthCqw / anchor.faceW;
   // Do not let any opaque pixel reach the right edge of the card.
   const horizontalRoom = 100 - SKIN_FACE_LINE - SKIN_RIGHT_MARGIN_CQW;
   const maxSize = horizontalRoom / Math.max(0.0001, x1 - anchor.x);
-  const size = Math.min(idealSize, maxSize);
+  // Anniversary/letters use the same face size for every doll even when a
+  // wide weapon or trailing costume would extend past the card's right edge.
+  const size = keepFigureInCard ? Math.min(idealSize, maxSize) : idealSize;
   // Move the sprite up so its eye midpoint lands at SKIN_FACE_HEIGHT.
   const faceOffsetCqw = anchor.y * size;
   return {

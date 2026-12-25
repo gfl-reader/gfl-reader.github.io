@@ -21,6 +21,9 @@ import {
   type GamepadSnapshot,
   type NavigationRect,
 } from '../../story/gamepad';
+import {
+  ADVANCE_HOLD_END_EVENT, ADVANCE_HOLD_START_EVENT,
+} from '../../story/advanceHold';
 
 const FOCUS_CLASS = 'gamepad-focus-visible';
 const FOCUSABLE_SELECTOR = [
@@ -49,6 +52,9 @@ const HOME_PROMPTS: ButtonPrompt[] = [
 const engine = new GamepadInput();
 let frame: number | undefined;
 let disposed = false;
+/** Held A shares StoryTeller's hold-to-advance loop for normal reading only. */
+let gamepadAdvanceHoldArmed = false;
+let gamepadAdvanceHoldActive = false;
 const promptContext = ref<PromptContext>('none');
 const hintVisible = computed(() => settings.enableGamepad && gamepadStatus.connected
   && promptContext.value === 'home');
@@ -396,6 +402,34 @@ function dispatchSpace() {
   document.dispatchEvent(new KeyboardEvent('keypress', init));
 }
 
+function armGamepadAdvanceHold() {
+  gamepadAdvanceHoldArmed = true;
+}
+
+function stopGamepadAdvanceHold() {
+  if (gamepadAdvanceHoldActive) {
+    gamepadAdvanceHoldActive = false;
+    document.dispatchEvent(new Event(ADVANCE_HOLD_END_EVENT));
+  }
+  gamepadAdvanceHoldArmed = false;
+}
+
+/** Signal the first held frame and the release to StoryTeller's hold loop. */
+function syncGamepadAdvanceHold(held: boolean) {
+  if (held && gamepadAdvanceHoldArmed && !gamepadAdvanceHoldActive) {
+    gamepadAdvanceHoldActive = true;
+    document.dispatchEvent(new Event(ADVANCE_HOLD_START_EVENT));
+    return;
+  }
+  if (!held && gamepadAdvanceHoldActive) {
+    stopGamepadAdvanceHold();
+    return;
+  }
+  if (!held) {
+    gamepadAdvanceHoldArmed = false;
+  }
+}
+
 function closeNaiveOverlay(overlay: HTMLElement): boolean {
   const close = visibleIn<HTMLElement>(overlay, '.n-base-close, [aria-label="Close"]')[0];
   if (close) {
@@ -618,6 +652,7 @@ function handleReaderAction(background: HTMLElement, action: GamepadAction) {
       }
       return;
     }
+    armGamepadAdvanceHold();
     dispatchSpace();
     return;
   }
@@ -747,6 +782,7 @@ function tick(now: number) {
     return;
   }
   if (!document.hasFocus()) {
+    stopGamepadAdvanceHold();
     engine.suspend();
     frame = window.requestAnimationFrame(tick);
     return;
@@ -765,9 +801,13 @@ function tick(now: number) {
       && !isTypingElement(document.activeElement)) {
       handleAction(actions[0]);
     }
+    if (shouldPoll()) {
+      syncGamepadAdvanceHold(engine.isActionHeld('advance'));
+    }
     promptContext.value = gamepadStatus.connected ? detectPromptContext() : 'none';
   } catch {
     // A browser may reject getGamepads in restricted contexts; fail quiet.
+    stopGamepadAdvanceHold();
     engine.suspend();
     gamepadStatus.supported = false;
     resetConnectionStatus(false);
@@ -786,6 +826,7 @@ function startLoop() {
 
 function handleVisibilityChange() {
   if (document.visibilityState === 'hidden') {
+    stopGamepadAdvanceHold();
     engine.suspend();
     stopLoop();
     promptContext.value = 'none';
@@ -796,6 +837,7 @@ function handleVisibilityChange() {
 }
 
 function handleWindowBlur() {
+  stopGamepadAdvanceHold();
   engine.suspend();
   clearGamepadFocus();
 }
@@ -806,6 +848,7 @@ function handleGamepadConnected() {
 }
 
 function handleGamepadDisconnected() {
+  stopGamepadAdvanceHold();
   try {
     engine.update([], performance.now());
   } catch {
@@ -826,6 +869,7 @@ watch(() => settings.enableGamepad, (enabled) => {
   if (enabled) {
     startLoop();
   } else {
+    stopGamepadAdvanceHold();
     engine.suspend();
     stopLoop();
     clearGamepadFocus();
@@ -859,6 +903,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   disposed = true;
+  stopGamepadAdvanceHold();
   stopLoop();
   engine.reset();
   clearGamepadFocus();

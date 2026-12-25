@@ -204,19 +204,17 @@ export function youtubeEmbedUrl(url: string): string | undefined {
 }
 
 /**
- * Embed player-control levers applied to every hosted PV/ED:
+ * YouTube embed parameters are only part of the control model:
  *
- * - `cc_load_policy=0` — closed captions/subtitles are not loaded by default.
- * - `controls=0` — hides YouTube's control bar, including the pause button.
- * - `disablekb=1`, `fs=0` — keyboard and fullscreen are disabled.
- * - `iv_load_policy=3` — in-video cards/annotations are hidden.
- * - `modestbranding=1`, `rel=0` — YouTube logo and related-video endscreen hidden.
- *
- * What remains outside our control: the `<iframe>` is cross-origin
- * (youtube-nocookie.com), so its DOM cannot be styled or scripted from the
- * reader, and YouTube's own center play/pause spinner overlay shown before
- * playback starts cannot be suppressed by any embed parameter. The reader's
- * overlay iframe already carries `pointer-events: none` (StoryVideoLayer.vue)
- * so the viewer cannot interact with the player at all; the app-level Skip
- * button closes the overlay instead.
+ * - `controls=0` removes the bottom control bar; `disablekb=1`, `fs=0` and
+ *   `iv_load_policy=3` disable keyboard input, fullscreen and annotations.
+ * - `cc_load_policy=0` is only YouTube's default hint and does not switch off
+ *   captions. StoryVideoLayer.vue sends the IFrame API's
+ *   `unloadModule('captions')` command exactly once, after playback progress
+ *   shows the caption module is live.
+ * - YouTube still renders fixed-pixel chrome (title, channel, pause/rewind,
+ *   Copy link, Watch on YouTube, end screen) on top of the video regardless of
+ *   these parameters. StoryVideoLayer.vue mounts the iframe enlarged and
+ *   scales it back down, so that chrome collapses to sub-pixel size while the
+ *   percentage-sized video still fills the stage.
  */

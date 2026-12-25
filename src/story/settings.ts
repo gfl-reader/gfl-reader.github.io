@@ -1,6 +1,27 @@
 import { reactive, watch } from 'vue';
 
 import { storage } from '../db/storage';
+import {
+  animationCssVariables,
+  normalizeAnimationEffects,
+  type AnimationEffectSettings,
+} from './animationControls';
+
+export {
+  animationCssVariables,
+  effectiveEffectDurationMs,
+  effectiveTypewriterIntervalMs,
+  NATIVE_ANIMATION_SPEED,
+  resolveAnimationControls,
+} from './animationControls';
+export type {
+  AnimationControlPreferences,
+  AnimationEffectId,
+  AnimationEffectOverride,
+  AnimationEffectSettings,
+  EffectiveAnimationControls,
+  ResolvedEffectControl,
+} from './animationControls';
 
 const STORAGE_KEY = 'viewer-settings';
 
@@ -23,10 +44,14 @@ export interface ViewerSettings {
   textSpeed: number;
   /** Base pause after a line finishes before Auto advances, in seconds. */
   autoDelay: number;
+  /** Holding Space/Enter (or gamepad A) repeats fast reading after a short delay. */
+  holdToSkim: boolean;
   /** Master BGM/SFX volume, 0..1. */
   volume: number;
   /** Dialogue text size multiplier, percentage of the base reading size. */
   textSize: number;
+  /** Dialogue speaker-tab size multiplier, percentage of the native header. */
+  uiSize: number;
   /** Dialogue line-height multiplier. */
   lineSpacing: number;
   /** Installed font family used for dialogue; empty uses the default. */
@@ -40,14 +65,18 @@ export interface ViewerSettings {
   /** Draw procedural ambient/common_effect overlays when motion is allowed. */
   ambientEffects: boolean;
   /**
-   * Master reduced-motion switch. While on it disables every presentation
-   * animation layer and overrides animateTextbox/animatePortraits/
-   * ambientEffects/animationSpeed. Those finer preferences stay persisted
-   * and take effect again when this master switch is turned off.
+   * "Disable animations" master switch. While on it disables every
+   * presentation animation layer and overrides animateTextbox/
+   * animatePortraits/ambientEffects/animationEffects. Those finer preferences
+   * stay persisted and take effect again when this master switch is off.
    */
   reduceMotion: boolean;
-  /** Multiplier for presentation animations; 100% is native timing. */
-  animationSpeed: number;
+  /**
+   * Sparse per-effect overrides (enabled). Absent entries inherit the
+   * legacy coarse flags above for old settings/backups; master reduceMotion
+   * still overrides every entry without erasing it.
+   */
+  animationEffects: AnimationEffectSettings;
   /** Poll standard-mapping gamepads for reader navigation. */
   enableGamepad: boolean;
 }
@@ -61,8 +90,10 @@ export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   cgVisible: 80,
   textSpeed: 100,
   autoDelay: 0.8,
+  holdToSkim: true,
   volume: 0.5,
   textSize: 100,
+  uiSize: 100,
   lineSpacing: 1.4,
   readingFont: '',
   language: 'en',
@@ -70,11 +101,15 @@ export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   animatePortraits: true,
   ambientEffects: true,
   reduceMotion: false,
-  animationSpeed: 100,
+  animationEffects: Object.freeze({}),
   enableGamepad: true,
 });
 
-export const settings = reactive<ViewerSettings>({ ...DEFAULT_SETTINGS });
+/** The reactive store owns a fresh nested map so defaults stay immutable. */
+export const settings = reactive<ViewerSettings>({
+  ...DEFAULT_SETTINGS,
+  animationEffects: {},
+});
 
 let loaded = false;
 let applyingStored = false;
@@ -118,8 +153,11 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
     cgVisible: finiteNumber(value.cgVisible, DEFAULT_SETTINGS.cgVisible, 50, 100),
     textSpeed: finiteNumber(value.textSpeed, DEFAULT_SETTINGS.textSpeed, 50, 500),
     autoDelay: finiteNumber(value.autoDelay, DEFAULT_SETTINGS.autoDelay, 0.2, 4),
+    holdToSkim: typeof value.holdToSkim === 'boolean'
+      ? value.holdToSkim : DEFAULT_SETTINGS.holdToSkim,
     volume: finiteNumber(value.volume, DEFAULT_SETTINGS.volume, 0, 1),
-    textSize: finiteNumber(value.textSize, DEFAULT_SETTINGS.textSize, 30, 180),
+    textSize: finiteNumber(value.textSize, DEFAULT_SETTINGS.textSize, 60, 180),
+    uiSize: finiteNumber(value.uiSize, DEFAULT_SETTINGS.uiSize, 50, 150),
     lineSpacing: finiteNumber(value.lineSpacing, DEFAULT_SETTINGS.lineSpacing, 1, 2.2),
     readingFont: typeof value.readingFont === 'string'
       ? [...value.readingFont]
@@ -138,7 +176,7 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
       ? value.ambientEffects : DEFAULT_SETTINGS.ambientEffects,
     reduceMotion: typeof value.reduceMotion === 'boolean'
       ? value.reduceMotion : DEFAULT_SETTINGS.reduceMotion,
-    animationSpeed: finiteNumber(value.animationSpeed, DEFAULT_SETTINGS.animationSpeed, 25, 300),
+    animationEffects: normalizeAnimationEffects(value.animationEffects),
     enableGamepad: typeof value.enableGamepad === 'boolean'
       ? value.enableGamepad : DEFAULT_SETTINGS.enableGamepad,
   };
@@ -146,7 +184,8 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
 
 export interface MotionPreferences {
   reduceMotion: boolean;
-  animationSpeed: number;
+  /** Legacy-only speed input; new settings do not persist or expose it. */
+  animationSpeed?: number;
   animateTextbox: boolean;
   animatePortraits: boolean;
   ambientEffects: boolean;
@@ -170,8 +209,9 @@ export interface EffectiveMotion {
  * stored values, so turning it off restores the reader's earlier choices.
  */
 export function resolveMotion(prefs: MotionPreferences): EffectiveMotion {
-  const speed = Number.isFinite(prefs.animationSpeed) && prefs.animationSpeed > 0
-    ? prefs.animationSpeed : 0;
+  const requestedSpeed = prefs.animationSpeed === undefined ? 100 : prefs.animationSpeed;
+  const speed = Number.isFinite(requestedSpeed) && requestedSpeed > 0
+    ? requestedSpeed : 0;
   const enabled = !prefs.reduceMotion && speed > 0;
   return {
     enabled,
@@ -189,29 +229,12 @@ export function applyAppearance() {
   }
   const root = document.documentElement;
   root.style.setProperty('--reader-text-scale', String(settings.textSize / 100));
+  root.style.setProperty('--reader-ui-scale', String(settings.uiSize / 100));
   root.style.setProperty('--reader-line-height', String(settings.lineSpacing));
-  const motion = resolveMotion(settings);
-  const speed = motion.animationSpeed > 0 ? 100 / motion.animationSpeed : 0;
-  root.style.setProperty(
-    '--reader-animation-scale',
-    String(motion.enabled ? speed : 0),
-  );
-  root.style.setProperty(
-    '--reader-portrait-duration',
-    motion.portraits ? `${266.667 * speed}ms` : '0ms',
-  );
-  root.style.setProperty(
-    '--reader-portrait-focus-delay',
-    motion.portraits ? `${233.333 * speed}ms` : '0ms',
-  );
-  root.style.setProperty(
-    '--reader-portrait-move-duration',
-    motion.portraits ? `${233.333 * speed}ms` : '0ms',
-  );
-  root.style.setProperty(
-    '--reader-textbox-duration',
-    motion.textbox ? `${333.333 * speed}ms` : '0ms',
-  );
+  const variables = animationCssVariables(settings);
+  (Object.keys(variables) as (keyof typeof variables)[]).forEach((name) => {
+    root.style.setProperty(name, variables[name]);
+  });
   root.style.setProperty(
     '--reader-font',
     settings.readingFont
@@ -225,7 +248,12 @@ function writeNow() {
     clearTimeout(saveTimer);
     saveTimer = undefined;
   }
-  storage.set(STORAGE_KEY, { ...settings }).catch(() => {
+  storage.set(STORAGE_KEY, {
+    ...settings,
+    // Strip Vue reactivity proxies so IndexedDB's structured clone accepts
+    // the nested per-effect map (the localStorage mirror is JSON-based).
+    animationEffects: normalizeAnimationEffects(settings.animationEffects),
+  }).catch(() => {
     // Storage may be unavailable (private mode/quota); the in-memory state still works.
   });
 }

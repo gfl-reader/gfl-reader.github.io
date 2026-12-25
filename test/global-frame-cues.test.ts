@@ -16,10 +16,12 @@ const storiesDir = new URL('../public/stories/', import.meta.url);
 describe('global <边框>2 CGframe coverage', () => {
   it('maps every mirrored raw frame tag to compiled on/off transitions', () => {
     expect(frameData.counts).toEqual({
-      stories: 115, rawTags: 2965, events: 372, starts: 192, stops: 180, noMirrorTags: 7,
+      // Chaos' Abyss III's frame cues moved with its epilogue to the separate
+      // -44-b4-4-2-postcredits.txt script.
+      stories: 116, rawTags: 2965, events: 372, starts: 192, stops: 180, noMirrorTags: 7,
     });
     expect(frameData.excludedNoMirror).toEqual({ '-24-4-2first.txt': 2, '-6-1-1.txt': 5 });
-    expect(Object.keys(frameData.stories)).toHaveLength(115);
+    expect(Object.keys(frameData.stories)).toHaveLength(116);
   });
 
   it('injects the prologue frames and global frame events into Seven-Step Puzzle opening', () => {
@@ -74,7 +76,9 @@ describe('global <边框>2 CGframe coverage', () => {
     expect(bytes.length).toBe(38601);
     expect(createHash('sha256').update(bytes).digest('hex'))
       .toBe('438c66668ce12f464a3a6d0c4d450d9df60e0e5fe42755858a447a7a95acef2e');
-    expect(readFileSync(new URL('../src/components/viewer/CgDirtyEffect.vue', import.meta.url), 'utf8'))
-      .toContain("nativeGrungeFrame.src = './cg-fx/CGframe.png'");
+    const dirtyPath = new URL('../src/components/viewer/CgDirtyEffect.vue', import.meta.url);
+    const dirtyEffect = readFileSync(dirtyPath, 'utf8');
+    expect(dirtyEffect).toContain("getCachedImage('./cg-fx/CGframe.png')");
+    expect(dirtyEffect).not.toContain('new Image(');
   });
 });

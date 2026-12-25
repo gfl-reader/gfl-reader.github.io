@@ -1,6 +1,9 @@
 import { assert, describe, test } from 'vitest';
 
-import { sequentialCheckpointPlan } from '../src/story/readingCheckpoint';
+import {
+  isResumableReadingRecord, sequentialCheckpointPlan, unfinishedReadingTarget,
+  type ReadingCursorRecord,
+} from '../src/story/readingCheckpoint';
 
 describe('sequential chapter reading checkpoint', () => {
   const nodes = ['zero.txt', 'one.txt', 'two.txt', 'three.txt', 'four.txt'];
@@ -28,5 +31,86 @@ describe('sequential chapter reading checkpoint', () => {
 
   test('an unknown key does not fabricate a checkpoint', () => {
     assert.equal(sequentialCheckpointPlan(nodes, 'missing.txt'), undefined);
+  });
+});
+
+describe('reopening an unfinished chapter', () => {
+  const keys = ['zero.txt', 'one.txt', 'two.txt', 'three.txt'];
+  const finished: ReadingCursorRecord = {
+    status: 'read',
+    save: 'finished-save',
+    snapshot: { ended: true },
+    updatedAt: 10,
+  };
+  const reading = (updatedAt: number, save = `saved-at-${updatedAt}`): ReadingCursorRecord => ({
+    status: 'reading',
+    save,
+    snapshot: { ended: false },
+    updatedAt,
+  });
+
+  test('a saved unfinished node resumes even when it is not the first node', () => {
+    assert.deepEqual(unfinishedReadingTarget(keys, {
+      'zero.txt': finished,
+      'one.txt': finished,
+      'two.txt': reading(20),
+    }), { key: 'two.txt', resume: true });
+  });
+
+  test('the most recently updated unfinished node is the last read position', () => {
+    assert.deepEqual(unfinishedReadingTarget(keys, {
+      'zero.txt': finished,
+      'one.txt': reading(20),
+      'two.txt': reading(30),
+      'three.txt': reading(15),
+    }), { key: 'two.txt', resume: true });
+  });
+
+  test('an unfinished node without a saved cursor starts its paragraph from the top', () => {
+    const damaged: ReadingCursorRecord = {
+      status: 'reading', snapshot: { ended: false }, updatedAt: 40,
+    };
+    assert.deepEqual(unfinishedReadingTarget(keys, {
+      'zero.txt': finished,
+      'one.txt': damaged,
+      'two.txt': reading(20),
+    }), { key: 'two.txt', resume: true });
+    assert.deepEqual(unfinishedReadingTarget(['zero.txt', 'one.txt'], {
+      'zero.txt': finished,
+      'one.txt': damaged,
+    }), { key: 'one.txt', resume: false });
+  });
+
+  test('after finishing a node, the next unread node starts from its beginning', () => {
+    assert.deepEqual(unfinishedReadingTarget(keys, {
+      'zero.txt': finished,
+    }), { key: 'one.txt', resume: false });
+    assert.deepEqual(unfinishedReadingTarget(keys, {
+      'zero.txt': finished,
+      'one.txt': finished,
+      'two.txt': { status: 'reading', updatedAt: 50 },
+    }), { key: 'two.txt', resume: false });
+  });
+
+  test('untouched and fully read chapters start fresh instead of resuming', () => {
+    assert.equal(unfinishedReadingTarget(keys, {}), undefined);
+    assert.equal(unfinishedReadingTarget(keys, {
+      'zero.txt': finished,
+      'one.txt': finished,
+      'two.txt': finished,
+      'three.txt': finished,
+    }), undefined);
+    assert.equal(unfinishedReadingTarget([], { 'zero.txt': reading(1) }), undefined);
+  });
+
+  test('only an unfinished record with a visible saved cursor is resumable', () => {
+    assert.equal(isResumableReadingRecord(reading(1)), true);
+    assert.equal(isResumableReadingRecord(undefined), false);
+    assert.equal(isResumableReadingRecord(finished), false);
+    assert.equal(isResumableReadingRecord(reading(1, '')), false);
+    assert.equal(isResumableReadingRecord({ status: 'reading', save: 's' }), false);
+    assert.equal(isResumableReadingRecord({
+      status: 'reading', save: 's', snapshot: { ended: true },
+    }), false);
   });
 });

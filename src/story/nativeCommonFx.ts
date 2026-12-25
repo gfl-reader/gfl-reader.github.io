@@ -19,6 +19,20 @@ type Key = readonly [number, number];
 /** [time, value, inSlope, outSlope] as decoded from the native AnimationClip. */
 export type AnimKey = readonly [number, number, number, number];
 
+/**
+ * Native `TweenPlay` scale tween recovered from item-showcase prefabs.
+ * `ease` is the serialized `DG.Tweening.Ease` value: 0 (Unset, DOTween's
+ * default OutQuad) or 3 (OutSine). Only enabled scale tweens are recorded.
+ */
+export interface FxTweenSpec {
+  readonly ease: number;
+  readonly from: number;
+  readonly to: number;
+  readonly durationSeconds: number;
+  readonly delaySeconds: number;
+  readonly loop: boolean;
+}
+
 export interface FxLayerSpec {
   readonly node: string;
   /** Extracted native PNG, or null for a native solid-white quad. */
@@ -41,6 +55,7 @@ export interface FxLayerSpec {
   readonly durationSeconds: number | null;
   readonly loop: boolean;
   readonly color: RGBA;
+  readonly tween?: FxTweenSpec;
 }
 
 export interface UiAnimationSample {
@@ -138,10 +153,36 @@ export interface FxParticleSpec {
   readonly motion: number;
 }
 
+/**
+ * Native MeshRenderer effect layer. Geometry is the recovered hierarchy
+ * scale (root x node localScale) mapped onto the 2048x1152 stage; the texture
+ * is stretched across that mesh quad (UV 0..1) rather than contained.
+ *
+ * CJX_avg_hb's Animator clip (CJ_hbdh, 0.4167 s loop) has no decoded scalar
+ * or transform curves in the installed prefab extraction, so only the
+ * channels present in recovered native data are applied here.
+ */
+export interface FxMeshSpec {
+  readonly node: string;
+  readonly file: string;
+  readonly width: number;
+  readonly height: number;
+  /** Mesh quad size in native 2048x1152 stage units. */
+  readonly boxW: number;
+  readonly boxH: number;
+  /** Material transfer opacity: 2 * _TintColor.a for Particles/Alpha Blended. */
+  readonly opacity: number;
+  /** 1 = additive canvas compositing, 0 = source-over. */
+  readonly blend: number;
+  readonly loop: boolean;
+  readonly durationSeconds: number;
+}
+
 export interface NativeFxDescriptor {
   readonly code: string;
   readonly layers: readonly FxLayerSpec[];
   readonly particles: readonly FxParticleSpec[];
+  readonly meshes: readonly FxMeshSpec[];
   /** Visible display window. Null = stays while code is active. */
   readonly windowSeconds: number | null;
   readonly canvasOrder: number;
@@ -182,7 +223,7 @@ interface RawUiLayer {
   sizeX: number; sizeY: number; boxW: number; boxH: number; clip?: string;
 }
 interface RawUiFile {
-  codes: Record<string, { windowSeconds: number; order: number; layers: RawUiLayer[] }>;
+  codes: Record<string, { windowSeconds: number | null; order: number; layers: RawUiLayer[] }>;
 }
 
 const manifest = ASSETS_JSON as unknown as {
@@ -251,7 +292,7 @@ function blendFor(file: string): number {
   // Recovered material shaders: Legacy/Mobile additive families use additive
   // compositing. CJ_zidan's Particles/Alpha Blended material is source-over.
   return ['qms_lz.png', 'juyuan_huo01.png', 'juyuan_huo02.png', 'ddl_an_g.png',
-    'cj_piaodai.png'].includes(file) ? 1 : 0;
+    'cj_piaodai.png', 'avg_hudie.png'].includes(file) ? 1 : 0;
 }
 
 function particleSpecs(code: string, rawList: readonly RawEmitter[]): FxParticleSpec[] {
@@ -326,6 +367,125 @@ function particleSpecs(code: string, rawList: readonly RawEmitter[]): FxParticle
   });
 }
 
+/**
+ * Native MeshRenderer prefabs whose material/texture/transform were recovered
+ * but which are neither UI ExImage layers nor ParticleSystems.
+ *
+ * CJX_avg_hb (2 occurrences: -48-2-4.txt, -48-2-15.txt): prefab root scale
+ * 105, CJ_hbdh scale 1, CJ_avg_hb localScale (9, 5) -> 945x525 stage-unit quad.
+ * Material CJ_avg_hb uses Particles/Alpha Blended with _TintColor (0.5, 0.5,
+ * 0.5, 0.5): legacy shader output is 2 * _TintColor * tex, i.e. white tint and
+ * full material opacity with the vertex alpha 1 and texture alpha carrying
+ * the vignette. Texture 246x251 is the recovered original CJ_avg_hb PNG.
+ */
+const NATIVE_MESH_FX: Readonly<Record<string, readonly FxMeshSpec[]>> = Object.freeze({
+  CJX_avg_hb: [{
+    node: 'CJ_avg_hb',
+    file: 'cj_avg_hb.png',
+    width: 246,
+    height: 251,
+    boxW: 105 * 9,
+    boxH: 105 * 5,
+    opacity: 1,
+    blend: 0,
+    loop: true,
+    durationSeconds: 0.4166666567325592,
+  }],
+});
+
+const SAGA_ITEM_MESH: readonly FxMeshSpec[] = Object.freeze([{
+  node: 'CJ_avg_hb',
+  file: 'cj_avg_hb.png',
+  width: 246,
+  height: 251,
+  // Saga_*_item: CJX_avg_hb root scale 105 × CJ_avg_hb localScale (8, 4.50194).
+  boxW: 105 * 8,
+  boxH: 105 * 4.5019402503967285,
+  opacity: 1,
+  blend: 0,
+  loop: true,
+  durationSeconds: 0.4166666567325592,
+}]);
+
+interface NativeItemFx {
+  readonly node: string;
+  readonly file: string;
+  readonly boxW: number;
+  readonly boxH: number;
+  readonly sx: number;
+  readonly sy: number;
+  readonly tween: FxTweenSpec;
+  readonly meshes: readonly FxMeshSpec[];
+}
+
+const SAGA_TWEEN: FxTweenSpec = Object.freeze({
+  ease: 0,
+  from: 0.30399999022483826,
+  to: 1,
+  durationSeconds: 0.5,
+  delaySeconds: 0,
+  loop: false,
+});
+
+function sagaItem(file: string, box: number): NativeItemFx {
+  return Object.freeze({
+    node: 'Img_icon',
+    file,
+    boxW: box,
+    boxH: box,
+    sx: 1,
+    sy: 1,
+    tween: SAGA_TWEEN,
+    meshes: SAGA_ITEM_MESH,
+  });
+}
+
+/**
+ * Native item-showcase prefabs (10 occurrences). Each ExImage icon uses its
+ * own prefab RectTransform box (Junko 1600, Saki 1800, Yuugiri 1024, others
+ * 2048; Medal 1248×1460 at scale .75) and only the enabled TweenPlay
+ * (scale .304→1 / 0→1 over 0.5 s) is recorded; the disabled -274→0 move
+ * tweens (EnbleSetValue=0) stay inert as in the native prefab.
+ */
+const NATIVE_ITEM_FX: Readonly<Record<string, NativeItemFx>> = Object.freeze({
+  Saga_Ai_item: sagaItem('saga_ai_item.png', 2048),
+  Saga_Junko_item: sagaItem('saga_junko_item.png', 1600),
+  Saga_Lily_item: sagaItem('saga_lily_item.png', 2048),
+  Saga_Saki_item: sagaItem('saga_saki_item.png', 1800),
+  Saga_Sakura_item: sagaItem('saga_sakura_item.png', 2048),
+  Saga_Tae_item: sagaItem('saga_tae_item.png', 2048),
+  Saga_Yugiri_item: sagaItem('saga_yuugiri_item.png', 1024),
+  Medal_item: Object.freeze({
+    node: 'Img_HZ',
+    file: 'avg_medal.png',
+    boxW: 1248,
+    boxH: 1460,
+    sx: 0.75,
+    sy: 0.75,
+    tween: Object.freeze({
+      ease: 3,
+      from: 0,
+      to: 1,
+      durationSeconds: 0.5,
+      delaySeconds: 0,
+      loop: false,
+    }),
+    meshes: Object.freeze([]),
+  }),
+});
+
+/**
+ * Serialized TweenPlay.easeType → DOTween progress. 1 is Linear; 3 is
+ * OutSine; 0 is the serialized Unset default which DOTween evaluates as
+ * OutQuad when no explicit ease is applied.
+ */
+export function easeTweenProgress(ease: number, progress: number): number {
+  const x = Math.min(1, Math.max(0, progress));
+  if (ease === 3) return Math.sin((x * Math.PI) / 2);
+  // Ease 1 (Linear) and the Unset default (OutQuad).
+  return ease === 1 ? x : x * (2 - x);
+}
+
 function buildNativeFx(): Record<string, NativeFxDescriptor> {
   const out: Record<string, NativeFxDescriptor> = {};
   Object.entries(uiFile.codes).forEach(([code, seed]) => {
@@ -359,7 +519,12 @@ function buildNativeFx(): Record<string, NativeFxDescriptor> {
     });
     if (layers.length > 0) {
       out[code] = {
-        code, layers, particles: [], windowSeconds: seed.windowSeconds, canvasOrder: seed.order,
+        code,
+        layers,
+        particles: [],
+        meshes: [],
+        windowSeconds: seed.windowSeconds,
+        canvasOrder: seed.order,
       };
     }
   });
@@ -370,7 +535,53 @@ function buildNativeFx(): Record<string, NativeFxDescriptor> {
       code,
       layers: [],
       particles,
+      meshes: [],
       windowSeconds: NATIVE_PARTICLE_ONESHOT_SECONDS[code] ?? null,
+      canvasOrder: 0,
+    };
+  });
+  Object.entries(NATIVE_MESH_FX).forEach(([code, meshes]) => {
+    const valid = meshes.filter((mesh) => dim(mesh.file));
+    if (valid.length === 0) return;
+    out[code] = {
+      code,
+      layers: [],
+      particles: [],
+      meshes: valid,
+      windowSeconds: null,
+      canvasOrder: 0,
+    };
+  });
+  Object.entries(NATIVE_ITEM_FX).forEach(([code, item]) => {
+    const size = dim(item.file);
+    if (!size) return;
+    out[code] = {
+      code,
+      layers: [{
+        node: item.node,
+        file: item.file,
+        solid: false,
+        rgb: [1, 1, 1],
+        width: size[0],
+        height: size[1],
+        boxW: item.boxW,
+        boxH: item.boxH,
+        z: 0,
+        x: 0,
+        y: 0,
+        sx: item.sx,
+        sy: item.sy,
+        sizeX: item.boxW,
+        sizeY: item.boxH,
+        clip: null,
+        durationSeconds: null,
+        loop: false,
+        color: [1, 1, 1, 1],
+        tween: item.tween,
+      }],
+      particles: [],
+      meshes: item.meshes,
+      windowSeconds: null,
       canvasOrder: 0,
     };
   });

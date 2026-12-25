@@ -42,6 +42,7 @@ import {
   type ScratchFrame,
   type ScratchMark,
 } from '../../story/cgEffects';
+import { getCachedImage } from '../../story/assetCache';
 
 const props = withDefaults(defineProps<{
   /** Play the native Scratch film-dust overlay. */
@@ -102,7 +103,7 @@ const motionEnabled = computed(() => props.enabled && !props.reduceMotion
 const scratchVisible = computed(() => motionEnabled.value && props.scratch);
 const sparkVisible = computed(() => motionEnabled.value && props.spark);
 /** The grunge matte is a static native frame, not an animation. */
-const frameVisible = computed(() => props.enabled && props.frame);
+const frameVisible = computed(() => props.frame);
 const panVisible = computed(() => motionEnabled.value && props.pan
   && !!props.backgroundUrl);
 
@@ -114,7 +115,6 @@ const SPARK_ALPHA_SCALE = 0.9;
 const MAX_DEVICE_PIXEL_RATIO = 2;
 
 const scratchPlateCache: HTMLCanvasElement[] = [];
-const nativeScratchImages: HTMLImageElement[] = [];
 let scratchTimer: number | undefined;
 let lastScratchFrame: ScratchFrame | null = null;
 let sparkSprite: HTMLCanvasElement | null = null;
@@ -126,7 +126,6 @@ let panFrameRequest = 0;
 let panStartTime = 0;
 let lastPanCenterX: number = CG_PAN_NATIVE.fromX;
 let grungeSprite: { seed: number; canvas: HTMLCanvasElement } | null = null;
-let nativeGrungeFrame: HTMLImageElement | null = null;
 let resizeObserver: ResizeObserver | undefined;
 let resizeListener: (() => void) | undefined;
 
@@ -210,7 +209,7 @@ function drawScratchFrame(frame: ScratchFrame): void {
   if (!canvas || !ctx || !fitted) {
     return;
   }
-  const nativePlate = nativeScratchImages[frame.plate];
+  const nativePlate = getCachedImage(`./cg-fx/scratch-plate-${frame.plate}.png`);
   const plate = nativePlate && nativePlate.complete && nativePlate.naturalWidth > 0
     ? nativePlate
     : scratchPlate(frame.plate);
@@ -445,9 +444,10 @@ function drawGrungeFrame(): void {
   if (!canvas || !ctx || !fitted) {
     return;
   }
-  const nativeReady = nativeGrungeFrame !== null && nativeGrungeFrame.complete
+  const nativeGrungeFrame = getCachedImage('./cg-fx/CGframe.png');
+  const nativeReady = nativeGrungeFrame !== undefined && nativeGrungeFrame.complete
     && nativeGrungeFrame.naturalWidth > 0;
-  const sprite = nativeReady ? nativeGrungeFrame as HTMLImageElement : buildGrungeSprite();
+  const sprite = nativeReady ? nativeGrungeFrame : buildGrungeSprite();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = 'source-over';
@@ -602,31 +602,9 @@ watch(
 );
 
 onMounted(() => {
-  // Original native Scratch film textures (Texture2D 1407/981/1349/1031/2261,
-  // 512x286 RGBA white with alpha). The vector plates stay only as a loading
-  // or error fallback.
-  [1407, 981, 1349, 1031, 2261].forEach((_textureId, index) => {
-    const plate = new Image();
-    plate.decoding = 'async';
-    plate.onload = () => {
-      if (lastScratchFrame && scratchVisible.value) {
-        drawScratchFrame(lastScratchFrame);
-      }
-    };
-    plate.src = `./cg-fx/scratch-plate-${index}.png`;
-    nativeScratchImages[index] = plate;
-  });
-  // Pixel-exact native CGframe texture (Unity Texture2D 1400, 512x288 RGBA:
-  // black RGB with alpha-only grunge matte). Falls back to the procedural
-  // approximation only while loading / if the asset is unavailable.
-  nativeGrungeFrame = new Image();
-  nativeGrungeFrame.decoding = 'async';
-  nativeGrungeFrame.onload = () => {
-    if (frameVisible.value) {
-      drawGrungeFrame();
-    }
-  };
-  nativeGrungeFrame.src = './cg-fx/CGframe.png';
+  // Native Scratch plates and the CGframe matte are preloaded by the node
+  // asset cache when this node uses scratch-start/frame-start. The procedural
+  // fallbacks remain only for unavailable or missing assets.
   if (typeof ResizeObserver !== 'undefined') {
     resizeObserver = new ResizeObserver(handleResize);
     if (root.value) {

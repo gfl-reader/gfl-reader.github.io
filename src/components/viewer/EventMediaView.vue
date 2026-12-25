@@ -19,6 +19,8 @@ interface MediaJump {
 const props = defineProps<{
   media: EventMediaLink;
   next?: MediaJump;
+  /** Chapter-start playback continues into the chapter; dedicated PV buttons do not. */
+  autoContinue?: boolean;
 }>();
 
 // eslint-disable-next-line no-spaced-func
@@ -45,7 +47,7 @@ function advanceAfterMedia(reason: StoryVideoFinishReason) {
   }
   // Mark the media as played so it is skipped on re-visit.
   markMediaPlayed(props.media.key);
-  if (props.next) {
+  if (props.autoContinue !== false && props.next) {
     emit('navigate', props.next.key);
   } else {
     emit('home');

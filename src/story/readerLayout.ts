@@ -19,6 +19,12 @@ export const READER_DIALOG_VMIN_SLOPE = 0.005625;
 export const READER_DIALOG_MIN_VMIN_PX = 4.6215;
 /** Native default text viewport height in design vmin units. */
 export const READER_DEFAULT_TEXT_VMIN = 17.914;
+/** Native raised speaker/name tab height in design vmin units. */
+export const READER_NARRATOR_VMIN = 3.657;
+/** Native gap between the speaker tab row and dialogue text, design vmin. */
+export const READER_TEXT_TOP_MARGIN_VMIN = 4.45;
+/** Header space above the text that scales with the UI size setting. */
+export const READER_HEADER_VMIN = READER_NARRATOR_VMIN + READER_TEXT_TOP_MARGIN_VMIN;
 export type ReaderDialogScaleMode = 'normalized' | 'native';
 
 /** CSS-pixel value equivalent to one design vmin, normalized by device size. */
@@ -39,13 +45,21 @@ export function readerDialogVmin(
   return Math.max(READER_DIALOG_MIN_VMIN_PX, longEdge * READER_DIALOG_VMIN_SLOPE);
 }
 
-/** Default dialogue text viewport height in CSS pixels. */
+/**
+ * Default dialogue text viewport height in CSS pixels. The outer dialogue box
+ * keeps its native height while the speaker tab and its top margin shrink with
+ * `uiScale`, so the text viewport reclaims that space and starts higher up.
+ */
 export function defaultReaderTextHeight(
   viewportWidth: number,
   viewportHeight: number,
   mode: ReaderDialogScaleMode = 'normalized',
+  uiScale: number = 1,
 ): number {
-  return READER_DEFAULT_TEXT_VMIN * readerDialogVmin(viewportWidth, viewportHeight, mode);
+  const scale = Number.isFinite(uiScale) ? Math.min(1.5, Math.max(0.5, uiScale)) : 1;
+  const header = READER_HEADER_VMIN * (1 - scale);
+  return (READER_DEFAULT_TEXT_VMIN + header)
+    * readerDialogVmin(viewportWidth, viewportHeight, mode);
 }
 
 /** CSS media-query condition for the normalized (phone/compact) layout. */

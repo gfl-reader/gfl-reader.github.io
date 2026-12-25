@@ -365,6 +365,11 @@ export class GamepadInput {
     this.latched.clear();
   }
 
+  /** True while one of the action's physical sources is held (not latched). */
+  isActionHeld(action: GamepadAction): boolean {
+    return ACTION_SOURCES[action].some((source) => this.rawHeld.has(source));
+  }
+
   /**
    * Advances the engine by one poll. `now` must be monotonic milliseconds
    * (performance.now()). `active=false` behaves like suspend(). Returns the

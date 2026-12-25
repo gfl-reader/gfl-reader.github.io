@@ -53,7 +53,7 @@ describe('native 震屏3 NewShake inventory and EN mapping', () => {
       nativeAppliedEffects: 1419,
       bareWithoutCloseOccurrences: 1419,
       mappedEffects: 1401,
-      mappedStories: 431,
+      mappedStories: 432,
       unmappedEffects: 18,
       rawStories: 441,
       effectStories: 441,
@@ -69,7 +69,7 @@ describe('native 震屏3 NewShake inventory and EN mapping', () => {
       'repaired-en-raw-exact': 5,
     });
     expect(NEW_SHAKE_CUES).toHaveLength(1401);
-    expect(new Set(NEW_SHAKE_CUES.map((cue) => cue.story))).toHaveLength(431);
+    expect(new Set(NEW_SHAKE_CUES.map((cue) => cue.story))).toHaveLength(432);
     expect(NEW_SHAKE_CUES.every((cue) => (
       cue.clip === 'Shake' && cue.speed === 1 && cue.delay === 0
       && cue.line === cue.firstCompiledLine
@@ -95,7 +95,7 @@ describe('native 震屏3 NewShake inventory and EN mapping', () => {
 
   it('injects every mapped EN cue on its real physical compiled line, idempotently', () => {
     const stories = [...new Set(NEW_SHAKE_CUES.map((cue) => cue.story))];
-    expect(stories).toHaveLength(431);
+    expect(stories).toHaveLength(432);
     stories.forEach((story) => {
       const original = readFileSync(resolve(process.cwd(), 'public/stories', story), 'utf8');
       const originalLines = original.split('\n');
@@ -127,10 +127,10 @@ describe('native 震屏3 NewShake inventory and EN mapping', () => {
 describe('CN relocated 震屏3 cues', () => {
   it('pins CN coverage and conservative skips', () => {
     expect(CN_NEW_SHAKE_COUNTS).toMatchObject({
-      enCueStories: 431,
+      enCueStories: 432,
       enCueLines: 1401,
       cueOccurrences: 1401,
-      cnCueStories: 426,
+      cnCueStories: 427,
       cnCueLines: 1388,
       mappedCueLines: 1388,
       mappedOccurrences: 1388,
@@ -142,7 +142,7 @@ describe('CN relocated 震屏3 cues', () => {
       'directive-payload-mismatch': 1,
     });
     expect((CN_NEW_SHAKE_COUNTS.divergentStories as unknown[]).length).toBe(5);
-    expect(Object.keys(CN_NEW_SHAKE_STORIES)).toHaveLength(431);
+    expect(Object.keys(CN_NEW_SHAKE_STORIES)).toHaveLength(432);
     expect(CN_NEW_SHAKE_DATA.stories['no-such-story.txt']).toBeUndefined();
   });
 
@@ -199,7 +199,9 @@ describe('new shake directive and runtime wiring', () => {
 
   it('wires EN/CN injection and reuses the native Shake fx clip path', () => {
     const simulator = readFileSync(resolve(process.cwd(), 'src/components/simulator/StorySimulator.vue'), 'utf8');
-    expect(simulator).toContain("import { injectNewShakeTags, injectNewShakeTagsCn } from '../../story/newShake';");
+    // NewShake loads lazily with the other annotation modules when a story opens.
+    expect(simulator).toContain("import('../../story/newShake')");
+    expect(simulator).toContain('{ injectNewShakeTags, injectNewShakeTagsCn }');
     expect(simulator).toContain('injectNewShakeTags(injectGlobalAvgEffectTags(cgAnnotated, key), key)');
     expect(simulator).toContain('injectNewShakeTagsCn(source, key)');
     const teller = readFileSync(resolve(process.cwd(), 'src/components/viewer/StoryTeller.vue'), 'utf8');

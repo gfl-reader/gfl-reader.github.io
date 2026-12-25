@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { injectCgEffectTags } from '../src/story/cgEffects';
 import { GLOBAL_COMMON_EFFECT_CUES } from '../src/story/globalCommonEffectCues';
 import { STORY_VIDEO_CUES_BY_STORY, STORY_VIDEO_DEFINITIONS } from '../src/story/pvCues';
+import { NATIVE_FX } from '../src/story/nativeCommonFx';
 
 interface CatalogCode {
   media: string;
@@ -88,6 +89,47 @@ describe('common-effect catalog runtime coverage', () => {
     expect(119 - proxiedImageOccurrences).toBe(68);
   });
 
+  it('routes every catalog code to a runtime renderer or an explicit handler', () => {
+    const entries = Object.entries(catalog.codes);
+    const nativeCodes = Object.keys(NATIVE_FX);
+    const staticImageCodes = ['202412_Jet_a'];
+    const handled = new Set([
+      ...nativeCodes,
+      ...proceduralCodes,
+      ...proxyCodes,
+      ...staticImageCodes,
+      ...entries.filter(([name, value]) => (
+        value.media === 'video' || value.media === 'destroy-only' || /^NPC_TV_\d+$/.test(name)
+      )).map(([name]) => name),
+    ]);
+    const missing = entries.map(([name]) => name).filter((name) => !handled.has(name));
+    expect(missing).toEqual([]);
+    expect(entries).toHaveLength(89);
+    // Every native-image code without a static ExImage renderer now has a
+    // native descriptor: previously AVG_zhayan was the only emitter and the
+    // recovered Hudie sparkle + CJX_avg_hb mesh had no renderer at all.
+    expect(nativeCodes).toEqual(expect.arrayContaining([
+      'AVG_zhayan', '202406_Hudie', 'CJX_avg_hb',
+    ]));
+    const occurrenceOf = (names: string[]) => entries
+      .filter(([name]) => names.includes(name))
+      .reduce((sum, [, value]) => sum + value.occurrences, 0);
+    const mediaVideo = entries.filter(([name]) => catalog.codes[name].media === 'video').map(([name]) => name);
+    const mediaDestroy = entries
+      .filter(([name]) => catalog.codes[name].media === 'destroy-only')
+      .map(([name]) => name);
+    const news = entries.map(([name]) => name).filter((name) => /^NPC_TV_\d+$/.test(name));
+    // Native overlay, procedural fallbacks/proxies, static images, video and
+    // destroy-only helpers partition all 343 mapped occurrences.
+    expect(occurrenceOf(nativeCodes)).toBe(215);
+    expect(occurrenceOf(mediaVideo)).toBe(34);
+    expect(occurrenceOf(mediaDestroy)).toBe(11);
+    expect(occurrenceOf(news)).toBe(41);
+    expect(occurrenceOf(staticImageCodes)).toBe(1);
+    expect(occurrenceOf(['CJ_rain', 'CJ_snow', 'CJ_suduxian', 'Snowstorm_02', 'Snowstorm_03'])).toBe(56);
+    expect(occurrenceOf(['RedScreen', 'AVG_niuqubw', 'AVG_hui', 'CJX_yanhua_bf'])).toBe(26);
+  });
+
   it('injects every mapped non-PV cue into its actual mirrored story line', () => {
     const pending = GLOBAL_COMMON_EFFECT_CUES.filter((cue) => !cue.pvHandled);
     const injectedByStory = new Map<string, string[]>();
@@ -118,13 +160,14 @@ describe('common-effect catalog runtime coverage', () => {
         );
       });
     });
-    expect(total).toBe(34);
+    // 34 common_effect prefab cues + 10 installed Credits2 ending-film cues.
+    expect(total).toBe(44);
   });
 
-  it('ships every narrative/transition/overlay AVG movie as a local browser asset', () => {
+  it('ships every narrative/transition/overlay AVG and Credits2 movie as a local browser asset', () => {
     const shipped = Object.entries(STORY_VIDEO_DEFINITIONS)
       .filter(([, definition]) => definition.kind !== 'test');
-    expect(shipped).toHaveLength(18);
+    expect(shipped).toHaveLength(25);
     shipped.forEach(([name, definition]) => {
       const url = new URL(`../public/pv/${definition.videoCode}.mp4`, import.meta.url);
       expect(existsSync(url), name).toBe(true);
@@ -173,5 +216,34 @@ describe('common-effect catalog runtime coverage', () => {
       );
     });
     expect(count).toBeGreaterThan(500);
+  });
+
+  it('injects supplementary same-line BGM fallbacks lost by the single :audio slot', () => {
+    const excluded = new Set(['startavg/start0.txt', '0-4-1.txt', '8-1-2e.txt']);
+    let count = 0;
+    const injected = new Map<string, string[]>();
+    getDroppedGlobalSfxCuesForTest().forEach((cue) => {
+      if (excluded.has(cue.story) || cue.kind !== 'bgm' || cue.compiledLine === null
+        || cue.value.startsWith('<') || cue.value === '') {
+        return;
+      }
+      let lines = injected.get(cue.story);
+      if (!lines) {
+        const source = readFileSync(new URL(`../public/stories/${cue.story}`, import.meta.url), 'utf8');
+        lines = injectCgEffectTags(source, cue.story).split('\n');
+        injected.set(cue.story, lines);
+      }
+      count += 1;
+      expect(lines[cue.compiledLine - 1]).toContain(
+        `sfx_drop:bgm:${encodeURIComponent(cue.value)}`,
+      );
+    });
+    expect(count).toBe(8);
+    expect(injected.size).toBe(8);
+    const teller = readFileSync(new URL('../src/components/viewer/StoryTeller.vue', import.meta.url), 'utf8');
+    expect(teller).toContain("if (payload.startsWith('bgm:')) {");
+    expect(teller).toContain('pendingDroppedBgmPaths.push(');
+    expect(teller).toContain('paths.forEach((path) => updateAudio(path));');
+    expect(teller).toContain("value.startsWith('/audio/bgm/') ? value :");
   });
 });

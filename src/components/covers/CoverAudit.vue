@@ -13,7 +13,9 @@ import {
   savedCoverChoices, savedCoverCrops,
   type CoverCrop, type ModDoll,
 } from '../../story/covers';
-import { chapterCardKicker, chapterCardTitle, chapterDisplayName } from '../../story/display';
+import {
+  chapterCardKicker, chapterCardTitle, chapterDisplayName, isNightStageChapter,
+} from '../../story/display';
 import CHAPTER_TYPE_LABELS from '../simulator/chapterLabels';
 
 interface Candidate {
@@ -339,8 +341,11 @@ function download() {
         </header>
 
         <div class="audit-preview-wrap">
-          <div class="audit-preview" @pointerdown="startDollDrag($event, row.chapter)">
+          <div class="audit-preview"
+            :class="{ 'night-stage': isNightStageChapter(row.chapter) }"
+            @pointerdown="startDollDrag($event, row.chapter)">
             <img v-if="effectiveCover(row.chapter)"
+              class="audit-preview-cover"
               :src="displayUrl(effectiveCover(row.chapter))"
               :style="previewStyle(row.chapter)" />
             <div class="audit-preview-shade"></div>
@@ -556,6 +561,14 @@ function download() {
   overflow: hidden;
   border: 1px solid #ffffff1a;
   background: #121216;
+}
+/* Match the cover card's night-stage treatment (StoryScene night recipe). */
+.audit-preview.night-stage {
+  background-color: #00f8;
+  isolation: isolate;
+}
+.audit-preview.night-stage .audit-preview-cover {
+  mix-blend-mode: multiply;
 }
 .audit-preview img {
   width: 100%;

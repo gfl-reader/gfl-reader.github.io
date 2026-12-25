@@ -112,6 +112,7 @@ function familyOfToken(token: string): string {
   if (value.startsWith('video:')) return `video:${value.split(':')[2]}`;
   if (value.startsWith('common_fx:')) return 'common_fx';
   if (value.startsWith('sfx_drop:')) return 'sfx_drop';
+  if (value.startsWith('tips:')) return 'tips';
   if (value.startsWith('se:')) return 'se-secondary';
   if (value.startsWith('clip:')) return `clip:${value.split(':')[1]}`;
   if (value.startsWith('frame-start,') || value.startsWith('frame-stop,')) return value.split(',')[0];

@@ -128,7 +128,8 @@ describe('global raw SFX/BGM coverage inventory', () => {
     const total = Object.values(GLOBAL_SFX_CUES_BY_STORY)
       .reduce((sum, cues) => sum + cues.length, 0);
     expect(total).toBe(30525);
-    expect(Object.keys(GLOBAL_SFX_CUES_BY_STORY)).toHaveLength(2255);
+    // Mirror Stage's post-roll SFX lines live in the restored post-credits script.
+    expect(Object.keys(GLOBAL_SFX_CUES_BY_STORY)).toHaveLength(2256);
     Object.values(GLOBAL_SFX_CUES_BY_STORY).forEach((cues) => {
       cues.forEach((cue) => {
         expect(['SE1', 'SE2', 'SE3', 'SE', 'BGM']).toContain(cue.tag);

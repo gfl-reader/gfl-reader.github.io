@@ -81,8 +81,8 @@ exists on disk; no script file is referenced twice.
 - **Combat Report #1–#6 (`-68-point-1..6`)**: these are not gameplay reports.
   They are Arthur Hume/Erma/Stevens character scenes, ending in an ominous
   tampered simulation log. Keep all six and their `Combat Report #N` labels.
-- **`-44-t2-2-ex`**: contains 416's decision to leave Squad 404 and return to
-  Griffin, not just an EX hint.
+- **`-44-t2-2-ex`**: removed from EP. 13.5 Mirror Stage in the later curation
+  pass (the user confirmed this "No Goodbyes" node does not belong there).
 - **`-51-4-2-tip`**, **`-51-4-5-tip1`**, **`-51-4-3-ss`**: White Nyto/Gray/
   Bramedb and AK-15/AN-94/Morridow scenes.
 - **`-41-specoalbattletips`**: J, Angelia and Morridow story scene despite the
@@ -243,20 +243,29 @@ Evidence used:
 
 Resulting structure:
 
-- Main `EP. 15.9 Quantum Fluctuation` is **20 nodes**, in this order:
-  `-77-a-2` through `-77-a-32`;
+- Main `EP. 15.9 Quantum Fluctuation` is **20 nodes**, in numeric interpreter/video order
+  `-77-a-2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32`;
   **Seeing a Dream Through to the End** (`-77-a-34,36,38,40,42` in interpreter
   order); `Journey's End` (`-44`); `Perfect World` (`-46`); then **Re;**, whose
   files are `-77-a-48` followed by the four short Stage 8 quotes
   `-78-8-0..3`. Its map is one interpreter lane with 19 edges. The official
   Elmo English titles replace the earlier CN-literal/LLM labels (`The Lights
   in the Sky Are All Stars`, `The End of the Dream`, `A Perfect World`, etc.).
-  Quotes are normalized without the outer quotation marks, matching the
-  reader's existing title convention.
+  The official outer quotation marks are retained (e.g. `"New World"`,
+  `"Re;"`), matching Elmo's English chapter titles and the official video's
+  quoted labels.
 - The short-scene collapse merges the four one-line Stage quotes into `Re;`
   because each is below the 10-paragraph threshold. They remain readable in
   sequence in the `Re;` multi-file node; official labels `Stage 8-0..3` stay
   in the title table as fallbacks should they ever become separate nodes.
+  These four `-78-8-0..3` files are one-line white-screen map-8 auxiliary
+  quotes (the live campaign database groups them as episode `??? 8`), not
+  bad-ending branches. The three `[BAD ENDING 01..03]` lines are embedded
+  inline inside `-77-a-6`, `-77-a-12`, and `-77-a-18` (each followed by
+  Dandelion's what-if narration), and `[Girls' Frontline - TRUE ENDING]` is
+  inline in `-77-a-46`; there are no separate bad-ending files to branch to.
+  An earlier tree revision wrongly moved `-77-a-6/-10/-12/-18` after `Re;`;
+  the curated tree now restores them to the numeric positions above.
 - Removed the invented `Countless Paths` title. `-77-1-1` now starts the new
   event chapter **Silent Sandtable**, with the official Elmo title
   `Silent Sandtable`. `-77-a-50` is absorbed into that same multi-file node
@@ -325,9 +334,8 @@ Descriptive titles intentionally kept because Elmo and the CN catalog give
 only raw file/stage IDs, not natural-language chapter titles:
 
 - **EP. 13.5**: eight news broadcasts (`Aktuelle Kamera: ...`,
-  `Breaking News: ...`, `Shadowless's Farewell Broadcast`); `-44-t2-2-ex` →
-  `No Goodbyes` (416's EX epilogue). Elmo lists raw `44-N-*` and
-  `44-T2-2-EX`.
+  `Breaking News: ...`, `Shadowless's Farewell Broadcast`). Elmo lists raw
+  `44-N-*` and `44-T2-2-EX`; the latter is not a Mirror Stage node.
 - **EP. 13.75**: GD/D interludes `No. 10876`, `Who Am I?`, `Named Morridow`,
   `The Sister's Trap`, `The Only Morridow`, `The Black Tile Legend`,
   `Bailey's Discovery`, `Beneath the Tiles`, `The Order Manifest`. Elmo lists
@@ -416,8 +424,8 @@ run is hash-idempotent.
   and remain.
 - **Explicit placements replace catalog-neighbour guesses** for narrative
   extras the interpreter omits:
-  - Mirror Stage `No Goodbyes` (`-44-t2-2-ex.txt`, 416's EX epilogue) is its
-    own fourth lane, not interpolated inside the B lane or the news lane.
+  - Mirror Stage `No Goodbyes` (`-44-t2-2-ex.txt`) was removed from the
+    chapter/map in the later curation pass; it is not a Mirror Stage node.
   - Longitudinal Strain `The Antique Wristwatch` (`-54-c-15point2.txt`) is on
     the C route immediately after `-54-c-14 Zigeunerweisen` (whose node
     already carries `-54-c-15point1`) and before `-54-c-16 Air on the G
@@ -624,3 +632,509 @@ extras listing does not override that direct interpreter evidence.
 - Upstream catalog bug: EP1–8 grouped consecutive episodes whenever titles shared a prefix. Examples: EP1 "Transport the Injured" contained five separately titled stages (2-1..6-2), "Advanced Training I" contained Emergency 1-1..1-4, and "Petite Courrier I" contained Midnight 1-1..1-4. EP8 "Acceleration" bundled Normal 8-3..8-5. Arctic Warfare bundled Wolves Gather I+II and Lighting Curfew II+III.
 - Generator repair (EARLY_MAIN_STAGE_TITLES in test/build-storyline-maps.ts): EP1–8 now each expose 14 interpreter stages with Elmo titles: six Normal, four Emergency, four Midnight (Midnight descriptions remain "Night Battle"). Each stage keeps all of its own script parts (normally 2; EP8 Eagle and Jackdaw II has 3 including its Point7123 interlude). EP1's three always-404 April Fools scripts moved out of Drill into their own Always-404 bonus story/lane, leaving Drill as Normal 1-1 only. Arctic Warfare now has 13 stages in Elmo TOC order (including reordering Wolves Gather I's Stage 1-4 points before the Stage 1-2 continuation).
 - Map result: EP1 has three mode lanes plus the bonus lane; EP2–8 each have three independent mode lanes (no invented links between Normal/Emergency/Midnight). Arctic Warfare is one connected 13-node path. The generator is idempotent across catalogs and maps.
+
+## Night stage chapters (EP. 1–10)
+
+- `test/build-storyline-maps.ts` now splits the Midnight/Night Battle scripts (`N-N-Nn.txt`) out of each EP. 1–10 parent chapter into its own main-story chapter named `EP. N Night Stage`, inserted immediately after the parent: 1 Petite Courier, 2 Professional Help, 3 Anonymous Rescue, 4 One-Week Teammates, 5 Peculiar Vendor, 6 People in the Flask, 7 One-Sided Memory, 8 Eagle and the Jackdaw, 9 The Way Back is Paved with Light, 10 The Battlefield without Her. Each night chapter keeps its four stages as a linear four-node chain; the parent chapter keeps its Normal and Emergency stages. The split is idempotent (chapters already named `Night Stage` are never split or duplicated again).
+- Reading order keeps One-Week Teammates / Night 4 between Chapter 6 and Chapter 7 as a blue night-stage branch (`nightStage: true`) that is mandatory for progression and the reading percentage; Deep Dive Audio Files remains an optional blue side entry. Night 1 Petite Courier, Night 3 Anonymous Rescue, Night 5 Peculiar Vendor, Night 8 Eagle and the Jackdaw and Night 10 The Battlefield without Her live in the post-GFL2 bonus tier because their casts include GFL2 playable returnees and they are not already in the arcs. Night 2, 6, 7 and 9 stay in the Main story library. None of the night chapters are in the Sangvis Ferri manga bundle, and Singularity is explicitly opted out too.
+- Optional behavior is driven by `readingEntryIsOptional()` (`optional` or `bonus`), not `nightStage`: "next unread chapter", "next chapter", `findNextUnread` and `nextInOrder` skip optional/bonus entries, and `mandatoryReadingKeys()` excludes them from the header reading percentage. Night 4 is included in automatic next-chapter suggestions and the percentage. The end-card optional night-stage fallback only applies to unlisted night chapters; ending any EP. 1–10 parent still offers its unlisted night stage as an optional blue choice.
+- Default covers for the ten night chapters are explicit `cover-choices.json` entries set to each chapter's most frequently used non-generic background (counted from `:background[...]` lines across the chapter's scripts); `pnpm build-covers` now counts all backgrounds and picks the most frequent, and `pnpm build-cover-candidates` regenerates the full selectable background list for the cover audit.
+
+## Deep Dive Audio Files chapter (`EP. 8.5 Audio Files`)
+
+- Deep Dive's in-game "【Audio file #NNN】" segments are gameplay audio
+  transcripts embedded inside the Deep Dive story scripts. Each recovered
+  segment was extracted to its own script, `public/stories/-85-audio-NNN.txt`
+  (18 clips: `#001`–`#014`, `#016`–`#019`). `#015` has no recovered transcript
+  in EN, CN, the raw AVTXT dump, or the interpreter database; it is omitted
+  rather than stubbed.
+- `EP. 8.5 Audio Files` sits immediately after `EP. 8.5 Deep Dive` in the Main
+  story catalog and in the reading order. Each clip is one standalone story
+  node (`Audio File #NNN`), and `test/build-storyline-maps.ts`'s
+  `normalizeAudioFilesChapter()` self-heals the one-story-per-clip layout on
+  every rebuild. The generator exempts this chapter from the under-10-paragraph
+  short-scene collapse, so the map chain is `#016 → #017 → #018 → #019` with no
+  jump or folded nodes; no other chapter's collapse rule changed.
+- The reading-order entry is at the same optional tier as the night stages:
+  `nightStage: true`, `mangaBundle: false`, blue branch card/connector, skipped
+  by the normal next-chapter / next-unread chains, and offered by the end card
+  as "Optional audio files" after finishing Deep Dive. It is not labelled
+  "NIGHT": its kicker is `Chapter 8.5` and its card banner is
+  `CH.8.5 Audio Files`.
+- Default cover: `cover-choices.json` and `cover-crops.json` pin the chapter to
+  `/images/background/metro.png`, the most frequently used non-generic
+  background in the Deep Dive (`-10-*`–`-13-*`) scripts (13 `:background[]`
+  uses).
+- `pnpm build-line-counts` includes the 18 new scripts so their prose weights
+  feed the reading progress bar/percentage (`story-line-counts.json` EN).
+
+## Curated reading order: five arcs and the pre-GFL2 bonus tier
+
+- `src/story/readingOrder.ts` now groups the main story into five arcs:
+  Sangvis Ferri (Prologue → 0–5 → 5.5 → 6 → Night 4 → 7 → 7.5 → 7.75 →
+  8 → 9 → 8.5 → 10 → 10.5 → ST AR-15 → M4A1), KCCO (10.75 → UMP45 →
+  M4 SOPMOD II → 11 → UMP9 → HK416 → 11.5 → 11.75 → 12 → 12.5 → M950A →
+  M500), Berlin (13 → RO635 → 13.25 → G11 → 13.5 → 13.75 → AN-94 → AK-15 →
+  13.8), Avernus (13.9 → 13.95 → Maze Guess → 14) and Frankfurt
+  (Lost in Thoughts → 15.1 → 15.2 → 15.3 → AK-12 → 15.4 → 15.5 → 15.6 →
+  15.7 → 15.8 → 15.9). Deep Dive Audio Files remains an optional blue side
+  entry immediately after Deep Dive. Every MOD story remains its own standalone
+  card; no subtitle or "Mods: ..." annotation line is rendered.
+- `Pre-GFL2 Bonus Content` is rendered after the "story continues in
+  Girls' Frontline 2" footer on the reading-order home. It contains only
+  GFL2 playable returnee material **not already listed** in the arcs above,
+  ordered by the featured character's first GFL2 appearance (CN release),
+  then by original GFL1 release order for characters debuting together:
+  launch 2023-12 → Night 3 Anonymous Rescue (Groza/Nagant/Mosin-Nagant,
+  GFL1 2016-09-22), Mosin-Nagant MOD and Nagant Revolver MOD (batch 2,
+  Apr 2018), Stechkin MOD (batch 7, Dec 2019), SPAS-12 MOD (after batch 18);
+  2024-01 Centaureissi/G36 → G36 MOD (batch 4, Nov 2018);
+  2024-04 Makiatto/WA2000 → Night 1 Petite Courier (2016-09-22) then
+  Night 10 The Battlefield without Her (2019-11-07);
+  2024-07 Dushevnaya/KSVK → KSVK MOD (batch 8, Apr 2020);
+  2024-08 Papasha/PPSh-41 → PPSh-41 MOD (batch 14, Jan 2022);
+  Suomi (GFL2 2024-06) MOD is the dependency exception: its story uses
+  Papasha's MOD material, so Suomi MOD (batch 15) is placed after PPSh-41 MOD;
+  2024-12 Peri/MP5 → MP5 MOD (batch 6, Aug 2019);
+  2025-01 Qiuhua/Type 97 Shotgun → Night 5 Peculiar Vendor (2017-02-23)
+  then Type 97 Shotgun MOD (batch 9, Aug 2020; its referenced Type 64 MOD is
+  not part of the GFL2 bonus list);
+  2025-09 Helen/DP-12 → DP-12 MOD (batch 17, 2023; the Stechkin MOD material
+  it references is already listed earlier);
+  2026-05 Welrod → Night 8 Eagle and the Jackdaw (2018-05-24) then
+  Welrod MkII MOD (batch 11, Feb 2021). MOD stories and night stages already
+  in the arcs (ST AR-15, M4A1, UMP45, M4 SOPMOD II, UMP9, HK416, M950A, M500,
+  RO635, G11, AN-94, AK-15, AK-12, One-Week Teammates) are not duplicated.
+  Non-playable side-event/profile/chat mentions from IOP's GFL2 "Teased
+  Dolls" (AS Val, IDW, Lee-Enfield, SV-98, Tokarev, Type 56-1) and Night 9
+  are intentionally excluded.
+- Bonus entries carry `bonus: true`, and bonus night stages also carry
+  `nightStage: true` for the blue night-stage card. `readingEntryIsOptional()`
+  now checks the explicit `optional`/`bonus` flags, not `nightStage`, so
+  Night 4 One-Week Teammates stays blue but is mandatory in the main story:
+  automatic next-chapter / next-unread suggestions include it and
+  `mandatoryReadingKeys()` counts it. Audio Files stays optional; bonus
+  entries stay optional and are excluded from the header reading percentage.
+- Night-stage cards render `CH.` + the large chapter number like normal
+  chapters, followed by a small `NIGHT` label pulled slightly toward the
+  number (negative left margin offset by a matching right margin, preserving
+  the title position), then the stage title.
+- Night-card click fix: the footer controls moved outside `.card-cover` into
+  `.card-inner` as a sibling above `.card-hit`, so the original
+  `.card-cover.night-stage { isolation: isolate; background-color: #00f8; }`
+  + image `mix-blend-mode: multiply` recipe stays scoped to the cover itself
+  (restoring the original, lighter filter strength) without trapping the
+  buttons under the click overlay. The card's top colour strip is positioned
+  at `z-index: 1`: above the `z-index: auto` cover image, so zoomed cover
+  crops (such as CH.8 night's `sfbase.png` at scale ~1.25) cannot spill
+  upward over the blue line, while the MOD portrait layer (`.card-doll`,
+  `z-index: 1`, painted later in `.card-inner`) still crosses over the top
+  strip and restores the Neural Upgrade card effect.
+
+## In-chapter credits rolls (Singularity, Mirror Stage)
+
+- The game's credits are not AVG video files. A raw `<名单>` opcode starts
+  `AVGCreditsController`, which resolves the current mission ID to the styled
+  scrolling text in `Language_AVG_US`. The interpreter database records
+  mission ID `10087` for Singularity's `Endgame` part
+  (`-18-6-2first.txt` raw line with `<BGM>GF_Song</BGM><名单>`) and `10741`
+  for Mirror Stage's `Chaos' Abyss III` (`-44-b4-4-2.txt` raw `<名单>` after
+  `【Mirror Stage - END】` and before the Griffin Base epilogue). The transpiler
+  dropped both opcodes.
+- `src/data/story-credits.json` stores the two recovered credits text blocks
+  (`10087` Singularity, `10741` Mirror Stage) and their cue lines: physical
+  line 58 of `-18-6-2first.txt` (EN and CN share the layout) and physical line
+  372 of `-44-b4-4-2.txt` (the empty staging line where `<名单>` sat). The
+  texts are rendered by `StoryCreditsLayer.vue` inside the shared
+  `StoryVideoLayer`/`StoryVideoRuntime` PV overlay, so credits use the same
+  overlay and the same Skip button as native movies and event PV/EDs. The roll
+  blocks the next line like a native wait=1 movie until finished or skipped,
+  and reduced-motion settings show the same text as a static scrollable view.
+- Credits typography matches the native `AVGCreditsController`: black stage,
+  centered serif text (`Times New Roman, Times, Georgia, serif`), base 45-unit
+  scale, preserved leading spaces for column alignment, `//n` blank lines,
+  `<color>`, `<size>` and `<b>` spans. Both recovered rolls contain only this
+  rich text (no images/videos); any unknown tag would not hide the text.
+  Tag state persists across `//n` line breaks, so a `<color=#ACACACFF>` block
+  opened before the first lyric line keeps every lyric line gray (and the
+  per-line `<size=36>` stays at lyric size) until its closing tag.
+- The credit song is the BGM already playing when `<名单>` fires and is never
+  interrupted by the overlay: Singularity's `GF_Song.m4a` starts on physical
+  line 56 before the line-58 roll; Mirror Stage's `GF_21winter_song.m4a`
+  started earlier and continues through the line-372 roll; the post-credits
+  `BGM_Empty.m4a` now starts at line 8 of the separate
+  `-44-b4-4-2-postcredits.txt` epilogue (old line 376 of the merged script).
+  The song paths are stored as
+  `bgm` on each credits sequence, and `StoryTeller` calls
+  `ensureCreditsMusic()` when a roll starts: normal reading leaves the
+  already-playing script BGM untouched, while opening the Credits timeline
+  node directly (which has no preceding audio line) starts that same song.
+  Credits are gated on actual playback: `playCredits` awaits
+  `ensureCreditsMusic` (which awaits the `HTMLAudioElement.play()` promise, or
+  retries if playback is briefly blocked), and `nextLine` awaits the pending
+  credits start before checking the overlay gate. The credits screen therefore
+  appears only after the song has begun playing.
+- Credits are dismissed only by the shared Skip button, or by Space/click
+  once the roll has reached its natural end. While the roll is still
+  scrolling, clicking the credits stage, clicking elsewhere, Space/Enter and
+  auto-advance do not dismiss it. The roll is stretched across the whole
+  credit song (`bgmDurationSeconds`, measured from the m4a metadata: e.g.
+  Singularity 288s, Mirror Stage 242.858s; when the song started earlier the
+  roll uses the remaining song time `duration - currentTime` so it finishes
+  with the music) and scrolls from below the screen until the entire block
+  has passed above the top; it does not pause on or centre any line. At the
+  natural end it holds on the empty black stage
+  (never auto-closes), letting the song finish. Space or clicking the held
+  screen then fades through the reader's `node-transition-veil` to solid
+  black, finishes the credits overlay and swaps back to the story: it reveals
+  any remaining lines in the same node, or advances to the next reading-order
+  node, the dedicated `Post-credits` epilogue after the credits-bearing story.
+  The shared Skip button uses the same fade-out dismissal at any time.
+- When a roll is skipped or finishes, the credits-bearing chunk is consumed
+  instead of being redrawn. For Singularity that chunk was the repeated
+  ending line at the end of Endgame, so the node now finishes and rolls
+  straight into the next node (`Post-credits`). Mirror Stage's Chaos' Abyss III
+  and Dual Randomness's Bridge of Eternity likewise end at the roll cue and
+  advance to their restored `Post-credits` nodes. Clicking a Credits node on the
+  chapter timeline likewise records the next story node after it and
+  navigates there when the roll ends or is skipped (like an ED route).
+- `src/story/storyCredits.ts` injects `credits:<missionId>` into the
+  `:cg_effect[...]` prefix at those lines for both EN and CN scripts;
+  `StorySimulator.vue` adds a clickable `Credits` node to the chapter timeline
+  immediately after the story part containing the cue. No event-media entry is
+  registered, so credits do not appear as a homescreen PV/ED button. The
+  timeline node uses the same media-node style and colour as ED nodes
+  (`.timeline-node.media`, coral `dot #ff8a65`, `label #ffab91`). PV nodes
+  have their own non-gold blue colour (`dot #64b5f6`, `label #90caf9`).
+  Stage selection (`StoryNode.vue`) shows media nodes with proper icons:
+  credits use the article/text-lines glyph, PV a play circle, and ED a music
+  note (replacing the old unused crescent `map-circ` glyph for media nodes).
+  Stage-selection credits nodes also use the ED coral border/label colour
+  (`#ff8a65aa` / `#ffab91`).
+- The Singularity credits entry that had been added to `event-media.json` was
+  removed; event PV/ED play-once tracking remains in `progress.ts` and
+  `EventMediaView.vue`.
+- Singularity's `Endgame` node holds the credits at the end of
+  `-18-6-2first.txt`. The train episode that follows it
+  (`battleavg/-18-day3-6b.txt`/`-18-day3-6c.txt`) is titled `Second Moon` in
+  the official playlist; `test/build-storyline-maps.ts` names it
+  `Post-credits` by request and re-asserts that after both playlist
+  overrides, idempotently. It also keeps that story directly after `Endgame`
+  in the catalog and graph, so the reader goes Endgame -> credits roll ->
+  `Post-credits` -> `Goodbye, Dragon Palace` -> `Hornet's Nest`; it is not
+  placed between `Messenger` and the second `Splinter Point`.
+- **Restored Post-credits nodes (Singularity, Mirror Stage, Dual Randomness).**
+  Singularity's train episode was already separate files, but the playlist
+  tree pass had moved its node between Messenger and Splinter Point, so after
+  Endgame's credits the reader skipped it. The tree edges are corrected to
+  `Messenger -> Splinter Point` and `Endgame -> Post-credits (train battle)
+  -> Goodbye, Dragon Palace -> Hornet's Nest`, catalog order matches, the
+  stage chart places the credits node between Endgame and Post-credits, and
+  the timeline/credits next-key advances to the train node.
+  Mirror Stage's and Dual Randomness's
+  epilogues had been merged back into the end of the credits-bearing scripts.
+  They are split back out as real mirrored scripts with their original header
+  and cue data (EN and CN share the layout): `-44-b4-4-2.txt` now stops at its
+  line-372 credits cue and `-44-b4-4-2-postcredits.txt` holds the 130-line
+  Griffin Base / training-room epilogue; `-41-6-2.txt` stops at its line-540
+  cue and `-41-6-2-postcredits.txt` holds the 56-line K / AN94 epilogue. The
+  generator adds the `Post-credits` catalog entry immediately after each
+  credits-bearing story (`CREDITS_POST_STORY_FILES`), the Mirror Stage playlist
+  tree and reading order run Chaos' Abyss III -> Post-credits -> AM 10:00, and
+  the Dual Randomness chart runs Ending POVs -> shared Credits -> Post-credits
+  -> Event ED (timeline, route, completion and next-unread follow the same
+  order). Post-roll cues (masks, frame, shake and portrait shake, SFX, box-gone
+  lines and the Mirror Stage BGM reset) moved with the lines to the new
+  `-postcredits.txt` keys; the credits cues themselves stay on the parent
+  scripts. `src/data/story-line-counts.json` was regenerated for both.
+
+## Playlist node names and reading trees
+
+The 66 `*-nodes.txt` playlist descriptions were reconciled against the local
+catalog, the cutscene interpreter's episode/part table, Elmo Library's
+official chapter index, and IOP Wiki's Story stage table. The curated result
+lives in `test/storyline-playlist-curation.ts` and is applied by
+`test/build-storyline-maps.ts`; all 64 chapter ids with a local playlist
+description are protected from the under-10-paragraph short-scene collapse.
+
+- **Real scripts split back out.** Fixed Point's `Pursuit I` had swallowed
+  `-51-ext-1-1.txt` (interpreter part `Pursuit II`; Elmo `51-EXT-1-1`);
+  `Deduction II` had swallowed `-51-slg-mission-3.txt`. Fixed Point now has
+  standalone `Pursuit II`, and the four `-51-slg-mission-*` files are
+  `Simulation I–IV` per the video/Elmo/IOP. This survives the short-scene
+  collapse even though `-51-ext-1-1.txt` has 9 paragraphs and
+  `-51-slg-mission-3.txt` has 8.
+- **VA-11 HALL-A.** Every local chapter bundled its `va11/va11_N.txt`
+  `Bartender Story`; the interpreter lists them as separate Interlude parts
+  and Elmo as `Bar story 1–8`. They are now eight standalone `Bar Story`
+  nodes alternating with the eight chapters, named from the video/IOP
+  (`Didgeridoo Tutorial`, `Adolescence`, `Fear of Public Speaking`,
+  `The Last Rain In The World`). 8 chapters -> 16 nodes.
+- **My Devil's Frontline.** IOP Wiki confirms Stages WS-1 and WS-2 are the two
+  parts of `Frozen`, and that `The One Who Knocks` (`-46-9-7/8`) is a separate
+  side story from `Girl in the Back Alley` (`-46-9-5/6`). `Frozen` now owns
+  both WS files; `The One Who Knocks` is restored as its own node;
+  `Disappearance of the Female Protagonist` -> `Missing Heroine`,
+  `Summer is for Studying and Shaved Ice` -> `Summer, Books, and Shaved Ice`.
+  The video's `Jashin-chan's Hotel`/chapter/Pursuit labels have no local
+  script, so `Debt and Oath` forks directly to the four real side stories
+  (`Plastic Memory`, `Life in a Bowl`, `Girl in the Back Alley`,
+  `The One Who Knocks`) and they meet at `The Journey Home`. Local-only
+  shaved-ice vignettes and `Afterwards` remain real nodes after the ending.
+- **Gunslinger Girl / Dream Theater.** Elmo/IOP show the local names had
+  shifted: `Honest PinocchioⅠ/Ⅱ` -> `Honest Pinocchio`/`Promised Dawn`;
+  `Garden of OldⅠ/Ⅱ` -> `Garden of Old`/`Hai capito`; the old `Hai capito`
+  node is `That which must be protected`. Both local Full-Length Play parts
+  stay distinct nodes. `Agency Shooting Range` follows `Magic of Happiness`.
+- **Bounty Feast.** Interpreter part names give the official squad titles:
+  `Connection Successful`, `Chug It!`, `Pickled Cucumber!`, `Big Ivan!`,
+  `Stir the Ingredients`, `Cut and Decorate`, `Story of Baking`,
+  `Alcohol Detector`, `Scales of Justice`, `A Small Target`,
+  `A Large Target`, `Hide Behind the Wall!`, `Hide Inside the Bushes!`,
+  `Hide Inside the Bug!`; the six main chapters drop their time-coded MTL
+  labels (`Extraction Point`, `Grand Central Terminal`, ...). Squad headings
+  and `Echoes` are not local scripts and were not invented. Reading order
+  follows the video: main story, RFB, M870, Vector, Springfield, AK-47, 404.
+- **MTL route codes stripped.** Singularity uses `Stroke Dead-Center I–IV`,
+  `Compression Initiates I–IV`, `Re-Ignition I–IV`, `Minor Pieces Draw I–IV`
+  (IOP/Elmo). Slow Shock drops `WTR/SPR/SUM/AUT/L1…/F1…/SSE…` prefixes and
+  fixes `Left Turn-Right Turn`, `Evening; Red Tree`, etc. Longitudinal Strain
+  drops the same route prefixes and fixes `Door to First-Class Carriage`,
+  `Torna a Surriento`. Lorenz Butterfly drops `E-/D-/H-` codes and the
+  question mark in `Who Is the Fish`. Roche Limit uses video ASCII numerals
+  and `White Zone`; Virtual Pair uses ASCII `Symphony I/II`. Mirror Stage
+  uses `Clothos' Thread`, `The Way of What is to Come`,
+  `Schrödinger's cat` and keeps its local named news nodes. `Doppelgaenger`
+  is corrected to `Doppelgänger`; no local node exists for the video's
+  `Teichmuller Space` hub, so there is nothing to rename there.
+- **Plain-arrow reading orders.** Angular Gyrus, Cartesian Theatre,
+  Convolutional Kernel, Isolation Forest, Zero Charge, The Summer Garden of
+  Forking Paths and Quantum Fluctuation now interleave their side-story runs
+  exactly as the video/interpreter order lists (Fragments of Thoth, The
+  Story of Your Life, A Life that has Yet to Bloom, Death of an Airman,
+  Light as a Feather, etc). Quantum titles take the video's quoted names.
+  Dual Randomness returns to interpreter chapter order (C side then A side
+  per chapter); local-only bonus scenes stay after the main route.
+- **Real-node forks.** Eclipses & Saros (with `3rd Moon` -> `Third Contact`)
+  encodes all real forks/meetings: `Catastrophe` -> `Ingress`/`Egress` ->
+  `Homology`; `Capture` -> `Antumbra`/`Umbra` -> `Annulus`;
+  `Planetary Ring` -> `Mare Crisium`/`Mare Tranquillitatis` -> `Lunar Node`;
+  `Last Contact` -> outer/inner `Lagrange Point`. Longitudinal Strain forks
+  from `Bar Counter` directly to the eight real track nodes of the
+  Lyudmila/Maggie/Erma groups and meets at `Vintage Gramophone`; `Toilet`
+  forks to its eight real tracks and meets at `World Time Zone Clocks`;
+  `Hanging Screen` forks to its 22 real tracks and meets at `Vox Lux`.
+  Those character and `Option` labels are video-only grouping labels.
+- **Singularity playlist tree.** Singularity moved from `edges.ts` to the
+  generated playlist tree (`storyline-maps.json`, 46 edges). `Splinter Point`
+  forks to `Stroke Dead-Center I-IV` (meeting at `Messenger`) and
+  `Compression Initiates I-III`; `Compression Initiates III` forks inside that
+  branch to `Compression Initiates IV` and `Re-Ignition I-IV`, both also
+  meeting at `Messenger`. Then `Messenger -> Splinter Point`, and the second
+  fork sends `Queen's Gambit I-III` (which forks
+  to `Queen's Gambit IV` and `Castling I-IV`) and `Promotion I-III` (which
+  forks to `Promotion IV` and `Minor Pieces Draw I-IV`) into `Survivor`.
+  After `Survivor`, `Last Resort I-V` leads into `Endgame` (credits at the end
+  of `-18-6-2first.txt`), the train battle node named `Post-credits` by
+  request, `Goodbye, Dragon Palace`, and `Hornet's Nest`. The train node is
+  the video's `Second Moon` slot; the video-only opening `Great Retreat` is
+  not a local node.
+- **Label-only branch hubs are not invented.** Mirror Stage (The Real /
+  Imaginary / Symbolic / Gaze, character labels, news timestamps, Trust),
+  Dual Randomness chapter labels, Polarized Light chapter names, Slow Shock
+  The Room/Lab Level/Tower and persona labels, Isomer P I–IV/Path labels,
+  and Lorenz Butterfly's New Blade Chronicles I–III have no local script.
+  Existing clean maps stay: Isomer/Polarized/Shattered keep their
+  hand-authored gameplay branching; Mirror Stage and Slow Shock keep their
+  linear interpreter lanes; Lorenz's nine real side stories hang as leaves
+  from `The Fluttering Wings of a Butterfly`.
+- **Not local, therefore ignored.** Trust, the 14 news timestamp nodes
+  (existing named news broadcasts remain), Memory Fragment 01–06,
+  Arctic section headings, `Audio Files` inside Deep Dive, Glory Day songs
+  and the separate Characters Theme Music Collection, Bounty `Echoes`,
+  Summer Garden's `La Fontaine's Fables`, Virtual Pair's `Stumbling Block`
+  and `Sequence: 10876`, Quantum's Scene/Bad Ending labels and `Crybaby`,
+  Roche's six Day scene headings, My Devil's gameplay-chapter labels and
+  absent `Breakneck Pursuit`/`Destruction, Regeneration`.
+- **Poincaré Recurrence and The Glistening Bloom.** Poincaré's video has only
+  the six interpreter episode titles while local nodes are 66 individual
+  numbered parts, so no 1:1 rename was applied. Glistening Bloom's video
+  repeats generic branch labels (`Convenience Store`, `Option A`, ...) whose
+  local files are raw Elmo placeholder chapters; the existing 38 curated
+  story nodes were kept rather than multiplying ambiguous duplicate titles.
+
+
+## Current curation pass: final superseding notes
+
+This section records the final decisions implemented in code. Where an earlier provisional note above conflicts, this section wins. The generated per-chapter status (what was actually reconciled versus still fallback) is in docs/storyline-curation-tracker.md, built from the live tables, not hand-marked.
+
+- **Node-name coverage.** 65 catalog chapters have playlist/source-curated naming (the 64 local playlist chapters plus Rabbit Hunt/Only Master overrides); 231 chapters still use interpreter/catalog titles and have not each been reconciled node-for-node with Elmo/IOP. Those are listed as fallback in the tracker, not marked done.
+- **Tree coverage.** 18 explicit playlist trees plus the code-side Dual Randomness graph are curated. Six maps remain hand-authored in edges.ts (Prologue, EP 0, Continuum Turbulence, Isomer, Shattered Connexion, Polarized Light); 88 are single-node maps; 183 multi-node maps remain interpreter/catalog-generated fallback trees. Glistening Bloom's 38 nodes still keep ambiguous raw placeholder names and need source reconciliation.
+- **Mirror Stage news.** The 14 news broadcasts are separate timestamp nodes named in video order (AM 10:00, PM 08:03, PM 10:00, PM 04:35, ...); earlier notes saying the existing eight descriptive bundles remain are stale.
+- **Poincare Recurrence.** The 57 coded nodes carry their video/interpreter act labels plus debug stage names (for example Decreasing Entropy ①, Rekindling Starlight I, Reversing Entropy IA, Falling Star Alpha). Named interludes stay as named by the source; 66 story nodes total.
+- **Slow Shock.** Five perspective lanes (Black Iris; the a, b, c, and d artwork chains) converge at Tree of Life, followed by the shared straight trunk and bonus scenes. The four batch-1 scripts restored from the latest mirror snapshot remain on disk; the generator reports zero file deletions.
+- **Longitudinal Strain.** Three fork hubs are named character POV selectors: Bar Counter and Toilet branch to Lyudmila / Maggie / Erma; Hanging Screen branches to Villanelle / Wealthy Woman / Nikolai / Catherine / Rugosa / Pavel. Each character chain is straight; its POV label is painted at the lane start on the stage map. Bar Counter, Toilet and Hanging Screen play their full original node text normally; the POV selector appears only after all text of that node finishes, using the existing end-of-story branch panel (no separate selector node and no click interception). Branch buttons and unread-branch prompts use Read <Character>'s POV, favoring the first unread POV.
+- **Dual Randomness.** The page uses src/story/dualRandomness.ts and src/components/simulator/dualRandomnessChart.ts: a linear left-to-right spine of Parts I-IV + Ending POV selectors, Commander above Angelia, converging into the next Part; Part V has no selector node and is linear directly after Part IV. Each selector is labelled Part X POV selector (Ending POV selector for the last), shows both POVs in the existing branch-menu style, and does not care what is already read. Finishing one POV offers the same POV choices as that Part's selector minus finished lanes (top-to-bottom stage order), otherwise Continue to Part N; finishing Ending's first POV offers the remaining ending POV before credits. Ending's two POVs converge on one shared Credits node, then the shared Post-credits epilogue, then the Event ED. The shared credits cue is suppressed at the end of Bridge of Eternity until Foreshadowed Voyage is also read. The timeline follows the current POV and contains the same selector nodes, story names, and PV/Credits/ED only at their connected positions (PV before Part I until a second POV is opened; Credits/ED only after both Ending POVs are read). Fresh entries and entries where both POVs are finished with the next POV not started land on the relevant POV selector rather than auto-opening a story.
+- **Tree layout.** Chart rows are optimized by straight lane families, not per-node bends: every continuation stays on one row, every fork keeps its small centred offset unless extra spacing is needed to avoid collisions, sibling branch subtrees never cross, and collisions are forbidden. Even fan-outs split above/below with no middle child; odd fan-outs may keep the middle branch on the parent row. Dead-end chapters (Continuum Turbulence, Eclipses & Saros, Lorenz Butterfly) keep the canonical route straight and stack split-offs above it. Media-augmented maps use the same layout.
+- **Stage-selector media.** PV, credits and ED are media nodes on the map; credits can be clicked as a preview and gates playback from the stage selector when its prerequisites are unread. Trial stage maps remain non-editable.
+- **Quantum Fluctuation endings.** The bad-ending/true-ending markers were not added by the map curation: they are literal prose lines already present in the mirrored official scripts. -77-a-6 ends with [BAD ENDING 01]; -77-a-12 and -77-a-18 contain [BAD ENDING 02]/[BAD ENDING 03] followed by Dandelion's what-if narration; -77-a-46 contains TRUE ENDING mid-file and ordinary epilogue lines after it. They are not separate files or map nodes, so no branch edges were invented. The map follows the official 20-node numeric order; the separate -78-8-0..3 one-line white-screen quotes are map-8 auxiliary lines grouped after Re; by Elmo and merged into Re; by the short-scene rule.
+
+## Follow-up: Bloom, Isomer POVs/EX, Eclipses linear, Polarized EX
+
+This section supersedes the earlier provisional notes for these chapters.
+
+### The Glistening Bloom
+
+The 38 catalog stories were upstream bundles/placeholders over 102 local scripts.
+They are now 102 standalone nodes: 1 intro, 13 activity-choice phases (57 real
+location scenes converging into the 13 shared Day/Night stories), 10 endings,
+and 7 optional three-story affinity lanes (Encounter I → Encounter II →
+Fate III). Names come from the live mission table, Elmo English titles and the
+localized catalog activity titles. The video's nested location labels identify
+the five-way/three-way/two-way activity forks; its `Convenience Store -
+Welcome!` style labels are the reusable official activity titles. Dated
+Elmo/interpreter titles fix the fixed stories (`Day 1 – Noon` etc.) and the
+21 character pieces. The ten endings are terminal branches from `Day 7 – Noon`.
+The seven character lanes are optional affinity content grouped separately by
+the video's `Character` heading, so they are additional roots beside the main
+route rather than false branches gated by an ending. Activity title repeats are
+deliberate official stage names. All 102 files remain referenced.
+
+### EP. 11.5 Isomer
+
+IOP Wiki's Story table supplies the official stage order E1-A1, E1-A1 Branch,
+E1-A2, E1-A2 Branch, E1-A3…; Elmo labels the same local scripts 支线 (side
+story) and the live mission table lists them as separate missions under the
+same numbered base. They are kept as separate nodes named as the route's EX
+chapters (`Illusory Peace I EX`, `Illusory Peace II EX`, `Cat and Mouse III
+EX`, `Faith of Blood I EX I/II`, `Faith of Blood II EX`, `Wolf and Owl I EX`,
+`Above the Hubbub II EX`, `Above the Hubbub VI EX I/II`) and read linearly
+between the numbered stage and its next numbered stage. This replaces the
+earlier autocreated fork/wrap graph and avoids false dead ends.
+
+IOP says the routes are all required on one continuous timeline and each part
+opens after every route of the previous part is read. The video headers are
+Part I/II/III/IV. Parts I–III use the Dual Randomness POV selector flow:
+finishing a lane offers every unread team POV choice of that Part (the selector
+choices minus finished lanes, top to bottom) before the next Part. Part I is selected at the end of the real `Souvenir` story (native
+branch-choice panel like Longitudinal Strain), so there is no separate Part I
+hub. Empty virtual hubs (`Part II POV selector`, `Part III POV selector`)
+mark the Part II/III convergence/split points; Part III routes converge into
+Part IV's single finale lane ending at `Reign of Chaos`. POV lane labels come
+from IOP's A/B/C route perspectives plus script focalization: Commander,
+Task Force DEFY, and Angelia (the M4A1/AK-12 team) for Parts I–II; Part III
+has Commander and Task Force DEFY; Part IV is a single unlabelled finale.
+Team names are painted on the stage-selector lanes. The timeline follows the
+active team lane (default Commander while on Souvenir), always includes the
+event PV, and includes the Credits cue after `Above the Hubbub VI EX II`
+followed by `Reign of Chaos`.
+
+### EP. 13.95 Eclipses & Saros
+
+Ingress/Egress, Antumbra/Umbra, Mare Crisium/Mare Tranquillitatis and
+Outer/Inner Lagrange Point are paired cuts of one storyline, not selectable
+POVs or endings: the interpreter lists both parts consecutively inside each
+episode, and the paired scripts show continuous/overlapping Aliana and Amaris
+scenes. The earlier fork/merge tree created false dead-end/canonical layout.
+All 19 stages are now one linear chain, with Outer → Inner Lagrange Point as
+the terminal order.
+
+### EP. 12.5 Polarized Light
+
+The EX story scenes are no longer optional forks: `Foam Stabilization I →
+Foam Stabilization EX → Molding` and `Escape Acceleration I → Escape
+Acceleration EX-II → Through the Event Horizon` are linear. Other genuine
+forks (Critical Angle, Accelerator, etc.) stay. The odd-looking official
+titles (`Propagation I`, `Reflector I`, etc.) are not generator errors: the
+live mission/story tables contain corresponding II/III/EX mission variants
+that have no separate local script file. All 50 local "-36-*" scripts are
+referenced and present; no stage scripts are fabricated for the missing
+hard/EX variants.
+
+### Continuum Turbulence layout
+
+The canonical line remains straight with split-offs above. Final Order now
+respects the even-fan rule from its non-canonical parents: it sits one lane
+above Vengeance (and Red Zone), at row −2 vs Vengeance −1, while A New Hope
+remains the canonical continuation. No edges changed.
+
+### Love Bakery
+
+Elmo/IOP confirm White Celebration is the chocolate-giving hub: each recipient
+opens a distinct Giving Chocolates vignette, followed in the interpreter's
+episode pairs by that recipient's side story (`-50-3-2` → `-50-2-1` Lewis /
+Innovative Items, … `-50-3-11` → `-50-2-10` T77 / Knew You My Heart More).
+`-50-3-1` (wrong chocolate) stays inside the White Celebration hub node.
+Persica's coffee visit (`-50-3-12`) is the secret eleventh branch. The static
+tree shows four linear lead-in stories, then White Celebration forks to ten
+recipient nodes (each holding its Giving Chocolates vignette followed by the
+paired side story, keyed by the vignette's primary file) plus the terminal
+Persica branch: **15 nodes, 14 edges**. The recipient stories return to the hub in gameplay, so the tree
+does not invent a false linear sequence or a convergence node after them.
+
+Update: the recipient branches are now a **doll-named POV selector** at the
+end of White Celebration, like Isomer's team POV selector. The 25 nodes are
+separate: each doll's Giving Chocolates vignette is named for the doll
+(`Lewis`, `Falcon`, `Type 79`, `Type 97`, `Hunter`, `LWMMG`, `K5`,
+`M1 Garand`, `P22`, `T77`) and is followed by that doll's official side-story
+node (`Innovative Items`, `Song of Home`, …). Persica is the hidden secret
+lane, offered once all ten dolls are read. Finishing a doll lane prompts every
+unread doll POV. There are no floating map lane labels; the doll name is the
+node title itself. Timeline follows the lead-in stories plus the active doll
+lane. 25 nodes, 24 edges.
+
+### Permitted! Reloading...
+
+Elmo and IOP give ten consecutive narrative chapters in one fixed sequence;
+Elmo's three extra entries are one-line Combat Tutorial tips with no local
+narrative script. Curated as an explicit ten-node, nine-edge linear chain.
+
+### Quantum Fluctuation Event ED / Post-credits
+
+`-77-a-46.txt` was split at the ED2 boundary into the retained `Perfect World`
+part and a real mirrored epilogue file `-77-a-46-postcredits.txt`. The
+`Post-credits` story node contains the phone-call epilogue after the ED. The
+stage chart places the Event ED media node between `Perfect World` and
+`Post-credits`, followed by `Re;`; the timeline mirrors that midpoint, and the
+ED is no longer appended after `Re;`. The embedded ED2 video cue was removed
+from `-77-a-46.txt` metadata because it is represented by the Event ED node;
+ED1 remains inline. The four bad-ending scripts are still inline prose stages
+whose placement is under separate source review (see tracker note).
+
+Completing **or skipping** that midpoint Event ED follows the same next link
+into `Post-credits`, not into the reading-order Bonus finale. Once `Re;` is
+finished, the ending panel offers `Bonus: Finale PV` through the ordinary
+event ending-media link slot (the same slot other events use to offer their
+ED), without duplicating the midpoint Event ED there.
+
+### Canonical dead-end styling
+
+Only Continuum Turbulence uses the bright canonical spine and stacked
+split-off layout. Lorenz Butterfly, Bloom affinity lanes, Love Bakery POV
+lanes and all other terminal side content use ordinary branching layout.
+
+### Chapter-free node titles
+
+Stage-selector nodes, the chapter timeline, route steps and branch choices
+share `storyNodeTitle(chapterName, story)` from
+`src/story/display.ts`. It removes the raw chapter name, its short title and
+the display form, including possessives, from display labels. Catalog story
+names remain unchanged for source audits and progress identity; only labels
+rendered inside a chapter change. The earlier generic timeline fallback used
+`StoryEntry.title` with a "Chapter - Story - Part" prefix, which repeated the
+chapter on every one-story/skin entry; `StoryEntry.title` is now chapter-free
+as well.
+
+Most removals leave a usable subtitle (`Theater Briefing` becomes `Briefing`,
+`FAL's Summer` becomes `Summer`, `Ameli's Receive` becomes `Receive`). Where
+removal would leave no label or a dangling character-name fragment, the
+display layer uses a deliberate alias: Silent Sandtable's lone simulation
+node is `Prologue`, Battle Voice Extras is `Voice Fragments`, Operation Rabbit
+Hunt's final node is `Finale`, Type 92 nodes are `Memoir 1–4`, Type 56-1 nodes
+are `A · Memoir 1–4`, G36's `50 Days with Gr G36` is `50 Days`, and G36C's
+`Burning-Eyed Gr G36c` is `Burning-Eyed`. A future unaliased exact match
+falls back to `Story`. `test/node-titles.test.ts`
+checks every generated stage chart node and every timeline/route/branch
+title against its chapter identity, plus the specific aliases. Rebuilding
+the stage maps also refreshed the baked chart labels (same 3,881 nodes and
+3,656 edges).

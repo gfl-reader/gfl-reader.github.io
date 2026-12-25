@@ -10,6 +10,21 @@ export interface SequentialCheckpointPlan {
   clearFromTarget: string[];
 }
 
+/** The saved-progress fields needed to decide whether a node can resume. */
+export interface ReadingCursorRecord {
+  status?: string;
+  save?: string;
+  snapshot?: { ended?: boolean };
+  updatedAt?: number;
+}
+
+export interface UnfinishedReadingTarget {
+  /** Node to open when the chapter is reopened from the home screen. */
+  key: string;
+  /** Whether that node has a saved mid-story cursor to restore. */
+  resume: boolean;
+}
+
 export function sequentialCheckpointPlan(
   orderedKeys: readonly string[],
   targetKey: string,
@@ -22,4 +37,50 @@ export function sequentialCheckpointPlan(
     readBefore: orderedKeys.slice(0, index),
     clearFromTarget: orderedKeys.slice(index),
   };
+}
+
+/** A node is resumable while it is unfinished and carries a saved, visible cursor. */
+export function isResumableReadingRecord(
+  record: ReadingCursorRecord | undefined,
+): boolean {
+  return record?.status === 'reading'
+    && typeof record.save === 'string' && record.save !== ''
+    && record.snapshot !== undefined
+    && record.snapshot.ended !== true;
+}
+
+/**
+ * Where reopening an unfinished chapter should continue. The latest unfinished
+ * node with a saved cursor is the last read position; if every started node
+ * was completed, reading continues from the first node that is not read yet.
+ * Untouched and fully read chapters return undefined so callers start fresh.
+ */
+export function unfinishedReadingTarget(
+  orderedKeys: readonly string[],
+  records: Readonly<Record<string, ReadingCursorRecord | undefined>>,
+): UnfinishedReadingTarget | undefined {
+  if (orderedKeys.length === 0) {
+    return undefined;
+  }
+  const hasProgress = orderedKeys.some((key) => records[key] !== undefined);
+  if (!hasProgress || orderedKeys.every((key) => records[key]?.status === 'read')) {
+    return undefined;
+  }
+  let latest: { key: string; updatedAt: number } | undefined;
+  for (let index = 0; index < orderedKeys.length; index += 1) {
+    const key = orderedKeys[index];
+    const record = records[key];
+    if (isResumableReadingRecord(record)) {
+      const updatedAt = record?.updatedAt ?? 0;
+      // Equal timestamps prefer the later node in chapter order.
+      if (latest === undefined || updatedAt >= latest.updatedAt) {
+        latest = { key, updatedAt };
+      }
+    }
+  }
+  if (latest !== undefined) {
+    return { key: latest.key, resume: true };
+  }
+  const next = orderedKeys.find((key) => records[key]?.status !== 'read');
+  return next === undefined ? undefined : { key: next, resume: false };
 }

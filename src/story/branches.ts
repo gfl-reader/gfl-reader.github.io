@@ -1,4 +1,5 @@
 import type { StoryEntry } from './navigation';
+import { storyNodeTitle } from './display';
 
 export interface BranchOption {
   /** First file key of the target story (its "section 1"). */
@@ -114,6 +115,10 @@ export interface BuildGraphInput {
   entries: StoryEntry[];
   edges: { source: string; target: string }[];
   groups: string[][];
+  /** Optional human branch label for a specific split child. */
+  branchLabel?: (parentKey: string, childKey: string) => string | undefined;
+  /** Empty selector/convergence nodes that are not readable stories. */
+  virtualNodes?: { key: string; label: string }[];
 }
 
 function firstFileKey(entry: StoryEntry): string {
@@ -123,7 +128,8 @@ function firstFileKey(entry: StoryEntry): string {
 
 export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGraph {
   const {
-    ep, entries, edges, groups,
+    ep, entries, edges, groups, branchLabel: namedBranchLabel,
+    virtualNodes,
   } = input;
 
   const parts = new Map<string, StoryEntry[]>();
@@ -136,6 +142,22 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
     }
     parts.get(nodeKey)!.push(entry);
   });
+  const template = entries[0];
+  if (template) {
+    (virtualNodes ?? []).forEach((node, index) => {
+      if (parts.has(node.key)) return;
+      parts.set(node.key, [{
+        key: node.key,
+        chapterType: template.chapterType,
+        chapter: template.chapter,
+        story: { name: node.label, description: '', files: [] },
+        storyIndex: -1,
+        fileIndex: index,
+        title: node.label,
+      }]);
+      order.set(node.key, entries.length + index);
+    });
+  }
   const nodeKeys = [...parts.keys()];
   const successors = new Map<string, string[]>();
   const predecessors = new Map<string, string[]>();
@@ -535,18 +557,22 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
       if (root) {
         nextSectionIndex = next.index;
         nextSectionRootKey = root;
-        nextSectionTitle = parts.get(root)?.[0]?.story.name ?? root;
+        const firstPart = parts.get(root)?.[0];
+        nextSectionTitle = firstPart
+          ? storyNodeTitle(firstPart.chapter.name, firstPart.story)
+          : root;
       }
     }
 
     const steps: RouteStep[] = activeNodes.flatMap((key) => {
       const nodeParts = parts.get(key);
-      if (!nodeParts || nodeParts.length === 0) {
+      if (!nodeParts || nodeParts.length === 0
+        || nodeParts.every((part) => part.storyIndex < 0)) {
         return [];
       }
       return [{
         nodeKey: key,
-        title: nodeParts[0].story.name,
+        title: storyNodeTitle(nodeParts[0].chapter.name, nodeParts[0].story),
         partKeys: nodeParts.map((part) => part.key),
         canonical: section.canonicalRoute.includes(key),
       }];
@@ -557,7 +583,7 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
       sectionIndex,
       sectionCount: sections.length,
       steps,
-      currentStepIndex: activeNodes.indexOf(nodeKey),
+      currentStepIndex: steps.findIndex((step) => step.nodeKey === nodeKey),
       canonicalNodeKeys: [...section.canonicalRoute],
       deadEnd,
       splitNodeKey,
@@ -585,9 +611,13 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
     const labels = branchLabels.get(nodeKey);
     const options: BranchOption[] = nextList.map((key, index) => ({
       key,
-      label: `Branch ${labels?.get(key) ?? String.fromCharCode(65 + index)}`,
+      label: namedBranchLabel?.(nodeKey, key)
+        ?? `Branch ${labels?.get(key) ?? String.fromCharCode(65 + index)}`,
       length: branchLengths.get(key) ?? 1,
-      title: parts.get(key)?.[0]?.story.name ?? key,
+      title: (() => {
+        const part = parts.get(key)?.[0];
+        return part ? storyNodeTitle(part.chapter.name, part.story) : key;
+      })(),
       deadEnd: !section.reachesTerminal.has(key),
       reconverges: section.reachesTerminal.has(key) && key !== canonicalKey,
       canonical: key === canonicalKey,
@@ -648,7 +678,13 @@ export function buildChapterBranchGraph(input: BuildGraphInput): ChapterBranchGr
       const hasUnreadPredecessor = (predecessors.get(candidate) ?? [])
         .some((previous) => previous !== candidate && unread.has(previous));
       if (!hasUnreadPredecessor) {
-        branches.push({ targetKey: candidate, label: branchLabelByNode.get(candidate) });
+        const parentKey = (predecessors.get(candidate) ?? [])
+          .find((previous) => section.nodes.has(previous));
+        branches.push({
+          targetKey: candidate,
+          label: (parentKey ? namedBranchLabel?.(parentKey, candidate) : undefined)
+            ?? branchLabelByNode.get(candidate),
+        });
       }
     });
     branches.sort((left, right) => (

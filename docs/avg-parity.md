@@ -1,4 +1,4 @@
-# Native AVG reader parity ledger
+﻿# Native AVG reader parity ledger
 
 Research artifacts from the installed Steam client live under `.scratch/avg-*`
 (ignored; not runtime assets). Runtime recreations use CSS/SVG/code and the
@@ -282,3 +282,242 @@ have not been exhaustively validated against every renderer path.
 - Mobile normalized dialogue sizing, fixed-size toolbar/timeline button, compact timeline, speaker-tab-only vertical resize, immediate resize observers, mobile Stage selection root-cause fix and label rename.
 - Published repo generated asset catalogs restored for CI. Checks:62 files/4,973 tests, lint0 warning, typecheck0, build0.
 
+## Goal round 1 (2026-12-25) — common FX, global masks, credits, Credits2 videos, comm parity
+
+- **Common-effect runtime partition (audited, test-pinned):** all 89 codes / 343
+  occurrences in `common-effect-catalog.json` route to a handler. Native overlay
+  now owns **49 codes / 205 occurrences**: 12 animated UI cut-ins, 13 particle
+  codes (29 emitters + `202406_Hudie`), 1 mesh (`CJX_avg_hb`), `202412_LIVE`,
+  20 `NPC_TV_*` news plates and `202410_FrontSight`. Remaining: procedural
+  weather 5 codes/56 (non-native `CJ_rain`, `CJ_snow`, `CJ_suduxian`,
+  `Snowstorm_02/03`), procedural proxies 4/26 (`AVG_hui`, `AVG_niuqubw`,
+  `CJX_yanhua_bf`, `RedScreen`), static item/cut-in images 9 codes/11
+  occurrences, video 17 codes/34 occurrences, destroy-only 5/11.
+- **Restored native renderers:** `202406_Hudie` (`-69-a-24.txt`: `AVG_HUDIE`
+  additive 49×635 texture, burst 2 capped to 1 particle, 10-row random UV
+  sheet, 375 native-unit diameter at anchor y .4496, removed by its destroy
+  pair). `CJX_avg_hb` (`-48-2-4.txt`, `-48-2-15.txt`: 246×251 native texture
+  alpha-blended over the hierarchy-scaled 945×525 quad, `2*_TintColor`
+  transfer). `202412_LIVE` now draws the original 1024×1024 `202407_tv.png`
+  in the native 2048×2880 preserveAspect ExImage layout instead of the
+  synthetic canvas LIVE ticker. The same static layout now owns the 20 NPC
+  news plates and `202410_FrontSight`, fixing non-16:9 cover drift.
+  `CJX_avg_hb`'s `CJ_hbdh` Animator (0.4167 s loop) has no decoded scalar or
+  transform curves, so the mesh renders its recovered static material/quad;
+  any vertex/UV motion is still unknown.
+- **Known static-image gaps:** item showcases (`Medal_item`, 7 `Saga_*_item`,
+  10 occurrences) still render only their recovered placeholder sprite; the
+  native prefab scale tweens (Saga Img_icon 0.304→1 over 0.5 s; Medal root
+  0→1 over 0.5 s ease 3), Saga's embedded `CJ_avg_hb` child, and Medal's two
+  particle systems/HZ_zz_dh animator are not yet animated. `202412_Jet_a`
+  remains a single static sprite although the prefab has three animated layers
+  whose clip channel data is not present in the extraction.
+- **Global native clips:** `BlackMask1` (`黑屏1`) is no longer filtered out.
+  All 10,218 mapped `BlackMask1` cues now run at the native
+  `dialogueBoxDisappear` phase with the native 1.0 s alpha 0→1 fade and the
+  listEffect1 finish gate before the next line loads. Live trace on
+  `-17-17-2first.txt` `...Bang!`: opacity 0.0208@387 ms → 1.000@1394 ms after
+  advance, next line commits at the opaque frame, then its line-start
+  `BlackMask2` fades 1.000→0 over ~1 s. This also fixed a pre-existing gate
+  bug: `nextLine()` wiped `pendingFxGateMs` immediately after `story.next()`,
+  discarding the gate armed by box-disappear clips.
+  Dialogue-box-disappear clips now retain their native delay; the 3 delayed
+  `BlackPoint1` cues (`-19-2-2first:568` d4, `-19-3-1:58/80` d3) delay and gate
+  correctly. Specialized stories bypass generic `avg_anim`, so their explicit
+  injection gained the 12 missing `BlackMask2` cues in `8-1-2e.txt`
+  (lines 34,42,66,80,92,98,104,108,116,120,124,142) and the final raw-21 cue in
+  `0-4-1.txt` line 102.
+- **In-chapter credits:** `<名单>` text rolls now cover all 5 raw occurrences:
+  10087 Singularity, 10252 Isomer (`-31-3c62-1.txt:60`), 10473 Polarized Light
+  (`-36-5-6end.txt:56`, CN line 58 via `cnLine`), 10579 Dual Randomness
+  (`-41-6-2.txt:540`), 10741 Mirror Stage. The 3 new blocks come from native
+  `Language_AVG_US`; credits injection is language-aware (`usedLanguage`).
+  `<名单2>` Credits2 audit found 10 installed ending films across 9 stories
+  (`202412Activity_Video1-4`, `202412Activity_ED`,
+  `202509Activity_ED1/2`), mirrored as 7 H.264/AAC MP4s in `public/pv` with
+  exact native frame counts (187 MB total). They are blocking cutscene cues;
+  audio-bearing native movies are now unmuted using `embeddedAudio` metadata
+  (silent movies keep relying on prefab AudioTriggers). Five legacy
+  `*_Credit` cues have no exact-name installed USM and remain recorded
+  unresolved (never injected); `-99-1-1.txt` is recorded as an excluded unused
+  development test.
+- **`endBackgroundId` restore:** native video endings now restore the prefab
+  background (`9 → /images/background/black.png`, `183 → fullwhite.png`) on
+  ended/error/skip/dismissed and direct advance close; reset clears it. Live:
+  `-44-a2-1.txt` `ink2` plays unmuted over fullwhite and returns to black on
+  Space-skip. Credits/embedded media do not restore.
+- **SFX ledger:** the 8 same-line dropped BGM tags now inject as
+  `sfx_drop:bgm:…` and apply after the primary `:audio[]` update (later native
+  BGM wins). `8-1-2e.txt` raw5 secondary SE `m4a1_013a` is restored on its
+  text chunk compiled line 30. The 664 stop-loop tokens and other ledger items
+  remain as documented.
+- **Comm box parity:** `isCommDimmedPortrait` now dims every non-active stage
+  portrait under an active comm box, including the framed comm portrait when
+  a live stage speaker talks; the lone remote fallback only applies when the
+  speaker label does not resolve. The invented 0.8 glitch trim was removed and
+  the native PlayEffect sheet advances one 0.032 s frame per rAF frame. Type24
+  vibrate and orange reminiscence tint remain unimplemented: audit found no
+  type24 producer in the corpus and no native evidence for a non-null material
+  tint on ordinary comm frames. Shader gain/frame art remain approximate.
+- **Animation controls:** pure per-effect registry/resolver
+  (`src/story/animationControls.ts`, 10 effect ids, legacy flag inheritance,
+  master reduce-motion, per-effect enable/speed 25–300, video never
+  time-scaled) and 22 tests were added. **Not wired into settings/UI/renderers
+  yet**; coarse controls are unchanged. Hold-to-skip, per-effect wiring and
+  typewriter content-start remain open.
+- **Remaining audit gaps (not yet fixed):** `黑屏1` in CN still only has EN
+  cues through `cn-effect-cues` alignment limits; CN 166 unmapped + 35 silently
+  absent visual occurrences and 30 raw-CN-only effect stories lack cue data;
+  32 EN eye-open and 15 EN white/flicker occurrences fail alignment; effect-
+  segment `Shake` 40 (14 without compiled token), `Delay` 7, `GradientShow` 3;
+  non-prologue `刮花` 7/5 stories, `平移` `7-4-2.txt:35`, `打海猫2`
+  `8-1-2e.txt:8`; native-recognized `hide_dialogue` 13, `ShootPanel` 3,
+  `CloseOldEffect` 2, `BIN_SlowIn` 7, `tips` 8, `InputBox` 2; pathological
+  SE drop/case/stop-loop rows; item/tween/Jet gaps above; shader/particle pixel
+  certification and full-chapter native-frame comparison remain open.
+- **Checks this round:** targeted regression batch 26 tracked files / 266 tests
+  passed; `pnpm type-check` exit 0; `pnpm build-only` exit 0 (35.7 s); ESLint
+  on every changed/agent-owned file exit 0. Full tracked suite: **71 files /
+  5,089 tests passed** (`test --exclude .scratch/**`), including the
+  concurrent catalog/reading-order work from another session.
+
+## Goal round 2 (2026-12-25) — item showcases, resolved cues, staging-only clips, simple motion toggles
+
+- **Item showcases restored natively** (`nativeCommonFx.ts`,
+  `NativeCommonFxOverlay.vue`): all 8 item codes now route through
+  `NATIVE_FX` instead of the static viewport-cover item layer. Each uses its
+  own prefab icon box (Ai/Lily/Sakura/Tae 2048, Junko 1600, Saki 1800,
+  Yuugiri 1024; Medal `avg_medal.png` 1248×1460 at scale .75), the enabled
+  `TweenPlay` scale tween only (Saga `.304→1` over 0.5 s with the disabled
+  `-274→0` move tween left inert; Medal root `0→1` over 0.5 s ease 3/OutSine),
+  and the embedded `CJ_avg_hb` mesh (hierarchy box 840×472.704) under every
+  Saga icon. Live traces in `docs/quantitative-parity.md` confirm final boxes
+  and tween progression at 1280×720 and 1400×900. **Still open:** Medal's two
+  child particle systems (`HZ_zz` custom mask shader + `HZ_zz_dh` animator,
+  `HZ_zz_xx` additive burst) and `202412_Jet_a`'s three Animator layers whose
+  channel data is absent from extraction.
+- **Eye-open coverage:** added the 32 previously unaligned EN occurrences
+  (27 new stories) to `eye-open-cues.json` from structure candidates
+  (26 high confidence, 6 reviewed medium). Totals 174→**206 mapped / 187
+  stories**; catalog anchors are the compiled dialogue `<p>` lines and all
+  now inject `eye-open`. Medium anchors remain semantically inferred rather
+  than native-frame proven.
+- **White/flicker coverage:** added the 15 unresolved EN cues (10 `白屏2`
+  white-out + 5 `闪屏` flicker, 10 stories) to
+  `global-visual-effect-cues.json`; 8 high-confidence block-structure/exact
+  candidates, 7 medium semantic DP. Totals 876→**891 mapped / 317 stories**,
+  ignored 36→**21** (all no-EN). Remaining visual-anchor defects are **not**
+  fixed yet: the audit identified 39 dialogue-bearing cues anchored to another
+  raw node's line (e.g. 8 in `skin/2408`, 12 in `-69-a-8`, 11 in `-70-a-16`)
+  and 263 blank/staging fallback anchors needing review.
+- **Audit corrections:** effect-segment `Shake` (40), `Delay` (7) and
+  `GradientShow` (3) are decoded only inside the native picture-prefix
+  `PicInfo` loop; after `||` they are inert and must not be added to portrait
+  catalogs. CN's "35 silently absent" occurrences are duplicate same-line
+  visual directives collapsed by EN; fixing EN misanchoring then regenerating
+  CN should resolve them. `CloseOldEffect` is observationally a no-op because
+  `<OldEffect>` has zero raw occurrences. Full report:
+  `.scratch/round2-audit/alignment-audit.md`.
+- **Chaos' Abyss III / staging-only box-gone clips (regression + corpus fix):**
+  enabling `BlackMask1` exposed that box-gone cues on raw lines without a
+  visible dialogue turn (empty raw text) were queued and then fired on a much
+  later line's advance. In `-44-b4-4-2.txt` raw1 is empty-text `<黑屏1>0,10>`
+  on black, raw2 is the galatea reveal with `BlackMask2`; the stale pending
+  fade fired after the first line and never recovered. Fix: when a
+  staging-only blank paragraph (no visible dialogue text) is skipped,
+  `flushBoxGoneClips()` now fires its queued box-gone clips immediately at
+  that raw node, and any remaining stale pending clips are cleared when a new
+  raw line's `avg_anim` arrives. Live: Chaos initial/advances keep mask 0 on
+  galatea; `-25-12-2first` BOOM staging raw8 fades mask .0747@400 ms →
+  .4869@800 → .9112@1250 then raw9 narration on black passes to raw10's
+  `BlackMask2` reveal. Audit found **4,692 BlackMask1, 1,601 BlackPoint1 and
+  4 RunFast cues on empty-text raw lines**, all routed through this staging
+  flush instead of being deferred to unrelated later advances.
+- **Simple motion controls (per user direction):**
+  - Motion drawer is plain checkbox toggles only: **Textbox motion, Text
+    reveal, Portrait motion, Comm motion, CG effects, Camera & background
+    motion, Screen masks, Ambient particles**. No helper descriptions, no
+    per-effect speed controls, no video/PV or credits-roll rows.
+  - Master toggle is labeled **"Disable animations"** and turns every
+    animation off; stored per-effect choices restore when turned off.
+  - Removed all persisted/UI animation-speed config (`animationSpeed` removed
+    from settings/backup/UI); enabled motion runs at fixed native 100% timing.
+  - Removed the **Input** category; **Enable gamepad** now sits in Reading.
+  - **Hold Space skim:** holding Space repeats rapid advances
+    (`advanceHold.ts`: 250 ms initial delay, 100 ms ticks), bypasses/skips
+    normal presentation animations while held, and pauses **500 ms on every
+    `.txt`/node swap**, automatically resuming if still held. Release/blur/
+    unmount stops it; OS key-repeat is ignored.
+  - **Panning is never skipped by advancing/hold:** the 6 s CG pan continues
+    normally during line progression and held skim (tests pin this).
+  - Video stays real-time with embedded-audio unmute; credits roll uses fixed
+    base timing and only master "Disable animations" makes it static.
+- **Checks this round:** targeted 26 files / **296 tests passed**; full tracked
+  suite **74 files / 5,147 tests passed**; `pnpm type-check` exit 0; ESLint on
+  all changed files exit 0; `pnpm build-only` exit 0 (49.4 s); live home and
+  story routes load with zero errors.
+- **Still open beyond the gaps above:** full CN masking/retokenization gaps,
+  `hide_dialogue`/`tips`/`InputBox`/`ShootPanel` native UI effects
+  (`BIN_SlowIn` restored in goal round 38),
+  non-prologue Scratch/pan/打海猫2 cues, shader/particle pixel identity, and
+  native-frame pixel/timing certification across every chapter.
+
+## Goal round 3 (2026-12-25) — visual cue misanchors corrected
+
+- **39 misanchored EN white/flicker cues fixed** in `global-visual-effect-cues.json`: each dialogue-bearing raw line was mapped to another raw node's compiled line by the old first-occurrence text lookup. Replaced `compiledLine` with structure-verified `trueFirstCompiledLine` from `.scratch/round2-audit/visual-anchor-audit.json` for all 39 `outside-node` rows across 26 stories. Largest clusters: `skin/2408.txt` 8 flickers (148 -> 170/186/204/214/222/232/238/250), `-70-a-16.txt` raw132 474->500 and raw200 618->768, `-32-4-2first.txt` raw37 16->168, `-24-13-2first.txt` raw6 18->22, `va11/va11_8.txt` 101->296 and 163->468. Totals remain 891 mapped / 317 stories; ignored remains 21 all no-EN.
+- Regression assertions added in `test/global-visual-effects.test.ts` for the clusters/samples above. CN cue generator still needs rerunning later so CN inherits corrected EN anchors; 263 blank/staging fallback anchors remain a reviewed timing approximation.
+- **Checks:** dependent suites 5 files / 73 tests passed, `pnpm type-check` exit 0, ESLint on changed test exit 0.
+
+## Goal round 4 (2026-12-25) — native hide_dialogue + tips cue support
+
+- Added `src/data/native-ui-cues.json` with all **13 high-confidence `hide_dialogue` cues across 11 stories** and the 8 identical `<tips>` guide texts (linear puzzle Chapter 58 and `-77-a-44` shooting panel lines): `-58-2-r4`, `-58-s1-1`, `-58-s1-2`, `-58-s2-2`, `-58-s2-3`, `-58-s3-3`, `-58-s3-4`, `-58-s4-2`, `-58-s5`, `-58-s6`, `-77-a-44` (lines 152/184/230).
+- `injectCgEffectTags` now merges `hide-dialogue` and encoded `tips:<text>` directives onto the mirrored compiled dialogue lines. `StoryTeller` sets line-only `hideDialogueBox`/`nativeDialogueTip` refs in `applyCgEffectTag`, clears them each compiled line, passes `:hide-dialogue` to `StoryScene` (which hides only the `.dialog` box, not the whole UI/timeline) and renders the tip as a static guide strip (`.native-tips`). Interactive `InputBox`/`ShootPanel` minigames remain unsupported shells; `BIN_SlowIn` native TweenFade parameters still missing.
+- Added `test/native-ui-cues.test.ts` (data counts, injection including merge on existing cue lines, wiring assertions). Targeted tests 31 passed (native-ui/global-effects/cg-effects); `pnpm type-check` exit0; ESLint on changed files exit0. Full-suite not rerun this round; previous round green at 74 files/5147.
+
+## Goal round 5 (2026-12-25) — non-prologue native Scratch and pan cues
+
+- Added `src/data/native-cg-cues.json` from the round-2 alignment audit (all high-confidence identical-block anchors): **7 non-prologue `刮花` occurrences** in 5 stories (`-7-1-2end.txt` raw23 c100→stop c104 and raw24 c104→stop c108; `-32-5-2first.txt` raw111 c324→stop c336 and raw117 c344→stop c422; `-48-1-4.txt` raw55 c178→stop c212; `-71-a-22.txt` raw150 c464 no later background assignment so persists to EOF/reset; `memoir/171_4.txt` raw96 c292→stop c460) and the **`7-4-2.txt` raw35 pan** at compiled line 130. Prologue aliases stay owned by `PROLOGUE_EFFECT_CUES` and are excluded.
+- `injectCgEffectTags` merges `scratch-start`/`scratch-stop`/`pan-start` directives onto those compiled lines; existing `CgDirtyEffect`/`StoryTeller` renderers now drive them outside the prologue (pan remains non-skippable by advance/hold). Note `-32-5-2first` raw117 stop at c422 is the same-URL `black.png` background reassignment; c426 next-different-URL is the documented alternative. `打海猫2` remains missing because its native prefab visuals have no decoded cue/asset metadata.
+- Added `test/native-cg-cues.test.ts` (3 tests) and made the eye-open anchor test tolerant of concurrently pruned unreferenced mirror files. Targeted suites 4 files / 34 tests passed; `pnpm type-check` exit 0; ESLint changed files exit 0.
+
+## Goal round 6 (2026-12-25) — CN relocated cue dataset rebuilt
+
+- Regenerated `src/data/cn-effect-cues.json` with `pnpm exec vite-node test/build-cn-effect-cues.ts` from the updated EN injectors + structural alignment. Counts moved `cueOccurrences 29470→29526`, `mappedOccurrences 29304→29360`, unmapped unchanged 166. CN now inherits corrected visual anchors (white-out mapped 406→424, flicker 112→126), new eye cues (175→206 mapped, 1 unmapped), new Credits2 ending videos (cutscene 11→21 mapped), hide_dialogue 13/13, tips 8/8, dropped BGM/SE sfx_drop 564→570, non-prologue Scratch/pan (scratch-start 9, scratch-stop 8, pan-start 3), secondary SE 7/7. Note EN story set shifted with concurrent catalog curation (EN stories 4417→4431, cue stories 2998→2994; some pruned files no longer contribute).
+- Updated `test/cn-effect-injection.test.ts` expected totals/family counts accordingly; `test/cn-sprite-overrides.test.ts` still passes. CN-only scripts (618) still have no source cue dataset.
+- Checks: CN suites 14 tests passed; `pnpm type-check` exit0; ESLint changed test exit0.
+
+## Goal round 7 (2026-12-25) — cumulative verification gate
+
+- Full tracked suite after rounds 1–6 (including CN cue rebuild, item showcases, corrected anchors, staging-only clip fix, simple motion toggles/hold skim, native UI/CG cues) — **77 files / 5,162 tests passed, exit 0** (`.scratch/round7-vitest.log`). Type-check exit 0, ESLint changed files exit 0, production build exit 0 from round 6 state. No new runtime changes this round; parity gap ledger unchanged and still open.
+
+## Goal round 8 (2026-12-25) — CN coverage ledger cleanup
+- Grouped CN `tips:` directives under stable family key `tips` in test/build-cn-effect-cues.ts and regenerated cn-effect-cues.json; synced counts with restored catalog source: cueOccurrences29601, mapped29435, unmapped166, eye-open207 mapped, flicker126 mapped, sfx_drop572, frame-start190/frame-stop178, video cutscene21, tips8/8, hide-dialogue13/13. CN suites 14 tests passed, type-check exit0, changed tests eslint clean.
+
+
+## Goal round 9 (2026-12-25) — comm appearance glitch regression (user report: gone / sometimes appears too fast)
+
+- **Cause:** controls wiring rewrote `CommBoxArt` glitch stepping from wall-clock `startedAt` to `glitchBurst.frame += 1` once per `requestAnimationFrame`, so high-refresh displays burned through the 13–19 native frames in ~0.1–0.25 s; additionally `SpriteImage.skipPortraitMotion()` called `commRef.skipMotion()` on every single advance, adding `comm-skip-motion` which collapsed the comm `comm-show` CSS lifecycle and entrance shader burst to 0.0001 ms. The author's round-2 wiring tests pinned that broken per-rAF counter.
+- **Fix:** restored wall-clock timing in `CommBoxArt.vue`: burst stores `startedAt = performance.now()` and duration `burst.frames * COMM_GLITCH_FRAME_STEP_SECONDS` (0.416–0.608 s for native 13–19 frames); `drawFrame` computes `elapsedMs`, clears at wall duration, and samples envelope with continuous `step = elapsedMs / (0.032*1000)`. Removed `skipMotion`/`fastForward`/`comm-skip-motion` and the `SpriteImage` call to it; advancing no longer cancels the comm appearance glitch or CSS entrance, while held-Skim still suspends via `skimMotion` prop. Updated `test/comm-box-art.test.ts` and `test/animation-wiring.test.ts` to assert wall-clock contract and absence of skip, and fixed stale `advance-hold.test.ts` setHoldSkimming assertion (`dialogPreReveal.value = false;`).
+- **Verification:** targeted comm/control/skim suites **8 files / 87 tests passed**; `pnpm type-check` exit0; ESLint changed files exit0. Live Chromium probe of `anniversary/388.txt` first-line comm canvas: non-idle WebGL pixel differences present from mount across ~0.65 s then zero baseline (1920² backing buffer), confirming entrance burst visible rather than instant. Full suite to follow.
+
+## Goal round 10 (2026-12-25) — Singularity box-gone node timing, blank-speaker dimming, portrait exit flash
+- **Singularity fade repeats/stuck:** box-gone clips queued on a raw node were flushed after its first compiled '+' paragraph. Generated `src/data/box-gone-last-lines.json` (13,500 cues/2,992 stories; 3,182 multi-page) mapping final compiled paragraph per raw node. `injectCgEffectTags` adds `box-gone-last`; StoryTeller only flushes `flushBoxGoneClipsAtAdvance()` on marked final paragraph, keeping batch pending across internal advances; new-raw avg_anim boundary flushes leftover. New `test/box-gone-node-timing.test.ts` covers Singularity pages. Live `-16-2-1`: mask stayed 0 through first three raw2 pages, began fading only after final page advance.
+- **Blank-speaker dimming:** live trace showed `remote` was `Set{''}` from empty `:remote[]`; comm branch treated '' as speaker and dimmed every portrait. Filter empty ids in StoryTeller and `commFocusSpeakerId`; comm branch now passes `retainedSpeakerId`. Live `-44-a4-1a` blank narrator now AN94 bright (`dimmed:false`), RPK16 dimmed (`true`). `test/portrait-dimming-retains.test.ts`.
+- **Portrait leave flash:** `.sprite.sprite-leave-active { display:none !important; }` so removed portraits vanish into the transition instead of painting over incoming background. Targeted suites 6 files/46 tests passed; ESLint changed files exit0. Concurrent external edits still break advance-hold/black-point/chart tests; not touched.
+
+## Goal round 14 (2026-12-25) — Departure Time I opening opaque mask fix
+- Live trace of `-41-1-1first.txt` reproduced init/first line mask opacity 1 over opening narration: raw1 staging-only empty text carries `<黑屏1>0,10` (BlackMask1 speed10), which staging flush queued as a real clip; raw2 has no BlackMask2 reveal, so mask stayed opaque until an advance reset cleared it.
+- StoryTeller now tracks `hasDisplayedDialogue`; staging-only blank nodes before the first displayed dialogue turn drop queued `pendingBoxGoneClips` instead of applying an outgoing-box fade with no box. Mid-scene staging transitions (e.g. `-25-12-2first` raw8 after BOOM) still flush normally. Live `-41-1-1first`: init and all advances show mask0 with narration visible on black background, then command-room background + fade reveal at raw4. Targeted box-gone/dimming/global 4 files/28 tests passed; eslint clean.
+
+### Round 35 BIN_SlowIn disassembly evidence (parameters recovered and implemented in goal round 38)
+- Re-read AVGBackgroundController.BackgroundSlowIn RVA 0x1A31DA0 (.scratch/avg-reverse/work/bg_1a31da0.txt): clones prefabBackgroundTemp, calls TweenFade.Play on clone, parents clone under controller, calls ChangeBackgroundImage(new BIN), then Invoke(OnBackgroundSlowInFinish, constant at 0x183D0F1DC). Goal round 38 decoded that constant as **1.5 s** and recovered the serialized TweenFade (see below).
+
+## Goal round 38 (2026-12-25) — native `BIN_SlowIn` background fade restored
+
+- **Native parameters extracted (not guessed):** `AVGBackgroundController.prefabBackgroundTemp` (field +0x68) resolves to `BackGroundTemp` GameObject 13354 in `resources.assets` (RectTransform 158792, CanvasRenderer 89630, Image 227638, TweenFade 229053). Serialized TweenFade values: `from=0`, `to=1`, `usefrom=1`, `toOriginal=1`, `duration=1.5 s`, `delay=0`, `easeType=0` (DOTween `Ease.Unset`), `loop=0`, `looptype=0`, `PlayWhenStart=0`, `hideAlphaWhenAwake=0`, `switchMode=1`. The template has no CanvasGroup; `TweenFade.Play()` calls Awake, which adds one (alpha 1.0) and records `OriginalAlpha=1`, then `Play()` passes `Forward=true, Moveto=true` and sets alpha to `from=0` before `DOFade(OriginalAlpha=1, 1.5 s)`. `Ease.Unset` falls through the ease switch to the default `u*(2-u)` (OutQuad) branch (`EaseManager.Evaluate` RVA 0x2F14600). The native invoke constant at VA 0x183D0F1DC is bytes `00 00 c0 3f` = **1.5f** (the round-35 note of 1.0 s was a misread).
+- **Native sequence:** `BackgroundSlowIn` clones the template, parents it, starts the TweenFade, then calls `ChangeBackgroundImage(cloneImage, incomingBIN)`. The controller's own old background remains underneath. At 1.5 s `OnBackgroundSlowInFinish` calls `PlayEffect2(backgroundInfo)`, which installs the incoming BIN on the controller's base Image via `ChangeBackgroundImage`, then immediately destroys the clone. Net visible result: incoming BIN fades in over the old one with alpha `0→1` OutQuad over 1500 ms, with a seamless handoff at 1.5 s.
+- **Reader implementation:** new `src/story/binSlowIn.ts` (native constants, OutQuad sampler, overlay type); new `src/data/native-bg-slow-in-cues.json` maps all **7 raw occurrences** in `-20-3-2end.txt` (raw 86–91, 94; BIN 34/98/55/84/99/86/142) to compiled background lines 408/414/418/424/428/434/460 with their exact mirrored background URLs. `injectCgEffectTags` adds `bin-slow-in` to those lines (first one merges with `frame-start`).
+- **Runtime:** `StoryTeller.vue` consumes the directive on the same `:background` line and keeps the old background as base while passing an incoming overlay to `StoryScene.vue`; a wall-clock rAF samples `binSlowInOpacityAt(elapsed, 1500)` and at 1500 ms promotes the incoming URL/style and removes the overlay. The effect is owned by the existing plain **Camera & background motion** (`camera-shake`) toggle and master **Disable animations** (`reduceMotion`): disabled starts directly on the new background, turning it off mid-flight completes the handoff immediately, and reset/snapshot/unmount cancels cleanly. **Space/click/auto advance and held-skim** skip paths call `finishBackgroundSlowIn()` after the existing skip hooks, so slow fades are skippable by advancing/holding Space without altering any other motion path. No new UI/speed controls were added.
+- **CN propagation:** rebuilt `src/data/cn-effect-cues.json` with the current generator; CN now maps the same 7 `bin-slow-in` tokens onto CN background lines 414/420/424/430/434/440/466 (7 mapped / 0 unmapped). The regeneration also synced previously ungenerated `box-gone-last` tokens (13,462 total / 13,384 mapped), moving dataset totals to 43,070 occurrences / 42,826 mapped / 244 unmapped; `test/cn-effect-injection.test.ts` expectations updated.
+- **Checks:** new `test/bin-slow-in.test.ts` 4 tests + adjacent cue suites 50 tests passed; motion/wiring/advance/skim/CN regression batch 17 files 143 tests passed; `pnpm build-only` exit 0 (33.68 s) on the final SlowIn runtime edits; ESLint on agent-changed source/tests exit 0. A later rebuild after type-only cleanup was blocked by the concurrent external `src/story/covers.ts` mid-edit (`COLLECTION_PORTRAIT_CROP` export missing), and workspace `pnpm type-check` reports only that external file's `dollX`/`CoverCrop` error (our new/changed files type-clean); full tracked suite 5,208/5,219 with 11 failures confined to external catalog/cue-inventory generators (none in SlowIn/CN suites).
+- **Still open for this effect:** no live DOM timing trace or archived native-frame pixel comparison was captured this round (reader dev server not running); native binary disassembly/constants are exact, and the reader uses the same curve/duration, but pixel-level native-frame certification of the transition remains pending. Other unimplemented native effects (e.g. InputBox/ShootPanel interactions, native frame/shader/particle identity, `打海猫2`, full-chapter native-frame ledger) remain.

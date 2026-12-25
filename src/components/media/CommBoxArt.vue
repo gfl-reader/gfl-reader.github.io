@@ -18,7 +18,6 @@ import type { CommBoxSlot } from '../../story/communicationBox';
 import { COMM_BOX_SLOT_X } from '../../story/communicationBox';
 import {
   COMM_GLITCH_FRAME_STEP_SECONDS,
-  COMM_GLITCH_PRESENTATION_SCALE,
   COMM_SCAN_DEFAULTS,
   COMM_SCAN_PRESENTATION_SPACING_FACTOR,
   COMM_SCAN_STRIPE_SPEED_NATIVE,
@@ -27,6 +26,7 @@ import {
 } from '../../story/commScanEffect';
 import { settings } from '../../story/settings';
 import { effectivePortraitScale, resolvePortraitPrefab } from '../../story/portraitPrefabs';
+import { resolveAnimationControls } from '../../story/animationControls';
 
 const svgUrl = (source: string) => `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}")`;
 const FRAME_ART_URL = svgUrl(layerBordArt);
@@ -99,18 +99,31 @@ function prefersReducedMotion(): boolean {
     && typeof window.matchMedia === 'function'
     && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
-const motionReduced = computed(() => prefersReducedMotion());
+/** Comm lifetime/scan/glitch has its own enable control. */
+const commEffect = computed(() => resolveAnimationControls(settings).effects.comm);
+const motionReduced = computed(() => prefersReducedMotion()
+  || !commEffect.value.enabled);
 
-const rootStyle = computed<Record<string, string>>(() => ({
-  '--cu': `${props.unit}px`,
-  '--comm-raw': String(COMM_BOX_SLOT_X[slot.value]),
-  '--comm-art': FRAME_ART_URL,
-  '--comm-audio': AUDIO_ART_URL,
-  '--comm-top': PATTERN_ART_URL,
-  '--comm-labels': LABEL_ART_URL,
-  '--comm-scan-spacing': String(SCAN_STRIPE_SPACING),
-  '--comm-scan-duration': `${(SCAN_SWEEP_SECONDS / Math.max(0.05, settings.animationSpeed / 100)).toFixed(3)}s`,
-}));
+const rootStyle = computed<Record<string, string>>(() => {
+  const control = commEffect.value;
+  // 0 while disabled; otherwise native 100% timing.
+  const durationScale = control.enabled ? 1 : 0;
+  return {
+    '--cu': `${props.unit}px`,
+    '--comm-raw': String(COMM_BOX_SLOT_X[slot.value]),
+    '--comm-art': FRAME_ART_URL,
+    '--comm-audio': AUDIO_ART_URL,
+    '--comm-top': PATTERN_ART_URL,
+    '--comm-labels': LABEL_ART_URL,
+    '--comm-scan-spacing': String(SCAN_STRIPE_SPACING),
+    '--comm-scan-duration': `${(SCAN_SWEEP_SECONDS * durationScale).toFixed(3)}s`,
+    // Comm motion uses its own variables so portrait setting changes never
+    // leak into the comm lifecycle, focus envelope or slot slide.
+    '--comm-move-duration': `${(233.333 * durationScale).toFixed(3)}ms`,
+    '--comm-focus-duration': `${(266.667 * durationScale).toFixed(3)}ms`,
+    '--comm-focus-delay': `${(233.333 * durationScale).toFixed(3)}ms`,
+  };
+});
 
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 const rootRef = ref<HTMLDivElement | null>(null);
@@ -273,6 +286,12 @@ const IDLE_GLITCH: GlitchUniforms = {
 };
 
 let glTexture: GlTexture | null = null;
+/**
+ * PlayEffect advances its internal time by 0.032 per coroutine frame. The
+ * sampled burst lasts 13–19 frames; present it on the wall clock (one native
+ * frame = one 0.032 s step, full sampled duration) so 60/120/144 Hz displays
+ * all show the same visible entrance glitch instead of burning frames faster.
+ */
 let glitchBurst: { startedAt: number, durationSeconds: number, power: number,
   rgbRange: number } | null = null;
 let raf = 0;
@@ -416,14 +435,14 @@ function resizeCanvas() {
 }
 
 function triggerGlitch() {
-  if (disposed || prefersReducedMotion()) {
+  if (disposed || motionReduced.value) {
     glitchBurst = null;
     return;
   }
   const burst = sampleCommGlitchBurst();
   glitchBurst = {
     startedAt: performance.now(),
-    durationSeconds: (burst.durationMs / 1000) * COMM_GLITCH_PRESENTATION_SCALE,
+    durationSeconds: burst.frames * COMM_GLITCH_FRAME_STEP_SECONDS,
     power: burst.power,
     rgbRange: burst.rgbRange,
   };
@@ -475,35 +494,32 @@ function loadLineTexture(state: GlTexture) {
 
 function drawFrame(now: number) {
   const state = glTexture;
-  if (!state || prefersReducedMotion()) {
+  if (!state || motionReduced.value) {
     return;
   }
   const {
     gl, uniforms,
   } = state;
   const time = (now - startTime) / 1000;
-  const scanSpeedScale = Math.max(0.05, settings.animationSpeed / 100);
-  const scanDt = Math.max(0, (now - lastScanNow) / 1000) * scanSpeedScale;
+  const scanDt = Math.max(0, (now - lastScanNow) / 1000);
   lastScanNow = now;
-  if (scanSpeedScale > 0) {
-    if (scanGapLeft > 0) {
-      // Nothing on screen between the single and the double pass.
-      scanGapLeft -= scanDt;
-      if (scanGapLeft <= 0) {
-        // Alternate modes only when the next sweep actually starts.
-        scanMode = scanMode === 'single' ? 'double' : 'single';
-        // A double sweep draws stripes at pos and pos + SCAN_STRIPE_SPACING,
-        // so start one spacing further above the mask to keep BOTH off-screen
-        // until they enter from the top edge (never pop in mid-box).
-        scanPosition = -SCAN_EDGE_MARGIN
-          - (scanMode === 'double' ? SCAN_STRIPE_SPACING : 0);
-      }
-    } else {
-      scanPosition += scanDt * COMM_SCAN_STRIPE_SPEED_NATIVE;
-      if (scanPosition > MASK_HEIGHT_SETTLED + SCAN_EDGE_MARGIN) {
-        // End of sweep: gap, then the other mode.
-        scanGapLeft = 2;
-      }
+  if (scanGapLeft > 0) {
+    // Nothing on screen between the single and the double pass.
+    scanGapLeft -= scanDt;
+    if (scanGapLeft <= 0) {
+      // Alternate modes only when the next sweep actually starts.
+      scanMode = scanMode === 'single' ? 'double' : 'single';
+      // A double sweep draws stripes at pos and pos + SCAN_STRIPE_SPACING,
+      // so start one spacing further above the mask to keep BOTH off-screen
+      // until they enter from the top edge (never pop in mid-box).
+      scanPosition = -SCAN_EDGE_MARGIN
+        - (scanMode === 'double' ? SCAN_STRIPE_SPACING : 0);
+    }
+  } else {
+    scanPosition += scanDt * COMM_SCAN_STRIPE_SPEED_NATIVE;
+    if (scanPosition > MASK_HEIGHT_SETTLED + SCAN_EDGE_MARGIN) {
+      // End of sweep: gap, then the other mode.
+      scanGapLeft = 2;
     }
   }
   let offsets = IDLE_GLITCH;
@@ -516,6 +532,7 @@ function drawFrame(now: number) {
       glitchBurst = null;
       offsets = IDLE_GLITCH;
     } else {
+      // Continuous wall-clock step; never advance by rendered-frame count.
       const step = elapsedMs / (COMM_GLITCH_FRAME_STEP_SECONDS * 1000);
       const env = commGlitchEnvelopeAtFrame(step, durationSeconds, power);
       const randomSigned = () => (Math.random() * 2 - 1) * rgbRange * env
@@ -565,7 +582,7 @@ function drawFrame(now: number) {
 }
 
 function frame(now: number) {
-  if (disposed || !glTexture || prefersReducedMotion()) {
+  if (disposed || !glTexture || motionReduced.value) {
     raf = 0;
     return;
   }
@@ -590,7 +607,7 @@ function stopShaderMotion() {
  */
 function resumeShaderMotion() {
   stopShaderMotion();
-  if (disposed || !glTexture || prefersReducedMotion()) {
+  if (disposed || !glTexture || motionReduced.value) {
     return;
   }
   const now = performance.now();
@@ -718,14 +735,14 @@ onUnmounted(() => {
   height: 100%;
   transform: none !important;
   /* Same linear portrait color/focus envelope as ordinary sprites. */
-  transition: opacity var(--reader-portrait-move-duration, 233.333ms) linear;
+  transition: opacity var(--comm-move-duration, 233.333ms) linear;
   filter: none;
   overflow: visible;
   pointer-events: none;
 }
 .sprite.comm-box.sprite-enter-active,
 .sprite.comm-box.sprite-leave-active {
-  animation: comm-lifecycle var(--reader-portrait-move-duration, 233.333ms) linear both;
+  animation: comm-lifecycle var(--comm-move-duration, 233.333ms) linear both;
 }
 @keyframes comm-lifecycle {
   from { visibility: visible; }
@@ -741,16 +758,16 @@ onUnmounted(() => {
   overflow: hidden;
   transform: translate(-50%, -50%);
   translate: calc(var(--cu) * (var(--comm-raw) - 79)) 0;
-  transition: translate var(--reader-portrait-move-duration, 233.333ms) linear;
+  transition: translate var(--comm-move-duration, 233.333ms) linear;
   background: transparent;
   isolation: isolate;
   will-change: height, transform, opacity;
 }
 .sprite.comm-box.sprite-enter-active .comm-card {
-  animation: comm-show var(--reader-portrait-move-duration, 233.333ms) linear both;
+  animation: comm-show var(--comm-move-duration, 233.333ms) linear both;
 }
 .sprite.comm-box.sprite-leave-active .comm-card {
-  animation: comm-hide var(--reader-portrait-move-duration, 233.333ms) linear both;
+  animation: comm-hide var(--comm-move-duration, 233.333ms) linear both;
 }
 .comm-white {
   position: absolute;
@@ -825,8 +842,8 @@ onUnmounted(() => {
   display: block;
   pointer-events: none;
   user-select: none;
-  transition: filter var(--reader-portrait-duration, 0.266667s) linear
-    var(--reader-portrait-focus-delay, 0.233333s);
+  transition: filter var(--comm-focus-duration, 0.266667s) linear
+    var(--comm-focus-delay, 0.233333s);
 }
 .comm-portrait-dimmed {
   filter: brightness(0.4);

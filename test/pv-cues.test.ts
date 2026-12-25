@@ -1,12 +1,16 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  NATIVE_VIDEO_END_BACKGROUND_PATHS,
   STORY_VIDEO_CUE_DATA,
+  findStoryVideoDefinition,
   getStoryPvCues,
   getStoryVideoCues,
   isStoryPvCue,
   normalizeStoryKey,
+  storyVideoEndBackground,
+  storyVideoEndBackgroundPath,
 } from '../src/story/pvCues';
 
 const storiesDir = resolve(process.cwd(), 'public/stories');
@@ -23,24 +27,29 @@ interface CutsceneAnchor {
 }
 
 describe('native AVG story video cues', () => {
-  it('accounts for every confirmed raw AVG movie-triggering common_effect', () => {
+  it('accounts for every confirmed raw AVG movie-triggering common_effect and Credits2 cue', () => {
     const all = Object.values(STORY_VIDEO_CUE_DATA.stories).flat();
     expect(STORY_VIDEO_CUE_DATA.counts).toEqual({
-      totalCues: 34,
-      stories: 27,
-      distinctVideosUsed: 17,
-      cutsceneCues: 11,
-      cutsceneStories: 11,
+      totalCues: 43,
+      stories: 36,
+      distinctVideosUsed: 23,
+      cutsceneCues: 20,
+      cutsceneStories: 20,
       transitionCues: 7,
       overlayCues: 16,
       installedAvgVideoPrefabs: 19,
+      credits2Cues: 10,
+      credits2Stories: 9,
+      credits2Videos: 7,
+      unresolvedCredits2Cues: 5,
+      excludedTestCredits2Cues: 1,
     });
-    expect(all).toHaveLength(34);
-    expect(all.filter((cue) => cue.kind === 'cutscene')).toHaveLength(11);
+    expect(all).toHaveLength(43);
+    expect(all.filter((cue) => cue.kind === 'cutscene')).toHaveLength(20);
     expect(all.filter((cue) => cue.kind === 'transition')).toHaveLength(7);
     expect(all.filter((cue) => cue.kind === 'overlay')).toHaveLength(16);
-    expect(new Set(all.map((cue) => cue.video))).toHaveLength(17);
-    expect(Object.keys(STORY_VIDEO_CUE_DATA.videos)).toHaveLength(19);
+    expect(new Set(all.map((cue) => cue.video))).toHaveLength(23);
+    expect(Object.keys(STORY_VIDEO_CUE_DATA.videos)).toHaveLength(26);
   });
 
   it('maps every cue onto an existing compiled chunk and a known installed movie', () => {
@@ -145,6 +154,114 @@ describe('native AVG story video cues', () => {
     });
   });
 
+  it('anchors all ten installed Credits2 ending films at their exact compiled lines', () => {
+    const expected: Record<string, (CutsceneAnchor & {
+      code: string; wait: boolean; endBackgroundId: null;
+    })[]> = {
+      '-74-a-38.txt': [{
+        story: '-74-a-38.txt',
+        rawLine: 23,
+        line: 90,
+        textLine: 92,
+        code: '202412Activity_ED',
+        wait: true,
+        endBackgroundId: null,
+      }],
+      '-74-s-1.txt': [{
+        story: '-74-s-1.txt',
+        rawLine: 2,
+        line: 12,
+        textLine: 14,
+        code: '202412Activity_Video2',
+        wait: true,
+        endBackgroundId: null,
+      }],
+      '-74-s-2.txt': [{
+        story: '-74-s-2.txt',
+        rawLine: 2,
+        line: 12,
+        textLine: 14,
+        code: '202412Activity_Video3',
+        wait: true,
+        endBackgroundId: null,
+      }],
+      '-74-s-3.txt': [{
+        story: '-74-s-3.txt',
+        rawLine: 2,
+        line: 12,
+        textLine: 14,
+        code: '202412Activity_Video1',
+        wait: true,
+        endBackgroundId: null,
+      }],
+      '-74-s-4.txt': [{
+        story: '-74-s-4.txt',
+        rawLine: 2,
+        line: 12,
+        textLine: 14,
+        code: '202412Activity_Video2',
+        wait: true,
+        endBackgroundId: null,
+      }],
+      '-74-s-5.txt': [{
+        story: '-74-s-5.txt',
+        rawLine: 2,
+        line: 12,
+        textLine: 14,
+        code: '202412Activity_Video3',
+        wait: true,
+        endBackgroundId: null,
+      }],
+      '-74-s-6.txt': [{
+        story: '-74-s-6.txt',
+        rawLine: 2,
+        line: 12,
+        textLine: 14,
+        code: '202412Activity_Video4',
+        wait: true,
+        endBackgroundId: null,
+      }],
+      '-74-s-7.txt': [{
+        story: '-74-s-7.txt',
+        rawLine: 2,
+        line: 12,
+        textLine: 14,
+        code: '202412Activity_Video4',
+        wait: true,
+        endBackgroundId: null,
+      }],
+      '-77-a-46.txt': [
+        {
+          story: '-77-a-46.txt',
+          rawLine: 76,
+          line: 296,
+          textLine: 298,
+          code: '202509Activity_ED1',
+          wait: true,
+          endBackgroundId: null,
+        },
+      ],
+    };
+    Object.entries(expected).forEach(([story, anchors]) => {
+      expect(getStoryPvCues(story), story).toEqual(anchors.map((anchor) => ({
+        line: anchor.line,
+        rawLine: anchor.rawLine,
+        textLine: anchor.textLine,
+        code: anchor.code,
+        video: anchor.code,
+        kind: 'cutscene',
+        wait: anchor.wait,
+        endBackgroundId: anchor.endBackgroundId,
+      })));
+    });
+    // Audio-bearing native endings are PV cues (blocking, no endBG), while
+    // the ink/noise effect rows stay outside getStoryPvCues().
+    expect(getStoryPvCues('-44-a1-1-1.txt')).toEqual([]);
+    expect(getStoryPvCues('-77-a-46.txt').map((cue) => cue.video))
+      .toEqual(['202509Activity_ED1']);
+    expect(getStoryPvCues('-77-a-46-postcredits.txt')).toEqual([]);
+  });
+
   it('keeps ink transitions, noise overlays and unused test prefabs out of PV cues', () => {
     expect(getStoryPvCues('-44-a1-1-1.txt')).toEqual([]);
     expect(getStoryVideoCues('-44-a1-1-1.txt')).toEqual([{
@@ -230,6 +347,146 @@ describe('native AVG story video cues', () => {
     expect(STORY_VIDEO_CUE_DATA.videos.AVG_ink6).toMatchObject({
       frames: 144, durationSeconds: 6,
     });
+  });
+
+  it('records the Credits2 ending films with preserved embedded audio and no prefab/endBG', () => {
+    const credits2 = Object.fromEntries(
+      Object.entries(STORY_VIDEO_CUE_DATA.videos)
+        .filter(([, definition]) => definition.opcode === 'Credits2'),
+    );
+    expect(Object.keys(credits2).sort()).toEqual([
+      '202412Activity_ED', '202412Activity_Video1', '202412Activity_Video2',
+      '202412Activity_Video3', '202412Activity_Video4',
+      '202509Activity_ED1', '202509Activity_ED2',
+    ]);
+    Object.values(credits2).forEach((definition) => {
+      expect(definition).toMatchObject({
+        prefab: null,
+        opcode: 'Credits2',
+        kind: 'cutscene',
+        file: `${definition.videoCode}.usm.bytes`,
+        relativePath: `StreamingAssets/Res/Pc/${definition.videoCode}.usm.bytes`,
+        container: 'CRI USM (CRID)',
+        videoCodec: 'mpeg1video',
+        width: 1280,
+        height: 720,
+        displayAspectRatio: '16:9',
+        frameRate: '24/1',
+        prefabAudioTrigger: null,
+        playerLua: null,
+        endBackgroundId: null,
+      });
+    });
+    expect(credits2['202412Activity_ED']).toMatchObject({
+      bytes: 105927168,
+      frames: 5300,
+      durationSeconds: 220.8333,
+      embeddedAudio: {
+        codec: 'hca', sampleRate: 48000, channels: 2, durationSeconds: 220.7787,
+      },
+    });
+    expect(credits2['202509Activity_ED1']).toMatchObject({
+      bytes: 114435328,
+      frames: 5781,
+      durationSeconds: 240.875,
+      embeddedAudio: {
+        codec: 'hca', sampleRate: 48000, channels: 2, durationSeconds: 240.8533,
+      },
+    });
+    expect(credits2['202509Activity_ED2']).toMatchObject({
+      frames: 509,
+      durationSeconds: 21.2083,
+      embeddedAudio: {
+        codec: 'hca', sampleRate: 48000, channels: 2, durationSeconds: 21.184,
+      },
+    });
+    // Video-only activity clips keep no fabricated audio stream metadata.
+    expect(credits2['202412Activity_Video1']).toMatchObject({
+      frames: 291, durationSeconds: 12.125, embeddedAudio: null,
+    });
+    expect(credits2['202412Activity_Video4']).toMatchObject({
+      frames: 361, durationSeconds: 15.0417, embeddedAudio: null,
+    });
+    expect(credits2['202412Activity_Video2'].embeddedAudio).toMatchObject({
+      codec: 'hca', sampleRate: 48000, channels: 2,
+    });
+    expect(credits2['202412Activity_Video3'].embeddedAudio).toMatchObject({
+      codec: 'hca', sampleRate: 48000, channels: 2,
+    });
+  });
+
+  it('documents unresolved legacy Credits2 cues without fabricating definitions', () => {
+    const unresolved = STORY_VIDEO_CUE_DATA.unresolvedCredits2;
+    expect(unresolved).toHaveLength(5);
+    expect(unresolved.map((cue) => [cue.story, cue.line, cue.rawLine, cue.textLine, cue.video]))
+      .toEqual([
+        ['-48-6-12.txt', 382, 119, 382, '2021Summer_Credit'],
+        ['-51-4-14.txt', 456, 131, 456, '2022Winter_Credit'],
+        ['-54-o-15.txt', 222, 58, 222, '2022Summer_Credit'],
+        ['-58-3-f20.txt', 322, 98, 322, '2023Spring_Credit'],
+        ['-70-a-22.txt', 338, 95, 338, '202407Activity_Credit'],
+      ]);
+    unresolved.forEach((cue) => {
+      expect(cue.reason).toContain('No exact-name USM installed');
+      expect(mirroredLines(cue.story)[cue.line - 1]?.trim(), `${cue.story}:${cue.line}`)
+        .toBeTruthy();
+      expect(mirroredLines(cue.story)[cue.textLine - 1]).toMatch(/<p>.*<\/p>/);
+      expect(STORY_VIDEO_CUE_DATA.videos[cue.video]).toBeUndefined();
+      expect(findStoryVideoDefinition(cue.video)).toBeUndefined();
+      expect(getStoryVideoCues(cue.story).some((mapped) => mapped.rawLine === cue.rawLine))
+        .toBe(false);
+    });
+    const excluded = STORY_VIDEO_CUE_DATA.excludedTestCredits2;
+    expect(excluded).toEqual([expect.objectContaining({
+      story: '-99-1-1.txt',
+      line: 26,
+      rawLine: 7,
+      textLine: 28,
+      video: '2022Winter_Credit',
+    })]);
+    expect(excluded[0]?.reason).toContain('unused development Credits2 test file');
+    expect(STORY_VIDEO_CUE_DATA.stories['-99-1-1.txt']).toBeUndefined();
+    expect(getStoryVideoCues('-99-1-1.txt')).toEqual([]);
+    expect(findStoryVideoDefinition('2022Winter_Credit')).toBeUndefined();
+  });
+
+  it('resolves native endBackgroundId values to existing reader background assets', () => {
+    expect(NATIVE_VIDEO_END_BACKGROUND_PATHS).toEqual({
+      9: '/images/background/black.png',
+      183: '/images/background/fullwhite.png',
+    });
+    expect(storyVideoEndBackgroundPath(9)).toBe('/images/background/black.png');
+    expect(storyVideoEndBackgroundPath(183)).toBe('/images/background/fullwhite.png');
+    expect(storyVideoEndBackgroundPath(null)).toBeNull();
+    expect(storyVideoEndBackgroundPath(undefined)).toBeNull();
+    // Id 61 belongs only to the unused AVGVideo_Test01 prefab.
+    expect(storyVideoEndBackgroundPath(61)).toBeNull();
+    expect(storyVideoEndBackground('DoomsdayClock01')).toBe('/images/background/black.png');
+    expect(storyVideoEndBackground('ink2')).toBe('/images/background/black.png');
+    expect(storyVideoEndBackground('NoiseVideo')).toBe('/images/background/fullwhite.png');
+    expect(storyVideoEndBackground('AllSeeingEye01')).toBeNull();
+    expect(storyVideoEndBackground('202412Activity_ED')).toBeNull();
+    expect(storyVideoEndBackground('unknown')).toBeNull();
+    expect(storyVideoEndBackground(null)).toBeNull();
+    expect(findStoryVideoDefinition('ink1')?.prefab).toBe('AVG_ink1');
+    const referencedBackgrounds = new Set<string>();
+    Object.values(STORY_VIDEO_CUE_DATA.videos)
+      .filter((definition) => definition.kind !== 'test')
+      .forEach((definition) => {
+        const path = storyVideoEndBackgroundPath(definition.endBackgroundId);
+        if (definition.endBackgroundId === null) {
+          expect(path, definition.videoCode).toBeNull();
+          return;
+        }
+        expect(path, definition.videoCode).not.toBeNull();
+        const file = resolve(process.cwd(), 'public', path!.replace(/^\//, ''));
+        expect(existsSync(file), file).toBe(true);
+        referencedBackgrounds.add(path!);
+      });
+    expect([...referencedBackgrounds].sort()).toEqual([
+      '/images/background/black.png',
+      '/images/background/fullwhite.png',
+    ]);
   });
 
   it('normalizes mirror keys the same way as the existing cue injector', () => {

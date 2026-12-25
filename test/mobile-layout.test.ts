@@ -62,7 +62,8 @@ describe('device-normalized dialogue sizing', () => {
     assert.ok(scene.includes('env(safe-area-inset-left, 0px)'));
     assert.ok(scene.includes('--dialog-min-inset: 12px;'));
     assert.ok(scene.includes('font-size: calc(\n    3.646 * var(--dialog-vmin)'));
-    assert.ok(scene.includes('height: calc(18.23 * var(--dialog-vmin) * var(--reader-text-scale, 1));'));
+    assert.ok(scene.includes('18.23 * var(--dialog-vmin) * var(--reader-text-scale, 1)'));
+    assert.ok(scene.includes('- 8.107 * var(--dialog-ui-vmin) * var(--reader-text-scale, 1)'));
     assert.ok(!scene.includes('width: min(120vmin'));
     assert.ok(!scene.includes('calc(3.646vmin'));
 
@@ -89,7 +90,7 @@ describe('device-normalized dialogue sizing', () => {
     assert.ok(scene.includes('@pointermove="moveBoxResize"'));
     assert.ok(scene.includes('@pointerup="endBoxResize"'));
     assert.ok(scene.includes('@pointercancel="endBoxResize"'));
-    assert.ok(scene.includes('width: min(100%, calc(45.08 * var(--dialog-vmin)));'));
+    assert.ok(scene.includes('width: min(100%, calc(45.08 * var(--dialog-ui-vmin)));'));
     assert.ok(scene.includes('touch-action: none;'));
     assert.ok(scene.includes('cursor: ns-resize;'));
     // StoryTeller no longer forwards the legacy saved width setting.
@@ -98,8 +99,12 @@ describe('device-normalized dialogue sizing', () => {
   });
 
   test('JS measurements share the normalized unit and react to orientation/viewport', () => {
-    assert.ok(scene.includes("import { readerDialogVmin } from '../../story/readerLayout';"));
-    assert.ok(scene.includes('readerDialogVmin(\n    window.innerWidth, window.innerHeight, readerUsesNormalizedLayout()'));
+    assert.ok(scene.includes(
+      "import { readerDialogVmin, readerUsesNormalizedLayout } from '../../story/readerLayout';",
+    ));
+    assert.ok(scene.includes(
+      'readerDialogVmin(window.innerWidth, window.innerHeight, readerUsesNormalizedLayout()',
+    ));
     assert.ok(scene.includes('new ResizeObserver(measureStage)'));
     assert.ok(scene.includes("window.addEventListener('orientationchange', countViewportResize);"));
     assert.ok(scene.includes("window.visualViewport?.addEventListener('resize', countViewportResize);"));
@@ -159,7 +164,9 @@ describe('fixed toolbar/timeline controls and compact mobile timeline', () => {
 
 describe('mobile stage selection', () => {
   test('map modal lives at the always-mounted simulator root, outside the lazy drawer', () => {
-    assert.ok(simulator.includes("import StoryChart from './StoryChart.vue';"));
+    assert.ok(simulator.includes(
+      "const StoryChart = defineAsyncComponent(() => import('./StoryChart.vue'));",
+    ));
     assert.ok(simulator.includes('const showStageMap = ref(false);'));
     assert.ok(simulator.includes('stageMapEp.value = ep;'));
     assert.ok(simulator.includes('showStageMap.value = true;'));
@@ -168,7 +175,7 @@ describe('mobile stage selection', () => {
     assert.ok(simulator.includes('<span>Stage selection</span>'));
     assert.ok(simulator.includes('v-if="showStageMap" :ep-name="stageMapEp"'));
     assert.ok(simulator.includes(':focus-key="stageMapFocus" @update:value="selectStageFromMap"'));
-    assert.ok(simulator.includes('@open-map="(ep) => openMapForEp(ep, \'\')"'));
+    assert.ok(simulator.includes('@open-map="openMap"'));
     assert.ok(!simulator.includes('storyList.value?.openMap'));
     // The modal must not be nested inside the drawer content.
     const drawerEnd = simulator.indexOf('</n-drawer>');
@@ -176,10 +183,10 @@ describe('mobile stage selection', () => {
     assert.ok(modalIndex > drawerEnd && modalIndex > 0);
   });
 
-  test('drawer menu emits open-map, is renamed, and no longer owns the chart modal', () => {
-    assert.ok(list.includes("'open-map': [ep: string],"));
-    assert.ok(list.includes("emit('open-map', v.split('|')[1]);"));
-    assert.ok(list.includes("'Stage selection']"));
+  test('drawer menu mirrors the home tabs and no longer owns the chart modal', () => {
+    assert.ok(list.includes('homeMenu(props.section ?? \'all\')'));
+    assert.ok(!list.includes("'Stage selection']"));
+    assert.ok(!list.includes('chapterPresets'));
     assert.ok(!list.includes('story-map-modal'));
     assert.ok(!list.includes('showMap'));
     assert.ok(!list.includes('StoryChart'));

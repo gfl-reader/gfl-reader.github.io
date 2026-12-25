@@ -9,6 +9,9 @@ const orderView = read('../src/components/simulator/ReadingOrderView.vue');
 const simulator = read('../src/components/simulator/StorySimulator.vue');
 const spriteImage = read('../src/components/media/SpriteImage.vue');
 const dirtyEffect = read('../src/components/viewer/CgDirtyEffect.vue');
+const circleOriginal = read('../src/assets/circle.svg');
+const circleOuter = read('../src/assets/circle-outer.svg');
+const circleInner = read('../src/assets/circle-inner.svg');
 
 describe('reader interaction regressions', () => {
   it('keeps the history log modal until the LOG control closes it', () => {
@@ -24,13 +27,66 @@ describe('reader interaction regressions', () => {
     expect(scene).toContain("target.closest('.button-slot')");
   });
 
-  it('starts chapter and entry cards at the first node without a resume prompt', () => {
-    expect(orderView).toContain('navigation.storyStartKey(keys[0])');
+  it('opens the last-read node and asks once before restoring or discarding its point', () => {
+    expect(orderView).toContain("import { unfinishedReadingTarget } from '../../story/readingCheckpoint';");
+    expect(orderView).toContain('const unfinished = unfinishedReadingTarget(flowKeys, progress.stories);');
+    expect(orderView).toContain("if (unfinished) {\n    emit('select', unfinished.key);\n    return;\n  }");
+    expect(orderView).toContain('navigation.chapterStartKey(chapter)');
     expect(orderView).not.toContain('function recommendedStart');
     expect(orderView).not.toContain('emit(\'select\', resumeKey.value)');
     expect(simulator).toContain('@select="openStoryFromMenu"');
-    expect(simulator).toContain('function openStoryFromMenu(key: string) {');
-    expect(simulator).toContain('resumePromptAllowed.value = false;');
+    expect(simulator).toContain('const resume = isResumableReadingRecord(progress.stories[key]);');
+    expect(simulator).toContain('autoResumeNext.value = false;');
+    expect(simulator).toContain('openStory(key, false, resume);');
+    expect(simulator).toContain('resumePromptAllowed.value = true;');
+    expect(simulator).not.toContain('autoResumeNext.value = resume;');
+    // The prompt is modal to advancing, auto, held skim, and keyboard.
+    expect(teller).toContain('if (showResumePrompt.value) {\n    cancelAuto();\n    return;\n  }');
+    expect(teller).toContain('if (showingHistory.value || showResumePrompt.value) {\n    cancelAuto();\n    return;\n  }');
+    expect(teller).toContain('if (showingHistory.value || showResumePrompt.value) {\n    return false;\n  }');
+    expect(teller).toContain('if (showResumePrompt.value) {\n    // The prompt owns focus; never advance the node hidden underneath it.');
+    // Choosing Start over forgets the saved point immediately.
+    const startOverBody = teller.slice(
+      teller.indexOf('function startOver()'),
+      teller.indexOf('function resumeStory()'),
+    );
+    expect(startOverBody).toContain('clearSavedPosition(loadedStoryKey.value);');
+    expect(startOverBody).toContain('canPersist.value = persistenceEnabled.value;');
+    expect(startOverBody).not.toContain('saveProgressNow()');
+    expect(teller).toContain('watch(showResumePrompt, async (shown) => {');
+    expect(teller).toContain('<button ref="resumeButtonEl" @click="resumeStory">Resume</button>');
+  });
+
+  it('offers Resume and Next chapter together with an unfinished-aware target', () => {
+    // Next chapter is selected from the whole reading order, never from the
+    // last-read chapter's position; an unfinished Resume chapter is excluded.
+    expect(orderView).toContain(
+      'const skip = resumeTarget.value ? resumeReadingEntry.value : undefined;',
+    );
+    expect(orderView).toContain(
+      'nextUnfinishedReadingEntry(navigation.readingOrder, isStoryRead, skip)',
+    );
+    expect(orderView).not.toContain('const nextUnreadAfterLast');
+    // The banner offers Resume for an unfinished last-read chapter, restores
+    // its target through the resume event, and keeps Next chapter rendered.
+    expect(orderView).toContain(
+      'const flowKeys = navigation.flowOrderForChapter(entry.chapter)\n'
+      + '    .map((item) => item.key);\n'
+      + '  return unfinishedReadingTarget(flowKeys, progress.stories);',
+    );
+    expect(orderView).toContain("{{ resumeTarget ? 'Continue reading' : 'Last read' }}");
+    expect(orderView).toContain('<button v-if="resumeTarget" class="primary" @click="resume">');
+    expect(orderView).toContain('<button v-if="nextUnfinishedChapter" ref="resumeNextButton"');
+    expect(orderView).toContain("emit('resume', resumeTarget.value.key)");
+    // Home Resume auto-restores the saved line without the extra prompt, while
+    // card/menu opens still ask once.
+    expect(simulator).toMatch(
+      /function resumeStoryFromHome\(key: string\) \{[\s\S]*?autoResumeNext\.value = true;[\s\S]*?resumePromptAllowed\.value = true;[\s\S]*?openStory\(key, false, true\);\n\}/,
+    );
+    expect(simulator).toMatch(
+      /function openStoryKeyDirect\(key: string\) \{[\s\S]*?autoResumeNext\.value = false;[\s\S]*?resumePromptAllowed\.value = true;/,
+    );
+    expect(teller).toContain('if (props.autoResume) {');
   });
 
   it('adds a settings-aware node veil and limits vertical resizing to the speaker tab', () => {
@@ -46,13 +102,13 @@ describe('reader interaction regressions', () => {
     expect(scene).toContain('.story-background.is-node-switching .sprites .sprite');
     expect(scene).toContain('.story-background.dialog-awaiting-reveal .dialog');
     expect(scene).toContain('clearNodeRevealTimer();');
-    expect(scene).toContain('280 * (100 / Math.max(1, speed))');
+    expect(scene).toContain('const fadeMs = masksEnabled.value ? 280 : 0;');
     // Width is normalized only; no right-edge pill/width handle or full-width
     // vertical strip. The grab hitbox is the raised speaker/name tab.
     expect(scene).not.toContain('resize-handle-side');
     expect(scene).not.toContain('startWidthResize');
     expect(scene).not.toContain('moveWidthResize');
-    expect(scene).toContain('width: min(100%, calc(45.08 * var(--dialog-vmin)));');
+    expect(scene).toContain('width: min(100%, calc(45.08 * var(--dialog-ui-vmin)));');
     expect(scene).toContain('cursor: ns-resize;');
   });
 
@@ -93,9 +149,60 @@ describe('reader interaction regressions', () => {
     expect(scene).toContain('animation: none !important;');
   });
 
+  it('fades the textbox with the scene, keeps blank backgrounds hidden, and spins only the continue ring', () => {
+    expect(scene).toContain('.fade-in.story-background:not(.blank) .background-image,');
+    expect(scene).toContain('.fade-in.story-background .dialog {');
+    expect(scene).toContain('animation: fade-in 1s linear 0s 1;');
+    expect(scene).toContain("import circleOuterSvg from '../../assets/circle-outer.svg?raw';");
+    expect(scene).toContain("import circleInnerSvg from '../../assets/circle-inner.svg?raw';");
+    expect(scene).toContain('class="loaded-circle continue-ring"');
+    expect(scene).toContain('<span class="continue-ring__outer" v-html="circleOuterSvg"></span>');
+    expect(scene).toContain('<span class="continue-ring__inner" v-html="circleInnerSvg"></span>');
+    expect(scene).toContain('animation: continue-spin 6s linear infinite;');
+    expect(scene).toContain('animation: continue-spin 2s linear infinite;');
+    expect(scene).not.toContain('animation: continue-spin 4s linear infinite;');
+    expect(scene).toContain('@keyframes continue-spin {');
+    expect(scene).toContain("'motion-disabled': reduceMotion");
+    expect(scene).toContain('.story-background.motion-disabled .dialog .corner .loaded-circle svg,');
+    expect(scene).toContain('.story-background.motion-disabled .loading-spinner svg {');
+  });
+
+  it('keeps the dialogue box hidden until its first reveal animation starts', () => {
+    expect(scene).toContain('const dialogPreReveal = ref(true);');
+    expect(scene).toContain("'dialog-pre-reveal': dialogPreReveal");
+    expect(scene).toContain('.story-background.dialog-awaiting-reveal .dialog,\n.story-background.dialog-pre-reveal .dialog {');
+    expect(scene).toContain('dialogPreReveal.value = false;');
+    // The pre-reveal flag clears immediately before the WAAPI keyframes start.
+    expect(scene).toMatch(
+      /dialogPreReveal\.value = false;\s+const keyframes = dialogAnimationKeyframes\('in'\);/,
+    );
+  });
+
+  it('splits the continue ring into outer and inner paths without altering geometry', () => {
+    const originalPaths = [...circleOriginal.matchAll(/\bd="([^"]+)"/g)].map((m) => m[1]);
+    const outerPath = /\bd="([^"]+)"/.exec(circleOuter)?.[1];
+    const innerPath = /\bd="([^"]+)"/.exec(circleInner)?.[1];
+    expect(originalPaths).toHaveLength(1);
+    expect(outerPath).toBeTruthy();
+    expect(innerPath).toBeTruthy();
+    expect(outerPath).not.toBe(innerPath);
+    // Both split paths must match the original source byte-for-byte so no arc
+    // flags drift during future edits (the inner return arc uses sweep=1).
+    expect(originalPaths[0]).toContain(outerPath!);
+    expect(originalPaths[0]).toContain(innerPath!);
+    expect(innerPath).toContain('A 2.3812521,2.3812505 0 1 1 6.4463371,6.4463243');
+  });
+
+  it('clears the previous compiled story before remounting the reader', () => {
+    expect(simulator).toContain('function clearCompiledStory() {\n  chunk.value = \'\';\n}');
+    expect((simulator.match(/clearCompiledStory\(\);/g) ?? []).length).toBe(3);
+    expect(simulator).toContain('showHome.value = true;\n    showMenu.value = false;\n    homeTab.value = \'reading\';\n    clearCompiledStory();');
+    expect(simulator).toContain('pendingReset.value = [];\n    clearCompiledStory();');
+  });
+
   it('opens the eyes on the background before revealing dialogue and portrait', () => {
     expect(teller).toContain("import { EYE_OPEN_DURATION_MS } from '../../story/eyeOpenEffect';");
-    expect(teller).toContain('EYE_OPEN_DURATION_MS * (100 / settings.animationSpeed)');
+    expect(teller).toContain('EYE_OPEN_DURATION_MS, motionControls.value, \'masks\'');
     expect(teller).toContain('pendingFxDisplayGateMs = Math.max(');
     // The deferred turn uses the ordinary sprite enter animation and normal
     // dialogue reveal; no eye-specific hiding or custom slide.
@@ -115,8 +222,8 @@ describe('reader interaction regressions', () => {
   });
 
   it('draws native scratch plates and covers wide stages without stretching', () => {
-    expect(dirtyEffect).toContain('nativeScratchImages[frame.plate]');
-    expect(dirtyEffect).toMatch(/scratch-plate-\$\{index\}\.png/);
+    expect(dirtyEffect).toMatch(/getCachedImage\(`\.\/cg-fx\/scratch-plate-\$\{frame\.plate\}\.png`\)/);
+    expect(dirtyEffect).not.toContain('new Image(');
     expect(dirtyEffect).toContain('Math.max(\n    fitted.width / CG_STAGE_WIDTH,');
     expect(dirtyEffect).toContain('ctx.drawImage(sprite, offsetX, offsetY, drawWidth, drawHeight);');
     expect(dirtyEffect).toContain('const stageScale = Math.min(\n    fitted.width / CG_STAGE_WIDTH,');

@@ -70,6 +70,12 @@ export interface ProgressState {
   version: 1;
   stories: Record<string, StoryProgress>;
   lastStory?: string;
+  /**
+   * Restore points for "Back to the choice" on branch splits that are no
+   * longer the last-read node. These never drive reading resume; only the
+   * single saved position on the last-read node does.
+   */
+  checkpoints: Record<string, StoryCheckpoint>;
   /** Event PV/ED media keys that have already been played, so they are skipped on re-visit. */
   playedMedia: string[];
 }
@@ -80,6 +86,8 @@ const MAX_HISTORY = 300;
 export const progress = reactive<ProgressState>({
   version: 1,
   stories: {},
+  lastStory: undefined,
+  checkpoints: {},
   playedMedia: [],
 });
 
@@ -101,8 +109,140 @@ function write() {
     version: progress.version,
     stories: progress.stories,
     lastStory: progress.lastStory,
+    checkpoints: progress.checkpoints,
     playedMedia: progress.playedMedia,
   } satisfies ProgressState).catch(() => { /* storage may be unavailable */ });
+}
+
+function checkpointsMap(): Record<string, StoryCheckpoint> {
+  if (!progress.checkpoints) {
+    progress.checkpoints = {};
+  }
+  return progress.checkpoints;
+}
+
+/**
+ * Remove the resumable reading position from a record. A choice/branch restore
+ * point is moved to the separate checkpoint map so explicit "Back to the
+ * choice" still works without keeping a resume position on every node.
+ */
+function stripSavedPosition(record: StoryProgress): {
+  record: StoryProgress;
+  checkpoint?: StoryCheckpoint;
+} {
+  const {
+    save, snapshot, history, checkpoint, ...stripped
+  } = record;
+  return {
+    record: stripped,
+    ...(checkpoint ? { checkpoint } : {}),
+  };
+}
+
+/**
+ * Keep a saved reading position only on `keepKey` (the last-read node); every
+ * other record keeps just its read/reading status. Branch restore points are
+ * preserved separately.
+ */
+function keepOnlySavedPosition(keepKey: string | undefined) {
+  const checkpoints = checkpointsMap();
+  Object.entries(progress.stories).forEach(([key, record]) => {
+    if (!record) {
+      return;
+    }
+    if (key === keepKey) {
+      if (record.checkpoint) {
+        delete checkpoints[key];
+      }
+      return;
+    }
+    const stripped = stripSavedPosition(record);
+    if (stripped.checkpoint) {
+      checkpoints[key] = stripped.checkpoint;
+    }
+    progress.stories[key] = stripped.record;
+  });
+}
+
+function cloneRecord(record: StoryProgress | undefined): StoryProgress | undefined {
+  if (!record) {
+    return undefined;
+  }
+  return {
+    ...record,
+    ...(record.checkpoint
+      ? {
+        checkpoint: {
+          ...record.checkpoint,
+          history: [...(record.checkpoint.history ?? [])],
+        },
+      }
+      : {}),
+  };
+}
+
+/**
+ * Loaded/imported progress may come from an older build that kept a saved
+ * position on every visited node. Retain only the last-read node's position
+ * (falling back to the newest saved node for legacy data without lastStory)
+ * and move all branch checkpoints to the separate map.
+ */
+function normalizeStoredProgress(
+  data: Partial<ProgressState> | undefined,
+): Pick<ProgressState, 'stories' | 'lastStory' | 'checkpoints' | 'playedMedia'> {
+  const rawStories = data?.stories && typeof data.stories === 'object' ? data.stories : {};
+  const stories: Record<string, StoryProgress> = {};
+  Object.entries(rawStories).forEach(([key, record]) => {
+    const cloned = cloneRecord(record);
+    if (cloned) {
+      stories[key] = cloned;
+    }
+  });
+  const checkpoints: Record<string, StoryCheckpoint> = {};
+  Object.entries(data?.checkpoints ?? {}).forEach(([key, checkpoint]) => {
+    if (checkpoint?.save && checkpoint.snapshot) {
+      checkpoints[key] = {
+        ...checkpoint,
+        history: [...(checkpoint.history ?? [])],
+      };
+    }
+  });
+  let lastStory = typeof data?.lastStory === 'string' ? data.lastStory : undefined;
+  if (lastStory === undefined) {
+    let latest: { key: string; updatedAt: number } | undefined;
+    Object.entries(stories).forEach(([key, record]) => {
+      if (!record.save && !record.snapshot) {
+        return;
+      }
+      const updatedAt = record.updatedAt ?? 0;
+      if (latest === undefined || updatedAt >= latest.updatedAt) {
+        latest = { key, updatedAt };
+      }
+    });
+    lastStory = latest?.key;
+  }
+  Object.entries(stories).forEach(([key, record]) => {
+    if (key === lastStory) {
+      if (record.checkpoint) {
+        delete checkpoints[key];
+      }
+      return;
+    }
+    const stripped = stripSavedPosition(record);
+    if (stripped.checkpoint) {
+      checkpoints[key] = stripped.checkpoint;
+    }
+    stories[key] = stripped.record;
+  });
+  const playedMedia = Array.isArray(data?.playedMedia)
+    ? data?.playedMedia.filter((key): key is string => typeof key === 'string') ?? []
+    : [];
+  return {
+    stories,
+    lastStory,
+    checkpoints,
+    playedMedia,
+  };
 }
 
 function scheduleWrite() {
@@ -130,9 +270,11 @@ export function loadProgress(): Promise<void> {
   loadPromise = (async () => {
     const cached = storage.getCached<ProgressState>(STORAGE_KEY);
     if (cached?.version === 1) {
-      progress.stories = cached.stories ?? {};
-      progress.lastStory = cached.lastStory;
-      progress.playedMedia = cached.playedMedia ?? [];
+      const normalized = normalizeStoredProgress(cached);
+      progress.stories = normalized.stories;
+      progress.lastStory = normalized.lastStory;
+      progress.checkpoints = normalized.checkpoints;
+      progress.playedMedia = normalized.playedMedia;
     }
     loaded = true;
     progressReady.value = true;
@@ -140,9 +282,11 @@ export function loadProgress(): Promise<void> {
     const stored = await storage.get<ProgressState>(STORAGE_KEY);
     // Never overwrite changes the reader made while IndexedDB was opening.
     if (stored?.version === 1 && revision === startRevision) {
-      progress.stories = stored.stories ?? {};
-      progress.lastStory = stored.lastStory;
-      progress.playedMedia = stored.playedMedia ?? [];
+      const normalized = normalizeStoredProgress(stored);
+      progress.stories = normalized.stories;
+      progress.lastStory = normalized.lastStory;
+      progress.checkpoints = normalized.checkpoints;
+      progress.playedMedia = normalized.playedMedia;
     }
   })();
   return loadPromise;
@@ -162,7 +306,35 @@ export function isStoryStarted(key: string): boolean {
 
 export function setLastStory(key: string) {
   progress.lastStory = key;
+  keepOnlySavedPosition(key);
   scheduleWrite();
+}
+
+/** Choice/branch restore point for a node, including non-last-read splits. */
+export function getStoryCheckpoint(key: string): StoryCheckpoint | undefined {
+  return progress.stories[key]?.checkpoint ?? progress.checkpoints?.[key];
+}
+
+/**
+ * Forget a node's saved reading position. Used when the reader chooses
+ * "Start over" so the prompt does not return and the node restarts cleanly.
+ */
+export function clearSavedPosition(key: string) {
+  const record = progress.stories[key];
+  if (record) {
+    delete record.save;
+    delete record.snapshot;
+    delete record.history;
+    delete record.checkpoint;
+    delete record.language;
+  }
+  if (progress.checkpoints && key in progress.checkpoints) {
+    delete progress.checkpoints[key];
+  }
+  revision += 1;
+  if (loaded) {
+    write();
+  }
 }
 
 /**
@@ -179,6 +351,10 @@ export function recordStoryState(
   },
 ) {
   const previous = progress.stories[key];
+  keepOnlySavedPosition(key);
+  if (state.checkpoint) {
+    delete checkpointsMap()[key];
+  }
   progress.stories[key] = {
     status: state.snapshot.ended || previous?.status === 'read' ? 'read' : 'reading',
     language: state.language,
@@ -205,6 +381,7 @@ export function markStoryFinished(key: string) {
     record.status = 'read';
     record.updatedAt = Date.now();
   }
+  keepOnlySavedPosition(progress.lastStory);
   scheduleWrite();
 }
 
@@ -219,7 +396,12 @@ export function markMediaPlayed(key: string) {
     return;
   }
   progress.playedMedia.push(key);
-  scheduleWrite();
+  // A finished PV is a one-time milestone; persist it immediately instead of
+  // waiting for the debounced progress flush so a quick refresh cannot replay it.
+  revision += 1;
+  if (loaded) {
+    write();
+  }
 }
 
 /**
@@ -230,8 +412,8 @@ export function setStoriesRead(keys: string[], read: boolean) {
     if (read) {
       const previous = progress.stories[key];
       if (previous) {
-        // Marking a visited step read must not discard its saved position or
-        // choice checkpoint (route navigation does this for earlier steps).
+        // Marking a visited step read preserves its record and status; only
+        // the last-read node keeps a saved reading position.
         previous.status = 'read';
         previous.updatedAt = Date.now();
       } else {
@@ -239,11 +421,13 @@ export function setStoriesRead(keys: string[], read: boolean) {
       }
     } else {
       delete progress.stories[key];
+      delete progress.checkpoints?.[key];
     }
   });
   if (progress.lastStory && keys.includes(progress.lastStory) && !read) {
     progress.lastStory = undefined;
   }
+  keepOnlySavedPosition(progress.lastStory);
   revision += 1;
   if (loaded) {
     write();
@@ -252,9 +436,13 @@ export function setStoriesRead(keys: string[], read: boolean) {
 
 export function clearStoryProgress(key: string) {
   delete progress.stories[key];
+  if (progress.checkpoints) {
+    delete progress.checkpoints[key];
+  }
   if (progress.lastStory === key) {
     progress.lastStory = undefined;
   }
+  keepOnlySavedPosition(progress.lastStory);
   revision += 1;
   if (loaded) {
     write();
@@ -287,11 +475,39 @@ export function statsFor(keys: string[]): ProgressStats {
   };
 }
 
+/**
+ * Progress over visible story nodes. Each node owns one or more script files
+ * (parts); it counts as read only after every part is read, and as reading as
+ * soon as any part has progress. This matches the reader chapter timeline.
+ */
+export function nodeStatsFor(nodes: readonly (readonly string[])[]): ProgressStats {
+  let read = 0;
+  let reading = 0;
+  nodes.forEach((files) => {
+    if (files.length === 0) {
+      return;
+    }
+    const records = files.map((key) => progress.stories[key]);
+    if (records.every((record) => record?.status === 'read')) {
+      read += 1;
+    } else if (records.some(Boolean)) {
+      reading += 1;
+    }
+  });
+  return {
+    total: nodes.length,
+    read,
+    reading,
+    unread: nodes.length - read - reading,
+  };
+}
+
 export function exportProgress(): string {
   return JSON.stringify({
     version: progress.version,
     stories: progress.stories,
     lastStory: progress.lastStory,
+    checkpoints: progress.checkpoints,
     playedMedia: progress.playedMedia,
   } satisfies ProgressState, null, 2);
 }
@@ -302,8 +518,11 @@ export async function importProgress(json: string): Promise<boolean> {
     if (parsed.version !== 1 || typeof parsed.stories !== 'object' || parsed.stories === null) {
       return false;
     }
-    progress.stories = parsed.stories;
-    progress.lastStory = typeof parsed.lastStory === 'string' ? parsed.lastStory : undefined;
+    const normalized = normalizeStoredProgress(parsed);
+    progress.stories = normalized.stories;
+    progress.lastStory = normalized.lastStory;
+    progress.checkpoints = normalized.checkpoints;
+    progress.playedMedia = normalized.playedMedia;
     revision += 1;
     write();
     return true;

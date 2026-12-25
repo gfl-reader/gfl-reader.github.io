@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -13,6 +15,7 @@ import {
   parseVisualDirective,
   sampleVisualOpacity,
   visualCommandFinished,
+  visualCommandEffectId,
   visualCommandWallMs,
   visualDirectiveForCue,
   type VisualCue,
@@ -40,19 +43,61 @@ describe('global visual effect cue dataset', () => {
       白屏1: 325, 白屏2: 443, 白屏3: 0, 白屏4: 0, 闪屏: 144, 白屏闪光: 4,
     });
     expect(GLOBAL_VISUAL_EFFECT_COUNTS.mappedCuesByTag).toEqual({
-      白屏1: 320, 白屏2: 427, 闪屏: 125, 白屏闪光: 4,
+      白屏1: 320, 白屏2: 437, 闪屏: 130, 白屏闪光: 4,
     });
     expect(GLOBAL_VISUAL_EFFECT_COUNTS.totalMappedCues).toBe(
       GLOBAL_VISUAL_EFFECT_CUES.length,
     );
-    expect(GLOBAL_VISUAL_EFFECT_CUES).toHaveLength(876);
+    expect(GLOBAL_VISUAL_EFFECT_CUES).toHaveLength(891);
     expect(GLOBAL_VISUAL_EFFECT_COUNTS.deduplicatedSameLineOccurrences).toBe(4);
-    expect(GLOBAL_VISUAL_EFFECT_COUNTS.mappedStories).toBe(308);
-    expect(GLOBAL_VISUAL_EFFECT_COUNTS.ignoredUnmapped).toBe(36);
+    expect(GLOBAL_VISUAL_EFFECT_COUNTS.mappedStories).toBe(317);
+    expect(GLOBAL_VISUAL_EFFECT_COUNTS.ignoredUnmapped).toBe(21);
     expect(GLOBAL_VISUAL_EFFECT_COUNTS.tagsWithNoRawOccurrence).toEqual(['白屏3', '白屏4']);
     expect(countGlobalVisualEffectCues()).toEqual({
-      'white-in': 320, 'white-out': 427, flicker: 125, 'white-pulse': 4,
+      'white-in': 320, 'white-out': 437, flicker: 130, 'white-pulse': 4,
     });
+  });
+
+  it('includes the 15 recovered white-out and flicker cues at structure-verified lines', () => {
+    expect(getGlobalVisualEffectCues('-62-2.txt').filter((cue) => cue.rawLine === 48))
+      .toMatchObject([{ compiledLine: 188, kind: 'white-out', durationSeconds: 1 }]);
+    expect(getGlobalVisualEffectCues('-72-a-20.txt').filter((cue) => cue.rawLine === 200))
+      .toMatchObject([{ compiledLine: 660, kind: 'white-out', durationSeconds: 1 }]);
+    expect(getGlobalVisualEffectCues('memoir/267_1.txt').filter((cue) => cue.rawLine === 117))
+      .toMatchObject([{ compiledLine: 378, kind: 'white-out' }]);
+    expect(getGlobalVisualEffectCues('memoir/6_1.txt')
+      .filter((cue) => cue.kind === 'white-out' && [51, 66, 88].includes(cue.rawLine))
+      .map((cue) => [cue.rawLine, cue.compiledLine]))
+      .toEqual([[51, 198], [66, 248], [88, 316]]);
+    expect(getGlobalVisualEffectCues('skin/2804.txt').filter((cue) => cue.rawLine === 72))
+      .toMatchObject([{ compiledLine: 308, kind: 'flicker', durationFrames: 11 }]);
+    expect(getGlobalVisualEffectCues('skin/2806.txt').filter((cue) => cue.kind === 'flicker')
+      .map((cue) => [cue.rawLine, cue.compiledLine, cue.durationFrames]))
+      .toEqual([[19, 66, 5], [46, 134, 5], [63, 182, 5], [79, 230, 5]]);
+    // The recovered cue is actually injected as a white-out directive.
+    const md = fs.readFileSync('public/stories/-62-2.txt', 'utf8');
+    expect(injectGlobalVisualEffectTags(md, '-62-2.txt').split('\n')[187]).toContain('visual:white-out');
+  });
+
+  it('anchors every recovered visual cue to its own raw node instead of another node line', () => {
+    // 39 dialogue-bearing cues were previously mapped to another raw node's
+    // compiled line (structure audit). Pin the largest clusters and samples.
+    expect(getGlobalVisualEffectCues('skin/2408.txt')
+      .filter((cue) => cue.kind === 'flicker' && [56, 62, 67, 71, 73, 78, 81, 87].includes(cue.rawLine))
+      .map((cue) => [cue.rawLine, cue.compiledLine]))
+      .toEqual([
+        [56, 170], [62, 186], [67, 204], [71, 214],
+        [73, 222], [78, 232], [81, 238], [87, 250],
+      ]);
+    expect(getGlobalVisualEffectCues('-70-a-16.txt').filter((cue) => cue.rawLine === 132))
+      .toMatchObject([{ kind: 'white-out', compiledLine: 500 }]);
+    expect(getGlobalVisualEffectCues('-32-4-2first.txt').filter((cue) => cue.rawLine === 37))
+      .toMatchObject([{ kind: 'white-out', compiledLine: 168 }]);
+    expect(getGlobalVisualEffectCues('-24-13-2first.txt').filter((cue) => cue.rawLine === 6))
+      .toMatchObject([{ kind: 'flicker', compiledLine: 22 }]);
+    expect(getGlobalVisualEffectCues('va11/va11_8.txt').filter((cue) => cue.kind === 'white-out')
+      .sort((a, b) => a.rawLine - b.rawLine).map((cue) => [cue.rawLine, cue.compiledLine]))
+      .toEqual([[101, 296], [163, 468]]);
   });
 
   it('has unique ids, valid compiled lines, and preserves helpful parameters', () => {
@@ -62,7 +107,7 @@ describe('global visual effect cue dataset', () => {
       expect(cue.compiledLine as number).toBeGreaterThan(0);
       ids.add(`${cue.story}:${cue.rawLine}:${cue.kind}`);
     });
-    expect(ids.size).toBe(876);
+    expect(ids.size).toBe(891);
     const ticks = GLOBAL_VISUAL_EFFECT_CUES.find(
       (cue) => cue.story === '-24-1-2first.txt' && cue.rawLine === 9,
     );
@@ -100,7 +145,7 @@ describe('global visual effect cue dataset', () => {
 
   it('keeps the optional alternate visuals for flicker events', () => {
     const flickers = GLOBAL_VISUAL_EFFECT_CUES.filter((cue) => cue.kind === 'flicker');
-    expect(flickers).toHaveLength(125);
+    expect(flickers).toHaveLength(130);
     const alternate = flickers.filter((cue) => cue.hasAlternateVisuals);
     expect(alternate.length).toBeGreaterThan(0);
     alternate.forEach((cue) => {
@@ -230,6 +275,25 @@ describe('visual command sampling and playback policy', () => {
     expect(visualCommandWallMs(strobe, { ambientEffects: false })).toBe(0);
     expect(visualCommandWallMs(command('white-pulse'), { ambientEffects: false })).toBe(0);
     expect(visualCommandWallMs(command('white-in'), { ambientEffects: false })).toBe(1000);
+    // Per-effect controls: disabled skips, non-positive speed is truly off
+    // (never clamped to a 1% crawl), and video-like zero is never finite.
+    expect(visualCommandWallMs(command('white-in'), { enabled: false })).toBe(0);
+    expect(visualCommandWallMs(strobe, { enabled: false })).toBe(0);
+    expect(visualCommandWallMs(command('white-in'), { animationSpeed: 0 })).toBe(0);
+    expect(visualCommandWallMs(command('white-in'), { animationSpeed: -25 })).toBe(0);
+    expect(visualCommandWallMs(strobe, { animationSpeed: 0 })).toBe(0);
+    expect(visualCommandWallMs(command('white-in'), { animationSpeed: Number.NaN })).toBe(0);
+    expect(visualCommandWallMs(command('white-in'), { animationSpeed: 25 })).toBe(4000);
+    expect(visualCommandWallMs(command('white-in'), { animationSpeed: 300 })).toBeCloseTo(1000 / 3, 8);
+  });
+
+  it('assigns white masks to masks and flicker/pulse flashes to ambient particles', () => {
+    expect(visualCommandEffectId('white-in')).toBe('masks');
+    expect(visualCommandEffectId('white-out')).toBe('masks');
+    expect(visualCommandEffectId('white-pulse-3')).toBe('masks');
+    expect(visualCommandEffectId('white-pulse-4')).toBe('masks');
+    expect(visualCommandEffectId('flicker')).toBe('ambient-particles');
+    expect(visualCommandEffectId('white-pulse')).toBe('ambient-particles');
   });
 });
 

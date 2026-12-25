@@ -13,14 +13,28 @@ import '@vue-flow/core/dist/style.css';
 import '@vue-flow/core/dist/theme-default.css';
 import '@vue-flow/minimap/dist/style.css';
 
-import { CHAPTER_GROUPS } from './edges';
+import { CHAPTER_GROUPS, CHAPTER_VIRTUAL_NODES } from './edges';
 import StoryNode from './StoryNode.vue';
 import {
-  gridEdgePath, layoutStoryChart, storyNodeWidth, type GridNode,
+  gridEdgePath, layoutStoryChart, type GridBounds, type GridNode,
 } from './chartLayout';
+import { bakedRouteMap, lookupBakedStageChart } from './chartBake';
+import { gridEdgeKey, routeGridEdges } from './gridRouting';
 import { getStoryProgress } from '../../story/progress';
 import { navigation } from '../../story/navigation';
 import { chapters as chapterPresets } from '../../story/chapterData';
+import {
+  activeStageEdgeIds, buildStageChartGraph, canonicalRouteForDeadEnds,
+  chapterHasDeadEnds, type StageMediaKind, type StageMediaNodeInfo,
+} from './stageChartGraph';
+import { isDualRandomnessChapterName } from '../../story/dualRandomness';
+import {
+  ISOMER_PARTS, isIsomerChapterName,
+} from '../../story/isomer';
+import {
+  LONGITUDINAL_CHARACTER_LANES, LONGITUDINAL_STRAIN_CHAPTER,
+} from '../../story/longitudinalStrain';
+import { buildDualRandomnessChart } from './dualRandomnessChart';
 
 function chapterForGraph(id: string) {
   const separator = id.indexOf('::');
@@ -49,9 +63,12 @@ interface NodeData {
   type: 'circ' | 'square' | 'star';
   group?: number;
   status?: 'unread' | 'reading' | 'read';
+  /** PV, credits roll, or event ED shown on the stage selector. */
+  media?: StageMediaKind;
+  laneId?: 'commander' | 'angelia';
 }
 
-function readStatus(key: string): NodeData['status'] {
+function readStatus(key: string): 'unread' | 'reading' | 'read' {
   const saved = getStoryProgress(key);
   if (!saved) {
     return 'unread';
@@ -97,35 +114,72 @@ function layout(chapter: string) {
   if (!chapterEntry || !stories || stories.length === 0) {
     return { nodes: [], edges: [], bounds: null };
   }
-  const inputs = stories.map((story) => {
-    const id = typeof story.files[0] === 'string' ? story.files[0] : story.files[0][0];
-    // Leave enough horizontal room for the rendered label, icon and status
-    // mark so neighbouring stage boxes never touch.
-    return {
-      id, label: story.name, width: storyNodeWidth(story.name),
-    };
-  });
   // The chart must use the same chapter edges as the branch chooser and reader
   // navigation instead of indexing the raw edge map directly.
+  const dualChart = isDualRandomnessChapterName(chapterEntry.name)
+    ? buildDualRandomnessChart(chapterEntry, readStatus)
+    : undefined;
   const chapterEdges = navigation.edgesForChapter(chapterEntry);
-  const activeEdgeIds = new Set<string>();
-  const activeRoute = props.focusKey ? navigation.routeForEntry(props.focusKey) : undefined;
-  if (activeRoute && activeRoute.steps.length > 1) {
-    for (let index = 0; index + 1 < activeRoute.steps.length; index += 1) {
-      const source = activeRoute.steps[index].nodeKey;
-      const target = activeRoute.steps[index + 1].nodeKey;
-      const id = `${source}_${target}`;
-      if (chapterEdges.some((edge) => edge.source === source && edge.target === target)) {
-        activeEdgeIds.add(id);
-      }
+  const graph = dualChart
+    ? {
+      nodes: dualChart.nodes,
+      edges: dualChart.edges,
+      media: {} as Record<string, StageMediaNodeInfo>,
     }
+    : buildStageChartGraph(chapterEntry, chapterEdges, CHAPTER_VIRTUAL_NODES[props.epName] ?? []);
+  const branchGraph = navigation.branchGraphForChapter(chapterEntry);
+  // The bright canonical line is reserved for chapters that actually have
+  // dead-end branches; ordinary branching chapters stay muted.
+  const deadEndChapter = chapterHasDeadEnds(branchGraph);
+  const activeRoute = deadEndChapter && props.focusKey
+    ? navigation.routeForEntry(props.focusKey)
+    : undefined;
+  const activeEdgeIds = activeRoute
+    ? activeStageEdgeIds(graph.edges, graph.media, activeRoute.steps)
+    : new Set<string>();
+  const canonicalRoute = canonicalRouteForDeadEnds(branchGraph);
+  // Baked layouts/routes match this exact graph. An adjusted graph or the
+  // editable chart misses the signature and is laid out/routed live.
+  const baked = props.editable
+    ? undefined
+    : lookupBakedStageChart(chapter, graph.nodes, graph.edges, canonicalRoute);
+  let result: { nodes: GridNode[]; edges?: typeof graph.edges; bounds: GridBounds };
+  if (baked) {
+    result = { nodes: baked.nodes, edges: graph.edges, bounds: baked.bounds };
+  } else if (dualChart) {
+    result = { nodes: dualChart.nodes, edges: dualChart.edges, bounds: dualChart.bounds };
+  } else {
+    result = layoutStoryChart(graph.nodes, graph.edges, { canonicalRoute });
   }
-  const result = layoutStoryChart(inputs, chapterEdges);
   const gridById = new Map(result.nodes.map((node) => [node.id, node]));
+  const routedPaths = baked
+    ? bakedRouteMap(graph.edges, baked.paths)
+    : routeGridEdges(result.nodes, graph.edges);
   const groupedNodes = result.nodes.map((node): Node<NodeData> => {
-    const successors = new Set(chapterEdges
+    const dualMeta = dualChart?.meta.get(node.id);
+    const successors = new Set(graph.edges
       .filter((edge) => edge.source === node.id)
       .map((edge) => edge.target));
+    const media = graph.media[node.id];
+    let nodeType: NodeData['type'] = 'square';
+    if (dualMeta?.kind === 'hub') {
+      nodeType = 'star';
+    } else if (media || dualMeta?.kind === 'media') {
+      nodeType = 'circ';
+    } else if (successors.size >= 2) {
+      nodeType = 'star';
+    }
+    const data: NodeData = {
+      label: node.label,
+      type: nodeType,
+    };
+    if (media) {
+      data.media = media.kind;
+    } else if (dualMeta?.kind === 'media') {
+      data.media = dualMeta.media;
+    } else {
+      data.status = dualMeta?.status ?? readStatus(node.id);
+    }
     return {
       id: node.id,
       type: 'story',
@@ -133,14 +187,10 @@ function layout(chapter: string) {
       sourcePosition: Position.Right,
       // Grid coordinates are already top-left box positions for Vue Flow.
       position: { x: node.x, y: node.y },
-      data: {
-        label: node.label,
-        type: successors.size >= 2 ? 'star' : 'square',
-        status: readStatus(node.id),
-      },
+      data,
     };
   });
-  const mappedEdges = chapterEdges.map((edge) => {
+  const mappedEdges = graph.edges.map((edge) => {
     const source = gridById.get(edge.source);
     const target = gridById.get(edge.target);
     const id = `${edge.source}_${edge.target}`;
@@ -156,7 +206,8 @@ function layout(chapter: string) {
       class: active ? 'route-active' : 'route-muted',
       type: 'routed',
       data: {
-        path: gridEdgePath(source as GridNode, target as GridNode, result.nodes),
+        path: routedPaths.get(gridEdgeKey(edge.source, edge.target))
+          ?? gridEdgePath(source as GridNode, target as GridNode, result.nodes),
         active,
       },
     };
@@ -165,8 +216,50 @@ function layout(chapter: string) {
   mappedEdges.sort((left, right) => (
     Number(Boolean(left.data?.active)) - Number(Boolean(right.data?.active))
   ));
+  const laneLabelNodes: Node<NodeData>[] = (dualChart?.laneLabels ?? []).map((label) => ({
+    id: label.id,
+    type: 'lane-label',
+    position: { x: label.x, y: label.y },
+    draggable: false,
+    selectable: false,
+    connectable: false,
+    data: { label: label.label, type: 'square', laneId: label.laneId },
+  }));
+  if (chapterEntry.name === LONGITUDINAL_STRAIN_CHAPTER) {
+    LONGITUDINAL_CHARACTER_LANES.forEach((lane) => {
+      const target = gridById.get(lane.childKey);
+      if (!target) return;
+      laneLabelNodes.push({
+        id: `longitudinal-lane-label:${lane.hubKey}:${lane.childKey}`,
+        type: 'lane-label',
+        position: { x: target.x, y: target.y - 18 },
+        draggable: false,
+        selectable: false,
+        connectable: false,
+        data: { label: lane.character, type: 'square' },
+      });
+    });
+  }
+  if (isIsomerChapterName(chapterEntry.name)) {
+    ISOMER_PARTS.forEach((part) => {
+      part.lanes.forEach((lane) => {
+        if (!lane.label) return;
+        const target = gridById.get(lane.nodes[0]);
+        if (!target) return;
+        laneLabelNodes.push({
+          id: `isomer-lane-label:${part.id}:${lane.id}`,
+          type: 'lane-label',
+          position: { x: target.x, y: target.y - 18 },
+          draggable: false,
+          selectable: false,
+          connectable: false,
+          data: { label: lane.label, type: 'square' },
+        });
+      });
+    });
+  }
   return {
-    nodes: groupedNodes,
+    nodes: [...groupedNodes, ...laneLabelNodes],
     edges: mappedEdges,
     bounds: result.bounds,
   };
@@ -186,9 +279,8 @@ function updateChart(chapter: string) {
   nodes.value = layoutResult.nodes;
   edges.value = layoutResult.edges;
   graphBounds.value = layoutResult.bounds;
-  const handle = setInterval(updateNodeInternals, 100);
-  setTimeout(() => clearInterval(handle), 1000);
   nextTick(() => {
+    updateNodeInternals();
     setTimeout(async () => {
       const focus = props.focusKey;
       if (focus && nodes.value.some((node) => node.id === focus)) {
@@ -234,6 +326,11 @@ window.exportChart = () => {
     >
       <template #node-story="specialNodeProps">
         <story-node v-bind="specialNodeProps" />
+      </template>
+      <template #node-lane-label="laneLabelProps">
+        <div class="story-lane-label" :class="`lane-${laneLabelProps.data.laneId}`">
+          {{ laneLabelProps.data.label }}
+        </div>
       </template>
       <template #edge-routed="edgeProps">
         <base-edge :id="edgeProps.id" :path="edgeProps.data.path" />
@@ -300,6 +397,29 @@ window.exportChart = () => {
 }
 .story-chart :deep(.vue-flow__node.selectable) {
   cursor: pointer;
+}
+.story-chart :deep(.vue-flow__node-lane-label) {
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  pointer-events: none;
+  cursor: default;
+}
+.story-lane-label {
+  color: #ffffff99;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 12px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.story-lane-label.lane-commander {
+  color: #90caf9;
+}
+.story-lane-label.lane-angelia {
+  color: #ffab91;
 }
 .story-chart :deep(svg rect[id^="group-"]) {
   display: none;

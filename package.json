@@ -9,6 +9,7 @@
     "build-line-counts": "vite-node test/build-story-line-counts.ts",
     "build-cover-candidates": "vite-node test/build-cover-candidates.ts",
     "build-mod-dolls": "vite-node test/build-mod-dolls.ts",
+    "build-collection-portraits": "vite-node test/build-collection-portraits.ts",
     "build-skin-covers": "vite-node test/build-skin-covers.ts",
     "build-editor": "pnpm build-viewer && run-p type-check \"build-only {@}\" --",
     "build-viewer-only": "run-p type-check build-only:viewer",
@@ -19,7 +20,8 @@
     "type-check": "vue-tsc --noEmit -p tsconfig.app.json --composite false",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-path .gitignore",
     "lint:check": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --ignore-path .gitignore",
-    "build-storyline-maps": "vite-node test/build-storyline-maps.ts"
+    "build-chart-cache": "vite-node test/build-chart-cache.ts",
+    "build-storyline-maps": "vite-node test/build-storyline-maps.ts && vite-node test/build-chart-cache.ts"
   },
   "dependencies": {
     "@brocatel/mdc": "^0.3.5",

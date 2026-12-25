@@ -358,7 +358,9 @@ describe('controller shake runtime wiring', () => {
   it('injects EN and relocated CN directives before compileMarkdown', () => {
     expect(simulator).toContain('injectControllerShakeTags(injectCgDelayTags(annotated, key), key)');
     expect(simulator).toContain('injectControllerShakeTagsCn(injectCnEffectTags(annotated, key), key)');
-    expect(simulator).toContain('chunk.value = await compileMarkdown(cgDelayAnnotated);');
+    expect(simulator).toContain(
+      'injectStoryCreditsTags(cgDelayAnnotated, key, usedLanguage)',
+    );
   });
 
   it('starts from StoryTeller line tags and cleans on advance/reset', () => {
@@ -379,6 +381,8 @@ describe('controller shake runtime wiring', () => {
     expect(scene).toContain('cancelControllerShake,');
     expect(scene).toContain('cancelControllerShake();\n  clearNodeRevealTimer();');
     expect(scene).toContain('reduceMotion: props.reduceMotion === true');
-    expect(scene).toContain('animationSpeed: props.animationSpeed ?? 100');
+    expect(scene).toContain('const camera = cameraControl.value;');
+    expect(scene).toContain('enabled: camera ? camera.enabled : undefined,');
+    expect(scene).toContain('animationSpeed: NATIVE_ANIMATION_SPEED,');
   });
 });

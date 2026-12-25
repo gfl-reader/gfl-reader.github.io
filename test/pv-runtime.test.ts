@@ -35,7 +35,7 @@ function flushPromises(): Promise<void> {
 }
 
 describe('injected story-video directives', () => {
-  it('emits one video directive on every mirrored cue line for all 34 cues', () => {
+  it('emits one video directive on every mirrored cue line for all 43 cues', () => {
     let checked = 0;
     Object.entries(STORY_VIDEO_CUE_DATA.stories).forEach(([story, cues]) => {
       const source = readFileSync(resolve(storiesDir, story), 'utf8');
@@ -62,7 +62,7 @@ describe('injected story-video directives', () => {
       });
     });
     expect(checked).toBe(allCues.length);
-    expect(checked).toBe(34);
+    expect(checked).toBe(43);
   });
 
   it('injects cutscene, transition and overlay kinds with their native wait flags', () => {
@@ -93,6 +93,43 @@ describe('injected story-video directives', () => {
     expect(effectPrefix(noise[707])?.filter((entry) => entry.startsWith('video:')))
       .toEqual(['video:NoiseVideo:overlay:1']);
   });
+
+  it('injects Credits2 ending films as blocking cutscene cues at their audio/staging chunks', () => {
+    const ending = injectCgEffectTags(
+      readFileSync(resolve(storiesDir, '-74-a-38.txt'), 'utf8'),
+      '-74-a-38.txt',
+    ).split('\n');
+    // Raw line 23 carries <BGM>BGM_Empty</BGM> before <名单2>202412Activity_ED</名单2>.
+    expect(effectPrefix(ending[89])?.filter((entry) => entry.startsWith('video:')))
+      .toEqual(['video:202412Activity_ED:cutscene:1']);
+    expect(ending[89]).toContain(':audio[] /audio/bgm/BGM_Empty.m4a');
+    expect((effectPrefix(ending[91]) ?? []).filter((entry) => entry.startsWith('video:')))
+      .toEqual([]);
+    const story = injectCgEffectTags(
+      readFileSync(resolve(storiesDir, '-74-s-3.txt'), 'utf8'),
+      '-74-s-3.txt',
+    ).split('\n');
+    expect(effectPrefix(story[11])?.filter((entry) => entry.startsWith('video:')))
+      .toEqual(['video:202412Activity_Video1:cutscene:1']);
+    const perfectWorld = injectCgEffectTags(
+      readFileSync(resolve(storiesDir, '-77-a-46.txt'), 'utf8'),
+      '-77-a-46.txt',
+    ).split('\n');
+    expect(effectPrefix(perfectWorld[295])?.filter((entry) => entry.startsWith('video:')))
+      .toEqual(['video:202509Activity_ED1:cutscene:1']);
+    // Only raw lines that actually carry <名单2> are injected.
+    const injectedVideos = perfectWorld.flatMap((line) => (
+      (effectPrefix(line) ?? []).filter((entry) => entry.startsWith('video:'))
+    ));
+    expect(injectedVideos).toEqual(['video:202509Activity_ED1:cutscene:1']);
+    const postCredits = injectCgEffectTags(
+      readFileSync(resolve(storiesDir, '-77-a-46-postcredits.txt'), 'utf8'),
+      '-77-a-46-postcredits.txt',
+    ).split('\n');
+    expect(postCredits.flatMap((line) => (
+      (effectPrefix(line) ?? []).filter((entry) => entry.startsWith('video:'))
+    ))).toEqual([]);
+  });
 });
 
 describe('story-video directive parsing', () => {
@@ -105,7 +142,7 @@ describe('story-video directive parsing', () => {
       });
       expect(isValidStoryVideoName(cue.video)).toBe(true);
     });
-    expect(allCues.filter((cue) => cue.kind === 'cutscene')).toHaveLength(11);
+    expect(allCues.filter((cue) => cue.kind === 'cutscene')).toHaveLength(20);
     expect(allCues.filter((cue) => cue.kind === 'transition')).toHaveLength(7);
     expect(allCues.filter((cue) => cue.kind === 'overlay')).toHaveLength(16);
   });
@@ -119,6 +156,9 @@ describe('story-video directive parsing', () => {
     });
     expect(parseStoryVideoDirective('video:AllSeeingEye04:cutscene:0')).toEqual({
       video: 'AllSeeingEye04', kind: 'cutscene', wait: false,
+    });
+    expect(parseStoryVideoDirective('video:202412Activity_ED:cutscene:1')).toEqual({
+      video: '202412Activity_ED', kind: 'cutscene', wait: true,
     });
     // Unknown kinds fail closed to the muted cutscene presentation.
     expect(parseStoryVideoDirective('video:ink1:garbage:0')?.kind).toBe('cutscene');
@@ -168,13 +208,13 @@ describe('mirrored /pv media mapping', () => {
     });
   });
 
-  it('ships exactly the 18 non-test installed movies as H.264 MP4 mirrors', () => {
+  it('ships exactly the 25 non-test installed movies as H.264 MP4 mirrors', () => {
     const expected = Object.values(STORY_VIDEO_DEFINITIONS)
       .filter((definition) => definition.kind !== 'test')
       .map((definition) => `${definition.videoCode}.mp4`)
       .sort();
     const mirrored = readdirSync(pvDir).filter((name) => name.endsWith('.mp4')).sort();
-    expect(expected).toHaveLength(18);
+    expect(expected).toHaveLength(25);
     expect(mirrored).toEqual(expected);
     // AVGVideo_Test01 is a documented test prefab and intentionally has no mirror.
     expect(STORY_VIDEO_DEFINITIONS.AVGVideo_Test01).toMatchObject({
@@ -191,6 +231,11 @@ describe('mirrored /pv media mapping', () => {
     expect(isStoryVideoSkippable('NoiseVideo', STORY_VIDEO_DEFINITIONS)).toBe(false);
     expect(isStoryVideoSkippable('ink1', STORY_VIDEO_DEFINITIONS)).toBe(false);
     expect(isStoryVideoSkippable('ink6', STORY_VIDEO_DEFINITIONS)).toBe(true);
+    // Credits2 ending films are long enough for the reader's Skip control.
+    expect(isStoryVideoSkippable('202412Activity_Video1', STORY_VIDEO_DEFINITIONS)).toBe(true);
+    expect(isStoryVideoSkippable('202412Activity_ED', STORY_VIDEO_DEFINITIONS)).toBe(true);
+    expect(isStoryVideoSkippable('202509Activity_ED1', STORY_VIDEO_DEFINITIONS)).toBe(true);
+    expect(isStoryVideoSkippable('202509Activity_ED2', STORY_VIDEO_DEFINITIONS)).toBe(true);
     expect(isStoryVideoSkippable('unknown', STORY_VIDEO_DEFINITIONS)).toBe(false);
     expect(isStoryVideoSkippable(null, STORY_VIDEO_DEFINITIONS)).toBe(false);
   });
@@ -302,6 +347,25 @@ describe('story-video waiting gate runtime', () => {
     await checkFreshGate('DoomsdayClock04');
   });
 
+  it('holds a blocking Credits2 ending film until finish releases the gate', async () => {
+    const runtime = new StoryVideoRuntime();
+    const request = runtime.startFromDirective('video:202509Activity_ED2:cutscene:1');
+    expect(request).toEqual({
+      video: '202509Activity_ED2', kind: 'cutscene', wait: true,
+    });
+    expect(runtime.blocksNextLine).toBe(true);
+    let released = false;
+    const waiting = runtime.wait().then(() => { released = true; });
+    await flushPromises();
+    expect(released).toBe(false);
+    expect(runtime.active?.video).toBe('202509Activity_ED2');
+    runtime.finish();
+    await waiting;
+    expect(released).toBe(true);
+    expect(runtime.blocksNextLine).toBe(false);
+    expect(runtime.active).toBeNull();
+  });
+
   it('deduplicates start audio per movie and resets it on close', () => {
     const runtime = new StoryVideoRuntime();
     runtime.startFromDirective('video:NoiseVideo:overlay:1');
@@ -315,5 +379,52 @@ describe('story-video waiting gate runtime', () => {
     expect(runtime.claimAudioTriggers('CJ_fire')).toBe(true);
     runtime.finish();
     expect(runtime.claimAudioTriggers('CJ_fire')).toBe(true);
+  });
+
+  it('unmutes native movies only when their definition carries embedded audio', () => {
+    const layer = readFileSync(
+      resolve(process.cwd(), 'src/components/viewer/StoryVideoLayer.vue'),
+      'utf8',
+    );
+    expect(layer).toContain('findStoryVideoDefinition(requested)?.embeddedAudio');
+    expect(layer).toContain('const nativeMuted = computed(() => {');
+    expect(layer).toContain(':muted="nativeMuted"');
+    expect(layer).not.toContain(':muted="native.kind !== \'transition\'"');
+    expect(layer).not.toContain("video.muted = request.kind !== 'transition'");
+    // Ink transitions and audio-bearing Credits2 endings play unmuted.
+    expect(STORY_VIDEO_DEFINITIONS.AVG_ink1.embeddedAudio).toBeTruthy();
+    expect(STORY_VIDEO_DEFINITIONS['202412Activity_ED'].embeddedAudio).toBeTruthy();
+    expect(STORY_VIDEO_DEFINITIONS['202509Activity_ED1'].embeddedAudio).toBeTruthy();
+    // Silent movies keep relying on their separate prefab AudioTriggers.
+    expect(STORY_VIDEO_DEFINITIONS.AllSeeingEye01.embeddedAudio).toBeNull();
+    expect(STORY_VIDEO_DEFINITIONS.DoomsdayClock01.embeddedAudio).toBeNull();
+    expect(STORY_VIDEO_DEFINITIONS['202412Activity_Video1'].embeddedAudio).toBeNull();
+  });
+
+  it('wires native endBackgroundId restore into every shared-overlay close path', () => {
+    const teller = readFileSync(
+      resolve(process.cwd(), 'src/components/viewer/StoryTeller.vue'),
+      'utf8',
+    );
+    expect(teller).toContain(
+      "import { STORY_VIDEO_DEFINITIONS, storyVideoEndBackground } from '../../story/pvCues';",
+    );
+    expect(teller).toContain('nativeVideoRestoreBackground = storyVideoEndBackground(request.video);');
+    expect(teller).toContain('function applyNativeVideoEndBackground() {');
+    expect(teller).toContain('background.value = nativeVideoRestoreBackground;');
+    expect(teller).toContain("style.value = '';");
+    const close = teller.slice(
+      teller.indexOf('function closeStoryVideo'),
+      teller.indexOf('function onNativeVideoStart'),
+    );
+    expect(close).toContain('applyNativeVideoEndBackground();');
+    const finish = teller.slice(
+      teller.indexOf('function onStoryVideoFinish'),
+      teller.indexOf('function clearFxGate'),
+    );
+    expect(finish).toContain('applyNativeVideoEndBackground();');
+    const resetStart = teller.indexOf('function resetCgEffects');
+    expect(teller.indexOf('nativeVideoRestoreBackground = null;', resetStart))
+      .toBeLessThan(teller.indexOf('closeStoryVideo();', resetStart));
   });
 });
