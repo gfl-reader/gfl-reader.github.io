@@ -496,9 +496,11 @@ describe('playlist-derived node curation', () => {
     ];
     const permitted = chapter('event', 'Permitted! Reloading...');
     assert.deepEqual(permitted.stories.map((story) => story.name), chapterNames);
-    assert.deepEqual(permitted.stories.map((story) => story.files), (
-      Array.from({ length: 10 }, (_, index) => [`-62-${index + 1}.txt`])
-    ));
+    assert.deepEqual(
+      permitted.stories.map((story) => story.files), (
+        Array.from({ length: 10 }, (_, index) => [`-62-${index + 1}.txt`])
+      ),
+    );
     const edges = edgesOf(id);
     assert.equal(edges.length, 9);
     for (let index = 1; index < 10; index += 1) {
