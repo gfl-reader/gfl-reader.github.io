@@ -164,10 +164,20 @@ const offlineTitle = computed(() => {
 });
 
 /** Native chapter ticker: CH. + display number + title flow on one baseline row. */
+const isNightStage = /night/i.test(props.kicker);
+
 const chapterBanner = computed<{ prefix: string, number?: string, title: string }>(() => {
   const chapter = /^Chapter\s+([0-9]+(?:\.[0-9]+)?)\b/i.exec(props.kicker);
-  if (chapter) {
+  if (chapter && !isNightStage) {
     return { prefix: 'CH.', number: chapter[1], title: props.title };
+  }
+  const match = /Chapter\s+([0-9]+(?:\.[0-9]+)?)\b/i.exec(props.kicker);
+  if (isNightStage) {
+    return {
+      prefix: match ? `CH.${match[1]} NIGHT` : 'NIGHT',
+      number: undefined,
+      title: props.title,
+    };
   }
   return { prefix: props.kicker && props.kicker !== props.title ? props.kicker : '', title: props.title };
 });
@@ -379,7 +389,9 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   align-items: flex-start;
   gap: 0.7em;
   margin-top: 1.8em;
-  pointer-events: auto;
+  /* The layout row itself must stay click-through; only the media controls
+   * should intercept clicks instead of locking out the title/card hit area. */
+  pointer-events: none;
 }
 .card-media-link {
   display: inline-flex;
@@ -392,6 +404,7 @@ const chapterBanner = computed<{ prefix: string, number?: string, title: string 
   color: #ff7a0d;
   font: inherit;
   cursor: pointer;
+  pointer-events: auto;
   text-shadow: 0 1px 3px #000d, 0 0 6px #000a;
 }
 .card-media-icon {

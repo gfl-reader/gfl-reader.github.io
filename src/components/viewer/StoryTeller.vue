@@ -34,7 +34,7 @@ import { nextCompiledFadeSuppression } from '../../story/contentFilters';
 import {
   timelineCurrentIndex, timelineNodeWidthForViewport, timelineProgressWidth,
 } from '../../story/timelineProgress';
-import { defaultReaderTextHeight } from '../../story/readerLayout';
+import { defaultReaderTextHeight, readerUsesNormalizedLayout } from '../../story/readerLayout';
 import {
   planPortraitDelayUpdate, portraitDelayKey, type PortraitDelayPending,
 } from '../../story/portraitDelay';
@@ -69,6 +69,8 @@ interface NextSuggestion {
   /** Every unread branch waiting at this convergence, topmost first. */
   alternativeBranches?: { key: string; title: string; label?: string }[];
   description?: string;
+  /** Night Battle side chapter - optional content, shown blue. */
+  nightStage?: boolean;
 }
 
 interface BranchChoice {
@@ -105,6 +107,7 @@ const props = withDefaults(defineProps<{
   nextSuggestion?: NextSuggestion,
   nextChapter?: NextSuggestion,
   nextUnreadChapter?: NextSuggestion,
+  nextNightStage?: NextSuggestion,
   branchChoices?: BranchChoice[],
   /** Offer to return to the branch split right at the story choice. */
   backToChoice?: BranchChoice,
@@ -953,6 +956,9 @@ async function nextLine(option?: number) {
   let lineCgDelayGateMs = 0;
   currentCgDelayGateMs = 0;
   nativeMaskCueOnTurn = false;
+  // Do not wipe a still-running full-stage white mask on advance: the overlay
+  // is driven by visualFxCommand and the matching white-out clears it. Clearing
+  // here wipes an opaque white-in mask before its white-out runs.
   // Advancing skips any still-running background controller shake cleanly.
   scene.value?.cancelControllerShake?.();
   let l = story.next(option);
@@ -967,6 +973,7 @@ async function nextLine(option?: number) {
       // "back to the choice" can restore it even after this file is finished.
       saveProgressNow();
       afterAdvance();
+      visualFxCommand.value = null;
       return;
     }
     options.value = [];
@@ -1082,6 +1089,7 @@ async function nextLine(option?: number) {
     }
     l = story.next();
   }
+  visualFxCommand.value = null;
   options.value = [];
   // Keep the final prose on screen behind the completion panel. Only use the
   // generic placeholder for a file that never produced visible text.
@@ -1128,6 +1136,46 @@ function peekNextNarrator(): string | null {
     return null;
   } catch {
     return null;
+  } finally {
+    if (saved !== undefined) {
+      story.loadState(saved);
+    }
+  }
+}
+
+/**
+   * Peek ahead through non-displayed lines (staging/directives/background) to
+   * check whether the next prose turn is preceded by a scene change: a
+   * background swap or a visual mask/clip effect. When a scene change is
+   * pending the dialog must collapse so the transition (white screen, new
+   * background, mask clear) is visible behind a hidden textbox instead of
+   * being hidden under a kept-open box.
+   */
+function peekNextLineHasSceneChange(): boolean {
+  let saved: string | undefined;
+  try {
+    saved = story.saveState();
+    for (let guard = 0; guard < 100; guard += 1) {
+      const next = story.next();
+      if (!next || (next as SelectLine).select) {
+        return false;
+      }
+      const line = next as TextLine;
+      const tags = line.tags as Tags;
+      if (tags.background !== undefined) {
+        return true;
+      }
+      const cgEffect = (tags as Tags & { cg_effect?: string }).cg_effect;
+      if (cgEffect && /(visual:|clip:BlackMask|clip:BlackPoint)/.test(cgEffect)) {
+        return true;
+      }
+      if (visibleStoryText(line.text ?? '') !== '') {
+        return false;
+      }
+    }
+    return false;
+  } catch {
+    return false;
   } finally {
     if (saved !== undefined) {
       story.loadState(saved);
@@ -1214,12 +1262,19 @@ function requestNextLine(option?: number) {
     return;
   }
   if (pendingBoxGoneClips.length === 0) {
-    const nextNarrator = peekNextNarrator();
-    if (nextNarrator !== null && nextNarrator === narrator.value.trim()) {
-      sceneRef.keepDialogOpenForNextLine?.();
-      flushBoxGoneClips();
-      advanceAfterDialogHide(option);
-      return;
+    // A pending scene change (background swap or visual/mask effect) means the
+    // dialog must collapse so the transition is visible behind a hidden box,
+    // instead of being smothered by a kept-open same-speaker continuation.
+    if (!peekNextLineHasSceneChange()) {
+      const nextNarrator = peekNextNarrator();
+      if (nextNarrator !== null && nextNarrator === narrator.value.trim()) {
+        sceneRef.keepDialogOpenForNextLine?.();
+        flushBoxGoneClips();
+        advanceAfterDialogHide(option);
+        return;
+      }
+      // Same narrator but no scene change: fall through to normal hide so the
+      // box still collapses and reveals for the next turn.
     }
   }
   sceneRef.playDialogHide(() => {
@@ -1595,7 +1650,7 @@ function defaultTextHeight() {
   // (3.657vmin) and the text top margin (4.45vmin) leave this text height.
   // Device-normalized vmin keeps both phone orientations at the same logical
   // size and equals native 127.36px at the 1264x711 desktop reference.
-  return defaultReaderTextHeight(width, height);
+  return defaultReaderTextHeight(width, height, readerUsesNormalizedLayout() ? 'normalized' : 'native');
 }
 
 const textHeight = computed(() => {
@@ -2033,6 +2088,16 @@ onUnmounted(() => {
               </button>
               <p v-if="nextChapter.description" class="end-action-desc">
                 {{ nextChapter.description }}
+              </p>
+            </div>
+            <div v-if="nextNightStage" class="end-action end-action-night">
+              <p class="end-action-label">Optional night stage</p>
+              <button class="btn-night" @click="navigateTo(nextNightStage.key)">
+                <span class="btn-title">Night stage</span>
+                <span class="btn-sub">{{ nextNightStage.title }}</span>
+              </button>
+              <p v-if="nextNightStage.description" class="end-action-desc">
+                {{ nextNightStage.description }}
               </p>
             </div>
           </div>
@@ -2708,6 +2773,15 @@ onUnmounted(() => {
 .viewer-overlay .end-card button.btn-muted:hover {
   background: #000c;
   color: #fff;
+}
+.viewer-overlay .end-card button.btn-night {
+  border-color: #6fb3e080;
+  color: #9ecbff;
+}
+.viewer-overlay .end-card button.btn-night:hover {
+  background: #12212c;
+  color: #d4ecff;
+  border-color: #6fb3e0;
 }
 .viewer-overlay .end-card button.btn-branch {
   border-color: #fff6;

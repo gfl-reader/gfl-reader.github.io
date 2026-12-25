@@ -4,6 +4,7 @@ import {
 } from 'vue';
 
 import { youtubeEmbedUrl } from '../../story/eventMedia';
+import { settings } from '../../story/settings';
 import { STORY_VIDEO_DEFINITIONS } from '../../story/pvCues';
 import {
   isStoryVideoSkippable, storyVideoSrc,
@@ -46,8 +47,7 @@ const embedUrl = computed(() => {
   return origin ? `${base}&origin=${encodeURIComponent(origin)}` : base;
 });
 const iframeAllow = [
-  'accelerometer', 'autoplay', 'clipboard-write', 'encrypted-media',
-  'gyroscope', 'picture-in-picture', 'web-share',
+  'autoplay', 'encrypted-media',
 ].join('; ');
 
 const iframeEl = ref<HTMLIFrameElement | null>(null);
@@ -59,6 +59,16 @@ const skipBoxHeight = ref(0);
 const skipViewBox = computed(() => `0 0 ${skipBoxWidth.value || 1} ${skipBoxHeight.value || 1}`);
 let skipOutlineObserver: ResizeObserver | undefined;
 let embeddedFinished = false;
+
+function syncVolume() {
+  const win = iframeEl.value?.contentWindow;
+  if (!win) {
+    return;
+  }
+  const volume = Math.round(Math.min(1, Math.max(0, settings.volume)) * 100);
+  win.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [volume] }), '*');
+  win.postMessage(JSON.stringify({ event: 'command', func: settings.volume > 0 ? 'unMute' : 'mute' }), '*');
+}
 
 function measureSkipOutline() {
   const element = skipButtonEl.value;
@@ -124,6 +134,7 @@ function listenToPlayer() {
 function onPlayerLoaded() {
   embeddedFinished = false;
   listenToPlayer();
+  window.setTimeout(syncVolume, 300);
 }
 
 function handlePlayerMessage(event: MessageEvent) {
@@ -145,6 +156,9 @@ function handlePlayerMessage(event: MessageEvent) {
   if (!payload) {
     return;
   }
+  if (payload.event === 'onReady') {
+    syncVolume();
+  }
   let state: number | undefined;
   if (payload.event === 'onStateChange' && typeof payload.info === 'number') {
     state = payload.info;
@@ -163,6 +177,10 @@ function handlePlayerMessage(event: MessageEvent) {
 
 watch(() => embedded.value?.key, () => {
   embeddedFinished = false;
+});
+
+watch(() => settings.volume, () => {
+  syncVolume();
 });
 
 async function startNativeVideo() {
@@ -214,7 +232,8 @@ onUnmounted(() => {
           loading="eager"
           :allow="iframeAllow"
           referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen @load="onPlayerLoaded"></iframe>
+          tabindex="-1" aria-hidden="true"
+          @load="onPlayerLoaded"></iframe>
       </div>
       <a v-else class="event-media-fallback" :href="embedded.url" target="_blank"
         rel="noopener noreferrer">
@@ -269,6 +288,7 @@ onUnmounted(() => {
   height: min(100vh, calc(100vw * 0.5625));
   border: 0;
   background: #000;
+  pointer-events: none;
 }
 .event-media-fallback {
   display: flex;

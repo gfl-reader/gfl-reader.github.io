@@ -179,6 +179,7 @@ describe('reading order side branches', () => {
     assert.ok(branches.length > 0);
     assert.ok(branches.every((entry) => (
       entry.chapterType === 'upgrading'
+      || entry.nightStage
       || entry.title === 'Maze Guess'
       || entry.title === 'Lost in Thoughts'
     )));

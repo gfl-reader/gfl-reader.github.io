@@ -4,6 +4,7 @@ import {
 } from 'vue';
 
 import type { EventMediaLink } from '../../story/eventMedia';
+import { markMediaPlayed } from '../../story/progress';
 import {
   StoryVideoRuntime, type StoryVideoFinishReason,
 } from '../../story/storyVideoRuntime';
@@ -42,6 +43,8 @@ function advanceAfterMedia(reason: StoryVideoFinishReason) {
   if (reason !== 'ended' && reason !== 'skip') {
     return;
   }
+  // Mark the media as played so it is skipped on re-visit.
+  markMediaPlayed(props.media.key);
   if (props.next) {
     emit('navigate', props.next.key);
   } else {

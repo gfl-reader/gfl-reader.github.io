@@ -198,5 +198,25 @@ export function youtubeVideoId(url: string): string | undefined {
 
 export function youtubeEmbedUrl(url: string): string | undefined {
   const id = youtubeVideoId(url);
-  return id ? `https://www.youtube-nocookie.com/embed/${id}?rel=0&autoplay=1&playsinline=1&enablejsapi=1` : undefined;
+  return id
+    ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&cc_load_policy=0&enablejsapi=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&rel=0`
+    : undefined;
 }
+
+/**
+ * Embed player-control levers applied to every hosted PV/ED:
+ *
+ * - `cc_load_policy=0` — closed captions/subtitles are not loaded by default.
+ * - `controls=0` — hides YouTube's control bar, including the pause button.
+ * - `disablekb=1`, `fs=0` — keyboard and fullscreen are disabled.
+ * - `iv_load_policy=3` — in-video cards/annotations are hidden.
+ * - `modestbranding=1`, `rel=0` — YouTube logo and related-video endscreen hidden.
+ *
+ * What remains outside our control: the `<iframe>` is cross-origin
+ * (youtube-nocookie.com), so its DOM cannot be styled or scripted from the
+ * reader, and YouTube's own center play/pause spinner overlay shown before
+ * playback starts cannot be suppressed by any embed parameter. The reader's
+ * overlay iframe already carries `pointer-events: none` (StoryVideoLayer.vue)
+ * so the viewer cannot interact with the player at all; the app-level Skip
+ * button closes the overlay instead.
+ */

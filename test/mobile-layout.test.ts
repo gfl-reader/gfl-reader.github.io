@@ -46,6 +46,14 @@ describe('device-normalized dialogue sizing', () => {
     assert.ok(defaultReaderTextHeight(320, 480) > 80);
   });
 
+  test('desktop aspects keep native vmin geometry instead of long-edge shrinking', () => {
+    assert.equal(readerDialogVmin(2560, 1600, 'native'), 16);
+    assert.equal(defaultReaderTextHeight(2560, 1600, 'native').toFixed(2), (17.914 * 16).toFixed(2));
+    assert.equal(readerDialogVmin(1920, 1080, 'native'), 10.8);
+    assert.ok(scene.includes('--dialog-vmin: 1vmin;'));
+    assert.ok(scene.includes("readerUsesNormalizedLayout() ? 'normalized' : 'native'"));
+  });
+
   test('StoryScene uses the normalized CSS vars, safe insets and fixed toolbar px', () => {
     assert.ok(scene.includes('--dialog-vmin: max(4.6215px, calc(max(100vw, 100vh) * 0.005625));'));
     assert.ok(scene.includes('--dialog-layout-width: min('));
@@ -91,12 +99,11 @@ describe('device-normalized dialogue sizing', () => {
 
   test('JS measurements share the normalized unit and react to orientation/viewport', () => {
     assert.ok(scene.includes("import { readerDialogVmin } from '../../story/readerLayout';"));
-    assert.ok(scene.includes('const vmin = readerDialogVmin(window.innerWidth, window.innerHeight);'));
-    assert.ok(scene.includes('const unit = readerDialogVmin(window.innerWidth, window.innerHeight);'));
+    assert.ok(scene.includes('readerDialogVmin(\n    window.innerWidth, window.innerHeight, readerUsesNormalizedLayout()'));
     assert.ok(scene.includes('new ResizeObserver(measureStage)'));
     assert.ok(scene.includes("window.addEventListener('orientationchange', countViewportResize);"));
     assert.ok(scene.includes("window.visualViewport?.addEventListener('resize', countViewportResize);"));
-    assert.ok(teller.includes('return defaultReaderTextHeight(width, height);'));
+    assert.ok(teller.includes("readerUsesNormalizedLayout() ? 'normalized' : 'native'"));
     assert.ok(!teller.includes('17.914 * vmin'));
     assert.ok(teller.includes("window.addEventListener('orientationchange', updateViewport);"));
   });

@@ -32,7 +32,7 @@ import {
 } from '../../story/reminiscenceMask';
 import { settings } from '../../story/settings';
 import { gamepadStatus } from '../../story/gamepadStatus';
-import { readerDialogVmin } from '../../story/readerLayout';
+import { readerDialogVmin, readerUsesNormalizedLayout } from '../../story/readerLayout';
 
 // eslint-disable-next-line import/no-unresolved
 import circleSvg from '../../assets/circle.svg?raw';
@@ -119,7 +119,7 @@ function fitNarratorName() {
   element.style.setProperty('--narrator-fit', '1');
   const span = element.querySelector('span') as HTMLElement | null;
   const natural = span?.getBoundingClientRect().width ?? element.scrollWidth;
-  const vmin = readerDialogVmin(window.innerWidth, window.innerHeight);
+  const vmin = readerDialogVmin(window.innerWidth, window.innerHeight, readerUsesNormalizedLayout() ? 'normalized' : 'native');
   // Raised tab ends at the 45.08vmin bevel; text starts 4.3vmin in.
   // Leave comfortable clearance before the bevel/yellow accent.
   const available = Math.max(1, (45.08 - 4.3 - 2.8) * vmin);
@@ -163,7 +163,13 @@ function isPortraitDimmed(sprite: SpriteImage, index: number): boolean {
     }
   }
   let dimmed: boolean;
-  if (focusOverride.value === 'dim') {
+  // Native: when a remote comm box is active, stage portraits behind it dim
+  // (~40% neutral multiply). The comm-framed portrait and the active speaking
+  // portrait stay bright.
+  if (props.remote?.size > 0) {
+    const activeSpeaker = findSpeakingSprite(props.sprites, props.speaker ?? '');
+    dimmed = !(sprite.id && (props.remote.has(sprite.id) || sprite.id === activeSpeaker?.id));
+  } else if (focusOverride.value === 'dim') {
     dimmed = true;
   } else if (focusOverride.value === 'bright') {
     dimmed = false;
@@ -509,7 +515,7 @@ function measureDialogFrame() {
   const style = getComputedStyle(element);
   const width = Number.parseFloat(style.width);
   const height = Number.parseFloat(style.height);
-  const unit = readerDialogVmin(window.innerWidth, window.innerHeight);
+  const unit = readerDialogVmin(window.innerWidth, window.innerHeight, readerUsesNormalizedLayout() ? 'normalized' : 'native');
   if (!Number.isFinite(width) || !Number.isFinite(height) || unit <= 0) {
     return;
   }
@@ -1833,7 +1839,7 @@ watch(() => props.history, async (history) => {
   /* Device-normalized design unit: equals 1vmin (7.11px) at the 1264x711
    * native desktop frame, shares one logical size across both phone
    * orientations (long edge / 1264), and keeps a readability floor. */
-  --dialog-vmin: max(4.6215px, calc(max(100vw, 100vh) * 0.005625));
+  --dialog-vmin: 1vmin;
   --dialog-min-inset: 10px;
   --dialog-safe-left: max(
     clamp(var(--dialog-min-inset), calc(2 * var(--dialog-vmin)), 16px),
@@ -2229,6 +2235,13 @@ watch(() => props.history, async (history) => {
   /* Slightly wider side inset on touch screens (safe-area env() still wins). */
   .dialog {
     --dialog-min-inset: 12px;
+  }
+}
+@media (max-width: 700px), (pointer: coarse) {
+  /* Only phones/compact layouts use long-edge device normalization; desktop
+   * aspects keep the original vmin geometry (including 16:10 and ultrawide). */
+  .dialog {
+    --dialog-vmin: max(4.6215px, calc(max(100vw, 100vh) * 0.005625));
   }
 }
 

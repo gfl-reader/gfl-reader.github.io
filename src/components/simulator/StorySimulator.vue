@@ -49,7 +49,7 @@ import {
   hasMappedRouteChoice, resolveRouteChoice, type RouteChoiceDecision,
 } from '../../story/routeChoices';
 import {
-  isStoryRead, loadProgress, progress, setStoriesRead,
+  isMediaPlayed, isStoryRead, loadProgress, progress, setStoriesRead,
 } from '../../story/progress';
 import { exportBackupData, importBackupData } from '../../story/backup';
 import { loadSettings, resolveMotion, settings } from '../../story/settings';
@@ -479,7 +479,7 @@ function readingEntryStartKey(reading: ResolvedReadingEntry): string | undefined
   const chapter = reading.chapters[0];
   const start = chapter ? eventStartLinks(chapter.name)[0] : undefined;
   const hasRead = reading.keys.some((key) => isStoryRead(key));
-  if (start && !hasRead) {
+  if (start && !hasRead && !isMediaPlayed(start.key)) {
     return start.key;
   }
   return navigation.firstKeyOfReadingEntry(reading, isStoryRead)
@@ -803,17 +803,48 @@ const nextChapterSuggestion = computed(() => {
     return undefined;
   }
   const index = currentReadingIndex.value;
+  if (index < 0) {
+    return undefined;
+  }
+  // Skip night stages: the main continuation is the next numbered chapter.
+  let result: { key: string; title: string; description: string; kind: 'chapter'; sameChapter: boolean } | undefined;
+  for (let i = index + 1; i < navigation.readingOrder.length && result === undefined; i += 1) {
+    const next = navigation.readingOrder[i];
+    if (!next.nightStage) {
+      const key = readingEntryStartKey(next);
+      result = key ? {
+        key,
+        title: eventMediaByKey(key)?.title ?? formatReadingLabel(next),
+        description: isStoryRead(key) ? 'Already read - open to reread' : 'Next chapter',
+        kind: 'chapter' as const,
+        sameChapter: false,
+      } : undefined;
+    }
+  }
+  return result;
+});
+
+/** Night stage right after the current chapter (optional content). */
+const nightStageSuggestion = computed(() => {
+  if (!chapterComplete.value && !atStorylineEnd.value) {
+    return undefined;
+  }
+  const index = currentReadingIndex.value;
   if (index < 0 || index + 1 >= navigation.readingOrder.length) {
     return undefined;
   }
   const next = navigation.readingOrder[index + 1];
+  if (!next.nightStage) {
+    return undefined;
+  }
   const key = readingEntryStartKey(next);
   return key ? {
     key,
     title: eventMediaByKey(key)?.title ?? formatReadingLabel(next),
-    description: isStoryRead(key) ? 'Already read - open to reread' : 'Next in reading order',
+    description: 'Optional night stage - can be skipped',
     kind: 'chapter' as const,
     sameChapter: false,
+    nightStage: true,
   } : undefined;
 });
 const nextUnreadSuggestion = computed(() => {
@@ -826,6 +857,10 @@ const nextUnreadSuggestion = computed(() => {
   }
   for (let i = index + 1; i < navigation.readingOrder.length; i += 1) {
     const entry = navigation.readingOrder[i];
+    // Night stages are optional side content - never offered as "next unread".
+    if (entry.nightStage) {
+      continue;
+    }
     const unread = entry.keys.find((key) => !isStoryRead(key));
     if (unread) {
       const key = readingEntryStartKey(entry) ?? unread;
@@ -1316,6 +1351,7 @@ async function importBackup(event: Event) {
         :next-suggestion="nextSuggestion"
         :next-chapter="nextChapterSuggestion"
         :next-unread-chapter="nextUnreadSuggestion"
+        :next-night-stage="nightStageSuggestion"
         :branch-choices="branchChoices"
         :back-to-choice="backToChoice"
         :next-storyline="nextStoryline"

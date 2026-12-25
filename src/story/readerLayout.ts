@@ -19,12 +19,19 @@ export const READER_DIALOG_VMIN_SLOPE = 0.005625;
 export const READER_DIALOG_MIN_VMIN_PX = 4.6215;
 /** Native default text viewport height in design vmin units. */
 export const READER_DEFAULT_TEXT_VMIN = 17.914;
+export type ReaderDialogScaleMode = 'normalized' | 'native';
 
 /** CSS-pixel value equivalent to one design vmin, normalized by device size. */
 export function readerDialogVmin(
   viewportWidth: number,
   viewportHeight: number,
+  mode: ReaderDialogScaleMode = 'normalized',
 ): number {
+  if (mode === 'native') {
+    const width = Number.isFinite(viewportWidth) ? viewportWidth : 0;
+    const height = Number.isFinite(viewportHeight) ? viewportHeight : 0;
+    return Math.min(width, height) / 100;
+  }
   const longEdge = Math.max(
     Number.isFinite(viewportWidth) ? viewportWidth : 0,
     Number.isFinite(viewportHeight) ? viewportHeight : 0,
@@ -36,6 +43,16 @@ export function readerDialogVmin(
 export function defaultReaderTextHeight(
   viewportWidth: number,
   viewportHeight: number,
+  mode: ReaderDialogScaleMode = 'normalized',
 ): number {
-  return READER_DEFAULT_TEXT_VMIN * readerDialogVmin(viewportWidth, viewportHeight);
+  return READER_DEFAULT_TEXT_VMIN * readerDialogVmin(viewportWidth, viewportHeight, mode);
+}
+
+/** CSS media-query condition for the normalized (phone/compact) layout. */
+export const READER_NORMALIZED_LAYOUT_QUERY = '(max-width: 700px), (pointer: coarse)';
+
+export function readerUsesNormalizedLayout(): boolean {
+  return typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia(READER_NORMALIZED_LAYOUT_QUERY).matches;
 }

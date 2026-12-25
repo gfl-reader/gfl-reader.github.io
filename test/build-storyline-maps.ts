@@ -279,7 +279,6 @@ const MIRROR_TITLES: Record<string, string> = {
   '-44-n-3-a.txt': 'Breaking News: The Gray Institute Explosion',
   '-44-n-4-c.txt': 'Breaking News: The Mansion Shootout',
   '-44-n-4-d.txt': "Shadowless's Farewell Broadcast",
-  '-44-t2-2-ex.txt': 'No Goodbyes',
   '-44-a1-1-1.txt': 'An Arrow in Flight I',
   // EP. 13.75: binary episode labels from CN/Elmo replace the repeated
   // interpreter episode name; the GD/D interludes have no official titles.
@@ -552,6 +551,81 @@ const EXTRA_STAGE_STORIES: Record<string, string> = {
   'EP. 1 Awakening': 'Always-404',
 };
 
+// Night Battle ("Midnight") stages split out of their parent main-story
+// chapters into their own reader-facing chapters, placed right after the
+// chapter they belong to. Each night stage is still main story, just optional
+// side content. Keyed by parent chapter number.
+const NIGHT_STAGE_TITLES: Record<number, string> = {
+  1: 'Petite Courier',
+  2: 'Professional Help',
+  3: 'Anonymous Rescue',
+  4: 'One-Week Teammates',
+  5: 'Peculiar Vendor',
+  6: 'People in the Flask',
+  7: 'One-Sided Memory',
+  8: 'Eagle and the Jackdaw',
+  9: 'The Way Back is Paved with Light',
+  10: 'The Battlefield without Her',
+};
+
+// Night Battle script files use the N-N-Nn.txt naming (1-1-1n.txt ...), while
+// Normal stages end in .txt and Emergency stages end in -e.txt.
+const NIGHT_FILE = /^\d+-\d+-\d+n\.txt$/;
+
+/**
+ * Pull the Midnight (night battle) stories out of each early main-story
+ * chapter (EP. 1 through EP. 10) and give them their own chapter,
+ * inserted immediately after their parent chapter. Idempotent: once the
+ * night stories live in their own chapter there is nothing left to move.
+ */
+function splitNightStages(chapters: Chapters): void {
+  const mainList = chapters.main;
+  if (!mainList) return;
+  const chapterNumber = (name: string): number | undefined => {
+    const match = /^EP\.\s*(\d+(?:\.\d+)?)\s/i.exec(name);
+    return match ? Number(match[1]) : undefined;
+  };
+  const firstFile = (story: Story): string => (
+    typeof story.files[0] === 'string' ? story.files[0] : story.files[0][0]
+  );
+  let i = 0;
+  while (i < mainList.length) {
+    const chapter = mainList[i];
+    const number = chapterNumber(chapter.name);
+    // Skip chapters that are already night stage chapters - they are the
+    // output of a previous idempotent run and must not be duplicated.
+    if (/Night Stage$/i.test(chapter.name)) {
+      i += 1;
+      continue;
+    }
+    if (number !== undefined && (number in NIGHT_STAGE_TITLES)) {
+      const nightStories: Story[] = [];
+      const kept: Story[] = [];
+      chapter.stories.forEach((story) => {
+        if (NIGHT_FILE.test(firstFile(story))) {
+          nightStories.push(story);
+        } else {
+          kept.push(story);
+        }
+      });
+      if (nightStories.length > 0) {
+        chapter.stories = kept;
+        const nightChapter: Chapter = {
+          name: `EP. ${number} Night Stage`,
+          description: '',
+          stories: nightStories,
+        };
+        mainList.splice(i + 1, 0, nightChapter);
+        i += 2;
+      } else {
+        i += 1;
+      }
+    } else {
+      i += 1;
+    }
+  }
+}
+
 // Official English event order (Elmo Library event archive, cross-checked with
 // the Chinese campaign catalog). Feature/side-story books that used to live in
 // the Uncategorized dump follow the named events in their own archival order.
@@ -640,7 +714,6 @@ const EXTRA_PLACEMENTS: Record<string, Record<string, ExtraPlacement>> = {
   },
   'main::EP. 13.5 Mirror Stage': {
     // EX stage epilogue (416 leaves Squad 404). Independent of the main lanes.
-    '-44-t2-2-ex.txt': { ownLane: true },
   },
   'main::EP. 13.9 Longitudinal Strain': {
     // Hidden C-route beat: -54-c-15point1 is already the tail of the c-14
@@ -910,18 +983,21 @@ function main() {
         ? ARCTIC_FILE_ORDER
         : originalStories.flatMap(filesOf);
       const used = new Set<string>();
-      const stories: Story[] = group.episodes.map((episode, index) => {
+      const stories: Story[] = [];
+      group.episodes.forEach((episode, index) => {
         const episodeFiles = new Set(episode.parts.map(norm));
         const files = originalOrder.filter((file) => episodeFiles.has(norm(file)));
         if (files.length === 0) {
-          throw new Error(`Early stage split: ${chapterName} ${episode.name} has no local files`);
+          // Night battle files may have been moved to their own chapter on a
+          // previous build; skip them here (they live in the night-stage chapter).
+          return;
         }
         files.forEach((file) => used.add(norm(file)));
-        return {
+        stories.push({
           name: spec.titles[index],
           description: owner.get(norm(files[0]))?.description ?? '',
           files,
-        };
+        });
       });
       const leftovers = originalOrder.filter((file) => !used.has(norm(file)));
       if (leftovers.length > 0) {
@@ -935,6 +1011,10 @@ function main() {
       }
       chapter.stories = stories;
     });
+
+    // Pull the Midnight (night battle) stages out of each parent chapter and
+    // into their own reader-facing chapter, placed right after the parent.
+    splitNightStages(chapters);
   }
 
   // One-time, idempotent migration of the old upstream "Uncategorized"

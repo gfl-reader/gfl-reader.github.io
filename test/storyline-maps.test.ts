@@ -53,7 +53,7 @@ describe('generated Storyline Connections maps', () => {
     const all = types.flatMap((type) => rawChapters[type].map((chapter) => (
       chapterGraphId(type, chapter.name)
     )));
-    assert.equal(all.length, 285);
+    assert.equal(all.length, 296);
     all.forEach((id) => {
       assert.ok(Object.prototype.hasOwnProperty.call(CHAPTER_EDGES, id), `${id} has no edges entry`);
       assert.ok(Object.prototype.hasOwnProperty.call(CHAPTER_GROUPS, id), `${id} has no groups entry`);
@@ -72,7 +72,7 @@ describe('generated Storyline Connections maps', () => {
         ))).filter((id) => !HAND_AUTHORED.includes(id)).sort()
       ),
     );
-    assert.equal(Object.keys(generatedMaps.chapters).length, 278);
+    assert.equal(Object.keys(generatedMaps.chapters).length, 288);
     HAND_AUTHORED.forEach((id) => {
       assert.equal(Object.prototype.hasOwnProperty.call(generatedMaps.chapters, id), false);
       assert.ok((CHAPTER_EDGES[id] ?? []).length > 0, `${id} hand-authored edges missing`);
@@ -156,7 +156,7 @@ describe('generated Storyline Connections maps', () => {
       assert.ok(map.groups.length >= 1);
       assert.ok(['interpreter', 'catalog'].includes(map.source));
     });
-    assert.equal(multiNodeChapters, 190);
+    assert.equal(multiNodeChapters, 200);
     assert.equal(singleNodeChapters, 88);
     assert.ok(generatedEdges > 3087, 'nested tree continuations are explicit graph edges');
   });
@@ -323,14 +323,16 @@ describe('hand-authored Storyline Connections maps', () => {
     for (let number = 1; number <= 8; number += 1) {
       const chapter = rawChapters.main.find((item) => item.name.startsWith(`EP. ${number} `));
       if (!chapter) throw new Error(`missing EP ${number}`);
-      const modes = chapter.stories.filter((story) => story.name !== 'Always-404');
-      assert.equal(modes.length, 14, `EP ${number}: six Normal + four Emergency + four Night stages`);
-      modes.forEach((story, index) => {
-        assert.equal(
-          story.files.length,
-          number === 8 && index === 11 ? 3 : 2,
-          `EP ${number} ${story.name}: all parts of its own stage`,
-        );
+      // Night Battle stages moved into their own "EP. N Night Stage" chapters,
+      // so the parent chapter keeps Normal + Emergency modes only.
+      const modes = chapter.stories.filter((story) => (
+        story.name !== 'Always-404' && story.description !== 'Night Battle'
+      ));
+      assert.equal(modes.length, 10, `EP ${number}: six Normal + four Emergency stages`);
+      modes.forEach((story) => {
+        // EP. 8's three-file night stages moved to their own chapters; every
+        // remaining stage has two parts.
+        assert.equal(story.files.length, 2, `EP ${number} ${story.name}: all parts of its own stage`);
       });
       const id = chapterGraphId('main', chapter.name);
       const map = (generatedMaps.chapters as Record<string, {
@@ -338,10 +340,9 @@ describe('hand-authored Storyline Connections maps', () => {
       }>)[id];
       if (!map) throw new Error(`missing generated map ${id}`);
       assert.equal(map.groups.length, 1, `EP ${number}: one unified chapter tree`);
-      let edges = 9;
-      if (number === 1) edges = 14;
-      else if (number <= 10) edges = 13;
-      assert.equal(map.edges.length, edges);
+      // Normal 6 stages chain (5 edges) + Emergency 4 stages chain (3 edges) +
+      // one Normal-to-Emergency bridge.
+      assert.equal(map.edges.length, number === 1 ? 10 : 9);
     }
     const ep1 = rawChapters.main.find((item) => item.name === 'EP. 1 Awakening');
     assert.deepEqual(ep1?.stories.slice(0, 3).map((story) => story.name), [
@@ -550,7 +551,6 @@ describe('story titles from the interpreter', () => {
       '-61-3-2.txt': 'Cognitive Dimension',
       '-61-3-3.txt': 'Perfect Promotion',
       '-44-a1-1-1.txt': 'An Arrow in Flight I',
-      '-44-t2-2-ex.txt': 'No Goodbyes',
       '-48-5-5.txt': '101',
       '-48-2-1-gd-1.txt': 'No. 10876',
       '-48-d2-3-1-gd-4.txt': 'The Order Manifest',
@@ -588,7 +588,6 @@ describe('story titles from the interpreter', () => {
       '-44-n-0-a.txt->-44-n-1.txt',
       '-44-n-4-d.txt->-44-n-0.txt',
     ].forEach((edge) => assert.ok(mirrorEdges.includes(edge), `missing Mirror Stage edge ${edge}`));
-    assert.ok(mirrorEdges.includes('-44-n-0.txt->-44-t2-2-ex.txt'));
     assert.deepEqual(
       rawChapters.colab.find((c) => c.name === "My Devil's Frontline")?.stories
         .filter((s) => /-46-2-ws-/.test(firstKey(s))).map((s) => s.name),
@@ -650,11 +649,24 @@ describe('story titles from the interpreter', () => {
       assert.equal(earlyMap.nested, true);
     });
     const awakening = generatedMaps.chapters['main::EP. 1 Awakening'];
+    // Midnight (night battle) stages now live in their own chapters, so the
+    // parent chapter rolls from Normal into Emergency, then straight to the
+    // Always-404 extra - never into a night stage.
     assert.deepEqual(awakening.edges.slice(-3), [
+      { source: '1-3-1e.txt', target: '1-4-1e.txt' },
       { source: '1-6-1.txt', target: '1-1-1e.txt' },
-      { source: '1-4-1e.txt', target: '1-1-1n.txt' },
-      { source: '1-4-1n.txt', target: 'always-404-1-1-1.txt' },
+      { source: '1-4-1e.txt', target: 'always-404-1-1-1.txt' },
     ]);
+    // Each night stage is its own standalone chain of four stories.
+    [1, 2, 3, 9, 10].forEach((chapterNumber) => {
+      const id = Object.keys(generatedMaps.chapters).find((key) => (
+        key === `main::EP. ${chapterNumber} Night Stage`
+      ));
+      if (!id) throw new Error(`missing night stage chapter EP. ${chapterNumber} Night Stage`);
+      const nightMap = generatedMaps.chapters[id];
+      assert.equal(nightMap.groups.length, 1, `${id} is a single tree`);
+      assert.equal(nightMap.edges.length, 3, `${id} chains four night stories`);
+    });
   });
 
   test('verified gameplay-only stages are removed from catalog and disk', () => {
@@ -694,13 +706,12 @@ describe('story titles from the interpreter', () => {
     assert.equal(titles.has('battleavg/-41-specoalbattletips.txt'), false);
     assert.equal(titles.has('-41-4-4-ex99point92686.txt'), false);
     assert.equal(titles.get('-36-5-ex.txt'), 'Escape Acceleration EX-II');
-    assert.equal(titles.get('-44-t2-2-ex.txt'), 'No Goodbyes');
     assert.equal(titles.has('-75-ext-04.txt'), false, 'tiny Ext absorbed into preceding scene');
     assert.equal(titles.has('-76-ext-02.txt'), false, 'tiny Ext absorbed into preceding scene');
     assert.equal(titles.get('theater/theaterguide.txt'), 'Theater Briefing');
     [
       '-68-point-1.txt', '-51-4-2-tip.txt', '-33-59-4-point13290.txt',
-      '-36-5-ex.txt', '-44-t2-2-ex.txt',
+      '-36-5-ex.txt',
       '-75-ext-04.txt', '-76-ext-02.txt', 'theater/theaterguide.txt',
     ].forEach((file) => assert.ok(fs.existsSync(`public/stories/${file}`), `${file} kept on disk`));
   });

@@ -32,10 +32,13 @@ export function chapterLabel(name: string): string {
   return number ? `Chapter ${number} - ${chapterShortTitle(name)}` : name;
 }
 
-/** MOD keys and plot-relevant event backstories hang off the spine as side branches. */
+/** MOD keys, night stages and event backstories hang off the spine as side branches. */
 export function readingEntryIsSideBranch(
-  entry: Pick<ResolvedReadingEntry, 'chapterType' | 'title'>,
+  entry: Pick<ResolvedReadingEntry, 'chapterType' | 'title' | 'nightStage'>,
 ): boolean {
+  if (entry.nightStage) {
+    return true;
+  }
   if (entry.chapterType === 'upgrading') {
     return true;
   }
@@ -43,6 +46,11 @@ export function readingEntryIsSideBranch(
 }
 
 export function readingEntryKicker(entry: ResolvedReadingEntry): string {
+  if (entry.nightStage) {
+    const chapter = entry.chapters[0];
+    const number = chapter ? chapterNumberOf(chapter.name) : undefined;
+    return number ? `Chapter ${number} NIGHT` : 'NIGHT';
+  }
   if (entry.chapterType === 'upgrading') {
     return 'Neural Upgrade';
   }
@@ -58,6 +66,9 @@ export function readingEntryKicker(entry: ResolvedReadingEntry): string {
 }
 
 export function readingEntryTitle(entry: ResolvedReadingEntry): string {
+  if (entry.nightStage) {
+    return entry.title;
+  }
   if (entry.chapterType === 'upgrading') {
     const chapter = entry.chapters[0];
     // Use the same canonical "<gun name> MOD" label as the Neural Upgrade tab.
@@ -86,12 +97,19 @@ const COLLAB_KICKERS: Record<string, string> = {
   'Lorenz Butterfly': 'Arena Breakout x Girls\' Frontline',
 };
 
+function isNightChapter(chapter: Chapter): boolean {
+  return /night stage/i.test(chapter.name);
+}
+
 export function chapterCardKicker(chapter: Chapter, type: ChapterType): string {
   if (type === 'colab') {
     return COLLAB_KICKERS[chapter.name] ?? 'Collaboration';
   }
   const number = chapterNumberOf(chapter.name);
   if (number) {
+    if (isNightChapter(chapter)) {
+      return `Chapter ${number} NIGHT`;
+    }
     return `Chapter ${number}`;
   }
   if (type === 'upgrading') {
@@ -103,6 +121,10 @@ export function chapterCardKicker(chapter: Chapter, type: ChapterType): string {
 export function chapterCardTitle(chapter: Chapter, type: ChapterType): string {
   if (type === 'upgrading') {
     return `${chapter.name} MOD`;
+  }
+  if (isNightChapter(chapter)) {
+    const first = chapter.stories[0]?.name ?? chapterShortTitle(chapter.name);
+    return first.replace(/\s+(I|II|III|IV|V|VI|VII|VIII|IX|X)$/, '').trim();
   }
   return chapterShortTitle(chapter.name);
 }

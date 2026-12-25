@@ -70,6 +70,8 @@ export interface ProgressState {
   version: 1;
   stories: Record<string, StoryProgress>;
   lastStory?: string;
+  /** Event PV/ED media keys that have already been played, so they are skipped on re-visit. */
+  playedMedia: string[];
 }
 
 const STORAGE_KEY = 'reading-progress';
@@ -78,6 +80,7 @@ const MAX_HISTORY = 300;
 export const progress = reactive<ProgressState>({
   version: 1,
   stories: {},
+  playedMedia: [],
 });
 
 export const progressReady = ref(false);
@@ -98,6 +101,7 @@ function write() {
     version: progress.version,
     stories: progress.stories,
     lastStory: progress.lastStory,
+    playedMedia: progress.playedMedia,
   } satisfies ProgressState).catch(() => { /* storage may be unavailable */ });
 }
 
@@ -128,6 +132,7 @@ export function loadProgress(): Promise<void> {
     if (cached?.version === 1) {
       progress.stories = cached.stories ?? {};
       progress.lastStory = cached.lastStory;
+      progress.playedMedia = cached.playedMedia ?? [];
     }
     loaded = true;
     progressReady.value = true;
@@ -137,6 +142,7 @@ export function loadProgress(): Promise<void> {
     if (stored?.version === 1 && revision === startRevision) {
       progress.stories = stored.stories ?? {};
       progress.lastStory = stored.lastStory;
+      progress.playedMedia = stored.playedMedia ?? [];
     }
   })();
   return loadPromise;
@@ -199,6 +205,20 @@ export function markStoryFinished(key: string) {
     record.status = 'read';
     record.updatedAt = Date.now();
   }
+  scheduleWrite();
+}
+
+/** Whether an event PV/ED media node has already been played. */
+export function isMediaPlayed(key: string): boolean {
+  return progress.playedMedia.includes(key);
+}
+
+/** Mark an event PV/ED media node as played so it is skipped on re-visit. */
+export function markMediaPlayed(key: string) {
+  if (progress.playedMedia.includes(key)) {
+    return;
+  }
+  progress.playedMedia.push(key);
   scheduleWrite();
 }
 
@@ -272,6 +292,7 @@ export function exportProgress(): string {
     version: progress.version,
     stories: progress.stories,
     lastStory: progress.lastStory,
+    playedMedia: progress.playedMedia,
   } satisfies ProgressState, null, 2);
 }
 

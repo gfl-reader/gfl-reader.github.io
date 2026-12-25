@@ -24,6 +24,8 @@ export interface ReadingOrderEntry {
    * official manga does not cover).
    */
   mangaBundle?: boolean;
+  /** Night Battle ("Midnight") side chapter - main story, optional, shown blue. */
+  nightStage?: boolean;
 }
 
 type OrderEntry = Omit<ReadingOrderEntry, 'saga'>;
@@ -41,6 +43,17 @@ function main(title: string, chapter: number, note?: string): OrderEntry {
   return { title, chapterNumber: chapter, note };
 }
 
+/** Night Battle ("Midnight") side chapter placed right after its parent chapter. */
+function night(title: string, chapter: number): OrderEntry {
+  return {
+    title,
+    chapterNumber: chapter,
+    note: 'Night Stage',
+    nightStage: true,
+    mangaBundle: false,
+  };
+}
+
 function mod(title: string, ...names: string[]): OrderEntry {
   return { title, chapterType: 'upgrading', chapterNames: names };
 }
@@ -51,7 +64,9 @@ const BEGINNING: OrderEntry[] = [
   main('Chapter 1', 1),
   main('Chapter 2', 2),
   main('Chapter 3', 3),
+  night('Anonymous Rescue', 3),
   main('Chapter 4', 4),
+  night('One-Week Teammates', 4),
   main('Chapter 5', 5),
   main('Operation Cube', 5.5, '5.5'),
   main('Chapter 6', 6),
@@ -60,13 +75,15 @@ const BEGINNING: OrderEntry[] = [
   { ...main('Operation Cube+', 7.75, '7.75'), mangaBundle: false },
   main('Chapter 8', 8),
   main('Deep Dive', 8.5, '8.5'),
+  { title: 'Audio Files', chapterNames: ['EP. 8.5 Audio Files'], mangaBundle: false, nightStage: true },
   main('Chapter 9', 9),
   main('Chapter 10', 10),
+  night('The Battlefield without Her', 10),
   mod('ST AR-15 MOD', 'ST AR-15'),
+  main('Singularity', 10.5, '10.5'),
 ];
 
 const SINGULARITY: OrderEntry[] = [
-  main('Singularity', 10.5, '10.5'),
   mod('M4A1 MOD', 'M4A1'),
   main('Continuum Turbulence', 10.75, '10.75'),
   mod('UMP45 MOD', 'UMP45'),
