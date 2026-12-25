@@ -286,6 +286,7 @@ let lastScanNow = 0;
 let disposed = false;
 let loadToken = 0;
 let classObserver: MutationObserver | undefined;
+let sizeObserver: ResizeObserver | undefined;
 
 function compileShader(
   gl: WebGLRenderingContext,
@@ -310,9 +311,7 @@ function initGl(canvas: HTMLCanvasElement): GlTexture | null {
     alpha: true,
     premultipliedAlpha: true,
     antialias: false,
-    desynchronized: true,
-    powerPreference: 'high-performance',
-  });
+  }) || canvas.getContext('webgl');
   if (!gl) {
     return null;
   }
@@ -415,6 +414,14 @@ function resizeCanvas() {
   state.gl.viewport(0, 0, state.canvas.width, state.canvas.height);
 }
 
+function stopShaderMotion() {
+  if (raf) {
+    cancelAnimationFrame(raf);
+    raf = 0;
+  }
+  glitchBurst = null;
+}
+
 function triggerGlitch() {
   if (disposed || prefersReducedMotion()) {
     glitchBurst = null;
@@ -439,11 +446,24 @@ function loadTexture(state: GlTexture) {
       return;
     }
     const { gl, texture } = state;
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 1);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    try {
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 0);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 1);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    } catch {
+      // Some browsers reject cross-origin texture uploads even with CORS set.
+      // Show the plain <img> + CSS scanline fallback instead of a blank canvas.
+      webglReady.value = false;
+      stopShaderMotion();
+      return;
+    }
+    if (gl.isContextLost()) {
+      webglReady.value = false;
+      stopShaderMotion();
+      return;
+    }
     webglReady.value = true;
     startTime = performance.now();
     lastScanNow = startTime;
@@ -465,10 +485,15 @@ function loadLineTexture(state: GlTexture) {
       return;
     }
     const { gl, lineTexture } = state;
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, lineTexture);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-    gl.activeTexture(gl.TEXTURE0);
+    try {
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, lineTexture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+    } catch {
+      // Glitch streaks are optional; the portrait itself still renders.
+    } finally {
+      gl.activeTexture(gl.TEXTURE0);
+    }
   };
   image.src = LINE_ART_URL.slice(5, -2);
 }
@@ -575,14 +600,6 @@ function frame(now: number) {
   raf = requestAnimationFrame(frame);
 }
 
-function stopShaderMotion() {
-  if (raf) {
-    cancelAnimationFrame(raf);
-    raf = 0;
-  }
-  glitchBurst = null;
-}
-
 /**
  * (Re)start the animated shader from a clean state: the scan stripe re-enters
  * from above the mask and the entrance glitch burst is sampled fresh instead
@@ -619,6 +636,38 @@ watch(src, () => {
 watch(() => [props.unit, portrait.value.height], () => {
   resizeCanvas();
 });
+// The canvas is hidden by v-show until the portrait texture is ready, so the
+// first resize runs with a zero rect. Re-measure once it becomes visible and
+// whenever its CSS box changes (browser zoom, layout or font scaling).
+watch(shaderVisible, (visible) => {
+  if (visible) nextTick(resizeCanvas);
+});
+
+/**
+ * Browsers can drop a WebGL context at any time (GPU reset, tab suspend,
+ * driver switch — common on Linux/Vivaldi without hardware acceleration).
+ * Swap immediately to the <img> + CSS scanline fallback, then rebuild the
+ * shader and textures when the context comes back.
+ */
+function handleContextLost(event: Event) {
+  event.preventDefault();
+  stopShaderMotion();
+  webglReady.value = false;
+}
+
+function handleContextRestored() {
+  const canvas = canvasRef.value;
+  if (disposed || !canvas) return;
+  const state = initGl(canvas);
+  if (!state) {
+    webglReady.value = false;
+    return;
+  }
+  glTexture = state;
+  loadTexture(state);
+  loadLineTexture(state);
+  resumeShaderMotion();
+}
 
 onMounted(async () => {
   await nextTick();
@@ -632,6 +681,12 @@ onMounted(async () => {
     return;
   }
   glTexture = state;
+  canvas.addEventListener('webglcontextlost', handleContextLost);
+  canvas.addEventListener('webglcontextrestored', handleContextRestored);
+  if (typeof ResizeObserver !== 'undefined') {
+    sizeObserver = new ResizeObserver(() => resizeCanvas());
+    sizeObserver.observe(canvas);
+  }
   loadTexture(state);
   loadLineTexture(state);
   resumeShaderMotion();
@@ -653,6 +708,10 @@ onMounted(async () => {
 onUnmounted(() => {
   disposed = true;
   classObserver?.disconnect();
+  sizeObserver?.disconnect();
+  const canvas = canvasRef.value;
+  canvas?.removeEventListener('webglcontextlost', handleContextLost);
+  canvas?.removeEventListener('webglcontextrestored', handleContextRestored);
   cancelAnimationFrame(raf);
   loadToken += 1;
   const state = glTexture;
