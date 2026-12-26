@@ -115,32 +115,33 @@ describe('event PV/ED boundaries vs native in-chapter PV cues', () => {
       'EP. 14 Slow Shock': {
         videos: [
           'NoiseVideo', 'NoiseVideo', 'NoiseVideo', 'NoiseVideo', 'ink2',
+          'NoiseVideo', '2023SpringEd_2',
           'NoiseVideo', 'NoiseVideo', 'NoiseVideo', 'NoiseVideo', 'NoiseVideo',
           'NoiseVideo', 'NoiseVideo', 'NoiseVideo', 'NoiseVideo', 'NoiseVideo',
-          'NoiseVideo',
         ],
-        kinds: { transition: 1, overlay: 15 },
+        kinds: { cutscene: 1, transition: 1, overlay: 15 },
         cueFiles: [
           '-58-start.txt', '-58-1-a7.txt', '-58-1-b6.txt', '-58-1-c8.txt',
-          '-58-1-d2.txt', '-58-1-d7.txt', '-58-s3-2.txt', '-58-s3-4.txt', '-58-s6.txt',
+          '-58-1-d2.txt', '-58-1-d7.txt', '-58-3-f20.txt',
+          '-58-s3-2.txt', '-58-s3-4.txt', '-58-s6.txt',
         ],
       },
       'EP. 15.6 Convolutional Kernel': {
         videos: [
           '202412Activity_Video2', '202412Activity_Video3', '202412Activity_Video1',
           '202412Activity_Video2', '202412Activity_Video3', '202412Activity_Video4',
-          '202412Activity_Video4', '202412Activity_ED',
+          '202412Activity_Video4',
         ],
-        kinds: { cutscene: 8 },
+        kinds: { cutscene: 7 },
         cueFiles: [
           '-74-s-1.txt', '-74-s-2.txt', '-74-s-3.txt', '-74-s-4.txt',
-          '-74-s-5.txt', '-74-s-6.txt', '-74-s-7.txt', '-74-a-38.txt',
+          '-74-s-5.txt', '-74-s-6.txt', '-74-s-7.txt',
         ],
       },
       'EP. 15.9 Quantum Fluctuation': {
-        videos: ['202509Activity_ED1'],
-        kinds: { cutscene: 1 },
-        cueFiles: ['-77-a-46.txt'],
+        videos: ['202509Activity_ED1', '202509Activity_ED2'],
+        kinds: { cutscene: 2 },
+        cueFiles: ['-77-a-46.txt', '-77-a-46-postcredits.txt'],
       },
     };
     const actualOverlaps: Record<string, OverlapSummary> = {};
@@ -163,7 +164,7 @@ describe('event PV/ED boundaries vs native in-chapter PV cues', () => {
     });
     expect(actualOverlaps).toEqual(overlaps);
     // The remaining native cue story (memoir) is outside event media chapters.
-    expect(Object.keys(STORY_VIDEO_CUES_BY_STORY)).toHaveLength(36);
+    expect(Object.keys(STORY_VIDEO_CUES_BY_STORY)).toHaveLength(37);
   });
 
   it('keeps event media keys out of story keys and native cue tables', () => {

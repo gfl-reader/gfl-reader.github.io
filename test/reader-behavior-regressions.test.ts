@@ -55,6 +55,13 @@ describe('reader interaction regressions', () => {
     expect(startOverBody).not.toContain('saveProgressNow()');
     expect(teller).toContain('watch(showResumePrompt, async (shown) => {');
     expect(teller).toContain('<button ref="resumeButtonEl" @click="resumeStory">Resume</button>');
+    // A save that has not moved past the opening line is not a resume prompt.
+    expect(teller).toContain(
+      "import { isStartingLineReadingRecord } from '../../story/readingCheckpoint';",
+    );
+    expect(teller).toMatch(
+      /props\.allowResume && record\?\.status === 'reading'[\s\S]*?&& !isStartingLineReadingRecord\(record\)\) \{/,
+    );
   });
 
   it('offers Resume and Next chapter together with an unfinished-aware target', () => {

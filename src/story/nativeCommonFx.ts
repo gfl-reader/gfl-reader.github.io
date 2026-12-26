@@ -13,6 +13,7 @@ import ASSETS_JSON from '../data/common-effect-assets.json';
 import EMITTERS_JSON from '../data/native-common-fx-emitters.json';
 import UI_JSON from '../data/native-common-fx-ui.json';
 import ANIMATIONS_JSON from '../data/native-common-fx-animations.json';
+import ORDERS_JSON from '../data/native-common-fx-orders.json';
 
 type RGBA = readonly [number, number, number, number];
 type Key = readonly [number, number];
@@ -95,11 +96,15 @@ export interface FxAtlas {
   readonly tilesX: number;
   readonly tilesY: number;
   readonly cycles: number;
+  readonly animationType: number;
+  readonly timeMode: number;
   readonly randomRow: boolean;
   readonly rowIndex: number;
   readonly frameOverTime: number;
   /** Native AnimationCurve keys for normalized frame-over-lifetime progress. */
   readonly frameKeys: readonly AnimKey[] | null;
+  readonly frameKeysMin: readonly AnimKey[] | null;
+  readonly startFrame: number;
   /** Native random horizontal/vertical flip probabilities (0 or 0.5). */
   readonly flipU: number;
   readonly flipV: number;
@@ -107,6 +112,69 @@ export interface FxAtlas {
 
 /** Gradient colour key [time, r, g, b] (linear between native colour keys). */
 export type ParticleColorKey = readonly [number, number, number, number];
+
+/** One serialized Unity EmissionModule burst (counts are native particle counts). */
+export interface FxBurstSpec {
+  readonly time: number;
+  readonly countMin: number;
+  readonly countMax: number;
+  readonly countKeysMax: readonly AnimKey[] | null;
+  readonly cycleCount: number;
+  readonly repeatInterval: number;
+  readonly probability: number;
+}
+
+export interface FxNoiseSpec {
+  readonly enabled: boolean;
+  readonly strengthMin: number;
+  readonly strengthMax: number;
+  readonly strengthYMin: number;
+  readonly strengthYMax: number;
+  readonly strengthZMin: number;
+  readonly strengthZMax: number;
+  readonly separateAxes: boolean;
+  readonly frequency: number;
+  readonly damping: boolean;
+  readonly octaves: number;
+  readonly octaveMultiplier: number;
+  readonly octaveScale: number;
+  readonly scrollSpeed: readonly [number, number];
+  readonly positionAmount: readonly [number, number];
+  readonly rotationAmount: readonly [number, number];
+  readonly sizeAmount: readonly [number, number];
+}
+
+export interface FxClampVelocitySpec {
+  readonly enabled: boolean;
+  readonly magnitudeMin: number;
+  readonly magnitudeMax: number;
+  readonly dragMin: number;
+  readonly dragMax: number;
+  readonly dampen: number;
+  readonly separateAxis: boolean;
+  readonly inWorldSpace: boolean;
+  readonly multiplyDragByParticleSize: boolean;
+  readonly multiplyDragByParticleVelocity: boolean;
+}
+
+export interface FxShapeSpec {
+  readonly enabled: boolean;
+  readonly type: number;
+  readonly angle: number;
+  readonly radius: number;
+  readonly length: number;
+  readonly radiusThickness: number;
+  readonly arc: number;
+  readonly position: readonly [number, number, number];
+  readonly rotation: readonly [number, number, number];
+  readonly scale: readonly [number, number, number];
+  readonly placementMode: number;
+  readonly randomDirectionAmount: number;
+  readonly sphericalDirectionAmount: number;
+  readonly randomPositionAmount: number;
+  readonly alignToDirection: boolean;
+  readonly donutRadius: number;
+}
 
 export interface FxParticleSpec {
   readonly node: string;
@@ -131,23 +199,100 @@ export interface FxParticleSpec {
   readonly prewarm: boolean;
   readonly maxParticles: number;
   readonly life: readonly [number, number];
+  readonly lifeKeysMax: readonly AnimKey[] | null;
+  readonly lifeKeysMin: readonly AnimKey[] | null;
   readonly size: readonly [number, number];
+  /** Native MainModule Start Size Y when `size3D` is enabled (else equal to size). */
+  readonly sizeY: readonly [number, number];
+  readonly startSizeZ: readonly [number, number];
+  readonly size3D: boolean;
   readonly speed: readonly [number, number];
+  /** Native curve-mode startSpeed (particles/s) at normalized system age. */
+  readonly speedKeysMax: readonly AnimKey[] | null;
+  readonly speedKeysMin: readonly AnimKey[] | null;
   readonly rateMin: number;
   readonly rateMax: number;
+  /** Native curve-mode emission rate: [normalized system time, particles/s]. */
+  readonly rateKeys: readonly AnimKey[] | null;
+  readonly rateKeysMin: readonly AnimKey[] | null;
+  readonly rateMode: number;
+  readonly emissionEnabled: boolean;
+  readonly startDelay: readonly [number, number];
   readonly gravity: number;
   /** Native RotationModule angular rates in radians/second. */
   readonly rotationVelocity: readonly [number, number];
+  readonly rotationEnabled: boolean;
+  readonly rotationSeparateAxes: boolean;
+  readonly rotationKeys: readonly AnimKey[] | null;
+  readonly rotationKeysMin: readonly AnimKey[] | null;
+  readonly rotationX: readonly [number, number];
+  readonly rotationY: readonly [number, number];
+  readonly rotationZ: readonly [number, number];
   readonly forceX: readonly [number, number];
   readonly forceY: readonly [number, number];
+  readonly forceZ: readonly [number, number];
+  readonly forceEnabled: boolean;
+  readonly forceWorldSpace: boolean;
+  readonly velocityEnabled: boolean;
+  readonly velocityWorldSpace: boolean;
+  readonly velocitySeparateAxes: boolean;
+  readonly velocityX: readonly [number, number];
+  readonly velocityY: readonly [number, number];
+  readonly velocityZ: readonly [number, number];
+  readonly velocitySpeedModifier: readonly [number, number];
+  readonly velocitySpeedModifierKeys: readonly AnimKey[] | null;
+  readonly velocityRadial: readonly [number, number];
+  readonly velocityOrbitalX: readonly [number, number];
+  readonly velocityOrbitalY: readonly [number, number];
+  readonly velocityOrbitalZ: readonly [number, number];
   readonly bursts: readonly (readonly [number, number, number])[];
+  readonly burstDetails: readonly FxBurstSpec[];
   readonly anchor: readonly [number, number];
   readonly renderScale: number;
+  readonly simulationSpeed: number;
+  readonly hierarchyScale: readonly [number, number, number];
+  readonly shapeRenderScale: readonly [number, number, number];
+  readonly speedRenderScale: readonly [number, number, number];
   readonly spawnRadius: readonly [number, number];
   readonly shapeAngle: number;
+  readonly shape: FxShapeSpec;
+  /** Serialized ShapeModule transform and NoiseModule turbulence strength. */
+  readonly shapePosition: readonly [number, number, number] | null;
+  readonly shapeRotation: readonly [number, number, number] | null;
+  readonly shapeScale: readonly [number, number, number] | null;
+  /**
+   * World rotation of the emitter transform relative to the 2048x1152 stage
+   * (prefab hierarchy quaternion [x,y,z,w]). Non-identity rotations such as
+   * CJ_fire/juyuan_hy02's -90° X rotation change where the ShapeModule and
+   * start velocity project on screen.
+   */
+  readonly emitterRotation: readonly [number, number, number, number] | null;
+  readonly noiseStrengthMin: number;
+  readonly noiseStrengthMax: number;
+  readonly noiseFrequency: number;
+  readonly noise: FxNoiseSpec;
+  readonly clampVelocity: FxClampVelocitySpec;
   readonly startRotation: readonly [number, number];
+  readonly randomizeRotationDirection: number;
   readonly atlas: FxAtlas | null;
+  readonly uvEnabled: boolean;
   readonly renderMode: number;
+  /** Native stretched-billboard renderer parameters (renderMode 1). */
+  readonly lengthScale: number;
+  readonly velocityScale: number;
+  readonly maxParticleSize: number;
+  readonly minParticleSize: number;
+  /** Unity ParticleSystemShapeType serialized on the prefab. */
+  readonly shapeType: number;
+  readonly sizeSeparateAxes: boolean;
+  readonly sizeYKeysMax: readonly AnimKey[] | null;
+  readonly sizeYKeysMin: readonly AnimKey[] | null;
+  readonly sizeZKeysMax: readonly AnimKey[] | null;
+  readonly sizeZKeysMin: readonly AnimKey[] | null;
+  readonly colorOverLifetimeEnabled: boolean;
+  readonly startColorMode: number;
+  /** Recovered ParticleSystemRenderer.sortingOrder; drives paint ordering. */
+  readonly sortingOrder: number;
   readonly seed: number;
   /** Vertical screen direction: -1 upward, +1 downward, 0 stationary. */
   readonly motion: number;
@@ -186,21 +331,74 @@ export interface NativeFxDescriptor {
   /** Visible display window. Null = stays while code is active. */
   readonly windowSeconds: number | null;
   readonly canvasOrder: number;
+  /** Recovered serialized Canvas order for ExImage layers; 60 = AVG root Canvas. */
+  readonly layerOrder: number | null;
+  /** Recovered ParticleSystemRenderer.sortingOrder for each native emitter. */
+  readonly particleOrders: readonly number[];
+  /** Recovered MeshRenderer order(s) when serialized; empty when not decoded. */
+  readonly meshOrders: readonly number[];
 }
 
 interface RawEmitter {
   node: string; texture: string; anchor: [number, number];
   renderScale: number; sortOrder: number; renderMode: number;
+  lengthScale?: number; velocityScale?: number;
+  maxParticleSize?: number; minParticleSize?: number;
   maxParticles: number; lengthSeconds: number; looping: boolean; prewarm: boolean;
   lifetime: [number, number]; startSize: [number, number]; startSpeed: [number, number];
+  startSizeY?: [number, number] | null; startSizeZ?: [number, number] | null; size3D?: boolean;
+  emitterRotation?: [number, number, number, number] | null;
   emissionRate: number; emissionRateMin?: number; emissionRateMax?: number;
+  rateKeys?: AnimKey[] | null;
+  speedKeysMax?: AnimKey[] | null; speedKeysMin?: AnimKey[] | null;
   startColorMin: number[]; startColorMax: number[];
   colorKeys?: [number, number, number, number][] | null;
   startRotation: [number, number]; rotationVelocity?: [number, number];
   gravity?: number;
   forceX: [number, number]; forceY: [number, number];
   bursts: [number, number, number][];
+  burstDetails?: { time: number; countMin: number; countMax: number; countKeysMax?: AnimKey[] | null;
+    cycleCount: number; repeatInterval: number; probability: number }[];
   shape: { type: number; angle: number; radius: number } | null;
+  shapeType?: number; shapeAngle?: number;
+  shapeEnabled?: boolean; shapeRadius?: number; shapeLength?: number;
+  shapeRadiusThickness?: number; shapeArc?: number; shapePlacementMode?: number;
+  shapeRandomDirectionAmount?: number; shapeSphericalDirectionAmount?: number;
+  shapeRandomPositionAmount?: number; shapeAlignToDirection?: boolean;
+  shapeDonutRadius?: number;
+  shapePosition?: [number, number, number] | null;
+  shapeRotation?: [number, number, number] | null;
+  shapeScale?: [number, number, number] | null;
+  noiseStrengthMin?: number; noiseStrengthMax?: number; noiseFrequency?: number;
+  noiseStrengthYMin?: number; noiseStrengthYMax?: number;
+  noiseStrengthZMin?: number; noiseStrengthZMax?: number;
+  noiseSeparateAxes?: boolean; noiseDamping?: boolean; noiseOctaves?: number;
+  noiseOctaveMultiplier?: number; noiseOctaveScale?: number;
+  noiseScrollSpeed?: [number, number]; noisePositionAmount?: [number, number];
+  noiseRotationAmount?: [number, number]; noiseSizeAmount?: [number, number];
+  noiseEnabled?: boolean;
+  clampVelocityEnabled?: boolean; clampMagnitudeMin?: number; clampMagnitudeMax?: number;
+  clampDragMin?: number; clampDragMax?: number; clampDampen?: number;
+  clampSeparateAxis?: boolean; clampInWorldSpace?: boolean;
+  clampMultiplyDragByParticleSize?: boolean; clampMultiplyDragByParticleVelocity?: boolean;
+  forceZ?: [number, number]; forceEnabled?: boolean; forceWorldSpace?: boolean;
+  velocityEnabled?: boolean; velocityWorldSpace?: boolean; velocitySeparateAxes?: boolean;
+  velocityX?: [number, number]; velocityY?: [number, number]; velocityZ?: [number, number];
+  velocitySpeedModifier?: [number, number]; velocitySpeedModifierKeys?: AnimKey[] | null;
+  velocityRadial?: [number, number]; velocityOrbitalX?: [number, number];
+  velocityOrbitalY?: [number, number]; velocityOrbitalZ?: [number, number];
+  startDelay?: [number, number]; rateKeysMin?: AnimKey[] | null; rateMode?: number;
+  emissionEnabled?: boolean; lifeKeysMax?: AnimKey[] | null; lifeKeysMin?: AnimKey[] | null;
+  rotationEnabled?: boolean; rotationSeparateAxes?: boolean;
+  rotationX?: [number, number]; rotationY?: [number, number]; rotationZ?: [number, number];
+  rotationKeys?: AnimKey[] | null; rotationKeysMin?: AnimKey[] | null;
+  sizeSeparateAxes?: boolean; sizeYKeysMax?: AnimKey[] | null; sizeYKeysMin?: AnimKey[] | null;
+  sizeZKeysMax?: AnimKey[] | null; sizeZKeysMin?: AnimKey[] | null;
+  colorOverLifetimeEnabled?: boolean; startColorMode?: number;
+  randomizeRotationDirection?: number; initialEnabled?: boolean;
+  simulationSpeed?: number;
+  hierarchyScale?: [number, number, number]; speedRenderScale?: [number, number, number];
+  shapeRenderScale?: [number, number, number]; uvEnabled?: boolean; blend?: number;
   alphaKeys: [number, number][] | null;
   sizeMax: AnimKey[] | null; sizeMin: AnimKey[] | null;
   atlas: RawAtlas | null;
@@ -209,10 +407,14 @@ interface RawAtlas {
   tilesX: number;
   tilesY: number;
   cycles: number;
+  animationType?: number;
+  timeMode?: number;
   randomRow: boolean;
   rowIndex: number;
   frameOverTime?: number;
   frameKeys?: AnimKey[] | null;
+  frameKeysMin?: AnimKey[] | null;
+  startFrame?: number;
   flipU?: number;
   flipV?: number;
 }
@@ -235,6 +437,22 @@ const uiFile = UI_JSON as unknown as RawUiFile;
 const animationFile = ANIMATIONS_JSON as unknown as {
   clips: Record<string, UiAnimationClip>;
 };
+const orderFile = ORDERS_JSON as unknown as {
+  readonly rootCanvasOrder: number;
+  readonly codes: Readonly<Record<string, {
+    readonly layerOrder: number | null;
+    readonly particleOrders: readonly number[];
+    readonly meshOrders: readonly number[];
+  }>>;
+};
+function recoveredOrders(code: string) {
+  const entry = orderFile.codes[code];
+  return {
+    layerOrder: entry?.layerOrder ?? null,
+    particleOrders: entry?.particleOrders ?? [],
+    meshOrders: entry?.meshOrders ?? [],
+  };
+}
 type UiClipMap = Readonly<Record<string, UiAnimationClip>>;
 export const NATIVE_UI_ANIMATION_CLIPS: UiClipMap = animationFile.clips;
 const FPS = 60;
@@ -285,17 +503,21 @@ function motionFor(code: string, node: string): number {
   if (code === 'CJ_WC_piaofu') return node === 'weichen_piaofu01' ? 1 : -1;
   if (code === 'CJ_zidan' || code === 'AVG_zhayan') return 0;
   if (code === 'AVG_xiaxue' || code === 'AVG_yinghua' || code === 'AVG_yinghua_bai'
-    || code === 'CJ_piaodai') return 1;
+    || code === 'CJ_piaodai' || code === 'CJ_snow') return 1;
   return -1;
 }
 function blendFor(file: string): number {
   // Recovered material shaders: Legacy/Mobile additive families use additive
   // compositing. CJ_zidan's Particles/Alpha Blended material is source-over.
   return ['qms_lz.png', 'juyuan_huo01.png', 'juyuan_huo02.png', 'ddl_an_g.png',
-    'cj_piaodai.png', 'avg_hudie.png'].includes(file) ? 1 : 0;
+    'cj_piaodai.png', 'avg_hudie.png', 'penqi_xx.png', 'dhsd_lz.png'].includes(file) ? 1 : 0;
 }
+const arranged = (v: readonly number[] | undefined, fallback: readonly number[]): readonly number[] => (
+  Array.isArray(v) && v.length >= 3 ? v : fallback
+);
 
 function particleSpecs(code: string, rawList: readonly RawEmitter[]): FxParticleSpec[] {
+  const nativeOrders = recoveredOrders(code).particleOrders;
   return rawList.flatMap((raw, index) => {
     const file = raw.texture ?? '';
     const size = dim(file);
@@ -315,13 +537,36 @@ function particleSpecs(code: string, rawList: readonly RawEmitter[]): FxParticle
       [key[0], key[1], key[2], key[3]] as ParticleColorKey
     )) ?? null;
     const rotationVelocity = raw.rotationVelocity ?? [0, 0];
+    const shape = raw.shape ?? { type: 0, angle: 0, radius: 0 };
+    const shapePos = raw.shapePosition ?? null;
+    const shapeRot = raw.shapeRotation ?? null;
+    const shapeScale = raw.shapeScale ?? null;
+    const burstDetails: FxBurstSpec[] = Array.isArray(raw.burstDetails)
+      ? raw.burstDetails.map((b) => ({
+        time: b.time,
+        countMin: b.countMin,
+        countMax: b.countMax,
+        countKeysMax: b.countKeysMax ?? null,
+        cycleCount: b.cycleCount ?? 1,
+        repeatInterval: b.repeatInterval ?? 0,
+        probability: b.probability ?? 1,
+      }))
+      : (raw.bursts ?? []).map(([time, count, probability]) => ({
+        time,
+        countMin: count,
+        countMax: count,
+        countKeysMax: null,
+        cycleCount: 1,
+        repeatInterval: 0,
+        probability,
+      }));
     return [{
       node: raw.node,
       texture: file.replace(/\.png$/, ''),
       file,
       width: size[0],
       height: size[1],
-      blend: blendFor(file),
+      blend: typeof raw.blend === 'number' ? raw.blend : blendFor(file),
       startColorMin: colorMin,
       startColorMax: colorMax,
       colorKeys,
@@ -335,32 +580,149 @@ function particleSpecs(code: string, rawList: readonly RawEmitter[]): FxParticle
       prewarm: raw.prewarm,
       maxParticles: raw.maxParticles,
       life: raw.lifetime,
+      lifeKeysMax: raw.lifeKeysMax ?? null,
+      lifeKeysMin: raw.lifeKeysMin ?? null,
       size: raw.startSize,
+      sizeY: raw.startSizeY ?? raw.startSize,
+      startSizeZ: raw.startSizeZ ?? raw.startSize,
+      size3D: raw.size3D === true,
       speed: raw.startSpeed,
+      speedKeysMax: raw.speedKeysMax ?? null,
+      speedKeysMin: raw.speedKeysMin ?? null,
       rateMin: raw.emissionRateMin ?? raw.emissionRate,
       rateMax: raw.emissionRateMax ?? raw.emissionRate,
+      rateKeys: raw.rateKeys ?? null,
+      rateKeysMin: raw.rateKeysMin ?? null,
+      rateMode: raw.rateMode ?? (raw.rateKeys ? 1 : 0),
+      emissionEnabled: raw.emissionEnabled !== false,
+      startDelay: raw.startDelay ?? [0, 0],
       gravity: raw.gravity ?? 0,
       rotationVelocity: [rotationVelocity[0], rotationVelocity[1]],
+      rotationEnabled: raw.rotationEnabled !== false && (raw.rotationVelocity !== undefined),
+      rotationSeparateAxes: raw.rotationSeparateAxes === true,
+      rotationKeys: raw.rotationKeys ?? null,
+      rotationKeysMin: raw.rotationKeysMin ?? null,
+      rotationX: raw.rotationX ?? [0, 0],
+      rotationY: raw.rotationY ?? [0, 0],
+      rotationZ: raw.rotationZ ?? [0, 0],
       forceX: raw.forceX ?? [0, 0],
       forceY: raw.forceY ?? [0, 0],
+      forceZ: raw.forceZ ?? [0, 0],
+      forceEnabled: raw.forceEnabled !== false && ((raw.forceX ?? [0, 0]).some((v) => v !== 0)
+        || (raw.forceY ?? [0, 0]).some((v) => v !== 0)
+        || (raw.forceZ ?? [0, 0]).some((v) => v !== 0)),
+      forceWorldSpace: raw.forceWorldSpace === true,
+      velocityEnabled: raw.velocityEnabled === true,
+      velocityWorldSpace: raw.velocityWorldSpace === true,
+      velocitySeparateAxes: raw.velocitySeparateAxes === true,
+      velocityX: raw.velocityX ?? [0, 0],
+      velocityY: raw.velocityY ?? [0, 0],
+      velocityZ: raw.velocityZ ?? [0, 0],
+      velocitySpeedModifier: raw.velocitySpeedModifier ?? [1, 1],
+      velocitySpeedModifierKeys: raw.velocitySpeedModifierKeys ?? null,
+      velocityRadial: raw.velocityRadial ?? [0, 0],
+      velocityOrbitalX: raw.velocityOrbitalX ?? [0, 0],
+      velocityOrbitalY: raw.velocityOrbitalY ?? [0, 0],
+      velocityOrbitalZ: raw.velocityOrbitalZ ?? [0, 0],
       bursts: raw.bursts ?? [],
+      burstDetails,
       anchor: raw.anchor,
       renderScale,
+      simulationSpeed: raw.simulationSpeed ?? 1,
+      hierarchyScale: arranged(raw.hierarchyScale, [renderScale, renderScale, renderScale]) as readonly [number, number, number],
+      shapeRenderScale: arranged(raw.shapeRenderScale, [renderScale, renderScale, renderScale]) as readonly [number, number, number],
+      speedRenderScale: arranged(raw.speedRenderScale, [renderScale, renderScale, renderScale]) as readonly [number, number, number],
       spawnRadius: [(radius * renderScale) / STAGE[0], (radius * renderScale) / STAGE[1]],
       shapeAngle: angle,
+      shape: {
+        enabled: raw.shapeEnabled !== false,
+        type: raw.shapeType ?? shape.type,
+        angle: raw.shapeAngle ?? shape.angle,
+        radius: raw.shapeRadius ?? shape.radius,
+        length: raw.shapeLength ?? 5,
+        radiusThickness: raw.shapeRadiusThickness ?? 1,
+        arc: raw.shapeArc ?? 360,
+        position: shapePos ?? [0, 0, 0],
+        rotation: shapeRot ?? [0, 0, 0],
+        scale: shapeScale ?? [1, 1, 1],
+        placementMode: raw.shapePlacementMode ?? 0,
+        randomDirectionAmount: raw.shapeRandomDirectionAmount ?? 0,
+        sphericalDirectionAmount: raw.shapeSphericalDirectionAmount ?? 0,
+        randomPositionAmount: raw.shapeRandomPositionAmount ?? 0,
+        alignToDirection: raw.shapeAlignToDirection === true,
+        donutRadius: raw.shapeDonutRadius ?? 0,
+      },
+      shapePosition: shapePos,
+      shapeRotation: shapeRot,
+      shapeScale,
+      emitterRotation: raw.emitterRotation ?? null,
+      noiseStrengthMin: raw.noiseStrengthMin ?? 0,
+      noiseStrengthMax: raw.noiseStrengthMax ?? 0,
+      noiseFrequency: raw.noiseFrequency ?? 1,
+      noise: {
+        enabled: raw.noiseEnabled === true || Math.abs(raw.noiseStrengthMax ?? 0) > 0
+          || Math.abs(raw.noiseStrengthMin ?? 0) > 0,
+        strengthMin: raw.noiseStrengthMin ?? 0,
+        strengthMax: raw.noiseStrengthMax ?? 0,
+        strengthYMin: raw.noiseStrengthYMin ?? (raw.noiseStrengthMin ?? 0),
+        strengthYMax: raw.noiseStrengthYMax ?? (raw.noiseStrengthMax ?? 0),
+        strengthZMin: raw.noiseStrengthZMin ?? (raw.noiseStrengthMin ?? 0),
+        strengthZMax: raw.noiseStrengthZMax ?? (raw.noiseStrengthMax ?? 0),
+        separateAxes: raw.noiseSeparateAxes === true,
+        frequency: raw.noiseFrequency ?? 0.5,
+        damping: raw.noiseDamping !== false,
+        octaves: raw.noiseOctaves ?? 1,
+        octaveMultiplier: raw.noiseOctaveMultiplier ?? 0.5,
+        octaveScale: raw.noiseOctaveScale ?? 2,
+        scrollSpeed: raw.noiseScrollSpeed ?? [0, 0],
+        positionAmount: raw.noisePositionAmount ?? [1, 1],
+        rotationAmount: raw.noiseRotationAmount ?? [0, 0],
+        sizeAmount: raw.noiseSizeAmount ?? [0, 0],
+      },
+      clampVelocity: {
+        enabled: raw.clampVelocityEnabled === true,
+        magnitudeMin: raw.clampMagnitudeMin ?? 0,
+        magnitudeMax: raw.clampMagnitudeMax ?? 0,
+        dragMin: raw.clampDragMin ?? 0,
+        dragMax: raw.clampDragMax ?? 0,
+        dampen: raw.clampDampen ?? 0,
+        separateAxis: raw.clampSeparateAxis === true,
+        inWorldSpace: raw.clampInWorldSpace === true,
+        multiplyDragByParticleSize: raw.clampMultiplyDragByParticleSize === true,
+        multiplyDragByParticleVelocity: raw.clampMultiplyDragByParticleVelocity === true,
+      },
       startRotation: raw.startRotation,
+      randomizeRotationDirection: raw.randomizeRotationDirection ?? 0,
       atlas: raw.atlas ? {
         tilesX: raw.atlas.tilesX,
         tilesY: raw.atlas.tilesY,
         cycles: raw.atlas.cycles,
+        animationType: raw.atlas.animationType ?? 0,
+        timeMode: raw.atlas.timeMode ?? 0,
         randomRow: raw.atlas.randomRow,
         rowIndex: raw.atlas.rowIndex,
         frameOverTime: raw.atlas.frameOverTime ?? 1,
         frameKeys: raw.atlas.frameKeys ?? null,
+        frameKeysMin: raw.atlas.frameKeysMin ?? null,
+        startFrame: raw.atlas.startFrame ?? 0,
         flipU: raw.atlas.flipU ?? 0,
         flipV: raw.atlas.flipV ?? 0,
       } : null,
+      uvEnabled: raw.uvEnabled !== false && raw.atlas !== null,
       renderMode: raw.renderMode,
+      lengthScale: raw.lengthScale ?? 2,
+      velocityScale: raw.velocityScale ?? 0,
+      maxParticleSize: raw.maxParticleSize ?? 0.5,
+      minParticleSize: raw.minParticleSize ?? 0,
+      shapeType: raw.shapeType ?? shape.type,
+      sizeSeparateAxes: raw.sizeSeparateAxes === true,
+      sizeYKeysMax: raw.sizeYKeysMax ?? null,
+      sizeYKeysMin: raw.sizeYKeysMin ?? null,
+      sizeZKeysMax: raw.sizeZKeysMax ?? null,
+      sizeZKeysMin: raw.sizeZKeysMin ?? null,
+      colorOverLifetimeEnabled: raw.colorOverLifetimeEnabled !== false && raw.alphaKeys !== null,
+      startColorMode: raw.startColorMode ?? 0,
+      sortingOrder: nativeOrders[index] ?? 0,
       seed: 1103 + index * 97 + code.length * 13,
       motion: motionFor(code, raw.node),
     } satisfies FxParticleSpec];
@@ -416,6 +778,7 @@ interface NativeItemFx {
   readonly sy: number;
   readonly tween: FxTweenSpec;
   readonly meshes: readonly FxMeshSpec[];
+  readonly particles?: readonly RawEmitter[];
 }
 
 const SAGA_TWEEN: FxTweenSpec = Object.freeze({
@@ -439,6 +802,100 @@ function sagaItem(file: string, box: number): NativeItemFx {
     meshes: SAGA_ITEM_MESH,
   });
 }
+
+/**
+ * Medal_item children recovered from resources.assets prefab hierarchy:
+ *   HZ_zz (localPosition 141.1,-140.4 under the centered root, scale75)
+ *     ├─ HZ_zz_dh → HZ_zz [ParticleSystem]
+ *     └─ HZ_zz_xx (localPosition -1.67,0.93, parent scale75) [ParticleSystem]
+ * Anchors are the node world positions normalized onto the 2048x1152 stage
+ * (x from left, y from top). Both systems use the hierarchy scale (75).
+ *
+ * HZ_zz: looping 5 s, emission 100/s capped to one particle, 5 s lifetime,
+ * start size 5.12, stationary, warm start color (#E2D397, max alpha .5725).
+ * Native material combines `move` with `_MaskTex` `HZ_zz`; the extracted mask
+ * artwork `hz_zz.png` is drawn until renderer support exists for that custom
+ * masked/UV-scrolling shader.
+ *
+ * HZ_zz_xx: non-looping, native startDelay 2.5 s, burst 30 at t=0 capped to
+ * one particle, lifetime .8 s, start size 4, additive `penqi_xx` material.
+ * Size curve [0,.461282,20.7077,20.7077], [.0549,1,1.3932,1.3932],
+ * [.4081,.835733,0,0], [1,1,0,0]; alpha 1 through lifetime .4 then ->0 at 1.
+ * The startDelay is folded into the burst timestamp (2.5 s); emission stays
+ * active through 3.3 s so the single burst particle can live its full .8 s.
+ */
+const MEDAL_ITEM_PARTICLES: readonly RawEmitter[] = Object.freeze([
+  {
+    node: 'HZ_zz',
+    texture: 'hz_zz.png',
+    anchor: [(1024 + 141.1000061) / 2048, 1 - (576 - 140.3999939) / 1152],
+    renderScale: 75,
+    sortOrder: 63,
+    renderMode: 0,
+    maxParticles: 1,
+    lengthSeconds: 5,
+    looping: true,
+    prewarm: false,
+    lifetime: [5, 5],
+    startSize: [5.119999885559082, 5.119999885559082],
+    startSpeed: [0, 0],
+    emissionRate: 100,
+    emissionRateMin: 100,
+    emissionRateMax: 100,
+    startColorMin: [1, 1, 1, 1],
+    startColorMax: [0.886274576, 0.82745105, 0.592156887, 0.572549045],
+    startRotation: [0, 0],
+    rotationVelocity: [0, 0],
+    gravity: 0,
+    forceX: [0, 0],
+    forceY: [0, 0],
+    bursts: [],
+    shape: null,
+    alphaKeys: null,
+    sizeMax: null,
+    sizeMin: null,
+    atlas: null,
+  },
+  {
+    node: 'HZ_zz_xx',
+    texture: 'penqi_xx.png',
+    anchor: [
+      (1024 + 141.1000061 - 1.6699999570846558 * 75) / 2048,
+      1 - (576 - 140.3999939 + 0.9300000071525574 * 75) / 1152,
+    ],
+    renderScale: 75,
+    sortOrder: 64,
+    renderMode: 0,
+    maxParticles: 1,
+    lengthSeconds: 3.3,
+    looping: false,
+    prewarm: false,
+    lifetime: [0.800000011920929, 0.800000011920929],
+    startSize: [4, 4],
+    startSpeed: [0, 0],
+    emissionRate: 0,
+    emissionRateMin: 0,
+    emissionRateMax: 0,
+    startColorMin: [1, 1, 1, 1],
+    startColorMax: [1, 0.927358508, 0.636792421, 1],
+    startRotation: [0, 0],
+    rotationVelocity: [0, 0],
+    gravity: 0,
+    forceX: [0, 0],
+    forceY: [0, 0],
+    bursts: [[2.5, 30, 1]],
+    shape: null,
+    alphaKeys: [[0, 1], [0.4, 1], [1, 0]],
+    sizeMax: [
+      [0, 0.461282, 20.7077, 20.7077],
+      [0.0549, 1, 1.3932, 1.3932],
+      [0.4081, 0.835733, 0, 0],
+      [1, 1, 0, 0],
+    ],
+    sizeMin: null,
+    atlas: null,
+  },
+]);
 
 /**
  * Native item-showcase prefabs (10 occurrences). Each ExImage icon uses its
@@ -471,6 +928,7 @@ const NATIVE_ITEM_FX: Readonly<Record<string, NativeItemFx>> = Object.freeze({
       loop: false,
     }),
     meshes: Object.freeze([]),
+    particles: MEDAL_ITEM_PARTICLES,
   }),
 });
 
@@ -525,6 +983,7 @@ function buildNativeFx(): Record<string, NativeFxDescriptor> {
         meshes: [],
         windowSeconds: seed.windowSeconds,
         canvasOrder: seed.order,
+        ...recoveredOrders(code),
       };
     }
   });
@@ -538,6 +997,7 @@ function buildNativeFx(): Record<string, NativeFxDescriptor> {
       meshes: [],
       windowSeconds: NATIVE_PARTICLE_ONESHOT_SECONDS[code] ?? null,
       canvasOrder: 0,
+      ...recoveredOrders(code),
     };
   });
   Object.entries(NATIVE_MESH_FX).forEach(([code, meshes]) => {
@@ -550,6 +1010,7 @@ function buildNativeFx(): Record<string, NativeFxDescriptor> {
       meshes: valid,
       windowSeconds: null,
       canvasOrder: 0,
+      ...recoveredOrders(code),
     };
   });
   Object.entries(NATIVE_ITEM_FX).forEach(([code, item]) => {
@@ -579,10 +1040,11 @@ function buildNativeFx(): Record<string, NativeFxDescriptor> {
         color: [1, 1, 1, 1],
         tween: item.tween,
       }],
-      particles: [],
+      particles: item.particles ? particleSpecs(code, item.particles) : [],
       meshes: item.meshes,
       windowSeconds: null,
       canvasOrder: 0,
+      ...recoveredOrders(code),
     };
   });
   return out;
@@ -591,6 +1053,22 @@ function buildNativeFx(): Record<string, NativeFxDescriptor> {
 export const NATIVE_FX = Object.freeze(buildNativeFx());
 export function nativeFxDescriptor(code: string): NativeFxDescriptor | undefined {
   return NATIVE_FX[code];
+}
+/**
+ * Native tier placement from recovered renderer orders: portraits use Canvas50.
+ * Layers/particles/meshes at order >=50 draw above portraits (and still below
+ * the dialogue/UI tier in this reader); orders below 50 sit between background
+ * Canvas40 and portraits. A layer without its own Canvas inherits root order60.
+ */
+export function nativeFxAbovePortraits(code: string): boolean {
+  const descriptor = NATIVE_FX[code];
+  if (!descriptor) return false;
+  if (descriptor.layers.length > 0
+    && (descriptor.layerOrder ?? orderFile.rootCanvasOrder) >= 50) {
+    return true;
+  }
+  return descriptor.particleOrders.some((order) => order >= 50)
+    || descriptor.meshOrders.some((order) => order >= 50);
 }
 export function nativeFxFileUrl(file: string): string {
   return `${manifest.root}${file}`;
@@ -719,6 +1197,37 @@ export function atlasColumn(atlas: FxAtlas, lifeFraction: number): number {
   const steps = Math.max(1, atlas.cycles) * Math.max(1, atlas.tilesX);
   const column = Math.floor((progress ?? 1) * steps) % atlas.tilesX;
   return Math.min(atlas.tilesX - 1, Math.max(0, column));
+}
+
+/**
+ * Native TextureSheetAnimation frame coordinates (column, row). WholeSheet
+ * advances left-to-right then top-to-bottom across every tile using the
+ * serialized frameOverTime curve × cycles; SingleRow keeps a per-particle row
+ * (random when randomRow is set) and only advances columns.
+ */
+export function atlasFrame(
+  atlas: FxAtlas,
+  lifeFraction: number,
+  particleRow = atlas.rowIndex,
+): { readonly column: number; readonly row: number } {
+  const curve = atlas.frameKeys ?? undefined;
+  const progress = sampleUiCurve(curve, lifeFraction, atlas.frameOverTime) ?? 1;
+  const cols = Math.max(1, atlas.tilesX);
+  const rows = Math.max(1, atlas.tilesY);
+  const start = Math.max(0, Math.min(cols * rows - 1, Math.floor(atlas.startFrame)));
+  if (atlas.animationType === 1) {
+    const steps = Math.max(1, atlas.cycles) * cols;
+    const column = Math.floor(progress * steps) % cols;
+    return {
+      column: Math.min(cols - 1, Math.max(0, column)),
+      row: Math.max(0, Math.min(rows - 1, particleRow)),
+    };
+  }
+  const total = cols * rows;
+  const raw = Math.floor(progress * Math.max(1, atlas.cycles) * total);
+  const wrapped = ((raw % total) + total) % total;
+  const index = (wrapped + start) % total;
+  return { column: index % cols, row: Math.floor(index / cols) };
 }
 export { FPS as NATIVE_FX_FPS };
 export function createSeededRandom(seed: number): () => number {

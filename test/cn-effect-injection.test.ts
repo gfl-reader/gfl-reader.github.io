@@ -98,13 +98,13 @@ describe('CN effect injection mapping', () => {
   });
 
   it('covers every injected directive family including CGDelay and merged prefixes', () => {
-    expect(CN_EFFECT_COUNTS.cueOccurrences).toBe(44011);
-    expect(CN_EFFECT_COUNTS.mappedOccurrences).toBe(43759);
+    expect(CN_EFFECT_COUNTS.cueOccurrences).toBe(44031);
+    expect(CN_EFFECT_COUNTS.mappedOccurrences).toBe(43779);
     expect(CN_EFFECT_COUNTS.unmappedOccurrences).toBe(252);
     expect(CN_EFFECT_COUNTS.byFamily.cg_delay).toEqual({ total: 2906, mapped: 2897, unmapped: 9 });
     expect(CN_EFFECT_COUNTS.byFamily['visual:white-in'].mapped).toBe(307);
     expect(CN_EFFECT_COUNTS.byFamily['visual:flicker'].mapped).toBe(126);
-    expect(CN_EFFECT_COUNTS.byFamily['avg:BlackMask1'].mapped).toBe(10152);
+    expect(CN_EFFECT_COUNTS.byFamily['avg:BlackMask1'].mapped).toBe(10151);
     expect(CN_EFFECT_COUNTS.byFamily['avg:BlackMask2'].mapped).toBe(7506);
     expect(CN_EFFECT_COUNTS.byFamily.bg_move.mapped).toBe(116);
     expect(CN_EFFECT_COUNTS.byFamily.common_fx.mapped).toBe(307);
@@ -119,8 +119,9 @@ describe('CN effect injection mapping', () => {
     expect(CN_EFFECT_COUNTS.byFamily['frame-stop'].mapped).toBe(178);
     expect(CN_EFFECT_COUNTS.byFamily.tips).toEqual({ total: 8, mapped: 8, unmapped: 0 });
     expect(CN_EFFECT_COUNTS.byFamily['bin-slow-in']).toEqual({ total: 7, mapped: 7, unmapped: 0 });
-    expect(CN_EFFECT_COUNTS.byFamily['box-gone-last']).toEqual({ total: 13456, mapped: 13378, unmapped: 78 });
-    expect(CN_EFFECT_COUNTS.byFamily['narrator-mode']).toEqual({ total: 968, mapped: 960, unmapped: 8 });
+    expect(CN_EFFECT_COUNTS.byFamily['box-gone-last']).toEqual({ total: 13455, mapped: 13377, unmapped: 78 });
+    expect(CN_EFFECT_COUNTS.byFamily['narrator-mode']).toEqual({ total: 987, mapped: 979, unmapped: 8 });
+    expect(CN_EFFECT_COUNTS.byFamily['hit-sea-cat']).toEqual({ total: 3, mapped: 3, unmapped: 0 });
     // BIN_SlowIn relocates onto the corresponding CN background lines.
     const slowInCn = injectCnEffectTags(readCn('-20-3-2end.txt'), '-20-3-2end.txt').split('\n');
     [414, 420, 424, 430, 434, 440, 466].forEach((line) => {

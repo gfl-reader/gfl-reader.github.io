@@ -631,7 +631,7 @@ extras listing does not override that direct interpreter evidence.
 - Audit method: matched every catalog script against the cutscene interpreter's main story groups, then cross-checked stage titles and order with Elmo Library episode pages (g1-ep-1 through g1-ep-13 and g1-ep-7.5). EP9 and EP10 already had one catalog story per interpreter episode. EP11–13 are also per episode; their extra Point files are bonus branches, and some Point scripts in EP12/13 are absent from the local mirror. Remaining multi-episode bundles elsewhere are appendices, minigame/route scenes, or mixed modes, not the early Normal/Emergency/Night collapse.
 - Upstream catalog bug: EP1–8 grouped consecutive episodes whenever titles shared a prefix. Examples: EP1 "Transport the Injured" contained five separately titled stages (2-1..6-2), "Advanced Training I" contained Emergency 1-1..1-4, and "Petite Courrier I" contained Midnight 1-1..1-4. EP8 "Acceleration" bundled Normal 8-3..8-5. Arctic Warfare bundled Wolves Gather I+II and Lighting Curfew II+III.
 - Generator repair (EARLY_MAIN_STAGE_TITLES in test/build-storyline-maps.ts): EP1–8 now each expose 14 interpreter stages with Elmo titles: six Normal, four Emergency, four Midnight (Midnight descriptions remain "Night Battle"). Each stage keeps all of its own script parts (normally 2; EP8 Eagle and Jackdaw II has 3 including its Point7123 interlude). EP1's three always-404 April Fools scripts moved out of Drill into their own Always-404 bonus story/lane, leaving Drill as Normal 1-1 only. Arctic Warfare now has 13 stages in Elmo TOC order (including reordering Wolves Gather I's Stage 1-4 points before the Stage 1-2 continuation).
-- Map result: EP1 has three mode lanes plus the bonus lane; EP2–8 each have three independent mode lanes (no invented links between Normal/Emergency/Midnight). Arctic Warfare is one connected 13-node path. The generator is idempotent across catalogs and maps.
+- Map result: the stage split keeps Normal, Emergency, Midnight, and the Always-404 bonus as separate flows with all script bundles intact. The generic tree organizer deliberately rolls each completed fallback flow into the next as one nested reading route (Normal then Emergency, plus the bonus for EP1). These rollover connectors express chapter reading order between completed subtrees, not narrative continuity between modes. EP1 Awakening is now explicitly pinned to that same unified route (see below); other early parent chapters not yet explicitly curated retain the generated fallback, while Midnight scripts live only in their separate Night Stage chapters. Arctic Warfare is one connected 13-node path. The generator is idempotent across catalogs and maps.
 
 ## Night stage chapters (EP. 1–10)
 
@@ -1058,6 +1058,109 @@ respects the even-fan rule from its non-canonical parents: it sits one lane
 above Vengeance (and Red Zone), at row −2 vs Vengeance −1, while A New Hope
 remains the canonical continuation. No edges changed.
 
+## Release ordering, Steel Rain Salute and collection card data
+
+### Minor Events, Collabs and Griffin Memories release order
+
+- Minor Events use the original CN release dates from IOP Wiki's event periods
+  (also matching the interleaved Elmo/IOP listing): Freaky Pandemic (2019-10-17),
+  A Snowy Night Capriccio (2019-12-05), The Photo Studio Mystery (2020-03-12),
+  Far Side of the Sea (2020-06-18), Butterfly in a Cocoon (2020-10-29), The
+  Waves Wrangler (2021-07-01), One Coin Short (2021-12-16), Love Bakery
+  (2022-03-10), Lycan Sanctuary (2022-07-21), Maze Guess (2023-01-17), Lost in
+  Thoughts (2023-07-20), Permitted! Reloading... (2023-09-28), Silent Sandtable
+  (2025-10, Quantum Fluctuation ranking map) and Steel Rain Salute - Prelude
+  (2026-02-05, first standalone ranking-map story). The permanent feature /
+  side books and editorial Battle Voice archive follow the dated campaigns.
+  This fixes the old Elmo-archive inversions (One Coin Short before Waves
+  Wrangler; Lost in Thoughts and Permitted! Reloading... before Maze Guess).
+- Collabs keep their CN release order: Operation Rabbit Hunt (2017-06-22),
+  Only Master/Hitoribocchi (2017-11-16), Glory Day (2018-04-26), Valhalla
+  (2019-06-13), Dream Theater (2020-07-23), Bounty Feast (2020-11-26), My
+  Devil's Frontline (2021-07-22), The Glistening Bloom (2023-02-11), Through
+  the Looking-Glass (2024-02-29), Lorenz Butterfly (2024-11-07).
+- Griffin Memories keep their C121–C124 release order: Becoming a Star,
+  Weekend Poker Night, Operation Starchaser, Her Smile.
+- All three lists are explicitly sorted by `test/build-storyline-maps.ts`
+  (`EVENT_RELEASE_ORDER`, `COLAB_RELEASE_ORDER`, `BONDING_RELEASE_ORDER`), so
+  the ordering is stable across rebuilds.
+
+### Steel Rain Salute - Prelude (missing event restored)
+
+- Elmo Library's Events archive and the live cutscene-interpreter database
+  (`Ch. 15.9: Quantum Fluctuation` tail) exposed a missing standalone ranking
+  event: **Steel Rain Salute - Prelude** (Campaign 79). Its three raw EN
+  scripts (`-79-1-0.txt`, `-79-1-1.txt`, `-79-ext-01.txt`) were absent from
+  the reader mirror. They were compiled with the project's reader transpiler
+  from the current `GFLData` US raw export (`gf-data-us-raw`) and are now in
+  `public/stories`. CN raw for this event is not available in the CN mirror;
+  the reader falls back to EN as it already does for the recent EN-only
+  extras.
+- Elmo titles stages `Stage 1-0`, `Steel Rain Salute - Prelude` and
+  `79-EXT-01`; the live interpreter lists `-79-1-0, -79-1-1` under episode
+  `1` followed by `EXT: -79-ext-01`. The chapter is generated as event type
+  with that interpreter order; the normal short-scene collapse folds the
+  one-paragraph tutorial and nine-paragraph rules explanation into one
+  `Steel Rain Salute - Prelude` node with files `-79-1-0, -79-1-1,
+  -79-ext-01` (36-line narrative preserved), one lane, zero edges.
+- Explicit cover choice: `/images/background/bg-burncity.png`. Tutorial
+  background ID 905 has no mapping in the older paired mirror; the generic
+  event-guide image `202507_guide.png` is used for the folded tutorial chunk.
+
+### Minor-event data audit
+
+- Every catalog event file exists in `public/stories`; all referenced
+  backgrounds, audio and character sprite URLs resolve in the local mirror.
+  Elmo, interpreter and playlist-nodes comparisons confirm every narrative
+  stage is present: Freaky 4, Snowy 4, Photo Studio 9, Far Side 4, Butterfly
+  8 (14 files), Waves 4 (9 files), One Coin 10, Love Bakery 25 (including
+  paired vignettes and Persica), Lycan 13, Maze 23 (48 files), Lost 5,
+  Permitted 10, Silent Sandtable 1, Steel Rain 1 (3 files), plus the five
+  feature/archive books.
+- Remaining Elmo-visible event files are gameplay-only messages deliberately
+  excluded by the gameplay-only policy: Waves `-47-2-skill-1..3`, One Coin
+  `-49-3-1-point94780` / `-49-ext-1-1` / `-49-ext-4-1`, Lycan `-52-ext-*` and
+  `-52-pachinko*`, Lost tutorial/status `-61-ext-*`, Permitted Sangvis
+  tutorial prompts, and `-77-ext-01` ranking rules. No narrative stage is
+  omitted.
+
+### Collection doll cards: names, portraits, covers, progress
+
+- IOP Wiki's T-Doll Index global names now canonicalise anniversary/letters
+  story names via the shared `CANONICAL_DOLL_NAMES` table (for example
+  `4 Shiki -> Type 4`, `62 Shiki -> Type 62`, `64 Shiki -> Howa Type 64`,
+  `89 Shiki -> Howa Type 89`, `G17 -> Glock 17`, `Ingram -> MAC-10`,
+  `SKS -> Simonov`, `FI M82 -> M82`, `Gr MG23 -> HK23`, `Type03 -> Type 03`,
+  `Am RFB -> RFB`, `Carcano M91/38 -> Carcano M91∕38`).
+- `pnpm build-collection-portraits` writes `src/data/collection-portraits.json`:
+  every anniversary/letters story's in-chapter sprite (first named character's
+  base expression) and its default cover (most frequent non-generic
+  `:background` in that script; e.g. `letters/1.txt` uses
+  `bg-warehouseon.png`). `src/data/collection-face-anchors.json` holds 540
+  sprite anchors (x/y, detected face width, opaque figure bounds), verified
+  MOD/skin anchors plus YuNet detections scored against skin-tone masks.
+- Expanded doll lists are alphabetical (case-insensitive, numeric-aware).
+  Their cards use the shared Skin Stories bust alignment (`skinArtStyle`) with
+  `COLLECTION_FACE_WIDTH_CQW = 6.5`, so every face lands on the 68% line at
+  the same visual width; wide anniversary/letters busts are allowed to crop
+  at the card edge instead of shrinking. Covers render behind the portrait like
+  neural-upgrade/skin cards.
+- The library heading no longer prints `x chapters` under a chapter label
+  (only the Skins tab keeps its `x skins` count).
+- Anniversary/letters dolls are independent vignettes: opening one no longer
+  triggers the linear-chapter reading checkpoint that marked everything
+  before it read or cleared later dolls. Category-card percentage is
+  read/total count based, so the home tracker counts only genuinely read dolls
+  regardless of where in the list reading starts.
+
+### Current generated totals and verification
+
+- Catalog: **297 chapters** (main 51, event 19, colab 10, bonding 4, upgrading
+  82, anniversary 3, anniversary3 2, anniversary4 2, anniversary5 3, help 3,
+  skin 118). Maps: **292 generated maps + 5 hand-authored**; 3,883 nodes /
+  3,657 edges in the baked chart cache. Catalogs and maps are hash-idempotent
+  on a second run.
+
 ### Love Bakery
 
 Elmo/IOP confirm White Celebration is the chocolate-giving hub: each recipient
@@ -1091,21 +1194,69 @@ narrative script. Curated as an explicit ten-node, nine-edge linear chain.
 
 ### Quantum Fluctuation Event ED / Post-credits
 
-`-77-a-46.txt` was split at the ED2 boundary into the retained `Perfect World`
-part and a real mirrored epilogue file `-77-a-46-postcredits.txt`. The
-`Post-credits` story node contains the phone-call epilogue after the ED. The
-stage chart places the Event ED media node between `Perfect World` and
-`Post-credits`, followed by `Re;`; the timeline mirrors that midpoint, and the
-ED is no longer appended after `Re;`. The embedded ED2 video cue was removed
-from `-77-a-46.txt` metadata because it is represented by the Event ED node;
-ED1 remains inline. The four bad-ending scripts are still inline prose stages
-whose placement is under separate source review (see tracker note).
+The native ending boundary is the first activity ED, after Perfect World's
+last closing line (`...And bid us "good morning"...`). `-77-a-46.txt` is
+retained as `Perfect World` through that inline ED staging line. The real
+mirrored `-77-a-46-postcredits.txt` contains every post-ED node in EN and CN:
+the `[Girls' Frontline - TRUE ENDING]` title, Tokarev's full speech, the
+closing narration (`The place that filled us all with warmth...` in EN; its
+CN counterpart), and the phone-call epilogue. The four bad-ending scripts
+remain inline prose stages whose placement is under separate source review.
+
+The hosted **Event ED** is a separate ending-song node and stays on the stage
+chart and timeline between `Perfect World` and `Post-credits`, followed by
+`Re;`. It is not the native Activity ED film. `202509Activity_ED2` is the
+short native in-game ending film, played inline inside `Post-credits`
+immediately after the final narrator line and its staging audio line (cue
+compiled line 56, raw line 90, blocking `wait=1`). It is not a catalog story
+or stage-chart/timeline node, and `Re;` remains a separate story node.
 
 Completing **or skipping** that midpoint Event ED follows the same next link
 into `Post-credits`, not into the reading-order Bonus finale. Once `Re;` is
 finished, the ending panel offers `Bonus: Finale PV` through the ordinary
 event ending-media link slot (the same slot other events use to offer their
 ED), without duplicating the midpoint Event ED there.
+
+### Missing native in-game ED films
+
+The hosted YouTube **Event ED** links are official ending-song uploads and
+normally sit in the chapter-end card and reading order. Native in-game
+ending/credit films from the raw AVG `Credits2` opcodes are a different asset
+class and are tracked separately. The local mirror must not present a
+YouTube upload as the native film unless explicitly requested for a chapter.
+
+- **Convolutional Kernel:** the local `202412Activity_ED` cue was removed from
+  `-74-a-38.txt` metadata and its MP4 was removed from `public/pv` at user
+  request; its hosted YouTube Event ED mapping is unchanged. The
+  installed-movie metadata remains in the archive for provenance, but no
+  active story cue references the removed local film.
+- **Pending native films:** `src/data/in-game-ed-markers.json` holds a local,
+  non-playable marker for each unresolved `Credits2` cue still absent from
+  `public/pv`: `2021Summer_Credit` in Poincaré Recurrence (`-48-6-12.txt`
+  line 382), `2022Winter_Credit` in Fixed Point (`-51-4-14.txt` line 456),
+  and `2022Summer_Credit` in Longitudinal Strain (`-54-o-15.txt` line 222).
+  Injection is line-exact and works for both EN and CN compiled mirrors.
+  Reaching the cue shows a full-screen **LOCAL ED MARKER** status card naming
+  the in-chapter ED; it fabricates no video/audio, blocks following lines,
+  and can be continued like a skipped native ending film. It is not a story
+  catalog node, stage-selector node, or timeline item. The existing YouTube
+  Event ED offers stay intact at chapter end.
+- **Zero Charge — user chose YouTube at the ending-film position:** its local
+  pending marker (`202407Activity_Credit`, `-70-a-22.txt` line 338) was
+  removed. The hosted YouTube Event ED
+  (`https://www.youtube.com/watch?v=OIp7ivwFUjU`) is unchanged but relocated
+  from the chapter-end offer to the native-film position: `Eye of the Times
+  (-70-a-22) -> Event ED -> Steppenwolf (-70-e-1)` in the stage chart and
+  timeline. Finishing or skipping the embedded ED continues directly to
+  `Steppenwolf`; it is a mid-chapter media route, not a story node. At the end
+  of Steppenwolf the ordinary ending-media slot is empty because the ED was
+  already placed inside. The chapter-start YouTube PV is untouched. Quantum
+  Fluctuation uses the same shared `relocatedEventEd.ts` configuration
+  (`Perfect World -> Event ED -> Post-credits -> Re;`); only its end slot
+  additionally offers the Bonus Finale PV.
+- **Resolved during this pass:** Slow Shock's raw `2023Spring_Credit` cue now
+  maps to the locally installed `2023SpringEd_2.mp4`, so it uses the real
+  inline native film rather than a pending marker.
 
 ### Canonical dead-end styling
 
@@ -1138,3 +1289,1245 @@ checks every generated stage chart node and every timeline/route/branch
 title against its chapter identity, plus the specific aliases. Rebuilding
 the stage maps also refreshed the baked chart labels (same 3,881 nodes and
 3,656 edges).
+
+### Lycan Sanctuary
+
+There is no Lycan Sanctuary description in the local `playlist-nodes` archive,
+so the tree was rebuilt from the interpreter, the live [Elmo Library
+Lycan Sanctuary index](https://elmolibrary.com/b/g1-ev--52-0-1) and its
+individual chapter pages, the [IOP Wiki Lycan Sanctuary
+page](https://iopwiki.com/wiki/Lycan_Sanctuary), the raw English campaign `-52`
+mission table, and the fourteen mirrored EN/CN scripts.
+
+Evidence:
+
+- Local EN and CN each contain fourteen narrative scripts: `-52-0-1`,
+  `-52-1-1` through `-52-8-1`, and `-52-e-1` through `-52-e-5`. All have
+  substantial prose; none is a synthetic stub.
+- The interpreter's `Summer 2022: Lycan Sanctuary` group has ten episode
+  entries: the prologue, Hunter's Patrol (including a `battleavg/-52-DXG`
+  fragment), Target or Trap, Twilight Labyrinth I, Witch's Tent, Pond of
+  Demons, Signal Fire, `Box of Choices` (`-52-7-1`), `Episode IX` (`-52-8-1`),
+  and one default ending (`-52-e-1`). Its episode names after Signal Fire are
+  not the official game titles.
+- Live Elmo pages confirm the thirty-entry index. The first fifteen entries
+  include all fourteen local narrative scripts. It splits `-52-7-1` and
+  `-52-8-1` into separate chapters titled `Chaos Relay · Stage 7-1` and
+  `Chaos Relay · Stage 8-1`; `Hunter's Patrol · battleavg/-52-DXG` is its
+  fourth entry. Entries 15–29 are fifteen Campaign 52 extras (`-52-ext-*` and
+  `-52-pachinko*`). The raw scripts for those extras are one-line gameplay
+  pickups, gates, or battle modifiers; `-52-pachinko4`, `-52-pachinko5`, and
+  `-52-pachinkoRnd2` also exist in raw data but are not Elmo chapters. The
+  EN/CN mirrors do not contain `battleavg/-52-DXG` or any of those gameplay
+  popups, so none was invented or restored as a story node.
+- Raw English `mission` records give campaign `-52` missions `11098`–`11115`,
+  `11691`–`11693`, `11881`, and `11882`. The six stall missions unlock from
+  the prologue and award drops that are all required by both the Afterwinds
+  gameplay farm and the special story mission `Chaos Relay` (`11112`).
+  Afterwinds has no narrative script in the interpreter or Elmo. The five
+  ending missions—`Song of Medicines and Poisons` (`11691`), `Waiting Through
+  the Night` (`11692`), `Sweet Soiree` (`11693`), `Nib of Innocence` (`11881`),
+  and `Dreamcatcher` (`11882`)—all list only `1111200:1` (Chaos Relay's drop)
+  as their unlock key. No ending requires another ending.
+- IOP Wiki states that “[t]he Doll with the biggest amount of votes tells the
+  denouement of the story.” The five local endings each begin with a different
+  MVP winner (Springfield, WA2000, G36, Type 4, KAC-PDW) and each ends with
+  `Lycan Sanctuary [END]`. They are mutually exclusive vote outcomes, not five
+  sequential chapters.
+- Raw `story_util` titles confirm the mission spelling `Twilight Labyrinth I`
+  (Elmo's English title for chapter `-52-3-1` is missing and falls back to
+  `Stage 3-1`; the interpreter and raw game table supply the official title).
+  Elmo's live pages also confirm the five ending titles and the two
+  stage-coded Chaos Relay titles. The interpreter's `Box of Choices` and
+  `Episode IX` are not used as display names.
+
+Source conflict and decision:
+
+- Elmo's table of contents and raw `story_util` listing put both Chaos Relay
+  scripts immediately after the prologue, before the six stall stories. The
+  interpreter puts them after Signal Fire. The raw campaign mission table
+  unlocks Chaos Relay only after all six stall maps, and the scripts fit that
+  latter sequence: Stage 7-1 has Kalina point out stalls the Commander has not
+  visited, and Stage 8-1 ends the night with the real-time ballot tablet
+  before the final results. The reading tree therefore follows interpreter
+  and campaign order for placement while retaining Elmo's official titles.
+- The six stall gameplay missions can be entered in several orders from the
+  prologue. Their scripts are all required, not mutually exclusive choices;
+  the reader keeps the canonical numeric `1-1` through `6-1` reading order
+  shared by the interpreter and Elmo. Only the mutually exclusive endings are
+  drawn as branches.
+
+Resulting structure:
+
+- One root `Lycan: The Hunt Prologue`, then the six stall chapters in numeric
+  order (`Hunter's Patrol`, `Target or Trap`, `Twilight Labyrinth I`, `Witch's
+  Tent`, `Pond of Demons`, `Signal Fire`), then separate
+  `Chaos Relay · Stage 7-1` and `Chaos Relay · Stage 8-1`.
+- `Chaos Relay · Stage 8-1` fans out to five terminal ending nodes:
+  `Song of Medicines and Poisons`, `Waiting Through the Night`, `Sweet
+  Soiree`, `Nib of Innocence`, `Dreamcatcher`. There are no edges between
+  endings and no edge directly from Stage 7-1 to an ending.
+- **14 nodes and 13 edges** (nine-node shared chain = eight edges, plus five
+  denouement branches). Normal reading routes contain the shared nine nodes
+  plus only the chosen ending. This is ordinary branching; Lycan stays on the
+  standard layout without canonical Continuum Turbulence dead-end styling.
+
+### Maze Guess
+
+There is no saved `playlist-nodes` description for Maze Guess. Evidence used:
+the raw English campaign `-59` mission table, live [Elmo Library Maze Guess
+chapter index](https://elmolibrary.com/b/g1-ev--59-a-1-start) (46 chapters),
+the [IOP Wiki Story listing](https://iopwiki.com/wiki/Story#Maze_Guess),
+raw `story_util` stage titles, the interpreter's event.16 groups, and all 48
+local EN scripts (43 narrative scripts plus five tutorial cards).
+
+- Raw campaign `-59` has twelve mission rows. Ten are the narrative stages:
+  `Initial Inference` (`11321`), `Analytic Inference` (`11322`),
+  `Transcendental Inference` (`11323`), `Interpolation Analysis` (`11324`),
+  `Error Analysis` (`11325`), `Asymptotic Analysis` (`11326`),
+  `Harmonic Simulation` (`11327`), `Real Analysis Simulation` (`11328`),
+  `Complex Manifold Simulation` (`11329`), and `Bayesian Decision Theory`
+  (`11330`). The raw mission name includes the full `Theory` spelling, as
+  does IOP; `story_util`/Elmo shorten it to `Bayesian Decision`, so the full
+  official mission title is used on the node. `Divergence` (`11331`) and
+  `Convergence` (`11332`) open from the first clear and have no story scripts
+  in any mirror, interpreter or Elmo; they are not invented as narrative
+  nodes.
+- Unlock dependencies prove a three-lane DAG, not a chain. Clearing
+  `Initial Inference` (`1132100:1`) unlocks the first mission of three lanes
+  at once: `Analytic Inference` (`1132100`), `Interpolation Analysis`
+  (`1132100`), and `Harmonic Simulation` (`1132100`). Each lane then unlocks
+  its own next mission in order: Inference `Analytic -> Transcendental`,
+  Analysis `Interpolation -> Error -> Asymptotic`, and Simulation
+  `Harmonic -> Real Analysis -> Complex Manifold`. `Bayesian Decision
+  Theory` lists exactly the three terminal drops (`1132300:1`, `1132600:1`,
+  `1132900:1`) as its unlock keys. All three lanes are required; they are not
+  mutually exclusive endings.
+- IOP lists the same ten stages grouped into rounds E1–E3 (A/B/C) and E4.
+  The local filenames use `a` for Inference, `b` for Analysis, and `c` for
+  Simulation, matching the raw mission names and script contents. The names
+  `Where Is Sis 16?`, `Operation Viper`, and other descriptive labels in the
+  old fallback were content-derived aliases for individual AVG point files,
+  not official stage titles; they are retired.
+- The interpreter's `Chapter 1: Inference`, `Chapter 2: Simulation`,
+  `Chapter 3: Analysis`, `Chapter 4: Bayesian` order is chapter grouping,
+  not progression. Its parts give the correct **within-mission** sequence:
+  every official mission is `start -> point scenes -> end`. The previous
+  fallback flattened the four chapter groups into `A -> C -> B -> M`, and
+  the short-scene logic split only a subset of point files into 23 nodes; it
+  even bundled `end` next to `start`, which would read the mission ending
+  before its mid-mission scenes. Those nodes are now grouped back under their
+  official mission with files in interpreter order, so multi-part reading
+  stays start, all point scenes, then end.
+- Elmo lists 43 narrative scripts plus only `59-T2`, `59-T4`, and `59-T5`.
+  The EN mirror also contains `-59-t1` and `-59-t3`: all five `-59-t*` files
+  are single-line gameplay tutorial cards about choosing Battlefield Effects,
+  Drone Support, score rewards, and support activation. They are excluded
+  from story nodes and from `Bayesian Decision Theory`, but kept on disk as
+  mirrored source material. `RETAINED_UNREFERENCED_FILES` in the generator
+  prevents cleanup from deleting them (zero deletions verified).
+
+Resulting structure: **10 nodes, 43 script files, 11 edges**. The root
+`Initial Inference` fans out to `Analytic Inference`, `Interpolation
+Analysis`, and `Harmonic Simulation` in raw mission order. The three lanes run
+three stages each and converge on `Bayesian Decision Theory`, which is the
+single terminal. The baked chart places the lanes above/below the central
+spine. This is ordinary branching, not a dead-end canonical chapter.
+
+### Lost in Thoughts
+
+The five names were already playlist/Elmo/IOP verified, but the fallback tree
+incorrectly read all five nodes as a linear chain. Sources checked: the raw
+playlist `Do Not Feed -> Double Insurance -> Endgame Puzzle -> Cognitive
+Dimension -> Perfect Promotion`, live [Elmo Library Lost in Thoughts
+index](https://elmolibrary.com/b/g1-ev--61-1-1), the [IOP Wiki Lost in
+Thoughts page](https://iopwiki.com/wiki/Lost_in_Thoughts), raw `story_util`
+titles, EN campaign `-61` missions, and the five local scripts.
+
+- The playlist is a **name/coverage list**, not narrative precedence: it
+  enumerates every ending after the common opening. IOP explicitly describes
+  three different outcomes: the opening map `Do Not Feed` is the first map;
+  `Double Insurance` and the intermediate missions are tutorials/puzzles;
+  the last map is `Do Not Feed` again with the full toolset. Quitting that
+  final map after gathering **12, 18, or all 21 items** unlocks
+  `Endgame Puzzle`, `Cognitive Dimension`, or `Perfect Promotion`,
+  respectively. The event's raw one-line Blending instruction (`-61-ext-1`)
+  also states that ending the mission at different stages produces various
+  outcomes.
+- Raw campaign `-61` has 25 rows: two common narrative missions (`11436 Do
+  Not Feed`, `11437 Double Insurance`), nine tutorial/puzzle/farm maps, the
+  final Do Not Feed stage (`11445`), three ending missions (`11448 Endgame
+  Puzzle`, `11449 Cognitive Dimension`, `11450 Perfect Promotion`), and EX
+  repeats. The final stage drops three distinct keys
+  (`1144501:1`, `1144502:1`, `1144503:1`); each ending mission requires only
+  its own key. No ending requires another ending. Only the ten ordinary
+  story-row titles are mission names; the middle gameplay maps have no local
+  narrative scripts.
+- Script content confirms the attribution: `-61-1-1` is the No Feeding
+  experiment opening, `-61-2-1` is Double Insurance, `-61-3-1` is the
+  AR-15/M16 café ending (Endgame Puzzle), `-61-3-2` is the M4/SOP-II shooting
+  training ending (Cognitive Dimension), and `-61-3-3` is the Persica/M16
+  lab reveal of the next AR Team member (Perfect Promotion, the 21-item good
+  ending). Raw `story_util` uses slightly different internal strings
+  (`No Feeding`, `Dimension of Consciousness`, `Perfect Ascension`); the
+  displayed node names remain the playlist/Elmo/IOP official titles already
+  in the curated name table.
+- Local EN/CN mirrors contain only five `-61-*.txt` narrative scripts. Raw
+  data also has thirteen `-61-ext-*` files, each one line of Blending
+  tutorial, ingredient pickup, or map hint text; Elmo lists them as extra
+  chapters but they are not in either narrative mirror and are not story
+  nodes. No missing narrative chapter was found.
+
+Resulting structure: **5 nodes, 4 edges**. `Do Not Feed` leads uniquely to
+`Double Insurance`; `Double Insurance` fans out terminally to `Endgame
+Puzzle`, `Cognitive Dimension`, and `Perfect Promotion`. Every ending route
+is `Do Not Feed -> Double Insurance -> chosen ending`, with no ending-to-ending
+edge. The tree is ordinary branching (the bright canonical dead-end styling
+remains exclusive to Continuum Turbulence). Node/file counts are unchanged;
+only the three ending edges move from a chain to the correct fork.
+
+### Feature books: Gray Zone Exploration and Returning Commander
+
+These two multi-node feature books were source-audited during the original
+catalog cleanup (see the feature-book table above), but their trees were
+still emitted only by the generic catalog-flow fallback. Their names,
+groupings and linear edges are now pinned explicitly in the curation tables.
+
+- **Gray Zone Exploration:** The [IOP Wiki Gray Zone
+  Exploration](https://iopwiki.com/wiki/Gray_Zone_Exploration) page confirms
+  this is a permanent mode introduced in 2023, not a seasonal narrative
+  campaign. The two local daily-event scripts are substantial prose scenes:
+  Kalina's briefing that the 6th Detachment discovered a bountiful unexplored
+  area and has prepared a first expedition (`dailyeventstep2-02`, 10
+  paragraphs), followed by M240L's warning that the area distorts Doll
+  memories and causality (`dailyeventstep3-01`, 11 paragraphs). Elmo exposes
+  only the raw step IDs; the existing descriptive display titles `A Bountiful
+  Discovery` and `M240L's Warning` remain. **2 nodes / 1 linear edge**,
+  Kalina -> M240L.
+- **Returning Commander:** The live [Elmo side
+  book](https://elmolibrary.com/b/g1-side-returnplayer) lists exactly five
+  consecutive chapters labelled only `1..5` (43 lines total). The scripts are
+  one continuous AR Team operation: ch.1 mission start at Rendezvous Point A
+  (`returnplayer/1`, 10 paragraphs); ch.2 captures a command post and locates
+  Safe House 3 (`returnplayer/2`, 11 paragraphs); ch.3 is the four-paragraph
+  move toward that safe house; ch.4 arrives, cracks Lyco's database, and is
+  ambushed by Agent (`returnplayer/4`, 21 paragraphs); ch.5 is the
+  six-paragraph battle deployment that follows directly. Per the established
+  under-10-paragraph collapse rule, short chapters 3 and 5 stay with the
+  preceding chapter. The content-derived display titles remain `Rendezvous
+  Point A`, `Safe House 3`, and `Agent's Ambush`, with files ordered
+  `[1] -> [2,3] -> [4,5]`. **3 nodes / 2 linear edges**, not parallel routes.
+
+Both are ordinary linear trees with no branch choices. The tracker now labels
+these (and Lycan Sanctuary/Permitted! Reloading...) as **evidence curated**
+rather than implying a local video playlist exists.
+
+### Collab runs: Operation Rabbit Hunt and Only Master
+
+Both collabs already had explicit official node titles and file bundles;
+their trees were still interpreter-generated fallback. They are now pinned as
+linear evidence-curated runs.
+
+- **Operation Rabbit Hunt (BlazBlue/Guilty Gear):** raw EN campaign `-8`
+  missions give `10027 sub1 St. Elmo`, `10026 sub2 T-Doll Annihilation`,
+  `10028 sub3 Hunting Game`, and `10029 sub4 Operation Rabbit Hunt`. The
+  interpreter's crossover group `Guilty Gear x BlazBlue: Operation Rabbit
+  Hunt` lists Part I `-8-1-1/-8-1-2first`, Part II
+  `-8-2-1/-8-2-2first/-8-2-2end`, Part III `-8-3-1/-8-3-2first`, and Part IV
+  `-8-4-1/-8-4-2first/-8-4-2end`, exactly matching the four curated nodes and
+  their file order. The live [Elmo Rabbit Hunt
+  book](https://elmolibrary.com/b/g1-ev--8-2-1) exposes the same ten AVG
+  chapter parts titled with these four official stage names (its h2 order is
+  lexical, not narrative). Raw mission/Elmo English `St. Elmo` and `T-Doll
+  Annihilation` are retained; IOP's `Saint Elmo`/`Automaton Annihilation` are
+  variant translations. The separate interpreter `(With BlazBlue Music)`
+  crossover entry is a duplicate alternate-music version with no local
+  scripts, not another node or branch. **4 nodes / 3 edges**, strict stage
+  sub-order `St. Elmo -> T-Doll Annihilation -> Hunting Game -> Operation
+  Rabbit Hunt`. The final catalog title remains official; the chapter-free
+  display policy aliases only that repeated node label to `Finale`.
+- **Only Master / Solitaire (Honkai Gakuen 2):** displayed chapter titles use
+  the cutscene interpreter's English names **verbatim at user request**,
+  including its `Curiousity` spelling: `The Honkai Descends`, `Curiousity
+  Killed The Cat`, `Kiana Sorties`, `Entry Forbidden`, `Inauspicious
+  Lightning`, `Swelling Desire`, `Resentment`, and `If Only, One Day...`.
+  The live [Elmo Solitaire book](https://elmolibrary.com/b/g1-ev--14-1-1)
+  has 20 chapter parts covering the same eight stages in the same order
+  (Elmo's alternate wording `Imminent Collapse`, `Curiosity Killed the Cat`,
+  etc. is no longer used for display). The first ten Elmo parts are campaign
+  `-14` Stages 1-1..1-4 and the last ten are `-15` Stages 2-1..2-4, one
+  continuous sequence. The interpreter's `Houkai Gakuen 2nd: Only Master
+  (Fantranslated)` group confirms each bundle: eight linear stages using all
+  20 local scripts; e.g. the two-line `-14-1-4-point4968` warning sits between
+  `-14-1-1` and `-14-1-2first` inside The Honkai Descends. Its absent
+  `-15-afterword.txt` is not invented; the 20 mirrored scripts are complete.
+  The catalog chapter id remains `Only Master` (Hitoribocchi/interpreter
+  alias) while Elmo titles the book `Solitaire`. **8 nodes / 7 edges**,
+  Stage 1-1 through Stage 2-4 with no branches.
+
+Both chapters have no branch choices. Node/file counts are unchanged; only
+the tree provenance moves from interpreter fallback to explicit curation.
+
+### Glory Day (DJMAX RESPECT)
+
+The local video list already supplied the six main-stage names, but the
+interpreter fallback treated the optional rhythm-game epilogues as five nodes
+chained after the finale and mixed their gameplay gate/tutorial files into the
+main nodes. Sources reconciled: raw EN campaign `-19`/`-20` mission rows, live
+[Elmo Glory Day index](https://elmolibrary.com/b/g1-ev--19-1-1) (31 chapter
+parts including five `battleavg/*-egg` files), the saved `Glory Day-nodes.txt`
+playlist, [IOP Minigames § Glory Day](https://iopwiki.com/wiki/Minigames), IOP
+story/music lists, and all 29 local files.
+
+- Raw campaign `-19` sub1–3 gives `STALKER`, `HeartBeat`, `Waiting For You!`;
+  campaign `-20` sub1–3 gives `Sunset Rider`, `Fate`, `End of the Moonlight`.
+  These six stages form the only main narrative chain. Playlist entries
+  `Avec Nous!`, `Dream On You`, and `Music Story` have no local narrative
+  scripts in Elmo/interpreter/mirror and are not fabricated as nodes.
+- IOP Minigames documents optional Fail bosses in multiple maps: defeating one
+  with HG Clear starts a four-button DJMAX rhythm game. Its five song stories
+  are listed in stage order: Ask to Wind, Fallen Angel, Virgin Force-NB
+  Ranger, Syriana, and Oblivion. The raw playlist lists
+  `K2 - Ask to Wind`, `M950A - Fallen Angel`, `TMP - Virgin Force`,
+  `AEK-999 - Syriana`, then accidentally repeats `TMP - Virgin Force`.
+  Script content and IOP's stage/song mapping identify the fifth as Thunder's
+  `Oblivion` story; the node uses the playlist naming style
+  `Thunder - Oblivion`. The first four song titles remain exactly as in the
+  playlist.
+- Each optional song story packages its three interpreter parts in order: the
+  gate notice (`point6737` etc., explicitly saying to bring El Clear), the
+  in-character tutorial/hint (longer `point6738` etc.), and the post-challenge
+  story (`battleavg/-XX-X-egg.txt`, opening `...Challenge completed.`).
+  These are one optional scene per song, not extra main-stage dialogue. They
+  are removed from the six main nodes and grouped under the five song titles:
+  `K2 - Ask to Wind`, `M950A - Fallen Angel`, `TMP - Virgin Force`,
+  `AEK-999 - Syriana`, `Thunder - Oblivion`.
+- **Tree choice:** the optional scenes are standalone side-story roots, like
+  Glistening Bloom's optional affinity lanes, rather than edges in the main
+  chain. The playlist groups them after the finale for viewing, and the game
+  unlocks them from stages 1-2, 1-3, 2-1, 2-2, and 2-3 respectively
+  (HeartBeat, Waiting For You!, Sunset Rider, Fate, End of the Moonlight).
+  Attaching them as detours would let the branch graph's longest-path
+  canonical selection force optional scenes into the default route; separate
+  roots keep the canonical main route exactly the six missions from Stalker to
+  End of the Moonlight while every optional scene remains directly selectable.
+- The mirror contains `-19-3-2.txt` and `-19-3-2first.txt` as byte-identical
+  copies (same public SHA-256); raw files are likewise identical. The
+  interpreter lists `-19-3-2.txt`, so `Waiting For You!` reads it once after
+  `-19-3-1.txt`. The duplicate `first` file stays on disk via the generator's
+  retained-file allowlist and is never reread as duplicate prose.
+
+Resulting structure: **11 nodes / 5 edges**. Six-node main chain Stalker ->
+HeartBeat -> Waiting For You! -> Sunset Rider -> Fate -> End of the
+Moonlight, plus five optional one-node song-story roots. The baked chart has
+the main spine on its own lane and all slots filled; no branch choices are
+needed on the main narrative.
+
+### Through the Looking-Glass (Ghost in the Shell collab)
+
+The local `Through the Looking-Glass-nodes.txt` playlist lists exactly the same
+19 chapter names already curated in the catalog. The live [Elmo Through the
+Looking-Glass book](https://elmolibrary.com/b/g1-ev--64-1-0) lists those 19
+narrative chapters in the same order, followed by three Campaign 64:
+Breakthrough `-64-ext-1..3` notices. Interpreter crossover group `Ghost in the
+Shell: Through the Looking Glass` has Chapters I–X and preserves every
+multi-file sequence: Chapter III gives Morning, New World -> Potato's Legend
+-> Internet Rehab -> Earl Grey Gin, followed by III-2 Grape Juice; Chapters V,
+VI, VIII, and IX each have two consecutive parts. Raw campaign `-64` has 31
+rows: the 19 narrative chapter missions are interleaved with gameplay-only
+Battle missions `Breakthrough`, `Exception`, `Wish`, `Judgement and
+Impediment`, `Stolen Dreams`, and `Ceaseless Mockery` plus EX repeats. Those
+battle rows have no local story script or Elmo chapter, so they are not
+fabricated as nodes. The three raw `-64-ext-*` tutorial notices are absent
+from both EN and CN narrative mirrors. **19 nodes / 18 edges**, one continuous
+linear run from Stranger's Boon through Sundown at World's End with no branch
+choices. Node/file counts are unchanged; only tree provenance and the
+canonical explicit edge list are pinned.
+
+### The Photo Studio Mystery (White Day 2020)
+
+The restored official titles were already playlist verified; the nine-node
+tree was still generic interpreter fallback and is now pinned explicitly.
+Raw campaign `-37` has ten mission rows. The nine narrative missions unlock
+strictly in sequence, each from the previous mission's drop:
+`10481 Rumors of the Haunted Mansion -> 10475 The Empty House -> 10476 The
+Griffin Builder -> 10477 The Missing MDR -> 10478 The Crooked Man -> 10479 The
+Seven Tangerine Pips -> 10480 The Second Neural Cloud -> 10482 Lee Enfield's
+Last Bow I -> 10483 Lee Enfield's Last Bow II`. Their titles are exactly the
+nine curated nodes and the saved `The Photo Studio Mystery-nodes.txt` playlist.
+The tenth row `10765 The Photo Studio Mystery ∞` opens from the Second Neural
+Cloud drop but is an endless challenge with no story script in the
+interpreter, Elmo, or either mirror; it is not a narrative node.
+
+The interpreter's `White Day 2020: The Photo Studio Mystery` side book and
+live [Elmo Library](https://elmolibrary.com/b/g1-ev--37-1-1) list 23 mirrored
+AVG parts across those nine chapters. All 23 local scripts are assigned
+exactly once in their official start/point/end order:
+`The Griffin Builder` has four parts, `The Missing MDR` two, `The Crooked Man`
+two, `The Seven Tangerine Pips` eight, and `The Second Neural Cloud` three;
+the other four chapters are single files. **9 nodes / 8 edges**, linear from
+Rumors of the Haunted Mansion to Lee Enfield's Last Bow II with no branch
+choices. Node/file counts are unchanged.
+
+### Butterfly in a Cocoon (Halloween 2020)
+
+The saved playlist's main-story order matches the eight already curated
+chapters; the interpreter tree was pinned explicitly after checking raw
+campaign `-42`, the live [Elmo Butterfly in a Cocoon
+book](https://elmolibrary.com/b/g1-ev--42-1-1First) (14 AVG parts), and the
+local scripts. Raw campaign `-42` contains 16 rows: the narrative missions
+Cold, Endless Night (`10588`), Discourse in the Rain (`10592`), Reflection
+(`10589`), Reminiscence (`10593`), The Nameless (`10590`), Trackless Tears
+(`10594`), Evanescent Butterfly (`10591`), and Breaking the Cocoon (`10595`),
+interleaved with gameplay-only Midnight Pursuit, No More Omens, Broken
+Echoes, and Nighttime Carnival plus their EX repeats. Those gameplay rows
+have no narrative scripts and are not fabricated as nodes.
+
+Interpreter `Halloween 2020: Butterfly In A Cocoon` has four paired episodes
+whose eight primary file keys match the eight catalog nodes. All 14 local
+scripts are owned exactly once: the middle six memory scenes (`-42-3-2`
+through `-42-3-7`) are already parts of **The Nameless** alongside its
+Storyline opener `-42-3-1first`, followed by Trackless Tears `-42-3-8`.
+Elmo labels those seven files The Nameless Stage 3-1..3-7; its heading order
+is source order, not narrative order. The playlist's `Memory Fragments`,
+`Memory Fragment 01`..`06` are video chapter headings with no separate local
+scripts (the existing historical note already records them as video-only),
+so they are not added as duplicate nodes. **8 nodes / 7 edges**, linear
+`Cold, Endless Night -> Discourse in the Rain -> Reflection -> Reminiscence
+-> The Nameless -> Trackless Tears -> Evanescent Butterfly -> Breaking the
+Cocoon`, with no branches and unchanged file ownership.
+
+### EP. 1 Awakening: explicit unified Normal -> Emergency -> Always-404 reading tree
+
+The names and file bundles were already right. The fallback already produced
+the unified nested reading tree: Normal -> Emergency -> Always-404. This round
+pins that exact topology explicitly so it is no longer incidental generated
+fallback, and fixes the catalog-order bug that explicit pinning exposed. The
+source evidence first establishes which scripts belong to each mode:
+
+- The saved `Chapter 1-nodes.txt` playlist lists six Normal titles (`Drill`,
+  `Transport the Injured`, `Investigate Anomalies`, `Missing Party`,
+  `Rescue Signal`, `Operation Uproot`) followed by four `Advanced Training`
+  titles. It verifies the names and their order within each track; as a flat
+  video list it does not make the Emergency stages narrative sequels.
+- Raw `formatted__mission.hjson` campaign `1` has six Normal rows (`id` 5–10,
+  `sub` 1–6, no emergency flag) and four Advanced Training rows (`id` 11–14,
+  `sub` 1–4 again, each `if_emergency: 1`). The repeated sub numbering is a
+  second mode track, not stages 1–4 of the Normal story after stage 6. Other
+  campaign `1` rows (EXP Mode, Special Training, and Petite Courrier) are separate
+  gameplay modes without narrative nodes here; the Midnight scripts remain
+  handled by the dedicated Night Stage chapter.
+- The interpreter's `main.1` `Chapter 1` has 14 mode-prefixed episodes:
+  `Normal 1-1..1-6`, `Emergency 1-1..1-4`, and `Midnight 1-1..1-4`. The six
+  Normal and four Emergency primaries map one-to-one to the ten campaign
+  nodes, each keeping both of its AVG parts.
+- The live [Elmo EP 1](https://elmolibrary.com/b/g1-ep-1) index has 31 parts:
+  12 Normal parts for the six titles, 8 Emergency parts labelled
+  `(Emergency)` for Advanced Training I–IV, 8 Night parts for Petite
+  Courrier I–IV, and three April Fools `always-404-1-1-*` parts.
+
+**Always-404** is its own bonus lane. All three local files
+(`always-404-1-1-1.txt`, `battleavg/always-404-1-1-2.txt`, and
+`always-404-1-1-3.txt`) stay bundled under that one node. The raw mission
+table has no rows or scripts for it; Elmo lists its three raw filenames after
+the modes, and the existing splitter already assigns the leftovers to their
+own bonus lane. It is neither part of Drill nor a story epilogue to Advanced
+Training IV.
+
+The explicit `PLAYLIST_TREES["main::EP. 1 Awakening"]` uses `nested: true`,
+one root `1-1-1.txt`, and the established rollover tree:
+
+- Normal: `Drill -> Transport the Injured -> Investigate Anomalies -> Missing
+  Party -> Rescue Signal -> Operation Uproot` (5 internal edges).
+- Emergency: `Advanced Training I -> II -> III -> IV` (3 internal edges),
+  reached by the rollover connector `1-6-1.txt -> 1-1-1e.txt` after the six
+  Normal scenes finish.
+- Bonus: the single `always-404-1-1-1.txt` node, reached by the rollover
+  connector `1-4-1e.txt -> always-404-1-1-1.txt` after Emergency finishes.
+
+**11 nodes / 10 edges**, one nested chapter reading route with no branch
+choices. The two connectors between tracks are the same deliberate
+`organizeStorylineTrees` rollover edges covered by the earlier early-main
+contract and its tests; they sequence complete subtrees for the reader rather
+than claim that Emergency continues the Normal story or that Always-404 is an
+Advanced Training epilogue. Every track stays internally ordered. **EP. 1
+Night Stage** is untouched: its own catalog chapter still has the four
+Midnight nodes
+`Petite Courier I`, `Petite Courrier II`, `Petite Courrier III`, and
+`Petite Courrier IV`, using the eight `1-N-Nn.txt` scripts and its 3-edge
+chain. All 28 root `1-*` scripts plus the two root Always-404 files are owned
+exactly once across the two chapters (the third bonus part lives under
+`battleavg/`), and no Midnight node enters the parent route.
+
+**Generator follow-up:** explicit pinning exposed that
+`applyPlaylistStoryOverrides` treated any unique-source/unique-target edge
+set as a linear playlist order and concatenated the edge *targets* array. The
+unified authored edges list Normal's five edges, Emergency's three internal
+edges, then the two rollover connectors, so target-array order moved
+`Advanced Training I` to the end of the Emergency catalog row. The helper now
+walks `nextByKey` from the root through the actual edges before accepting the
+linear order. Catalog display is the six Normal stages, Advanced Training
+I–IV in order, then Always-404, matching the map traversal and baked chart.
+Node titles, catalog membership, map totals (**297 chapters / 3,870 nodes /
+3,641 edges**), and file ownership are unchanged.
+
+### EP. 2 Echo: explicit Normal -> Emergency reading tree
+
+The ten catalog titles and their script bundles were already correct; their
+tree was generic interpreter fallback. Raw `formatted__mission.hjson`
+campaign `2` has 17 rows. `id` 15–20 are the six Normal missions (`sub` 1–6
+with no emergency flag): `Record Trace`, `Emergency Reinforcement`, `Enemy
+Investigation`, `Data Collection`, `Additional Commission`, and `Termination`.
+`id` 21–24 are `Field Samples I–IV` with their own `sub` 1–4 numbering and
+`if_emergency: 1`, so they form the Emergency mode track rather than stages
+after Termination. `Capsule Mode I–III` (`if_emergency: 2`) is a
+gameplay-only mode without local narrative scripts or catalog nodes.
+`Professional Help I–IV` (`if_emergency: 3`) has eight Midnight scripts in the
+separate Night Stage chapter.
+
+Interpreter `main.2` `Chapter 2` has 14 mode-prefixed episodes:
+`Normal 2-1..2-6`, `Emergency 2-1..2-4`, and `Midnight 2-1..2-4`. The Normal
+and Emergency primaries match the ten parent nodes and their twenty local
+scripts, two per stage. The live [Elmo EP 2](https://elmolibrary.com/b/g1-ep-2)
+index has 28 parts carrying the same titles: 12 Normal parts for the six
+titles, 8 Emergency parts labelled `(Emergency)` for Field Samples I–IV, and
+8 Night parts for Professional Help I–IV. All 28 root `2-*` scripts are owned
+exactly once across the parent (20) and Night Stage (8).
+
+`PLAYLIST_TREES["main::EP. 2 Echo"]` explicitly pins the established unified
+nested reading tree. Its root is `2-1-1.txt`; Normal runs
+`2-1-1.txt -> 2-2-1.txt -> 2-3-1.txt -> 2-4-1.txt -> 2-5-1.txt -> 2-6-1.txt`
+(5 internal edges); Emergency runs
+`2-1-1e.txt -> 2-2-1e.txt -> 2-3-1e.txt -> 2-4-1e.txt` (3 internal edges).
+The sole rollover connector is `2-6-1.txt -> 2-1-1e.txt` from the completed
+Normal track into the first Field Samples stage. **10 nodes / 9 edges**, no
+branch choices. As with EP1, this connector is the deliberate early-main
+reading-order rollover, not narrative continuity between modes. The catalog
+and baked chart show the six Normal stages followed by Field Samples I–IV in
+order. **EP. 2 Night Stage** is untouched: `Professional Help I`, `II`, `III`,
+and `IV` remain its four nodes using the eight `2-N-Nn.txt` scripts on their
+own 3-edge chain, and no Midnight script enters the parent. Node/file counts
+and map totals are unchanged.
+
+### EP. 3 Silence: explicit Normal -> Emergency reading tree
+
+Raw `formatted__mission.hjson` campaign `3` has 17 rows. `id` 25–30 are the
+six Normal missions (`sub` 1–6, no emergency flag): `Clearing a Path`,
+`Intercepted Intelligence`, `Covert Reinforcement`, `Defensive Operation`,
+`Swift Counterattack`, and `No Hunting`. `id` 31–34 are `Data Retrieval I–IV`
+with their own `sub` 1–4 numbering and `if_emergency: 1`, marking the
+Emergency mode track. `Data Mode I–III` (`if_emergency: 2`, `id` 1301–1303)
+is gameplay-only with no local scripts or catalog nodes; the `Anonymous
+Rescue I–IV` Midnight scripts (`if_emergency: 3`, `id` 90009–90012) live in
+the separate Night Stage chapter.
+
+Interpreter `main.3` `Chapter 3` has 14 mode-prefixed episodes:
+`Normal 3-1..3-6`, `Emergency 3-1..3-4`, and `Midnight 3-1..3-4`. The ten
+parent nodes keep both local AVG parts of each of their twenty scripts. The
+live [Elmo EP 3](https://elmolibrary.com/b/g1-ep-3) index has 28 parts with
+the same titles: 12 Normal parts, 8 Emergency parts labelled `(Emergency)` for
+Data Retrieval I–IV, and 8 Night parts for Anonymous Rescue I–IV. All 28 root
+`3-*` scripts are owned exactly once across the parent (20) and Night Stage
+(8); no catalog title or bundle changed.
+
+`PLAYLIST_TREES["main::EP. 3 Silence"]` explicitly pins the established
+unified nested reading tree rooted at `3-1-1.txt`. Normal is the six-stage
+chain `3-1-1.txt -> 3-2-1.txt -> 3-3-1.txt -> 3-4-1.txt -> 3-5-1.txt ->
+3-6-1.txt` (5 internal edges). Emergency is the four-stage chain
+`3-1-1e.txt -> 3-2-1e.txt -> 3-3-1e.txt -> 3-4-1e.txt` (3 internal edges).
+The sole rollover connector is `3-6-1.txt -> 3-1-1e.txt` after No Hunting.
+**10 nodes / 9 edges**, no branch choices. The connector sequences completed
+tracks for reading; it is not narrative continuity between modes. Catalog and
+baked chart retain Normal then Data Retrieval I–IV order. **EP. 3 Night
+Stage** remains its own four-node Midnight chapter for `Anonymous Rescue I`,
+`II`, `III`, and `IV`, with the eight `3-N-Nn.txt` scripts on their own
+3-edge chain. No Midnight node enters the parent; node counts, file ownership,
+and map totals are unchanged.
+
+### EP. 4 Message: explicit Normal -> Emergency reading tree
+
+Raw `formatted__mission.hjson` campaign `4` has 17 rows. `id` 35–40 are the
+six Normal missions (`sub` 1–6, no emergency flag): `Assist the Mercenaries`,
+`Cut Off Reinforcement`, `Break Through Enemy Lines`, `Search for
+Companions`, `Locate the Coordinates`, and `Eradicate the Disturbance`.
+`id` 41–44 are `Reminiscing I–IV` with their own `sub` 1–4 numbering and
+`if_emergency: 1`, marking the Emergency mode track. `Neural Cloud Corridor
+I–III` (`if_emergency: 2`, `id` 1501–1503) is gameplay-only with no local
+scripts or catalog nodes; the `One-Week Teammates I–IV` Midnight scripts
+(`if_emergency: 3`, `id` 90013–90016) live in the separate Night Stage
+chapter.
+
+Interpreter `main.4` `Chapter 4` has 14 mode-prefixed episodes:
+`Normal 4-1..4-6`, `Emergency 4-1..4-4`, and `Midnight 4-1..4-4`. The ten
+parent nodes each keep both local AVG parts of their twenty scripts. The live
+[Elmo EP 4](https://elmolibrary.com/b/g1-ep-4) index has 28 parts with the
+same titles: 12 Normal parts, 8 Emergency parts labelled `(Emergency)` for
+Reminiscing I–IV, and 8 Night parts for One-Week Teammates I–IV. All 28 root
+`4-*` scripts are owned exactly once across the parent (20) and Night Stage
+(8); no catalog title or bundle changed.
+
+`PLAYLIST_TREES["main::EP. 4 Message"]` explicitly pins the established
+unified nested reading tree rooted at `4-1-1.txt`. Normal is the six-stage
+chain `4-1-1.txt -> 4-2-1.txt -> 4-3-1.txt -> 4-4-1.txt -> 4-5-1.txt ->
+4-6-1.txt` (5 internal edges). Emergency is the four-stage chain
+`4-1-1e.txt -> 4-2-1e.txt -> 4-3-1e.txt -> 4-4-1e.txt` (3 internal edges).
+The sole rollover connector is `4-6-1.txt -> 4-1-1e.txt` after Eradicate the
+Disturbance. **10 nodes / 9 edges**, no branch choices. The connector
+sequences completed tracks for reading rather than claiming narrative
+continuity. Catalog and baked chart retain Normal then Reminiscing I–IV
+order. **EP. 4 Night Stage** remains its own four-node Midnight chapter for
+`One-Week Teammates I`, `II`, `III`, and `IV`, using the eight `4-N-Nn.txt`
+scripts on their own 3-edge chain. No Midnight node enters the parent; node
+counts, file ownership, and map totals are unchanged.
+
+### EP. 5 Kindling: explicit Normal -> Emergency reading tree
+
+Raw `formatted__mission.hjson` campaign `5` has 17 rows. `id` 45–50 are the
+six Normal missions (`sub` 1–6, no emergency flag): `Drill Attendance`,
+`Raid Resistance`, `Counterstrike`, `Safeguard Retreat`, `Internal
+Phenomenon`, and `Order to Pursue`. `id` 51–54 are `Solving the Mystery
+I–IV` with their own `sub` 1–4 numbering and `if_emergency: 1`, marking the
+Emergency mode track. The raw `if_emergency: 2` rows (`id` 1601–1603,
+`Instance for Leveling Materials`, `Instance for Rarity-Boosting Materials`,
+and `Instance for Skill-Leveling Materials`) are gameplay instances with no
+local scripts or catalog nodes. `Peculiar Vendor I–IV` (`if_emergency: 3`,
+`id` 90017–90020) are the eight Midnight scripts in the separate Night Stage
+chapter.
+
+Interpreter `main.5` `Chapter 5` has 14 mode-prefixed episodes:
+`Normal 5-1..5-6`, `Emergency 5-1..5-4`, and `Midnight 5-1..5-4`. The ten
+parent nodes each keep both local AVG parts of their twenty scripts. The live
+[Elmo EP 5](https://elmolibrary.com/b/g1-ep-5) index has 28 parts with the
+same titles: 12 Normal parts, 8 Emergency parts labelled `(Emergency)` for
+Solving the Mystery I–IV, and 8 Night parts for Peculiar Vendor I–IV. All 28
+root `5-*` scripts are owned exactly once across the parent (20) and Night
+Stage (8); no catalog title or bundle changed.
+
+`PLAYLIST_TREES["main::EP. 5 Kindling"]` explicitly pins the established
+unified nested reading tree rooted at `5-1-1.txt`. Normal is the six-stage
+chain `5-1-1.txt -> 5-2-1.txt -> 5-3-1.txt -> 5-4-1.txt -> 5-5-1.txt ->
+5-6-1.txt` (5 internal edges). Emergency is the four-stage chain
+`5-1-1e.txt -> 5-2-1e.txt -> 5-3-1e.txt -> 5-4-1e.txt` (3 internal edges).
+The sole rollover connector is `5-6-1.txt -> 5-1-1e.txt` after Order to
+Pursue. **10 nodes / 9 edges**, no branch choices. The connector sequences
+completed tracks for reading rather than claiming narrative continuity.
+Catalog and baked chart retain Normal then Solving the Mystery I–IV order.
+**EP. 5 Night Stage** remains its own four-node Midnight chapter for
+`Peculiar Vendor I`, `II`, `III`, and `IV`, using the eight `5-N-Nn.txt`
+scripts on their own 3-edge chain. No Midnight node enters the parent; node
+counts, file ownership, and map totals are unchanged.
+
+### EP. 6 Comet: explicit Normal -> Emergency reading tree
+
+Raw `formatted__mission.hjson` campaign `6` has 46 rows. `id` 55–60 are the
+six Normal missions (`sub` 1–6, no emergency flag): `Squad Negev`, `Double
+Rescue`, `Reunion`, `Prisoner`, `Resolve`, and `Late Farewell`. `id` 61–64
+are `Final Wish I–IV` with their own `sub` 1–4 numbering and `if_emergency:
+1`, marking the Emergency mode track. The other 32 rows are all
+`if_emergency: 2`: training dummies, named boss/simulation variants, and some
+blank or placeholder-named entries (`Custom Training Dummy`, `Cerberus`,
+`Simulation - Dual Randomness`, `Blazing: White Storm`, etc.). They are
+outside the interpreter narrative table and Elmo's 28-part EP6 book, and none
+of the 28 local `6-*` scripts belongs to them, so they are not fabricated as
+story nodes. `People in the Flask I–IV` (`if_emergency: 3`, `id` 90021–90024)
+are the eight Midnight scripts in the separate Night Stage chapter.
+
+Interpreter `main.6` `Chapter 6` has 14 mode-prefixed episodes:
+`Normal 6-1..6-6`, `Emergency 6-1..6-4`, and `Midnight 6-1..6-4`. The ten
+parent nodes each keep both local AVG parts of their twenty scripts. The live
+[Elmo EP 6](https://elmolibrary.com/b/g1-ep-6) index has 28 parts with the
+same titles: 12 Normal parts, 8 Emergency parts labelled `(Emergency)` for
+Final Wish I–IV, and 8 Night parts for People in the Flask I–IV. All 28 root
+`6-*` scripts are owned exactly once across the parent (20) and Night Stage
+(8); no catalog title or bundle changed.
+
+`PLAYLIST_TREES["main::EP. 6 Comet"]` explicitly pins the established unified
+nested reading tree rooted at `6-1-1.txt`. Normal is the six-stage chain
+`6-1-1.txt -> 6-2-1.txt -> 6-3-1.txt -> 6-4-1.txt -> 6-5-1.txt -> 6-6-1.txt`
+(5 internal edges). Emergency is the four-stage chain `6-1-1e.txt ->
+6-2-1e.txt -> 6-3-1e.txt -> 6-4-1e.txt` (3 internal edges). The sole rollover
+connector is `6-6-1.txt -> 6-1-1e.txt` after Late Farewell. **10 nodes / 9
+edges**, no branch choices. The connector sequences completed tracks for
+reading rather than claiming narrative continuity. Catalog and baked chart
+retain Normal then Final Wish I–IV order. **EP. 6 Night Stage** remains its
+own four-node Midnight chapter for `People in the Flask I`, `II`, `III`, and
+`IV`, using the eight `6-N-Nn.txt` scripts on their own 3-edge chain. No
+Midnight node enters the parent; node counts, file ownership, and map totals
+are unchanged.
+
+### EP. 7 Partner: explicit Normal -> Emergency reading tree
+
+Raw `formatted__mission.hjson` campaign `7` has 14 rows. `id` 65–70 are the
+six Normal missions (`sub` 1–6, no emergency flag): `New Job`, `Sabotage`,
+`Daily Patrols`, `Ambush`, `Cat and Mouse`, and `Reunion`. `id` 71–74 are
+`Retrieval I–IV` with their own `sub` 1–4 numbering and `if_emergency: 1`,
+marking the Emergency mode track. `One-Sided Memory I–IV` (`if_emergency:
+3`, `id` 90025–90028) are the eight Midnight scripts in the separate Night
+Stage chapter. There are no `if_emergency: 2` gameplay rows in campaign `7`.
+
+Interpreter `main.7` `Chapter 7` has 14 mode-prefixed episodes:
+`Normal 7-1..7-6`, `Emergency 7-1..7-4`, and `Midnight 7-1..7-4`. The ten
+parent nodes each keep both local AVG parts of their twenty scripts. The live
+[Elmo EP 7](https://elmolibrary.com/b/g1-ep-7) index has 28 parts with the
+same titles: 12 Normal parts, 8 Emergency parts labelled `(Emergency)` for
+Retrieval I–IV, and 8 Night parts for One-Sided Memory I–IV. All 28 root
+`7-*` scripts are owned exactly once across the parent (20) and Night Stage
+(8); no catalog title or bundle changed.
+
+`PLAYLIST_TREES["main::EP. 7 Partner"]` explicitly pins the established
+unified nested reading tree rooted at `7-1-1.txt`. Normal is the six-stage
+chain `7-1-1.txt -> 7-2-1.txt -> 7-3-1.txt -> 7-4-1.txt -> 7-5-1.txt ->
+7-6-1.txt` (5 internal edges). Emergency is the four-stage chain
+`7-1-1e.txt -> 7-2-1e.txt -> 7-3-1e.txt -> 7-4-1e.txt` (3 internal edges).
+The sole rollover connector is `7-6-1.txt -> 7-1-1e.txt` after Reunion.
+**10 nodes / 9 edges**, no branch choices. The connector sequences completed
+tracks for reading rather than claiming narrative continuity. Catalog and
+baked chart retain Normal then Retrieval I–IV order. **EP. 7 Night Stage**
+remains its own four-node Midnight chapter for `One-Sided Memory I`, `II`,
+`III`, and `IV`, using the eight `7-N-Nn.txt` scripts on their own 3-edge
+chain. No Midnight node enters the parent; node counts, file ownership, and
+map totals are unchanged.
+
+### EP. 8 Spark: explicit Normal -> Emergency reading tree
+
+Raw `formatted__mission.hjson` campaign `8` has 14 rows and no
+`if_emergency: 2` gameplay rows. `id` 75–80 are the six Normal missions
+(`sub` 1–6, no emergency flag): `Report Meeting`, `The Last Supper`,
+`Acceleration`, `Unwelcomed Guest`, `Shadow in the Sky`, and `Mission`.
+`id` 81–84 are `Parader I–IV` with their own `sub` 1–4 numbering and
+`if_emergency: 1`, marking the Emergency mode track. `Eagle and Jackdaw I–IV`
+(`if_emergency: 3`, `id` 90029–90032) are the Midnight content in the
+separate Night Stage chapter.
+
+Interpreter `main.8` `Chapter 8` has 14 mode-prefixed episodes:
+`Normal 8-1..8-6`, `Emergency 8-1..8-4`, and `Midnight 8-1..8-4`. The ten
+parent nodes each keep both local AVG parts of their twenty scripts. Midnight
+`8-2` uniquely has three parts in narrative order:
+`8-2-1n.txt -> 8-2-4n-point7123.txt -> 8-2-2n.txt`, all owned by the
+`Eagle and Jackdaw II` node in the separate Night Stage chapter. The
+upstream catalog had appended Point7123 after `8-2-2n`; the later Night Stage
+curation below corrects that bundle to this interpreter/prose order. The live
+[Elmo EP 8](https://elmolibrary.com/b/g1-ep-8) index has 29 parts with the
+same titles: 12 Normal parts, 8 Emergency parts labelled `(Emergency)` for
+Parader I–IV, and 9 Night parts for Eagle and Jackdaw I–IV including
+`Stage 2-4 N-Point7123`. All 29 local root `8-*` scripts are owned exactly
+once across the parent (20) and Night Stage (9). The parent's titles and
+bundles are unchanged; only Night Stage II's in-node order is corrected.
+
+`PLAYLIST_TREES["main::EP. 8 Spark"]` explicitly pins the established unified
+nested reading tree rooted at `8-1-1.txt`. Normal is the six-stage chain
+`8-1-1.txt -> 8-2-1.txt -> 8-3-1.txt -> 8-4-1.txt -> 8-5-1.txt -> 8-6-1.txt`
+(5 internal edges). Emergency is the four-stage chain `8-1-1e.txt ->
+8-2-1e.txt -> 8-3-1e.txt -> 8-4-1e.txt` (3 internal edges). The sole rollover
+connector is `8-6-1.txt -> 8-1-1e.txt` after Mission. **10 nodes / 9 edges**,
+no branch choices. The connector sequences completed tracks for reading
+rather than claiming narrative continuity. Catalog and baked chart retain
+Normal then Parader I–IV order. **EP. 8 Night Stage** remains its own
+four-node Midnight chapter for `Eagle and Jackdaw I`, `II`, `III`, and `IV`,
+using the nine `8-N-Nn.txt` scripts (three inside node II) on its own 3-edge
+chain. No Midnight node or its Point7123 interlude enters the parent. The
+parent keeps the same nodes, edges, and file ownership as before explicit
+curation; shared repository totals also include concurrent credits work.
+
+### One Coin Short: explicit linear Christmas event route
+
+The saved `One Coin Short-nodes.txt` playlist lists all ten current chapter
+titles in one flat arrow order, including the quoted opening `"When Will My
+Wish Come True?"` and closing `"When Fireworks Bloom"`. Raw
+`formatted__mission.hjson` campaign `-49` has exactly ten rows, `id`
+10988–10997 in `sub` order 1–10, with the same names and ordinary event
+mode `if_emergency: -1`: `"When Will My Wish Come True?"`, `A Person's
+Struggle I`, `A Person's Struggle II`, `Heavy Metal & Tender Wood I`,
+`Heavy Metal & Tender Wood II`, `Buried Deception I`, `Buried Deception II`,
+`Cherry Blossom Snowfall I`, `Cherry Blossom Snowfall II`, and `"When
+Fireworks Bloom"`. The catalog already carries those exact titles and one
+single-part local script per node.
+
+Interpreter `side.6` groups the local files into six narrative episodes:
+Wishes (`-49-0-0`), A Person's Struggle (`-49-1-1`, `-49-1-2`), Heavy Metal
+& Tender Wood (`-49-2-1`, `-49-2-2`), Buried Deception (`-49-3-1`,
+raw-only `-49-3-1-Point94780`, `-49-3-2`), Cherry Blossom Snowfall
+(`-49-4-1`, `-49-4-2`), and Fireworks (`-49-5-1`). The live [Elmo One Coin
+Short](https://elmolibrary.com/b/g1-ev--49-0-0) book has 13 headings: those
+ten narrative chapters first with matching titles/order, then Campaign 49
+`Stage 3-1 -Point94780` and `49-EXT-1-1` / `49-EXT-4-1` notices. The raw
+asset directory has those three extra files, but both mirrored languages
+have exactly the ten narrative scripts and neither Point94780 nor either
+EXT file. They therefore stay excluded rather than being fabricated as
+nodes or bundled into another chapter.
+
+`PLAYLIST_TREES["event::One Coin Short"]` explicitly pins **10 nodes / 9
+edges** as one continuous nested chain: `-49-0-0.txt -> -49-1-1.txt ->
+-49-1-2.txt -> -49-2-1.txt -> -49-2-2.txt -> -49-3-1.txt -> -49-3-2.txt ->
+-49-4-1.txt -> -49-4-2.txt -> -49-5-1.txt`, with root `-49-0-0.txt`. Every
+node is on the canonical route with no branch choices; the catalog, live
+graph, and baked chart preserve the same title order. All ten local scripts
+are owned exactly once and match both EN and CN inventories. No title or
+file bundle changed, and the tree provenance moves from generated fallback
+to explicit curation.
+
+### Freaky Pandemic: explicit linear Halloween 2019 route
+
+The saved `Freaky Pandemic-nodes.txt` playlist lists the four current catalog
+titles in one arrow order: `Spoiled Staccato -> Open Bag Surprise -> Shelf
+Life -> Preservative`. Raw `formatted__mission.hjson` campaign `-34` has
+exactly four rows, `id` 10381–10384 in `sub` 1–4, with those names and
+ordinary event mode `if_emergency: -1`. There are no gameplay-only rows or
+extra raw scripts beyond the five mirrored files.
+
+Interpreter `side.0` is `Halloween 2019`, with Episodes I–IV: Episode I
+`-34-1-1First.txt`, Episode II `-34-2-1First.txt`, Episode III
+`-34-3-1First.txt`, and Episode IV `-34-4-1First.txt`, `-34-4-2End.txt`.
+The local catalog already uses lowercase filenames `-34-1-1first.txt`,
+`-34-2-1first.txt`, `-34-3-1first.txt`, `-34-4-1first.txt`, and
+`-34-4-2end.txt`; only the fourth chapter bundles two ordered parts. The live
+[Elmo Freaky Pandemic](https://elmolibrary.com/b/g1-ev--34-1-1First) book has
+five headings with the same titles: `Spoiled Staccato`, `Open Bag Surprise`,
+`Shelf Life`, and `Preservative · Stage 4-1 (start)` / `Stage 4-2 (end)`.
+All five scripts exist in EN, CN, and raw with identical file inventories.
+
+`PLAYLIST_TREES["event::Freaky Pandemic"]` explicitly pins **4 nodes / 3
+edges** as one uninterrupted nested chain: `-34-1-1first.txt ->
+-34-2-1first.txt -> -34-3-1first.txt -> -34-4-1first.txt`, rooted at the
+first script. The first three nodes each own one script; Preservative alone
+owns the ordered pair `-34-4-1first.txt`, `-34-4-2end.txt`. Every node is on
+the canonical route with no branch choices; catalog, live graph, and baked
+chart share the same title order. All five mirrored scripts are referenced
+exactly once. No title or bundle changed; provenance moves from generated
+interpreter fallback to explicit curation.
+
+### The Waves Wrangler: explicit linear Summer 2021 route
+
+The saved `The Waves Wrangler-nodes.txt` playlist lists the four current
+titles in one arrow order: `Tidal Bore -> Undercurrent -> Pursuit ->
+Zero-Sum`. Raw `formatted__mission.hjson` campaign `-47` has exactly four
+rows, `id` 10780–10783 in `sub` 1–4, ordinary event mode `if_emergency: -1`.
+It confirms the strict order with drops: Tidal Bore drops `1078000:1`
+required to open Undercurrent (`10781`), which drops `1078100:1` for Pursuit
+(`10782`), which drops `1078200:1` for Zero-Sum (`10783`); the last has no
+drop. There are no gameplay-only campaign rows and no EN/CN extras.
+
+Interpreter `side.5` is `Summer 2021: The Waves Wrangler`, with Episodes I–IV
+for the four titles. Tidal Bore owns `-47-1-1.txt`, `-47-1-2.txt`; Pursuit
+owns `-47-3-1.txt`, `-47-3-2.txt`; Zero-Sum owns `-47-4-1.txt`,
+`-47-4-2.txt`. Undercurrent has the local ordered bundle `-47-2-1.txt`,
+`-47-2-2.txt`, `-47-2-ws-1.txt`. Episode II also places three raw-only
+`Skill-1`, `Skill-2`, `Skill-3` entries between its normal continuation and
+`WS-1`. The raw asset directory has those three tiny files, but EN and CN each
+have exactly the nine narrative scripts above, no Skill file, and the Skill
+entries contain no prose paragraphs. The live [Elmo Waves
+Wrangler](https://elmolibrary.com/b/g1-ev--47-1-1) book (title `Waves
+Wrangler`) has twelve headings: nine narrative parts including `Undercurrent
+· Stage 2 -WS-1`, followed by three separate `Campaign 47: Tidal Bore · Stage
+2 -Skill-1..3` notices. The Skill notices therefore remain excluded rather
+than fabricated as nodes or bundled into Undercurrent.
+
+`PLAYLIST_TREES["event::The Waves Wrangler"]` explicitly pins **4 nodes / 3
+edges** as one uninterrupted nested chain: `-47-1-1.txt -> -47-2-1.txt ->
+-47-3-1.txt -> -47-4-1.txt`, rooted at Tidal Bore's first script. Every node
+is on the canonical route with no branch choices, matching raw unlock order,
+playlist order, catalog order, live graph, and baked chart. Undercurrent
+keeps all three of its ordered local parts, including the short `WS-1`
+interactive instruction, under its one official node. All nine EN and CN
+scripts are owned exactly once. No title or bundle changed; provenance moves
+from generated interpreter fallback to explicit curation.
+
+### A Snowy Night Capriccio: explicit linear Christmas 2019 route
+
+The saved `A Snowy Night Capriccio-nodes.txt` playlist lists the four current
+titles in one arrow order: `Sangvis Orphan -> Mission: Dinergate ->
+X-Dinergates -> Ode to Gifts`. Raw `formatted__mission.hjson` campaign `-35`
+has exactly four rows, `id` 10385–10388 in `sub` 1–4, with those names and
+ordinary event mode `if_emergency: -1`. There are no gameplay-only rows or
+extra raw scripts beyond the eight mirrored files.
+
+Interpreter `side.1` is `Christmas 2019`, with four episodes each carrying
+an ordered start/end pair: Episode I `-35-1-1First.txt`, `-35-1-2End.txt`;
+Episode II `-35-2-1First.txt`, `-35-2-2End.txt`; Episode III
+`-35-3-1First.txt`, `-35-3-2End.txt`; Episode IV `-35-4-1First.txt`,
+`-35-4-2End.txt`. The live [Elmo A Snowy Night
+Capriccio](https://elmolibrary.com/b/g1-ev--35-1-1First) book has eight
+headings with the same titles: each chapter is split into its `Stage N-1
+(start)` and `Stage N-2 (end)` part. The local catalog already bundles each
+pair under its official title, using lowercase `first`/`end` filenames. All
+eight scripts exist in EN, CN, and raw with identical file inventories.
+
+`PLAYLIST_TREES["event::A Snowy Night Capriccio"]` explicitly pins **4 nodes
+/ 3 edges** as one uninterrupted nested chain: `-35-1-1first.txt ->
+-35-2-1first.txt -> -35-3-1first.txt -> -35-4-1first.txt`, rooted at the
+first script. Each node owns its ordered two-part bundle, `-35-N-1first.txt`
+followed by `-35-N-2end.txt` for N = 1..4. Every node is on the canonical
+route with no branch choices; catalog, live graph, and baked chart share the
+same title order. All eight mirrored scripts are referenced exactly once. No
+title or bundle changed; provenance moves from generated interpreter
+fallback to explicit curation.
+
+### Far Side of the Sea: explicit linear Summer 2020 route
+
+The saved `Far Side of the Sea-nodes.txt` playlist lists the four current
+titles in one arrow order: `Island Getaway -> Wheel of Fortune -> Into the
+Dangerous Unknown -> Last of the Summer Days`. Raw
+`formatted__mission.hjson` campaign `-40` has exactly four rows, `id`
+10504–10507 in `sub` 1–4, ordinary event mode `if_emergency: -1`, with those
+names. It also supplies a strict unlock chain: Island Getaway drops key
+`1050400:1`, required to open Wheel of Fortune (`id` 10505), which drops
+`1050500:1` for Into the Dangerous Unknown (`id` 10506), which drops
+`1050600:1` for Last of the Summer Days (`id` 10507). The final mission has
+no next row. There are no gameplay-only rows or extra raw scripts beyond the
+eight mirrored files.
+
+Interpreter `side.3` is `Summer 2020: Far Side of the Sea`, with four
+episodes each carrying an ordered start/end pair: Episode I
+`-40-1-1First.txt`, `-40-1-2End.txt`; Episode II `-40-2-1First.txt`,
+`-40-2-2End.txt`; Episode III `-40-3-1First.txt`, `-40-3-2End.txt`;
+Episode IV `-40-4-1First.txt`, `-40-4-2End.txt`. The live [Elmo Far Side of
+the Sea](https://elmolibrary.com/b/g1-ev--40-1-1First) book has eight
+headings with those four titles, each split into its `Stage N-1 (start)` and
+`Stage N-2 (end)` part. The local catalog already bundles each pair under
+its official title using lowercase `first`/`end` filenames. All eight
+scripts exist in EN, CN, and raw with identical file inventories.
+
+`PLAYLIST_TREES["event::Far Side of the Sea"]` explicitly pins **4 nodes /
+3 edges** as one uninterrupted nested chain: `-40-1-1first.txt ->
+-40-2-1first.txt -> -40-3-1first.txt -> -40-4-1first.txt`, rooted at the
+first script. Each node owns its ordered pair `-40-N-1first.txt`,
+`-40-N-2end.txt` for N = 1..4. Every node is on the canonical route with no
+branch choices, matching raw unlock order, playlist order, catalog order,
+live graph, and baked chart. All eight mirrored scripts are referenced
+exactly once. No title or bundle changed; provenance moves from generated
+interpreter fallback to explicit curation.
+
+### EP. 9 Lost: explicit Normal -> Emergency reading tree
+
+Raw `formatted__mission.hjson` campaign `9` has 14 rows. `id` 85–90 are the
+six Normal missions (`sub` 1–6, no emergency flag): `Banquet after Dark`,
+`Probe`, `Forum`, `Double Search`, `Prelude`, and `Breakthrough`. `id` 91–94
+are `Hawk and Hound I–IV` with their own `sub` 1–4 numbering and
+`if_emergency: 1`, marking the Emergency mode track. `The Way Back is Paved
+with Light I–IV` (`if_emergency: 3`, `id` 90033–90036) are the Midnight
+scripts in the separate Night Stage chapter. Campaign `9` has no
+`if_emergency: 2` gameplay rows.
+
+Interpreter `main.9` `Chapter 9` has 14 mode-prefixed episodes:
+`Normal 9-1..9-6`, `Emergency 9-1..9-4`, and `Midnight 9-1..9-4`. The ten
+parent nodes each keep both local AVG parts of their twenty scripts, and all
+twenty exist in both EN and CN. The live [Elmo EP 9](https://elmolibrary.com/b/g1-ep-9)
+index has 29 parts with those titles: 12 Normal parts, 8 Emergency parts
+labelled `(Emergency)` for Hawk and Hound I–IV, and 9 Night parts. EN has 28
+root `9-*` scripts: the parent 20 plus Night's eight bundled parts. CN and raw
+additionally have `9-2-4n-point12571.txt`, the `Stage 2-4 N-Point12571` interlude
+listed inside Elmo's Night II headings. EN lacks that file, so the existing
+four-node Night Stage chapter and its current two-part Night II bundle remain
+untouched; the CN/raw-only part is never pulled into the parent or invented
+as an EN script. All 20 parent scripts plus the eight existing Night scripts
+are owned exactly once in the current catalog.
+
+`PLAYLIST_TREES["main::EP. 9 Lost"]` explicitly pins the established unified
+nested reading tree rooted at `9-1-1.txt`. Normal is the six-stage chain
+`9-1-1.txt -> 9-2-1.txt -> 9-3-1.txt -> 9-4-1.txt -> 9-5-1.txt -> 9-6-1.txt`
+(5 internal edges). Emergency is the four-stage chain `9-1-1e.txt ->
+9-2-1e.txt -> 9-3-1e.txt -> 9-4-1e.txt` (3 internal edges). The sole rollover
+connector is `9-6-1.txt -> 9-1-1e.txt` after Breakthrough. **10 nodes / 9
+edges**, no branch choices. The connector sequences completed tracks for
+reading rather than claiming narrative continuity. Catalog and baked chart
+retain Normal then Hawk and Hound I–IV order. **EP. 9 Night Stage** remains
+the existing separate four-node Midnight chapter for `The Way Back is Paved
+with Light I`, `II`, `III`, and `IV`, with its 3-edge chain. No Midnight node
+or Point12571 interlude enters the parent; parent titles, bundles, and all
+shared map totals are unchanged by this curation.
+
+### EP. 10 Purgatory: explicit Normal -> Emergency tree and corrected in-node interlude order
+
+Raw `formatted__mission.hjson` campaign `10` has 14 rows. `id` 95–100 are the
+six Normal missions (`sub` 1–6, no emergency flag): `Departure Day`, `Toward
+the Frontlines`, `Into the Hinterland`, `Cleanup`, `On the Run`, and
+`Desperate Breakout`. `id` 101–104 are `Betrayal I–IV` with their own `sub`
+1–4 and `if_emergency: 1`, marking the Emergency track. `The Battlefield
+without Her I–IV` (`if_emergency: 3`, `id` 90037–90040) remain Midnight
+content in the separate Night Stage chapter. Campaign `10` has no
+`if_emergency: 2` gameplay rows.
+
+Interpreter `main.10` `Chapter 10` has 14 mode-prefixed episodes:
+`Normal 10-1..10-6`, `Emergency 10-1..10-4`, and `Midnight 10-1..10-4`.
+Its ordered episode parts expose two upstream bundle defects in the parent.
+The live [Elmo EP 10](https://elmolibrary.com/b/g1-ep-10) book has 32 mirrored
+scripts with the same titles: 12 Normal prefixes across 13 parts, 8 Emergency
+prefixes across 9 parts, and 8 Night prefixes across 10 parts. Elmo confirms
+Point5302 belongs to Cleanup and Point5417 belongs to Betrayal II; its archive
+heading list shows those parent points after the `-2` headings, but the
+interpreter's explicit ordered parts and the prose continuity identify the
+actual reading position inside each node:
+
+- **Cleanup** upstream bundle was `10-4-1.txt`, `10-4-2.txt`,
+  `10-4-4-point5302.txt`. The interpreter's `Normal 10-4` is `10-4-1.txt`,
+  `10-4-4-Point5302.txt`, `10-4-2.txt`. Stage 4-1 ends with “Then let's do
+  this.” `Point5302` then switches on the repeater, reactivates the military
+  units, and ends with the commander covering the echelons so the equipment
+  stays safe. Stage 4-2 opens with the Sangvis offense decimated, Griffin
+  having protected the neutralizer, and RO remarking how powerful the
+  military units are. Reading 4-2 before Point5302 breaks that direct
+  continuation and leaves the activation unexplained. Corrected order:
+  `10-4-1.txt -> 10-4-4-point5302.txt -> 10-4-2.txt`.
+- **Betrayal II** upstream bundle was `10-2-1e.txt`, `10-2-2e.txt`,
+  `10-2-4e-point5417.txt`. The interpreter's `Emergency 10-2` is
+  `10-2-1E.txt`, `10-2-4E-Point5417.txt`, `10-2-2E.txt`, again matching the
+  stage's `-1` start, `-4` point interlude, `-2` end structure. Stage 2-1e
+  closes on the “gift” their Father left; Point5417 continues “Go on, wake
+  them” and explains that the figures are fragments of M4A1's memory she must
+  accept; stage 2-2e then opens with a door appearing before M4A1 and her
+  decision to open it. Corrected order: `10-2-1e.txt ->
+  10-2-4e-point5417.txt -> 10-2-2e.txt`.
+
+An explicit `PLAYLIST_STORY_OVERRIDES["main::EP. 10 Purgatory"]` records all
+ten existing names with the corrected two bundles; no node is added, split,
+renamed, or dropped. **EP. 10 Night Stage** already had its Midnight points
+in the correct local order inside nodes II (`10-2-1n -> 10-2-4n-point80527 ->
+10-2-2n`) and IV (`10-4-1n -> 10-4-4n-point80626 -> 10-4-2n`) and remains
+untouched. EN, CN, and raw each have exactly 32 `10-*` scripts: parent 22
+(Normal 13 + Emergency 9) plus Night 10.
+
+`PLAYLIST_TREES["main::EP. 10 Purgatory"]` explicitly pins the established
+unified nested reading tree rooted at `10-1-1.txt`. Normal is the six-stage
+chain `10-1-1.txt -> 10-2-1.txt -> 10-3-1.txt -> 10-4-1.txt -> 10-5-1.txt
+-> 10-6-1.txt` (5 internal edges); Emergency is the four-stage chain
+`10-1-1e.txt -> 10-2-1e.txt -> 10-3-1e.txt -> 10-4-1e.txt` (3 internal
+edges). The sole rollover connector is `10-6-1.txt -> 10-1-1e.txt` after
+Desperate Breakout. **10 parent nodes / 9 edges**, no branch choices; the
+rollover sequences completed tracks for reading rather than claiming
+narrative continuity. Catalog and baked chart retain Normal then Betrayal
+I–IV order; each route's `storyPartEntries` now returns the corrected
+three-part order for Cleanup and Betrayal II. Map nodes/edges and file counts
+are unchanged: this round corrects two in-node reading orders and pins
+provenance.
+
+### EP. 11 The Hunt: explicit Normal -> Emergency tree, four corrected bundles, retained alternate tip
+
+Raw `formatted__mission.hjson` campaign `11` has exactly ten rows, with no
+Midnight or gameplay-only modes. `id` 105–110 are the six Normal missions
+(`sub` 1–6, no flag): `Torrent Breaker`, `Electronic Eye`, `Silent Pursuit`,
+`Prior to Destruction`, `House in the Street`, and `Underworld`. `id` 111–114
+are the Emergency missions (`sub` 1–4, `if_emergency: 1`): `Strange Journey`,
+`Plan of Attack`, `Fishing in Troubled Waters`, and `Great Escape`.
+Interpreter `main.11` `Chapter 11` has exactly those ten episodes.
+
+Four episodes carry a mid-stage `Point` interlude. The upstream bundles
+appended each point after the stage end; the interpreter’s explicit ordered
+parts put them between start and end, which the script continuations confirm:
+
+- **Torrent Breaker:** `11-1-1.txt -> 11-1-4-point9245.txt -> 11-1-2.txt`.
+  Stage 1-1 ends by asking to break the floodgate defenses faster. The
+  control-panel point explains seizing ports/electronic nodes, and 1-2 opens
+  with the decryption succeeding (“Decrypted! Huh? So soon?!”).
+- **House in the Street:** `11-5-1.txt -> 11-5-4-point9015.txt -> 11-5-2.txt`.
+  Stage 5-1 ends with the hard-disk cleanup specialist moving in; the point
+  explains collecting memory fragments and activating data switches; 5-2
+  continues the physical search that reveals the hidden doorway.
+- **Strange Journey:** `11-1-1e.txt -> 11-1-4e-point9102.txt -> 11-1-2e.txt`.
+  Stage 1-1e closes on electronic battles/hacking a public system. The point
+  explains gathering data fragments to assemble a disguise; 1-2e then opens
+  with RO635 having successfully planted Persica’s virus.
+- **Great Escape:** `11-4-1e.txt -> 11-4-4e-point9292.txt -> 11-4-2e.txt`.
+  Stage 4-1e ends with reinforcements arrived and the command center located;
+  the point briefs neutralizing patrols and using Fairy drones at relays;
+  4-2e opens with extermination complete and the last signal gone.
+
+An explicit `PLAYLIST_STORY_OVERRIDES["main::EP. 11 The Hunt"]` records all
+ten existing titles with those four corrected bundles. No node is added,
+split, renamed, or removed. The live [Elmo EP
+11](https://elmolibrary.com/b/g1-ep-11) book has 25 headings: the ten titles
+with all official parts above, including each point labelled as belonging to
+its title, then a final `Stage 10-4 -Point9292` heading exposing the raw
+filename `11-10-4-point9292.txt`. As with EP10’s parent points, Elmo’s archive
+heading list places those point headings last within their chapter, while
+the interpreter’s ordered parts and direct prose continuity establish their
+mid-stage reading position.
+
+**Retained alternate tip.** EN, CN, and raw each contain 25 `11-*` scripts:
+the canonical 24 narrative parts plus `11-10-4-point9292.txt`. That extra is
+an alternate copy of Great Escape’s `Point9292`: it has six paragraphs of
+the same patrol/Fairy-relay gameplay advice; CN bytes are an exact SHA-256
+duplicate of `11-4-4e-point9292.txt`, while EN is slightly reworded (“this
+perfect opportunity” vs “this opportunity to the fullest”). The interpreter
+omits it, its `Emergency 11-4` includes only `11-4-4e-Point9292.txt`, and no
+Stage 10-4 exists in the raw campaign. It is not a separate story node and
+is no longer reread inside Great Escape. The file remains on disk in both
+mirrors via the generator’s `RETAINED_UNREFERENCED_FILES` allowlist, like the
+Glory Day alternate copy; regeneration reports `filesDeleted: 0`.
+
+`PLAYLIST_TREES["main::EP. 11 The Hunt"]` explicitly pins the unified nested
+reading tree rooted at `11-1-1.txt`. Normal is the six-stage chain
+`11-1-1.txt -> 11-2-1.txt -> 11-3-1.txt -> 11-4-1.txt -> 11-5-1.txt ->
+11-6-1.txt` (5 internal edges); Emergency is `11-1-1e.txt -> 11-2-1e.txt ->
+11-3-1e.txt -> 11-4-1e.txt` (3 internal edges). The sole rollover connector is
+`11-6-1.txt -> 11-1-1e.txt` after Underworld. **10 nodes / 9 edges**, no
+branch choices. The connector sequences completed tracks for reading rather
+than claiming narrative continuity. Catalog and baked chart keep Normal then
+Emergency title order; `storyPartEntries` returns all four corrected
+three-part orders and Great Escape excludes the alternate. A canonical parent
+owns 24 scripts; 25 files remain on disk per mirror. Map nodes, edges, and
+generated totals are unchanged.
+
+### EP. 12 Gasp: explicit Normal -> Emergency tree with CN/raw-only tip parts documented
+
+Raw `formatted__mission.hjson` campaign `12` has exactly ten rows and no
+Midnight or gameplay-only modes. `id` 115–120 are the six Normal missions
+(`sub` 1–6, no flag): `Rein Buckle`, `Chasing Phantoms`, `The Philosophy of
+Killing`, `Smoke Signal`, `Ephemeral Memories`, and `Goodbye, Daybreak`.
+`id` 121–124 are `Morning Conference I–IV` with their own `sub` 1–4 and
+`if_emergency: 1`. Interpreter `main.12` `Chapter 12` has exactly those ten
+modes and titles, with no Midnight track. The catalog already exposes those
+ten official names with one node each.
+
+The mirrored script inventories differ. EN `public/stories` has 20 `12-*`
+scripts: each of the ten nodes owns its two core parts `12-N-1`/`12-N-2` or
+their `e` Emergency counterparts. CN `public/stories-cn` and the raw asset
+directory each have 25: the same 20 plus five in-node gameplay tips. The live
+[Elmo EP 12](https://elmolibrary.com/b/g1-ep-12) book has 25 headings carrying
+all of them under the same ten titles, not as additional chapters:
+
+- Normal `Rein Buckle` (12-1) also lists `Stage 1-4 -Point90005` and
+  `Stage 1-4 -Point90009`; both are one-paragraph Chinese prompts about
+  one-time control-panel commands. Interpreter `Normal 12-1` includes both
+  points, ordered `12-1-1`, Point90009, Point90005, `12-1-2`.
+- Normal `Chasing Phantoms` (12-2) also lists `Stage 2-4 -Point90087`, two
+  Chinese paragraphs about a storage-type facility/control console with one
+  Tip line. Interpreter `Normal 12-2` orders it `12-2-1`, Point90087,
+  `12-2-2`.
+- Emergency `Morning Conference I` (12-1e) also lists `Stage 1-1
+  E-Point90271` and `Stage 1-1 E-Point90278`, respectively one and three
+  Chinese paragraphs with a material/EMP Tip. Elmo groups both under the
+  existing Morning Conference I title; the interpreter snapshot lists only
+  that episode’s two core files.
+
+These five are interactive gameplay-instruction parts, not missing story
+nodes. EN lacks every one of the five files and its catalog has always owned
+only the 20 core scripts; adding the tips to EN-backed nodes would require
+fabricated English text or references to nonexistent EN files. They
+therefore remain outside the catalog bundles, while all five CN files and
+raw copies remain untouched on disk. No title is added or renamed.
+
+`PLAYLIST_TREES["main::EP. 12 Gasp"]` explicitly pins the established
+unified nested reading tree rooted at `12-1-1.txt`. Normal is the six-stage
+chain `12-1-1.txt -> 12-2-1.txt -> 12-3-1.txt -> 12-4-1.txt -> 12-5-1.txt
+-> 12-6-1.txt` (5 internal edges); Emergency is the four-stage chain
+`12-1-1e.txt -> 12-2-1e.txt -> 12-3-1e.txt -> 12-4-1e.txt` (3 internal
+edges). The sole rollover connector is `12-6-1.txt -> 12-1-1e.txt` after
+Goodbye, Daybreak. **10 nodes / 9 edges**, no branch choices. The connector
+sequences completed tracks for reading rather than claiming narrative
+continuity. Catalog, live graph, and baked chart keep the same title order.
+EN has 20 root scripts and references all 20 exactly once; CN has 25 with the
+five documented extras unreferenced by the EN catalog. Node, file, and map
+totals are unchanged, and the generator reports zero deletions.
+
+### EP. 13 The Oblivione: explicit Normal -> Emergency tree with six CN/raw-only ext tips documented
+
+Raw `formatted__mission.hjson` campaign `13` has exactly ten rows and no
+Midnight or gameplay-only modes. `id` 125–130 are the six Normal missions
+(`sub` 1–6, no flag): `Stay in Position`, `Confidential Document`, `Familiar
+Figure`, `Old Friend`, `Closing In`, and `Coda`. `id` 131–134 are
+`Immemorial I–IV` with their own `sub` 1–4 and `if_emergency: 1`. Interpreter
+`main.13` `Chapter 13` has those ten episodes, each an ordered core
+First/End or Emergency E pair:
+
+- Normal: `13-1-1first/13-1-2end` through `13-6-1first/13-6-2end`.
+- Emergency: `13-1-1e/13-1-2e` through `13-4-1e/13-4-2e`.
+
+There is no Midnight track in EP13. The catalog already exposes those ten
+titles with one node each and owns the 20 core scripts available in EN.
+
+EN `public/stories` has exactly those 20 `13-*` scripts. CN
+`public/stories-cn` and raw each have 26: the same 20 plus six Chinese-only
+gameplay-tip scripts. The interpreter references none of the six ext files.
+The live [Elmo EP 13](https://elmolibrary.com/b/g1-ep-13) book has 26 headings
+and groups all six tips under existing titles, never as new chapters:
+
+- `Stay in Position` owns `13-ext13-1-point91126` (two paragraphs: enemy
+  shield generator, heavy weapons/destroying it or coastal gun strikes with
+  cooldown).
+- `Confidential Document` owns `13-ext13-3e-point91432` (one EMP-tip
+  paragraph). Note the filename `3e`, not `2e`.
+- `Old Friend` owns `13-ext13-3-point91264` (two paragraphs: console hidden
+  in the right-side area, occupation/path restrictions).
+- `Closing In` owns `13-ext13-5-point91320` (two paragraphs: echelons carry
+  explosives, destroy roads to guide Yegor to the target; he may flee).
+- `Coda` owns `13-ext13-6-point91347` (two paragraphs: sea valves breached,
+  flood surge, defense gates as partial protection).
+- `Immemorial I` owns `13-ext13-1e-point91358` (two tips: explore four points
+  for M16A1’s base mind; avoid combat against attacking defense barriers).
+
+`Familiar Figure` and `Immemorial II–IV` have no ext tip. Filename numbers do
+not track catalog order; Elmo’s title grouping is authoritative. These six
+are gameplay instructions attached to existing stages, not missing story
+nodes. EN lacks all six files, so reading them through the EN-backed catalog
+would require fabricated English or broken references. They remain outside
+the bundles, untouched in CN/raw, and no title is added or renamed.
+
+`PLAYLIST_TREES["main::EP. 13 The Oblivione"]` explicitly pins the
+established unified nested reading tree rooted at `13-1-1first.txt`. Normal
+is the six-stage chain `13-1-1first.txt -> 13-2-1first.txt ->
+13-3-1first.txt -> 13-4-1first.txt -> 13-5-1first.txt -> 13-6-1first.txt`
+(5 internal edges); Emergency is `13-1-1e.txt -> 13-2-1e.txt ->
+13-3-1e.txt -> 13-4-1e.txt` (3 internal edges). The sole rollover connector
+is `13-6-1first.txt -> 13-1-1e.txt` after Coda. **10 nodes / 9 edges**, no
+branch choices. The connector sequences completed tracks for reading rather
+than claiming narrative continuity. Catalog, live graph, and baked chart
+keep that title order. EN has 20 root scripts, all referenced exactly once;
+CN/raw have 26 with the six documented ext tips unreferenced. Node, file,
+and map totals are unchanged, and regeneration deletes zero files.
+
+### EP. 1–10 Night Stage chapters: explicit linear Midnight trees and EP8 corrected bundle
+
+The ten Midnight chapters are already separate catalog chapters, split out
+from their EP1–10 parents. Raw `formatted__mission.hjson` stores their rows
+under the parent campaign number with `if_emergency: 3` (`id` 90001–90040,
+four per episode), and interpreter `main.1..10` each expose four `Midnight`
+episodes. Every chapter is one explicit linear four-node chain using the four
+primary `N-N-1n` keys, with the paired `N-N-2n` script owned inside its node:
+
+- EP1 Night: `Petite Courier I` (playlist single-r form retained), `Petite
+  Courrier II`, `III`, `IV`, using `1-1-1n .. 1-4-1n`. Raw ids90001–90004
+  and Elmo spell all four titles “Petite Courrier” with double r. Only the
+  saved playlist uses single-r “Courier” on the first title; the existing
+  verified `PLAYLIST_NODE_RENAMES` entry and tests deliberately preserve that
+  playlist spelling. No silent rename was made; the discrepancy is recorded
+  here for a future explicit naming decision.
+- EP2 Night: `Professional Help I–IV`, primary keys `2-1-1n .. 2-4-1n`.
+- EP3 Night: `Anonymous Rescue I–IV`, primary keys `3-1-1n .. 3-4-1n`.
+- EP4 Night: `One-Week Teammates I–IV`, primary keys `4-1-1n .. 4-4-1n`.
+- EP5 Night: `Peculiar Vendor I–IV`, primary keys `5-1-1n .. 5-4-1n`.
+- EP6 Night: `People in the Flask I–IV`, primary keys `6-1-1n .. 6-4-1n`.
+- EP7 Night: `One-Sided Memory I–IV`, primary keys `7-1-1n .. 7-4-1n`.
+- EP8 Night: `Eagle and Jackdaw I–IV`, primary keys `8-1-1n .. 8-4-1n`.
+- EP9 Night: `The Way Back is Paved with Light I–IV`, primary keys
+  `9-1-1n .. 9-4-1n`.
+- EP10 Night: `The Battlefield without Her I–IV`, primary keys
+  `10-1-1n .. 10-4-1n`.
+
+**EP8 Night Stage II corrected.** Upstream bundled `Eagle and Jackdaw II` as
+`8-2-1n`, `8-2-2n`, `8-2-4n-point7123`. Interpreter `Midnight 8-2` orders
+`8-2-1n -> 8-2-4n-Point7123 -> 8-2-2n`, and the prose confirms it: stage
+8-2-1n ends with the mortar coordinates threatening airspace and the briefing
+that the mission hinges on the Commander; Point7123 identifies the Jupiter
+mortar, orders neutralizing surrounding facilities first, and notes
+occupying nodes around the mortars weakens them; 8-2-2n opens “Combat
+concluded. All mortars have been disabled. … cargo has landed safely.” The
+explicit `PLAYLIST_STORY_OVERRIDES["main::EP. 8 Night Stage"]` keeps the four
+existing titles and corrects only this one bundle to
+`8-2-1n.txt -> 8-2-4n-point7123.txt -> 8-2-2n.txt`. The three-part bundle
+stays one node; Point7123 is not a route step. EP8 parent is unaffected.
+
+**Other existing point bundles.** EP10 Night II already owns
+`10-2-1n -> 10-2-4n-point80527 -> 10-2-2n`, and EP10 Night IV owns
+`10-4-1n -> 10-4-4n-point80626 -> 10-4-2n`, matching the interpreter’s
+start/point/end ordering; they remain unchanged. EP9 Night II has only its
+two EN-present scripts in the catalog; the CN/raw-only
+`9-2-4n-point12571.txt` stays untouched outside EN as documented above.
+EP1–7 Night titles and bundles already match the paired flows and remain
+unchanged.
+
+`PLAYLIST_TREES` explicitly pins each night chapter as one nested linear
+chain rooted at its first Midnight primary, with three primary-stage edges
+and no branches. The raw/EN/CN paired inventories are unchanged (EP1–7 eight
+scripts each; EP8 nine with its point inside II; EP9 EN eight / CN nine; EP10
+ten with points inside II and IV). Node counts, map totals, and file counts
+are unchanged by tree pinning; only the EP8 Night II bundle order changes.

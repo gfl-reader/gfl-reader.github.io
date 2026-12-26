@@ -36,6 +36,8 @@ export interface NativeSpriteLayout {
   offset?: [number, number];
   /** Serialized prefab root anchoredPosition. */
   rootPosition?: [number, number];
+  /** Serialized prefab root pivot; small top-pivot sprites sit above the box. */
+  pivot?: [number, number];
 }
 
 export interface SpriteGeometryInput {
@@ -86,7 +88,14 @@ export function computeSpriteGeometry(input: SpriteGeometryInput): SpriteGeometr
       left = -width / 2;
       const anchorY = containerHeight / 2
         - (NATIVE_MIDDLE_Y + rawY) * unit;
-      top = anchorY - height / 2;
+      // Small top-pivot actor prefabs (e.g. DJMAXSUEE rabbit-eared fairy,
+      // pivot 0.5/1, scale 0.6) are authored to float above the default
+      // textbox rather than centre their canvas over it. Lift them by the
+      // pivot offset from the centre while leaving ordinary full-size
+      // portraits and centre-pivoted small sprites unchanged.
+      const pivotY = Math.min(1, Math.max(0, input.nativeLayout.pivot?.[1] ?? 0.5));
+      const pivotLift = input.scale <= 0.6 + 1e-6 ? height * (pivotY - 0.5) : 0;
+      top = anchorY - height / 2 - pivotLift;
     }
     return {
       boxWidth: width,

@@ -1,5 +1,6 @@
 import type { StoryVideoDefinition, StoryVideoKind } from './pvCues';
 import type { CreditsSequence } from './storyCredits';
+import type { InGameEdMarker } from './inGameEdMarkers';
 
 export interface StoryVideoRequest {
   video: string;
@@ -34,7 +35,46 @@ export interface StoryCreditsMedia {
   durationSeconds?: number;
 }
 
-export type StoryMedia = StoryVideoRequest | EmbeddedStoryMedia | StoryCreditsMedia;
+/** Local, non-playable stand-in at a missing native in-game ending film. */
+export interface EndingMarkerMedia {
+  key: string;
+  kind: 'ending-marker';
+  asset: string;
+  title: string;
+  chapter: string;
+  reason: string;
+}
+
+/**
+ * Native 2023Spring_Credit ending presentation. Its background movie is
+ * already mirrored locally; this media owns the synchronized web overlay
+ * (opening cards, cast/ED credits, bottom lyrics and closing cards).
+ */
+export interface SlowShockMedia {
+  key: 'slow-shock:2023Spring_Credit';
+  kind: 'slow-shock';
+  /** Wall-clock performance.now() when compiled line 284 started BGM_23S_ED. */
+  songStartedAt: number;
+  /** Wall-clock performance.now() when the Credits2 cue opened the prefab. */
+  creditsStartedAt: number;
+}
+
+/**
+ * Native older Credits2 prefab (Unity UI Timeline composition, not a movie).
+ * The ED song starts on an earlier raw BGM line and is never restarted here.
+ */
+export interface NativeOldEdMedia {
+  key: string;
+  kind: 'native-old-ed';
+  endingId: '2021summer' | '2022winter' | '2022summer';
+  songStartedAt: number;
+  creditsStartedAt: number;
+}
+
+export type StoryMedia = (
+  StoryVideoRequest | EmbeddedStoryMedia | StoryCreditsMedia | EndingMarkerMedia | SlowShockMedia
+  | NativeOldEdMedia
+);
 
 /** Why the shared overlay closed; event media navigates on ended/skip only. */
 export type StoryVideoFinishReason = 'ended' | 'error' | 'skip' | 'dismissed';
@@ -49,6 +89,18 @@ export function isEmbeddedStoryMedia(media: StoryMedia): media is EmbeddedStoryM
 
 export function isStoryCreditsMedia(media: StoryMedia): media is StoryCreditsMedia {
   return 'credits' in media;
+}
+
+export function isEndingMarkerMedia(media: StoryMedia): media is EndingMarkerMedia {
+  return 'asset' in media;
+}
+
+export function isSlowShockMedia(media: StoryMedia): media is SlowShockMedia {
+  return media.kind === 'slow-shock';
+}
+
+export function isNativeOldEdMedia(media: StoryMedia): media is NativeOldEdMedia {
+  return media.kind === 'native-old-ed';
 }
 
 /** Movie names are file stems under `public/pv`; no dots, slashes or spaces. */
@@ -121,6 +173,15 @@ export class StoryVideoRuntime {
   /** Active in-chapter `<名单>` credits roll. */
   credits: StoryCreditsMedia | null = null;
 
+  /** Local marker occupying a missing native in-game ending film. */
+  endingMarker: EndingMarkerMedia | null = null;
+
+  /** Native Slow Shock credits presentation, prepared from song-start line 284. */
+  slowShock: SlowShockMedia | null = null;
+
+  /** Native older Credits2 UI/Timeline ending at its blocking story cue. */
+  nativeOldEd: NativeOldEdMedia | null = null;
+
   /** True once the roll has stopped with the thank-you section centered. */
   creditsAtEnd = false;
 
@@ -137,16 +198,23 @@ export class StoryVideoRuntime {
 
   /** Native `wait=1` movies and credits hold following lines; ink inserts do not. */
   get blocksNextLine(): boolean {
-    return this.credits !== null || this.active?.wait === true;
+    return this.credits !== null
+      || this.slowShock !== null
+      || this.nativeOldEd !== null
+      || this.endingMarker !== null
+      || this.active?.wait === true;
   }
 
   /** The single media item owning the overlay, if any. */
   get media(): StoryMedia | null {
-    return this.embedded ?? this.active ?? this.credits;
+    return this.embedded ?? this.active ?? this.slowShock ?? this.nativeOldEd
+      ?? this.credits ?? this.endingMarker;
   }
 
   get isIdle(): boolean {
-    return this.active === null && this.embedded === null && this.credits === null;
+    return this.active === null && this.embedded === null
+      && this.credits === null && this.endingMarker === null && this.slowShock === null
+      && this.nativeOldEd === null;
   }
 
   startFromDirective(entry: string): StoryVideoRequest | null {
@@ -157,6 +225,9 @@ export class StoryVideoRuntime {
     // One overlay owner at a time: a native cue replaces hosted media.
     this.embedded = null;
     this.credits = null;
+    this.endingMarker = null;
+    this.slowShock = null;
+    this.nativeOldEd = null;
     this.creditsAtEnd = false;
     this.active = request;
     return request;
@@ -180,6 +251,9 @@ export class StoryVideoRuntime {
     };
     this.embedded = request;
     this.creditsAtEnd = false;
+    this.endingMarker = null;
+    this.slowShock = null;
+    this.nativeOldEd = null;
     return request;
   }
 
@@ -201,6 +275,74 @@ export class StoryVideoRuntime {
     };
     this.credits = request;
     this.creditsAtEnd = false;
+    this.endingMarker = null;
+    this.slowShock = null;
+    this.nativeOldEd = null;
+    return request;
+  }
+
+  /**
+   * Put the native Slow Shock ending sequence on the shared overlay. The
+   * song-start timestamp comes from the earlier BGM_23S_ED line; the second
+   * timestamp is this Credits2 line, where the blocking card/film stage opens.
+   */
+  startSlowShock(songStartedAt: number, creditsStartedAt: number): SlowShockMedia {
+    if (this.active !== null || this.embedded !== null || this.credits !== null
+      || this.endingMarker !== null || this.slowShock !== null || this.nativeOldEd !== null
+      || this.waiting) {
+      this.finish();
+    }
+    const request: SlowShockMedia = {
+      key: 'slow-shock:2023Spring_Credit',
+      kind: 'slow-shock',
+      songStartedAt,
+      creditsStartedAt,
+    };
+    this.slowShock = request;
+    this.creditsAtEnd = false;
+    return request;
+  }
+
+  /**
+   * Open an older native Credits2 UI/Timeline ending at its story cue. The ED
+   * song is already playing from an earlier BGM line; only timestamps are
+   * passed so the overlay can synchronise lyric graphics without restarting it.
+   */
+  startNativeOldEd(
+    endingId: NativeOldEdMedia['endingId'],
+    songStartedAt: number,
+    creditsStartedAt: number,
+  ): NativeOldEdMedia {
+    if (!this.isIdle || this.waiting) {
+      this.finish();
+    }
+    const request: NativeOldEdMedia = {
+      key: `native-old-ed:${endingId}`,
+      kind: 'native-old-ed',
+      endingId,
+      songStartedAt,
+      creditsStartedAt,
+    };
+    this.nativeOldEd = request;
+    this.creditsAtEnd = false;
+    return request;
+  }
+
+  /**
+   * Hold the native ending-film position with a local marker when the USM is
+   * absent. It is blocking like the real movie and clears through finish().
+   */
+  startEndingMarker(marker: InGameEdMarker): EndingMarkerMedia {
+    this.finish();
+    const request: EndingMarkerMedia = {
+      key: `ed-marker:${marker.asset}`,
+      kind: 'ending-marker',
+      asset: marker.asset,
+      title: marker.title,
+      chapter: marker.chapter,
+      reason: 'In-game ED video not available locally yet',
+    };
+    this.endingMarker = request;
     return request;
   }
 
@@ -233,6 +375,9 @@ export class StoryVideoRuntime {
     this.active = null;
     this.embedded = null;
     this.credits = null;
+    this.endingMarker = null;
+    this.slowShock = null;
+    this.nativeOldEd = null;
     this.creditsAtEnd = false;
     this.audioRequestedFor = null;
     const resolve = this.waitResolver;
@@ -251,6 +396,9 @@ export interface StoryVideoRuntimeHandle {
   active: StoryVideoRequest | null;
   embedded: EmbeddedStoryMedia | null;
   credits: StoryCreditsMedia | null;
+  endingMarker: EndingMarkerMedia | null;
+  slowShock: SlowShockMedia | null;
+  nativeOldEd: NativeOldEdMedia | null;
   creditsAtEnd: boolean;
   readonly media: StoryMedia | null;
   readonly isIdle: boolean;

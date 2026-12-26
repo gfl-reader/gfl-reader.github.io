@@ -1,17 +1,13 @@
 <script setup lang="ts">
-import initJieba, { cut as cutJieba } from 'jieba-wasm';
 import {
   NButton, NFlex, NIcon,
-  NInput, NMenu, NModal, NPopover, NSpin,
+  NInput, NMenu, NModal, NSpin,
   type MenuOption, type TreeSelectOption,
 } from 'naive-ui';
 import { SearchFilled } from '@vicons/material';
 import {
   computed, h, ref, onMounted, nextTick, watch,
 } from 'vue';
-
-// eslint-disable-next-line import/no-unresolved
-import jiebaUrl from '@/../node_modules/jieba-wasm/pkg/web/jieba_rs_wasm_bg.wasm?url';
 
 import { type StorySection } from './chapterLabels';
 import { navigation } from '../../story/navigation';
@@ -24,6 +20,11 @@ import { unfinishedReadingTarget } from '../../story/readingCheckpoint';
 import {
   homeLibraryChapters, homeMenu,
 } from '../../story/homeCatalog';
+import { settings } from '../../story/settings';
+import {
+  fullTextEntryUrl, fullTextModuleUrl, fullTextIndexLanguage,
+  prepareFullTextQuery, SEARCH_LOAD_TIMEOUT_MS, SEARCH_PAGE_SIZE,
+} from '../../story/fullTextSearch';
 
 type StoryMenuOption = MenuOption & TreeSelectOption & {
   /** Story file keys whose progress is shown next to this entry. */
@@ -245,76 +246,215 @@ interface PageFindResult {
   raw_url: string;
   content: string;
   excerpt: string;
-  locations: number[];
+  meta?: { title?: string };
+  locations?: number[];
 }
-interface PageFind {
+interface PageFindHit {
+  id: string;
+  score: number;
+  words: number[];
+  data: () => Promise<PageFindResult>;
+}
+interface PageFindSearchResponse {
+  results: PageFindHit[];
+  unfilteredResultCount?: number;
+}
+interface PageFindModule {
   init: () => Promise<void>;
-  options: (options: {
-    ranking: {
-      pageLength?: number;
-      termFrequency?: number;
-      termSimilarity?: number;
-      termSaturation?: number;
-    },
-  }) => Promise<void>;
-  search: (text: string) => Promise<{
-    results: {
-      id: string,
-      data: () => Promise<PageFindResult>,
-      score: number,
-      words: number[],
-    }[],
-  }>;
+  destroy?: () => Promise<void>;
+  search: (text: string) => Promise<PageFindSearchResponse>;
 }
-const pagefind = ref<PageFind>();
+const pagefind = ref<PageFindModule>();
 const searchResults = ref<PageFindResult[]>([]);
-const reverseTitleIndex = ref<Record<string, string>>({});
-async function search() {
-  showSearch.value = true;
-  if (!pagefind.value) {
-    const base = window.location.href;
-    await initJieba(jiebaUrl);
-    const pf: PageFind = await import(/* @vite-ignore */ new URL('/search/pagefind.js', base).href);
-    await pf.options({
-      ranking: {
-        pageLength: 0,
-        termFrequency: 0,
-      },
-    });
-    await pf.init();
-    pagefind.value = pf;
-    reverseTitleIndex.value = Object.fromEntries(
-      navigation.entries.map((entry) => [
-        entry.key,
-        [entry.chapter.name, entry.story.name, entry.partLabel]
-          .filter(Boolean).join(' - '),
-      ]),
-    );
+const reverseTitleIndex = computed<Record<string, string>>(() => Object.fromEntries(
+  navigation.entries.map((entry) => [
+    entry.key,
+    [entry.chapter.name, entry.story.name, entry.partLabel]
+      .filter(Boolean).join(' - '),
+  ]),
+));
+const loadedSearchLanguage = ref<'en' | 'zh'>();
+let pagefindLoad: Promise<PageFindModule> | null = null;
+let pagefindGeneration = 0;
+const searchLoading = ref(false);
+const searchLoadingMore = ref(false);
+const searchError = ref('');
+const searchedQuery = ref('');
+const searchTotal = ref(0);
+let resultHandles: PageFindHit[] = [];
+let searchSequence = 0;
+
+function resetPagefindLoader() {
+  pagefindGeneration += 1;
+  const current = pagefind.value;
+  pagefind.value = undefined;
+  loadedSearchLanguage.value = undefined;
+  pagefindLoad = null;
+  if (current?.destroy) {
+    current.destroy().catch(() => undefined);
   }
-  const index = await pagefind.value!.search(cutJieba(filter.value, false).join(' '));
-  const results = await Promise.all(index.results.map((result) => result.data()));
-  searchResults.value = results.sort((a, b) => {
-    const aRank = a.content.includes(filter.value) ? 1 : 0;
-    const bRank = b.content.includes(filter.value) ? 1 : 0;
-    return bRank - aRank;
-  });
+}
+
+watch(() => settings.language, () => {
+  searchSequence += 1;
+  searchLoading.value = false;
+  searchLoadingMore.value = false;
+  searchError.value = '';
+  searchedQuery.value = '';
+  searchTotal.value = 0;
+  searchResults.value = [];
+  resultHandles = [];
+  resetPagefindLoader();
+});
+
+async function ensurePagefind(): Promise<PageFindModule> {
+  const language = fullTextIndexLanguage(settings.language);
+  if (pagefind.value && loadedSearchLanguage.value === language) {
+    return pagefind.value;
+  }
+  if (pagefind.value && loadedSearchLanguage.value !== language) {
+    resetPagefindLoader();
+  }
+  if (!pagefindLoad) {
+    const generation = pagefindGeneration;
+    const loading = (async () => {
+      // Resolve against the page (not origin root) so deployments under a
+      // sub-path load their own search index.
+      const base = document.baseURI || window.location.href;
+      let module: PageFindModule | undefined;
+      try {
+        const entryResponse = await fetch(fullTextEntryUrl(base, language), {
+          cache: 'no-store',
+        });
+        if (!entryResponse.ok) {
+          throw new Error(`Search index entry HTTP ${entryResponse.status}`);
+        }
+        try {
+          await entryResponse.json();
+        } catch {
+          throw new Error('Search index entry is not valid JSON');
+        }
+        const moduleUrl = fullTextModuleUrl(base, language);
+        module = await import(/* @vite-ignore */ moduleUrl) as PageFindModule;
+        await module.init();
+        // The generated Pagefind module starts initialising in its
+        // constructor; an empty search awaits that initialization and fails
+        // through the timeout if the wasm/chunks cannot be loaded.
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        try {
+          await Promise.race([
+            module.search(''),
+            new Promise<never>((_, reject) => {
+              timer = setTimeout(() => {
+                reject(new Error('Search index loading timed out'));
+              }, SEARCH_LOAD_TIMEOUT_MS);
+            }),
+          ]);
+        } finally {
+          if (timer !== undefined) clearTimeout(timer);
+        }
+        if (generation === pagefindGeneration) {
+          pagefind.value = module;
+          loadedSearchLanguage.value = language;
+        } else {
+          await module.destroy?.().catch(() => undefined);
+        }
+        return module;
+      } catch (error) {
+        await module?.destroy?.().catch(() => undefined);
+        throw error;
+      }
+    })();
+    pagefindLoad = loading;
+    loading.finally(() => {
+      if (pagefindLoad === loading) {
+        pagefindLoad = null;
+      }
+    }).catch(() => undefined);
+  }
+  const module = await pagefindLoad;
+  if (pagefind.value === module && loadedSearchLanguage.value === language) {
+    return module;
+  }
+  return ensurePagefind();
+}
+
+async function loadNextSearchPage(sequence: number) {
+  const start = searchResults.value.length;
+  if (start >= resultHandles.length) {
+    return;
+  }
+  const page = resultHandles.slice(start, start + SEARCH_PAGE_SIZE);
+  const results = await Promise.all(page.map((handle) => handle.data()));
+  if (sequence !== searchSequence) {
+    return;
+  }
+  searchResults.value = [...searchResults.value, ...results];
+}
+
+async function loadMoreResults() {
+  const sequence = searchSequence;
+  searchLoadingMore.value = true;
+  try {
+    await loadNextSearchPage(sequence);
+  } catch {
+    if (sequence === searchSequence) {
+      searchError.value = 'Could not load more search results.';
+    }
+  } finally {
+    if (sequence === searchSequence) {
+      searchLoadingMore.value = false;
+    }
+  }
+}
+
+async function search() {
+  const query = prepareFullTextQuery(filter.value);
+  searchSequence += 1;
+  const sequence = searchSequence;
+  showSearch.value = true;
+  searchError.value = '';
+  searchedQuery.value = query;
+  searchResults.value = [];
+  resultHandles = [];
+  searchTotal.value = 0;
+  searchLoadingMore.value = false;
+  if (!query) {
+    searchLoading.value = false;
+    return;
+  }
+  searchLoading.value = true;
+  try {
+    const module = await ensurePagefind();
+    if (sequence !== searchSequence) return;
+    const response = await module.search(query);
+    if (sequence !== searchSequence) return;
+    resultHandles = response.results;
+    // Quoted/exact queries can report a larger unfiltered count than the
+    // handles actually returned; paginate by the handles we can display.
+    searchTotal.value = response.results.length;
+    await loadNextSearchPage(sequence);
+  } catch {
+    if (sequence === searchSequence) {
+      searchError.value = 'Full-text search index is unavailable. Run `pnpm build-index` and reload.';
+    }
+  } finally {
+    if (sequence === searchSequence) {
+      searchLoading.value = false;
+    }
+  }
 }
 </script>
 
 <template>
   <n-flex>
     <n-input v-model:value="filter" placeholder="Search" clearable autosize
-      :disabled="preventAutofocus" style="flex: 1">
+      :disabled="preventAutofocus" style="flex: 1" @keyup.enter="search()">
       <template #prefix>
         <n-icon :component="SearchFilled" />
       </template>
     </n-input>
-    <n-popover trigger="hover">
-      <template #trigger>
-        <n-button @click="search()">Full-text Search</n-button>
-      </template>
-      <span>May take some time</span>
-    </n-popover>
+    <n-button :loading="searchLoading" @click="search()">Full-text Search</n-button>
   </n-flex>
   <n-menu ref="menu" :options="data" :value="selectedKey" @update-value="selectItem"
     :accordion="filter === '' || expandedKeys === undefined"
@@ -322,15 +462,36 @@ async function search() {
     @update:expanded-keys="updateExpandedKeys"
     :indent="12" :render-label="(v) => renderLabel(v as StoryMenuOption)">
   </n-menu>
-  <n-modal v-model:show="showSearch" preset="card" size="huge"
+  <n-modal v-model:show="showSearch" preset="card" size="huge" title="Full-text Search"
     style="max-width: 90vw; max-height: 90vh; overflow-y: auto;">
-    <n-spin v-if="!pagefind" />
-    <ul class="search-results">
-      <li v-for="result in searchResults" :key="result.raw_url" @click="selectItem(result.raw_url)">
-        <span class="title">{{ reverseTitleIndex[result.raw_url] ?? result.raw_url }}</span>
-        <p class="excerpt" v-html="result.excerpt" />
-      </li>
-    </ul>
+    <n-spin v-if="searchLoading" />
+    <p v-else-if="searchError" class="search-error">{{ searchError }}</p>
+    <p v-else-if="!searchedQuery" class="search-hint">
+      Type a word or phrase in the search box, then press Enter or click Full-text Search.
+    </p>
+    <template v-else>
+      <p v-if="searchTotal > 0" class="search-summary">
+        Showing {{ searchResults.length }} of {{ searchTotal }}
+        result{{ searchTotal === 1 ? '' : 's' }}
+      </p>
+      <p v-if="searchResults.length === 0" class="search-empty">
+        No results for "{{ searchedQuery }}".
+      </p>
+      <ul v-else class="search-results">
+        <li v-for="result in searchResults" :key="result.raw_url"
+          @click="selectItem(result.raw_url)">
+          <span class="title">
+            {{ result.meta?.title ?? reverseTitleIndex[result.raw_url] ?? result.raw_url }}
+          </span>
+          <p class="excerpt" v-html="result.excerpt" />
+        </li>
+      </ul>
+      <div v-if="searchResults.length < searchTotal" class="search-more">
+        <n-button :loading="searchLoadingMore" @click="loadMoreResults()">
+          Show more results
+        </n-button>
+      </div>
+    </template>
   </n-modal>
 </template>
 <style scoped>
@@ -391,5 +552,23 @@ async function search() {
 
 .search-results li p.excerpt mark {
   text-decoration: underline;
+}
+
+.search-summary,
+.search-empty,
+.search-hint {
+  color: #bbb;
+  margin: 0 0 0.75em;
+}
+
+.search-error {
+  color: #ff8a80;
+  margin: 0;
+}
+
+.search-more {
+  display: flex;
+  justify-content: center;
+  padding: 0.75em 0 0.25em;
 }
 </style>

@@ -239,7 +239,7 @@ export function applyAppearance() {
     '--reader-font',
     settings.readingFont
       ? `"${settings.readingFont}", 'Noto Sans SC', sans-serif`
-      : "'Noto Sans SC', sans-serif",
+      : "'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif",
   );
 }
 

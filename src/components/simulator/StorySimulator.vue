@@ -14,6 +14,7 @@ import GamepadControls from './GamepadControls.vue';
 import { parseReaderRoute, storyHash } from '../../story/links';
 import ReadingOrderView from './ReadingOrderView.vue';
 import type StoryTellerComponent from '../viewer/StoryTeller.vue';
+import type { ChapterEndCardProps } from '../viewer/chapterEnd';
 import {
   STORY_PATH_PREFIX, type Chapter,
 } from '../../types/assets';
@@ -24,6 +25,8 @@ import {
   eventEndLinks, eventMediaByKey, eventMediaForChapter, eventStartLinks,
   finaleMediaLinks, type EventMediaLink,
 } from '../../story/eventMedia';
+import eventMediaEndsChapter from '../../story/eventMediaEnding';
+import { relocatedEventEdForChapter } from '../../story/relocatedEventEd';
 import {
   creditsTimelineKey, getStoryCreditsCues, injectStoryCreditsTags,
   parseCreditsTimelineKey,
@@ -87,6 +90,11 @@ import {
   LONGITUDINAL_STRAIN_CHAPTER,
 } from '../../story/longitudinalStrain';
 import {
+  hasPoincareGameplayMap, nextPoincareDetectiveStage, parsePoincareGameplayKey,
+  POINCARE_DEFAULT_GAMEPLAY_MISSION, poincareAfterDetective,
+  poincareGameplayStageNodes,
+} from '../../story/poincareGameplay';
+import {
   isMediaPlayed, isStoryRead, loadProgress, progress, setStoriesRead,
 } from '../../story/progress';
 import { exportBackupData, importBackupData } from '../../story/backup';
@@ -105,6 +113,7 @@ import type { StorySection } from './chapterLabels';
 // startup heap until the user opens a chapter, the story picker, or the map.
 const StoryList = defineAsyncComponent(() => import('./StoryList.vue'));
 const StoryChart = defineAsyncComponent(() => import('./StoryChart.vue'));
+const PoincareGameplayMap = defineAsyncComponent(() => import('./PoincareGameplayMap.vue'));
 const StoryTeller = defineAsyncComponent(() => import('../viewer/StoryTeller.vue'));
 const EventMediaView = defineAsyncComponent(() => import('../viewer/EventMediaView.vue'));
 
@@ -222,6 +231,11 @@ function onEffectToggleChange(id: AnimationEffectId, event: Event) {
 const value = ref('');
 /** Whether a played event PV may continue into its chapter when it ends. */
 const mediaAutoContinue = ref(true);
+/**
+ * Chapter-end choices captured when an ED is opened from its finished
+ * chapter. Only present for chapter-ending EDs reached through the reader.
+ */
+const mediaEndMenuContext = ref<ChapterEndCardProps | undefined>(undefined);
 const pendingReset = ref<string[]>([]);
 /**
  * Drop the last compiled story before leaving the reader UI. A remounted
@@ -279,6 +293,7 @@ async function switchStory() {
       { default: stripCrossBaseSpoilerText },
       { stripExcerptAdvisoryText },
       { injectCnEffectTags },
+      { injectInGameEdMarkerTags },
     ] = await Promise.all([
       import('../../story/compiler'),
       import('../../story/spriteTransforms'),
@@ -292,6 +307,7 @@ async function switchStory() {
       import('../../story/contentFilters'),
       import('../../story/excerpts'),
       import('../../story/cnEffectInjection'),
+      import('../../story/inGameEdMarkers'),
     ]);
     const key = value.value;
     const languages: ('en' | 'zh')[] = settings.language === 'zh' ? ['zh', 'en'] : ['en', 'zh'];
@@ -329,7 +345,7 @@ async function switchStory() {
     const creditsAnnotated = dualRandomnessShouldInjectCredits(key, isStoryRead)
       ? injectStoryCreditsTags(cgDelayAnnotated, key, usedLanguage)
       : cgDelayAnnotated;
-    chunk.value = await compileMarkdown(creditsAnnotated);
+    chunk.value = await compileMarkdown(injectInGameEdMarkerTags(creditsAnnotated, key));
     loading.value = false;
   } catch (e) {
     loading.value = false;
@@ -343,6 +359,8 @@ const menu = ref<MenuInst>();
 const showStageMap = ref(false);
 const stageMapEp = ref('');
 const stageMapFocus = ref('');
+const showGameplayMap = ref(false);
+const gameplayMapMission = ref(POINCARE_DEFAULT_GAMEPLAY_MISSION);
 const showDualPartMenu = ref(false);
 const dualPartMenuId = ref('');
 const dualPartMenuNotice = ref('');
@@ -353,6 +371,7 @@ const isomerPartMenuNotice = ref('');
 let pendingCreditsFromMap: {
   storyKey: string;
   missionId: string;
+  nativeEndingId?: string;
   nextKey?: string;
 } | null = null;
 
@@ -388,13 +407,25 @@ function playCreditsFromStageMap(key: string): void {
   }
   const storyKey = navigation.storyStartKey(target.storyKey);
   const nextKey = creditsNextStoryKey(target.storyKey);
-  const pending = { storyKey, missionId: target.cue.missionId, nextKey };
+  const pending = {
+    storyKey,
+    missionId: target.cue.missionId,
+    nativeEndingId: target.cue.nativeEndingId,
+    nextKey,
+  };
   if (value.value === storyKey && teller.value) {
-    teller.value.playCredits(pending.missionId, pending.nextKey);
+    if (pending.nativeEndingId === '2023spring') {
+      teller.value.playSlowShockCredits(pending.nextKey);
+    } else if (pending.nativeEndingId) {
+      teller.value.playNativeOldEd(pending.nativeEndingId, pending.nextKey);
+    } else {
+      teller.value.playCredits(pending.missionId, pending.nextKey);
+    }
     return;
   }
   pendingCreditsFromMap = pending;
   mediaAutoContinue.value = true;
+  mediaEndMenuContext.value = undefined;
   // Preserve the reader's progress: the selector is only previewing the roll.
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   openStory(storyKey, false, true);
@@ -407,6 +438,12 @@ function selectStageFromMap(key: string) {
     return;
   }
   showStageMap.value = false;
+  const gameplayMissionId = parsePoincareGameplayKey(key);
+  if (gameplayMissionId) {
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    openGameplayMap(gameplayMissionId);
+    return;
+  }
   const hubPart = parseDualRandomnessHubKey(key);
   if (hubPart) {
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
@@ -425,7 +462,7 @@ function selectStageFromMap(key: string) {
   }
   if (eventMediaByKey(key)) {
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    openMediaFromMenu(key);
+    openMediaFromChapter(key);
     return;
   }
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
@@ -555,7 +592,9 @@ function openStory(
  * chapters start at the first node.
  */
 function openStoryKeyDirect(key: string) {
-  mediaAutoContinue.value = true;
+  // Home/menu media links are standalone: never chain them into a chapter.
+  mediaAutoContinue.value = !eventMediaByKey(key);
+  mediaEndMenuContext.value = undefined;
   const resume = isResumableReadingRecord(progress.stories[key]);
   autoResumeNext.value = false;
   openStory(key, false, resume);
@@ -592,6 +631,7 @@ function openStoryFromMenu(key: string) {
 /** Dedicated PV/ED button: never auto-advance a PV into the chapter. */
 function openMediaFromMenu(key: string) {
   mediaAutoContinue.value = eventMediaByKey(key)?.kind !== 'pv';
+  mediaEndMenuContext.value = undefined;
   autoResumeNext.value = false;
   openStory(key, false, false);
   resumePromptAllowed.value = false;
@@ -634,7 +674,13 @@ function onStoryLoaded() {
   const pending = pendingCreditsFromMap;
   pendingCreditsFromMap = null;
   if (pending && value.value === pending.storyKey) {
-    teller.value?.playCredits(pending.missionId, pending.nextKey);
+    if (pending.nativeEndingId === '2023spring') {
+      teller.value?.playSlowShockCredits(pending.nextKey);
+    } else if (pending.nativeEndingId) {
+      teller.value?.playNativeOldEd(pending.nativeEndingId, pending.nextKey);
+    } else {
+      teller.value?.playCredits(pending.missionId, pending.nextKey);
+    }
   }
 }
 
@@ -651,6 +697,24 @@ function openMap() {
   const entry = value.value !== '' ? navigation.getEntry(value.value) : undefined;
   const ep = entry ? navigation.epForChapter(entry.chapter) ?? '' : '';
   openMapForEp(ep);
+}
+
+function openGameplayMap(missionId = POINCARE_DEFAULT_GAMEPLAY_MISSION) {
+  gameplayMapMission.value = missionId;
+  showStageMap.value = false;
+  showGameplayMap.value = true;
+}
+
+function continueDetectiveStage(missionId: string) {
+  const next = poincareAfterDetective(missionId);
+  if (!next) return;
+  if (next.gameplay) {
+    const nextMission = parsePoincareGameplayKey(next.key);
+    if (nextMission) openGameplayMap(nextMission);
+    return;
+  }
+  showGameplayMap.value = false;
+  openStoryKeyDirect(next.key);
 }
 
 function openDualPartMenu(partId: string, notice = '') {
@@ -850,18 +914,18 @@ const currentMediaNavigation = computed<{ previous?: MediaJump; next?: MediaJump
   if (!chapter) {
     return { previous };
   }
-  if (!media.start && chapter.name === 'EP. 15.9 Quantum Fluctuation') {
-    // The Event ED sits inside Perfect World before its post-credits epilogue.
-    // Ending or skipping it must follow the stage chart into Post-credits,
-    // never fall through to the reading-order Bonus finale.
-    const postCredits = navigation.getEntry('-77-a-46-postcredits.txt');
-    if (postCredits) {
+  const relocatedEd = relocatedEventEdForChapter(chapter.name);
+  if (!media.start && relocatedEd) {
+    // A relocated Event ED continues to its configured following story node
+    // in the same chapter (Quantum -> Post-credits; Zero Charge -> Steppenwolf).
+    const following = navigation.getEntry(relocatedEd.afterKey);
+    if (following) {
       return {
         previous,
         next: {
-          key: postCredits.key,
-          title: storyNodeTitle(postCredits.chapter.name, postCredits.story),
-          label: 'Continue to Post-credits',
+          key: following.key,
+          title: storyNodeTitle(following.chapter.name, following.story),
+          label: `Continue to ${storyNodeTitle(following.chapter.name, following.story)}`,
         },
       };
     }
@@ -952,6 +1016,18 @@ const currentMediaNavigation = computed<{ previous?: MediaJump; next?: MediaJump
   }
   return { previous };
 });
+const currentMediaAtChapterEnd = computed(() => (
+  eventMediaEndsChapter(currentMedia.value, currentMediaNavigation.value.next?.key)
+));
+/** Chapter-ending EDs never drop straight into the next chapter. */
+const mediaAutoContinueForView = computed(() => (
+  currentMedia.value?.kind === 'song' && currentMediaAtChapterEnd.value
+    ? false
+    : mediaAutoContinue.value
+));
+const mediaEndMenu = computed<ChapterEndCardProps | undefined>(() => (
+  currentMediaAtChapterEnd.value ? mediaEndMenuContext.value : undefined
+));
 const currentChapterLabel = computed(() => {
   const entry = currentEntry.value;
   return entry ? formatChapterLabel(entry.chapter.name) : '';
@@ -1037,6 +1113,16 @@ const nextSuggestion = computed(() => {
   const route = activeRoute.value;
   if (!current) {
     return undefined;
+  }
+  const detectiveNext = nextPoincareDetectiveStage(current.key);
+  if (detectiveNext) {
+    return {
+      key: detectiveNext.key,
+      title: detectiveNext.label,
+      description: 'Enter the detective stage and investigate its marked points',
+      kind: 'continue' as const,
+      sameChapter: true,
+    };
   }
   if (isIsomerChapterName(current.chapter.name)) {
     if (isIsomerLaneEnd(current.key)) {
@@ -1518,7 +1604,8 @@ const nextUnreadSuggestion = computed(() => {
   return undefined;
 });
 const canOpenMap = computed(() => !!currentEntry.value
-  && navigation.canOpenStorylineConnections(currentEntry.value.chapter));
+  && (navigation.canOpenStorylineConnections(currentEntry.value.chapter)
+    || hasPoincareGameplayMap(currentEntry.value.chapter.name)));
 const branchChoices = computed(() => {
   const current = currentEntry.value;
   if (!current || inlineDeadEnd.value) {
@@ -1628,6 +1715,11 @@ const nextStoryline = computed(() => {
 });
 
 function handleNavigate(key: string) {
+  const detectiveMission = parsePoincareGameplayKey(key);
+  if (detectiveMission) {
+    openGameplayMap(detectiveMission);
+    return;
+  }
   const hubPart = parseDualRandomnessHubKey(key);
   if (hubPart) {
     openDualPartMenu(hubPart.id);
@@ -1657,6 +1749,15 @@ function handleNavigate(key: string) {
   // Route decisions resolve to a branch target; keep that context while the
   // reader advances along the chosen route. Explicit menu/home navigation
   // calls openStory without this flag and starts a fresh context.
+  const targetMedia = eventMediaByKey(key);
+  if (targetMedia?.kind === 'song') {
+    if (currentEntry.value) {
+      // eslint-disable-next-line @typescript-eslint/no-use-before-define
+      mediaEndMenuContext.value = captureChapterEndMenu();
+    }
+  } else {
+    mediaEndMenuContext.value = undefined;
+  }
   mediaAutoContinue.value = true;
   openStory(key, preservesRoute);
 }
@@ -1722,6 +1823,82 @@ const isFinalPart = computed(() => {
     && last.keys[last.keys.length - 1] === value.value;
 });
 
+/** Event ED / ending links offered once the event's story is finished. */
+const chapterEndMedia = computed<EventMediaLink[]>(() => {
+  const entry = currentEntry.value;
+  if (!entry || !atEventEnd.value) {
+    return [];
+  }
+  const relocatedEd = relocatedEventEdForChapter(entry.chapter.name);
+  if (relocatedEd) {
+    if (relocatedEd.endOffer === 'finale') {
+      // Quantum Fluctuation's Event ED was already offered inside Perfect
+      // World. Finishing Re; instead offers the bonus finale in this slot.
+      return finaleMediaLinks().map((link) => ({
+        ...link,
+        title: `Bonus: ${link.title}`,
+      }));
+    }
+    return [];
+  }
+  return eventMediaForChapter(entry.chapter.name).end;
+});
+
+/**
+ * Snapshot the chapter-end card currently shown by the reader so an ED
+ * opened from it returns to the exact same next-chapter choices afterwards.
+ */
+function captureChapterEndMenu(): ChapterEndCardProps | undefined {
+  const entry = currentEntry.value;
+  if (!entry || (!chapterComplete.value && !atStorylineEnd.value)) {
+    return undefined;
+  }
+  return {
+    title: endTitleOverride.value
+      ?? (chapterComplete.value ? 'Chapter complete' : 'End of story'),
+    chapterLabel: currentChapterLabel.value,
+    subtitle: currentSectionLabel.value || storyTitle.value,
+    nextUnreadChapter: nextUnreadSuggestion.value,
+    nextChapter: nextChapterSuggestion.value,
+    nextNightStage: nightStageSuggestion.value,
+    eventEndMedia: [...chapterEndMedia.value],
+    showNextGame: isFinalPart.value,
+    navigationEnabled: true,
+    canOpenMap: canOpenMap.value,
+    mapFocusKey: entry.key,
+  };
+}
+
+/** Open an event PV/ED from a chapter surface (timeline or stage selection). */
+function openMediaFromChapter(key: string) {
+  const media = eventMediaByKey(key);
+  if (media?.kind === 'song') {
+    if (currentEntry.value) {
+      mediaEndMenuContext.value = captureChapterEndMenu();
+    } else if (!currentMedia.value) {
+      mediaEndMenuContext.value = undefined;
+    }
+  } else {
+    mediaEndMenuContext.value = undefined;
+  }
+  mediaAutoContinue.value = media?.kind !== 'pv';
+  autoResumeNext.value = false;
+  openStory(key, false, false);
+  resumePromptAllowed.value = false;
+}
+
+function openMediaMap() {
+  const media = currentMedia.value;
+  const chapter = currentMediaChapter.value;
+  if (!media || !chapter) {
+    return;
+  }
+  const ep = navigation.epForChapter(chapter) ?? '';
+  const keys = navigation.chapterKeys(chapter);
+  const focusKey = mediaEndMenuContext.value?.mapFocusKey ?? keys[keys.length - 1] ?? '';
+  openMapForEp(ep, focusKey);
+}
+
 /**
  * Jumping ahead on a chapter timeline counts the nodes/parts before the
  * chosen target as read. Otherwise the completion logic sees them as missed
@@ -1761,6 +1938,11 @@ function markEarlierTimelineRead(targetKey: string) {
 }
 
 function timelineSelect(key: string) {
+  const gameplayMissionId = parsePoincareGameplayKey(key);
+  if (gameplayMissionId) {
+    openGameplayMap(gameplayMissionId);
+    return;
+  }
   const hubPart = parseDualRandomnessHubKey(key);
   if (hubPart) {
     openDualPartMenu(hubPart.id);
@@ -1798,7 +1980,13 @@ function timelineSelect(key: string) {
         }
       }
     }
-    teller.value?.playCredits(creditsTarget.cue.missionId, nextKey);
+    if (creditsTarget.cue.nativeEndingId === '2023spring') {
+      teller.value?.playSlowShockCredits(nextKey);
+    } else if (creditsTarget.cue.nativeEndingId) {
+      teller.value?.playNativeOldEd(creditsTarget.cue.nativeEndingId, nextKey);
+    } else {
+      teller.value?.playCredits(creditsTarget.cue.missionId, nextKey);
+    }
     return;
   }
   const current = value.value;
@@ -1812,9 +2000,17 @@ function timelineSelect(key: string) {
     return;
   }
   markEarlierTimelineRead(targetKey);
-  if (eventMediaByKey(targetKey)) {
+  const targetMedia = eventMediaByKey(targetKey);
+  if (targetMedia) {
     // Timeline PV/ED buttons are replays, not a chapter-start handoff.
     mediaAutoContinue.value = eventMediaByKey(targetKey)?.kind !== 'pv';
+    if (targetMedia.kind === 'song') {
+      mediaEndMenuContext.value = captureChapterEndMenu();
+    } else {
+      mediaEndMenuContext.value = undefined;
+    }
+  } else {
+    mediaEndMenuContext.value = undefined;
   }
   openStory(targetKey);
 }
@@ -1839,7 +2035,7 @@ const chapterTimeline = computed(() => {
     title: string;
     status: 'unread' | 'reading' | 'read' | 'media';
     current?: boolean;
-    kind?: 'pv' | 'song' | 'credits' | 'hub';
+    kind?: 'pv' | 'song' | 'credits' | 'hub' | 'gameplay';
   }[];
   if (route && route.steps.length > 0) {
     items = route.steps.flatMap((step, index) => {
@@ -1905,7 +2101,7 @@ const chapterTimeline = computed(() => {
       title: string;
       status: 'unread' | 'reading' | 'read' | 'media';
       current?: boolean;
-      kind?: 'pv' | 'song' | 'credits' | 'hub';
+      kind?: 'pv' | 'song' | 'credits' | 'hub' | 'gameplay';
     }[] = [];
     DUAL_RANDOMNESS_PARTS.forEach((part) => {
       const hasSelector = part.lanes.length > 1 || part.id === dualRandomnessEndingPart().id;
@@ -1969,7 +2165,7 @@ const chapterTimeline = computed(() => {
       title: string;
       status: 'unread' | 'reading' | 'read' | 'media';
       current?: boolean;
-      kind?: 'pv' | 'song' | 'credits' | 'hub';
+      kind?: 'pv' | 'song' | 'credits' | 'hub' | 'gameplay';
     }[] = [];
     const prologue = navigation.getEntry(ISOMER_PROLOGUE_KEY);
     if (prologue) {
@@ -2040,17 +2236,46 @@ const chapterTimeline = computed(() => {
       ...media.end.map(mediaPart),
     ];
   }
-  if (entry.chapter.name === 'EP. 15.9 Quantum Fluctuation') {
-    // The Event ED plays between Perfect World and its post-credits script.
+  const relocatedEd = relocatedEventEdForChapter(entry.chapter.name);
+  if (relocatedEd) {
+    // The hosted Event ED plays at its configured in-chapter position.
     const itemsWithEd = [...items];
-    const perfectWorld = itemsWithEd.findIndex((item) => item.key === '-77-a-46.txt');
-    if (perfectWorld >= 0) {
-      itemsWithEd.splice(perfectWorld + 1, 0, ...media.end.map(mediaPart));
+    const before = itemsWithEd.findIndex((item) => item.key === relocatedEd.beforeKey);
+    if (before >= 0) {
+      itemsWithEd.splice(before + 1, 0, ...media.end.map(mediaPart));
     }
     return [
       ...media.start.map(mediaPart),
       ...itemsWithEd,
     ];
+  }
+  if (hasPoincareGameplayMap(entry.chapter.name)) {
+    // Gameplay maps are first-class timeline nodes, placed after the native
+    // narrative part they follow. Selecting one opens its detective map.
+    const grouped = new Map<string, typeof items>();
+    poincareGameplayStageNodes().forEach((node) => {
+      const group = grouped.get(node.afterStoryKey) ?? [];
+      group.push({
+        key: node.key,
+        title: node.label,
+        status: 'media',
+        kind: 'gameplay',
+      });
+      grouped.set(node.afterStoryKey, group);
+    });
+    const withGameplay = [...items];
+    const unanchored: typeof items = [];
+    grouped.forEach((nodes, anchorStoryKey) => {
+      // Route-based chapters (including Poincare) key steps by the catalog
+      // node's first story file; file-flow chapters do as well.
+      const anchorIndex = withGameplay.findIndex((item) => item.key === anchorStoryKey);
+      if (anchorIndex >= 0) {
+        withGameplay.splice(anchorIndex + 1, 0, ...nodes);
+      } else {
+        unanchored.push(...nodes);
+      }
+    });
+    items = [...withGameplay, ...unanchored];
   }
   // Huge event chapters have hundreds of tiny parts; a compact timeline is
   // no longer usable there, so only keep their event media links.
@@ -2068,26 +2293,9 @@ const chapterTimeline = computed(() => {
   ];
 });
 
-/** Event ED / ending links offered once the event's story is finished. */
-const chapterEndMedia = computed<EventMediaLink[]>(() => {
-  const entry = currentEntry.value;
-  if (!entry || !atEventEnd.value) {
-    return [];
-  }
-  if (entry.chapter.name === 'EP. 15.9 Quantum Fluctuation') {
-    // Its Event ED was already offered/played inside Perfect World. Reaching
-    // the ending of Re; instead offers the bonus finale the same way other
-    // completed events offer their ending media here.
-    return finaleMediaLinks().map((link) => ({
-      ...link,
-      title: `Bonus: ${link.title}`,
-    }));
-  }
-  return eventMediaForChapter(entry.chapter.name).end;
-});
-
 function updateFromLocation() {
   const route = parseReaderRoute(window.location.search, window.location.hash);
+  mediaEndMenuContext.value = undefined;
   if (route.name === 'story') {
     if (value.value === route.key && !showHome.value) {
       return;
@@ -2150,6 +2358,7 @@ function goHome() {
   showMenu.value = false;
   showHome.value = true;
   homeTab.value = 'reading';
+  mediaEndMenuContext.value = undefined;
   clearCompiledStory();
   syncUrl(null);
 }
@@ -2205,7 +2414,7 @@ async function importBackup(event: Event) {
             <span>Reading font</span>
             <select v-model="settings.readingFont" aria-label="Reading font"
               @focus="loadAvailableFonts" @mousedown="loadAvailableFonts">
-              <option value="">Default — Noto Sans SC</option>
+        <option value="">Default — Noto Sans SC Medium</option>
               <option v-for="font in availableReadingFonts" :key="font" :value="font">
                 {{ font }}
               </option>
@@ -2303,9 +2512,11 @@ async function importBackup(event: Event) {
       <event-media-view v-else-if="currentMedia"
         :media="currentMedia"
         :next="currentMediaNavigation.next"
-        :auto-continue="mediaAutoContinue"
+        :auto-continue="mediaAutoContinueForView"
+        :end-menu="mediaEndMenu"
         @home="goHome"
-        @navigate="handleNavigate" />
+        @navigate="handleNavigate"
+        @open-map="openMediaMap" />
       <story-teller v-else ref="teller"
         menu-button navigation-enabled
         :story-key="value"
@@ -2353,6 +2564,10 @@ async function importBackup(event: Event) {
         <story-chart v-if="showStageMap" :ep-name="stageMapEp"
           :focus-key="stageMapFocus" @update:value="selectStageFromMap" />
       </n-modal>
+      <div v-if="showGameplayMap" class="poincare-gameplay-screen">
+        <poincare-gameplay-map :mission-id="gameplayMapMission"
+          @continue="continueDetectiveStage" />
+      </div>
       <div v-if="showDualPartMenu && dualPartMenuPart"
         class="viewer-overlay dual-part-menu" @click.stop @mousedown.stop>
         <div class="overlay-card end-card">
@@ -2579,6 +2794,13 @@ async function importBackup(event: Event) {
   background: #0b0b0d;
   border: 1px solid #ffffff14;
   max-width: calc(100vw - 16px);
+}
+.poincare-gameplay-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: auto;
+  background: #07080a;
 }
 .story-map-modal .n-card-header {
   border-bottom: 1px solid #ffffff12;

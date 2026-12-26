@@ -81,7 +81,7 @@ describe('chapter-start PV played state', () => {
     expect(simulator).toContain('@open-media="openMediaFromMenu"');
     expect(simulator).toContain('function openMediaFromMenu(key: string) {');
     expect(simulator).toContain("mediaAutoContinue.value = eventMediaByKey(key)?.kind !== 'pv';");
-    expect(simulator).toContain(':auto-continue="mediaAutoContinue"');
+    expect(simulator).toContain(':auto-continue="mediaAutoContinueForView"');
     expect(eventMediaView).toContain('if (props.autoContinue !== false && props.next) {');
     expect(eventMediaView).toContain("emit('home');");
   });

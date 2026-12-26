@@ -30,26 +30,26 @@ describe('native AVG story video cues', () => {
   it('accounts for every confirmed raw AVG movie-triggering common_effect and Credits2 cue', () => {
     const all = Object.values(STORY_VIDEO_CUE_DATA.stories).flat();
     expect(STORY_VIDEO_CUE_DATA.counts).toEqual({
-      totalCues: 44,
-      stories: 37,
-      distinctVideosUsed: 24,
-      cutsceneCues: 21,
-      cutsceneStories: 21,
+      totalCues: 47,
+      stories: 39,
+      distinctVideosUsed: 27,
+      cutsceneCues: 24,
+      cutsceneStories: 23,
       transitionCues: 7,
       overlayCues: 16,
       installedAvgVideoPrefabs: 19,
-      credits2Cues: 11,
-      credits2Stories: 10,
-      credits2Videos: 8,
-      unresolvedCredits2Cues: 4,
+      credits2Cues: 13,
+      credits2Stories: 13,
+      credits2Videos: 11,
+      unresolvedCredits2Cues: 1,
       excludedTestCredits2Cues: 1,
     });
-    expect(all).toHaveLength(44);
-    expect(all.filter((cue) => cue.kind === 'cutscene')).toHaveLength(21);
+    expect(all).toHaveLength(47);
+    expect(all.filter((cue) => cue.kind === 'cutscene')).toHaveLength(24);
     expect(all.filter((cue) => cue.kind === 'transition')).toHaveLength(7);
     expect(all.filter((cue) => cue.kind === 'overlay')).toHaveLength(16);
-    expect(new Set(all.map((cue) => cue.video))).toHaveLength(24);
-    expect(Object.keys(STORY_VIDEO_CUE_DATA.videos)).toHaveLength(27);
+    expect(new Set(all.map((cue) => cue.video))).toHaveLength(27);
+    expect(Object.keys(STORY_VIDEO_CUE_DATA.videos)).toHaveLength(30);
   });
 
   it('maps every cue onto an existing compiled chunk and a known installed movie', () => {
@@ -76,7 +76,14 @@ describe('native AVG story video cues', () => {
         expect(definition.videoCode).toBe(cue.video);
         expect(definition.kind).toBe(cue.kind);
         expect(definition.endBackgroundId).toBe(cue.endBackgroundId);
-        expect(definition.file).toBe(`${cue.video}.usm.bytes`);
+        if (cue.runtime === 'native-old-ed') {
+          expect(definition.runtime).toBe('native-old-ed');
+          expect(definition.file).toBe('');
+          expect(definition.endBackgroundId).toBeNull();
+          expect(cue.wait).toBe(true);
+        } else {
+          expect(definition.file).toBe(`${cue.video}.usm.bytes`);
+        }
         expect(typeof cue.wait).toBe('boolean');
       });
     });
@@ -136,11 +143,11 @@ describe('native AVG story video cues', () => {
         story: '-48-4-13.txt', rawLine: 65, line: 250, textLine: 250,
       },
       DoomsdayClock07: {
-        story: '-48-6-12.txt', rawLine: 129, line: 420, textLine: 422,
+        story: '-48-6-12-postcredits.txt', rawLine: 129, line: 44, textLine: 46,
       },
     };
     Object.entries(expected).forEach(([code, anchor]) => {
-      const cue = getStoryPvCues(anchor.story);
+      const cue = getStoryPvCues(anchor.story).filter((item) => item.code === code);
       expect(cue).toEqual([{
         line: anchor.line,
         rawLine: anchor.rawLine,
@@ -355,7 +362,7 @@ describe('native AVG story video cues', () => {
   it('records the Credits2 ending films with preserved embedded audio and no prefab/endBG', () => {
     const credits2 = Object.fromEntries(
       Object.entries(STORY_VIDEO_CUE_DATA.videos)
-        .filter(([, definition]) => definition.opcode === 'Credits2'),
+        .filter(([, definition]) => definition.opcode === 'Credits2' && !definition.runtime),
     );
     expect(Object.keys(credits2).sort()).toEqual([
       '2023SpringEd_2',
@@ -419,14 +426,47 @@ describe('native AVG story video cues', () => {
     });
   });
 
+  it('records the three older Credits2 prefabs as native UI timelines, not movies', () => {
+    const native = Object.fromEntries(
+      Object.entries(STORY_VIDEO_CUE_DATA.videos)
+        .filter(([, definition]) => definition.runtime === 'native-old-ed'),
+    );
+    expect(Object.keys(native).sort()).toEqual([
+      '2021Summer_Credit', '2022Summer_Credit', '2022Winter_Credit',
+    ]);
+    const expected = {
+      '2021Summer_Credit': ['-48-6-12-postcredits.txt', 6, 119, 153.8833, 153],
+      '2022Winter_Credit': ['-51-4-14-postcredits.txt', 6, 131, 269.2833, 266],
+      '2022Summer_Credit': ['-54-o-15-postcredits.txt', 6, 58, 207.6993, 180],
+    } as const;
+    Object.entries(native).forEach(([code, definition]) => {
+      const [story, line, rawLine, duration, endButton] = expected[code as keyof typeof expected];
+      const cue = STORY_VIDEO_CUE_DATA.stories[story]?.find((item) => item.code === code);
+      expect(cue).toMatchObject({
+        line, rawLine, textLine: line, code, video: code, kind: 'cutscene', wait: true,
+        endBackgroundId: null, runtime: 'native-old-ed',
+      });
+      expect(definition).toMatchObject({
+        prefab: null, opcode: 'Credits2', videoCode: code, kind: 'cutscene',
+        file: '', bytes: 0, embeddedAudio: null, prefabAudioTrigger: null, playerLua: null,
+        endBackgroundId: null, runtime: 'native-old-ed', endingId: definition.endingId,
+      });
+      expect(definition.width).toBe(2048);
+      expect(definition.height).toBe(1152);
+      expect(definition.durationSeconds).toBe(duration);
+      expect(definition.nativeTimeline).toMatchObject({
+        endButtonTime: endButton, visibleEndSeconds: duration,
+        songStart: { clock: expect.stringContaining('actual song') },
+      });
+      expect(mirroredLines(story)[line - 1]?.trim()).toBeTruthy();
+    });
+  });
+
   it('documents unresolved legacy Credits2 cues without fabricating definitions', () => {
     const unresolved = STORY_VIDEO_CUE_DATA.unresolvedCredits2;
-    expect(unresolved).toHaveLength(4);
+    expect(unresolved).toHaveLength(1);
     expect(unresolved.map((cue) => [cue.story, cue.line, cue.rawLine, cue.textLine, cue.video]))
       .toEqual([
-        ['-48-6-12.txt', 382, 119, 382, '2021Summer_Credit'],
-        ['-51-4-14.txt', 456, 131, 456, '2022Winter_Credit'],
-        ['-54-o-15.txt', 222, 58, 222, '2022Summer_Credit'],
         ['-70-a-22.txt', 338, 95, 338, '202407Activity_Credit'],
       ]);
     unresolved.forEach((cue) => {
@@ -450,7 +490,9 @@ describe('native AVG story video cues', () => {
     expect(excluded[0]?.reason).toContain('unused development Credits2 test file');
     expect(STORY_VIDEO_CUE_DATA.stories['-99-1-1.txt']).toBeUndefined();
     expect(getStoryVideoCues('-99-1-1.txt')).toEqual([]);
-    expect(findStoryVideoDefinition('2022Winter_Credit')).toBeUndefined();
+    // The development test file reuses a real native ending name, but its
+    // unused script itself is never mapped or injected.
+    expect(findStoryVideoDefinition('2022Winter_Credit')).toBeDefined();
   });
 
   it('resolves native endBackgroundId values to existing reader background assets', () => {

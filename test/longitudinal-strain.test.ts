@@ -48,6 +48,7 @@ describe('Longitudinal Strain POV selector lanes', () => {
   test('hub stories play their full text first; POV choices appear only on completion', () => {
     const simulator = fs.readFileSync('src/components/simulator/StorySimulator.vue', 'utf8');
     const teller = fs.readFileSync('src/components/viewer/StoryTeller.vue', 'utf8');
+    const endCard = fs.readFileSync('src/components/viewer/ChapterEndCard.vue', 'utf8');
     assert.equal(simulator.includes('openLongitudinalPovSelector'), false);
     assert.equal(simulator.includes('isLongitudinalPovHub'), false);
     assert.equal(teller.includes('isLongitudinalPovHub'), false);
@@ -56,7 +57,8 @@ describe('Longitudinal Strain POV selector lanes', () => {
     // At story end the existing branchChoice panel receives the POV button labels.
     assert.ok(simulator.includes('Read $'));
     assert.ok(simulator.includes("{option.label}'s POV"));
-    assert.ok(teller.includes('v-if="(branchChoices?.length ?? 0) > 0"'));
+    assert.ok(teller.includes('<chapter-end-card v-else-if="ended && !endPanelDismissed'));
+    assert.ok(endCard.includes('v-if="(branchChoices?.length ?? 0) > 0"'));
     assert.ok(teller.includes('v-else-if="ended && !endPanelDismissed'));
   });
 

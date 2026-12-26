@@ -21,11 +21,16 @@ describe('branch selectors', () => {
 
     const tellerPath = path.resolve(process.cwd(), 'src/components/viewer/StoryTeller.vue');
     const teller = fs.readFileSync(tellerPath, 'utf8');
+    const endCard = fs.readFileSync(
+      path.resolve(process.cwd(), 'src/components/viewer/ChapterEndCard.vue'),
+      'utf8',
+    );
     const simulatorFile = 'src/components/simulator/StorySimulator.vue';
     const simulator = fs.readFileSync(path.resolve(process.cwd(), simulatorFile), 'utf8');
     // Story branches on the end card still list their real choices.
-    expect(teller).toContain('v-if="(branchChoices?.length ?? 0) > 0" class="end-action end-action-branch"');
-    expect(teller).toContain('v-for="branch in branchChoices ?? []"');
+    expect(teller).toContain('<chapter-end-card v-else-if="ended && !endPanelDismissed');
+    expect(endCard).toContain('v-if="(branchChoices?.length ?? 0) > 0" class="end-action end-action-branch"');
+    expect(endCard).toContain('v-for="branch in branchChoices ?? []"');
     // The POV branch menu still lists its choices.
     expect(simulator).toContain('v-for="branch in dualPartMenuChoices"');
   });

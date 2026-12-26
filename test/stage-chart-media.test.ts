@@ -201,6 +201,6 @@ describe('stage selector media nodes (PV, credits, ED)', () => {
     const simulator = fs.readFileSync('src/components/simulator/StorySimulator.vue', 'utf8');
     assert.ok(simulator.includes('playCreditsFromStageMap(key)'));
     assert.ok(simulator.includes('teller.value?.playCredits(pending.missionId, pending.nextKey)'));
-    assert.ok(simulator.includes('openMediaFromMenu(key)'));
+    assert.ok(simulator.includes('openMediaFromChapter(key)'));
   });
 });

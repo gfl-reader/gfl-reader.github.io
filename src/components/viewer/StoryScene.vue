@@ -62,6 +62,9 @@ const props = defineProps<{
   backgroundStyle: 'contain' | 'cover' | string,
   /** Native `<BIN_SlowIn>` clone fading in above the old base background. */
   backgroundSlowIn?: BackgroundSlowInOverlay | null,
+  /** Native HitSeaCat clone: 2048-square prefab fading in above base art. */
+  hitSeaCat?: boolean,
+  hitSeaCatKey?: number,
   zoomBackgrounds?: boolean,
   zoomCgs?: boolean,
   cgVisible?: number,
@@ -152,6 +155,7 @@ const textBox = ref<HTMLDivElement>();
 const narratorName = ref<HTMLDivElement>();
 const dialogCorner = ref<HTMLDivElement>();
 const dialogBg = ref<HTMLDivElement>();
+const dialogRoot = ref<HTMLDivElement>();
 const dialogFrame = ref({ width: 0, height: 0, unit: 0 });
 let dialogFrameObserver: ResizeObserver | undefined;
 const textAnimating = ref(false);
@@ -908,6 +912,21 @@ function clearHeldDialogAnimations() {
   cancelAnimations(held);
 }
 
+/**
+ * Inline movie boundary: collapse any shown box and discard same-speaker
+ * keep-open/suppression state so the next dialogue line after the movie plays
+ * its normal DialogueBoxIn reveal instead of appearing already open.
+ */
+function prepareDialogForVideo() {
+  clearNodeRevealTimer();
+  cancelRunningDialog();
+  clearHeldDialogAnimations();
+  nodeRevealPending.value = false;
+  eyeRevealPending.value = false;
+  suppressNextDialogReveal = false;
+  dialogPreReveal.value = true;
+}
+
 function dialogMotionEnabled(): boolean {
   return textboxEnabled.value && !props.history && !skimReading.value;
 }
@@ -1031,6 +1050,42 @@ function playDialogHide(onDone: () => void): boolean {
     heldDialogAnimations = state.animations;
     state.onDone?.();
   }, duration);
+  return true;
+}
+
+const NATIVE_NARRATOR_EXIT_MS = 500;
+const NATIVE_NARRATOR_OUT_OPACITY = [
+  1, 0.765625, 0.5625, 0.390625, 0.25, 0.140625, 0.0625, 0.015625, 0,
+];
+
+/**
+ * AVGController.NarratorExit -> DOFade(canvasGroupNarratorNode, 0, 0.5 s),
+ * default OutQuad: alpha = 1 - easeOutQuad(t) = 1 - t(2-t). On completion
+ * native runs AnimatorEventDialogueBoxDisappear, so the pending advance is
+ * released only after the outgoing narration has faded to alpha 0.
+ */
+function playNarratorExit(onDone: () => void): boolean {
+  if (runningDialog) return false;
+  if (!dialogMotionEnabled() || !dialogRoot.value) {
+    onDone();
+    return true;
+  }
+  clearHeldDialogAnimations();
+  const keyframes: Keyframe[] = NATIVE_NARRATOR_OUT_OPACITY.map((opacity, index) => ({
+    opacity, offset: index / (NATIVE_NARRATOR_OUT_OPACITY.length - 1),
+  }));
+  const animation = dialogRoot.value.animate(keyframes, {
+    duration: NATIVE_NARRATOR_EXIT_MS, easing: 'linear', fill: 'forwards',
+  });
+  runningDialog = { direction: 'out', animations: [animation], onDone };
+  dialogTimer = setTimeout(() => {
+    dialogTimer = undefined;
+    if (runningDialog?.animations[0] !== animation) return;
+    const state = runningDialog;
+    runningDialog = undefined;
+    heldDialogAnimations = state.animations;
+    state.onDone?.();
+  }, NATIVE_NARRATOR_EXIT_MS);
   return true;
 }
 
@@ -1289,6 +1344,8 @@ function advanceFast(): boolean {
 defineExpose({
   showTextInstant,
   playDialogHide,
+  playNarratorExit,
+  prepareDialogForVideo,
   keepDialogOpenForNextLine,
   skipDialogTransition,
   skipPresentationAnimation,
@@ -1538,6 +1595,10 @@ function defuseChromeAdvance(event: KeyboardEvent) {
     return;
   }
   const active = document.activeElement as HTMLElement | null;
+  if (active?.matches('.timeline-widget button.video-skip')) {
+    // Space/Enter on the focused Skip button activate that button normally.
+    return;
+  }
   if (active?.matches('.button-slot button, .timeline-widget button')) {
     event.preventDefault();
     active.blur();
@@ -1691,6 +1752,7 @@ watch(() => props.history, async (history) => {
 <template>
   <div class="story-background"
     :class="[classes, { 'ui-hidden': hideText && !history, 'is-logging': !!history,
+      'textbox-motion-disabled': !textboxEnabled,
       'reminiscence-active': reminiscenceActive,
       'is-node-switching': nodeTransitionActive,
       'dialog-awaiting-reveal': nodeRevealPending,
@@ -1733,7 +1795,20 @@ watch(() => props.history, async (history) => {
         :style="[backgroundSlowInImageStyle, { opacity: String(backgroundSlowIn.opacity) }]"
         alt="" aria-hidden="true"
       />
+      <img v-if="hitSeaCat" :key="hitSeaCatKey" class="hit-sea-cat"
+        src="/cg-fx/haitcat2.png"
+        :style="[
+          backgroundImageStyle,
+          cgFxEnabled ? undefined : { animation: 'none', opacity: 1 },
+        ]"
+        alt="" aria-hidden="true"
+      />
     </div>
+    <!-- Narrative mode: dim only the background tier while narration text is
+         visible. Hide-text removes the dim together with the text/UI. -->
+    <div v-if="narratorMode && !history && !hideText && !hideDialogue"
+      :key="lineRevision ?? 0"
+      class="narrator-background-dim" aria-hidden="true"></div>
     <div ref="backgroundSpace" class="story"
       @click="emitClick"
       @mousedown="setDownPosition"
@@ -1752,6 +1827,9 @@ watch(() => props.history, async (history) => {
         :enabled="cgFxEnabled"
         :reduce-motion="!!reduceMotion"
       />
+      <!-- Native PSR orders <50 (rain/fire/snow/smoke/etc.): above the
+           background canvas, below portraits, dialogue, toolbox and timeline. -->
+      <slot name="ambientFx"></slot>
       <transition-group name="sprite" tag="div" class="sprites" v-if="backgroundSpace">
         <sprite-image-view
           v-for="sprite, i in sprites"
@@ -1766,13 +1844,17 @@ watch(() => props.history, async (history) => {
         >
         </sprite-image-view>
       </transition-group>
+      <!-- Native UI cut-ins / items / elevated particles: above portraits,
+           below the dialogue box, toolbox and timeline. -->
+      <slot name="effectUi"></slot>
       <div class="options" v-show="options.length > 0 && !history">
         <button v-html="option.option.text" v-for="option in options" :key="option.option.text"
           @click="emit('choose', option.key)"
         >
         </button>
       </div>
-      <div class="dialog" :class="{ 'is-history': !!history, 'narrator-mode': narratorMode }"
+      <div ref="dialogRoot" class="dialog"
+        :class="{ 'is-history': !!history, 'narrator-mode': narratorMode }"
         v-show="(!hideText && !hideDialogue) || history"
         >
         <div ref="dialogBg" class="dialog-bg" aria-hidden="true">
@@ -1851,7 +1933,25 @@ watch(() => props.history, async (history) => {
 </template>
 
 <style>
+/* Reader UI/home-screen webfont (original). The AVG body face in the installed
+ * bundle is mislabelled NotoSansHans-DemiLight: its payload is byte-identical
+ * to open-source NotoSansHans-Medium.otf. Medium + Regular are loaded from
+ * jsDelivr's copy of frappe/fonts (SIL OFL); no Noto binaries are self-hosted. */
 @import url('https://fonts.font.im/css2?family=Noto+Sans+SC&display=swap');
+@font-face {
+  font-family: 'GFNotoSansHansMedium';
+  src: url('https://cdn.jsdelivr.net/gh/frappe/fonts@master/usr_share_fonts/noto/NotoSansHans-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GFNotoSansHans';
+  src: url('https://cdn.jsdelivr.net/gh/frappe/fonts@master/usr_share_fonts/noto/NotoSansHans-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 .story-background .button-slot {
   /* Fixed native toolbar metrics: identical on every viewport size. */
@@ -1864,7 +1964,9 @@ watch(() => props.history, async (history) => {
   flex-direction: row;
   flex-wrap: wrap;
   align-content: center;
-  z-index: 3;
+  /* Native NEWAVG child Canvas is ScreenSpaceOverlay sortingOrder 100,
+   * above the root AVG Canvas60 (dialogue, black/colour masks, frame). */
+  z-index: 10;
   /* Native 1264×711 frame: 58px squares at x18/y12, 31px horizontal gap. */
   margin: 12px 0 0 18px;
   gap: 11px;
@@ -1965,17 +2067,17 @@ watch(() => props.history, async (history) => {
   color: #fafcfa;
 }
 .story-background .button-slot button > svg.native-hide-icon {
-  left: 7px;
-  top: 8px;
-  width: 26px;
-  height: 19px;
+  left: 6px;
+  top: 6.5px;
+  width: 28px;
+  height: 20px;
   color: #fafcfa;
 }
 .story-background .button-slot button > svg.native-full-icon {
-  left: 9px;
-  top: 9px;
-  width: 18px;
-  height: 18px;
+  left: 8px;
+  top: 7px;
+  width: 20px;
+  height: 20px;
   color: #fafcfa;
 }
 .story-background .button-slot button > svg.native-land-icon {
@@ -2012,8 +2114,53 @@ watch(() => props.history, async (history) => {
   height: 100%;
   object-fit: cover;
 }
+/* Installed AVG prefab 打海猫2 is a background: it inherits the live base
+ * background's fit, auto-zoom crop, position and zoom transform. TweenFade
+ * 0->1 over 500 ms OutQuad (keyframes only animate opacity). */
+.background-image .hit-sea-cat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  animation: hit-sea-cat-fade-in 500ms linear forwards;
+}
+@keyframes hit-sea-cat-fade-in {
+  0% { opacity: 0; }
+  12.5% { opacity: 0.234375; }
+  25% { opacity: 0.4375; }
+  37.5% { opacity: 0.609375; }
+  50% { opacity: 0.75; }
+  62.5% { opacity: 0.859375; }
+  75% { opacity: 0.9375; }
+  87.5% { opacity: 0.984375; }
+  100% { opacity: 1; }
+}
+/* OutQuad fade used by the requested product dim layer once narration
+ * content begins after the native 0.5 s NarratorEnter lead-in. */
+@keyframes native-narrator-fade-in {
+  0% { opacity: 0; }
+  12.5% { opacity: 0.234375; }
+  25% { opacity: 0.4375; }
+  37.5% { opacity: 0.609375; }
+  50% { opacity: 0.75; }
+  62.5% { opacity: 0.859375; }
+  75% { opacity: 0.9375; }
+  87.5% { opacity: 0.984375; }
+  100% { opacity: 1; }
+}
 .story-background > .background-image > img[src=""] {
   opacity: 0;
+}
+.narrator-background-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  opacity: 1;
+  animation: native-narrator-fade-in 500ms linear both;
 }
 
 .story-background, .story {
@@ -2030,6 +2177,7 @@ watch(() => props.history, async (history) => {
 .sprites {
   position: absolute;
   inset: 0;
+  z-index: 1;
   filter: drop-shadow(1px 1px 3px #000c);
 }
 
@@ -2056,7 +2204,7 @@ watch(() => props.history, async (history) => {
   position: absolute;
   width: 100%;
   height: calc(100% - 10em);
-  z-index: 3;
+  z-index: 5;
   filter: drop-shadow(1px 1px 2px #000);
 }
 .story .options button {
@@ -2110,6 +2258,7 @@ watch(() => props.history, async (history) => {
     calc(120 * var(--dialog-vmin))
   );
   position: absolute;
+  z-index: 4;
   bottom: 0;
   box-sizing: border-box;
   min-width: var(--dialog-layout-width);
@@ -2127,7 +2276,8 @@ watch(() => props.history, async (history) => {
   /* TODO: Decide what fonts to use.
    * On Firefox, using online fonts with AnimatedText seems to cause flickering text.
    */
-  font-family: 'Noto Sans SC', 'Noto Sans', sans-serif;
+  font-family:
+    'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', 'Noto Sans', sans-serif;
   font-size: calc(4.167 * var(--dialog-vmin));
   color: #f5f6f5;
 }
@@ -2241,7 +2391,9 @@ watch(() => props.history, async (history) => {
   position: relative;
   z-index: 1;
   box-sizing: border-box;
-  font-family: var(--reader-font, 'Noto Sans SC', sans-serif);
+  font-family:
+    var(--reader-font, 'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif);
+  font-weight: 500;
   font-size: calc(
     3.646 * var(--dialog-vmin) * var(--reader-text-scale, 1) * var(--reader-text-fit, 1)
   );
@@ -2408,7 +2560,8 @@ watch(() => props.history, async (history) => {
   display: inline-block;
   height: 100%;
   vertical-align: top;
-  font-family: var(--reader-font, 'Noto Sans SC', sans-serif);
+  font-family:
+    var(--reader-font, 'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif);
   font-size: calc(
     3.75 * var(--dialog-vmin) * var(--reader-text-scale, 1)
   );
@@ -2571,10 +2724,23 @@ watch(() => props.history, async (history) => {
   animation: none !important;
   transition: none !important;
 }
+/* Narration content becomes visible only after NarratorEnter completes its
+ * 0.5 s CanvasGroup fade (OnComplete -> InitDialogueContent). Do not add a
+ * second stylesheet opacity fade on top of that gated content start. */
+.story-background .dialog.narrator-mode {
+  animation: none !important;
+}
+/* Plain per-effect Textbox toggle (and master via motion-disabled below):
+ * narration text and its requested dim stay visible without tweening. */
+.story-background.textbox-motion-disabled .dialog.narrator-mode,
+.story-background.textbox-motion-disabled .narrator-background-dim {
+  animation: none !important;
+}
 /* Master "Disable animations" switch: stop CSS fades and the spin as well. */
 .story-background.motion-disabled .background-image,
 .story-background.motion-disabled .sprites,
 .story-background.motion-disabled .dialog,
+.story-background.motion-disabled .narrator-background-dim,
 .story-background.motion-disabled .dialog .corner .loaded-circle svg,
 .story-background.motion-disabled .loading-spinner svg {
   animation: none !important;

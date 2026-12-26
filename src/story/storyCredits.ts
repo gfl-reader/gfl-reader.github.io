@@ -49,6 +49,14 @@ export interface StoryCreditsCue {
   missionId: string;
   /** CN physical line when the mirrored CN layout differs from EN. */
   cnLine?: number;
+  /**
+   * Native Credits2 ending presented as a virtual timeline `Credits` node.
+   * `missionId` is `native:<id>` and is never injected as a text-roll tag.
+   */
+  nativeEndingId?: string;
+  /** Mirrored script that physically carries the native Credits2 cue. */
+  cueStory?: string;
+  rawLine?: number;
 }
 
 interface StoryCreditsData {
@@ -79,6 +87,10 @@ export function normalizeCreditsStoryKey(storyKey: string): string {
 
 export function getStoryCreditsCues(storyKey: string): readonly StoryCreditsCue[] {
   return data.cues[normalizeCreditsStoryKey(storyKey)] ?? [];
+}
+
+export function isNativeCreditsCue(cue: StoryCreditsCue): boolean {
+  return cue.missionId.startsWith('native:');
 }
 
 function decodeEntities(text: string): string {
@@ -197,7 +209,9 @@ export function injectStoryCreditsTags(
   storyKey: string,
   language: 'en' | 'zh' = 'en',
 ): string {
-  const cues = getStoryCreditsCues(storyKey);
+  // Native Credits2 endings are separate timeline `Credits` nodes, not the
+  // AVGCreditsController scrolling-text roll. They are never injected here.
+  const cues = getStoryCreditsCues(storyKey).filter((cue) => !isNativeCreditsCue(cue));
   if (cues.length === 0) {
     return markdown;
   }

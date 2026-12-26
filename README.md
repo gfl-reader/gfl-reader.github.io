@@ -121,6 +121,9 @@ Run the following command in the root of the repository to test your newly built
 pnpm dev
 ```
 
+The first `pnpm dev` run builds the static full-text search index if it is
+missing or older than the story scripts; later runs reuse it.
+
 Alternatively, you can use Python's built-in web server.
 
 ```bash

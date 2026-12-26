@@ -243,7 +243,10 @@ describe('hold-to-advance reader wiring', () => {
     expect(teller).toContain('if (showingHistory.value || showResumePrompt.value) {\n    return false;\n  }');
     expect(teller).toContain('if (videoRuntime.credits) {');
     expect(teller).toContain('if (videoRuntime.creditsAtEnd) {\n      scene.value?.advanceFromKey?.();\n    }\n    return false;');
-    expect(teller).toContain('const dismissingVideo = !!activeVideo.value || videoRuntime.waiting;');
+    expect(teller).toContain(
+      '// Skimming must not dismiss or skip a movie; stop the hold so it cannot\n'
+      + '    // keep repeating into dialogue hidden underneath either.\n    return false;',
+    );
     expect(teller).toContain('return scene.value?.advanceFast?.() ?? true;');
     const requestSource = teller.slice(
       teller.indexOf('function requestNextLine'),
@@ -252,7 +255,11 @@ describe('hold-to-advance reader wiring', () => {
     expect(requestSource).toContain('if (showingHistory.value) {');
     expect(requestSource).toContain('if (navigationPending.value || preloading.value || props.loading\n    || nodeTransitionActive.value) {');
     expect(requestSource).toContain('if (videoRuntime.credits) {');
-    expect(requestSource).toContain('if (activeVideo.value || videoRuntime.waiting) {');
+    expect(requestSource).toContain(
+      'if (activeVideo.value || activeEndingMarker.value || activeSlowShock.value\n'
+      + '    || videoRuntime.active !== null || videoRuntime.waiting) {',
+    );
+    expect(requestSource).not.toContain('closeStoryVideo();');
     expect(requestSource).toContain('scene.value?.skipPresentationAnimation();');
     expect(teller).toContain('function requestFastAdvance() {');
     expect(teller).toContain('flushBoxGoneClipsAtAdvance();\n  advanceAfterDialogHide();');

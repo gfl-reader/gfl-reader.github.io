@@ -7,11 +7,15 @@ import { ScreenLockLandscapeFilled } from '@vicons/material';
 
 import StoryScene from './StoryScene.vue';
 import StoryVideoLayer from './StoryVideoLayer.vue';
+import SlowShockCreditsLayer from './SlowShockCreditsLayer.vue';
+import NativeOldEdCreditsLayer from './NativeOldEdCreditsLayer.vue';
 import ChapterEndCard from './ChapterEndCard.vue';
 import CommonEffectsLayer from './CommonEffectsLayer.vue';
 import NativeCommonFxOverlay from './NativeCommonFxOverlay.vue';
 import GlobalVisualEffectOverlay from './GlobalVisualEffectOverlay.vue';
-import { NATIVE_FX } from '../../story/nativeCommonFx';
+import NativeInputBox from './NativeInputBox.vue';
+import { NATIVE_FX, nativeFxAbovePortraits } from '../../story/nativeCommonFx';
+import { getNativeInputBoxCue, type NativeInputBoxCue } from '../../story/nativeInputBox';
 import {
   parseVisualDirective, visualCommandWallMs, visualEffectPhase,
   type VisualEffectCommand,
@@ -54,11 +58,19 @@ import { nativeClipWallDuration, type NativeClipName } from '../../story/prologu
 import { EYE_OPEN_DURATION_MS } from '../../story/eyeOpenEffect';
 import { STORY_VIDEO_DEFINITIONS, storyVideoEndBackground } from '../../story/pvCues';
 import { findInGameEdMarker } from '../../story/inGameEdMarkers';
+import {
+  isSlowShockSongPath, isSlowShockStory,
+} from '../../story/slowShockCredits';
+import {
+  findNativeOldEdByCode, getNativeOldEd, isNativeOldEdStorySong, type NativeOldEdId,
+} from '../../story/nativeOldEd';
 import { getCreditsSequence } from '../../story/storyCredits';
+import { parsePoincareGameplayKey } from '../../story/poincareGameplay';
 import { isDualRandomnessHubKey } from '../../story/dualRandomness';
 import { isIsomerHubKey } from '../../story/isomer';
 import {
-  StoryVideoRuntime, isStoryVideoSkippable, type StoryVideoRequest,
+  StoryVideoRuntime, isStoryVideoSkippable, parseStoryVideoDirective,
+  type StoryVideoRequest,
 } from '../../story/storyVideoRuntime';
 import { getEnabledPrefabAudioTriggers } from '../../story/globalSfxCoverage';
 import { CgDelayGate, cgDelayGateMsFromDirective } from '../../story/cgDelayCues';
@@ -73,6 +85,10 @@ import {
   progress, recordStoryState, setLastStory, setStoriesRead,
   type StoryProgress, type StorySnapshot,
 } from '../../story/progress';
+import { isStartingLineReadingRecord } from '../../story/readingCheckpoint';
+
+/** Native AVGController.NarratorEnter DOFade duration before content init. */
+const NATIVE_NARRATOR_ENTER_MS = 500;
 
 interface TimelinePart {
   key: string;
@@ -80,7 +96,7 @@ interface TimelinePart {
   status: 'unread' | 'reading' | 'read' | 'media';
   current?: boolean;
   /** Embedded PV, credits, event ED, or Dual Randomness Part selector node. */
-  kind?: 'pv' | 'song' | 'credits' | 'hub';
+  kind?: 'pv' | 'song' | 'credits' | 'hub' | 'gameplay';
 }
 
 const props = withDefaults(defineProps<{
@@ -150,12 +166,34 @@ const story = new StoryInterpreter();
 let backgroundMusic: HTMLAudioElement | null = null;
 /** Playback-start promise of the BGM last started, for credits start gating. */
 let lastAudioPlay: { src: string; promise: Promise<boolean> } | null = null;
+/**
+ * performance.now() when the raw BGM_23S_ED line started the song. The lyric
+ * layer is shown from this instant, before the later Credits2 cards/film.
+ */
+const slowShockSongStartedAt = ref<number | null>(null);
+/** Actual song clock / ending id for the three older native Credits2 prefabs. */
+const oldEdSongStartedAt = ref<number | null>(null);
+const oldEdSongId = ref<NativeOldEdId | null>(null);
+/**
+ * The exact audio element currently owned by an older native ED. Finish/skip
+ * and scene teardown pause this element directly rather than relying on refs
+ * that a competing BGM update may already have cleared.
+ */
+let oldEdSongElement: HTMLAudioElement | null = null;
+/**
+ * A direct Credits replay hands off to the post-credits prose node after its
+ * overlay closes. That node also carries the native Credits2 cue for normal
+ * reading handoff, so consume only its duplicate cue after the replay.
+ */
+let suppressNativeOldEdCueFor: string | null = null;
 const playingEffects = new Set<HTMLAudioElement>();
 let disposed = false;
 let loadGeneration = 0;
 function stopAllAudio() {
   backgroundMusic?.pause();
   backgroundMusic = null;
+  oldEdSongElement?.pause();
+  oldEdSongElement = null;
   Array.from(playingEffects).forEach((player) => player.pause());
   playingEffects.clear();
 }
@@ -220,6 +258,7 @@ const hideText = ref(false);
 /** Native <hide_dialogue>/<tips> state for the currently displayed line only. */
 const hideDialogueBox = ref(false);
 const nativeDialogueTip = ref('');
+const nativeInputBox = ref<NativeInputBoxCue | null>(null);
 /** Native raw `<narrator>` mode: centered text without the dialogue box. */
 const narratorMode = ref(false);
 const scene = ref<InstanceType<typeof StoryScene>>();
@@ -393,6 +432,7 @@ function updateAudio(audio: string): Promise<boolean> {
     lastBGM = usableAudio;
   }
   if (backgroundMusic !== null) {
+    if (backgroundMusic === oldEdSongElement) oldEdSongElement = null;
     backgroundMusic.pause();
     backgroundMusic = null;
   }
@@ -413,8 +453,25 @@ function updateAudio(audio: string): Promise<boolean> {
       backgroundMusic.currentTime = 0;
     } catch (_) { /* not loaded yet */ }
   }
+  if (control !== '/audio/bgm/bgm_unpause.m4a'
+    && isSlowShockStory(loadedStoryKey.value) && isSlowShockSongPath(usableAudio)) {
+    slowShockSongStartedAt.value = performance.now();
+  }
+  let nativeSongId: NativeOldEdId | null = null;
+  if (control !== '/audio/bgm/bgm_unpause.m4a') {
+    nativeSongId = isNativeOldEdStorySong(loadedStoryKey.value, usableAudio);
+    if (nativeSongId) {
+      oldEdSongId.value = nativeSongId;
+      oldEdSongStartedAt.value = performance.now();
+      oldEdSongElement = backgroundMusic;
+    } else if (oldEdSongStartedAt.value !== null) {
+      oldEdSongId.value = null;
+      oldEdSongStartedAt.value = null;
+    }
+  }
   backgroundMusic.loop = true;
   backgroundMusic.volume = settings.volume;
+  const target = backgroundMusic;
   let playing: Promise<void>;
   try {
     playing = backgroundMusic.play();
@@ -424,7 +481,17 @@ function updateAudio(audio: string): Promise<boolean> {
   if (!playing || typeof playing.then !== 'function') {
     return Promise.resolve(true);
   }
-  const started = playing.then(() => !disposed, () => false).catch(() => false);
+  const started = playing.then(() => {
+    // Sync the karaoke clock to the moment the media element truly starts,
+    // not to the earlier click/play() call that may wait on decoding.
+    if (!disposed && nativeSongId !== null && backgroundMusic === target) {
+      oldEdSongStartedAt.value = performance.now();
+    }
+    return !disposed;
+  }, () => {
+    if (oldEdSongElement === target) oldEdSongElement = null;
+    return false;
+  }).catch(() => false);
   lastAudioPlay = { src: usableAudio, promise: started };
   return started;
 }
@@ -654,6 +721,9 @@ const cgScratch = ref(false);
 const cgFrame = ref(false);
 const cgPan = ref(false);
 const cgPanKey = ref(0);
+/** Native <打海猫2> clone under the background controller (type 13). */
+const hitSeaCat = ref(false);
+const hitSeaCatKey = ref(0);
 const visualFxCommand = ref<VisualEffectCommand | null>(null);
 const visualFxReset = ref(0);
 const visualFxOverlay = ref<InstanceType<typeof GlobalVisualEffectOverlay>>();
@@ -675,6 +745,8 @@ let hasDisplayedDialogue = false;
 let pendingBoxGoneVisualGateDeadline = 0;
 let pendingFxGateMs = 0;
 let pendingFxDisplayGateMs = 0;
+/** Native ~1 s beat after an inline movie before the next textbox may spawn. */
+let postVideoRevealDeadline = 0;
 let nativeMaskCueOnTurn = false;
 /** Set by the `narrator-mode` directive on the compiled narration line. */
 let currentLineNarratorMode = false;
@@ -831,13 +903,38 @@ const videoRuntime = reactive(new StoryVideoRuntime());
 let nativeVideoRestoreBackground: string | null = null;
 const activeVideo = computed(() => videoRuntime.active?.video ?? null);
 const activeEndingMarker = computed(() => videoRuntime.endingMarker !== null);
+const activeSlowShock = computed(() => videoRuntime.slowShock !== null);
+const activeNativeOldEd = computed(() => videoRuntime.nativeOldEd !== null);
+const showSlowShockEarlyLyrics = computed(() => (
+  slowShockSongStartedAt.value !== null
+  && !activeSlowShock.value
+  && isSlowShockStory(loadedStoryKey.value)
+));
+const showNativeOldEdEarlyLyrics = computed(() => (
+  oldEdSongStartedAt.value !== null
+  && oldEdSongId.value !== null
+  && !activeNativeOldEd.value
+));
 const videoSkippable = computed(() => (
-  activeEndingMarker.value
+  activeSlowShock.value || activeNativeOldEd.value || activeEndingMarker.value
   || isStoryVideoSkippable(activeVideo.value, STORY_VIDEO_DEFINITIONS)
 ));
 const commonFxCodes = ref<string[]>([]);
 const nativeFxFallbackCodes = ref<string[]>([]);
 const nativeFxCodes = computed(() => commonFxCodes.value.filter((code) => code in NATIVE_FX));
+/**
+ * Native tier placement comes from serialized Canvas/ParticleSystemRenderer
+ * sorting orders in native-common-fx-orders.json: ambient 41-49 below
+ * portraits; >=50 (dust55, ribbon50, UI cut-ins, items63/64, snow70, petals100)
+ * above portraits. All are kept below dialogue/toolbox/timeline here, including
+ * native >60 particle exceptions intentionally clamped below dialogue.
+ */
+const nativeAbovePortraitFxCodes = computed(
+  () => nativeFxCodes.value.filter(nativeFxAbovePortraits),
+);
+const nativeBelowPortraitFxCodes = computed(() => nativeFxCodes.value.filter(
+  (code) => !nativeAbovePortraitFxCodes.value.includes(code),
+));
 const proceduralFxCodes = computed(() => commonFxCodes.value.filter((code) => (
   !(code in NATIVE_FX) || nativeFxFallbackCodes.value.includes(code)
 )));
@@ -975,14 +1072,102 @@ function playCredits(missionId: string, nextKey?: string) {
   task.then(clearPendingStart, clearPendingStart);
 }
 
+/**
+ * Replay a native older Credits2 Timeline from its timeline/stage-map
+ * `Credits` node. If the ending song is already playing, keep it untouched and
+ * derive the song clock from its real position; otherwise start it once here.
+ */
+function playNativeOldEd(endingId: string, nextKey?: string) {
+  if (endingId !== '2021summer' && endingId !== '2022winter' && endingId !== '2022summer') {
+    return;
+  }
+  const ending = getNativeOldEd(endingId);
+  const generation = loadGeneration;
+  pendingCreditsNextKey = nextKey ?? null;
+  const task = (async () => {
+    const alreadyPlaying = !!backgroundMusic && !backgroundMusic.paused
+      && lastBGM === ending.song;
+    await ensureCreditsMusic({ bgm: ending.song });
+    if (disposed || generation !== loadGeneration) {
+      return;
+    }
+    const now = performance.now();
+    const current = backgroundMusic && Number.isFinite(backgroundMusic.currentTime)
+      ? backgroundMusic.currentTime : 0;
+    const songStartedAt = alreadyPlaying && oldEdSongStartedAt.value !== null
+      ? oldEdSongStartedAt.value
+      : now - current * 1000;
+    oldEdSongId.value = endingId;
+    oldEdSongStartedAt.value = songStartedAt;
+    videoRuntime.startNativeOldEd(endingId, songStartedAt, now);
+  })();
+  pendingCreditsStart = task;
+  const clearPendingStart = () => {
+    if (pendingCreditsStart === task) pendingCreditsStart = null;
+  };
+  task.then(clearPendingStart, clearPendingStart);
+}
+
+/** Replay Slow Shock's native Credits2 presentation from its `Credits` node. */
+function playSlowShockCredits(nextKey?: string) {
+  const generation = loadGeneration;
+  pendingCreditsNextKey = nextKey ?? null;
+  const task = (async () => {
+    await ensureCreditsMusic({ bgm: '/audio/bgm/BGM_23S_ED.m4a' });
+    if (disposed || generation !== loadGeneration) {
+      return;
+    }
+    const now = performance.now();
+    slowShockSongStartedAt.value = now;
+    videoRuntime.startSlowShock(now, now);
+  })();
+  pendingCreditsStart = task;
+  const clearPendingStart = () => {
+    if (pendingCreditsStart === task) pendingCreditsStart = null;
+  };
+  task.then(clearPendingStart, clearPendingStart);
+}
+
+/**
+ * Stop the ED element owned by an older native credits overlay. The returned
+ * boolean records that this teardown actually released the song, so a later
+ * unrelated overlay close cannot clear a newly started ED from another path.
+ */
+function stopOldEdSong(): NativeOldEdId | null {
+  const owned = oldEdSongElement;
+  const endingId = oldEdSongId.value;
+  if (owned === null && endingId === null) return null;
+  if (owned !== null) owned.pause();
+  // In case an earlier path lost the direct element reference, the reader's
+  // sole BGM element is still the owned ED when an ending id is active.
+  if (backgroundMusic !== null && backgroundMusic !== owned) {
+    backgroundMusic.pause();
+  }
+  if (backgroundMusic !== null && (backgroundMusic === owned || endingId !== null)) {
+    backgroundMusic = null;
+    lastAudioPlay = null;
+    lastBGM = '';
+    startTime = 0;
+  }
+  oldEdSongElement = null;
+  oldEdSongStartedAt.value = null;
+  oldEdSongId.value = null;
+  return endingId;
+}
+
 /** After a credits roll closes from the timeline node, move to the next node. */
 function onStoryVideoFinish() {
   applyNativeVideoEndBackground();
+  const finishedOldEd = stopOldEdSong();
+  slowShockSongStartedAt.value = null;
   if (!pendingCreditsNextKey) {
     return;
   }
   const target = pendingCreditsNextKey;
   pendingCreditsNextKey = null;
+  if (finishedOldEd !== null && getNativeOldEd(finishedOldEd).creditsStory === target) {
+    suppressNativeOldEdCueFor = target;
+  }
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   navigateTo(target);
 }
@@ -1024,6 +1209,8 @@ function resetCgEffects() {
   pendingBoxGoneVisualGateDeadline = 0;
   currentLineEndsBoxGoneNode = false;
   hasDisplayedDialogue = false;
+  nativeInputBox.value = null;
+  postVideoRevealDeadline = 0;
   commonFxCodes.value = [];
   nativeFxFallbackCodes.value = [];
   pendingFxGateMs = 0;
@@ -1033,6 +1220,8 @@ function resetCgEffects() {
   cgScratch.value = false;
   cgFrame.value = false;
   cgPan.value = false;
+  hitSeaCat.value = false;
+  hitSeaCatKey.value += 1;
   visualFxCommand.value = null;
   visualFxReset.value += 1;
   cgSpark.value = false;
@@ -1093,6 +1282,17 @@ function applyCgEffectTag(raw: string) {
       backgroundSlowInRequested = true;
     } else if (kind === 'narrator-mode') {
       currentLineNarratorMode = true;
+      // NarratorEnter fades CanvasGroup alpha to1 over0.5s and only then
+      // OnComplete -> InitDialogueContent -> DialogueShowContent. Delay the
+      // first rendered character and the requested dim until that point so
+      // the typewriter always starts from symbol one. Advance skips the gate.
+      const narratorLeadMs = effectiveEffectDurationMs(NATIVE_NARRATOR_ENTER_MS, motionControls.value, 'textbox');
+      if (narratorLeadMs > 0) {
+        pendingFxDisplayGateMs = Math.max(pendingFxDisplayGateMs, narratorLeadMs);
+      }
+    } else if (kind === 'hit-sea-cat') {
+      hitSeaCat.value = true;
+      hitSeaCatKey.value += 1;
     } else if (kind === 'eye-open') {
       nativeMaskCueOnTurn = true;
       eyeOpenRevision.value += 1;
@@ -1123,9 +1323,40 @@ function applyCgEffectTag(raw: string) {
         }
       }
     } else if (kind.startsWith('video:')) {
-      // Native wait=1 holds following AVG lines; ink transitions proceed.
-      // Playback is always real-time and controlled by the shared overlay.
-      videoRuntime.startFromDirective(entry);
+      // Playback is always real-time and controlled by the shared overlay;
+      // nextLine holds script progress while any movie overlay is still up.
+      const request = parseStoryVideoDirective(entry);
+      const nativeEnding = request ? findNativeOldEdByCode(request.video) : undefined;
+      if (request && nativeEnding) {
+        if (suppressNativeOldEdCueFor === loadedStoryKey.value) {
+          // The replay already finished/was skipped and its ED was stopped.
+          // Continue into the post-credits prose without replaying the cue.
+          suppressNativeOldEdCueFor = null;
+        } else {
+        const now = performance.now();
+        const needsSongStart = oldEdSongStartedAt.value === null;
+        const songStartedAt = oldEdSongStartedAt.value ?? now;
+        oldEdSongId.value = nativeEnding.id;
+        oldEdSongStartedAt.value = songStartedAt;
+        // The Credits2 cue opens the native prefab Timeline. Lyric graphics stay
+        // on the actual song clock from the earlier BGM line; BGM is not restarted.
+        videoRuntime.startNativeOldEd(nativeEnding.id, songStartedAt, now);
+        if (needsSongStart) {
+          // Direct entry into a post-credits script (or a timeline replay) has
+          // no prior in-script BGM line: start the ED once at this cue.
+          void ensureCreditsMusic({ bgm: nativeEnding.song });
+        }
+        }
+      } else if (request?.video === '2023SpringEd_2' && isSlowShockStory(loadedStoryKey.value)) {
+        const now = performance.now();
+        const songStartedAt = slowShockSongStartedAt.value ?? now;
+        slowShockSongStartedAt.value = songStartedAt;
+        // The native Credits2 cue owns the opening cards, film and closing
+        // cards. Its lyric clock remains anchored to the earlier song line.
+        videoRuntime.startSlowShock(songStartedAt, now);
+      } else {
+        videoRuntime.startFromDirective(entry);
+      }
     } else if (kind.startsWith('ed-marker:')) {
       const marker = findInGameEdMarker(kind.slice('ed-marker:'.length));
       if (marker) {
@@ -1454,15 +1685,27 @@ async function nextLine(option?: number) {
         return;
       }
     }
-    if (videoRuntime.blocksNextLine) {
+    // Hold the script while any native movie overlay is still up, including
+    // wait=0 ink/eye/noise cues. Otherwise the next line commits unseen under
+    // the opaque movie and the reader sits on it after the movie ends until a
+    // click; waiting here lets the next line reveal automatically after the
+    // one-second beat (or finishes the node directly if the movie was last).
+    if (videoRuntime.blocksNextLine || videoRuntime.active !== null) {
+      // A movie boundary is a scene boundary: never leave the outgoing box
+      // open under/after the movie or suppress the incoming line's reveal.
+      scene.value?.prepareDialogForVideo?.();
       const videoGeneration = loadGeneration;
       const waitedCredits = videoRuntime.credits !== null;
-      // Native wait=1 cutscene: hold the following script lines until the
-      // movie ends. Space/advance is allowed to skip it in the reader.
+      const waitedSlowShock = videoRuntime.slowShock !== null;
+      const waitedOldEd = videoRuntime.nativeOldEd !== null;
+      // Only the Skip button may close a movie; advance input is ignored.
       // eslint-disable-next-line no-await-in-loop
       await waitForVideo();
       if (disposed || videoGeneration !== loadGeneration) {
         return;
+      }
+      if (!waitedCredits && !waitedSlowShock && !waitedOldEd && resolvedEffects.value.textbox.enabled) {
+        postVideoRevealDeadline = performance.now() + 1000;
       }
       if (waitedCredits) {
         // The credits-bearing chunk is the overlay itself (and in Singularity
@@ -1488,6 +1731,9 @@ async function nextLine(option?: number) {
       // and keeps the previous background, so never replace the live image.
       if (isUsableAssetPath(nextBackground)) {
         const display = tags.background.trim();
+        // AVGBackgroundController destroys the HitSeaCat clone when the base
+        // background is replaced (prologue start0 line12 / recollection).
+        hitSeaCat.value = false;
         if (backgroundSlowInRequested) {
           startBackgroundSlowIn(nextBackground, display);
         } else {
@@ -1519,6 +1765,21 @@ async function nextLine(option?: number) {
           return;
         }
       }
+      if (postVideoRevealDeadline > 0) {
+        const remainingMs = postVideoRevealDeadline - performance.now();
+        postVideoRevealDeadline = 0;
+        if (remainingMs > 0) {
+          const gateGeneration = loadGeneration;
+          // Native post-PV dialogue beat: the next textbox spawns about a
+          // second after an inline movie closes, as after a new speaker enters.
+          // Advancing clears this gate immediately via waitFxGate.
+          // eslint-disable-next-line no-await-in-loop
+          await waitFxGate(remainingMs);
+          if (disposed || gateGeneration !== loadGeneration) {
+            return;
+          }
+        }
+      }
       // Native CGDelay type31: leaving this displayed turn waits max(2*d)
       // unscaled real time after its box-disappear animation completes.
       currentCgDelayGateMs = lineCgDelayGateMs;
@@ -1529,6 +1790,7 @@ async function nextLine(option?: number) {
       );
       navigationPending.value = false;
       narratorMode.value = currentLineNarratorMode;
+      nativeInputBox.value = getNativeInputBoxCue(loadedStoryKey.value, line.text);
       updateLine(line.text, tags);
       hasDisplayedDialogue = true;
       afterAdvance();
@@ -1692,6 +1954,12 @@ function advanceAfterDialogHide(option?: number) {
  * next line which triggers its reveal. Motion-disabled settings advance
  * immediately; any click/Space while hiding skips straight to the next line.
  */
+function solveNativeInputBox() {
+  nativeInputBox.value = null;
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  requestNextLine();
+}
+
 function requestNextLine(option?: number) {
   // The log is modal for reading progression: Space/click/auto must neither
   // advance the script nor dismiss it. Only the LOG toggle closes the log.
@@ -1701,6 +1969,11 @@ function requestNextLine(option?: number) {
   }
   // The resume prompt requires an explicit Resume / Start over choice.
   if (showResumePrompt.value) {
+    cancelAuto();
+    return;
+  }
+  // The native InputBox consumes input until the exact passcode is confirmed.
+  if (nativeInputBox.value) {
     cancelAuto();
     return;
   }
@@ -1724,10 +1997,10 @@ function requestNextLine(option?: number) {
     // Wait for the credit song to actually begin before accepting input.
     return;
   }
-  if (activeVideo.value || activeEndingMarker.value || videoRuntime.waiting) {
-    // The opaque movie stage owns advance input: Space/Enter/auto dismiss the
-    // overlay instead of advancing dialogue hidden underneath it.
-    closeStoryVideo();
+  if (activeVideo.value || activeEndingMarker.value || activeSlowShock.value || activeNativeOldEd.value
+    || videoRuntime.active !== null || videoRuntime.waiting) {
+    // Movies, ending films and ending markers can only be skipped with the
+    // Skip button; click/Space/auto must not dismiss the overlay.
     return;
   }
   // Any advance during a presentation animation skips the remaining motion
@@ -1758,6 +2031,15 @@ function requestNextLine(option?: number) {
     flushBoxGoneClipsAtAdvance();
     advanceAfterDialogHide(option);
     return;
+  }
+  if (narratorMode.value && sceneRef.playNarratorExit) {
+    // Native NarratorExit fades the outgoing narration alpha 1->0 over500ms;
+    // its completion runs the dialogue-box-disappear callback and advances.
+    const advanced = sceneRef.playNarratorExit(() => {
+      flushBoxGoneClipsAtAdvance();
+      advanceAfterDialogHide(option);
+    });
+    if (advanced) return;
   }
   if (pendingBoxGoneClips.length === 0 && pendingBoxGoneVisuals.length === 0) {
     // A pending scene change (background swap or visual/mask effect) means the
@@ -1805,8 +2087,9 @@ function requestFastAdvance() {
   if (pendingCreditsStart) {
     return;
   }
-  if (activeVideo.value || activeEndingMarker.value || videoRuntime.waiting) {
-    closeStoryVideo();
+  if (activeVideo.value || activeEndingMarker.value || activeSlowShock.value || activeNativeOldEd.value
+    || videoRuntime.active !== null || videoRuntime.waiting) {
+    // Only the Skip button may close a movie; fast advance must leave it up.
     return;
   }
   scene.value?.skipPresentationAnimation();
@@ -1935,7 +2218,7 @@ async function dismissCreditsWithFade() {
   }
 }
 
-function resetScene() {
+function resetScene(preserveOldEdSong = false) {
   cancelBackgroundSlowIn();
   narratorMode.value = false;
   background.value = '';
@@ -1949,7 +2232,18 @@ function resetScene() {
   text.value = '';
   ended.value = false;
   options.value = [];
-  stopAllAudio();
+  if (preserveOldEdSong) {
+    // The credits-bearing node hands over to its post-credits script while
+    // the ED song is already playing. Keep that actual audio element (and its
+    // song clock) running; stop only one-shot SFX from the previous node.
+    Array.from(playingEffects).forEach((player) => player.pause());
+    playingEffects.clear();
+  } else {
+    stopAllAudio();
+    slowShockSongStartedAt.value = null;
+    oldEdSongStartedAt.value = null;
+    oldEdSongId.value = null;
+  }
   history.splice(0);
 }
 
@@ -1968,11 +2262,10 @@ function advanceHoldTick(): boolean {
     }
     return false;
   }
-  const dismissingVideo = !!activeVideo.value || activeEndingMarker.value || videoRuntime.waiting;
-  if (dismissingVideo) {
-    // One hold press dismisses the movie overlay; it must not then run
-    // through the dialogue hidden behind it at repeat cadence.
-    scene.value?.advanceFromKey?.();
+  if (activeVideo.value || activeEndingMarker.value || activeSlowShock.value || activeNativeOldEd.value
+    || videoRuntime.active !== null || videoRuntime.waiting) {
+    // Skimming must not dismiss or skip a movie; stop the hold so it cannot
+    // keep repeating into dialogue hidden underneath either.
     return false;
   }
   if (options.value.length > 0) {
@@ -1997,7 +2290,20 @@ async function updateStory(chunk?: string, restart = false) {
   if (disposed) {
     return;
   }
+  const nextStoryName = storyKey.value.replace(/\\/g, '/').replace(/^.*\//, '');
+  if (suppressNativeOldEdCueFor !== null && suppressNativeOldEdCueFor !== nextStoryName) {
+    suppressNativeOldEdCueFor = null;
+  }
+  const preserveOldEdSong = !restart
+    && oldEdSongStartedAt.value !== null
+    && oldEdSongId.value !== null
+    && getNativeOldEd(oldEdSongId.value).creditsStory === nextStoryName;
   videoRuntime.finish();
+  if (!preserveOldEdSong) {
+    slowShockSongStartedAt.value = null;
+    oldEdSongStartedAt.value = null;
+    oldEdSongId.value = null;
+  }
   pendingCreditsNextKey = null;
   navigationPending.value = true;
   const generation = loadGeneration + 1;
@@ -2044,7 +2350,7 @@ async function updateStory(chunk?: string, restart = false) {
   resumeRecord.value = undefined;
   endPanelDismissed.value = false;
   hideText.value = false;
-  resetScene();
+  resetScene(preserveOldEdSong);
   resetBackgroundMove();
   resetCgEffects();
   await story.reload(s);
@@ -2094,7 +2400,8 @@ async function updateStory(chunk?: string, restart = false) {
     resumeStory();
   } else if (props.allowResume && record?.status === 'reading' && record.save
     && record.snapshot && !record.snapshot.ended
-    && (record.language ?? 'en') === storyLanguage.value) {
+    && (record.language ?? 'en') === storyLanguage.value
+    && !isStartingLineReadingRecord(record)) {
     resumeRecord.value = record;
     if (props.autoResume) {
       canPersist.value = persistenceEnabled.value;
@@ -2129,7 +2436,9 @@ watch(() => props.chunk, (nextChunk) => updateStory(nextChunk));
 async function restartStory() {
   await updateStory(props.chunk, true);
 }
-defineExpose({ restartStory, playCredits });
+defineExpose({
+  restartStory, playCredits, playNativeOldEd, playSlowShockCredits,
+});
 
 function chooseDisplayedOption(option: number) {
   requestNextLine(option);
@@ -2172,6 +2481,16 @@ function applySnapshot(snapshot: StorySnapshot) {
     audio.volume = settings.volume;
     lastBGM = snapshot.bgm.src;
     startTime = snapshot.bgm.time;
+    if (isSlowShockStory(loadedStoryKey.value) && isSlowShockSongPath(snapshot.bgm.src)
+      && !snapshot.bgm.paused) {
+      slowShockSongStartedAt.value = performance.now() - snapshot.bgm.time * 1000;
+    }
+    const restoredOldEdId = !snapshot.bgm.paused
+      ? isNativeOldEdStorySong(loadedStoryKey.value, snapshot.bgm.src) : null;
+    if (restoredOldEdId) {
+      oldEdSongId.value = restoredOldEdId;
+      oldEdSongStartedAt.value = performance.now() - snapshot.bgm.time * 1000;
+    }
     const restorePlayback = () => {
       try {
         audio.currentTime = snapshot.bgm?.time ?? 0;
@@ -2497,7 +2816,7 @@ function measureTimelineOutline() {
   timelineOutline.value = d;
 }
 function selectTimeline(key: string) {
-  if (isDualRandomnessHubKey(key) || isIsomerHubKey(key)) {
+  if (isDualRandomnessHubKey(key) || isIsomerHubKey(key) || parsePoincareGameplayKey(key)) {
     // Opening the existing branch-choice menu must not leave the reader stuck
     // in a navigation-pending state behind the menu.
     emit('timeline-select', key);
@@ -2706,6 +3025,8 @@ onUnmounted(() => {
     :cg-frame="cgFrame"
     :cg-pan="cgPan"
     :cg-pan-key="cgPanKey"
+    :hit-sea-cat="hitSeaCat"
+    :hit-sea-cat-key="hitSeaCatKey"
   :cg-spark="cgSpark"
   :cg-spark-delay="cgSparkDelay"
   :cg-spark-key="cgSparkKey"
@@ -2807,13 +3128,26 @@ onUnmounted(() => {
           d="M1 6V1h5M12 1h5v5M17 12v5h-5M6 17H1v-5" />
       </svg><span>{{ isFullscreen ? 'Exit' : 'Full' }}</span>
     </button>
-    <template #overlay>
+    <template #ambientFx>
       <common-effects-layer :codes="proceduralFxCodes" :reduce-motion="settings.reduceMotion"
         :ambient-effects="resolvedEffects['ambient-particles'].enabled" />
-      <native-common-fx-overlay :codes="nativeFxCodes"
+      <native-common-fx-overlay :codes="nativeBelowPortraitFxCodes"
+        z-layer="belowPortraits"
         :reduce-motion="settings.reduceMotion"
         :ambient-effects="resolvedEffects['ambient-particles'].enabled"
         @native-fallback="onNativeFxFallback" />
+    </template>
+    <template #effectUi>
+      <native-common-fx-overlay :codes="nativeAbovePortraitFxCodes"
+        z-layer="abovePortraits"
+        :reduce-motion="settings.reduceMotion"
+        :ambient-effects="resolvedEffects['ambient-particles'].enabled"
+        @native-fallback="onNativeFxFallback" />
+    </template>
+    <template #overlay>
+      <NativeInputBox v-if="nativeInputBox" :cue="nativeInputBox"
+        :reduce-motion="settings.reduceMotion"
+        @solved="solveNativeInputBox" />
       <global-visual-effect-overlay :command="visualFxCommand" :reset-key="visualFxReset"
         ref="visualFxOverlay"
         :effect-controls="resolvedEffects"
@@ -2825,6 +3159,12 @@ onUnmounted(() => {
       <div v-if="nativeDialogueTip" class="native-tips" aria-live="polite">
         {{ nativeDialogueTip }}
       </div>
+      <slow-shock-credits-layer v-if="showSlowShockEarlyLyrics"
+        :key="`ss-lyrics:${slowShockSongStartedAt}`"
+        :song-started-at="slowShockSongStartedAt" />
+      <native-old-ed-credits-layer v-if="showNativeOldEdEarlyLyrics && oldEdSongId"
+        :key="`old-ed-lyrics:${oldEdSongId}:${oldEdSongStartedAt}`"
+        :ending-id="oldEdSongId" :song-started-at="oldEdSongStartedAt" />
       <story-video-layer :runtime="videoRuntime"
         @native-start="onNativeVideoStart" @finish="onStoryVideoFinish"
         @credits-dismiss="dismissCreditsWithFade" />
@@ -2907,8 +3247,12 @@ onUnmounted(() => {
               <template v-for="part in timeline" :key="part.key">
                 <button v-if="part.status === 'media'"
                   type="button" class="timeline-node media" :class="[part.kind ?? 'external']"
-                  :title="part.kind === 'hub' ? part.title : `${part.title} - open in reader`"
-                  :aria-label="part.kind === 'hub' ? part.title : `${part.title} - open in reader`"
+                  :title="part.kind === 'hub' ? part.title
+                    : part.kind === 'gameplay' ? `${part.title} - open gameplay map`
+                      : `${part.title} - open in reader`"
+                  :aria-label="part.kind === 'hub' ? part.title
+                    : part.kind === 'gameplay' ? `${part.title} - open gameplay map`
+                      : `${part.title} - open in reader`"
                   @click="selectTimeline(part.key)">
                   <span class="timeline-node-dot"></span>
                   <span class="timeline-node-label">{{ part.title }}</span>
@@ -3167,6 +3511,17 @@ onUnmounted(() => {
 }
 .timeline-node.media.hub .timeline-node-label {
   color: #fdb300;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+.timeline-node.media.gameplay .timeline-node-dot {
+  background: #4dd0e1;
+  border-color: #e0fbff;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.timeline-node.media.gameplay .timeline-node-label {
+  color: #80deea;
   font-weight: 600;
   letter-spacing: 0.03em;
 }

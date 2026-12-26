@@ -526,7 +526,8 @@ onUnmounted(() => {
 .common-effects-layer {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  /* Native ambient PSR orders 41-49: above background canvas 40, below portraits 50. */
+  z-index: 1;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -534,7 +535,7 @@ onUnmounted(() => {
 .common-heat-haze {
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: 1;
   pointer-events: none;
   backdrop-filter: url(#common-heat-distort);
   -webkit-backdrop-filter: url(#common-heat-distort);
@@ -548,7 +549,7 @@ onUnmounted(() => {
 .native-news-layer {
   position: absolute;
   inset: 0;
-  z-index: 6;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;

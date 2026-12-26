@@ -234,11 +234,28 @@ export function nextScratchFrame(
 /* Spark (`<火花>`, prefabParticleSpark -> GO 火花粒子)                        */
 /* ------------------------------------------------------------------------- */
 
-/** RectTransform of GO 19327 `火花粒子` in the 2048x1152 stage (top-left px). */
-export const SPARK_ORIGIN = Object.freeze({ x: -176, y: 1376 });
+/**
+ * RectTransform of GO 19327 `火花粒子` mapped from its native 1920×1080 AVG
+ * root (anchoredPosition -1200,-800 → native -240,1340 top-left) into our
+ * normalized 2048×1152 stage by 2048/1920. Tracked native embers extrapolate
+ * back to births around x -240..-310, y 1300+ in this space.
+ */
+export const SPARK_ORIGIN = Object.freeze({
+  // Birth x extrapolated from tracked native embers spans -240..-341;
+  // the leftmost tracked trajectories calibrate to -344.
+  x: -344,
+  y: (1080 / 2 + 800) * (2048 / 1920),
+});
 
-/** localScale (75, 75, 75) on that RectTransform. */
-export const SPARK_TRANSFORM_SCALE = 75;
+/**
+ * Effective stage pixels per local prefab unit. The RectTransform serializes
+ * localScale 75, but the world-space AVG canvas maps the Spark hierarchy to
+ * 100 stage units per local unit (calibrated against the native prologue
+ * capture: tracked ember speeds 1.27–1.59k px/s, local startSpeed 12–14).
+ */
+export const SPARK_TRANSFORM_SCALE = 100;
+/** Default deterministic stream with first-cycle coverage across the full stage. */
+export const SPARK_DEFAULT_SEED = 1329;
 
 /** Screen-space projections of the prefab's rotated local axes (y down). */
 export const SPARK_AXIS = Object.freeze({
@@ -396,7 +413,7 @@ export function sparkAlphaAt(progress: number): number {
 /**
  * Integral of the local-X velocity-over-lifetime curve from birth to
  * `progress`, already multiplied by native scalar 2.37, lifetime 2s and the
- * prefab's 75x hierarchy scale. Result is in stage pixels along `SPARK_AXIS.x`.
+ * prefab's effective 100x stage scale. Result is in stage pixels along `SPARK_AXIS.x`.
  */
 export function sparkLateralDisplacement(progress: number): number {
   const end = Math.min(1, Math.max(0, progress));
@@ -420,7 +437,7 @@ export interface SparkParticle {
   /** Stage pixel position (2048x1152 canvas, origin top-left, y down). */
   x: number;
   y: number;
-  /** Particle diameter in stage pixels (`startSize * 75`). */
+  /** Particle diameter in stage pixels (`startSize * 100`). */
   size: number;
   /** Color-over-lifetime alpha in [0, 1]. */
   alpha: number;
@@ -483,7 +500,7 @@ function sparkEmissionEvents(from: number, to: number): SparkEmissionEvent[] {
  * effect clock (seed makes the random stream deterministic for tests and
  * reduced-motion stills). Positions are in native 2048x1152 stage pixels.
  */
-export function sparkParticlesAt(ageSeconds: number, seed = 1): SparkParticle[] {
+export function sparkParticlesAt(ageSeconds: number, seed = SPARK_DEFAULT_SEED): SparkParticle[] {
   if (!Number.isFinite(ageSeconds) || ageSeconds < 0) {
     return [];
   }
@@ -500,33 +517,35 @@ export function sparkParticlesAt(ageSeconds: number, seed = 1): SparkParticle[] 
     const age = ageSeconds - event.emittedAt;
     if (age >= 0 && age < lifetime) {
       const key = event.cycle * 100003 + event.slot * 17;
-      const r1 = sparkRandom(seed, key + 1);
-      const r2 = sparkRandom(seed, key + 2);
       const r3 = sparkRandom(seed, key + 3);
       const r4 = sparkRandom(seed, key + 4);
       const r5 = sparkRandom(seed, key + 5);
       const r6 = sparkRandom(seed, key + 6);
       const r7 = sparkRandom(seed, key + 7);
 
-      // ShapeModule type 8 ConeVolume: isotropic direction inside 17.18 deg
-      // half-angle, start position inside radius 2.56 / length 4.16.
-      const theta = SPARK_AXIS_ANGLE_RADIANS * Math.sqrt(r1);
-      const phi = 2 * Math.PI * r2;
+      // Unity 2018.4 ShapeModule type 8 (ConeVolume): positions fill the cone
+      // body with radius growing from the apex; start velocity is radial with
+      // the cone's fixed 17.18° polar angle and the SAME azimuth as the spawn
+      // point. Negative-X rim sparks launch steeply up-right (filling the left
+      // side); +X rim sparks cross the shallow right side of the 16:9 stage.
+      const theta = SPARK_AXIS_ANGLE_RADIANS;
+      const phi = 2 * Math.PI * r7;
       const sinTheta = Math.sin(theta);
+      const cosTheta = Math.cos(theta);
       const dirLocalX = sinTheta * Math.cos(phi);
       const dirLocalY = sinTheta * Math.sin(phi);
-      const dirLocalZ = Math.cos(theta);
+      const dirLocalZ = cosTheta;
       const dirX = dirLocalX * axis.x.x + dirLocalY * axis.y.x + dirLocalZ * axis.z.x;
       const dirY = dirLocalX * axis.x.y + dirLocalY * axis.y.y + dirLocalZ * axis.z.y;
       const speed = 12 + (14 - 12) * r3;
       const size = (0.5 + (0.7 - 0.5) * r4) * scale;
 
+      // Spawn radius 2.56 grows linearly with z across the 4.16 unit length.
       const zPos = SPARK_NATIVE.shape.length * r5;
       const radius = SPARK_NATIVE.shape.radius
         * (zPos / SPARK_NATIVE.shape.length) * Math.sqrt(r6);
-      const posPhi = 2 * Math.PI * r7;
-      const posLocalX = radius * Math.cos(posPhi);
-      const posLocalY = radius * Math.sin(posPhi);
+      const posLocalX = radius * Math.cos(phi);
+      const posLocalY = radius * Math.sin(phi);
       const startX = SPARK_ORIGIN.x + (
         posLocalX * axis.x.x + posLocalY * axis.y.x + zPos * axis.z.x
       ) * scale;
@@ -565,7 +584,7 @@ export const SPARK_STATIC_AGE_SECONDS = 1.55;
 
 /** Deterministic still frame used by reduced-motion / non-animated rendering. */
 export const SPARK_STATIC_PARTICLES: readonly SparkParticle[] = Object.freeze(
-  sparkParticlesAt(SPARK_STATIC_AGE_SECONDS, 1),
+  sparkParticlesAt(SPARK_STATIC_AGE_SECONDS),
 );
 
 /* ------------------------------------------------------------------------- */
@@ -1150,6 +1169,19 @@ export const PROLOGUE_NEIGHBOURING_TAGS = Object.freeze({
 type GlobalFrameData = { stories: Record<string, [number, number][]> };
 const GLOBAL_FRAME_STORIES = (GLOBAL_FRAME_CUES as unknown as GlobalFrameData).stories;
 
+/**
+ * Native <打海猫2> HitSeaCat (AVGEffectType 13): AVGBackgroundController
+ * instantiates prefab GO23353 under its 2048x2048 controller. The prefab
+ * Image/Sprite `打海猫2` anchors stretch 0..1 with sizeDelta 0, and its
+ * TweenFade fades CanvasGroup alpha 0->1 over 0.5 s OutQuad. The clone is
+ * destroyed when the controller changes background.
+ */
+export const HIT_SEA_CAT_CUES: Readonly<Record<string, number>> = Object.freeze({
+  'startavg/start0.txt': 64,
+  '0-4-1.txt': 64,
+  '8-1-2e.txt': 50,
+});
+
 /** Raw `<BIN_SlowIn>` cues anchored to each story's compiled `:background` line. */
 export const NATIVE_BG_SLOW_IN_CUES = NATIVE_BG_SLOW_IN_DATA as unknown as {
   schemaVersion: number;
@@ -1203,6 +1235,7 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
   const nativePan = NATIVE_CG_CUES.pan.filter((cue) => cue.story === normalized);
   const nativeBgSlowIn = NATIVE_BG_SLOW_IN_CUES.cues.filter((cue) => cue.story === normalized);
   const narratorModeLines = NATIVE_NARRATOR_CUES.stories[normalized] ?? [];
+  const hitSeaCatLine = HIT_SEA_CAT_CUES[normalized];
   // Prologue/recollection clips are injected explicitly (clip:...) and queue
   // immediately; their generic avg_anim data is ignored, so no batch markers.
   const boxGoneLast = ['startavg/start0.txt', '0-4-1.txt', '8-1-2e.txt'].includes(normalized)
@@ -1225,7 +1258,8 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
     && globalEye.length === 0 && storyVideos.length === 0 && commonFx.length === 0
     && droppedSfx.length === 0 && globalFrames.length === 0 && nativeUi.length === 0
     && nativeScratch.length === 0 && nativePan.length === 0 && nativeBgSlowIn.length === 0
-    && narratorModeLines.length === 0 && boxGoneLast.size === 0) {
+    && narratorModeLines.length === 0 && hitSeaCatLine === undefined
+    && boxGoneLast.size === 0) {
     return markdown;
   }
   const lines = markdown.split('\n');
@@ -1276,6 +1310,11 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
     if (!directive.includes('narrator-mode')) directive.push('narrator-mode');
     byLine.set(line, directive);
   });
+  if (hitSeaCatLine !== undefined) {
+    const directive = byLine.get(hitSeaCatLine) ?? [];
+    if (!directive.includes('hit-sea-cat')) directive.push('hit-sea-cat');
+    byLine.set(hitSeaCatLine, directive);
+  }
   globalFrames.forEach(([line, on]) => {
     const directives = byLine.get(line) ?? [];
     directives.push(on === 1 ? 'frame-start' : 'frame-stop');

@@ -18,10 +18,12 @@ import {
   SCRATCH_PLATES,
   SCRATCH_RAW_OCCURRENCES,
   SPARK_LATERAL_KEYS,
+  SPARK_DEFAULT_SEED,
   SPARK_NATIVE,
   SPARK_ORIGIN,
   SPARK_STATIC_AGE_SECONDS,
   SPARK_STATIC_PARTICLES,
+  SPARK_TRANSFORM_SCALE,
   applyCgEffectDirective,
   applyCgEffectDirectives,
   createCgEffectState,
@@ -113,7 +115,8 @@ describe('native Spark (火花粒子) data', () => {
   it('records the prefab, material and particle-system constants', () => {
     expect(CG_STAGE_WIDTH).toBe(2048);
     expect(CG_STAGE_HEIGHT).toBe(1152);
-    expect(SPARK_ORIGIN).toEqual({ x: -176, y: 1376 });
+    expect(SPARK_ORIGIN.x).toBeCloseTo(-344, 6);
+    expect(SPARK_ORIGIN.y).toBeCloseTo(1429.333333, 4);
     expect(SPARK_NATIVE.gameObject).toBe('火花粒子');
     expect(SPARK_NATIVE.material).toBe('huohualizi');
     expect(SPARK_NATIVE.texture).toBe('jiaopianhuohua 1');
@@ -188,8 +191,8 @@ describe('native Spark (火花粒子) data', () => {
       expect(particle.age).toBeGreaterThanOrEqual(0);
       expect(particle.age).toBeLessThan(2);
       expect(particle.progress).toBeCloseTo(particle.age / 2, 12);
-      expect(particle.size).toBeGreaterThanOrEqual(0.5 * 75);
-      expect(particle.size).toBeLessThanOrEqual(0.7 * 75);
+      expect(particle.size).toBeGreaterThanOrEqual(0.5 * SPARK_TRANSFORM_SCALE);
+      expect(particle.size).toBeLessThanOrEqual(0.7 * SPARK_TRANSFORM_SCALE);
       expect(particle.alpha).toBeGreaterThanOrEqual(0);
       expect(particle.alpha).toBeLessThanOrEqual(1);
       expect(Number.isFinite(particle.x)).toBe(true);
@@ -209,7 +212,38 @@ describe('native Spark (火花粒子) data', () => {
     });
     // Static still is deterministic and non-empty.
     expect(SPARK_STATIC_PARTICLES.length).toBe(sparkParticlesAt(SPARK_STATIC_AGE_SECONDS).length);
-    expect(SPARK_STATIC_PARTICLES).toEqual(sparkParticlesAt(SPARK_STATIC_AGE_SECONDS, 1));
+    expect(SPARK_STATIC_PARTICLES).toEqual(sparkParticlesAt(SPARK_STATIC_AGE_SECONDS, SPARK_DEFAULT_SEED));
+  });
+
+  it('spreads the first native cycle across the full 16:9 stage', () => {
+    // The radial ConeVolume correlation must send negative-X rim embers
+    // steeply up-right onto the left side and +X rim embers across the right.
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    let steeper = 0;
+    let shallower = 0;
+    for (let k = 0; k < 70; k += 1) {
+      const age = 0.66 + k * 0.016;
+      sparkParticlesAt(age).forEach((particle) => {
+        if (particle.alpha <= 0.06) return;
+        minX = Math.min(minX, particle.x);
+        maxX = Math.max(maxX, particle.x);
+        minY = Math.min(minY, particle.y);
+        maxY = Math.max(maxY, particle.y);
+        const angle = (Math.atan2(particle.directionY, particle.directionX) * 180) / Math.PI;
+        if (angle < -50) steeper += 1;
+        if (angle > -32) shallower += 1;
+      });
+    }
+    expect(minX).toBeLessThan(400);
+    expect(maxX).toBeGreaterThan(2000);
+    expect(minY).toBeLessThan(0);
+    expect(maxY).toBeGreaterThan(950);
+    expect(steeper).toBeGreaterThan(20);
+    expect(shallower).toBeGreaterThan(20);
+    expect(SPARK_TRANSFORM_SCALE).toBe(100);
   });
 
   it('is deterministic per seed and varies across seeds', () => {

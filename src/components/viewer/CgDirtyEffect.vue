@@ -29,6 +29,7 @@ import {
   CG_PAN_NATIVE,
   CG_STAGE_HEIGHT,
   CG_STAGE_WIDTH,
+  SPARK_DEFAULT_SEED,
   GRUNGE_FRAME_NATIVE,
   SCRATCH_IMAGE_ALPHA,
   SCRATCH_INTERVAL_SECONDS,
@@ -86,7 +87,7 @@ const props = withDefaults(defineProps<{
   enabled: true,
   reduceMotion: false,
   speed: 1,
-  seed: 1,
+  seed: SPARK_DEFAULT_SEED,
   stageFit: 'cover',
 });
 
@@ -109,15 +110,20 @@ const panVisible = computed(() => motionEnabled.value && props.pan
 
 /** Native 128x128 particle quad aspects; drawn only inside this component. */
 const SCRATCH_PLATE_SCALE = 2;
-const SPARK_LENGTH_SCALE = 1.65;
-const SPARK_HEIGHT_SCALE = 1.05;
-const SPARK_ALPHA_SCALE = 0.9;
+/** PSR 87881: renderMode Stretch, lengthScale 1.5, velocityScale 0. */
+const SPARK_LENGTH_SCALE = 1.5;
+const SPARK_HEIGHT_SCALE = 1;
+const SPARK_ALPHA_SCALE = 1;
 const MAX_DEVICE_PIXEL_RATIO = 2;
 
 const scratchPlateCache: HTMLCanvasElement[] = [];
 let scratchTimer: number | undefined;
 let lastScratchFrame: ScratchFrame | null = null;
 let sparkSprite: HTMLCanvasElement | null = null;
+let sparkBloom: HTMLCanvasElement | null = null;
+let sparkTexture: HTMLImageElement | null = null;
+let sparkTextureReady = false;
+let lastSparkAge = 0;
 let sparkFrameRequest = 0;
 let sparkDelayTimer: number | undefined;
 let sparkStartTime = 0;
@@ -200,6 +206,24 @@ function clearCanvas(canvas: HTMLCanvasElement | null): void {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
+}
+
+/** Extract of native Texture2D 2045 `jiaopianhuohua 1` (material huohualizi). */
+const SPARK_TEXTURE_URL = './cg-fx/spark-particle.png';
+function ensureSparkTexture(): void {
+  if (sparkTexture || typeof Image === 'undefined') {
+    return;
+  }
+  const image = new Image();
+  image.decoding = 'async';
+  image.onload = () => {
+    sparkTextureReady = image.naturalWidth > 0 && image.naturalHeight > 0;
+    if (sparkTextureReady && sparkVisible.value) {
+      drawSparkFrame(lastSparkAge);
+    }
+  };
+  image.src = SPARK_TEXTURE_URL;
+  sparkTexture = image;
 }
 
 function drawScratchFrame(frame: ScratchFrame): void {
@@ -322,6 +346,28 @@ function buildSparkSprite(): HTMLCanvasElement {
   return sprite;
 }
 
+/** Additive soft bloom around the native yellow ember core (`huohualizi`). */
+function buildSparkBloom(): HTMLCanvasElement {
+  const sprite = document.createElement('canvas');
+  sprite.width = 128;
+  sprite.height = 128;
+  const ctx = sprite.getContext('2d');
+  if (!ctx) {
+    return sprite;
+  }
+  const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 62);
+  gradient.addColorStop(0, 'rgba(255, 200, 82, 0.34)');
+  gradient.addColorStop(0.24, 'rgba(255, 146, 30, 0.22)');
+  gradient.addColorStop(0.5, 'rgba(240, 82, 14, 0.10)');
+  gradient.addColorStop(0.76, 'rgba(170, 34, 0, 0.035)');
+  gradient.addColorStop(1, 'rgba(80, 10, 0, 0)');
+  ctx.fillStyle = gradient;
+  ctx.beginPath();
+  ctx.arc(64, 64, 62, 0, Math.PI * 2);
+  ctx.fill();
+  return sprite;
+}
+
 function drawSparkFrame(ageSeconds: number): void {
   const canvas = sparkCanvas.value;
   const fitted = canvas ? fitCanvas(canvas) : null;
@@ -332,7 +378,13 @@ function drawSparkFrame(ageSeconds: number): void {
   if (!sparkSprite) {
     sparkSprite = buildSparkSprite();
   }
-  const sprite = sparkSprite;
+  if (!sparkBloom) {
+    sparkBloom = buildSparkBloom();
+  }
+  ensureSparkTexture();
+  lastSparkAge = ageSeconds;
+  const sprite = sparkTextureReady && sparkTexture ? sparkTexture : sparkSprite;
+  const bloom = sparkBloom;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = 'source-over';
@@ -358,6 +410,15 @@ function drawSparkFrame(ageSeconds: number): void {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(Math.atan2(particle.directionY, particle.directionX));
+      // Native huohualizi is additive with a bright core and warm bloom.
+      ctx.globalAlpha = Math.min(1, particle.alpha * 0.55);
+      ctx.drawImage(
+        bloom,
+        -drawWidth * 0.85,
+        -drawHeight * 1.1,
+        drawWidth * 1.7,
+        drawHeight * 2.2,
+      );
       ctx.globalAlpha = Math.min(1, particle.alpha * SPARK_ALPHA_SCALE);
       ctx.drawImage(sprite, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
       ctx.restore();
@@ -601,7 +662,7 @@ watch(
   () => startPan(),
 );
 
-onMounted(() => {
+  onMounted(() => {
   // Native Scratch plates and the CGframe matte are preloaded by the node
   // asset cache when this node uses scratch-start/frame-start. The procedural
   // fallbacks remain only for unavailable or missing assets.
@@ -614,6 +675,7 @@ onMounted(() => {
     resizeListener = handleResize;
     window.addEventListener('resize', resizeListener);
   }
+  ensureSparkTexture();
   startScratch();
   startSpark();
   if (frameVisible.value) {
@@ -642,7 +704,6 @@ onBeforeUnmount(() => {
     :class="{
       'is-scratch-on': scratchVisible,
       'is-spark-on': sparkVisible,
-      'is-frame-on': frameVisible,
       'is-pan-on': panActive,
     }"
     aria-hidden="true"
@@ -657,16 +718,19 @@ onBeforeUnmount(() => {
     />
     <canvas v-show="scratchVisible" ref="scratchCanvas" class="cg-dirty-effect__scratch"></canvas>
     <canvas v-show="sparkVisible" ref="sparkCanvas" class="cg-dirty-effect__spark"></canvas>
-    <canvas v-show="frameVisible" ref="frameCanvas" class="cg-dirty-effect__frame"></canvas>
   </div>
+  <!-- Native root Canvas60 sibling2 `backgroundFrame`: a separate stacking
+       layer above portraits and UI cut-ins, below the dialogue/mask layers. -->
+  <canvas v-show="frameVisible" ref="frameCanvas" class="cg-dirty-effect__frame"
+    :class="{ 'is-frame-on': frameVisible }"></canvas>
 </template>
 
 <style scoped>
 .cg-dirty-effect {
   position: absolute;
   inset: 0;
-  /* Own stacking context: inner frame/scratch z-indexes stay under the
-   * dialogue and portrait layers instead of participating in .story directly. */
+  /* Own background-tier stacking context for native Canvas40-equivalent
+   * Scratch/pan/Spark; the frame matte is rendered as a second root outside. */
   z-index: 0;
   isolation: isolate;
   overflow: hidden;
@@ -713,8 +777,8 @@ onBeforeUnmount(() => {
   will-change: transform;
 }
 
-/* Native CGframe matte: opaque black with an alpha grunge border, normal
- * compositing above Scratch/Spark and below sprites/dialogue. */
+/* Native root Canvas60 sibling2 CGframe matte: opaque black with alpha grunge
+ * border, above portraits (1) and UI cut-ins (2), below dialogue (4)/masks. */
 .cg-dirty-effect__frame {
   position: absolute;
   inset: 0;

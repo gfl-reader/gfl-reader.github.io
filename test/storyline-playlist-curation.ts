@@ -1312,7 +1312,7 @@ export const PLAYLIST_STORY_OVERRIDES: Record<string, { name: string; files?: (s
   ],
   "colab::Only Master": [
     {
-      "name": "Imminent Collapse",
+      "name": "The Honkai Descends",
       "files": [
         "-14-1-1.txt",
         "-14-1-4-point4968.txt",
@@ -1320,21 +1320,21 @@ export const PLAYLIST_STORY_OVERRIDES: Record<string, { name: string; files?: (s
       ]
     },
     {
-      "name": "Curiosity Killed the Cat",
+      "name": "Curiousity Killed The Cat",
       "files": [
         "-14-2-1.txt",
         "-14-2-2first.txt"
       ]
     },
     {
-      "name": "Kiana Strikes",
+      "name": "Kiana Sorties",
       "files": [
         "-14-3-1.txt",
         "-14-3-2first.txt"
       ]
     },
     {
-      "name": "Do Not Enter",
+      "name": "Entry Forbidden",
       "files": [
         "-14-4-1.txt",
         "-14-4-2first.txt",
@@ -1342,7 +1342,7 @@ export const PLAYLIST_STORY_OVERRIDES: Record<string, { name: string; files?: (s
       ]
     },
     {
-      "name": "Ominous Thunder",
+      "name": "Inauspicious Lightning",
       "files": [
         "-15-1-1.txt",
         "-15-1-2first.txt"
@@ -1364,7 +1364,7 @@ export const PLAYLIST_STORY_OVERRIDES: Record<string, { name: string; files?: (s
       ]
     },
     {
-      "name": "I Only Hope That One Day…",
+      "name": "If Only, One Day...",
       "files": [
         "-15-4-1.txt",
         "-15-4-2first.txt",
@@ -1636,6 +1636,11 @@ export const PLAYLIST_NODE_RENAMES: Record<string, Record<string, string>> = {
 export interface PlaylistTree {
   edges: [string, string][];
   groups: string[][];
+  /**
+   * False for independent optional lanes that deliberately stay disconnected
+   * from the main tree. Default authored trees are nested as one conversation.
+   */
+  nested?: boolean;
   /** Empty selector/convergence hubs between parts (no local script). */
   virtualNodes?: { key: string; label: string }[];
 }
@@ -1946,6 +1951,10 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
       ],
       [
         "-51-4-14.txt",
+        "-51-4-14-postcredits.txt"
+      ],
+      [
+        "-51-4-14-postcredits.txt",
         "-51-slg-mission-1.txt"
       ],
       [
@@ -3315,6 +3324,10 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
       ],
       [
         "-54-o-15.txt",
+        "-54-o-15-postcredits.txt"
+      ],
+      [
+        "-54-o-15-postcredits.txt",
         "-54-t-1.txt"
       ],
       [
@@ -3335,6 +3348,10 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
       ],
       [
         "-54-o-15.txt",
+        "-54-o-15-postcredits.txt"
+      ],
+      [
+        "-54-o-15-postcredits.txt",
         "-54-p-1.txt"
       ],
       [
@@ -3351,6 +3368,10 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
       ],
       [
         "-54-o-15.txt",
+        "-54-o-15-postcredits.txt"
+      ],
+      [
+        "-54-o-15-postcredits.txt",
         "-54-k-1.txt"
       ],
       [
@@ -3371,6 +3392,10 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
       ],
       [
         "-54-o-15.txt",
+        "-54-o-15-postcredits.txt"
+      ],
+      [
+        "-54-o-15-postcredits.txt",
         "-54-d-1.txt"
       ],
       [
@@ -3391,6 +3416,10 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
       ],
       [
         "-54-o-15.txt",
+        "-54-o-15-postcredits.txt"
+      ],
+      [
+        "-54-o-15-postcredits.txt",
         "-54-w-1.txt"
       ],
       [
@@ -3411,6 +3440,10 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
       ],
       [
         "-54-o-15.txt",
+        "-54-o-15-postcredits.txt"
+      ],
+      [
+        "-54-o-15-postcredits.txt",
         "-54-n-1.txt"
       ],
       [
@@ -4465,4 +4498,1119 @@ PLAYLIST_TREES[permittedId] = {
     ["-77-a-46.txt", "-77-a-46-postcredits.txt"],
     ["-77-a-46-postcredits.txt", "-77-a-48.txt"],
   );
+}
+
+// Lycan Sanctuary: six stall stories and the two Chaos Relay scripts form the
+// shared run. Raw campaign 52 missions unlock the endings only after Chaos
+// Relay, and IOP states the vote winner tells the denouement. The five ending
+// scripts are therefore terminal alternatives from Episode IX, not a chain.
+{
+  const lycanId = "event::Lycan Sanctuary";
+  const shared: [string, string][] = [
+    ["Lycan: The Hunt Prologue", "-52-0-1.txt"],
+    ["Hunter's Patrol", "-52-1-1.txt"],
+    ["Target or Trap", "-52-2-1.txt"],
+    ["Twilight Labyrinth I", "-52-3-1.txt"],
+    ["Witch's Tent", "-52-4-1.txt"],
+    ["Pond of Demons", "-52-5-1.txt"],
+    ["Signal Fire", "-52-6-1.txt"],
+    // Elmo separates the two real Chaos Relay scripts; the raw campaign table
+    // has one mission named Chaos Relay, so Elmo's stage-coded titles keep the
+    // nodes distinct without inventing names.
+    ["Chaos Relay · Stage 7-1", "-52-7-1.txt"],
+    ["Chaos Relay · Stage 8-1", "-52-8-1.txt"],
+  ];
+  const endings: [string, string][] = [
+    ["Song of Medicines and Poisons", "-52-e-1.txt"],
+    ["Waiting Through the Night", "-52-e-2.txt"],
+    ["Sweet Soiree", "-52-e-3.txt"],
+    ["Nib of Innocence", "-52-e-4.txt"],
+    ["Dreamcatcher", "-52-e-5.txt"],
+  ];
+  PLAYLIST_STORY_OVERRIDES[lycanId] = [...shared, ...endings].map(([name, file]) => ({
+    name,
+    files: [file],
+  }));
+  const edges: [string, string][] = shared.slice(1).map(([, file], index) => (
+    [shared[index][1], file]
+  ));
+  const denouement = shared[shared.length - 1][1];
+  endings.forEach(([, file]) => edges.push([denouement, file]));
+  PLAYLIST_TREES[lycanId] = {
+    edges,
+    groups: [[shared[0][1]]],
+  };
+}
+
+// Maze Guess: the ten raw story missions define the stage nodes. Each mission
+// bundles its own AVG parts in the interpreter's start -> mid-scene -> end
+// order. Raw campaign unlocks show three parallel lanes from Initial Inference
+// converging on Bayesian Decision Theory. Divergence/Convergence have no story
+// scripts, and -59-t1..t5 are one-line gameplay tutorial cards.
+{
+  const mazeId = "event::Maze Guess";
+  const stages: { name: string; files: string[] }[] = [
+    {
+      name: "Initial Inference",
+      files: [
+        "-59-a-1-start.txt", "-59-a-1-point1.txt", "-59-a-1-point2.txt",
+        "-59-a-1-point3.txt", "-59-a-1-end.txt",
+      ],
+    },
+    {
+      name: "Analytic Inference",
+      files: [
+        "-59-a-2-start.txt", "-59-a-2-point1.txt", "-59-a-2-point2.txt",
+        "-59-a-2-end.txt",
+      ],
+    },
+    {
+      name: "Transcendental Inference",
+      files: [
+        "-59-a-3-start.txt", "-59-a-3-point1.txt", "-59-a-3-point2.txt",
+        "-59-a-3-end.txt",
+      ],
+    },
+    {
+      name: "Interpolation Analysis",
+      files: [
+        "-59-b-1-start.txt", "-59-b-1-point1.txt", "-59-b-1-point2.txt",
+        "-59-b-1-point3.txt", "-59-b-1-end.txt",
+      ],
+    },
+    {
+      name: "Error Analysis",
+      files: [
+        "-59-b-2-start.txt", "-59-b-2-point1.txt", "-59-b-2-point2.txt",
+        "-59-b-2-end.txt",
+      ],
+    },
+    {
+      name: "Asymptotic Analysis",
+      files: [
+        "-59-b-3-start.txt", "-59-b-3-point1.txt", "-59-b-3-point2.txt",
+        "-59-b-3-point3.txt", "-59-b-3-end.txt",
+      ],
+    },
+    {
+      name: "Harmonic Simulation",
+      files: [
+        "-59-c-1-start.txt", "-59-c-1-point1.txt", "-59-c-1-point2.txt",
+        "-59-c-1-end.txt",
+      ],
+    },
+    {
+      name: "Real Analysis Simulation",
+      files: [
+        "-59-c-2-start.txt", "-59-c-2-point1.txt", "-59-c-2-end.txt",
+      ],
+    },
+    {
+      name: "Complex Manifold Simulation",
+      files: [
+        "-59-c-3-start.txt", "-59-c-3-point1.txt", "-59-c-3-point2.txt",
+        "-59-c-3-end.txt",
+      ],
+    },
+    {
+      name: "Bayesian Decision Theory",
+      files: [
+        "-59-m-start.txt", "-59-m-point1.txt", "-59-m-point2.txt",
+        "-59-m-point3.txt", "-59-m-end.txt",
+      ],
+    },
+  ];
+  PLAYLIST_STORY_OVERRIDES[mazeId] = stages.map(({ name, files }) => ({
+    name,
+    files,
+  }));
+  const edges: [string, string][] = [
+    // Three lanes unlock together after Initial Inference.
+    ["-59-a-1-start.txt", "-59-a-2-start.txt"],
+    ["-59-a-1-start.txt", "-59-b-1-start.txt"],
+    ["-59-a-1-start.txt", "-59-c-1-start.txt"],
+    // Each lane advances through its own three missions.
+    ["-59-a-2-start.txt", "-59-a-3-start.txt"],
+    ["-59-b-1-start.txt", "-59-b-2-start.txt"],
+    ["-59-b-2-start.txt", "-59-b-3-start.txt"],
+    ["-59-c-1-start.txt", "-59-c-2-start.txt"],
+    ["-59-c-2-start.txt", "-59-c-3-start.txt"],
+    // Bayesian Decision requires the final stage of every lane.
+    ["-59-a-3-start.txt", "-59-m-start.txt"],
+    ["-59-b-3-start.txt", "-59-m-start.txt"],
+    ["-59-c-3-start.txt", "-59-m-start.txt"],
+  ];
+  PLAYLIST_TREES[mazeId] = {
+    edges,
+    groups: [["-59-a-1-start.txt"]],
+  };
+}
+
+// Lost in Thoughts: IOP and the raw mission drops confirm the three -61-3
+// scripts are mutually exclusive endings, not consecutive stages. Quitting
+// the final Do Not Feed map after collecting 12, 18 or all 21 items unlocks
+// Endgame Puzzle, Cognitive Dimension or Perfect Promotion respectively.
+// The video playlist lists every ending, so it gives narration names only.
+{
+  const lostId = "event::Lost in Thoughts";
+  PLAYLIST_TREES[lostId] = {
+    edges: [
+      ["-61-1-1.txt", "-61-2-1.txt"],
+      ["-61-2-1.txt", "-61-3-1.txt"],
+      ["-61-2-1.txt", "-61-3-2.txt"],
+      ["-61-2-1.txt", "-61-3-3.txt"],
+    ],
+    groups: [["-61-1-1.txt"]],
+  };
+}
+
+// Gray Zone Exploration is a permanent mode rather than a video-backed event.
+// Its two local daily-event scripts read strictly in step order: Kalina's
+// briefing about the 6th Detachment's discovery, then M240L's warning that the
+// area distorts Doll memories. Elmo only exposes the raw step IDs, so the
+// existing descriptive titles are retained. Two nodes / one linear edge.
+{
+  const grayZoneId = "event::Gray Zone Exploration";
+  PLAYLIST_STORY_OVERRIDES[grayZoneId] = [
+    { name: "A Bountiful Discovery", files: ["dailyeventstep2-02.txt"] },
+    { name: "M240L's Warning", files: ["dailyeventstep3-01.txt"] },
+  ];
+  PLAYLIST_TREES[grayZoneId] = {
+    edges: [["dailyeventstep2-02.txt", "dailyeventstep3-01.txt"]],
+    groups: [["dailyeventstep2-02.txt"]],
+  };
+}
+
+// Returning Commander: Elmo side book lists five consecutive chapters 1..5.
+// Chapters 3 and 5 are short (<10 paragraph continuation beats), so the
+// established short-scene collapse keeps them with their preceding chapter:
+// 1 = Rendezvous Point A, 2+3 = Safe House 3, 4+5 = Agent's Ambush. The story
+// is one linear AR Team operation, not three parallel routes.
+{
+  const returningId = "event::Returning Commander";
+  PLAYLIST_STORY_OVERRIDES[returningId] = [
+    { name: "Rendezvous Point A", files: ["returnplayer/1.txt"] },
+    {
+      name: "Safe House 3",
+      files: ["returnplayer/2.txt", "returnplayer/3.txt"],
+    },
+    {
+      name: "Agent's Ambush",
+      files: ["returnplayer/4.txt", "returnplayer/5.txt"],
+    },
+  ];
+  PLAYLIST_TREES[returningId] = {
+    edges: [
+      ["returnplayer/1.txt", "returnplayer/2.txt"],
+      ["returnplayer/2.txt", "returnplayer/4.txt"],
+    ],
+    groups: [["returnplayer/1.txt"]],
+  };
+}
+
+// BlazBlue/Guilty Gear collab: raw missions -8 are numbered sub1 St. Elmo,
+// sub2 T-Doll Annihilation, sub3 Hunting Game, sub4 Operation Rabbit Hunt,
+// and interpreter Part I-IV lists each stage's AVG parts in the same order.
+// The story is one linear four-stage run; the duplicate music-swap crossover
+// group is not a second catalog tree.
+{
+  const rabbitId = "colab::Operation Rabbit Hunt";
+  PLAYLIST_TREES[rabbitId] = {
+    edges: [
+      ["-8-1-1.txt", "-8-2-1.txt"],
+      ["-8-2-1.txt", "-8-3-1.txt"],
+      ["-8-3-1.txt", "-8-4-1.txt"],
+    ],
+    groups: [["-8-1-1.txt"]],
+  };
+}
+
+// Honkai Gakuen 2 collab (Elmo book "Solitaire"; catalog id Only Master):
+// eight chapter titles use the cutscene interpreter's English names verbatim
+// at user request (including its "Curiousity" spelling). Both campaigns
+// -14/-15 are one continuous sequence, and the interpreter's
+// Stage 1-1..1-4 -> Stage 2-1..2-4 parts match every node's file order.
+{
+  const onlyMasterId = "colab::Only Master";
+  PLAYLIST_TREES[onlyMasterId] = {
+    edges: [
+      ["-14-1-1.txt", "-14-2-1.txt"],
+      ["-14-2-1.txt", "-14-3-1.txt"],
+      ["-14-3-1.txt", "-14-4-1.txt"],
+      ["-14-4-1.txt", "-15-1-1.txt"],
+      ["-15-1-1.txt", "-15-2-1.txt"],
+      ["-15-2-1.txt", "-15-3-1.txt"],
+      ["-15-3-1.txt", "-15-4-1.txt"],
+    ],
+    groups: [["-14-1-1.txt"]],
+  };
+}
+
+// DJMAX Glory Day: six raw campaign story missions form the main chain. Each
+// optional Fail-boss rhythm minigame has a small story package (gate notice,
+// in-character tutorial, post-challenge epilogue). IOP Minigames maps the five
+// songs to stages 1-2..2-3; they are optional standalone side-story roots,
+// like Bloom's optional affinity lanes, not five nodes appended after the
+// finale and not forced onto the canonical main spine. The
+// last raw video list accidentally repeats TMP - Virgin Force; IOP and the
+// song/story pairing identify the stage2-3 song as Thunder - Oblivion.
+{
+  const gloryId = "colab::Glory Day";
+  const main: { name: string; files: string[] }[] = [
+    { name: "Stalker", files: ["-19-1-1.txt", "-19-1-2first.txt"] },
+    { name: "HeartBeat", files: ["-19-2-1.txt", "-19-2-2first.txt"] },
+    // -19-3-2first.txt is a byte-identical duplicate of -19-3-2.txt in the
+    // mirror. The interpreter lists -19-3-2.txt, so keep it once and retain
+    // the duplicate on disk without rereading the same 51 paragraphs twice.
+    { name: "Waiting For You!", files: ["-19-3-1.txt", "-19-3-2.txt"] },
+    { name: "Sunset Rider", files: ["-20-1-1.txt", "-20-1-2first.txt"] },
+    { name: "Fate", files: ["-20-2-1.txt", "-20-2-2first.txt"] },
+    {
+      name: "End of the Moonlight",
+      files: ["-20-3-1.txt", "-20-3-2first.txt", "-20-3-2end.txt"],
+    },
+  ];
+  const minigames: { name: string; files: string[] }[] = [
+    {
+      name: "K2 - Ask to Wind",
+      files: [
+        "-19-2-4-point6737.txt", "-19-2-4-point6738.txt",
+        "battleavg/-19-2-egg.txt",
+      ],
+    },
+    {
+      name: "M950A - Fallen Angel",
+      files: [
+        "-19-3-4-point6750.txt", "-19-3-4-point7023.txt",
+        "battleavg/-19-3-egg.txt",
+      ],
+    },
+    {
+      name: "TMP - Virgin Force",
+      files: [
+        "-20-1-4-point6780.txt", "-20-1-4-point7026.txt",
+        "battleavg/-20-1-egg.txt",
+      ],
+    },
+    {
+      name: "AEK-999 - Syriana",
+      files: [
+        "-20-2-4-point6819.txt", "-20-2-4-point7029.txt",
+        "battleavg/-20-2-egg.txt",
+      ],
+    },
+    {
+      name: "Thunder - Oblivion",
+      files: [
+        "-20-3-4-point6845.txt", "-20-3-4-point6846.txt",
+        "battleavg/-20-3-egg.txt",
+      ],
+    },
+  ];
+  PLAYLIST_STORY_OVERRIDES[gloryId] = [...main, ...minigames];
+  const edges: [string, string][] = [];
+  for (let index = 0; index + 1 < main.length; index += 1) {
+    edges.push([main[index].files[0], main[index + 1].files[0]]);
+  }
+  PLAYLIST_TREES[gloryId] = {
+    edges,
+    nested: false,
+    // Optional song stories are separate roots so the canonical route stays
+    // exactly the six-stage main narrative and reaches End of the Moonlight.
+    groups: [
+      [main[0].files[0]],
+      ...minigames.map((minigame) => [minigame.files[0]]),
+    ],
+  };
+}
+
+// EP. 10 Purgatory: raw campaign 10 has exactly 14 rows. Ids95-100 are the
+// six Normal missions (sub1-6, no emergency flag): Departure Day, Toward the
+// Frontlines, Into the Hinterland, Cleanup, On the Run, Desperate Breakout.
+// Ids101-104 are Betrayal I-IV with their own sub1-4 and if_emergency:1, the
+// Emergency track. Midnight ids90037-90040 The Battlefield without Her I-IV
+// stay only in the separate Night Stage chapter. Interpreter main.10
+// "Chapter 10" and live Elmo EP10 list 32 mirrored scripts in total. In the
+// parent, Normal Cleanup and Emergency Betrayal II each have an interlude
+// that the upstream catalog appended after the ending. The interpreter's
+// ordered episode parts and the actual prose continuity put them between the
+// start and end: 10-4-1 -> 10-4-4-Point5302 -> 10-4-2 (the interlude turns
+// the repeater on and reactivates the military units that the following end
+// script then observes fighting), and 10-2-1e -> 10-2-4e-Point5417 ->
+// 10-2-2e (the Door/gift sequence continues into the memory point before the
+// opening of 10-2-2e). Correct those two bundles explicitly, then pin the
+// established unified reading rollover Normal -> Emergency.
+{
+  const purgatoryId = "main::EP. 10 Purgatory";
+  PLAYLIST_STORY_OVERRIDES[purgatoryId] = [
+    { name: "Departure Day", files: ["10-1-1.txt", "10-1-2.txt"] },
+    { name: "Toward the Frontlines", files: ["10-2-1.txt", "10-2-2.txt"] },
+    { name: "Into the Hinterland", files: ["10-3-1.txt", "10-3-2.txt"] },
+    // Point5302 is mid-stage, not an afterword to stage 4-2.
+    { name: "Cleanup", files: ["10-4-1.txt", "10-4-4-point5302.txt", "10-4-2.txt"] },
+    { name: "On the Run", files: ["10-5-1.txt", "10-5-2.txt"] },
+    { name: "Desperate Breakout", files: ["10-6-1.txt", "10-6-2.txt"] },
+    { name: "Betrayal I", files: ["10-1-1e.txt", "10-1-2e.txt"] },
+    // Point5417 is mid-stage, not an afterword to stage 2-2e.
+    {
+      name: "Betrayal II",
+      files: ["10-2-1e.txt", "10-2-4e-point5417.txt", "10-2-2e.txt"],
+    },
+    { name: "Betrayal III", files: ["10-3-1e.txt", "10-3-2e.txt"] },
+    { name: "Betrayal IV", files: ["10-4-1e.txt", "10-4-2e.txt"] },
+  ];
+  const normal = [
+    "10-1-1.txt", "10-2-1.txt", "10-3-1.txt", "10-4-1.txt", "10-5-1.txt",
+    "10-6-1.txt",
+  ];
+  const emergency = [
+    "10-1-1e.txt", "10-2-1e.txt", "10-3-1e.txt", "10-4-1e.txt",
+  ];
+  const chain = (order: string[]): [string, string][] => order
+    .slice(1)
+    .map((file, index): [string, string] => [order[index], file]);
+  PLAYLIST_TREES[purgatoryId] = {
+    nested: true,
+    groups: [[normal[0]]],
+    edges: [
+      ...chain(normal),
+      ...chain(emergency),
+      [normal[normal.length - 1], emergency[0]],
+    ],
+  };
+}
+
+// EP. 11 The Hunt: raw campaign 11 has exactly ten rows and no Midnight or
+// gameplay-only rows. Ids105-110 are six Normal missions (sub1-6, no flag):
+// Torrent Breaker, Electronic Eye, Silent Pursuit, Prior to Destruction,
+// House in the Street, Underworld. Ids111-114 are Strange Journey, Plan of
+// Attack, Fishing in Troubled Waters, Great Escape, with their own sub1-4 and
+// if_emergency:1. Interpreter main.11 "Chapter 11" has exactly those ten
+// episodes. Four of them carry a mid-stage point interlude in explicit
+// start -> point -> end order: Normal11-1 Torrent Breaker, Normal11-5 House
+// in the Street, Emergency11-1 Strange Journey, Emergency11-4 Great Escape.
+// The upstream catalog appended each point after its stage end. The scripts
+// confirm the interpreter reading order: Torrent's control-panel briefing
+// precedes the decryption that opens 11-1-2; House's memory-switch briefing
+// precedes the hard-disk cleanup that opens 11-5-2; Strange Journey's
+// disguise briefing precedes the successful virus planting that opens
+// 11-1-2e; Great Escape's patrol/Fairy-relay briefing precedes the
+// extermination-complete opening of 11-4-2e.
+//
+// Local mirrors contain one further EN/CN file, 11-10-4-point9292.txt. It is
+// an alternate copy of Great Escape's point tip: CN bytes are identical to
+// 11-4-4e-point9292.txt, EN has slightly different wording, and both have
+// six paragraphs of the same gameplay tip. The interpreter omits it and its
+// episode includes only 11-4-4e-Point9292. Elmo lists that official interlude
+// inside Great Escape, then lists 11-10-4 as a separate raw-filename heading
+// "Stage 10-4 -Point9292". There is no Stage10-4 mission in raw campaign 11.
+// It is therefore not reread inside Great Escape or promoted to a node; it
+// is retained on disk through RETAINED_UNREFERENCED_FILES in the generator.
+// Correct the four bundles explicitly, then pin the established unified
+// Normal -> Emergency reading rollover.
+{
+  const huntId = "main::EP. 11 The Hunt";
+  PLAYLIST_STORY_OVERRIDES[huntId] = [
+    {
+      name: "Torrent Breaker",
+      files: ["11-1-1.txt", "11-1-4-point9245.txt", "11-1-2.txt"],
+    },
+    { name: "Electronic Eye", files: ["11-2-1.txt", "11-2-2.txt"] },
+    { name: "Silent Pursuit", files: ["11-3-1.txt", "11-3-2.txt"] },
+    { name: "Prior to Destruction", files: ["11-4-1.txt", "11-4-2.txt"] },
+    {
+      name: "House in the Street",
+      files: ["11-5-1.txt", "11-5-4-point9015.txt", "11-5-2.txt"],
+    },
+    { name: "Underworld", files: ["11-6-1.txt", "11-6-2.txt"] },
+    {
+      name: "Strange Journey",
+      files: ["11-1-1e.txt", "11-1-4e-point9102.txt", "11-1-2e.txt"],
+    },
+    { name: "Plan of Attack", files: ["11-2-1e.txt", "11-2-2e.txt"] },
+    {
+      name: "Fishing in Troubled Waters",
+      files: ["11-3-1e.txt", "11-3-2e.txt"],
+    },
+    {
+      name: "Great Escape",
+      files: ["11-4-1e.txt", "11-4-4e-point9292.txt", "11-4-2e.txt"],
+    },
+  ];
+  const normal = [
+    "11-1-1.txt", "11-2-1.txt", "11-3-1.txt", "11-4-1.txt", "11-5-1.txt",
+    "11-6-1.txt",
+  ];
+  const emergency = [
+    "11-1-1e.txt", "11-2-1e.txt", "11-3-1e.txt", "11-4-1e.txt",
+  ];
+  const chain = (order: string[]): [string, string][] => order
+    .slice(1)
+    .map((file, index): [string, string] => [order[index], file]);
+  PLAYLIST_TREES[huntId] = {
+    nested: true,
+    groups: [[normal[0]]],
+    edges: [
+      ...chain(normal),
+      ...chain(emergency),
+      [normal[normal.length - 1], emergency[0]],
+    ],
+  };
+}
+
+// EP. 12 Gasp: raw campaign 12 has exactly ten rows and no Midnight or
+// gameplay-only rows. Ids115-120 are six Normal missions (sub1-6, no flag):
+// Rein Buckle, Chasing Phantoms, The Philosophy of Killing, Smoke Signal,
+// Ephemeral Memories, Goodbye Daybreak. Ids121-124 are Morning Conference
+// I-IV with their own sub1-4 and if_emergency:1. Interpreter main.12
+// "Chapter 12" has exactly those ten episodes. Its Normal12-1 lists four
+// parts (12-1-1, Point90009, Point90005, 12-1-2) and Normal12-2 lists three
+// (12-2-1, Point90087, 12-2-2). Live Elmo EP12 has 25 headings: the same ten
+// official titles, including those three Normal point tips and two further
+// Emergency Morning Conference I tips (12-1-1e-point90271 and point90278),
+// all labelled as parts of their existing chapters. Those five point files
+// are gameplay instructions in Chinese only: EN's public/stories has just
+// the 20 core scripts, while CN/raw also carry the five points. They cannot
+// be read in the EN-backed catalog without fabricating English text or
+// missing-file references, and they are not separate story nodes. Keep the
+// available EN bundles unchanged, leave CN/raw source files untouched, and
+// explicitly pin the established unified reading rollover Normal -> Emergency.
+{
+  const gaspId = "main::EP. 12 Gasp";
+  const normal = [
+    "12-1-1.txt", "12-2-1.txt", "12-3-1.txt", "12-4-1.txt", "12-5-1.txt",
+    "12-6-1.txt",
+  ];
+  const emergency = [
+    "12-1-1e.txt", "12-2-1e.txt", "12-3-1e.txt", "12-4-1e.txt",
+  ];
+  const chain = (order: string[]): [string, string][] => order
+    .slice(1)
+    .map((file, index): [string, string] => [order[index], file]);
+  PLAYLIST_TREES[gaspId] = {
+    nested: true,
+    groups: [[normal[0]]],
+    edges: [
+      ...chain(normal),
+      ...chain(emergency),
+      [normal[normal.length - 1], emergency[0]],
+    ],
+  };
+}
+
+// EP. 13 The Oblivione: raw campaign 13 has exactly ten rows and no Midnight
+// or gameplay-only modes. Ids125-130 are six Normal missions (sub1-6, no
+// flag): Stay in Position, Confidential Document, Familiar Figure, Old
+// Friend, Closing In, Coda. Ids131-134 are Immemorial I-IV with their own
+// sub1-4 and if_emergency:1. Interpreter main.13 "Chapter 13" has ten
+// episodes, each a core First/End or E pair using the 20 mirrored EN scripts.
+// Live Elmo EP13 has 26 headings: those 20 core parts plus six Chinese-only
+// gameplay-tip parts grouped under existing titles: Stay in Position owns
+// 13-ext13-1-point91126; Confidential Document owns
+// 13-ext13-3e-point91432; Old Friend owns 13-ext13-3-point91264; Closing In
+// owns 13-ext13-5-point91320; Coda owns 13-ext13-6-point91347; and
+// Immemorial I owns 13-ext13-1e-point91358. Familiar Figure and Immemorial
+// II-IV have no extra. Filename numbers therefore do not track catalog
+// order; only Elmo's title grouping identifies the owners. EN public/stories
+// has just the core 20; CN/raw each have 26 (20 core + six ext tips). The
+// interpreter references none of the six ext files. They are not separate
+// story chapters, and the EN-backed catalog cannot read CN-only files
+// without fabricated English or broken references. Keep the EN bundles and
+// CN/raw files unchanged and pin the unified Normal -> Emergency rollover.
+{
+  const oblivioneId = "main::EP. 13 The Oblivione";
+  const normal = [
+    "13-1-1first.txt", "13-2-1first.txt", "13-3-1first.txt",
+    "13-4-1first.txt", "13-5-1first.txt", "13-6-1first.txt",
+  ];
+  const emergency = [
+    "13-1-1e.txt", "13-2-1e.txt", "13-3-1e.txt", "13-4-1e.txt",
+  ];
+  const chain = (order: string[]): [string, string][] => order
+    .slice(1)
+    .map((file, index): [string, string] => [order[index], file]);
+  PLAYLIST_TREES[oblivioneId] = {
+    nested: true,
+    groups: [[normal[0]]],
+    edges: [
+      ...chain(normal),
+      ...chain(emergency),
+      [normal[normal.length - 1], emergency[0]],
+    ],
+  };
+}
+
+// EP. 1 Night Stage: the four Midnight missions split out of EP1 parent are
+// their own chapter. Raw campaign 1 if_emergency:3 rows ids90001-90004,
+// sub1-4, are Petite Courrier I-IV; interpreter main.1 Chapter1 Midnight 1-1
+// through 1-4 each own an ordered N-first/N-second pair; live Elmo lists
+// those same four titles as Stage N-1/N-2 (Night) parts. EN, CN, and raw
+// each have exactly the eight 1-N-Nn scripts, with no points or extras.
+//
+// Title note: raw mission table and Elmo spell the first title "Petite
+// Courrier I" with double r, uniformly with II-IV. The saved playlist lists
+// only the first as "Petite Courier I" (single r), and the existing verified
+// PLAYLIST_NODE_RENAMES entry plus established tests deliberately preserve
+// that playlist spelling. Do not silently rewrite it here; only the tree is
+// pinned. All four catalog titles and bundles stay as already curated.
+{
+  const ep1NightId = "main::EP. 1 Night Stage";
+  const order = [
+    "1-1-1n.txt", "1-2-1n.txt", "1-3-1n.txt", "1-4-1n.txt",
+  ];
+  PLAYLIST_TREES[ep1NightId] = {
+    edges: order.slice(1).map((file, index): [string, string] => [order[index], file]),
+    groups: [[order[0]]],
+  };
+}
+
+// EP. 2-10 Night Stage chapters: each is already a separate chapter and its
+// existing catalog titles/bundles come from the interpreter Midnight flows
+// and raw campaign if_emergency:3 rows. Their four primary Midnight stages
+// form one linear chain. Extra mapped points stay inside their existing host
+// bundles (EP8 II; EP10 II and IV) and never become route steps; the EN
+// catalog excludes CN/raw-only extras (EP9 II). Titles stay as curated.
+// EP8 Night Stage II needs its existing three parts reordered: upstream put
+// Point7123 after the end, while interpreter Midnight8-2 and the prose put
+// it between: 8-2-1n ends with the mortar coordinates and mission briefing;
+// Point7123 identifies the mortar and orders taking out surrounding
+// facilities first; 8-2-2n opens "Combat concluded. All mortars have been
+// disabled." Other Night bundles are already in their ordered form.
+{
+  const nightChains: Record<string, string[]> = {
+    "main::EP. 2 Night Stage": [
+      "2-1-1n.txt", "2-2-1n.txt", "2-3-1n.txt", "2-4-1n.txt",
+    ],
+    "main::EP. 3 Night Stage": [
+      "3-1-1n.txt", "3-2-1n.txt", "3-3-1n.txt", "3-4-1n.txt",
+    ],
+    "main::EP. 4 Night Stage": [
+      "4-1-1n.txt", "4-2-1n.txt", "4-3-1n.txt", "4-4-1n.txt",
+    ],
+    "main::EP. 5 Night Stage": [
+      "5-1-1n.txt", "5-2-1n.txt", "5-3-1n.txt", "5-4-1n.txt",
+    ],
+    "main::EP. 6 Night Stage": [
+      "6-1-1n.txt", "6-2-1n.txt", "6-3-1n.txt", "6-4-1n.txt",
+    ],
+    "main::EP. 7 Night Stage": [
+      "7-1-1n.txt", "7-2-1n.txt", "7-3-1n.txt", "7-4-1n.txt",
+    ],
+    "main::EP. 8 Night Stage": [
+      "8-1-1n.txt", "8-2-1n.txt", "8-3-1n.txt", "8-4-1n.txt",
+    ],
+    "main::EP. 9 Night Stage": [
+      "9-1-1n.txt", "9-2-1n.txt", "9-3-1n.txt", "9-4-1n.txt",
+    ],
+    "main::EP. 10 Night Stage": [
+      "10-1-1n.txt", "10-2-1n.txt", "10-3-1n.txt", "10-4-1n.txt",
+    ],
+  };
+  for (const [id, order] of Object.entries(nightChains)) {
+    PLAYLIST_TREES[id] = {
+      edges: order.slice(1).map((file, index): [string, string] => [order[index], file]),
+      groups: [[order[0]]],
+    };
+  }
+  PLAYLIST_STORY_OVERRIDES["main::EP. 8 Night Stage"] = [
+    {
+      name: "Eagle and Jackdaw I",
+      files: ["8-1-1n.txt", "8-1-2n.txt"],
+    },
+    {
+      name: "Eagle and Jackdaw II",
+      files: ["8-2-1n.txt", "8-2-4n-point7123.txt", "8-2-2n.txt"],
+    },
+    {
+      name: "Eagle and Jackdaw III",
+      files: ["8-3-1n.txt", "8-3-2n.txt"],
+    },
+    {
+      name: "Eagle and Jackdaw IV",
+      files: ["8-4-1n.txt", "8-4-2n.txt"],
+    },
+  ];
+}
+
+// Ghost in the Shell collab: live Elmo lists these 19 narrative chapters in
+// exactly this order (then three non-story -64-ext gameplay notices that are
+// absent from the mirrored narrative scripts). The interpreter's chapters I-X
+// preserve every multi-part sequence, and the raw campaign rows interleave
+// gameplay-only battle stages (Breakthrough, Exception, Wish, Judgement and
+// Impediment, Stolen Dreams, Ceaseless Mockery) that have no local scripts.
+// The playlist supplies the same 19 title names; one continuous linear run.
+{
+  const lookingGlassId = "colab::Through the Looking-Glass";
+  const order = [
+    "-64-1-0.txt", "-64-2-0.txt", "-64-3-0.txt", "-64-3-1.txt",
+    "-64-3-2.txt", "-64-3-3.txt", "-64-3-4.txt", "-64-4-0.txt",
+    "-64-5-1.txt", "-64-5-2.txt", "-64-6-0.txt", "-64-6-1.txt",
+    "-64-7-1.txt", "-64-7-2.txt", "-64-8-1.txt", "-64-8-2.txt",
+    "-64-9-1.txt", "-64-9-2.txt", "-64-10-0.txt",
+  ];
+  PLAYLIST_TREES[lookingGlassId] = {
+    edges: order.slice(1).map((file, index): [string, string] => [order[index], file]),
+    groups: [[order[0]]],
+  };
+}
+
+// White Day 2020: raw campaign -37 missions unlock strictly one after another
+// (each next mission requires the previous mission's drop), and interpreter
+// Episodes I-IX list the exact file bundles already present on the nine
+// catalog nodes. Live Elmo exposes 23 AVG parts carrying those nine official
+// titles. The tenth raw mission `The Photo Studio Mystery ∞` is an endless
+// challenge with no story script and is not a node.
+{
+  const photoId = "event::The Photo Studio Mystery";
+  const order = [
+    "-37-1-1.txt", "-37-2-1.txt", "-37-3-1first.txt", "-37-4-1.txt",
+    "-37-5-1first.txt", "-37-6-1.txt", "-37-7-1first.txt",
+    "-37-8-1.txt", "-37-9-1.txt",
+  ];
+  PLAYLIST_TREES[photoId] = {
+    edges: order.slice(1).map((file, index): [string, string] => [order[index], file]),
+    groups: [[order[0]]],
+  };
+}
+
+// Halloween 2020: live Elmo has 14 AVG parts across the eight catalog nodes
+// (Cold, Discourse, Reflection, Reminiscence, The Nameless, Trackless Tears,
+// Evanescent Butterfly, Breaking the Cocoon). The interpreter side.4 lists
+// the same files in four paired episodes; raw campaign -42 also contains
+// gameplay-only Midnight Pursuit / No More Omens / Broken Echoes / Nighttime
+// Carnival maps and EX repeats with no local story scripts. Playlist
+// Memory Fragment 01-06 are video chapter headings with no separate local
+// scripts (the six local mid-scene files already sit inside The Nameless).
+{
+  const butterflyId = "event::Butterfly in a Cocoon";
+  const order = [
+    "-42-1-1first.txt", "-42-1-2.txt", "-42-2-1first.txt", "-42-2-2.txt",
+    "-42-3-1first.txt", "-42-3-8.txt", "-42-4-1first.txt", "-42-4-2.txt",
+  ];
+  PLAYLIST_TREES[butterflyId] = {
+    edges: order.slice(1).map((file, index): [string, string] => [order[index], file]),
+    groups: [[order[0]]],
+  };
+}
+
+// EP. 1 Awakening: the curated names already match the saved Chapter 1
+// playlist, Elmo's Stage 1-1..6-2 Normal track and Stage 1-1..4-2 Emergency
+// track, and the interpreter's "Chapter 1" episodes. Raw campaign 1 marks
+// Advanced Training I-IV as if_emergency:1: they are their own mode track,
+// not narrative sequels to Operation Uproot. The April Fools Always-404
+// scripts are a local-only bonus lane (absent from raw missions, listed
+// after the modes by Elmo). The chapter's established reading tree keeps
+// each track internally ordered and rolls a completed track into the next:
+// Normal -> Emergency -> bonus, with rollover bridges only between tracks.
+// Midnight Petite Courrier I-IV stay in the separate "EP. 1 Night Stage"
+// chapter and must not be pulled into this parent.
+{
+  const awakeningId = "main::EP. 1 Awakening";
+  const normal = [
+    "1-1-1.txt", "1-2-1.txt", "1-3-1.txt", "1-4-1.txt", "1-5-1.txt",
+    "1-6-1.txt",
+  ];
+  const emergency = [
+    "1-1-1e.txt", "1-2-1e.txt", "1-3-1e.txt", "1-4-1e.txt",
+  ];
+  const bonus = ["always-404-1-1-1.txt"];
+  const chain = (order: string[]): [string, string][] => order
+    .slice(1)
+    .map((file, index): [string, string] => [order[index], file]);
+  PLAYLIST_TREES[awakeningId] = {
+    nested: true,
+    groups: [[normal[0]]],
+    edges: [
+      ...chain(normal),
+      ...chain(emergency),
+      [normal[normal.length - 1], emergency[0]],
+      [emergency[emergency.length - 1], bonus[0]],
+    ],
+  };
+}
+
+// EP. 2 Echo: raw campaign 2 rows id15-20 are the six Normal missions (sub
+// 1-6, no emergency flag) and id21-24 are Field Samples I-IV marked
+// if_emergency:1 with their own sub 1-4 numbering. Interpreter main.2
+// "Chapter 2" lists those Normal/Emergency stages separately alongside four
+// Midnight episodes. The live Elmo EP 2 index has 28 parts carrying the same
+// titles (12 Normal, 8 Emergency, 8 Night). Professional Help I-IV use the
+// eight Midnight scripts and stay in the separate "EP. 2 Night Stage"
+// chapter. This parent explicitly pins the established unified reading
+// rollover: Normal -> Emergency, with each track internally ordered and only
+// one connector between them. Capsule Mode I-III is a raw gameplay-only mode
+// with no local narrative node.
+{
+  const echoId = "main::EP. 2 Echo";
+  const normal = [
+    "2-1-1.txt", "2-2-1.txt", "2-3-1.txt", "2-4-1.txt", "2-5-1.txt",
+    "2-6-1.txt",
+  ];
+  const emergency = [
+    "2-1-1e.txt", "2-2-1e.txt", "2-3-1e.txt", "2-4-1e.txt",
+  ];
+  const chain = (order: string[]): [string, string][] => order
+    .slice(1)
+    .map((file, index): [string, string] => [order[index], file]);
+  PLAYLIST_TREES[echoId] = {
+    nested: true,
+    groups: [[normal[0]]],
+    edges: [
+      ...chain(normal),
+      ...chain(emergency),
+      [normal[normal.length - 1], emergency[0]],
+    ],
+  };
+}
+
+// EP. 3 Silence: raw campaign 3 ids25-30 are six Normal stages (sub 1-6,
+// no emergency flag) and ids31-34 are Data Retrieval I-IV with if_emergency:1
+// and their own sub 1-4. Interpreter main.3 "Chapter 3" lists those modes
+// separately alongside four Midnight episodes. Live Elmo EP 3 has 28 parts
+// carrying the same official titles (12 Normal, 8 Emergency, 8 Night). The
+// eight Midnight Anonymous Rescue scripts stay only in the separate
+// "EP. 3 Night Stage" chapter. This pins the established unified reading
+// rollover Normal -> Emergency, each track ordered internally with one
+// connector. Data Mode I-III is raw gameplay-only with no local story node.
+{
+  const silenceId = "main::EP. 3 Silence";
+  const normal = [
+    "3-1-1.txt", "3-2-1.txt", "3-3-1.txt", "3-4-1.txt", "3-5-1.txt",
+    "3-6-1.txt",
+  ];
+  const emergency = [
+    "3-1-1e.txt", "3-2-1e.txt", "3-3-1e.txt", "3-4-1e.txt",
+  ];
+  const chain = (order: string[]): [string, string][] => order
+    .slice(1)
+    .map((file, index): [string, string] => [order[index], file]);
+  PLAYLIST_TREES[silenceId] = {
+    nested: true,
+    groups: [[normal[0]]],
+    edges: [
+      ...chain(normal),
+      ...chain(emergency),
+      [normal[normal.length - 1], emergency[0]],
+    ],
+  };
+}
+
+// EP. 4 Message: raw campaign 4 ids35-40 are the six Normal missions (sub
+// 1-6, no emergency flag) and ids41-44 are Reminiscing I-IV with
+// if_emergency:1 and their own sub 1-4. Interpreter main.4 "Chapter 4" lists
+// Normal/Emergency/Midnight separately, and the live Elmo EP 4 index has 28
+// parts carrying the same titles (12 Normal, 8 Emergency, 8 Night). The eight
+// Midnight One-Week Teammates scripts remain only in the separate
+// "EP. 4 Night Stage" chapter. This pins the established unified reading
+// rollover Normal -> Emergency with one connector and internal track order.
+// Neural Cloud Corridor I-III is raw gameplay-only, without local story nodes.
+{
+  const messageId = "main::EP. 4 Message";
+  const normal = [
+    "4-1-1.txt", "4-2-1.txt", "4-3-1.txt", "4-4-1.txt", "4-5-1.txt",
+    "4-6-1.txt",
+  ];
+  const emergency = [
+    "4-1-1e.txt", "4-2-1e.txt", "4-3-1e.txt", "4-4-1e.txt",
+  ];
+  const chain = (order: string[]): [string, string][] => order
+    .slice(1)
+    .map((file, index): [string, string] => [order[index], file]);
+  PLAYLIST_TREES[messageId] = {
+    nested: true,
+    groups: [[normal[0]]],
+    edges: [
+      ...chain(normal),
+      ...chain(emergency),
+      [normal[normal.length - 1], emergency[0]],
+    ],
+  };
+}
+
+// EP. 5 Kindling: raw campaign 5 ids45-50 are the six Normal missions (sub
+// 1-6, no emergency flag) and ids51-54 are Solving the Mystery I-IV with
+// if_emergency:1 and their own sub 1-4. Interpreter main.5 "Chapter 5" lists
+// those Normal/Emergency stages separately alongside four Midnight episodes.
+// The live Elmo EP 5 index has 28 parts with the same official titles (12
+// Normal, 8 Emergency, 8 Night). The eight Midnight Peculiar Vendor scripts
+// stay only in the separate "EP. 5 Night Stage" chapter. This pins the
+// established unified reading rollover Normal -> Emergency with one
+// connector and each track ordered internally. The raw if_emergency:2 rows
+// for leveling/rarity/skill materials are gameplay instances without local
+// story nodes.
+{
+  const kindlingId = "main::EP. 5 Kindling";
+  const normal = [
+    "5-1-1.txt", "5-2-1.txt", "5-3-1.txt", "5-4-1.txt", "5-5-1.txt",
+    "5-6-1.txt",
+  ];
+  const emergency = [
+    "5-1-1e.txt", "5-2-1e.txt", "5-3-1e.txt", "5-4-1e.txt",
+  ];
+  const chain = (order: string[]): [string, string][] => order
+    .slice(1)
+    .map((file, index): [string, string] => [order[index], file]);
+  PLAYLIST_TREES[kindlingId] = {
+    nested: true,
+    groups: [[normal[0]]],
+    edges: [
+      ...chain(normal),
+      ...chain(emergency),
+      [normal[normal.length - 1], emergency[0]],
+    ],
+  };
+}
+
+// EP. 6 Comet: raw campaign 6 ids55-60 are the six Normal missions (sub
+// 1-6, no emergency flag) and ids61-64 are Final Wish I-IV with
+// if_emergency:1 and their own sub 1-4. Interpreter main.6 "Chapter 6" lists
+// Normal/Emergency/Midnight separately, and the live Elmo EP 6 index has 28
+// parts with the same titles (12 Normal, 8 Emergency, 8 Night). The eight
+// Midnight People in the Flask scripts remain only in the separate "EP. 6
+// Night Stage" chapter. This pins the established unified reading rollover
+// Normal -> Emergency with one connector and internal track order. The many
+// raw if_emergency:2 rows are training dummies, boss/simulation variants, or
+// blank/placeholder entries outside this narrative table and Elmo's 28 parts;
+// none of the 28 local 6-* scripts belong to them, so they are not invented
+// as story nodes.
+{
+  const cometId = "main::EP. 6 Comet";
+  const normal = [
+    "6-1-1.txt", "6-2-1.txt", "6-3-1.txt", "6-4-1.txt", "6-5-1.txt",
+    "6-6-1.txt",
+  ];
+  const emergency = [
+    "6-1-1e.txt", "6-2-1e.txt", "6-3-1e.txt", "6-4-1e.txt",
+  ];
+  const chain = (order: string[]): [string, string][] => order
+    .slice(1)
+    .map((file, index): [string, string] => [order[index], file]);
+  PLAYLIST_TREES[cometId] = {
+    nested: true,
+    groups: [[normal[0]]],
+    edges: [
+      ...chain(normal),
+      ...chain(emergency),
+      [normal[normal.length - 1], emergency[0]],
+    ],
+  };
+}
+
+// EP. 7 Partner: raw campaign 7 has 14 rows. Ids65-70 are the six Normal
+// missions (sub 1-6, no emergency flag): New Job, Sabotage, Daily Patrols,
+// Ambush, Cat and Mouse, Reunion. Ids71-74 are Retrieval I-IV with their own
+// sub 1-4 numbering and if_emergency:1, the Emergency track. Interpreter
+// main.7 "Chapter 7" lists Normal/Emergency/Midnight separately, and the live
+// Elmo EP 7 index has 28 parts carrying the same titles (12 Normal, 8
+// Emergency, 8 Night). The eight Midnight One-Sided Memory scripts remain
+// only in the separate "EP. 7 Night Stage" chapter. This pins the established
+// unified reading rollover Normal -> Emergency with one connector and each
+// track ordered internally. The raw Midnight ids90025-90028 are for the
+// separate Night chapter, never this parent.
+{
+  const partnerId = "main::EP. 7 Partner";
+  const normal = [
+    "7-1-1.txt", "7-2-1.txt", "7-3-1.txt", "7-4-1.txt", "7-5-1.txt",
+    "7-6-1.txt",
+  ];
+  const emergency = [
+    "7-1-1e.txt", "7-2-1e.txt", "7-3-1e.txt", "7-4-1e.txt",
+  ];
+  const chain = (order: string[]): [string, string][] => order
+    .slice(1)
+    .map((file, index): [string, string] => [order[index], file]);
+  PLAYLIST_TREES[partnerId] = {
+    nested: true,
+    groups: [[normal[0]]],
+    edges: [
+      ...chain(normal),
+      ...chain(emergency),
+      [normal[normal.length - 1], emergency[0]],
+    ],
+  };
+}
+
+// EP. 8 Spark: raw campaign 8 has 14 rows. Ids75-80 are the six Normal
+// missions (sub 1-6, no emergency flag): Report Meeting, The Last Supper,
+// Acceleration, Unwelcomed Guest, Shadow in the Sky, Mission. Ids81-84 are
+// Parader I-IV with their own sub 1-4 numbering and if_emergency:1, the
+// Emergency track. Interpreter main.8 "Chapter 8" lists Normal/Emergency/
+// Midnight separately, including the Midnight 8-2 sequence with three parts
+// (8-2-1n, 8-2-4n-point7123, 8-2-2n). The live Elmo EP 8 index has 29 parts
+// carrying the same titles: 12 Normal, 8 Emergency, 9 Night. Those nine
+// Midnight Eagle and Jackdaw scripts remain only in the separate "EP. 8
+// Night Stage" chapter, whose second node bundles all three stages. This
+// parent pins the established unified reading rollover Normal -> Emergency
+// with one connector and each track ordered internally. There are no
+// if_emergency:2 gameplay rows in campaign 8 and no Midnight script enters
+// the parent.
+{
+  const sparkId = "main::EP. 8 Spark";
+  const normal = [
+    "8-1-1.txt", "8-2-1.txt", "8-3-1.txt", "8-4-1.txt", "8-5-1.txt",
+    "8-6-1.txt",
+  ];
+  const emergency = [
+    "8-1-1e.txt", "8-2-1e.txt", "8-3-1e.txt", "8-4-1e.txt",
+  ];
+  const chain = (order: string[]): [string, string][] => order
+    .slice(1)
+    .map((file, index): [string, string] => [order[index], file]);
+  PLAYLIST_TREES[sparkId] = {
+    nested: true,
+    groups: [[normal[0]]],
+    edges: [
+      ...chain(normal),
+      ...chain(emergency),
+      [normal[normal.length - 1], emergency[0]],
+    ],
+  };
+}
+
+// One Coin Short (event::One Coin Short): the saved playlist lists exactly
+// the ten current catalog titles in one flat arrow order, including the
+// quoted opening and closing chapters. Raw campaign -49 has the same ten
+// rows ids10988-10997 in sub order 1-10 and all point at the ordinary
+// if_emergency:-1 event mode. Interpreter side.6 lists six episodes whose
+// primary files cover all ten local scripts: Wishes -> A Person's Struggle
+// I/II -> Heavy Metal & Tender Wood I/II -> Buried Deception I/II -> Cherry
+// Blossom Snowfall I/II -> When Fireworks Bloom. Live Elmo has 13 headings:
+// those ten narrative chapters first, then a raw-only Point94780 notice and
+// two EXT notices. Those three extra raw scripts are absent from both EN and
+// CN mirrors, so they stay excluded rather than invented. One linear run.
+{
+  const oneCoinId = "event::One Coin Short";
+  const order = [
+    "-49-0-0.txt", "-49-1-1.txt", "-49-1-2.txt", "-49-2-1.txt",
+    "-49-2-2.txt", "-49-3-1.txt", "-49-3-2.txt", "-49-4-1.txt",
+    "-49-4-2.txt", "-49-5-1.txt",
+  ];
+  PLAYLIST_TREES[oneCoinId] = {
+    edges: order.slice(1).map((file, index): [string, string] => [order[index], file]),
+    groups: [[order[0]]],
+  };
+}
+
+// Freaky Pandemic (event::Freaky Pandemic): saved playlist lists the four
+// current catalog titles in one linear order. Raw campaign -34 has exactly
+// four rows ids10381-10384, sub1-4, ordinary event mode if_emergency:-1:
+// Spoiled Staccato, Open Bag Surprise, Shelf Life, Preservative. Interpreter
+// side.0 "Halloween 2019" has Episodes I-IV with the same four bundles;
+// Episode IV alone carries two parts (-34-4-1First and -34-4-2End). Live
+// Elmo has five headings carrying those four titles, with Preservative split
+// into its Stage4-1 start and Stage4-2 end. All five local scripts exist in
+// EN, CN, and raw with no extras. Titles/bundles need no changes.
+{
+  const freakyId = "event::Freaky Pandemic";
+  const order = [
+    "-34-1-1first.txt", "-34-2-1first.txt", "-34-3-1first.txt",
+    "-34-4-1first.txt",
+  ];
+  PLAYLIST_TREES[freakyId] = {
+    edges: order.slice(1).map((file, index): [string, string] => [order[index], file]),
+    groups: [[order[0]]],
+  };
+}
+
+// A Snowy Night Capriccio (event::A Snowy Night Capriccio): saved playlist
+// lists the four current titles in one linear order. Raw campaign -35 has
+// exactly four rows ids10385-10388, sub1-4, ordinary event mode
+// if_emergency:-1: Sangvis Orphan, Mission: Dinergate, X-Dinergates, Ode to
+// Gifts. Interpreter side.1 "Christmas 2019" has Episodes I-IV, each with an
+// ordered First/End pair matching the four catalog bundles. Live Elmo has
+// eight headings for those four titles, each Stage N-1 start and N-2 end. All
+// eight local scripts exist in EN, CN, and raw with no extras; no title or
+// bundle needs changing.
+{
+  const snowyId = "event::A Snowy Night Capriccio";
+  const order = [
+    "-35-1-1first.txt", "-35-2-1first.txt", "-35-3-1first.txt",
+    "-35-4-1first.txt",
+  ];
+  PLAYLIST_TREES[snowyId] = {
+    edges: order.slice(1).map((file, index): [string, string] => [order[index], file]),
+    groups: [[order[0]]],
+  };
+}
+
+// Far Side of the Sea (event::Far Side of the Sea): saved playlist lists the
+// four current titles in one arrow order. Raw campaign -40 has exactly four
+// rows ids10504-10507, sub1-4, ordinary event mode if_emergency:-1, and is a
+// strict unlock chain: each later mission requires the previous mission's
+// drop key (1050400:1 -> 1050500:1 -> 1050600:1). Interpreter side.3
+// "Summer 2020: Far Side of the Sea" has Episodes I-IV each with an ordered
+// First/End pair matching the four catalog bundles. Live Elmo has eight
+// headings for those titles, each Stage N-1 start and N-2 end. All eight
+// local scripts exist in EN, CN, and raw with no extras.
+{
+  const farSideId = "event::Far Side of the Sea";
+  const order = [
+    "-40-1-1first.txt", "-40-2-1first.txt", "-40-3-1first.txt",
+    "-40-4-1first.txt",
+  ];
+  PLAYLIST_TREES[farSideId] = {
+    edges: order.slice(1).map((file, index): [string, string] => [order[index], file]),
+    groups: [[order[0]]],
+  };
+}
+
+// The Waves Wrangler (event::The Waves Wrangler): saved playlist has the
+// four current titles in one arrow order. Raw campaign -47 has exactly four
+// rows ids10780-10783, sub1-4, ordinary event mode if_emergency:-1, and a
+// strict unlock chain via drops 1078000:1 -> 1078100:1 -> 1078200:1.
+// Interpreter side.5 "Summer 2021: The Waves Wrangler" has Episodes I-IV.
+// Tidal Bore, Pursuit, and Zero-Sum each own two ordered local parts.
+// Episode II Undercurrent lists raw Skill-1/2/3 entries before WS-1;
+// only the local -47-2-ws-1.txt exists in EN/CN (listed by Elmo as part of
+// Undercurrent Stage2-WS1). The three raw -47-2-skill-* notices are absent
+// from both mirrors, contain no paragraphs, and Elmo separates them as
+// Campaign47 extras, so they remain excluded rather than fabricated. Live
+// Elmo's book is titled Waves Wrangler and has nine narrative headings
+// (Undercurrent's three parts plus three other pairs) and three raw Skill
+// notices; the catalog chapter id and official node titles stay unchanged.
+{
+  const wavesId = "event::The Waves Wrangler";
+  const order = [
+    "-47-1-1.txt", "-47-2-1.txt", "-47-3-1.txt", "-47-4-1.txt",
+  ];
+  PLAYLIST_TREES[wavesId] = {
+    edges: order.slice(1).map((file, index): [string, string] => [order[index], file]),
+    groups: [[order[0]]],
+  };
+}
+
+// EP. 9 Lost: raw campaign 9 has 14 rows. Ids85-90 are the six Normal
+// missions (sub1-6, no emergency flag): Banquet after Dark, Probe, Forum,
+// Double Search, Prelude, Breakthrough. Ids91-94 are Hawk and Hound I-IV with
+// their own sub1-4 numbering and if_emergency:1, the Emergency track.
+// Midnight ids90033-90036 are The Way Back is Paved with Light I-IV, which
+// stay in the separate "EP. 9 Night Stage" chapter. Interpreter main.9
+// "Chapter 9" has Normal/Emergency/Midnight 14 episodes separately. Live
+// Elmo EP 9 has 29 parts carrying those titles: 12 Normal, 8 Emergency
+// labelled for Hawk and Hound I-IV, and 9 Night parts. The ninth Night part
+// is CN/raw-only 9-2-4n-point12571.txt for Night II and is absent from EN;
+// it is a Night Stage part, never a parent node. The parent's 20 scripts are
+// complete in both mirrors. This pins the established unified reading
+// rollover Normal -> Emergency with one connector and internal track order.
+{
+  const lostId = "main::EP. 9 Lost";
+  const normal = [
+    "9-1-1.txt", "9-2-1.txt", "9-3-1.txt", "9-4-1.txt", "9-5-1.txt",
+    "9-6-1.txt",
+  ];
+  const emergency = [
+    "9-1-1e.txt", "9-2-1e.txt", "9-3-1e.txt", "9-4-1e.txt",
+  ];
+  const chain = (order: string[]): [string, string][] => order
+    .slice(1)
+    .map((file, index): [string, string] => [order[index], file]);
+  PLAYLIST_TREES[lostId] = {
+    nested: true,
+    groups: [[normal[0]]],
+    edges: [
+      ...chain(normal),
+      ...chain(emergency),
+      [normal[normal.length - 1], emergency[0]],
+    ],
+  };
 }

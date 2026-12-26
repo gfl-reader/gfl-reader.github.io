@@ -7,9 +7,12 @@ and `public/`; story script assets are mirrored under `public/stories` (EN) and
 ## Generated data
 
 - `src/assets/chapters.json` and `public/stories/chapters.json` are generated
-  build inputs/outputs and must remain byte-identical. They are git-ignored;
-  the generator also updates the tracked `src/data/storyline-maps.json` and
-  deletes unreferenced original story files.
+  build inputs/outputs and must remain byte-identical. This publication checkout
+  tracks them, `src/assets/chapter-images.json`, the EN `public/stories` mirror
+  and other existing generated publication files for GitHub Actions even though
+  some match `.gitignore`; keep tracked files tracked. The generator also
+  updates the tracked `src/data/storyline-maps.json` and deletes unreferenced
+  original story files.
 - Run `pnpm build-storyline-maps` after catalog/generator changes. The
   generator is idempotent; verify a second run leaves the catalogs and maps
   hash-identical. It reads the interpreter snapshot from
@@ -22,10 +25,19 @@ and `public/`; story script assets are mirrored under `public/stories` (EN) and
   routing, media, or catalog changes; `pnpm exec vite-node test/build-chart-cache.ts --check`
   verifies the cache is current.
 - `pnpm build-line-counts` regenerates `src/data/story-line-counts.json`, the EN/CN displayed-prose line weights used by the header read percentage. It reads the mirrored `public/stories` and `public/stories-cn` scripts after reader-side hidden-text filters; rerun it when story text changes.
+- `pnpm build-index` generates the git-ignored per-language Pagefind bundles `public/search/en` (from `public/stories`) and `public/search/zh` (from `public/stories-cn`, skipping untranslated files) used by the Full-text Search modal. `pnpm dev` and `pnpm build-only` run it automatically; it skips rebuilding while the catalog and mirrored scripts are unchanged. Do not re-add client-side jieba tokenization for English queries, and keep one language per Pagefind output directory.
 - `pnpm build-covers` regenerates `src/assets/chapter-images.json` fallback
   covers from story backgrounds. Explicit covers/crops live in
   `src/data/cover-choices.json` and `src/data/cover-crops.json`, keyed by
   chapter display name.
+- `pnpm build-collection-portraits` regenerates `src/data/collection-portraits.json`
+  (each anniversary/letters story's in-chapter portrait and default chapter
+  background) from `src/data/collection-face-anchors.json`. Those bust anchors
+  feed the shared Skin Stories face-alignment code with a larger uncapped face
+  width; collection doll names use the IOP Wiki canonical names.
+- Catalog order for Minor Events, Collabs and Griffin Memories is the original
+  (CN) release order; event names/stages/trees are evidence-checked against the
+  interpreter, Elmo Library and the local playlist-nodes archive.
 - Evidence and audit decisions are recorded in `docs/storyline-map-audit.md`;
   keep it current when restructuring catalog data.
 
@@ -34,6 +46,18 @@ and `public/`; story script assets are mirrored under `public/stories` (EN) and
 `pnpm type-check`, `pnpm lint:check`, `pnpm exec vitest run test --exclude .scratch/**`,
 `pnpm build-only`. The `.scratch/` folder contains local research/work copies
 (including copied tests) and must not be committed or treated as source.
+
+## Git
+
+- The checkout and `origin` use SHA-256 object IDs. `main` tracks
+  `origin/main` at <https://github.com/gfl-reader/gfl-reader.github.io>; push
+  directly with `git push origin main` and never recreate snapshot commits via a
+  scratch clone or archive overlay. The legacy SHA-1 remotes and duplicate
+  `gfl-reader` remote were removed during the SHA-256 migration.
+- Merge commit `db09040` records the converted 262-commit local SHA-1 history
+  as its second parent alongside the published `origin/main` lineage as its
+  first parent; its tree is the published tree. The pre-migration Git directory
+  is backed up at `.scratch/git-migrate/sha1-original.git`.
 
 ## Working agreement
 
@@ -47,3 +71,8 @@ and `public/`; story script assets are mirrored under `public/stories` (EN) and
   particles). The master toggle is labeled "Disable animations" and turns all
   animations off. Do not add animation-speed settings/config, helper
   descriptions, or video/PV and credits-roll toggles.
+- Poincaré Recurrence, Fixed Point and Longitudinal Strain credits are separate
+  timeline `Credits` nodes (not inline END markers or movies). Their epilogues
+  after the END title live in `*-postcredits.txt` catalog nodes; the ED song is
+  already playing from the earlier raw BGM line. Slow Shock's native credits
+  follow the same separate `Credits` node convention without renaming Platform.

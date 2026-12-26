@@ -35,7 +35,7 @@ function flushPromises(): Promise<void> {
 }
 
 describe('injected story-video directives', () => {
-  it('emits one video directive on every mirrored cue line for all 43 cues', () => {
+  it('emits one video directive on every mirrored cue line for all 47 cues', () => {
     let checked = 0;
     Object.entries(STORY_VIDEO_CUE_DATA.stories).forEach(([story, cues]) => {
       const source = readFileSync(resolve(storiesDir, story), 'utf8');
@@ -62,7 +62,7 @@ describe('injected story-video directives', () => {
       });
     });
     expect(checked).toBe(allCues.length);
-    expect(checked).toBe(44);
+    expect(checked).toBe(47);
   });
 
   it('injects cutscene, transition and overlay kinds with their native wait flags', () => {
@@ -154,7 +154,7 @@ describe('story-video directive parsing', () => {
       });
       expect(isValidStoryVideoName(cue.video)).toBe(true);
     });
-    expect(allCues.filter((cue) => cue.kind === 'cutscene')).toHaveLength(21);
+    expect(allCues.filter((cue) => cue.kind === 'cutscene')).toHaveLength(24);
     expect(allCues.filter((cue) => cue.kind === 'transition')).toHaveLength(7);
     expect(allCues.filter((cue) => cue.kind === 'overlay')).toHaveLength(16);
   });
@@ -184,7 +184,14 @@ describe('story-video directive parsing', () => {
   it('accepts every installed videoCode and rejects path-like or suffixed names', () => {
     Object.values(STORY_VIDEO_DEFINITIONS).forEach((definition) => {
       expect(definition.videoCode).not.toContain('.usm');
-      expect(definition.file).toBe(`${definition.videoCode}.usm.bytes`);
+      if (definition.runtime === 'native-old-ed') {
+        expect(definition.file).toBe('');
+        expect(definition.videoCode).toBe(definition.endingId === '2021summer'
+          ? '2021Summer_Credit' : definition.endingId === '2022winter'
+            ? '2022Winter_Credit' : '2022Summer_Credit');
+      } else {
+        expect(definition.file).toBe(`${definition.videoCode}.usm.bytes`);
+      }
       expect(isValidStoryVideoName(definition.videoCode)).toBe(true);
     });
     const rejected = [
@@ -212,6 +219,10 @@ describe('mirrored /pv media mapping', () => {
   it('maps every cue videoCode to an existing non-empty /pv/<video>.mp4 file', () => {
     const hostedOnYouTube = new Set(['202412Activity_ED', '202509Activity_ED1']);
     allCues.forEach((cue) => {
+      if (cue.runtime === 'native-old-ed') {
+        expect(cue.kind).toBe('cutscene');
+        return;
+      }
       expect(storyVideoSrc(cue.video)).toBe(`/pv/${cue.video}.mp4`);
       if (hostedOnYouTube.has(cue.video)) return;
       const file = resolve(pvDir, `${cue.video}.mp4`);
@@ -228,6 +239,7 @@ describe('mirrored /pv media mapping', () => {
     const removedLocalFilms = ['202412Activity_ED', '202509Activity_ED1'];
     const expected = Object.values(STORY_VIDEO_DEFINITIONS)
       .filter((definition) => definition.kind !== 'test'
+        && definition.runtime !== 'native-old-ed'
         && !removedLocalFilms.includes(definition.videoCode))
       .map((definition) => `${definition.videoCode}.mp4`)
       .sort();

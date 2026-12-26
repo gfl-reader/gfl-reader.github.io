@@ -273,6 +273,7 @@ function computeImageProperties() {
         ] as [number, number],
         offset: prefab.offset,
         rootPosition: prefab.position,
+        pivot: prefab.pivot,
       },
     } : {}),
   });

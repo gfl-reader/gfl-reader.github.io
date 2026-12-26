@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  onUnmounted, reactive, watch,
+  nextTick, onUnmounted, reactive, ref, watch,
 } from 'vue';
 
 import type { EventMediaLink } from '../../story/eventMedia';
@@ -8,6 +8,8 @@ import { markMediaPlayed } from '../../story/progress';
 import {
   StoryVideoRuntime, type StoryVideoFinishReason,
 } from '../../story/storyVideoRuntime';
+import ChapterEndCard from './ChapterEndCard.vue';
+import type { ChapterEndCardProps } from './chapterEnd';
 import StoryVideoLayer from './StoryVideoLayer.vue';
 
 interface MediaJump {
@@ -21,12 +23,18 @@ const props = defineProps<{
   next?: MediaJump;
   /** Chapter-start playback continues into the chapter; dedicated PV buttons do not. */
   autoContinue?: boolean;
+  /**
+   * End-of-chapter card to show after an ED reached from the finished
+   * chapter. When present it replaces automatic chapter navigation.
+   */
+  endMenu?: ChapterEndCardProps;
 }>();
 
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{
   (event: 'home'): void,
   (event: 'navigate', key: string): void,
+  (event: 'open-map'): void,
 }>();
 
 /**
@@ -35,10 +43,19 @@ const emit = defineEmits<{
  * it never touches story lines or the native wait=1 gate.
  */
 const mediaRuntime = reactive(new StoryVideoRuntime());
+const showEndMenu = ref(false);
 
 function playMedia() {
   mediaRuntime.finish();
   mediaRuntime.startEmbeddedMedia(props.media);
+}
+
+function replayMedia() {
+  showEndMenu.value = false;
+  mediaRuntime.finish();
+  nextTick(() => {
+    playMedia();
+  });
 }
 
 function advanceAfterMedia(reason: StoryVideoFinishReason) {
@@ -47,6 +64,10 @@ function advanceAfterMedia(reason: StoryVideoFinishReason) {
   }
   // Mark the media as played so it is skipped on re-visit.
   markMediaPlayed(props.media.key);
+  if (props.endMenu) {
+    showEndMenu.value = true;
+    return;
+  }
   if (props.autoContinue !== false && props.next) {
     emit('navigate', props.next.key);
   } else {
@@ -54,7 +75,24 @@ function advanceAfterMedia(reason: StoryVideoFinishReason) {
   }
 }
 
-watch(() => props.media.key, playMedia, { immediate: true });
+function navigateFromEndMenu(key: string) {
+  if (key === props.media.key) {
+    replayMedia();
+    return;
+  }
+  showEndMenu.value = false;
+  emit('navigate', key);
+}
+
+function homeFromEndMenu() {
+  showEndMenu.value = false;
+  emit('home');
+}
+
+watch(() => props.media.key, () => {
+  showEndMenu.value = false;
+  playMedia();
+}, { immediate: true });
 
 onUnmounted(() => {
   mediaRuntime.finish();
@@ -64,6 +102,12 @@ onUnmounted(() => {
 <template>
   <div class="event-media-view">
     <story-video-layer :runtime="mediaRuntime" @finish="advanceAfterMedia" />
+    <chapter-end-card v-if="showEndMenu && endMenu"
+      v-bind="endMenu"
+      @navigate="navigateFromEndMenu"
+      @home="homeFromEndMenu"
+      @open-map="emit('open-map')"
+      @stay="showEndMenu = false" />
   </div>
 </template>
 

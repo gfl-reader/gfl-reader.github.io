@@ -1,7 +1,8 @@
 import { assert, describe, test } from 'vitest';
 
 import {
-  isResumableReadingRecord, sequentialCheckpointPlan, unfinishedReadingTarget,
+  isResumableReadingRecord, isStartingLineReadingRecord, sequentialCheckpointPlan,
+  unfinishedReadingTarget,
   type ReadingCursorRecord,
 } from '../src/story/readingCheckpoint';
 
@@ -112,5 +113,26 @@ describe('reopening an unfinished chapter', () => {
     assert.equal(isResumableReadingRecord({
       status: 'reading', save: 's', snapshot: { ended: true },
     }), false);
+  });
+
+  test('a saved cursor on the opening turn is not offered as a resume point', () => {
+    const openingLine: ReadingCursorRecord = {
+      ...reading(10), history: [{ narrator: '', line: 'First line' }],
+    };
+    const openingChoice: ReadingCursorRecord = { ...reading(11), history: [] };
+    const afterFirst: ReadingCursorRecord = {
+      ...reading(12),
+      history: [
+        { narrator: '', line: 'First line' },
+        { narrator: '', line: 'Second line' },
+      ],
+    };
+    assert.equal(isStartingLineReadingRecord(openingLine), true);
+    assert.equal(isStartingLineReadingRecord(openingChoice), true);
+    assert.equal(isStartingLineReadingRecord(afterFirst), false);
+    assert.equal(isStartingLineReadingRecord(finished), false);
+    assert.equal(isStartingLineReadingRecord(undefined), false);
+    // Legacy/unbounded records have no display history; keep offering resume.
+    assert.equal(isStartingLineReadingRecord(reading(13)), false);
   });
 });

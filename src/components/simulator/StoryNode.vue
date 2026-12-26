@@ -3,7 +3,7 @@ import { NIcon } from 'naive-ui';
 import { Handle, Position } from '@vue-flow/core';
 import { computed } from 'vue';
 import {
-  ArticleFilled, MusicNoteFilled, PlayCircleFilled,
+  ArticleFilled, MapFilled, MusicNoteFilled, PlayCircleFilled,
 } from '@vicons/material';
 
 // eslint-disable-next-line import/no-unresolved
@@ -19,7 +19,7 @@ const props = defineProps<{
     label: string,
     group?: number;
     status?: 'unread' | 'reading' | 'read';
-    media?: 'pv' | 'song' | 'credits';
+    media?: 'pv' | 'song' | 'credits' | 'gameplay';
   },
 }>();
 const svg = computed(() => {
@@ -41,6 +41,7 @@ const svg = computed(() => {
       <play-circle-filled v-if="data.media === 'pv'" />
       <music-note-filled v-else-if="data.media === 'song'" />
       <article-filled v-else-if="data.media === 'credits'" />
+      <map-filled v-else-if="data.media === 'gameplay'" />
       <span v-else v-html="svg"></span>
     </n-icon>
     <span class="label">{{ data.label }}</span>
@@ -93,6 +94,13 @@ const svg = computed(() => {
 }
 .story-node.media-credits > .label {
   color: #ffab91;
+  font-weight: 600;
+}
+.story-node.media-gameplay {
+  border-color: #4dd0e1aa;
+}
+.story-node.media-gameplay > .label {
+  color: #80deea;
   font-weight: 600;
 }
 .story-node > .label {

@@ -12,6 +12,8 @@ import {
   type StoryVideoFinishReason, type StoryVideoRequest, type StoryVideoRuntimeHandle,
 } from '../../story/storyVideoRuntime';
 import StoryCreditsLayer from './StoryCreditsLayer.vue';
+import SlowShockCreditsLayer from './SlowShockCreditsLayer.vue';
+import NativeOldEdCreditsLayer from './NativeOldEdCreditsLayer.vue';
 
 const props = defineProps<{
   /** Shared runtime: native StoryTeller cues and event PV/ED routes. */
@@ -31,6 +33,9 @@ const emit = defineEmits<{
 const embedded = computed(() => props.runtime.embedded);
 const native = computed(() => props.runtime.active);
 const credits = computed(() => props.runtime.credits);
+const slowShock = computed(() => props.runtime.slowShock);
+const nativeOldEd = computed(() => props.runtime.nativeOldEd);
+const endingMarker = computed(() => props.runtime.endingMarker);
 const overlayMedia = computed(() => props.runtime.media);
 const nativeSrc = computed(() => {
   const video = native.value?.video;
@@ -47,7 +52,7 @@ const nativeMuted = computed(() => {
   return !findStoryVideoDefinition(native.value.video)?.embeddedAudio;
 });
 const skipVisible = computed(() => {
-  if (embedded.value || credits.value) {
+  if (embedded.value || credits.value || endingMarker.value || slowShock.value || nativeOldEd.value) {
     return true;
   }
   return isStoryVideoSkippable(native.value?.video, STORY_VIDEO_DEFINITIONS);
@@ -188,7 +193,7 @@ function observeSkipButton() {
 watch(skipVisible, observeSkipButton, { flush: 'post' });
 
 function finish(reason: StoryVideoFinishReason) {
-  if (!props.runtime.media) {
+  if (!props.runtime.media && !props.runtime.slowShock) {
     return;
   }
   props.runtime.finish();
@@ -196,11 +201,10 @@ function finish(reason: StoryVideoFinishReason) {
 }
 
 function onOverlayClick() {
-  // Native movies keep the established click-to-dismiss behaviour. A hosted
-  // iframe owns its own clicks; only its Skip control (or natural end) closes it.
-  if (native.value) {
-    finish('dismissed');
-  } else if (credits.value && props.runtime.creditsAtEnd) {
+  // Videos, ending films and ending markers are never skipped by clicking
+  // their stage; only the Skip button (or natural completion) closes them.
+  // A finished credits roll can still be dismissed on click.
+  if (credits.value && props.runtime.creditsAtEnd) {
     // After the roll holds on the thank-you section, clicking the screen
     // returns to the story through StoryTeller's fade transition.
     emit('credits-dismiss');
@@ -332,8 +336,10 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <transition name="pv-overlay">
   <div v-if="overlayMedia" class="pv-overlay"
-    :class="{ 'event-media-overlay': embedded, 'credits-overlay': credits }"
+    :class="{ 'event-media-overlay': embedded, 'credits-overlay': credits,
+      'ending-marker-overlay': endingMarker }"
     @click.stop="onOverlayClick" @mousedown.stop>
     <story-credits-layer v-if="credits" :key="credits.key" :credits="credits.credits"
       :duration-seconds="credits.durationSeconds"
@@ -355,16 +361,40 @@ onUnmounted(() => {
         Open media on YouTube (opens in a new tab)
       </a>
     </template>
+    <div v-else-if="endingMarker" class="ending-marker-card" role="status" aria-live="polite">
+      <span class="ending-marker-kicker">LOCAL ED MARKER</span>
+      <h2 class="ending-marker-title">{{ endingMarker.title }}</h2>
+      <p class="ending-marker-status">{{ endingMarker.reason }}</p>
+      <p class="ending-marker-detail">
+        The original in-game ending film is held at this point in the story.
+        This local mirror has a marker for it, not a substitute video.
+      </p>
+      <span class="ending-marker-action">Press Skip to continue</span>
+    </div>
+    <slow-shock-credits-layer v-else-if="slowShock" :key="slowShock.key"
+      :song-started-at="slowShock.songStartedAt"
+      :credits-started-at="slowShock.creditsStartedAt"
+      @complete="finish('ended')" />
+    <native-old-ed-credits-layer v-else-if="nativeOldEd" :key="nativeOldEd.key"
+      :ending-id="nativeOldEd.endingId"
+      :song-started-at="nativeOldEd.songStartedAt"
+      :credits-started-at="nativeOldEd.creditsStartedAt"
+      @complete="finish('ended')" />
   <video v-else-if="native" :key="native.video" ref="videoEl" class="pv-video"
     :src="nativeSrc" autoplay
     :muted="nativeMuted" playsinline
       @loadeddata="startNativeVideo" @canplay="startNativeVideo"
       @ended="finish('ended')" @error="finish('error')" />
   </div>
+  </transition>
 
   <div v-if="skipVisible" class="timeline-widget video-skip-mode">
     <button ref="skipButtonEl" type="button" class="timeline-toggle video-skip"
-      :aria-label="credits ? 'Skip credits' : embedded ? 'Skip media' : 'Skip video'"
+      :aria-label="credits ? 'Skip credits'
+        : slowShock ? 'Skip ending credits'
+        : nativeOldEd ? 'Skip ending credits'
+        : endingMarker ? 'Continue past ED marker'
+          : embedded ? 'Skip media' : 'Skip video'"
       @click="onSkipClick">
       <svg class="timeline-frame" aria-hidden="true" :viewBox="skipViewBox"
         preserveAspectRatio="none">
@@ -386,6 +416,15 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   background: #000;
+}
+.pv-overlay-leave-active {
+  transition: opacity 280ms ease;
+}
+.pv-overlay-leave-to {
+  opacity: 0;
+}
+.story-background.motion-disabled .pv-overlay-leave-active {
+  transition: none;
 }
 .pv-video {
   width: 100%;
@@ -435,5 +474,46 @@ onUnmounted(() => {
   height: 100%;
   color: #fdb300;
   text-decoration: underline;
+}
+.ending-marker-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(680px, 86vw);
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px dashed rgba(255, 214, 153, 0.55);
+  background: rgba(17, 20, 28, 0.92);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 0 48px rgba(0, 0, 0, 0.7);
+}
+.ending-marker-kicker {
+  color: #f6c177;
+  font: 600 0.76rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.2em;
+}
+.ending-marker-title {
+  margin: 16px 0 8px;
+  color: #fff;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  line-height: 1.2;
+}
+.ending-marker-status {
+  margin: 0;
+  color: #f6c177;
+  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  font-weight: 600;
+}
+.ending-marker-detail {
+  max-width: 54ch;
+  margin: 14px 0 22px;
+  color: rgba(236, 240, 248, 0.8);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+.ending-marker-action {
+  color: rgba(236, 240, 248, 0.62);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
 }
 </style>

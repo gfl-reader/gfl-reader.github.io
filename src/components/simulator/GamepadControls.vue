@@ -700,9 +700,10 @@ function handleAction(action: GamepadAction) {
   const videoOverlay = visibleIn<HTMLElement>(background, '.pv-overlay')[0];
   if (videoOverlay) {
     if (action === 'back') {
-      videoOverlay.click();
-    } else if (action === 'advance') {
-      dispatchSpace();
+      // Movies can only be skipped through the Skip button; gamepad B
+      // activates that control instead of dismissing the stage on click.
+      const skipButton = visibleIn<HTMLButtonElement>(background, 'button.video-skip')[0];
+      skipButton?.click();
     }
     return;
   }

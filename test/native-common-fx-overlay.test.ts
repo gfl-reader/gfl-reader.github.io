@@ -311,7 +311,8 @@ describe('native common-effect runtime descriptors', () => {
     expect(story).toContain("import NativeCommonFxOverlay from './NativeCommonFxOverlay.vue'");
     expect(story).toContain('const nativeFxCodes = computed(() => commonFxCodes.value.filter((code) => code in NATIVE_FX));');
     expect(story).toContain('<common-effects-layer :codes="proceduralFxCodes"');
-    expect(story).toContain('<native-common-fx-overlay :codes="nativeFxCodes"');
+    expect(story).toContain('<native-common-fx-overlay :codes="nativeBelowPortraitFxCodes"');
+    expect(story).toContain('<native-common-fx-overlay :codes="nativeAbovePortraitFxCodes"');
     expect(story).toContain('@native-fallback="onNativeFxFallback"');
     expect(overlay).toContain("emit('native-fallback', entry.code)");
     expect(overlay).toContain('sampleUiAnimation(layer.clip, clipTime)');

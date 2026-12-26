@@ -16,7 +16,7 @@ import '@vue-flow/minimap/dist/style.css';
 import { CHAPTER_GROUPS, CHAPTER_VIRTUAL_NODES } from './edges';
 import StoryNode from './StoryNode.vue';
 import {
-  gridEdgePath, layoutStoryChart, type GridBounds, type GridNode,
+  gridEdgePath, layoutStoryChart, storyNodeWidth, type GridBounds, type GridNode,
 } from './chartLayout';
 import { bakedRouteMap, lookupBakedStageChart } from './chartBake';
 import { gridEdgeKey, routeGridEdges } from './gridRouting';
@@ -25,7 +25,8 @@ import { navigation } from '../../story/navigation';
 import { chapters as chapterPresets } from '../../story/chapterData';
 import {
   activeStageEdgeIds, buildStageChartGraph, canonicalRouteForDeadEnds,
-  chapterHasDeadEnds, type StageMediaKind, type StageMediaNodeInfo,
+  chapterHasDeadEnds, type StageChartGraph, type StageGraphMediaKind,
+  type StageMediaNodeInfo,
 } from './stageChartGraph';
 import { isDualRandomnessChapterName } from '../../story/dualRandomness';
 import {
@@ -35,6 +36,48 @@ import {
   LONGITUDINAL_CHARACTER_LANES, LONGITUDINAL_STRAIN_CHAPTER,
 } from '../../story/longitudinalStrain';
 import { buildDualRandomnessChart } from './dualRandomnessChart';
+import {
+  hasPoincareGameplayMap, poincareGameplayStageNodes,
+} from '../../story/poincareGameplay';
+
+/**
+ * Splice native gameplay-map stages into the stage selector as real nodes
+ * immediately after the story node they follow.
+ */
+function withPoincareGameplayStages(input: StageChartGraph): StageChartGraph {
+  const nodes = [...input.nodes];
+  const edges = [...input.edges];
+  const media = { ...input.media };
+  const grouped = new Map<string, string[]>();
+  poincareGameplayStageNodes().forEach((stage) => {
+    nodes.push({
+      id: stage.key,
+      label: stage.label,
+      width: storyNodeWidth(stage.label),
+      media: 'gameplay',
+    });
+    media[stage.key] = { kind: 'gameplay', label: stage.label };
+    const group = grouped.get(stage.afterStoryKey) ?? [];
+    group.push(stage.key);
+    grouped.set(stage.afterStoryKey, group);
+  });
+  grouped.forEach((gameKeys, afterStoryKey) => {
+    const existingTargets = edges
+      .filter((edge) => edge.source === afterStoryKey)
+      .map((edge) => edge.target);
+    for (let index = edges.length - 1; index >= 0; index -= 1) {
+      if (edges[index].source === afterStoryKey) edges.splice(index, 1);
+    }
+    edges.push({ source: afterStoryKey, target: gameKeys[0] });
+    for (let index = 0; index + 1 < gameKeys.length; index += 1) {
+      edges.push({ source: gameKeys[index], target: gameKeys[index + 1] });
+    }
+    existingTargets.forEach((target) => {
+      edges.push({ source: gameKeys[gameKeys.length - 1], target });
+    });
+  });
+  return { nodes, edges, media };
+}
 
 function chapterForGraph(id: string) {
   const separator = id.indexOf('::');
@@ -64,7 +107,7 @@ interface NodeData {
   group?: number;
   status?: 'unread' | 'reading' | 'read';
   /** PV, credits roll, or event ED shown on the stage selector. */
-  media?: StageMediaKind;
+  media?: StageGraphMediaKind;
   laneId?: 'commander' | 'angelia';
 }
 
@@ -127,6 +170,8 @@ function layout(chapter: string) {
       media: {} as Record<string, StageMediaNodeInfo>,
     }
     : buildStageChartGraph(chapterEntry, chapterEdges, CHAPTER_VIRTUAL_NODES[props.epName] ?? []);
+  const chartGraph = !dualChart && hasPoincareGameplayMap(chapterEntry.name)
+    ? withPoincareGameplayStages(graph) : graph;
   const branchGraph = navigation.branchGraphForChapter(chapterEntry);
   // The bright canonical line is reserved for chapters that actually have
   // dead-end branches; ordinary branching chapters stay muted.
@@ -135,32 +180,32 @@ function layout(chapter: string) {
     ? navigation.routeForEntry(props.focusKey)
     : undefined;
   const activeEdgeIds = activeRoute
-    ? activeStageEdgeIds(graph.edges, graph.media, activeRoute.steps)
+    ? activeStageEdgeIds(chartGraph.edges, chartGraph.media, activeRoute.steps)
     : new Set<string>();
   const canonicalRoute = canonicalRouteForDeadEnds(branchGraph);
   // Baked layouts/routes match this exact graph. An adjusted graph or the
   // editable chart misses the signature and is laid out/routed live.
   const baked = props.editable
     ? undefined
-    : lookupBakedStageChart(chapter, graph.nodes, graph.edges, canonicalRoute);
-  let result: { nodes: GridNode[]; edges?: typeof graph.edges; bounds: GridBounds };
+    : lookupBakedStageChart(chapter, chartGraph.nodes, chartGraph.edges, canonicalRoute);
+  let result: { nodes: GridNode[]; edges?: typeof chartGraph.edges; bounds: GridBounds };
   if (baked) {
-    result = { nodes: baked.nodes, edges: graph.edges, bounds: baked.bounds };
+    result = { nodes: baked.nodes, edges: chartGraph.edges, bounds: baked.bounds };
   } else if (dualChart) {
     result = { nodes: dualChart.nodes, edges: dualChart.edges, bounds: dualChart.bounds };
   } else {
-    result = layoutStoryChart(graph.nodes, graph.edges, { canonicalRoute });
+    result = layoutStoryChart(chartGraph.nodes, chartGraph.edges, { canonicalRoute });
   }
   const gridById = new Map(result.nodes.map((node) => [node.id, node]));
   const routedPaths = baked
-    ? bakedRouteMap(graph.edges, baked.paths)
-    : routeGridEdges(result.nodes, graph.edges);
+    ? bakedRouteMap(chartGraph.edges, baked.paths)
+    : routeGridEdges(result.nodes, chartGraph.edges);
   const groupedNodes = result.nodes.map((node): Node<NodeData> => {
     const dualMeta = dualChart?.meta.get(node.id);
-    const successors = new Set(graph.edges
+    const successors = new Set(chartGraph.edges
       .filter((edge) => edge.source === node.id)
       .map((edge) => edge.target));
-    const media = graph.media[node.id];
+    const media = chartGraph.media[node.id];
     let nodeType: NodeData['type'] = 'square';
     if (dualMeta?.kind === 'hub') {
       nodeType = 'star';
@@ -190,7 +235,7 @@ function layout(chapter: string) {
       data,
     };
   });
-  const mappedEdges = graph.edges.map((edge) => {
+  const mappedEdges = chartGraph.edges.map((edge) => {
     const source = gridById.get(edge.source);
     const target = gridById.get(edge.target);
     const id = `${edge.source}_${edge.target}`;

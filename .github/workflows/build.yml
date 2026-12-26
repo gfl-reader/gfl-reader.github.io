@@ -22,8 +22,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          # Fork PRs have their head branch in the contributor's repo, not here.
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.head_ref || github.ref_name }}
       - name: Setup pnpm
         uses: pnpm/action-setup@v6.1.1

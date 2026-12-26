@@ -21,11 +21,12 @@
  * argument names the ending/credits movie directly. The seven names that have
  * an exact-name installed `StreamingAssets/Res/Pc/<NAME>.usm.bytes` are mapped
  * like blocking narrative inserts (`kind: "cutscene"`, `wait: true`, no
- * `endBackgroundId`), with `opcode: "Credits2"` on the definition. Older
- * `*_Credit` names without an installed USM are kept in
- * `unresolvedCredits2` and are never injected; the interpreter-documented
- * `-99-1-1.txt` development test file is recorded in
- * `excludedTestCredits2`.
+ * `endBackgroundId`), with `opcode: "Credits2"` on the definition. Three older
+ * `*_Credit` names are NOT movies: the installed resource_avglanguage.ab holds
+ * Unity UI PlayableDirector/Timeline prefabs for them, recreated deterministically
+ * by `nativeOldEd.ts` (`runtime: "native-old-ed"`). Zero Charge remains in
+ * `unresolvedCredits2` and is never injected; the interpreter-documented
+ * `-99-1-1.txt` development test file is recorded in `excludedTestCredits2`.
  */
 import PV_CUE_DATA from '../data/pv-cues.json';
 
@@ -75,6 +76,11 @@ export interface StoryVideoDefinition {
   playerLua: string | null;
   /** Numeric prefab child 1; the Lua callback restores this background id on end. */
   endBackgroundId: number | null;
+  /** Present for the three older Credits2 prefabs that are native UI timelines, not movies. */
+  runtime?: 'native-old-ed';
+  endingId?: '2021summer' | '2022winter' | '2022summer';
+  /** Installed prefab/Timeline timing, clocks and extraction provenance. */
+  nativeTimeline?: Record<string, unknown>;
 }
 
 export interface StoryVideoCue {
@@ -91,6 +97,8 @@ export interface StoryVideoCue {
   kind: StoryVideoKind;
   /** Raw payload contains `wait=1`; the AVG controller waits for the effect to end. */
   wait: boolean;
+  /** Native older Credits2 UI/Timeline presentation (not a movie). */
+  runtime?: 'native-old-ed';
   endBackgroundId: number | null;
 }
 

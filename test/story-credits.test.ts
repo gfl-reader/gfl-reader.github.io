@@ -254,8 +254,9 @@ describe('in-chapter credits sequences', () => {
     assert.ok(requestNextLine.includes('if (videoRuntime.credits) {'));
     assert.ok(requestNextLine.includes('if (videoRuntime.creditsAtEnd) {'));
     assert.ok(requestNextLine.includes('dismissCreditsWithFade().catch('));
-    assert.ok(requestNextLine.indexOf('if (videoRuntime.credits) {')
-      < requestNextLine.indexOf('closeStoryVideo();'));
+    // Movies never close on Space/click; the credits branch stays first and
+    // only the Skip control dismisses rolling credits.
+    assert.ok(!requestNextLine.includes('closeStoryVideo();'));
     // Clicking the credits stage is disabled in CSS too.
     const creditsLayer = fs.readFileSync('src/components/viewer/StoryCreditsLayer.vue', 'utf8');
     assert.ok(creditsLayer.includes('cursor: default;'));

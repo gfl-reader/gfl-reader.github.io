@@ -230,6 +230,20 @@ const REMOVED_FILES = new Set([
   'battleavg/-52-dxg.txt',
 ]);
 
+// Original source files deliberately excluded from every story node. Maze Guess
+// keeps its five one-line gameplay tutorial cards on disk as mirrored source
+// material even though its ten curated mission nodes do not bundle them.
+const RETAINED_UNREFERENCED_FILES = new Set([
+  '-59-t1.txt', '-59-t2.txt', '-59-t3.txt', '-59-t4.txt', '-59-t5.txt',
+  // Glory Day mirror duplicate of -19-3-2.txt (byte-identical); retained as
+  // source material but not read twice inside Waiting For You!
+  '-19-3-2first.txt',
+  // EP. 11 Great Escape alternate copy of point9292 (CN byte-identical to
+  // 11-4-4e-point9292.txt, EN slightly reworded); retained as source
+  // material but not reread inside Great Escape or promoted to a new node.
+  '11-10-4-point9292.txt',
+]);
+
 // Curated display titles for chapters/extras whose raw names are not usable.
 // Source priority: (1) official English archive titles from Elmo Library
 // (book table of contents / chapter pages), including its normalized
@@ -330,20 +344,6 @@ const MIRROR_TITLES: Record<string, string> = {
   '-61-3-1.txt': 'Endgame Puzzle',
   '-61-3-2.txt': 'Cognitive Dimension',
   '-61-3-3.txt': 'Perfect Promotion',
-  // Event: Maze Guess point scenes (descriptive; neither catalog titles them).
-  '-59-a-1-point1.txt': 'Where Is Sis 16?',
-  '-59-a-1-point2.txt': 'A Copy of the Last Mission',
-  '-59-a-1-point3.txt': 'Déjà Vu',
-  '-59-a-2-point1.txt': 'Operation Viper',
-  '-59-a-2-point2.txt': "Operation Viper's Echoes",
-  '-59-a-3-point1.txt': 'Rest and Repairs',
-  '-59-a-3-point2.txt': "The Team's Resolve",
-  '-59-b-2-point1.txt': 'No Secrets in the Virtual World',
-  '-59-b-2-point2.txt': 'The Next Gamble',
-  '-59-c-1-point1.txt': 'Civilian Dolls Like Us',
-  '-59-c-1-point2.txt': 'The Unremarkable Ones',
-  '-59-m-point2.txt': 'Alongside AR Team',
-  '-59-m-point3.txt': 'No Extra Pay',
   // Event: The Photo Studio Mystery. The upstream English catalog had every
   // Episode I-VII title shifted onto the following file, contradicting both
   // the interpreter episode names and Elmo Library. These are Elmo's official
@@ -945,7 +945,16 @@ function applyPlaylistStoryOverrides(chapters: Chapters): void {
         const first = story.files[0];
         return [Array.isArray(first) ? first[0] : first, story];
       }));
-      const order = [...firstGroup, ...edgeTargets];
+      // Follow the authored edges from the root. Edge arrays may list a
+      // subtree's internal edges before the bridge into that subtree, so
+      // target-array order is not necessarily the linear reading order.
+      const nextByKey = new Map(tree.edges);
+      const order = [...firstGroup];
+      while (order.length <= stories.length) {
+        const next = nextByKey.get(order[order.length - 1]);
+        if (next === undefined) break;
+        order.push(next);
+      }
       if (order.length !== stories.length
         || new Set(order).size !== stories.length
         || order.some((key) => !byKey.has(key))) return;
@@ -1491,6 +1500,18 @@ function main() {
   // the credits-bearing node stops at the roll cue and the epilogue follows
   // as its own node in the catalog/map/reading timeline.
   const CREDITS_POST_STORY_FILES: Record<string, { after: string; name: string }[]> = {
+    // Installed older Credits2 endings: the original node stops at its END
+    // title; the post-credits script starts with the actual Credits2 cue so
+    // normal reading opens the native timeline there before the epilogue.
+    'EP. 13.75 Poincaré Recurrence': [
+      { after: '-48-6-12.txt', name: '-48-6-12-postcredits.txt' },
+    ],
+    'EP. 13.8 Fixed Point': [
+      { after: '-51-4-14.txt', name: '-51-4-14-postcredits.txt' },
+    ],
+    'EP. 13.9 Longitudinal Strain': [
+      { after: '-54-o-15.txt', name: '-54-o-15-postcredits.txt' },
+    ],
     'EP. 13.5 Mirror Stage': [
       { after: '-44-b4-4-2.txt', name: '-44-b4-4-2-postcredits.txt' },
     ],
@@ -1859,7 +1880,7 @@ function main() {
         type,
         name: chapter.name,
         source: curatedSource,
-        nested: true,
+        ...(curatedTree.nested === false ? {} : { nested: true }),
         ...(curatedTree.virtualNodes?.length
           ? { virtualNodes: curatedTree.virtualNodes.map((node) => ({ ...node })) }
           : {}),
@@ -2245,7 +2266,7 @@ function main() {
   const storiesDir = path.join(root, 'public/stories');
   let filesDeleted = 0;
   originalFiles.forEach((file) => {
-    if (referenced.has(file)) return;
+    if (referenced.has(file) || RETAINED_UNREFERENCED_FILES.has(file)) return;
     const target = path.resolve(storiesDir, file);
     if (!target.startsWith(path.resolve(storiesDir) + path.sep)) {
       throw new Error(`refusing to delete outside stories directory: ${file}`);

@@ -3,15 +3,18 @@ import type { ChapterBranchGraph } from '../../story/branches';
 import { eventMediaForChapter, type EventMediaLink } from '../../story/eventMedia';
 import { storyNodeTitle } from '../../story/display';
 import { creditsTimelineKey, getStoryCreditsCues } from '../../story/storyCredits';
+import { relocatedEventEdForChapter } from '../../story/relocatedEventEd';
 import { storyNodeWidth } from './chartLayout';
 
 export type StageMediaKind = 'pv' | 'song' | 'credits';
+/** Event media plus native gameplay-map stages that open a map on click. */
+export type StageGraphMediaKind = StageMediaKind | 'gameplay';
 
 export interface StageChartNodeInput {
   id: string;
   label: string;
   width: number;
-  media?: StageMediaKind;
+  media?: StageGraphMediaKind;
 }
 
 export interface StageChartEdgeInput {
@@ -20,7 +23,7 @@ export interface StageChartEdgeInput {
 }
 
 export interface StageMediaNodeInfo {
-  kind: StageMediaKind;
+  kind: StageGraphMediaKind;
   label: string;
   /** Event-media route key for PV/ED nodes. */
   mediaKey?: string;
@@ -175,15 +178,15 @@ export function buildStageChartGraph(
   addMediaLinks(eventMedia.start, 'pv');
   addMediaLinks(eventMedia.end, 'song');
 
-  // Quantum Fluctuation's Event ED sits inside Perfect World: after the main
-  // ending part and before the separately mirrored post-credits phone call.
-  const quantumMidEd = chapter.name === 'EP. 15.9 Quantum Fluctuation'
-    && eventMedia.end.length > 0;
-  if (quantumMidEd) {
-    const before = '-77-a-46.txt';
-    const postCredits = '-77-a-46-postcredits.txt';
+  // Hosted Event EDs placed inside a chapter sit between two real story nodes:
+  // Quantum Fluctuation Perfect World -> ED -> Post-credits, and Zero Charge
+  // Eye of the Times -> ED -> Steppenwolf.
+  const relocatedEd = relocatedEventEdForChapter(chapter.name);
+  const midChapterEd = !!relocatedEd && eventMedia.end.length > 0;
+  if (relocatedEd && eventMedia.end.length > 0) {
+    const { beforeKey: before, afterKey: after } = relocatedEd;
     const direct = edges.findIndex((edge) => (
-      edge.source === before && edge.target === postCredits
+      edge.source === before && edge.target === after
     ));
     if (direct >= 0) edges.splice(direct, 1);
     const eds = eventMedia.end;
@@ -191,7 +194,7 @@ export function buildStageChartGraph(
     for (let index = 0; index + 1 < eds.length; index += 1) {
       edges.push({ source: eds[index].key, target: eds[index + 1].key });
     }
-    edges.push({ source: eds[eds.length - 1].key, target: postCredits });
+    edges.push({ source: eds[eds.length - 1].key, target: after });
   }
 
   if (eventMedia.start.length > 0) {
@@ -206,7 +209,7 @@ export function buildStageChartGraph(
       edges.push({ source: lastPv, target: root });
     });
   }
-  if (eventMedia.end.length > 0 && !quantumMidEd) {
+  if (eventMedia.end.length > 0 && !midChapterEd) {
     const outgoingNow = new Set(edges.map(({ source }) => source));
     const terminals = nodes.filter((node) => !outgoingNow.has(node.id)).map((node) => node.id);
     const eds = eventMedia.end;

@@ -15,6 +15,8 @@ export interface ReadingCursorRecord {
   status?: string;
   save?: string;
   snapshot?: { ended?: boolean };
+  /** Displayed turns saved with the cursor; the start has at most the first line. */
+  history?: readonly unknown[];
   updatedAt?: number;
 }
 
@@ -47,6 +49,19 @@ export function isResumableReadingRecord(
     && typeof record.save === 'string' && record.save !== ''
     && record.snapshot !== undefined
     && record.snapshot.ended !== true;
+}
+
+/**
+ * Whether a saved cursor is still at the node's starting turn, where resuming
+ * would only redraw the line the fresh load already shows. A record without
+ * history is treated as unknown so legacy positions keep their prompt.
+ */
+export function isStartingLineReadingRecord(
+  record: ReadingCursorRecord | undefined,
+): boolean {
+  return record?.status === 'reading'
+    && Array.isArray(record.history)
+    && record.history.length <= 1;
 }
 
 /**

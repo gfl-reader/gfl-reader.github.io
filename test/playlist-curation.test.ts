@@ -203,8 +203,9 @@ describe('playlist-derived node curation', () => {
     ]);
     const master = chapter('colab', 'Only Master');
     assert.deepEqual(master.stories.map((story) => story.name), [
-      'Imminent Collapse', 'Curiosity Killed the Cat', 'Kiana Strikes', 'Do Not Enter',
-      'Ominous Thunder', 'Swelling Desire', 'Resentment', 'I Only Hope That One Day…',
+      'The Honkai Descends', 'Curiousity Killed The Cat', 'Kiana Sorties',
+      'Entry Forbidden', 'Inauspicious Lightning', 'Swelling Desire',
+      'Resentment', 'If Only, One Day...',
     ]);
     assert.deepEqual(master.stories.map((story) => story.files), [
       ['-14-1-1.txt', '-14-1-4-point4968.txt', '-14-1-2first.txt'],

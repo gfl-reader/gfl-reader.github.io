@@ -135,6 +135,7 @@ export default defineConfig(({ mode }) => {
           '**/public/images/**',
           '**/public/audio/**',
           '**/public/covers/**',
+          '**/public/search/**',
         ],
       },
     },

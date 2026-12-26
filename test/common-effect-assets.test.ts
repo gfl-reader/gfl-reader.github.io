@@ -61,10 +61,10 @@ function pngDimensions(buffer: Buffer): { width: number; height: number } {
 }
 
 describe('native common_effect asset extraction', () => {
-  it('maps 63 codes to 88 runtime PNG files with consistent totals', () => {
+  it('maps 63 codes to 89 runtime PNG files with consistent totals', () => {
     expect(manifest.schemaVersion).toBe(1);
     expect(manifest.root).toBe('/common-fx/');
-    expect(manifest.counts).toEqual({ codes: 63, files: 88, bytes: 25483303 });
+    expect(manifest.counts).toEqual({ codes: 63, files: 89, bytes: 25487389 });
     expect(Object.keys(manifest.codes)).toHaveLength(manifest.counts.codes);
     expect(Object.keys(manifest.files)).toHaveLength(manifest.counts.files);
     const byteTotal = Object.values(manifest.files)
@@ -101,7 +101,7 @@ describe('native common_effect asset extraction', () => {
       expect(bytes[25], name).toBe(6);
       const digest = createHash('sha256').update(bytes).digest('hex');
       expect(digest, name).toBe(expected.sha256);
-      expect(expected.bundle).toMatch(/^assetparticlesother\.ab$|^resourceiconmission\.ab$|^resourceiconitems\.ab$|^resourceiconitema\.ab$|^assetmaterials\.ab$|^atlasclipscommon\.ab$|^assetanimation\.ab$/);
+      expect(expected.bundle).toMatch(/^assetparticlesother\.ab$|^resourceiconmission\.ab$|^resourceiconitems\.ab$|^resourceiconitema\.ab$|^assetmaterials\.ab$|^atlasclipscommon\.ab$|^assetanimation\.ab$|^resources\.assets$/);
       diskBytes += bytes.length;
     });
     expect(diskBytes).toBe(manifest.counts.bytes);
