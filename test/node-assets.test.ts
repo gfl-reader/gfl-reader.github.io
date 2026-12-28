@@ -12,6 +12,7 @@ import { getEnabledPrefabAudioTriggers } from '../src/story/globalSfxCoverage';
 import { StoryInterpreter } from '../src/story/interpreter';
 import { NATIVE_FX, nativeFxFileUrl } from '../src/story/nativeCommonFx';
 import { collectNodeAssetManifest } from '../src/story/nodeAssets';
+import { resolveMediaUrl } from '../src/story/remote';
 
 type FakeListener = { fn: () => void; once: boolean };
 
@@ -318,8 +319,9 @@ describe('node asset manifest collection', () => {
 
 describe('node asset lifecycle', () => {
   test('fetches complete audio bytes into a blob before playback', async () => {
+    const resolvedUrl = resolveMediaUrl('/audio/se/prefetched.m4a');
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
-      expect(String(input)).toBe('/audio/se/prefetched.m4a');
+      expect(String(input)).toBe(resolvedUrl);
       expect(init?.signal).toBeDefined();
       return {
         ok: true,
@@ -330,7 +332,7 @@ describe('node asset lifecycle', () => {
     const url = '/audio/se/prefetched.m4a';
     const element = await preloadAudio(url);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(fetchMock.mock.calls[0][0]).toBe(url);
+    expect(fetchMock.mock.calls[0][0]).toBe(resolvedUrl);
     expect(element).toBeDefined();
     expect(getPreloadedAudio(url)).toBe(element);
     expect(FakeAudio.requests).toHaveLength(1);
@@ -402,11 +404,11 @@ describe('node asset lifecycle', () => {
     expect(sharedAudio).toBeDefined();
     expect(getPreloadedAudio('/audio/bgm/theme.m4a')).toBe(sharedAudio);
     expect(FakeImage.requests).toEqual(expect.arrayContaining([
-      '/images/background/shared.png',
-      '/images/hero/used.png',
+      resolveMediaUrl('/images/background/shared.png'),
+      resolveMediaUrl('/images/hero/used.png'),
     ]));
-    expect(FakeImage.requests).not.toContain('/images/hero/unused.png');
-    expect(FakeAudio.requests).toEqual(['/audio/bgm/theme.m4a']);
+    expect(FakeImage.requests).not.toContain(resolveMediaUrl('/images/hero/unused.png'));
+    expect(FakeAudio.requests).toEqual([resolveMediaUrl('/audio/bgm/theme.m4a')]);
     expect(preloadedVideoUrl('/pv/DoomsdayClock01.mp4')).toBe('/pv/DoomsdayClock01.mp4');
 
     const imageRequestsBeforePlay = FakeImage.requests.length;
@@ -421,8 +423,12 @@ describe('node asset lifecycle', () => {
     expect(getCachedImage('/images/background/shared.png')).toBe(sharedImage);
     expect(getPreloadedAudio('/audio/bgm/theme.m4a')).toBe(audioElement);
     expect(getCachedImage('/images/hero/used.png')).toBeUndefined();
-    expect(FakeImage.requests.filter((url) => url === '/images/background/shared.png')).toHaveLength(1);
-    expect(FakeAudio.requests.filter((url) => url === '/audio/bgm/theme.m4a')).toHaveLength(1);
+    expect(FakeImage.requests.filter(
+      (url) => url === resolveMediaUrl('/images/background/shared.png'),
+    )).toHaveLength(1);
+    expect(FakeAudio.requests.filter(
+      (url) => url === resolveMediaUrl('/audio/bgm/theme.m4a'),
+    )).toHaveLength(1);
     expect(getCachedImage('/images/background/new.png')).toBeDefined();
     expect(getPreloadedAudio('/audio/se/new.m4a')).toBeDefined();
     expect(interpreter.getImage('Mate/0')?.image).toBe(getCachedImage('/images/mate/new.png'));

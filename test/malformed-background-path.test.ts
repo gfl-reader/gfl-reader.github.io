@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { canonicalImageUrl } from '../src/story/assetCache';
 import { collectNodeAssetManifest } from '../src/story/nodeAssets';
-import { isUsableAssetPath, resolveMediaUrl } from '../src/story/remote';
+import {
+  isUsableAssetPath, REMOTE_MEDIA_ORIGIN, resolveMediaUrl, USE_REMOTE_MEDIA,
+} from '../src/story/remote';
 
 describe('malformed empty-basename asset paths', () => {
   it('rejects the stray </BIN> compiled artifact but keeps real assets', () => {
@@ -15,7 +17,9 @@ describe('malformed empty-basename asset paths', () => {
     expect(isUsableAssetPath('https://gfstory-o3o.pages.dev/images/background/.png?v=1')).toBe(false);
     expect(canonicalImageUrl('/images/background/.png')).toBe('');
     expect(resolveMediaUrl('/images/background/bg-djmaxcity.png'))
-      .toBe('/images/background/bg-djmaxcity.png');
+      .toBe(USE_REMOTE_MEDIA
+        ? `${REMOTE_MEDIA_ORIGIN}/images/background/bg-djmaxcity.png`
+        : '/images/background/bg-djmaxcity.png');
   });
 
   it('does not preload the empty background from the real Glory Day script', () => {
