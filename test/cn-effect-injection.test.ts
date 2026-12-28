@@ -98,8 +98,8 @@ describe('CN effect injection mapping', () => {
   });
 
   it('covers every injected directive family including CGDelay and merged prefixes', () => {
-    expect(CN_EFFECT_COUNTS.cueOccurrences).toBe(44031);
-    expect(CN_EFFECT_COUNTS.mappedOccurrences).toBe(43779);
+    expect(CN_EFFECT_COUNTS.cueOccurrences).toBe(44034);
+    expect(CN_EFFECT_COUNTS.mappedOccurrences).toBe(43782);
     expect(CN_EFFECT_COUNTS.unmappedOccurrences).toBe(252);
     expect(CN_EFFECT_COUNTS.byFamily.cg_delay).toEqual({ total: 2906, mapped: 2897, unmapped: 9 });
     expect(CN_EFFECT_COUNTS.byFamily['visual:white-in'].mapped).toBe(307);
@@ -109,7 +109,7 @@ describe('CN effect injection mapping', () => {
     expect(CN_EFFECT_COUNTS.byFamily.bg_move.mapped).toBe(116);
     expect(CN_EFFECT_COUNTS.byFamily.common_fx.mapped).toBe(307);
     expect(CN_EFFECT_COUNTS.byFamily.sfx_drop.mapped).toBe(572);
-    expect(CN_EFFECT_COUNTS.byFamily['video:cutscene'].mapped).toBe(21);
+    expect(CN_EFFECT_COUNTS.byFamily['video:cutscene'].mapped).toBe(24);
     expect(CN_EFFECT_COUNTS.byFamily['video:transition'].mapped).toBe(7);
     expect(CN_EFFECT_COUNTS.byFamily['video:overlay'].mapped).toBe(16);
     expect(CN_EFFECT_COUNTS.byFamily['spark-start'].mapped).toBe(88);

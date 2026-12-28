@@ -297,7 +297,8 @@ describe('resolved controls propagate to the reader', () => {
   });
 
   it('native videos always play via the shared overlay at real-time, never time-scaled', () => {
-    expect(teller).toContain('} else if (kind.startsWith(\'video:\')) {\n      // Native wait=1 holds following AVG lines; ink transitions proceed.\n      // Playback is always real-time and controlled by the shared overlay.\n      videoRuntime.startFromDirective(entry);');
+    expect(teller).toContain('} else if (kind.startsWith(\'video:\')) {\n      // Playback is always real-time and controlled by the shared overlay;\n      // nextLine holds script progress while any movie overlay is still up.\n      const request = parseStoryVideoDirective(entry);');
+    expect(teller).toContain('videoRuntime.startFromDirective(entry);');
     expect(teller).not.toContain('resolvedEffects.value.video');
     expect(ANIMATION_EFFECT_IDS as readonly string[]).not.toContain('video');
     expect(teller).not.toContain('playbackRate');

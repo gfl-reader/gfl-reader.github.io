@@ -79,6 +79,10 @@ describe('global <边框>2 CGframe coverage', () => {
     const dirtyPath = new URL('../src/components/viewer/CgDirtyEffect.vue', import.meta.url);
     const dirtyEffect = readFileSync(dirtyPath, 'utf8');
     expect(dirtyEffect).toContain("getCachedImage('./cg-fx/CGframe.png')");
-    expect(dirtyEffect).not.toContain('new Image(');
+    // Spark loads its own extracted texture directly; the matte and scratch
+    // plates must come from the node image cache.
+    expect(dirtyEffect.slice(
+      dirtyEffect.indexOf('// Native root Canvas60 sibling2 CGframe matte'),
+    )).not.toContain('new Image(');
   });
 });

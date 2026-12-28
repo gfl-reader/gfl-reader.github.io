@@ -94,7 +94,7 @@ export function sampleFireEmission(
   const shapeRotation = spec.shapeRotation
     ? eulerQuaternion(spec.shapeRotation) : IDENTITY_QUAT;
   const emitterRotation = spec.emitterRotation ?? IDENTITY_QUAT;
-  const renderScale = spec.renderScale;
+  const { renderScale } = spec;
   const radiusNative = (spec.spawnRadius[0] * STAGE_W) / renderScale;
   const toStage = (localNative: Vec3): readonly [number, number, number] => {
     const world = rotate(emitterRotation, localNative);

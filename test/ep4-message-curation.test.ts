@@ -69,7 +69,7 @@ describe('EP. 4 Message Normal and Emergency reading tree', () => {
       NIGHT_KEYS.slice(1).map((key, index) => `${NIGHT_KEYS[index]}->${key}`),
     );
     expect(generated.edges).toHaveLength(3);
-    expect(generated.nested).toBeUndefined();
+    expect(generated.nested).toBe(true);
   });
 
   test('parent explicitly follows each mode and has only one rollover connector', () => {

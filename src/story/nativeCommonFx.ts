@@ -357,8 +357,11 @@ interface RawEmitter {
   gravity?: number;
   forceX: [number, number]; forceY: [number, number];
   bursts: [number, number, number][];
-  burstDetails?: { time: number; countMin: number; countMax: number; countKeysMax?: AnimKey[] | null;
-    cycleCount: number; repeatInterval: number; probability: number }[];
+  burstDetails?: {
+    time: number; countMin: number; countMax: number;
+    countKeysMax?: AnimKey[] | null;
+    cycleCount: number; repeatInterval: number; probability: number;
+  }[];
   shape: { type: number; angle: number; radius: number } | null;
   shapeType?: number; shapeAngle?: number;
   shapeEnabled?: boolean; shapeRadius?: number; shapeLength?: number;
@@ -512,9 +515,10 @@ function blendFor(file: string): number {
   return ['qms_lz.png', 'juyuan_huo01.png', 'juyuan_huo02.png', 'ddl_an_g.png',
     'cj_piaodai.png', 'avg_hudie.png', 'penqi_xx.png', 'dhsd_lz.png'].includes(file) ? 1 : 0;
 }
-const arranged = (v: readonly number[] | undefined, fallback: readonly number[]): readonly number[] => (
-  Array.isArray(v) && v.length >= 3 ? v : fallback
-);
+const arranged = (
+  v: readonly number[] | undefined,
+  fallback: readonly number[],
+): readonly number[] => (Array.isArray(v) && v.length >= 3 ? v : fallback);
 
 function particleSpecs(code: string, rawList: readonly RawEmitter[]): FxParticleSpec[] {
   const nativeOrders = recoveredOrders(code).particleOrders;
@@ -629,9 +633,18 @@ function particleSpecs(code: string, rawList: readonly RawEmitter[]): FxParticle
       anchor: raw.anchor,
       renderScale,
       simulationSpeed: raw.simulationSpeed ?? 1,
-      hierarchyScale: arranged(raw.hierarchyScale, [renderScale, renderScale, renderScale]) as readonly [number, number, number],
-      shapeRenderScale: arranged(raw.shapeRenderScale, [renderScale, renderScale, renderScale]) as readonly [number, number, number],
-      speedRenderScale: arranged(raw.speedRenderScale, [renderScale, renderScale, renderScale]) as readonly [number, number, number],
+      hierarchyScale: arranged(
+        raw.hierarchyScale,
+        [renderScale, renderScale, renderScale],
+      ) as readonly [number, number, number],
+      shapeRenderScale: arranged(
+        raw.shapeRenderScale,
+        [renderScale, renderScale, renderScale],
+      ) as readonly [number, number, number],
+      speedRenderScale: arranged(
+        raw.speedRenderScale,
+        [renderScale, renderScale, renderScale],
+      ) as readonly [number, number, number],
       spawnRadius: [(radius * renderScale) / STAGE[0], (radius * renderScale) / STAGE[1]],
       shapeAngle: angle,
       shape: {

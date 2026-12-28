@@ -37,7 +37,7 @@ const audioFile = (kind: 'se' | 'bgm', name: string) => resolve(process.cwd(), '
 // The lightweight Pages checkout sets VITE_REMOTE_MEDIA=1 and omits the
 // ignored public/audio mirror; binary asset checks only run where it exists.
 // All cue/count logic tests still run in both environments.
-const hasLocalAudio = existsSync(resolve(process.cwd(), 'public/audio/se'));
+const hasLocalAudio = existsSync(resolve(process.cwd(), 'public/audio/se/AVG_Tinnitus.m4a'));
 
 const gap = (kind: 'se' | 'bgm', path: string) => GLOBAL_SFX_ASSET_GAPS
   .find((entry) => entry.kind === kind && entry.path === path);
@@ -129,7 +129,7 @@ describe('global raw SFX/BGM coverage inventory', () => {
       .reduce((sum, cues) => sum + cues.length, 0);
     expect(total).toBe(30525);
     // Mirror Stage's post-roll SFX lines live in the restored post-credits script.
-    expect(Object.keys(GLOBAL_SFX_CUES_BY_STORY)).toHaveLength(2259);
+    expect(Object.keys(GLOBAL_SFX_CUES_BY_STORY)).toHaveLength(2260);
     Object.values(GLOBAL_SFX_CUES_BY_STORY).forEach((cues) => {
       cues.forEach((cue) => {
         expect(['SE1', 'SE2', 'SE3', 'SE', 'BGM']).toContain(cue.tag);

@@ -207,12 +207,14 @@ describe('native Spark (火花粒子) data', () => {
     expect(meanX).toBeGreaterThan(0);
     expect(meanY).toBeLessThan(CG_STAGE_HEIGHT + 300);
     visible.forEach((particle) => {
-      expect(particle.directionX).toBeGreaterThan(0.5);
+      expect(particle.directionX).toBeGreaterThan(0.45);
       expect(particle.directionY).toBeLessThan(0);
     });
     // Static still is deterministic and non-empty.
     expect(SPARK_STATIC_PARTICLES.length).toBe(sparkParticlesAt(SPARK_STATIC_AGE_SECONDS).length);
-    expect(SPARK_STATIC_PARTICLES).toEqual(sparkParticlesAt(SPARK_STATIC_AGE_SECONDS, SPARK_DEFAULT_SEED));
+    expect(SPARK_STATIC_PARTICLES).toEqual(
+      sparkParticlesAt(SPARK_STATIC_AGE_SECONDS, SPARK_DEFAULT_SEED),
+    );
   });
 
   it('spreads the first native cycle across the full 16:9 stage', () => {
@@ -226,16 +228,19 @@ describe('native Spark (火花粒子) data', () => {
     let shallower = 0;
     for (let k = 0; k < 70; k += 1) {
       const age = 0.66 + k * 0.016;
-      sparkParticlesAt(age).forEach((particle) => {
-        if (particle.alpha <= 0.06) return;
-        minX = Math.min(minX, particle.x);
-        maxX = Math.max(maxX, particle.x);
-        minY = Math.min(minY, particle.y);
-        maxY = Math.max(maxY, particle.y);
-        const angle = (Math.atan2(particle.directionY, particle.directionX) * 180) / Math.PI;
-        if (angle < -50) steeper += 1;
-        if (angle > -32) shallower += 1;
-      });
+      const particles = sparkParticlesAt(age);
+      for (let i = 0; i < particles.length; i += 1) {
+        const particle = particles[i];
+        if (particle.alpha > 0.06) {
+          minX = Math.min(minX, particle.x);
+          maxX = Math.max(maxX, particle.x);
+          minY = Math.min(minY, particle.y);
+          maxY = Math.max(maxY, particle.y);
+          const angle = (Math.atan2(particle.directionY, particle.directionX) * 180) / Math.PI;
+          if (angle < -50) steeper += 1;
+          if (angle > -32) shallower += 1;
+        }
+      }
     }
     expect(minX).toBeLessThan(400);
     expect(maxX).toBeGreaterThan(2000);

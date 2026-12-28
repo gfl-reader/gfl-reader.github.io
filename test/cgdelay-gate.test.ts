@@ -72,13 +72,13 @@ describe('native <CGDelay> inventory and mapping', () => {
       ignoredMalformed: 2,
       ignoredOutsideEffect: 1,
       ignoredInvalid: 0,
-      mappedStories: 290,
+      mappedStories: 291,
       unmappedStories: 18,
       multiOccurrenceRawLines: 4,
       directiveTargets: 2911,
     });
     expect(CG_DELAY_CUES).toHaveLength(2915);
-    expect(Object.keys(CG_DELAY_CUES_BY_STORY)).toHaveLength(290);
+    expect(Object.keys(CG_DELAY_CUES_BY_STORY)).toHaveLength(291);
     expect(CG_DELAY_IGNORED.map((item) => [item.story, item.rawLine, item.count])).toEqual([
       ['-70-a-2.txt', 100, 1],
       ['-74-a-24.txt', 14, 1],
@@ -413,7 +413,7 @@ describe('StoryTeller native CGDelay runtime wiring', () => {
       /lineCgDelayGateMs = Math\.max\(\s*lineCgDelayGateMs,\s*cgDelayGateMsFromDirective\(cgDelayTag\),\s*\);/,
     );
     expect(nextLineSource).toMatch(
-      /currentCgDelayGateMs = lineCgDelayGateMs;\s*suppressCompiledClassFade\.value = nextCompiledFadeSuppression\([\s\S]*?\);\s*navigationPending\.value = false;\s*updateLine\(line\.text, tags\);/,
+      /currentCgDelayGateMs = lineCgDelayGateMs;\s*suppressCompiledClassFade\.value = nextCompiledFadeSuppression\([\s\S]*?\);\s*navigationPending\.value = false;[\s\S]*?updateLine\(line\.text, tags\);/,
     );
     // A raw node's last compiled chunk can be staging-only; await it in-loop.
     expect(nextLineSource).toMatch(
@@ -436,7 +436,7 @@ describe('StoryTeller native CGDelay runtime wiring', () => {
     expect(tellerSource).toMatch(
       /sceneRef\.keepDialogOpenForNextLine\?\.\(\);\s*flushBoxGoneClipsAtAdvance\(\);\s*advanceAfterDialogHide\(option\);\s*return;/,
     );
-    expect(requestNextLineSource.match(/advanceAfterDialogHide\(option\);/g)).toHaveLength(4);
+    expect(requestNextLineSource.match(/advanceAfterDialogHide\(option\);/g)).toHaveLength(5);
     expect(requestNextLineSource).not.toMatch(
       /sceneRef\.playDialogHide\(\(\) => \{[^}]*nextLine\(option\);/,
     );

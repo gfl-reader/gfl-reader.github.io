@@ -40,7 +40,7 @@ describe('global raw <common_effect> inventory and mapping', () => {
       rawStories: 191,
       distinctCodes: 89,
       mappedOccurrences: 343,
-      mappedStories: 191,
+      mappedStories: 192,
       noEnMirrorOccurrences: 0,
       textLineResolved: 343,
       textLineNull: 0,
@@ -58,7 +58,7 @@ describe('global raw <common_effect> inventory and mapping', () => {
       },
     });
     expect(GLOBAL_COMMON_EFFECT_CUES).toHaveLength(343);
-    expect(Object.keys(GLOBAL_COMMON_EFFECT_CUES_BY_STORY)).toHaveLength(191);
+    expect(Object.keys(GLOBAL_COMMON_EFFECT_CUES_BY_STORY)).toHaveLength(192);
     expect(GLOBAL_COMMON_EFFECT_CODES).toHaveLength(89);
     expect(Object.keys(GLOBAL_COMMON_EFFECT_CODE_STATS)).toEqual(GLOBAL_COMMON_EFFECT_CODES);
     expect(GLOBAL_COMMON_EFFECT_CUES.filter((cue) => cue.wait)).toHaveLength(22);
@@ -239,8 +239,8 @@ describe('global common-effect typed lookups', () => {
     expect(getUnhandledCommonEffectCues('-58-1-a7.txt')).toEqual([]);
     expect(getUnhandledCommonEffectCues('-42-4-2.txt').map((cue) => cue.code))
       .toEqual(['CJ_fire', 'CJ_fire']);
-    // Twelve non-PV cues share a story with separately handled PV cues.
+    // Eleven non-PV cues share a story with separately handled PV cues.
     expect(GLOBAL_COMMON_EFFECT_CUES.filter((cue) => !cue.pvHandled
-      && getCommonEffectCues(cue.story).some((other) => other.pvHandled))).toHaveLength(12);
+      && getCommonEffectCues(cue.story).some((other) => other.pvHandled))).toHaveLength(11);
   });
 });

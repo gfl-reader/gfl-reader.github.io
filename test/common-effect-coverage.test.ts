@@ -121,7 +121,15 @@ describe('common-effect catalog runtime coverage', () => {
     const news = entries.map(([name]) => name).filter((name) => /^NPC_TV_\d+$/.test(name));
     // Native overlay, procedural fallbacks/proxies, static images, video and
     // destroy-only helpers partition all 343 mapped occurrences.
-    expect(occurrenceOf(nativeCodes)).toBe(215);
+    const nonNativeCodes = new Set([
+      ...proceduralCodes,
+      ...proxyCodes,
+      ...mediaVideo,
+      ...mediaDestroy,
+      ...news,
+      ...staticImageCodes,
+    ]);
+    expect(occurrenceOf(nativeCodes.filter((name) => !nonNativeCodes.has(name)))).toBe(26);
     expect(occurrenceOf(mediaVideo)).toBe(34);
     expect(occurrenceOf(mediaDestroy)).toBe(11);
     expect(occurrenceOf(news)).toBe(41);
@@ -160,14 +168,17 @@ describe('common-effect catalog runtime coverage', () => {
         );
       });
     });
-    // 34 common_effect prefab cues + 10 installed Credits2 ending-film cues.
-    expect(total).toBe(44);
+    // 34 common_effect prefab cues + 13 installed/native Credits2 ending cues.
+    expect(total).toBe(47);
   });
 
   it('ships every narrative/transition/overlay AVG and Credits2 movie as a local browser asset', () => {
+    const hostedOnYouTube = new Set(['202412Activity_ED', '202509Activity_ED1']);
     const shipped = Object.entries(STORY_VIDEO_DEFINITIONS)
-      .filter(([, definition]) => definition.kind !== 'test');
-    expect(shipped).toHaveLength(25);
+      .filter(([, definition]) => definition.kind !== 'test'
+        && definition.runtime !== 'native-old-ed'
+        && !hostedOnYouTube.has(definition.videoCode));
+    expect(shipped).toHaveLength(24);
     shipped.forEach(([name, definition]) => {
       const url = new URL(`../public/pv/${definition.videoCode}.mp4`, import.meta.url);
       expect(existsSync(url), name).toBe(true);

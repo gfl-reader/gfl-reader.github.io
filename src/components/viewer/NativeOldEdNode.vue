@@ -30,14 +30,18 @@ const visibleChildren = computed(() => {
 
 const box = computed(() => {
   const f = frame.value;
-  if (!f) return { left: 0, top: 0, width: 0, height: 0 };
+  if (!f) {
+    return {
+      left: 0, top: 0, width: 0, height: 0,
+    };
+  }
   return oldEdCssBox(props.node, f, props.parentWidth, props.parentHeight);
 });
 
 const nodeStyle = computed<Record<string, string>>(() => {
   const f = frame.value;
   if (!f) return {};
-  const node = props.node;
+  const { node } = props;
   const opacity = Math.max(0, Math.min(1, f.groupOpacity * f.tweenOpacity));
   const style: Record<string, string> = {
     left: `${box.value.left}px`,
@@ -77,7 +81,7 @@ const lightSpecStyle = computed<Record<string, string>>(() => {
   if (!f) return {} as Record<string, string>;
   const width = 2048;
   const speed = 150;
-  const beamGlobal = ((props.timelineTime * speed) % width + width) % width;
+  const beamGlobal = (((props.timelineTime * speed) % width) + width) % width;
   const beamLocal = beamGlobal - props.originX - box.value.left;
   const opacity = Math.max(0, Math.min(1, f.color[3]));
   return {
@@ -94,7 +98,7 @@ function rgbOpacity(color: readonly [number, number, number, number]): string {
 
 const imageStyle = computed<Record<string, string>>(() => {
   const f = frame.value;
-  const image = props.node.image;
+  const { image } = props.node;
   if (!f || !image) return {};
   const style: Record<string, string> = {
     opacity: `${Math.max(0, Math.min(1, f.color[3]))}`,
@@ -103,7 +107,10 @@ const imageStyle = computed<Record<string, string>>(() => {
   else style.objectFit = 'fill';
   // Every non-white image tint in the three prefabs is neutral greyscale
   // (black masks, 0.824 railway, 0.257 Kalina silhouette).
-  if (Math.abs(f.color[0] - 1) > 0.002 || Math.abs(f.color[1] - 1) > 0.002 || Math.abs(f.color[2] - 1) > 0.002) {
+  const needsTint = Math.abs(f.color[0] - 1) > 0.002
+    || Math.abs(f.color[1] - 1) > 0.002
+    || Math.abs(f.color[2] - 1) > 0.002;
+  if (needsTint) {
     const lum = (f.color[0] + f.color[1] + f.color[2]) / 3;
     style.filter = `brightness(${lum})`;
   }
@@ -170,8 +177,9 @@ const gunPicStyle = computed<Record<string, string>>(() => {
     <template v-if="node.image && node.image.enabled && isTrainLight">
       <img class="old-ed-image" :src="node.image.src" :alt="node.image.name"
         :style="lightBaseStyle" draggable="false" decoding="async" />
-      <img class="old-ed-image old-ed-light-spec" :src="node.image.src" :alt="`${node.image.name} light`"
-        :style="lightSpecStyle" draggable="false" decoding="async" />
+      <img class="old-ed-image old-ed-light-spec" :src="node.image.src"
+        :alt="`${node.image.name} light`" :style="lightSpecStyle"
+        draggable="false" decoding="async" />
     </template>
     <img v-else-if="node.image && node.image.enabled" class="old-ed-image"
       :class="{ 'old-ed-contain': node.image.preserveAspect }"

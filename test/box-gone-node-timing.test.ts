@@ -34,7 +34,7 @@ describe('box-gone clip batches follow raw-node pages', () => {
     expect(teller).toContain('function flushBoxGoneClipsAtAdvance() {');
     expect(teller).toContain('if (currentLineEndsBoxGoneNode) {\n    flushBoxGoneClips();');
     const advance = teller.slice(teller.indexOf('function requestNextLine'), teller.indexOf('async function getGlobalStory'));
-    expect(advance.match(/flushBoxGoneClipsAtAdvance\(\);/g)?.length).toBe(5);
+    expect(advance.match(/flushBoxGoneClipsAtAdvance\(\);/g)?.length).toBe(6);
     expect(advance).not.toContain('flushBoxGoneClips();');
     // A new raw line's avg_anim boundary flushes any still-pending batch.
     const apply = teller.slice(teller.indexOf('function applyAvgAnimTag'), teller.indexOf('function flushBoxGoneClips'));

@@ -186,9 +186,13 @@ describe('story-video directive parsing', () => {
       expect(definition.videoCode).not.toContain('.usm');
       if (definition.runtime === 'native-old-ed') {
         expect(definition.file).toBe('');
-        expect(definition.videoCode).toBe(definition.endingId === '2021summer'
-          ? '2021Summer_Credit' : definition.endingId === '2022winter'
-            ? '2022Winter_Credit' : '2022Summer_Credit');
+        let expectedCode = '2022Summer_Credit';
+        if (definition.endingId === '2021summer') {
+          expectedCode = '2021Summer_Credit';
+        } else if (definition.endingId === '2022winter') {
+          expectedCode = '2022Winter_Credit';
+        }
+        expect(definition.videoCode).toBe(expectedCode);
       } else {
         expect(definition.file).toBe(`${definition.videoCode}.usm.bytes`);
       }

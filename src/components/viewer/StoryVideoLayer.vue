@@ -52,7 +52,8 @@ const nativeMuted = computed(() => {
   return !findStoryVideoDefinition(native.value.video)?.embeddedAudio;
 });
 const skipVisible = computed(() => {
-  if (embedded.value || credits.value || endingMarker.value || slowShock.value || nativeOldEd.value) {
+  if (embedded.value || credits.value || endingMarker.value
+    || slowShock.value || nativeOldEd.value) {
     return true;
   }
   return isStoryVideoSkippable(native.value?.video, STORY_VIDEO_DEFINITIONS);

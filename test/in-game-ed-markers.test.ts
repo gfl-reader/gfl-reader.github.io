@@ -26,7 +26,9 @@ describe('local markers for missing in-game ending films', () => {
     ['-48-6-12.txt', '-51-4-14.txt', '-54-o-15.txt'].forEach((story) => {
       expect(findInGameEdMarker(story)).toBeUndefined();
       expect(getInGameEdMarkers(story)).toEqual([]);
-      expect(STORY_VIDEO_CUE_DATA.unresolvedCredits2.some((cue) => cue.story === story)).toBe(false);
+      const unresolved = STORY_VIDEO_CUE_DATA.unresolvedCredits2
+        .some((cue) => cue.story === story);
+      expect(unresolved).toBe(false);
     });
     expect(getInGameEdMarkers('public/stories-cn/-48-6-12.txt')).toEqual([]);
     expect(getInGameEdMarkers('-74-a-38.txt')).toEqual([]);

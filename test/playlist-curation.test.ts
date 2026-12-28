@@ -187,7 +187,7 @@ describe('playlist-derived node curation', () => {
     assert.equal(titles.some((title) => /^[①-⑮]+$/.test(title)), false, 'no bare circled numbers');
     assert.ok(titles.includes('No. 10876'), 'named interludes keep their titles');
     assert.ok(titles.includes('The Black Tile Legend'));
-    assert.equal(poincare.stories.length, 66);
+    assert.equal(poincare.stories.length, 67);
   });
 
   test('collab chapters outside the playlist are curated too (Rabbit Hunt, Only Master)', () => {
@@ -659,6 +659,6 @@ describe('playlist-derived node curation', () => {
     const bounty = ['-43-0-1.txt', ...maps['colab::Bounty Feast'].edges.map((edge) => edge.target)];
     assert.ok(bounty.indexOf('-43-a-1.txt') < bounty.indexOf('-43-d-1.txt'));
     assert.ok(bounty.indexOf('-43-e-2.txt') < bounty.indexOf('-43-c-1.txt'));
-    assert.equal(PLAYLIST_TREES['main::EP. 13.8 Fixed Point'].edges.length, 36);
+    assert.equal(PLAYLIST_TREES['main::EP. 13.8 Fixed Point'].edges.length, 37);
   });
 });

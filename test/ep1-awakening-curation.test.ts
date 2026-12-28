@@ -81,7 +81,7 @@ describe('EP. 1 Awakening Normal, Emergency and bonus reading tree', () => {
     expect(generated.edges.map((edge) => `${edge.source}->${edge.target}`)).toEqual(
       NIGHT_KEYS.slice(1).map((key, index) => `${NIGHT_KEYS[index]}->${key}`),
     );
-    expect(generated.nested).toBeUndefined();
+    expect(generated.nested).toBe(true);
   });
 
   test('parent keeps each mode ordered and rolls completed tracks into the next', () => {

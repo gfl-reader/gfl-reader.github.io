@@ -416,8 +416,12 @@ describe('deterministic fixed-grid Storyline Connections layout', () => {
     assert.ok(path.includes(' C '), 'blocked rail detours with smooth curves');
     const corridorAbove = (source.row - 0.5) * ROW_PITCH + NODE_HEIGHT / 2;
     const corridorBelow = (source.row + 0.5) * ROW_PITCH + NODE_HEIGHT / 2;
+    // The router prefers a wider outer lane when a same-row blocker is present.
+    const outerAbove = source.row * ROW_PITCH - ROW_PITCH / 2 + NODE_HEIGHT / 2 - 2 * 16;
+    const outerBelow = source.row * ROW_PITCH + ROW_PITCH / 2 + NODE_HEIGHT / 2 + 2 * 16;
     assert.ok(
-      path.includes(` ${corridorAbove} `) || path.includes(` ${corridorBelow} `),
+      path.includes(` ${corridorAbove} `) || path.includes(` ${corridorBelow} `)
+        || path.includes(` ${outerAbove} `) || path.includes(` ${outerBelow} `),
       'route travels along a half-lane corridor between rows',
     );
     // An adjacent same-row edge is still one straight segment.

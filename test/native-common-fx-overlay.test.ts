@@ -199,7 +199,7 @@ describe('native common-effect runtime descriptors', () => {
     expect(nativeFxDescriptor('CJ_piaodai')?.particles[0].atlas).toMatchObject({ tilesX: 4, tilesY: 4, cycles: 3 });
     expect(nativeFxDescriptor('AVG_chuxian_yan')?.particles[0].renderScale).toBe(100);
     expect(nativeFxDescriptor('AVG_chuxian_yan')?.particles[0].alphaKeys).toEqual([
-      [0, 0], [0.1382, 1], [0.6941, 1], [1, 0],
+      [0, 0], [0.13823, 1], [0.69412, 1], [1, 0],
     ]);
     expect(nativeFxDescriptor('CJX_xm_yan')?.particles[1].renderScale).toBe(1);
 
@@ -209,7 +209,7 @@ describe('native common-effect runtime descriptors', () => {
     expect(hy01.startColorMin).toEqual([0.9853, 0.5866, 0.1594, 0.1961]);
     expect(hy01.startColorMax).toEqual([1, 0.8483, 0, 0.1961]);
     expect(hy01.colorKeys).toEqual([[0, 1, 1, 1], [1, 1, 1, 1]]);
-    expect(hy01.alphaKeys).toEqual([[0, 0], [0.1176, 1], [0.8735, 0.40392], [1, 0]]);
+    expect(hy01.alphaKeys).toEqual([[0, 0], [0.11765, 1], [0.87353, 0.403922], [1, 0]]);
     expect(hy01.atlas).toMatchObject({
       tilesX: 8, tilesY: 8, flipU: 0.5, flipV: 0,
     });
@@ -221,7 +221,7 @@ describe('native common-effect runtime descriptors', () => {
     expect(hy02.rotationVelocity?.[0] ?? 0).toBeLessThan(0);
     expect(hy02.rotationVelocity?.[1] ?? 0).toBeCloseTo(0.523599, 5);
     expect(hx.rotationVelocity).toEqual([0, 0]);
-    expect(hx.alphaKeys?.map((key) => key[1])).toEqual([1, 0.58824, 1, 0.58824, 1]);
+    expect(hx.alphaKeys?.map((key) => key[1])).toEqual([1, 0.588235, 1, 0.588235, 1]);
     expect(hx.blend).toBe(1);
     // Native size curves keep their tangent slopes; fire's linear shrink is
     // exactly represented by native keys/slopes.
@@ -231,7 +231,7 @@ describe('native common-effect runtime descriptors', () => {
 
     // Native RotationModule rates (rad/s), not per-file guesses.
     expect(nativeFxDescriptor('AVG_qipao')?.particles[0].rotationVelocity)
-      .toEqual([-2.094395160675049, 2.094395160675049]);
+      .toEqual([-2.094395, 2.094395]);
     expect(nativeFxDescriptor('AVG_qipao')?.particles[1].rotationVelocity).toEqual([0, 0]);
     expect(nativeFxDescriptor('changjing_huafen')?.particles[0].rotationVelocity?.[0] ?? 0)
       .toBeCloseTo(0.523599, 5);
@@ -245,8 +245,8 @@ describe('native common-effect runtime descriptors', () => {
     // kx lizi04: Start Color red × native RGB-over-lifetime (pinkish → black),
     // actual constant +0.7854 rad/s rotation, original pulsing alpha keys.
     const embers = nativeFxDescriptor('202412_kx_yan')?.particles[5];
-    expect(embers?.colorKeys).toEqual([[0, 1, 0.485849, 0.485849], [0.6706, 0, 0, 0]]);
-    expect(embers?.rotationVelocity).toEqual([0.7853981852531433, 0.7853981852531433]);
+    expect(embers?.colorKeys).toEqual([[0, 1, 0.485849, 0.485849], [0.67059, 0, 0, 0]]);
+    expect(embers?.rotationVelocity).toEqual([0.785398, 0.785398]);
     expect(embers?.startColorMin).toEqual([1, 0, 0, 1]);
     expect(embers?.blend).toBe(1);
     // Material classification: recovered additive shaders vs zidan's native
@@ -279,7 +279,9 @@ describe('native common-effect runtime descriptors', () => {
     expect(mid[0]).toBeCloseTo(0.5, 3);
     expect(mid[1]).toBeCloseTo(0.2429245, 3);
     expect(mid[3]).toBeCloseTo(1, 5);
-    expect(sampleParticleColor(embers, white, 0.8706)).toEqual([0, 0, 0, 1]);
+    const emberEnd = sampleParticleColor(embers, white, 0.8706);
+    expect(emberEnd.slice(0, 3)).toEqual([0, 0, 0]);
+    expect(emberEnd[3]).toBeGreaterThan(0.9999);
     // No alpha-over-lifetime module means hold Start Color alpha (zidan);
     // the previous 12%-of-life global fade was not a native curve.
     const zidan = nativeFxDescriptor('CJ_zidan')?.particles[0];
@@ -290,12 +292,13 @@ describe('native common-effect runtime descriptors', () => {
 
     // WholeSheet UV: native animation curve progress × cycles/columns, not a
     // linear lifetime slice. Native Hermite tangents are evaluated for fire's
-    // linear curve (column 4 of 8 at half life) and the blink timing of zhayan.
+    // linear curve (native 0.9999 range puts half life just below column 4)
+    // and the blink timing of zhayan.
     const fireAtlas = fire.atlas;
     const ribbonAtlas = nativeFxDescriptor('CJ_piaodai')?.particles[0].atlas;
     const blinkAtlas = nativeFxDescriptor('AVG_zhayan')?.particles[0].atlas;
     if (!fireAtlas || !ribbonAtlas || !blinkAtlas) throw new Error('missing atlas');
-    expect([0, 0.25, 0.5, 0.99].map((t) => atlasColumn(fireAtlas, t))).toEqual([0, 2, 4, 7]);
+    expect([0, 0.25, 0.5, 0.99].map((t) => atlasColumn(fireAtlas, t))).toEqual([0, 1, 3, 7]);
     expect([0, 0.25, 0.5, 0.99].map((t) => atlasColumn(ribbonAtlas, t)))
       .toEqual([0, 3, 2, 3]);
     expect(blinkAtlas.frameKeys).toHaveLength(6);
@@ -316,14 +319,17 @@ describe('native common-effect runtime descriptors', () => {
     expect(story).toContain('@native-fallback="onNativeFxFallback"');
     expect(overlay).toContain("emit('native-fallback', entry.code)");
     expect(overlay).toContain('sampleUiAnimation(layer.clip, clipTime)');
-    expect(overlay).toContain('sampleParticleColor(spec, p.startColor, lifeFraction)');
-    expect(overlay).toContain('atlasColumn(spec.atlas, lifeFraction)');
-    expect(overlay).toContain('const warm = warmPool(pool);');
+    const sim = readFileSync(new URL('../src/story/nativeParticleSim.ts', import.meta.url), 'utf8');
+    expect(sim).toContain('sampleParticleColor(spec, p.startColor, clamp(p.age / p.maxLife, 0, 1))');
+    expect(overlay).toContain('const color = particleColorAt(spec, p);');
+    expect(overlay).toContain('atlasFrame(spec.atlas, lifeFraction, p.tileRow)');
+    expect(overlay).toContain('current = prewarmSimPool(pool);');
     expect(overlay).toContain('brightness(${');
     expect(overlay).toContain('class="native-fx-stage"');
     expect(overlay).toContain('projectNativePoint(nativeX, nativeY, w, h)');
     expect(overlay).toContain('nativeCoverStage(viewW, viewH)');
-    expect(overlay).toContain('Math.sin(theta) * normalized * (STAGE_H / STAGE_W)');
+    expect(overlay).toContain('const rotationX = sample?.eulerX ?? 0;');
+    expect(overlay).toContain('const rotationY = sample?.eulerY ?? 0;');
     expect(overlay).toContain('rotateY(');
     expect(overlay).toContain('rotationY.toFixed(4)');
     expect(overlay).toContain('drawImage(');

@@ -81,6 +81,6 @@ describe('Medal_item native particles', () => {
     const overlay = fs.readFileSync(new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url), 'utf8');
     expect(overlay).toContain('entry.particles.forEach((spec, index) => {');
     expect(overlay).toContain("ctx.globalCompositeOperation = spec.blend === 1 ? 'lighter' : 'source-over';");
-    expect(overlay).toContain('const maxFactor = sampleUiCurve(spec.sizeKeysMax ?? undefined, lifeFraction, 1) ?? 1;');
+    expect(overlay).toContain('const maxFactor = sampleUiCurve(maxKeys ?? undefined, lifeFraction, 1) ?? 1;');
   });
 });

@@ -56,7 +56,7 @@ const texts = (spec: NightSpec) => spec.id.replace(/^.*Night Stage$/, '') + spec
 
 describe('EP. 2-10 Night Stage explicit linear curation', () => {
   test('each separate chapter keeps its existing official titles and ordered EN/CN bundles', () => {
-    for (const spec of SPECS) {
+    SPECS.forEach((spec) => {
       const chapter = navigation.chapters.main.find((item) => item.name === spec.id.replace('main::', ''));
       if (!chapter) throw new Error(`missing ${spec.id}: ${texts(spec)}`);
       expect(chapter.stories.map((story) => [story.name, story.files]), spec.id)
@@ -71,12 +71,13 @@ describe('EP. 2-10 Night Stage explicit linear curation', () => {
       });
       // All four nodes are primary Midnight scripts; any extra is a point
       // owned inside its host, never a fifth node.
-      expect(used.filter((file) => !/n\.txt$/.test(file))).toEqual(
-        spec.number === 8 ? ['8-2-4n-point7123.txt']
-          : spec.number === 10 ? ['10-2-4n-point80527.txt', '10-4-4n-point80626.txt']
-            : [],
-      );
-    }
+      let extras: string[] = [];
+      if (spec.number === 8) extras = ['8-2-4n-point7123.txt'];
+      else if (spec.number === 10) {
+        extras = ['10-2-4n-point80527.txt', '10-4-4n-point80626.txt'];
+      }
+      expect(used.filter((file) => !/n\.txt$/.test(file))).toEqual(extras);
+    });
     // EP9's CN/raw-only point stays outside the EN-backed catalog and mirrors.
     expect(fs.existsSync('public/stories/9-2-4n-point12571.txt')).toBe(false);
     expect(fs.existsSync('public/stories-cn/9-2-4n-point12571.txt')).toBe(true);
@@ -85,7 +86,7 @@ describe('EP. 2-10 Night Stage explicit linear curation', () => {
   });
 
   test('maps, live graphs, and baked caches all carry one explicit four-node Midnight chain', () => {
-    for (const spec of SPECS) {
+    SPECS.forEach((spec) => {
       const chapter = navigation.chapters.main.find((item) => item.name === spec.id.replace('main::', ''))!;
       const keys = keysOf(spec);
       const expectedEdges = keys.slice(1).map((key, index) => `${keys[index]}->${key}`);
@@ -117,11 +118,11 @@ describe('EP. 2-10 Night Stage explicit linear curation', () => {
       expect(byColumn.map((node) => node.column), spec.id).toEqual([0, 1, 2, 3]);
       expect(new Set(byColumn.map((node) => node.row)).size, spec.id).toBe(1);
       expect(baked.paths, spec.id).toHaveLength(3);
-    }
+    });
   });
 
   test('routes and part lists expose each ordered bundle, including corrected EP8 Night II', () => {
-    for (const spec of SPECS) {
+    SPECS.forEach((spec) => {
       const keys = keysOf(spec);
       spec.titles.forEach((_, index) => {
         const key = keys[index];
@@ -135,7 +136,7 @@ describe('EP. 2-10 Night Stage explicit linear curation', () => {
         expect(navigation.storyPartEntries(key).map((entry) => entry.key), key)
           .toEqual(spec.files[index]);
       });
-    }
+    });
     expect(navigation.storyPartEntries('8-2-1n.txt').map((entry) => entry.key)).toEqual([
       '8-2-1n.txt', '8-2-4n-point7123.txt', '8-2-2n.txt',
     ]);

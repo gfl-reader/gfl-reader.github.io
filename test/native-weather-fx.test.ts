@@ -67,7 +67,7 @@ describe('native weather particle emitters', () => {
     expect(snow.size[0]).toBeCloseTo(0.2, 6);
     expect(snow.size[1]).toBeCloseTo(0.6, 6);
     expect(snow.speed).toEqual([0.5, 2]);
-    expect(snow.alphaKeys).toEqual([[0, 1], [0.7882, 1], [1, 0]]);
+    expect(snow.alphaKeys).toEqual([[0, 1], [0.78824, 1], [1, 0]]);
     const speed = NATIVE_FX.CJ_suduxian.particles[0];
     expect(speed).toMatchObject({
       node: 'suduxian',
@@ -104,17 +104,29 @@ describe('native weather particle emitters', () => {
       });
       expect(snow.rateMax).toBe(500);
       expect(snow.rateKeys).toEqual([
-        [0, 7.209], [0.2557, 137.96], [0.4845, 500], [0.8798, 433.3105], [1, 131.1215],
+        [0, 7.208996, 72.08354, 72.08354],
+        [0.2557, 137.960121, 643.281817, 643.281817],
+        [0.48449, 500, 0, 0],
+        [0.87976, 433.310658, -360.917002, -360.917002],
+        [1, 131.121665, -1788.908124, -1788.908124],
       ]);
       expect(snow.speedKeysMax).toEqual([
-        [0.0024, 4.23606], [0.2124, 12.19155], [0.3699, 30], [0.7205, 30], [1, 1.12395],
+        [0.00239, 4.236059, 74.062858, 74.062858],
+        [0.21238, 12.191536, 45.257607, 45.257607],
+        [0.36992, 30, 0, 0],
+        [0.72051, 30, -0.759667, -0.759667],
+        [1, 1.123936, -91.079199, -91.079199],
       ]);
       expect(snow.speedKeysMin).toEqual([
-        [0, 6.0764], [0.1537, 40.4737], [0.3198, 77.7761], [0.6208, 76.8133], [1, 0.2686],
+        [0, 6.076372, 80.271411, 80.271411],
+        [0.15367, 40.473676, 43.406844, 43.406844],
+        [0.31983, 77.776051, 11.230365, 11.230365],
+        [0.62083, 76.813304, -4.546029, -4.546029],
+        [1, 0.268555, -214.848042, -214.848042],
       ]);
       expect(snow.forceY).toEqual([-10, 10]);
       expect(snow.life).toEqual([1, 1.5]);
-      expect(snow.alphaKeys).toEqual([[0, 1], [0.6235, 1], [1, 0]]);
+      expect(snow.alphaKeys).toEqual([[0, 1], [0.62353, 1], [1, 0]]);
       expect(haze).toMatchObject({
         node: 'daxue',
         file: 'penqi_yan.png',
@@ -128,13 +140,23 @@ describe('native weather particle emitters', () => {
       });
       expect(haze.rateMax).toBe(500);
       expect(haze.rateKeys).toEqual([
-        [0, 47.5515], [0.2175, 91.8525], [0.3771, 500], [0.844, 352.6205], [1, 134.0035],
+        [0, 47.551326, 72.08354, 72.08354],
+        [0.21752, 91.85233, 511.9524, 511.9524],
+        [0.37709, 500, 0, 0],
+        [0.84395, 352.620602, -745.088875, -745.088875],
+        [1, 134.003669, -1788.908124, -1788.908124],
       ]);
       expect(haze.speedKeysMax).toEqual([
-        [0, 11.32545], [0.2745, 30], [0.5487, 30], [1, 1.12395],
+        [0, 11.325445, 102.836659, 102.836659],
+        [0.27446, 30, 0, 0],
+        [0.54866, 30, -0.759667, -0.759667],
+        [1, 1.123936, -91.079199, -91.079199],
       ]);
       expect(haze.speedKeysMin).toEqual([
-        [0, 6.6532], [0.2721, 65.6728], [0.5492, 68.7445], [1, 0.2686],
+        [0, 6.653154, 303.479338, 303.479338],
+        [0.2721, 65.672779, 11.230365, 11.230365],
+        [0.54923, 68.744457, -4.546029, -4.546029],
+        [1, 0.268555, -214.848042, -214.848042],
       ]);
       expect(haze.forceY).toEqual([-10, 10]);
       expect(haze.size[0]).toBe(10);
@@ -148,11 +170,13 @@ describe('native weather particle emitters', () => {
 
   it('evaluates native curve-mode emission over each snowstorm system lifetime', () => {
     const overlay = fs.readFileSync(new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url), 'utf8');
-    expect(overlay).toContain('function poolRate(pool: Pool, age = 0): number {');
-    expect(overlay).toContain('const fraction = lengthSeconds > 0 ? Math.max(0, Math.min(1, age / lengthSeconds)) : 1;');
-    expect(overlay).toContain('return Math.max(0, sampleUiCurve(rateKeys, fraction, rateMax) ?? rateMax);');
-    expect(overlay).toContain('const rate = poolRate(pool, time);');
-    expect(overlay).toContain('const rate = poolRate(pool, age);');
+    const sim = fs.readFileSync(new URL('../src/story/nativeParticleSim.ts', import.meta.url), 'utf8');
+    expect(overlay).toContain("from '../../story/nativeParticleSim'");
+    expect(overlay).toContain('rt.pools[index] = advancePool(pool, step);');
+    expect(sim).toContain('function sampleRate(spec: FxParticleSpec, simAge: number, random: () => number): number {');
+    expect(sim).toContain('const fraction = spec.lengthSeconds > 0 ? clamp(simAge / spec.lengthSeconds, 0, 1) : 1;');
+    expect(sim).toContain('return Math.max(0, sampleUiCurve(spec.rateKeys, fraction, spec.rateMax) ?? spec.rateMax);');
+    expect(sim).toContain('const rate = sampleRate(spec, simAge, pool.random);');
     const keys = NATIVE_FX.Snowstorm_01.particles[0].rateKeys;
     expect(keys?.[0][0]).toBe(0);
     expect(keys?.at(-1)?.[0]).toBe(1);
@@ -162,38 +186,36 @@ describe('native weather particle emitters', () => {
   });
 
   it('applies recovered SingleSidedEdge emission to rain while retaining area emitters', () => {
-    const overlay = fs.readFileSync(new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url), 'utf8');
-    expect(overlay).toContain('// Unity Cone(4) and Circle(10) emit over a circular base/disk area.');
-    expect(overlay).not.toContain("if (pool.code === 'CJ_snow') rr = 0;");
-    expect(overlay).not.toContain("else if (pool.code === 'CJ_suduxian') rr = 1;");
-    expect(overlay).toContain('const rr = spec.motion === 0 ? 0 : Math.sqrt(rng());');
-    expect(overlay).toContain('birthX = anchorX + (rng() * 2 - 1) * spec.spawnRadius[0];\n    birthY = anchorY;');
+    const sim = fs.readFileSync(new URL('../src/story/nativeParticleSim.ts', import.meta.url), 'utf8');
+    expect(sim).toContain('// Cone: base disk in shape local XY plane; diverging from local +Z.');
+    expect(sim).toContain('// SingleSidedEdge: line segment along local X, emitted along local +Y.');
+    expect(sim).not.toContain("pool.code === 'CJ_snow'");
+    expect(sim).not.toContain("pool.code === 'CJ_suduxian'");
+    expect(sim).toContain('const rr = Math.sqrt(Math.max(0, lerp((1 - thickness) * (1 - thickness), 1, random())));');
+    expect(sim).toContain('geo = [radius * (random() * 2 - 1), 0, 0];');
     const rain = NATIVE_FX.CJ_rain.particles[0];
     expect(rain.spawnRadius[0] * 2048).toBeCloseTo(1100, 3);
     expect(rain.shapeAngle).toBe(25);
   });
 
   it('samples native curve-mode startSpeed at each snowstorm emission time', () => {
-    const overlay = fs.readFileSync(new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url), 'utf8');
-    expect(overlay).toContain('function spawnTemplate(pool: Pool, emissionAge = 0): TemplateParticle {');
-    expect(overlay).toContain('if (spec.speedKeysMax && spec.speedKeysMax.length > 0) {');
-    expect(overlay).toContain('const maxSpeed = sampleUiCurve(spec.speedKeysMax, fraction, spec.speed[1]) ?? 0;');
-    expect(overlay).toContain('? sampleUiCurve(spec.speedKeysMin, fraction, maxSpeed) ?? maxSpeed : maxSpeed;');
-    expect(overlay).toContain('rawSpeed = lerp(minSpeed, maxSpeed, rng());');
-    expect(overlay).toContain('if (age >= time) burstSpawn(pool, count, probability, particles, age);');
-    expect(overlay).toContain('spawnTemplate(pool, age)');
+    const sim = fs.readFileSync(new URL('../src/story/nativeParticleSim.ts', import.meta.url), 'utf8');
+    expect(sim).toContain('function sampleKeysPair(');
+    expect(sim).toContain('const maxVal = sampleUiCurve(maxKeys, fraction, fallbackMax) ?? fallbackMax;');
+    expect(sim).toContain('return lerp(minVal, maxVal, bias);');
+    expect(sim).toContain('const rawSpeed = sampleKeysPair(');
+    expect(sim).toContain('spec.speedKeysMax,');
+    expect(sim).toContain('spec.speedKeysMin,');
     expect(NATIVE_FX.CJ_rain.particles[0].speedKeysMax).toBeNull();
     expect(NATIVE_FX.CJ_snow.particles[0].speedKeysMin).toBeNull();
-    expect(NATIVE_FX.Snowstorm_01.particles[0].speed).toEqual([0, 0]);
+    expect(NATIVE_FX.Snowstorm_01.particles[0].speed).toEqual([100, 30]);
   });
 
   it('orients native stretched weather billboards along velocity with native lengthScale', () => {
     const overlay = fs.readFileSync(new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url), 'utf8');
-    expect(overlay).toContain("const weatherStretch = pool.code === 'CJ_suduxian' || pool.code.startsWith('Snowstorm');");
-    expect(overlay).toContain('const velocityAngle = weatherStretch && Math.hypot(dx, dy) > 1e-8');
-    expect(overlay).toContain('? Math.atan2(dy, dx) : p.rotation;');
-    expect(overlay).toContain('ctx.scale(weatherStretch ? spec.lengthScale : 2.4, 1);');
-    expect(overlay).toContain('ctx.scale(weatherStretch ? spec.lengthScale : 2.4, 1);');
+    expect(overlay).toContain('if (spec.renderMode === 1 && !spec.atlas) {');
+    expect(overlay).toContain('const lengthFactor = Math.max(0.001, spec.lengthScale + spec.velocityScale * speedPx);');
+    expect(overlay).toContain('if (speedPx > 1e-8) angle = Math.atan2(-p.vy, p.vx);');
     const speed = NATIVE_FX.CJ_suduxian.particles[0];
     expect(speed).toMatchObject({
       renderMode: 1, lengthScale: 2, maxParticleSize: 0.5, minParticleSize: 0,

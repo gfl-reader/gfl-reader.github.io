@@ -72,8 +72,8 @@ describe('native <narrator> textboxless centered mode', () => {
     const scene = fs.readFileSync(new URL('../src/components/viewer/StoryScene.vue', import.meta.url), 'utf8');
     const teller = fs.readFileSync(new URL('../src/components/viewer/StoryTeller.vue', import.meta.url), 'utf8');
     expect(teller).toContain('const NATIVE_NARRATOR_ENTER_MS = 500;');
-    expect(teller).toContain('const narratorLeadMs = effectiveEffectDurationMs(\n        NATIVE_NARRATOR_ENTER_MS, motionControls.value, \'textbox\',\n      );');
-    expect(teller).toContain('pendingFxDisplayGateMs = Math.max(pendingFxDisplayGateMs, narratorLeadMs);');
+    expect(teller).toContain('const narratorLeadMs = effectiveEffectDurationMs(NATIVE_NARRATOR_ENTER_MS, motionControls.value, \'textbox\');');
+    expect(teller).toContain('if (narratorLeadMs > 0) {\n        pendingFxDisplayGateMs = Math.max(pendingFxDisplayGateMs, narratorLeadMs);\n      }');
     const gate = teller.indexOf('pendingFxDisplayGateMs = Math.max(pendingFxDisplayGateMs, narratorLeadMs);');
     expect(teller.indexOf('if (pendingFxDisplayGateMs > 0) {', gate)).toBeGreaterThan(gate);
     expect(teller.indexOf('updateLine(line.text, tags);', gate)).toBeGreaterThan(gate);

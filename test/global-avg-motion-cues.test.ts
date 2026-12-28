@@ -215,7 +215,7 @@ describe('global native mask cue inventory', () => {
     expect(GLOBAL_AVG_MASK_COUNTS.mappedStories).toEqual({
       // Mirror Stage's Chaos' Abyss III epilogue and Dual Randomness's Bridge
       // of Eternity epilogue moved to their own post-credits scripts.
-      黑屏1: 2952, 黑屏2: 1993, 黑点1: 1233, 黑点2: 1022,
+      黑屏1: 2953, 黑屏2: 1994, 黑点1: 1234, 黑点2: 1022,
     });
     expect(GLOBAL_AVG_MASK_COUNTS.noEnMirrorOccurrences).toEqual({
       黑屏1: 143, 黑屏2: 107, 黑点1: 33, 黑点2: 24,
@@ -224,7 +224,7 @@ describe('global native mask cue inventory', () => {
       黑屏1: 21, 黑屏2: 18, 黑点1: 0, 黑点2: 1,
     });
     expect(GLOBAL_AVG_MASK_COUNTS.totalMappedEffects).toBe(23183);
-    expect(GLOBAL_AVG_MASK_COUNTS.totalMappedStories).toBe(2997);
+    expect(GLOBAL_AVG_MASK_COUNTS.totalMappedStories).toBe(2998);
     expect(GLOBAL_AVG_MASK_CUES).toHaveLength(23183);
     expect(Object.keys(GLOBAL_AVG_CUES_BY_STORY).length).toBeGreaterThan(2992);
   });

@@ -105,7 +105,7 @@ function sampleKeysPair(
 }
 
 function coneDirection(angleDeg: number, random: () => number): Vec3 {
-  const halfAngle = Math.max(0, angleDeg) * Math.PI / 360;
+  const halfAngle = (Math.max(0, angleDeg) * Math.PI) / 360;
   if (halfAngle <= 1e-7) return [0, 0, 1];
   // Unity samples uniformly inside the cone solid angle; sqrt(theta) does that.
   const theta = halfAngle * Math.sqrt(random());
@@ -140,15 +140,15 @@ export function sampleNativeSpawn(
   random: () => number,
   emissionAge = 0,
 ): SpawnSample {
-  const shape = spec.shape;
+  const { shape } = spec;
   const shapeRot = eulerQuat(shape.rotation);
   const emitterRot = spec.emitterRotation ?? IDENTITY_QUAT;
   const shapeScale = shape.scale;
-  const radius = shape.radius;
+  const { radius } = shape;
   const thickness = clamp(shape.radiusThickness, 0, 1);
   let geo: Vec3;
   let localDir: Vec3;
-  const type = shape.type;
+  const { type } = shape;
   if (type === 4) {
     // Cone: base disk in shape local XY plane; diverging from local +Z.
     const rr = Math.sqrt(Math.max(0, lerp((1 - thickness) * (1 - thickness), 1, random())));
@@ -177,7 +177,9 @@ export function sampleNativeSpawn(
     const inner = 1 - thickness;
     const rr = Math.sqrt(Math.max(0, lerp(inner * inner, 1, random())));
     const arc = clamp(shape.arc, 0, 360);
-    const theta = arc >= 360 ? random() * TWO_PI : (random() - 0.5) * arc * Math.PI / 180;
+    const theta = arc >= 360
+      ? random() * TWO_PI
+      : ((random() - 0.5) * arc * Math.PI) / 180;
     const cos = Math.cos(theta);
     const sin = Math.sin(theta);
     geo = [radius * rr * cos, radius * rr * sin, 0];
@@ -205,7 +207,11 @@ export function sampleNativeSpawn(
   if (shape.sphericalDirectionAmount > 0) {
     const radial = normalize(geo);
     const u = clamp(shape.sphericalDirectionAmount, 0, 1);
-    dir = normalize([lerp(dir[0], radial[0], u), lerp(dir[1], radial[1], u), lerp(dir[2], radial[2], u)]);
+    dir = normalize([
+      lerp(dir[0], radial[0], u),
+      lerp(dir[1], radial[1], u),
+      lerp(dir[2], radial[2], u),
+    ]);
   }
   const scaledGeo: Vec3 = [geo[0] * shapeScale[0], geo[1] * shapeScale[1], geo[2] * shapeScale[2]];
   const rotatedGeo = qRot(shapeRot, scaledGeo);
@@ -215,15 +221,19 @@ export function sampleNativeSpawn(
     shape.position[2] + rotatedGeo[2],
   ];
   const worldOffset = qRot(emitterRot, localPoint);
-  const renderScale = spec.renderScale;
+  const { renderScale } = spec;
   const px = (spec.anchor[0] - 0.5) * STAGE_WIDTH + worldOffset[0] * renderScale;
   const py = (0.5 - spec.anchor[1]) * STAGE_HEIGHT + worldOffset[1] * renderScale;
   const pz = worldOffset[2] * renderScale;
   const fraction = spec.lengthSeconds > 0 && emissionAge > 0
     ? clamp(emissionAge / spec.lengthSeconds, 0, 1) : 0;
   const rawSpeed = sampleKeysPair(
-    spec.speedKeysMax, spec.speedKeysMin,
-    spec.speed[0], spec.speed[1], fraction, random(),
+    spec.speedKeysMax,
+    spec.speedKeysMin,
+    spec.speed[0],
+    spec.speed[1],
+    fraction,
+    random(),
   );
   const worldDir = qRot(emitterRot, qRot(shapeRot, dir));
   const speedPx = rawSpeed * renderScale;
@@ -307,20 +317,6 @@ export function createSimPool(
   };
 }
 
-/**
- * Simulate native prewarm on an existing pool: advance through its full
- * system duration at 60 Hz before the first rendered frame. Bursts, curves,
- * forces, clamp, rotation and ageing all use the pool's seeded stream.
- */
-export function prewarmSimPool(pool: SimPool): void {
-  const step = 1 / 60;
-  const total = Math.max(0, Math.round(pool.spec.lengthSeconds / step));
-  for (let tick = 0; tick < total; tick += 1) {
-    pool.age += step;
-    advancePoolTick(pool, step);
-  }
-}
-
 export function spawnParticle(
   code: string,
   spec: FxParticleSpec,
@@ -329,14 +325,22 @@ export function spawnParticle(
 ): SimParticle {
   const sample = sampleNativeSpawn(spec, random, emissionAge);
   const maxLife = sampleKeysPair(
-    spec.lifeKeysMax, spec.lifeKeysMin, spec.life[0], spec.life[1],
-    spec.lifeKeysMax ? random() : 0, random(),
+    spec.lifeKeysMax,
+    spec.lifeKeysMin,
+    spec.life[0],
+    spec.life[1],
+    spec.lifeKeysMax ? random() : 0,
+    random(),
   );
   const size = lerp(spec.size[0], spec.size[1], random());
   const sizeY = spec.size3D ? lerp(spec.sizeY[0], spec.sizeY[1], random()) : size;
-  const sizeZ = spec.size3D
-    ? lerp(spec.startSizeZ ? spec.startSizeZ[0] : size, spec.startSizeZ ? spec.startSizeZ[1] : size, random())
-    : size;
+  let sizeZ = size;
+  if (spec.size3D) {
+    const { startSizeZ } = spec;
+    const minSizeZ = startSizeZ ? startSizeZ[0] : size;
+    const maxSizeZ = startSizeZ ? startSizeZ[1] : size;
+    sizeZ = lerp(minSizeZ, maxSizeZ, random());
+  }
   const colorMix = random();
   const startColor: RGBA = [
     lerp(spec.startColorMin[0], spec.startColorMax[0], colorMix),
@@ -362,10 +366,12 @@ export function spawnParticle(
     if (spec.rotationSeparateAxes) {
       spin = sampleRange(spec.rotationZ[0], spec.rotationZ[1], random);
     } else if (spec.rotationKeys && spec.rotationKeys.length > 0) {
-      const val = sampleUiCurve(spec.rotationKeys, 0, spec.rotationVelocity[1]) ?? spec.rotationVelocity[1];
+      const maxVelocity = spec.rotationVelocity[1];
+      const val = sampleUiCurve(spec.rotationKeys, 0, maxVelocity) ?? maxVelocity;
+      const minVelocity = spec.rotationVelocity[0];
       const minVal = spec.rotationKeysMin && spec.rotationKeysMin.length > 0
-        ? sampleUiCurve(spec.rotationKeysMin, 0, spec.rotationVelocity[0]) ?? spec.rotationVelocity[0]
-        : spec.rotationVelocity[0];
+        ? sampleUiCurve(spec.rotationKeysMin, 0, minVelocity) ?? minVelocity
+        : minVelocity;
       spin = lerp(minVal, val, random());
     } else {
       spin = sampleRange(spec.rotationVelocity[0], spec.rotationVelocity[1], random);
@@ -379,7 +385,7 @@ export function spawnParticle(
   }
   const flipU = spec.atlas ? random() < spec.atlas.flipU : false;
   const flipV = spec.atlas ? random() < spec.atlas.flipV : false;
-  const clampVelocity = spec.clampVelocity;
+  const { clampVelocity } = spec;
   const clampMagnitude = clampVelocity.enabled
     ? lerp(clampVelocity.magnitudeMin, clampVelocity.magnitudeMax, random()) * spec.renderScale : 0;
   const clampDrag = clampVelocity.enabled
@@ -431,7 +437,12 @@ function sampleRate(spec: FxParticleSpec, simAge: number, random: () => number):
 
 function burstCount(burst: FxBurstSpec, random: () => number, fraction: number): number {
   if (burst.countKeysMax && burst.countKeysMax.length > 1) {
-    return Math.max(0, sampleUiCurve(burst.countKeysMax, fraction, burst.countMax) ?? burst.countMax);
+    const maxCount = sampleUiCurve(
+      burst.countKeysMax,
+      fraction,
+      burst.countMax,
+    ) ?? burst.countMax;
+    return Math.max(0, maxCount);
   }
   return lerp(burst.countMin, burst.countMax, random());
 }
@@ -464,20 +475,35 @@ function burstOccurrences(burst: FxBurstSpec): number[] {
   return times;
 }
 
-function applyVelocityOverLifetime(spec: FxParticleSpec, p: SimParticle, step: number): void {
-  if (!spec.velocityEnabled) return;
+function applyVelocityOverLifetime(
+  spec: FxParticleSpec,
+  particle: SimParticle,
+  step: number,
+): SimParticle {
+  const p = { ...particle };
+  if (!spec.velocityEnabled) return p;
   const t = clamp(p.age / p.maxLife, 0, 1);
   const emitterRot = spec.emitterRotation ?? IDENTITY_QUAT;
   if (spec.velocitySeparateAxes) {
     const vx = sampleRange(spec.velocityX[0], spec.velocityX[1], p.noiseBias);
     const vy = sampleRange(spec.velocityY[0], spec.velocityY[1], p.noiseBias);
     const vz = sampleRange(spec.velocityZ[0], spec.velocityZ[1], p.noiseBias);
-    const local = spec.velocityWorldSpace ? [vx, vy, vz] as Vec3 : qRot(emitterRot, [vx, vy, vz]);
+    const local = spec.velocityWorldSpace
+      ? [vx, vy, vz] as Vec3
+      : qRot(emitterRot, [vx, vy, vz]);
     p.px += local[0] * spec.renderScale * step;
     p.py += local[1] * spec.renderScale * step;
   } else if (spec.velocitySpeedModifierKeys && spec.velocitySpeedModifierKeys.length > 0) {
-    const maxMod = sampleUiCurve(spec.velocitySpeedModifierKeys, t, spec.velocitySpeedModifier[1]) ?? 1;
-    const minMod = sampleUiCurve(spec.velocitySpeedModifierKeys, t, spec.velocitySpeedModifier[0]) ?? maxMod;
+    const maxMod = sampleUiCurve(
+      spec.velocitySpeedModifierKeys,
+      t,
+      spec.velocitySpeedModifier[1],
+    ) ?? 1;
+    const minMod = sampleUiCurve(
+      spec.velocitySpeedModifierKeys,
+      t,
+      spec.velocitySpeedModifier[0],
+    ) ?? maxMod;
     const mod = lerp(minMod, maxMod, p.noiseBias);
     p.vx *= mod;
     p.vy *= mod;
@@ -485,21 +511,27 @@ function applyVelocityOverLifetime(spec: FxParticleSpec, p: SimParticle, step: n
   }
   if (spec.velocityRadial[0] !== 0 || spec.velocityRadial[1] !== 0) {
     const radial = sampleRange(spec.velocityRadial[0], spec.velocityRadial[1], p.noiseBias);
-    const len = Math.hypot(p.px - (spec.anchor[0] - 0.5) * STAGE_WIDTH,
-      p.py - (0.5 - spec.anchor[1]) * STAGE_HEIGHT) || 1;
+    const len = Math.hypot(
+      p.px - (spec.anchor[0] - 0.5) * STAGE_WIDTH,
+      p.py - (0.5 - spec.anchor[1]) * STAGE_HEIGHT,
+    ) || 1;
     p.px += ((p.px - (spec.anchor[0] - 0.5) * STAGE_WIDTH) / len) * radial * step;
     p.py += ((p.py - (0.5 - spec.anchor[1]) * STAGE_HEIGHT) / len) * radial * step;
   }
+  return p;
 }
 
-function advanceParticles(pool: SimPool, step: number): void {
-  const { spec, particles } = pool;
+function advanceParticles(
+  spec: FxParticleSpec,
+  particles: SimParticle[],
+  step: number,
+): SimParticle[] {
   const kept: SimParticle[] = [];
   const clampSpec = spec.clampVelocity;
-  for (const p of particles) {
-    const nextAge = p.age + step;
-    if (nextAge >= p.maxLife) continue;
-    applyVelocityOverLifetime(spec, p, step);
+  particles.forEach((particle) => {
+    const nextAge = particle.age + step;
+    if (nextAge >= particle.maxLife) return;
+    const p = applyVelocityOverLifetime(spec, particle, step);
     p.vx += p.ax * step;
     p.vy += p.ay * step;
     p.vz += p.az * step;
@@ -516,7 +548,7 @@ function advanceParticles(pool: SimPool, step: number): void {
         for (let i = 0; i < 3; i += 1) {
           if (Math.abs(velocities[i]) > limits[i] && limits[i] > 0) {
             velocities[i] = Math.sign(velocities[i]) * limits[i];
-            if (clampSpec.dampen > 0) velocities[i] *= Math.pow(1 - clampSpec.dampen, step * 60);
+            if (clampSpec.dampen > 0) velocities[i] *= (1 - clampSpec.dampen) ** (step * 60);
           }
         }
         [p.vx, p.vy, p.vz] = velocities;
@@ -528,7 +560,7 @@ function advanceParticles(pool: SimPool, step: number): void {
           p.vy *= factor;
           p.vz *= factor;
           if (clampSpec.dampen > 0) {
-            const damp = Math.pow(Math.max(0, 1 - clampSpec.dampen), step * 60);
+            const damp = Math.max(0, 1 - clampSpec.dampen) ** (step * 60);
             p.vx *= damp;
             p.vy *= damp;
             p.vz *= damp;
@@ -542,18 +574,23 @@ function advanceParticles(pool: SimPool, step: number): void {
     p.age = nextAge;
     p.rotation += p.spin * step;
     kept.push(p);
-  }
-  pool.particles = kept;
+  });
+  return kept;
 }
 
-function advancePoolTick(pool: SimPool, step: number): void {
-  const { spec } = pool;
-  const simAge = pool.age;
-  if (simAge < 0) return;
+function advancePoolTick(source: SimPool, step: number): SimPool {
+  const { spec } = source;
+  const simAge = source.age + step;
+  const pool: SimPool = {
+    ...source,
+    age: simAge,
+    particles: [...source.particles],
+    burstFired: [...source.burstFired],
+  };
+  if (simAge < 0) return pool;
   const emitting = spec.loop || simAge <= spec.lengthSeconds + 1e-6;
   if (emitting) {
-    for (let i = 0; i < spec.burstDetails.length; i += 1) {
-      const burst = spec.burstDetails[i];
+    spec.burstDetails.forEach((burst, i) => {
       const times = burstOccurrences(burst);
       let fired = pool.burstFired[i] ?? 0;
       while (fired < times.length && times[fired] <= simAge + 1e-9) {
@@ -561,7 +598,7 @@ function advancePoolTick(pool: SimPool, step: number): void {
         fired += 1;
       }
       pool.burstFired[i] = fired;
-    }
+    });
     const rate = sampleRate(spec, simAge, pool.random);
     if (rate > 0) {
       pool.carry += rate * step;
@@ -573,21 +610,38 @@ function advancePoolTick(pool: SimPool, step: number): void {
       }
     }
   }
-  advanceParticles(pool, step);
+  pool.particles = advanceParticles(spec, pool.particles, step);
+  return pool;
+}
+
+/**
+ * Simulate native prewarm on an existing pool: advance through its full
+ * system duration at 60 Hz before the first rendered frame. Bursts, curves,
+ * forces, clamp, rotation and ageing all use the pool's seeded stream.
+ */
+export function prewarmSimPool(pool: SimPool): SimPool {
+  const step = 1 / 60;
+  const total = Math.max(0, Math.round(pool.spec.lengthSeconds / step));
+  let warmed = pool;
+  for (let tick = 0; tick < total; tick += 1) {
+    warmed = advancePoolTick(warmed, step);
+  }
+  return warmed;
 }
 
 /** Advance a pool by dt seconds using native 60 Hz fixed simulation sub-steps. */
-export function advancePool(pool: SimPool, dt: number): void {
-  if (dt <= 0) return;
+export function advancePool(pool: SimPool, dt: number): SimPool {
+  if (dt <= 0) return pool;
   const simRate = Math.max(0.01, Math.min(4, pool.spec.simulationSpeed || 1));
   const total = dt * simRate;
   const maxStep = 1 / 60;
   const steps = Math.max(1, Math.ceil(total / maxStep - 1e-9));
   const step = total / steps;
+  let advanced = pool;
   for (let i = 0; i < steps; i += 1) {
-    pool.age += step;
-    advancePoolTick(pool, step);
+    advanced = advancePoolTick(advanced, step);
   }
+  return advanced;
 }
 
 /**
@@ -602,8 +656,12 @@ export function warmPool(code: string, spec: FxParticleSpec, random: () => numbe
   const pool: SimPool = {
     code, spec, particles: [], carry: 0, burstFired: [], random, age: -delay, start: 0,
   };
-  prewarmSimPool(pool);
-  return { particles: pool.particles, carry: pool.carry, burstFired: pool.burstFired };
+  const warmed = prewarmSimPool(pool);
+  return {
+    particles: warmed.particles,
+    carry: warmed.carry,
+    burstFired: warmed.burstFired,
+  };
 }
 
 /**
@@ -613,12 +671,15 @@ export function warmPool(code: string, spec: FxParticleSpec, random: () => numbe
  * Unity's built-in Perlin field is proprietary engine code; the parameters
  * and coherent multi-particle field follow the recovered native module.
  */
+// 32-bit integer mixing for the value-noise hash needs bitwise operators.
+/* eslint-disable no-bitwise */
 function hash2(ix: number, iy: number, seed: number): number {
   let h = (ix * 374761393 + iy * 668265263 + seed * 1274126177) | 0;
   h = (h ^ (h >>> 13)) * 1274126177;
   h ^= h >>> 16;
   return (h & 0xffff) / 32767.5 - 1;
 }
+/* eslint-enable no-bitwise */
 
 function smooth(t: number): number {
   return t * t * (3 - 2 * t);
@@ -636,8 +697,11 @@ function valueNoise(x: number, y: number, seed: number): number {
   return lerp(lerp(a, b, ux), lerp(c, d, ux), uy);
 }
 
-export function noiseDisplacement(spec: FxParticleSpec, p: SimParticle): readonly [number, number, number] {
-  const noise = spec.noise;
+export function noiseDisplacement(
+  spec: FxParticleSpec,
+  p: SimParticle,
+): readonly [number, number, number] {
+  const { noise } = spec;
   if (!noise.enabled) return [0, 0, 0];
   const posX = sampleRange(noise.positionAmount[0], noise.positionAmount[1], p.curveBias);
   if (Math.abs(posX) < 1e-7) return [0, 0, 0];
@@ -645,7 +709,12 @@ export function noiseDisplacement(spec: FxParticleSpec, p: SimParticle): readonl
   const damping = noise.damping ? (1 - 0.35 * lifeFraction) : 1;
   const baseFreq = Math.max(0.0001, noise.frequency);
   const octaves = Math.max(1, Math.min(4, Math.floor(noise.octaves)));
-  const strengthX = sampleRange(noise.strengthMin, noise.strengthMax, p.noiseBias) * spec.renderScale * posX;
+  const strengthScale = spec.renderScale * posX;
+  const strengthX = sampleRange(
+    noise.strengthMin,
+    noise.strengthMax,
+    p.noiseBias,
+  ) * strengthScale;
   const strengthY = noise.separateAxes
     ? sampleRange(noise.strengthYMin, noise.strengthYMax, p.noiseBias) * spec.renderScale * posX
     : strengthX;
@@ -657,13 +726,18 @@ export function noiseDisplacement(spec: FxParticleSpec, p: SimParticle): readonl
   let nz = 0;
   let freq = baseFreq;
   let amp = 1;
-  const age = p.age;
+  const { age } = p;
   const scroll = sampleRange(noise.scrollSpeed[0], noise.scrollSpeed[1], p.noiseBias) * age;
   for (let o = 0; o < octaves; o += 1) {
     const ox = p.phase * 1.73 + age * freq * 1.7 + scroll;
     const oy = p.phase * 2.31 + age * freq * 1.3 - scroll * 0.7;
     nx += valueNoise(ox + p.px * 0.0007, oy + p.py * 0.0007, spec.seed + o * 19) * amp;
-    ny += valueNoise(oy + 13.1 + p.px * 0.0005, ox - 7.3 + p.py * 0.0005, spec.seed + 41 + o * 19) * amp;
+    const nyNoise = valueNoise(
+      oy + 13.1 + p.px * 0.0005,
+      ox - 7.3 + p.py * 0.0005,
+      spec.seed + 41 + o * 19,
+    );
+    ny += nyNoise * amp;
     nz += valueNoise(ox * 0.8 - 5.7, oy * 0.8 + 8.1, spec.seed + 83 + o * 19) * amp;
     freq *= noise.octaveScale || 2;
     amp *= noise.octaveMultiplier || 0.5;

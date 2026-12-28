@@ -8,7 +8,7 @@ describe('post-PV textbox reveal delay', () => {
   it('holds the next textbox about one second after an inline movie', () => {
     expect(teller).toContain('postVideoRevealDeadline = performance.now() + 1000;');
     expect(teller).toContain(
-      'if (!waitedCredits && !waitedSlowShock && resolvedEffects.value.textbox.enabled) {',
+      'if (!waitedCredits && !waitedSlowShock && !waitedOldEd\n        && resolvedEffects.value.textbox.enabled) {',
     );
     const gate = teller.indexOf('await waitFxGate(remainingMs);');
     const reveal = teller.indexOf('updateLine(line.text, tags);');
@@ -33,7 +33,7 @@ describe('post-PV textbox reveal delay', () => {
     expect(teller).toContain('const waitedSlowShock = videoRuntime.slowShock !== null;');
     // The Slow Shock film ends its node: no extra beat before the next node.
     expect(teller).toContain(
-      'if (!waitedCredits && !waitedSlowShock && resolvedEffects.value.textbox.enabled) {',
+      'if (!waitedCredits && !waitedSlowShock && !waitedOldEd\n        && resolvedEffects.value.textbox.enabled) {',
     );
   });
 

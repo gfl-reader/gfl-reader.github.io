@@ -4,13 +4,13 @@ import {
 } from 'vue';
 
 import {
-  NATIVE_OLD_ED, clampOldEd, evaluateOldEdNode, getNativeOldEd,
+  clampOldEd, evaluateOldEdNode, getNativeOldEd,
   oldEdLyricTimelineTime, poincareLyricRevealOpacity,
   isOldEdLyricNode, isOldEdLyricsBranch, oldEdCssBox, oldEdLineHeightPx,
   oldEdTextAlignment, sampleOldEdHermite, sampleOldEdLinear,
-  type NativeOldEdId, type OldEdHermiteKey, type OldEdNode, type OldEdNodeFrame,
+  type NativeOldEdId, type OldEdNode, type OldEdNodeFrame,
 } from '../../story/nativeOldEd';
-import { SLOW_SHOCK_CREDITS, easeSlowShockTween, clamp01 } from '../../story/slowShockCredits';
+import { SLOW_SHOCK_CREDITS } from '../../story/slowShockCredits';
 import NativeOldEdNode from './NativeOldEdNode.vue';
 
 const props = defineProps<{
@@ -37,14 +37,16 @@ let resizeObserver: ResizeObserver | undefined;
 let completeSent = false;
 
 const childrenMap: Record<string, OldEdNode[]> = {};
-for (const node of ending.nodes) {
+ending.nodes.forEach((node) => {
   if (node.parent) {
     (childrenMap[node.parent] ??= []).push(node);
   }
-}
+});
 const rootNodes = ending.nodes.filter((node) => node.parent === null);
 const nodeById: Record<string, OldEdNode> = {};
-for (const node of ending.nodes) nodeById[node.id] = node;
+ending.nodes.forEach((node) => {
+  nodeById[node.id] = node;
+});
 
 const creditsTime = computed(() => {
   if (typeof props.creditsStartedAt !== 'number') return -1;
@@ -59,7 +61,7 @@ const lyricTime = computed(() => {
   return oldEdLyricTimelineTime(props.endingId, sourceTime);
 });
 /**
- * Poincaré keeps its lyric schedule running on the actual song clock from 6s
+ * PoincarÃ© keeps its lyric schedule running on the actual song clock from 6s
  * elapsed, but the blocking prefab does not fade those lyrics onto screen
  * until its opening voice cast and ED credit cards are gone plus the native
  * spacing between them. The early floating layer has no opening ED cards and
@@ -74,7 +76,7 @@ const lyricRevealOpacity = computed(() => (
 const frames = computed<Record<string, OldEdNodeFrame>>(() => {
   const result: Record<string, OldEdNodeFrame> = {};
   if (!isFull.value) return result;
-  for (const node of ending.nodes) {
+  ending.nodes.forEach((node) => {
     const isLyrics = isOldEdLyricsBranch(node);
     const t = isLyrics ? lyricTime.value : creditsTime.value;
     const frame = evaluateOldEdNode(node, t);
@@ -82,21 +84,25 @@ const frames = computed<Record<string, OldEdNodeFrame>>(() => {
       frame.color[3] *= lyricRevealOpacity.value;
     }
     result[node.id] = frame;
-  }
+  });
   return result;
 });
 
 const floatingLyrics = computed(() => {
   if (isFull.value || typeof props.songStartedAt !== 'number') return [];
-  const items = [];
-  for (const node of ending.nodes) {
-    if (!isOldEdLyricNode(node) || !node.text) continue;
+  const items: Array<{ key: string; text: string; style: Record<string, string> }> = [];
+  ending.nodes.forEach((node) => {
+    if (!isOldEdLyricNode(node) || !node.text) return;
     const frame = evaluateOldEdNode(node, lyricTime.value);
-    if (frame.color[3] <= 0.0001) continue;
+    if (frame.color[3] <= 0.0001) return;
     const box = oldEdCssBox(node, frame, 2048, 1152);
     const align = oldEdTextAlignment(node.text.alignment);
-    const lineHeight = oldEdLineHeightPx(node.text.fontSize, node.text.lineSpacing, node.text.font.ratio);
-    const shadow = node.text.shadow;
+    const lineHeight = oldEdLineHeightPx(
+      node.text.fontSize,
+      node.text.lineSpacing,
+      node.text.font.ratio,
+    );
+    const { shadow } = node.text;
     const textStyle: Record<string, string> = {
       left: `${box.left}px`,
       top: `${box.top}px`,
@@ -115,7 +121,7 @@ const floatingLyrics = computed(() => {
       textStyle.textShadow = `${shadow.distance.x}px ${-shadow.distance.y}px 0 rgba(${Math.round(c.r * 255)}, ${Math.round(c.g * 255)}, ${Math.round(c.b * 255)}, ${c.a})`;
     }
     items.push({ key: node.id, text: node.text.text, style: textStyle });
-  }
+  });
   return items;
 });
 
@@ -171,24 +177,6 @@ function boxStyle(
   };
 }
 
-function tweenValue(
-  item: { pivotX: number; pivotY: number; tweens: ReadonlyArray<{
-    mode: number; duration: number; delay: number; from: number; to: number; ease: number;
-  }> },
-  mode: number,
-  fallback: number,
-  localTime: number,
-): number {
-  const matching = item.tweens.filter((tween) => tween.mode === mode);
-  if (matching.length === 0) return fallback;
-  let value = fallback;
-  matching.forEach((tween) => {
-    const progress = tween.duration > 0 ? clamp01((localTime - tween.delay) / tween.duration) : 1;
-    value = tween.from + (tween.to - tween.from) * easeSlowShockTween(tween.ease, progress);
-  });
-  return value;
-}
-
 const sunbornRender = computed(() => {
   if (!produceVisible.value) return [];
   const local = produceLocal.value;
@@ -203,10 +191,18 @@ const sunbornRender = computed(() => {
       key: el.key,
       src: el.src,
       name: el.name,
-      style: boxStyle(sun.centerX + el.anchorX, sun.centerY + picDy + el.anchorY, el.width, el.height, el.pivotU, el.pivotV, {
-        transform: `scale(${sx}, ${sy})`,
-        transformOrigin: `${el.pivotU * 100}% ${el.pivotV * 100}%`,
-      }),
+      style: boxStyle(
+        sun.centerX + el.anchorX,
+        sun.centerY + picDy + el.anchorY,
+        el.width,
+        el.height,
+        el.pivotU,
+        el.pivotV,
+        {
+          transform: `scale(${sx}, ${sy})`,
+          transformOrigin: `${el.pivotU * 100}% ${el.pivotV * 100}%`,
+        },
+      ),
     };
   });
 });
@@ -214,7 +210,9 @@ const sunbornNameRender = computed(() => {
   if (!produceVisible.value) return null;
   const sun = TPL.sunborn;
   const curves = sun.curves as unknown as Record<string, Array<[number, number]>>;
-  const alpha = clampOldEd(sampleOldEdLinear(curves[String(sun.name.alphaCurve)], produceLocal.value));
+  const alpha = clampOldEd(
+    sampleOldEdLinear(curves[String(sun.name.alphaCurve)], produceLocal.value),
+  );
   if (alpha <= 0) return null;
   return {
     src: sun.name.src,
@@ -238,7 +236,14 @@ const micaRender = computed(() => {
       key: el.key,
       src: el.src,
       name: el.name,
-      style: boxStyle(mica.centerX + scaleX * cx, mica.centerY + picY + scaleY * cy, width, height, 0.5, 0.5),
+      style: boxStyle(
+        mica.centerX + scaleX * cx,
+        mica.centerY + picY + scaleY * cy,
+        width,
+        height,
+        0.5,
+        0.5,
+      ),
     };
   });
 });
@@ -246,7 +251,9 @@ const micaNameRender = computed(() => {
   if (!produceVisible.value) return null;
   const { mica } = TPL;
   const curves = mica.curves as unknown as Record<string, Array<[number, number]>>;
-  const alpha = clampOldEd(sampleOldEdLinear(curves[String(mica.name.alphaCurve)], produceLocal.value));
+  const alpha = clampOldEd(
+    sampleOldEdLinear(curves[String(mica.name.alphaCurve)], produceLocal.value),
+  );
   if (alpha <= 0) return null;
   return {
     src: mica.name.src,
@@ -294,7 +301,8 @@ onUnmounted(() => {
   </div>
   <div v-else ref="rootEl" class="old-ed-root old-ed-float" aria-hidden="true">
     <div class="old-ed-stage" :style="stageStyle">
-      <div v-for="line in floatingLyrics" :key="line.key" class="old-ed-node" :data-floating-lyric="line.key">
+      <div v-for="line in floatingLyrics" :key="line.key" class="old-ed-node"
+        :data-floating-lyric="line.key">
         <div class="old-ed-textbox" :style="line.style">{{ line.text }}</div>
       </div>
     </div>

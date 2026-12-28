@@ -73,7 +73,7 @@ describe('EP. 8 Spark Normal and Emergency reading tree', () => {
       NIGHT_KEYS.slice(1).map((key, index) => `${NIGHT_KEYS[index]}->${key}`),
     );
     expect(generated.edges).toHaveLength(3);
-    expect(generated.nested).toBeUndefined();
+    expect(generated.nested).toBe(true);
     expect(navigation.storyPartEntries('8-2-1n.txt').map((entry) => entry.key)).toEqual(
       NIGHT[1][1],
     );

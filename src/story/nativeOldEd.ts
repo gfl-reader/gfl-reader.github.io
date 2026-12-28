@@ -218,10 +218,17 @@ export function poincareLyricRevealStartSeconds(): number {
  * native lyric schedule advances 1:1 from each ending's declared entry point,
  * so line holds, later gaps, repeats and endings remain exactly as authored.
  */
-export function oldEdLyricTimelineTime(endingId: NativeOldEdId, songElapsedSeconds: number): number {
+export function oldEdLyricTimelineTime(
+  endingId: NativeOldEdId,
+  songElapsedSeconds: number,
+): number {
   const clock = OLD_ED_LYRIC_CLOCKS[endingId];
   return clock.nativeFirstLyricStartSeconds
     + (songElapsedSeconds - clock.songElapsedStartSeconds);
+}
+
+export function clampOldEd(value: number, lower = 0, upper = 1): number {
+  return Math.min(upper, Math.max(lower, value));
 }
 
 /**
@@ -234,10 +241,6 @@ export function poincareLyricRevealOpacity(creditsElapsedSeconds: number): numbe
   const revealStart = poincareLyricRevealStartSeconds();
   if (creditsElapsedSeconds <= revealStart) return 0;
   return clampOldEd((creditsElapsedSeconds - revealStart) / poincareOpeningGapSeconds());
-}
-
-export function clampOldEd(value: number, lower = 0, upper = 1): number {
-  return Math.min(upper, Math.max(lower, value));
 }
 
 /** Cubic Hermite / keyed tangent sample for Timeline AnimationClips. */
@@ -266,7 +269,10 @@ export function sampleOldEdHermite(keys: readonly OldEdHermiteKey[], time: numbe
 }
 
 /** Piecewise-linear sample for Animator/TweenPlay key lists. */
-export function sampleOldEdLinear(keys: ReadonlyArray<readonly [number, number]>, time: number): number {
+export function sampleOldEdLinear(
+  keys: ReadonlyArray<readonly [number, number]>,
+  time: number,
+): number {
   if (keys.length === 0) return 0;
   if (time <= keys[0][0]) return keys[0][1];
   for (let i = 1; i < keys.length; i += 1) {
@@ -315,9 +321,11 @@ export function oldEdTextAlignment(alignment: number): {
 } {
   const row = Math.floor(alignment / 3);
   const col = alignment % 3;
+  const rows = ['flex-start', 'center', 'flex-end'] as const;
+  const columns = ['left', 'center', 'right'] as const;
   return {
-    justifyContent: row === 0 ? 'flex-start' : row === 1 ? 'center' : 'flex-end',
-    textAlign: col === 0 ? 'left' : col === 1 ? 'center' : 'right',
+    justifyContent: rows[row] ?? 'flex-end',
+    textAlign: columns[col] ?? 'right',
   };
 }
 
@@ -336,15 +344,14 @@ export function findNativeOldEdByCode(code: string): NativeOldEdEnding | undefin
 export function isNativeOldEdStorySong(storyKey: string, audioPath: string): NativeOldEdId | null {
   const story = storyKey.replace(/\\/g, '/').replace(/^.*\//, '');
   const normalizedAudio = audioPath.replace(/\\/g, '/').toLowerCase();
-  for (const id of NATIVE_OLD_ED_IDS) {
+  // Normal reading starts the ED from the main story's earlier raw BGM
+  // line. Direct entry to the post-credits catalog node starts that same ED
+  // from the Credits2 cue, so both scripts own the ending song element.
+  return NATIVE_OLD_ED_IDS.find((id) => {
     const ending = getNativeOldEd(id);
-    // Normal reading starts the ED from the main story's earlier raw BGM
-    // line. Direct entry to the post-credits catalog node starts that same ED
-    // from the Credits2 cue, so both scripts own the ending song element.
-    if ((ending.story === story || ending.creditsStory === story)
-      && normalizedAudio.endsWith(ending.song.toLowerCase())) return id;
-  }
-  return null;
+    return (ending.story === story || ending.creditsStory === story)
+      && normalizedAudio.endsWith(ending.song.toLowerCase());
+  }) ?? null;
 }
 
 export function oldEdNodeIsActive(node: OldEdNode, time: number): boolean {
@@ -379,12 +386,22 @@ function sampleTweenVector(value: number | ScalarOrVec): [number, number, number
   return typeof value === 'number' ? [value, value, value] : [value.x, value.y, value.z ?? 0];
 }
 
-function curveValue(node: OldEdNode, channel: NativeOldEdChannel, fallback: number, time: number): number {
+function curveValue(
+  node: OldEdNode,
+  channel: NativeOldEdChannel,
+  fallback: number,
+  time: number,
+): number {
   const keys = node.chan?.[channel];
   return Array.isArray(keys) ? sampleOldEdHermite(keys, time) : fallback;
 }
 
-function curveOrConstant(node: OldEdNode, channel: NativeOldEdChannel, fallback: number, time: number): number {
+function curveOrConstant(
+  node: OldEdNode,
+  channel: NativeOldEdChannel,
+  fallback: number,
+  time: number,
+): number {
   const constant = node.chan?.[`${channel}Const`];
   if (typeof constant === 'number') return constant;
   return curveValue(node, channel, fallback, time);
@@ -410,7 +427,9 @@ export function evaluateOldEdNode(
   let scaleY = curveValue(node, 'scaleY', r.scale[1], time);
   let scaleZ = curveValue(node, 'scaleZ', r.scale[2], time);
   let groupOpacity = node.cgDisabled ? 1 : (curveValue(node, 'groupAlpha', node.cg ?? 1, time));
-  const baseColor = node.image?.color ?? node.text?.color ?? { r: 1, g: 1, b: 1, a: 1 };
+  const baseColor = node.image?.color ?? node.text?.color ?? {
+    r: 1, g: 1, b: 1, a: 1,
+  };
   const color: [number, number, number, number] = [
     curveOrConstant(node, 'colorR', baseColor.r, time),
     curveOrConstant(node, 'colorG', baseColor.g, time),
@@ -420,16 +439,22 @@ export function evaluateOldEdNode(
   let tweenOpacity = 1;
   if (node.tweens && node.tweens.length > 0) {
     const local = time - (node.tweenStart ?? 0);
-    for (const tween of node.tweens) {
+    node.tweens.forEach((tween) => {
       const progress = tween.duration > 0 ? clampOldEd((local - tween.delay) / tween.duration) : 1;
       const eased = easeOldEdTween(tween.ease, progress);
       switch (tween.mode) {
-        case 0:
-          posX = tweenNumber(tween.from) + (tweenNumber(tween.to) - tweenNumber(tween.from)) * eased;
+        case 0: {
+          const from = tweenNumber(tween.from);
+          const to = tweenNumber(tween.to);
+          posX = from + (to - from) * eased;
           break;
-        case 1:
-          posY = tweenNumber(tween.from) + (tweenNumber(tween.to) - tweenNumber(tween.from)) * eased;
+        }
+        case 1: {
+          const from = tweenNumber(tween.from);
+          const to = tweenNumber(tween.to);
+          posY = from + (to - from) * eased;
           break;
+        }
         case 3: {
           const from = tweenNumber(tween.from);
           const to = tweenNumber(tween.to);
@@ -454,7 +479,7 @@ export function evaluateOldEdNode(
         default:
           break;
       }
-    }
+    });
   }
   if (node.underAnimator === 'credits-ending') {
     const local = time - (node.animatorStart ?? 0);
@@ -497,7 +522,9 @@ export function oldEdCssBox(
   const height = (aMaxY - aMinY) * parentHeight + dy;
   const left = aMinX * parentWidth + px - pivotX * dx;
   const bottom = aMinY * parentHeight + py - pivotY * dy;
-  return { left, top: parentHeight - (bottom + height), width, height };
+  return {
+    left, top: parentHeight - (bottom + height), width, height,
+  };
 }
 
 export function isOldEdLyricNode(node: OldEdNode): boolean {

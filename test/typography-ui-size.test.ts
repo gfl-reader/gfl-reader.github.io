@@ -73,7 +73,7 @@ describe('reader UI size and speaker typography', () => {
       scene.indexOf('.narrator-box .narrator {'),
       scene.indexOf('.narrator-box.box-resizable {'),
     );
-    expect(narratorRule).toContain("font-family: var(--reader-font, 'Noto Sans SC', sans-serif);");
+    expect(narratorRule).toContain("var(--reader-font, 'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif);");
     expect(narratorRule).toContain('3.75 * var(--dialog-vmin) * var(--reader-text-scale, 1)');
     expect(narratorRule).not.toContain('--reader-ui-scale');
     expect(narratorRule).toContain('display: inline-block;');

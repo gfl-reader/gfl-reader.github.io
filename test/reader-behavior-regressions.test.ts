@@ -230,7 +230,7 @@ describe('reader interaction regressions', () => {
 
   it('draws native scratch plates and covers wide stages without stretching', () => {
     expect(dirtyEffect).toMatch(/getCachedImage\(`\.\/cg-fx\/scratch-plate-\$\{frame\.plate\}\.png`\)/);
-    expect(dirtyEffect).not.toContain('new Image(');
+    expect(dirtyEffect).not.toMatch(/new Image\([\s\S]{0,300}scratch-plate/);
     expect(dirtyEffect).toContain('Math.max(\n    fitted.width / CG_STAGE_WIDTH,');
     expect(dirtyEffect).toContain('ctx.drawImage(sprite, offsetX, offsetY, drawWidth, drawHeight);');
     expect(dirtyEffect).toContain('const stageScale = Math.min(\n    fitted.width / CG_STAGE_WIDTH,');

@@ -257,7 +257,7 @@ describe('hold-to-advance reader wiring', () => {
     expect(requestSource).toContain('if (videoRuntime.credits) {');
     expect(requestSource).toContain(
       'if (activeVideo.value || activeEndingMarker.value || activeSlowShock.value\n'
-      + '    || videoRuntime.active !== null || videoRuntime.waiting) {',
+      + '    || activeNativeOldEd.value || videoRuntime.active !== null || videoRuntime.waiting) {',
     );
     expect(requestSource).not.toContain('closeStoryVideo();');
     expect(requestSource).toContain('scene.value?.skipPresentationAnimation();');

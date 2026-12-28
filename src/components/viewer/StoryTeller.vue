@@ -1333,19 +1333,19 @@ function applyCgEffectTag(raw: string) {
           // Continue into the post-credits prose without replaying the cue.
           suppressNativeOldEdCueFor = null;
         } else {
-        const now = performance.now();
-        const needsSongStart = oldEdSongStartedAt.value === null;
-        const songStartedAt = oldEdSongStartedAt.value ?? now;
-        oldEdSongId.value = nativeEnding.id;
-        oldEdSongStartedAt.value = songStartedAt;
-        // The Credits2 cue opens the native prefab Timeline. Lyric graphics stay
-        // on the actual song clock from the earlier BGM line; BGM is not restarted.
-        videoRuntime.startNativeOldEd(nativeEnding.id, songStartedAt, now);
-        if (needsSongStart) {
-          // Direct entry into a post-credits script (or a timeline replay) has
-          // no prior in-script BGM line: start the ED once at this cue.
-          void ensureCreditsMusic({ bgm: nativeEnding.song });
-        }
+          const now = performance.now();
+          const needsSongStart = oldEdSongStartedAt.value === null;
+          const songStartedAt = oldEdSongStartedAt.value ?? now;
+          oldEdSongId.value = nativeEnding.id;
+          oldEdSongStartedAt.value = songStartedAt;
+          // The Credits2 cue opens the native prefab Timeline. Lyric graphics stay
+          // on the actual song clock from the earlier BGM line; BGM is not restarted.
+          videoRuntime.startNativeOldEd(nativeEnding.id, songStartedAt, now);
+          if (needsSongStart) {
+            // Direct entry into a post-credits script (or a timeline replay) has
+            // no prior in-script BGM line: start the ED once at this cue.
+            ensureCreditsMusic({ bgm: nativeEnding.song });
+          }
         }
       } else if (request?.video === '2023SpringEd_2' && isSlowShockStory(loadedStoryKey.value)) {
         const now = performance.now();
@@ -1704,7 +1704,8 @@ async function nextLine(option?: number) {
       if (disposed || videoGeneration !== loadGeneration) {
         return;
       }
-      if (!waitedCredits && !waitedSlowShock && !waitedOldEd && resolvedEffects.value.textbox.enabled) {
+      if (!waitedCredits && !waitedSlowShock && !waitedOldEd
+        && resolvedEffects.value.textbox.enabled) {
         postVideoRevealDeadline = performance.now() + 1000;
       }
       if (waitedCredits) {
@@ -1997,8 +1998,8 @@ function requestNextLine(option?: number) {
     // Wait for the credit song to actually begin before accepting input.
     return;
   }
-  if (activeVideo.value || activeEndingMarker.value || activeSlowShock.value || activeNativeOldEd.value
-    || videoRuntime.active !== null || videoRuntime.waiting) {
+  if (activeVideo.value || activeEndingMarker.value || activeSlowShock.value
+    || activeNativeOldEd.value || videoRuntime.active !== null || videoRuntime.waiting) {
     // Movies, ending films and ending markers can only be skipped with the
     // Skip button; click/Space/auto must not dismiss the overlay.
     return;
@@ -2087,8 +2088,8 @@ function requestFastAdvance() {
   if (pendingCreditsStart) {
     return;
   }
-  if (activeVideo.value || activeEndingMarker.value || activeSlowShock.value || activeNativeOldEd.value
-    || videoRuntime.active !== null || videoRuntime.waiting) {
+  if (activeVideo.value || activeEndingMarker.value || activeSlowShock.value
+    || activeNativeOldEd.value || videoRuntime.active !== null || videoRuntime.waiting) {
     // Only the Skip button may close a movie; fast advance must leave it up.
     return;
   }
@@ -2262,8 +2263,8 @@ function advanceHoldTick(): boolean {
     }
     return false;
   }
-  if (activeVideo.value || activeEndingMarker.value || activeSlowShock.value || activeNativeOldEd.value
-    || videoRuntime.active !== null || videoRuntime.waiting) {
+  if (activeVideo.value || activeEndingMarker.value || activeSlowShock.value
+    || activeNativeOldEd.value || videoRuntime.active !== null || videoRuntime.waiting) {
     // Skimming must not dismiss or skip a movie; stop the hold so it cannot
     // keep repeating into dialogue hidden underneath either.
     return false;

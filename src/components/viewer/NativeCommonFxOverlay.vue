@@ -23,7 +23,6 @@ import {
 import {
   NATIVE_FX,
   atlasFrame,
-  createSeededRandom,
   easeTweenProgress,
   lerp,
   nativeFxDescriptor,
@@ -201,14 +200,15 @@ function makePool(
     return null;
   }
   const pool = createSimPool(code, spec, spec.seed + index * 131, start);
+  let current = pool;
   if (spec.prewarm) {
-    prewarmSimPool(pool);
+    current = prewarmSimPool(pool);
     // A prewarmed looping pool begins its steady-state runtime emission at
     // the current cue time, with native bursts already consumed by the warmup.
-    pool.age = 0;
-    pool.carry = 0;
+    current.age = 0;
+    current.carry = 0;
   }
-  return pool;
+  return current;
 }
 
 function addNewPools(code: string, list: SimPool[], broken: Set<string>) {
@@ -259,7 +259,6 @@ function reconcilePools() {
 
 function advancePools(step: number) {
   rt.pools.forEach((pool, index) => {
-    const { spec } = pool;
     const entry = descriptor(pool.code);
     if (!entry) return;
     const age = rt.elapsed - pool.start;
@@ -267,7 +266,7 @@ function advancePools(step: number) {
       if (pool.particles.length > 0) rt.pools[index] = { ...pool, particles: [] };
       return;
     }
-    advancePool(pool, step);
+    rt.pools[index] = advancePool(pool, step);
   });
 }
 
@@ -335,7 +334,7 @@ function paintParticles(ctx: CanvasRenderingContext2D, w: number, h: number) {
       const [x, y] = projectNativePoint(nativeX, nativeY, w, h);
       const cols = Math.max(1, spec.atlas?.tilesX ?? 1);
       const rows = Math.max(1, spec.atlas?.tilesY ?? 1);
-      const frame = spec.atlas
+      const spriteFrame = spec.atlas
         ? atlasFrame(spec.atlas, lifeFraction, p.tileRow)
         : { column: 0, row: 0 };
       const sw = sourceW / cols;
@@ -345,7 +344,7 @@ function paintParticles(ctx: CanvasRenderingContext2D, w: number, h: number) {
       // skip the scratch recolour and preserve the native pixel colours.
       const sprite = white
         ? img
-        : colorizedSprite(img, frame.column * sw, frame.row * sh, sw, sh, color);
+        : colorizedSprite(img, spriteFrame.column * sw, spriteFrame.row * sh, sw, sh, color);
       if (!sprite) return;
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -356,8 +355,8 @@ function paintParticles(ctx: CanvasRenderingContext2D, w: number, h: number) {
       }
       ctx.drawImage(
         sprite,
-        white ? frame.column * sw : 0,
-        white ? frame.row * sh : 0,
+        white ? spriteFrame.column * sw : 0,
+        white ? spriteFrame.row * sh : 0,
         Math.ceil(sw),
         Math.ceil(sh),
         -drawW / 2,

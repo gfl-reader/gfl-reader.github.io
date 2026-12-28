@@ -219,6 +219,8 @@ function ensureSparkTexture(): void {
   image.onload = () => {
     sparkTextureReady = image.naturalWidth > 0 && image.naturalHeight > 0;
     if (sparkTextureReady && sparkVisible.value) {
+      // drawSparkFrame is a hoisted function declaration below.
+      // eslint-disable-next-line @typescript-eslint/no-use-before-define
       drawSparkFrame(lastSparkAge);
     }
   };
@@ -662,7 +664,7 @@ watch(
   () => startPan(),
 );
 
-  onMounted(() => {
+onMounted(() => {
   // Native Scratch plates and the CGframe matte are preloaded by the node
   // asset cache when this node uses scratch-start/frame-start. The procedural
   // fallbacks remain only for unavailable or missing assets.

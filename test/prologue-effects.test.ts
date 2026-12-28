@@ -19,8 +19,8 @@ import {
   sampleNativeCurve,
 } from '../src/story/prologueEffects';
 
-const hasLocalAudio = existsSync(resolve(process.cwd(), 'public/audio/se'));
-const hasLocalImages = existsSync(resolve(process.cwd(), 'public/images'));
+const hasLocalAudio = existsSync(resolve(process.cwd(), 'public/audio/se/AVG_Tinnitus.m4a'));
+const hasLocalImages = existsSync(resolve(process.cwd(), 'public/images/background/black.png'));
 
 const close = (value: number, expected: number, digits = 4) => {
   expect(value).toBeCloseTo(expected, digits);

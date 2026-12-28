@@ -98,19 +98,30 @@ describe('event PV/ED boundaries vs native in-chapter PV cues', () => {
       'EP. 13.75 Poincaré Recurrence': {
         videos: [
           'DoomsdayClock01', 'DoomsdayClock02', 'DoomsdayClock03',
-          'DoomsdayClock04', 'DoomsdayClock05', 'DoomsdayClock06',
+          'DoomsdayClock04', 'DoomsdayClock05', 'DoomsdayClock06', '2021Summer_Credit',
           'DoomsdayClock07',
         ],
-        kinds: { cutscene: 7 },
+        kinds: { cutscene: 8 },
         cueFiles: [
           '-48-1-0.txt', '-48-1-1.txt', '-48-1-14.txt', '-48-2-15.txt',
-          '-48-3-14.txt', '-48-4-13.txt', '-48-6-12.txt',
+          '-48-3-14.txt', '-48-4-13.txt', '-48-6-12-postcredits.txt',
         ],
       },
       'EP. 13.8 Fixed Point': {
-        videos: ['AllSeeingEye01', 'AllSeeingEye02', 'AllSeeingEye03', 'AllSeeingEye04'],
-        kinds: { cutscene: 4 },
-        cueFiles: ['-51-1-1.txt', '-51-2-1.txt', '-51-3-1.txt', '-51-4-1.txt'],
+        videos: [
+          'AllSeeingEye01', 'AllSeeingEye02', 'AllSeeingEye03', 'AllSeeingEye04',
+          '2022Winter_Credit',
+        ],
+        kinds: { cutscene: 5 },
+        cueFiles: [
+          '-51-1-1.txt', '-51-2-1.txt', '-51-3-1.txt', '-51-4-1.txt',
+          '-51-4-14-postcredits.txt',
+        ],
+      },
+      'EP. 13.9 Longitudinal Strain': {
+        videos: ['2022Summer_Credit'],
+        kinds: { cutscene: 1 },
+        cueFiles: ['-54-o-15-postcredits.txt'],
       },
       'EP. 14 Slow Shock': {
         videos: [
@@ -164,7 +175,7 @@ describe('event PV/ED boundaries vs native in-chapter PV cues', () => {
     });
     expect(actualOverlaps).toEqual(overlaps);
     // The remaining native cue story (memoir) is outside event media chapters.
-    expect(Object.keys(STORY_VIDEO_CUES_BY_STORY)).toHaveLength(37);
+    expect(Object.keys(STORY_VIDEO_CUES_BY_STORY)).toHaveLength(39);
   });
 
   it('keeps event media keys out of story keys and native cue tables', () => {

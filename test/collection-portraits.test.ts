@@ -39,6 +39,7 @@ function storiesOf(type: (typeof COLLECTION_TYPES)[number]) {
 }
 
 const allStories = COLLECTION_TYPES.flatMap((type) => storiesOf(type));
+const hasLocalImages = fs.existsSync('public/images/background/black.png');
 
 describe('anniversary and letters doll cards', () => {
   test('every in-chapter portrait has a complete bust anchor', () => {
@@ -53,10 +54,12 @@ describe('anniversary and letters doll cards', () => {
       assert.ok(anchor.y >= 0 && anchor.y <= 1, `${portrait}: bad y`);
       assert.ok(anchor.faceW > 0.03 && anchor.faceW <= 0.2, `${portrait}: bad face width`);
       assert.equal(anchor.figure.length, 4, `${portrait}: bad figure bounds`);
-      assert.ok(
-        fs.existsSync(`public${portrait}`),
-        `${portrait}: portrait image missing from the local mirror`,
-      );
+      if (hasLocalImages) {
+        assert.ok(
+          fs.existsSync(`public${portrait}`),
+          `${portrait}: portrait image missing from the local mirror`,
+        );
+      }
     });
     assert.equal(portraitCount, 1889);
   });
@@ -77,10 +80,12 @@ describe('anniversary and letters doll cards', () => {
       const cover = media[file]?.cover;
       if (!cover) return;
       coverCount += 1;
-      assert.ok(
-        fs.existsSync(`public${cover}`),
-        `${file}: default cover image missing: ${cover}`,
-      );
+      if (hasLocalImages) {
+        assert.ok(
+          fs.existsSync(`public${cover}`),
+          `${file}: default cover image missing: ${cover}`,
+        );
+      }
     });
     assert.equal(coverCount, 1891);
     assert.equal(media['letters/1.txt'].cover, '/images/background/bg-warehouseon.png');
