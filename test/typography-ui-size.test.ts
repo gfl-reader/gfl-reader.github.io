@@ -20,6 +20,7 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf
 const scene = read('../src/components/viewer/StoryScene.vue');
 const teller = read('../src/components/viewer/StoryTeller.vue');
 const simulator = read('../src/components/simulator/StorySimulator.vue');
+const gamepad = read('../src/components/simulator/GamepadControls.vue');
 const settingsSource = read('../src/story/settings.ts');
 
 describe('reader UI size and speaker typography', () => {
@@ -116,6 +117,28 @@ describe('reader UI size and speaker typography', () => {
     expect(logoRule).toContain('height: 100%;');
   });
 
+  it('scales the continue circle and gamepad A badge with the UI size', () => {
+    const cornerRule = scene.slice(
+      scene.indexOf('.dialog .corner {'),
+      scene.indexOf('.dialog .corner .loaded-circle {'),
+    );
+    expect(cornerRule).toContain('right: calc(6px * var(--reader-ui-scale, 1));');
+    expect(cornerRule).toContain('bottom: calc(23.4px * var(--reader-ui-scale, 1));');
+    const circleRule = scene.slice(
+      scene.indexOf('.dialog .corner .loaded-circle {'),
+      scene.indexOf('.dialog .corner .continue-ring {'),
+    );
+    expect(circleRule).toContain('width: calc(12px * var(--reader-ui-scale, 1));');
+    const glyphRule = gamepad.slice(
+      gamepad.indexOf('.dialog .corner .loaded-circle.gamepad-advance-glyph {'),
+      gamepad.indexOf('.gamepad-advance-glyph .gamepad-key {'),
+    );
+    expect(glyphRule).toContain('width: calc(20px * var(--reader-ui-scale, 1));');
+    expect(glyphRule).toContain(
+      'margin: calc(-4px * var(--reader-ui-scale, 1)) 0 0 calc(-4px * var(--reader-ui-scale, 1));',
+    );
+  });
+
   it('gives the dialogue text back the header space when the UI size shrinks', () => {
     const width = 1280;
     const height = 800;
@@ -135,5 +158,11 @@ describe('reader UI size and speaker typography', () => {
     expect(textRule).toContain('calc(4.45 * var(--dialog-ui-vmin))');
     expect(textRule).toContain('8.107 * var(--dialog-vmin) * var(--reader-text-scale, 1)');
     expect(textRule).toContain('- 8.107 * var(--dialog-ui-vmin) * var(--reader-text-scale, 1)');
+  });
+
+  it('uses the exact native Noto face for InputBox error and hint text', () => {
+    const box = read('../src/components/viewer/NativeInputBox.vue');
+    expect(box).toContain("font-family: 'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif;");
+    expect(box).not.toContain('font-family: var(--font-body);');
   });
 });

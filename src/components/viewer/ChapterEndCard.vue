@@ -195,7 +195,7 @@ const emit = defineEmits<{
   box-shadow: 0 0 12px #000a;
   padding: 1em 1.2em;
   color: white;
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: var(--font-body);
 }
 .viewer-overlay .overlay-card h3 {
   margin: 0 0 0.3em 0;

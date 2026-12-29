@@ -4,7 +4,7 @@ import {
 } from 'vue';
 
 import { youtubeEmbedUrl } from '../../story/eventMedia';
-import { settings } from '../../story/settings';
+import { effectivePvVolume, settings } from '../../story/settings';
 import { STORY_VIDEO_DEFINITIONS, findStoryVideoDefinition } from '../../story/pvCues';
 import { preloadedVideoUrl } from '../../story/assetCache';
 import {
@@ -55,6 +55,9 @@ const skipVisible = computed(() => {
   if (embedded.value || credits.value || endingMarker.value
     || slowShock.value || nativeOldEd.value) {
     return true;
+  }
+  if (native.value?.skippable !== undefined) {
+    return native.value.skippable;
   }
   return isStoryVideoSkippable(native.value?.video, STORY_VIDEO_DEFINITIONS);
 });
@@ -119,6 +122,8 @@ const skipViewBox = computed(() => `0 0 ${skipBoxWidth.value || 1} ${skipBoxHeig
 let skipOutlineObserver: ResizeObserver | undefined;
 let embeddedFinished = false;
 let captionsDisabled = false;
+/** True after unmuted native autoplay was refused and muted fallback succeeded. */
+let autoplayMutedFallback = false;
 /** Wait for real playback progress before one-shot caption unload. */
 const CAPTION_UNLOAD_AT_SECONDS = 1;
 
@@ -131,9 +136,10 @@ function postPlayerCommand(func: string, args: unknown[] = []) {
 }
 
 function syncVolume() {
-  const volume = Math.round(Math.min(1, Math.max(0, settings.volume)) * 100);
+  const effective = effectivePvVolume();
+  const volume = Math.round(effective * 100);
   postPlayerCommand('setVolume', [volume]);
-  postPlayerCommand(settings.volume > 0 ? 'unMute' : 'mute');
+  postPlayerCommand(effective > 0 ? 'unMute' : 'mute');
 }
 
 /**
@@ -292,8 +298,43 @@ watch([embedUrl, () => embedded.value?.key], ([url, key]) => {
   deferHotUpdates(!!url && !!key);
 }, { immediate: true });
 
-watch(() => settings.volume, () => {
+function applyNativeVolume() {
+  if (videoEl.value) videoEl.value.volume = effectivePvVolume();
+}
+
+function onVolumeInput(event: Event) {
+  const value = Number((event.target as HTMLInputElement).value);
+  if (Number.isFinite(value)) {
+    settings.pvVolume = Math.min(1, Math.max(0, value / 100));
+  }
+}
+
+function onVolumeChange(event: Event) {
+  // Release focus after a drag/click so the widget fades back once unhovered.
+  (event.target as HTMLInputElement).blur();
+}
+
+/** A volume increase or user gesture can restore audio after muted autoplay. */
+function retryUnmutedNativePlayback() {
+  const video = videoEl.value;
+  if (!autoplayMutedFallback || !video || video.paused || !native.value) {
+    return;
+  }
+  if (effectivePvVolume() <= 0) {
+    return;
+  }
+  video.muted = nativeMuted.value;
+  video.play().then(() => {
+    autoplayMutedFallback = false;
+  }).catch(() => {
+    video.muted = true;
+  });
+}
+
+watch([() => settings.volume, () => settings.pvVolume], () => {
   syncVolume();
+  applyNativeVolume();
+  retryUnmutedNativePlayback();
 });
 
 async function startNativeVideo() {
@@ -304,6 +345,8 @@ async function startNativeVideo() {
   }
   const requested = request.video;
   emit('native-start', request);
+  autoplayMutedFallback = false;
+  video.volume = effectivePvVolume();
   video.muted = !findStoryVideoDefinition(requested)?.embeddedAudio;
   try {
     await video.play();
@@ -313,6 +356,7 @@ async function startNativeVideo() {
     try {
       video.muted = true;
       await video.play();
+      autoplayMutedFallback = true;
     } catch {
       if (props.runtime.active?.video === requested) {
         finish('error');
@@ -344,6 +388,7 @@ onUnmounted(() => {
     @click.stop="onOverlayClick" @mousedown.stop>
     <story-credits-layer v-if="credits" :key="credits.key" :credits="credits.credits"
       :duration-seconds="credits.durationSeconds"
+      :song-ends-at="credits.songEndsAt"
       @hold="runtime.markCreditsAtEnd()" />
     <template v-else-if="embedded">
       <div v-if="embedUrl" class="pv-video event-media-embed">
@@ -380,14 +425,27 @@ onUnmounted(() => {
       :ending-id="nativeOldEd.endingId"
       :song-started-at="nativeOldEd.songStartedAt"
       :credits-started-at="nativeOldEd.creditsStartedAt"
+      :song-ends-at="nativeOldEd.songEndsAt ?? null"
       @complete="finish('ended')" />
   <video v-else-if="native" :key="native.video" ref="videoEl" class="pv-video"
     :src="nativeSrc" autoplay
     :muted="nativeMuted" playsinline
+    :controls="false" :disable-picture-in-picture="true"
+    :disable-remote-playback="true"
+    controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"
+    @contextmenu.prevent
       @loadeddata="startNativeVideo" @canplay="startNativeVideo"
       @ended="finish('ended')" @error="finish('error')" />
   </div>
   </transition>
+
+  <div v-if="overlayMedia" class="video-volume-widget"
+    @click.stop @mousedown.stop>
+    <span class="video-volume-label">Volume</span>
+    <input type="range" min="0" max="100" step="1" aria-label="Volume" title="Volume"
+      :value="Math.round(settings.pvVolume * 100)" @input="onVolumeInput"
+      @change="onVolumeChange" />
+  </div>
 
   <div v-if="skipVisible" class="timeline-widget video-skip-mode">
     <button ref="skipButtonEl" type="button" class="timeline-toggle video-skip"
@@ -409,6 +467,317 @@ onUnmounted(() => {
 </template>
 
 <style>
+.timeline-widget {
+  --timeline-node-width: 132px;
+  position: absolute;
+  top: calc(18px + var(--stage-safe-top, 0px));
+  right: calc(18px + var(--stage-safe-right, 0px));
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-body);
+}
+.timeline-widget.video-skip-mode {
+  z-index: 21;
+  opacity: 0.18;
+  transition: opacity 0.15s ease;
+}
+.timeline-widget.video-skip-mode:hover,
+.timeline-widget.video-skip-mode:focus-within {
+  opacity: 1;
+}
+.timeline-toggle.video-skip {
+  gap: 0.28em;
+  font-weight: 600;
+  letter-spacing: 0.055em;
+}
+.timeline-skip-chevron {
+  color: #fdb300;
+  font-size: 0.88em;
+  letter-spacing: -0.12em;
+  line-height: 1;
+}
+.timeline-toggle {
+  /* Fixed native desktop metrics on every viewport/pointer type. */
+  --timeline-chamfer: 7px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  height: 25px;
+  box-sizing: border-box;
+  /* Keep the right counter clear of the chamfer at every font/zoom. */
+  padding: 0 max(12px, calc(var(--timeline-chamfer) + 4px)) 0 12px;
+  color: #cbcecc;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-family: var(--font-ui);
+  font-stretch: condensed;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: none;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.45);
+  outline: none;
+  transition: color 0.15s ease;
+}
+/* Real vector stroke: complete at any DPR/zoom, unlike clipped CSS borders. */
+.timeline-toggle svg.timeline-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: transparent;
+  stroke: #c0c4c2;
+  stroke-width: 1px;
+  overflow: visible;
+  pointer-events: none;
+  transition: stroke 0.15s ease;
+}
+.timeline-toggle svg.timeline-frame path.timeline-frame-shadow {
+  fill: #000;
+  stroke: none;
+}
+.timeline-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(30, 33, 35, 0.24);
+  clip-path: polygon(0 0, calc(100% - var(--timeline-chamfer) + 0.7px) 0,
+    100% calc(var(--timeline-chamfer) - 0.7px), 100% 100%, 0 100%);
+  backdrop-filter: blur(2px) saturate(0.88);
+  -webkit-backdrop-filter: blur(2px) saturate(0.88);
+  transition: background-color 0.15s ease;
+}
+.timeline-toggle::after {
+  content: none;
+}
+.timeline-toggle:hover {
+  color: #d8dbd9;
+}
+.timeline-toggle:hover::before {
+  background: rgba(48, 52, 54, 0.32);
+}
+.timeline-toggle:hover svg.timeline-frame {
+  stroke: #d2d5d3;
+}
+.timeline-toggle:active::before {
+  background: rgba(18, 20, 22, 0.4);
+}
+.timeline-toggle:active svg.timeline-frame {
+  stroke: #d2d5d3;
+}
+.timeline-toggle.open {
+  color: #fdb300;
+}
+.timeline-toggle.open::before {
+  background: rgba(48, 38, 14, 0.26);
+}
+.timeline-toggle.open svg.timeline-frame {
+  stroke: #e8b548;
+}
+.timeline-toggle > svg:not(.timeline-frame) {
+  width: 1.7em;
+  height: 20px;
+  fill: #cbcecc;
+  stroke: none;
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 3px rgba(0, 0, 0, 0.45));
+  transition: fill 0.15s ease;
+}
+.timeline-toggle > svg:not(.timeline-frame),
+.timeline-toggle > span {
+  position: relative;
+  top: 1.5px;
+}
+.timeline-position {
+  padding-left: 0.4em;
+  border-left: 1px solid #ffffff4d;
+  color: #fdb300;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.timeline-toggle:hover > svg:not(.timeline-frame) {
+  fill: #d8dbd9;
+}
+.timeline-toggle.open > svg:not(.timeline-frame) {
+  fill: #fdb300;
+}
+@media (max-width: 900px), (max-height: 540px) {
+  html:not([data-timeline-compact="false"]) .timeline-widget {
+    top: calc(8px + var(--stage-safe-top, 0px));
+    right: calc(8px + var(--stage-safe-right, 0px));
+  }
+}
+@media (max-width: 560px) {
+  /* Both controls keep their fixed desktop size; on a narrow portrait phone
+   * the timeline toggle moves to its own row below the five-button toolbar. */
+  html:not([data-timeline-compact="false"]) .timeline-widget {
+    top: calc(72px + var(--stage-safe-top, 0px));
+  }
+}
+/* In Safari's rotated landscape fallback the logical viewport is landscape,
+ * so keep the timeline toggle on the native landscape row. Placed last so the
+ * narrow-screen row offset cannot win on the physical portrait width. */
+@media (orientation: portrait) {
+  html.force-landscape .timeline-widget {
+    top: calc(8px + var(--stage-safe-top, 0px));
+  }
+}
+.video-volume-widget {
+  --volume-chamfer: 7px;
+  --volume-border: #c0c4c2;
+  --volume-fill: rgba(30, 33, 35, 0.24);
+  position: absolute;
+  top: calc(18px + var(--stage-safe-top, 0px));
+  left: calc(18px + var(--stage-safe-left, 0px));
+  z-index: 21;
+  isolation: isolate;
+  opacity: 0.18;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 25px;
+  box-sizing: border-box;
+  padding: 0 max(12px, calc(var(--volume-chamfer) + 4px)) 0 12px;
+  color: #cbcecc;
+  font-family: var(--font-ui);
+  font-stretch: condensed;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background-color: var(--volume-fill);
+  box-shadow: inset 0 0 0 1px var(--volume-border);
+  clip-path: polygon(100% 0, calc(var(--volume-chamfer) - 0.7px) 0,
+    0 calc(var(--volume-chamfer) - 0.7px), 0 100%, 100% 100%);
+  backdrop-filter: blur(2px) saturate(0.88);
+  -webkit-backdrop-filter: blur(2px) saturate(0.88);
+  transition: opacity 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+/* Draw the clipped top-left chamfer stroke that the inset border cannot. */
+.video-volume-widget::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: var(--volume-chamfer);
+  height: var(--volume-chamfer);
+  pointer-events: none;
+  background: linear-gradient(135deg,
+    transparent calc(50% - 0.5px),
+    var(--volume-border) calc(50% - 0.5px),
+    var(--volume-border) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px));
+}
+.video-volume-widget:hover,
+.video-volume-widget:focus-within {
+  opacity: 1;
+}
+.video-volume-widget:hover {
+  --volume-border: #d2d5d3;
+  --volume-fill: rgba(48, 52, 54, 0.32);
+}
+.video-volume-widget:hover .video-volume-label {
+  color: #d8dbd9;
+}
+.video-volume-widget:focus-within {
+  --volume-border: #e8b548;
+  --volume-fill: rgba(48, 38, 14, 0.26);
+}
+.video-volume-widget:focus-within .video-volume-label {
+  color: #fdb300;
+}
+.video-volume-label {
+  position: relative;
+  top: 1px;
+  color: #cbcecc;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.45);
+  transition: color 0.15s ease;
+}
+.video-volume-widget input {
+  width: 120px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  accent-color: #fdb300;
+  cursor: pointer;
+}
+.video-volume-widget input::-webkit-slider-runnable-track {
+  height: 4px;
+  box-sizing: border-box;
+  border: 1px solid rgba(192, 196, 194, 0.55);
+  border-radius: 1px;
+  background: rgba(30, 33, 35, 0.55);
+}
+.video-volume-widget input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 8px;
+  height: 14px;
+  margin-top: -5px;
+  box-sizing: border-box;
+  border: 1px solid #c0c4c2;
+  border-radius: 1px;
+  background: #fdb300;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.video-volume-widget input::-moz-range-track {
+  height: 4px;
+  box-sizing: border-box;
+  border: 1px solid rgba(192, 196, 194, 0.55);
+  border-radius: 1px;
+  background: rgba(30, 33, 35, 0.55);
+}
+.video-volume-widget input::-moz-range-progress {
+  height: 4px;
+  border-radius: 1px;
+  background: #fdb300;
+}
+.video-volume-widget input::-moz-range-thumb {
+  width: 8px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 1px solid #c0c4c2;
+  border-radius: 1px;
+  background: #fdb300;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.video-volume-widget input:hover::-webkit-slider-thumb {
+  border-color: #d8dbd9;
+}
+.video-volume-widget input:hover::-moz-range-thumb {
+  border-color: #d8dbd9;
+}
+.video-volume-widget input:focus-visible {
+  outline: 1px solid #fdb300;
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+@media (max-width: 900px), (max-height: 540px) {
+  html:not([data-timeline-compact="false"]) .video-volume-widget {
+    top: calc(8px + var(--stage-safe-top, 0px));
+    left: calc(8px + var(--stage-safe-left, 0px));
+  }
+  html:not([data-timeline-compact="false"]) .video-volume-widget input {
+    width: 96px;
+  }
+}
 .pv-overlay {
   position: absolute;
   inset: 0;
@@ -433,6 +802,15 @@ onUnmounted(() => {
   object-fit: contain;
   background: #000;
 }
+/* Strip any browser-rendered media controls/overlays from page videos. */
+.pv-video::-webkit-media-controls,
+.ss-film::-webkit-media-controls {
+  display: none !important;
+}
+.pv-video::-webkit-media-controls-enclosure,
+.ss-film::-webkit-media-controls-enclosure {
+  display: none !important;
+}
 .event-media-embed {
   display: flex;
   align-items: center;
@@ -440,8 +818,8 @@ onUnmounted(() => {
 }
 .event-media-stage {
   position: relative;
-  width: min(100vw, calc(100vh * 1.77778));
-  height: min(100vh, calc(100vw * 0.5625));
+  width: min(var(--viewport-width, 100vw), calc(var(--viewport-height, 100vh) * 1.77778));
+  height: min(var(--viewport-height, 100vh), calc(var(--viewport-width, 100vw) * 0.5625));
   overflow: hidden;
   background: #000;
 }
@@ -480,8 +858,8 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: min(680px, 86vw);
-  padding: clamp(24px, 4vw, 48px);
+  max-width: min(680px, calc(var(--viewport-width, 100vw) * 0.86));
+  padding: clamp(24px, calc(var(--viewport-width, 100vw) * 0.04), 48px);
   border: 1px dashed rgba(255, 214, 153, 0.55);
   background: rgba(17, 20, 28, 0.92);
   color: #fff;
@@ -496,13 +874,13 @@ onUnmounted(() => {
 .ending-marker-title {
   margin: 16px 0 8px;
   color: #fff;
-  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-size: clamp(1.45rem, calc(var(--viewport-width, 100vw) * 0.03), 2.15rem);
   line-height: 1.2;
 }
 .ending-marker-status {
   margin: 0;
   color: #f6c177;
-  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  font-size: clamp(1rem, calc(var(--viewport-width, 100vw) * 0.018), 1.18rem);
   font-weight: 600;
 }
 .ending-marker-detail {

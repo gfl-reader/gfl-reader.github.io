@@ -20,7 +20,7 @@ describe('native BlackPoint transition panels', () => {
     expect(sceneSource).toContain('{ offset: 821, width: 845, rotate: 0 }');
     expect(sceneSource).toContain('{ offset: 3546, width: 540, rotate: 180 }');
     expect(sceneSource).toContain('const displayWidth = width * 4 * unit;');
-    expect(sceneSource).toContain('window.innerHeight / NATIVE_STAGE_HEIGHT');
+    expect(sceneSource).toContain('viewportHeight / NATIVE_STAGE_HEIGHT');
     expect(sceneSource).toContain('const height = NATIVE_STAGE_HEIGHT * unit;');
     const pointCss = sceneSource.slice(
       sceneSource.indexOf('.prologue-black-point > div {'),

@@ -39,7 +39,7 @@ const LIBRARY_MODS = ['AS Val', 'IDW', 'Lee-Enfield', 'SV-98', 'Tokarev', 'Type 
 const chapters: GfChaptersInfo = {
   main: [
     chapter('Prologue', [story(['prologue.txt'])]),
-    chapter('EP. 0 Chapter 0', [story(['0-1.txt'])]),
+    chapter('EP. 0 Seed', [story(['0-1.txt'])]),
     chapter('EP. 1 Awakening', [story(['1-1.txt'])]),
     chapter('EP. 1 Night Stage', [story(['1-night-1.txt'], 'Petite Courier I')]),
     chapter('EP. 2 Echo', [story(['2-1.txt'])]),
@@ -161,8 +161,8 @@ describe('reading order', () => {
     ]);
     const resolved = resolveReadingOrder(chapters);
     assert.deepEqual(titlesInSaga(resolved, 'Sangvis Ferri Arc'), [
-      'Prologue', 'Chapter 0', 'Chapter 1', 'Chapter 2', 'Chapter 3',
-      'Chapter 4', 'Chapter 5', 'Operation Cube', 'Chapter 6',
+      'Prologue', 'Chapter 1', 'Chapter 2', 'Chapter 3', 'Chapter 4',
+      'Chapter 0', 'Chapter 5', 'Operation Cube', 'Chapter 6',
       'One-Week Teammates', 'Chapter 7', 'Arctic Warfare', 'Operation Cube+',
       'Chapter 8', 'Chapter 9', 'Deep Dive', 'Audio Files', 'Chapter 10',
       'Singularity', 'ST AR-15 MOD', 'M4A1 MOD',
@@ -434,7 +434,8 @@ describe('navigation', () => {
   test('nextInOrder follows the curated order and skips optional entries', () => {
     assert.equal(nav.nextInOrder('1-1.txt')?.key, '2-1.txt');
     assert.equal(nav.nextInOrder('3-1.txt')?.key, '4-1.txt');
-    assert.equal(nav.nextInOrder('4-1.txt')?.key, '5-1.txt');
+    assert.equal(nav.nextInOrder('4-1.txt')?.key, '0-1.txt');
+    assert.equal(nav.nextInOrder('0-1.txt')?.key, '5-1.txt');
     assert.equal(nav.nextInOrder('6-1.txt')?.key, '4-night-1.txt');
     assert.equal(nav.nextInOrder('4-night-1.txt')?.key, '7-1.txt');
     assert.equal(nav.nextInOrder('10-1.txt')?.key, '-16-2-1.txt');
@@ -589,7 +590,8 @@ describe('night stage and optional reading entries', () => {
     const nav = new Navigation(chapters);
     assert.equal(nav.findNextUnread('3-1.txt', () => false)?.key, '4-1.txt');
     assert.equal(nav.nextInOrder('3-1.txt')?.key, '4-1.txt');
-    assert.equal(nav.nextInOrder('4-1.txt')?.key, '5-1.txt');
+    assert.equal(nav.nextInOrder('4-1.txt')?.key, '0-1.txt');
+    assert.equal(nav.nextInOrder('0-1.txt')?.key, '5-1.txt');
     // Night 4 is mandatory now, so it is the next chapter after Chapter 6.
     assert.equal(nav.nextInOrder('6-1.txt')?.key, '4-night-1.txt');
     assert.equal(nav.nextInOrder('4-night-1.txt')?.key, '7-1.txt');

@@ -3,8 +3,9 @@ import fs from 'node:fs';
 import { assert, describe, test } from 'vitest';
 
 import {
-  allCreditsSequences, creditsTimelineKey, getCreditsSequence, getStoryCreditsCues,
-  injectStoryCreditsTags, parseCreditsLines, parseCreditsTimelineKey,
+  allCreditsSequences, chapterCreditsLinks, creditsTimelineKey, getCreditsSequence,
+  getStoryCreditsCues, injectStoryCreditsTags, parseCreditsLines,
+  parseCreditsTimelineKey,
 } from '../src/story/storyCredits';
 import { navigation } from '../src/story/navigation';
 import {
@@ -223,7 +224,7 @@ describe('in-chapter credits sequences', () => {
     assert.ok(videoLayer.includes('<story-credits-layer v-if="credits"'));
     assert.ok(videoLayer.includes('class="timeline-toggle video-skip"'));
     assert.ok(videoLayer.includes("credits ? 'Skip credits'"));
-    assert.ok(teller.includes('videoRuntime.startCredits(sequence, creditsRemainingSeconds(sequence))'));
+    assert.ok(teller.includes('videoRuntime.startCredits(sequence, remaining, songEndsAt)'));
     assert.ok(!teller.includes('<story-credits-layer'));
     // Native AVGCreditsController styling: centered serif text on black.
     assert.ok(creditsLayer.includes('text-align: center;'));
@@ -263,6 +264,32 @@ describe('in-chapter credits sequences', () => {
     assert.ok(!creditsLayer.includes('cursor: pointer;'));
   });
 
+  test('every scrolling credits cue starts its song before the roll and anchors to the absolute song end', () => {
+    const sequences = allCreditsSequences();
+    [
+      '-18-6-2first.txt', '-31-3c62-1.txt', '-36-5-6end.txt', '-41-6-2.txt', '-44-b4-4-2.txt',
+    ].forEach((storyKey) => {
+      ['stories', 'stories-cn'].forEach((lang) => {
+        const lines = fs.readFileSync(`public/${lang}/${storyKey}`, 'utf8').split('\n');
+        const cue = getStoryCreditsCues(storyKey)[0];
+        const cueLine = lang === 'stories-cn' ? (cue.cnLine ?? cue.line) : cue.line;
+        const sequence = sequences.find((item) => item.id === cue.missionId);
+        if (!sequence?.bgm) throw new Error(`missing credits song for ${storyKey}`);
+        const songLine = lines.findIndex(
+          (line) => line.startsWith(':audio[]') && line.includes(sequence.bgm as string),
+        );
+        assert.ok(
+          songLine >= 0 && songLine < cueLine - 1,
+          `${storyKey} (${lang}) song line must precede credits cue`,
+        );
+      });
+    });
+    const creditsLayer = fs.readFileSync('src/components/viewer/StoryCreditsLayer.vue', 'utf8');
+    assert.ok(creditsLayer.includes('songEndsAt?: number;'));
+    assert.ok(creditsLayer.includes("typeof props.songEndsAt === 'number'"));
+    assert.ok(creditsLayer.includes('scrollEndsAt = typeof props.songEndsAt'));
+  });
+
   test('credits scroll for the whole song and end naturally (no centering/pause)', () => {
     const creditsLayer = fs.readFileSync('src/components/viewer/StoryCreditsLayer.vue', 'utf8');
     const videoLayer = fs.readFileSync('src/components/viewer/StoryVideoLayer.vue', 'utf8');
@@ -299,11 +326,14 @@ describe('in-chapter credits sequences', () => {
     assert.ok(teller.includes('async function ensureCreditsMusic'));
     assert.ok(teller.includes('await ensureCreditsMusic(sequence);'));
     assert.ok(teller.indexOf('await ensureCreditsMusic(sequence);')
-      < teller.indexOf('videoRuntime.startCredits(sequence, creditsRemainingSeconds(sequence));'));
+      < teller.indexOf('videoRuntime.startCredits(sequence, remaining, songEndsAt);'));
     assert.ok(teller.includes('function creditsRemainingSeconds'));
     assert.ok(teller.includes('return Math.max(0, total - current);'));
     const videoLayer = fs.readFileSync('src/components/viewer/StoryVideoLayer.vue', 'utf8');
     assert.ok(videoLayer.includes(':duration-seconds="credits.durationSeconds"'));
+    assert.ok(videoLayer.includes(':song-ends-at="credits.songEndsAt"'));
+    assert.ok(teller.includes('performance.now() + remaining * 1000'));
+    assert.ok(teller.includes('backgroundMusic.loop = false'));
     assert.ok(teller.includes('lastAudioPlay'));
     assert.ok(teller.includes('await pendingCreditsStart;'));
     assert.ok(teller.includes('const waitedCredits = videoRuntime.credits !== null;'));
@@ -376,5 +406,44 @@ describe('in-chapter credits sequences', () => {
     assert.ok(edges.includes('-18-6-1.txt->battleavg/-18-day3-6b.txt'));
     assert.ok(edges.includes('battleavg/-18-day3-6b.txt->-18-7-1.txt'));
     assert.equal(edges.includes('-16-16-1.txt->battleavg/-18-day3-6b.txt'), false);
+  });
+
+  test('every chapter with a credits cue exposes a home credits link, with or without an ED', () => {
+    const chapterNames = [
+      'EP. 10.5 Singularity', 'EP. 11.5 Isomer', 'EP. 12.5 Polarized Light',
+      'EP. 13.25 Dual Randomness', 'EP. 13.5 Mirror Stage',
+      'EP. 13.75 Poincaré Recurrence', 'EP. 13.8 Fixed Point',
+      'EP. 13.9 Longitudinal Strain', 'EP. 14 Slow Shock',
+    ];
+    chapterNames.forEach((name) => {
+      const chapter = navigation.chapterOrder.find((entry) => entry.name === name);
+      assert.ok(chapter, `missing ${name}`);
+      const links = chapterCreditsLinks(chapter!);
+      assert.equal(links.length, 1, name);
+      assert.ok(parseCreditsTimelineKey(links[0].key));
+      assert.equal(links[0].label, 'Credits');
+    });
+    const awakening = navigation.chapterOrder.find((entry) => (
+      entry.name === 'EP. 1 Awakening'
+    ));
+    assert.deepEqual(awakening ? chapterCreditsLinks(awakening) : [], []);
+  });
+
+  test('home cards show credits after media and return home without marking read', () => {
+    const read = (path: string) => fs.readFileSync(path, 'utf8');
+    const card = read('src/components/simulator/StoryCard.vue');
+    const orderView = read('src/components/simulator/ReadingOrderView.vue');
+    const simulator = read('src/components/simulator/StorySimulator.vue');
+    const teller = read('src/components/viewer/StoryTeller.vue');
+    assert.ok(card.includes('credits?: ChapterCreditsLink[]'));
+    assert.ok(card.indexOf('v-for="item in credits"') > card.indexOf('v-for="item in media"'));
+    assert.ok(orderView.includes(':credits="entryCredits(entry)"'));
+    assert.ok(orderView.includes(':credits="chapterCredits(chapter)"'));
+    assert.ok(orderView.includes('@open-credits="emit(\'open-media\', $event)"'));
+    assert.ok(simulator.includes('playCreditsFromStageMap(key, true)'));
+    assert.ok(simulator.includes('pending.returnHome'));
+    assert.ok(simulator.includes('@home="onStoryTellerHome"'));
+    assert.ok(simulator.includes('const preserveProgress = preserveProgressOnHome;'));
+    assert.ok(teller.includes("emit('home', { preserveProgress: true })"));
   });
 });

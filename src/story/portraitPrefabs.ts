@@ -4,8 +4,11 @@ import artworkData from '../data/portrait-artwork-normalization.json';
 interface ArtworkNormalization {
   /** Reader-only multiplier that equalizes painted-figure scale across repacked canvases. */
   scale: number;
-  /** Reader-only logical stage offset that aligns the painted bbox centre. */
+  /** Reader-only logical stage recentering right/up (x right, y up). */
+  offsetX?: number;
   offsetY?: number;
+  /** Reader-only clockwise rotation in degrees that aligns the painted artwork. */
+  rotationDeg?: number;
 }
 
 const artworkTable = artworkData as unknown as Record<string, ArtworkNormalization>;
@@ -53,6 +56,8 @@ export interface EffectivePortraitPrefab {
   artworkScale: number;
   /** Painted-figure recentering in logical stage units, [x, y] y-up. */
   artworkOffset: [number, number];
+  /** Painted-figure rotation in degrees, clockwise on screen. */
+  artworkRotation: number;
 }
 
 /**
@@ -100,7 +105,8 @@ export function resolvePortraitPrefab(
     directory,
     picture,
     artworkScale: artwork?.scale ?? 1,
-    artworkOffset: [0, artwork?.offsetY ?? 0],
+    artworkOffset: [artwork?.offsetX ?? 0, artwork?.offsetY ?? 0],
+    artworkRotation: artwork?.rotationDeg ?? 0,
   };
 }
 

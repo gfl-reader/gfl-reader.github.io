@@ -77,3 +77,41 @@ export function weightedReadingProgress(
     percent: totalLines > 0 ? Math.round((readLines / totalLines) * 100) : 0,
   };
 }
+
+/**
+ * Line-weighted progress over visible story nodes, where each node owns one
+ * or more script parts. A node contributes its whole line weight only after
+ * every part is `read`; an in-progress node contributes nothing even if its
+ * earlier parts have already been finished. This matches `nodeStatsFor` and
+ * the reader's node statuses.
+ */
+export function weightedNodeReadingProgress(
+  nodes: readonly (readonly string[])[],
+  isRead: (key: string) => boolean,
+  language: StoryLanguage = 'en',
+  counts: StoryLineCountData = GENERATED_COUNTS,
+): WeightedReadingProgress {
+  let totalLines = 0;
+  let readLines = 0;
+  const seenNodes = new Set<string>();
+  const seenFiles = new Set<string>();
+  nodes.forEach((files) => {
+    const parts = [...new Set(files)].filter((key) => !seenFiles.has(key));
+    const nodeKey = parts[0] ?? files[0];
+    if (!nodeKey || seenNodes.has(nodeKey)) {
+      return;
+    }
+    seenNodes.add(nodeKey);
+    parts.forEach((key) => seenFiles.add(key));
+    const lines = parts.reduce((sum, key) => sum + storyLineCount(key, language, counts), 0);
+    totalLines += lines;
+    if (parts.length > 0 && parts.every(isRead)) {
+      readLines += lines;
+    }
+  });
+  return {
+    totalLines,
+    readLines,
+    percent: totalLines > 0 ? Math.round((readLines / totalLines) * 100) : 0,
+  };
+}

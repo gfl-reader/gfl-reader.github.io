@@ -138,6 +138,19 @@ describe('common-effect catalog runtime coverage', () => {
     expect(occurrenceOf(['RedScreen', 'AVG_niuqubw', 'AVG_hui', 'CJX_yanhua_bf'])).toBe(26);
   });
 
+  it('keeps native-inert chapter 43 <下雪>/<火焰销毁> tags from injecting extra weather', () => {
+    ['-43-0-1.txt', '-43-1-1.txt'].forEach((story) => {
+      const source = readFileSync(new URL(`../public/stories/${story}`, import.meta.url), 'utf8');
+      expect(source).toContain('<下雪>');
+      const out = injectCgEffectTags(source, story);
+      expect(out).not.toContain('common_fx:CJ_snow');
+      expect(out).not.toContain('common_fx:CJ_rain');
+      expect(out).not.toContain('<下雪>');
+      expect(out).not.toContain('<火焰销毁>');
+      expect(out.split('\n')).toHaveLength(source.split('\n').length);
+    });
+  });
+
   it('injects every mapped non-PV cue into its actual mirrored story line', () => {
     const pending = GLOBAL_COMMON_EFFECT_CUES.filter((cue) => !cue.pvHandled);
     const injectedByStory = new Map<string, string[]>();
@@ -161,11 +174,14 @@ describe('common-effect catalog runtime coverage', () => {
     Object.entries(STORY_VIDEO_CUES_BY_STORY).forEach(([story, cues]) => {
       const source = readFileSync(new URL(`../public/stories/${story}`, import.meta.url), 'utf8');
       const lines = injectCgEffectTags(source, story).split('\n');
-      cues.forEach((cue) => {
+      cues.filter((cue) => !cue.afterStory).forEach((cue) => {
         total += 1;
         expect(lines[cue.line - 1]).toContain(
           `video:${cue.video}:${cue.kind}:${cue.wait ? 1 : 0}`,
         );
+      });
+      cues.filter((cue) => cue.afterStory).forEach((cue) => {
+        expect(lines[cue.line - 1]).not.toContain(`video:${cue.video}:`);
       });
     });
     // 34 common_effect prefab cues + 13 installed/native Credits2 ending cues.
@@ -178,7 +194,7 @@ describe('common-effect catalog runtime coverage', () => {
       .filter(([, definition]) => definition.kind !== 'test'
         && definition.runtime !== 'native-old-ed'
         && !hostedOnYouTube.has(definition.videoCode));
-    expect(shipped).toHaveLength(24);
+    expect(shipped).toHaveLength(25);
     shipped.forEach(([name, definition]) => {
       const url = new URL(`../public/pv/${definition.videoCode}.mp4`, import.meta.url);
       expect(existsSync(url), name).toBe(true);

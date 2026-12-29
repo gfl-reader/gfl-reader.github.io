@@ -81,6 +81,12 @@ export interface StoryVideoDefinition {
   endingId?: '2021summer' | '2022winter' | '2022summer';
   /** Installed prefab/Timeline timing, clocks and extraction provenance. */
   nativeTimeline?: Record<string, unknown>;
+  /**
+   * Gameplay-stage trigger recovered from `battle_action_config` (not an AVG
+   * script tag). `M4OGAScutin` is played by battle action 9999 for the
+   * All-Devouring Sea of Flowers combat stages right after that story node.
+   */
+  stageTrigger?: Record<string, unknown>;
 }
 
 export interface StoryVideoCue {
@@ -99,6 +105,10 @@ export interface StoryVideoCue {
   wait: boolean;
   /** Native older Credits2 UI/Timeline presentation (not a movie). */
   runtime?: 'native-old-ed';
+  /** Movie plays on the gameplay stage after this story node ends, not on a line. */
+  afterStory?: boolean;
+  /** Native config row that triggers this stage-only movie. */
+  source?: string;
   endBackgroundId: number | null;
 }
 
@@ -139,9 +149,30 @@ export interface UnresolvedCredits2Cue {
   reason: string;
 }
 
+export interface StageCutinSoundEvent {
+  atMs: number;
+  kind: string;
+  asset: string;
+}
+
+export interface StageCutinSoundCue {
+  cueName: string;
+  sequenceIndex: number;
+  trackIndex: number;
+  events: readonly StageCutinSoundEvent[];
+}
+
 export const STORY_VIDEO_CUE_DATA = PV_CUE_DATA as unknown as StoryVideoCueData;
 export const STORY_VIDEO_CUES_BY_STORY = STORY_VIDEO_CUE_DATA.stories;
 export const STORY_VIDEO_DEFINITIONS = STORY_VIDEO_CUE_DATA.videos;
+
+/** Timed SFX cue data recovered for stage-only battle cut-in videos. */
+export function getStageCutinSoundEvents(videoCode: string): readonly StageCutinSoundEvent[] {
+  const stageTrigger = STORY_VIDEO_DEFINITIONS[videoCode]?.stageTrigger as {
+    cutinSoundCue?: StageCutinSoundCue;
+  } | undefined;
+  return stageTrigger?.cutinSoundCue?.events ?? [];
+}
 
 /** Match the key normalization used by `injectCgEffectTags`. */
 export function normalizeStoryKey(storyKey: string): string {

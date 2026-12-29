@@ -8,6 +8,20 @@
  */
 export type InputBoxRgba = readonly [number, number, number, number];
 export type InputBoxResultPhase = 'idle' | 'correct' | 'wrong';
+export type InputBoxSoundEvent = 'input' | 'backspace' | 'enter' | 'correct' | 'error';
+
+/** Serialized AVGInputBoxController sound-event names (MB260288). */
+export const NATIVE_INPUT_BOX_SOUND_FILES = Object.freeze({
+  input: 'AVG_2023Slow_Keyboard_Input',
+  backspace: 'AVG_2023Slow_Keyboard_Backspace',
+  enter: 'AVG_2023Slow_Keyboard_Enter',
+  correct: 'AVG_2023Slow_Keyboard_Correct',
+  error: 'AVG_2023Slow_Keyboard_Error',
+}) as Readonly<Record<InputBoxSoundEvent, string>>;
+
+export function inputBoxSoundUrl(event: InputBoxSoundEvent): string {
+  return `/audio/se/${NATIVE_INPUT_BOX_SOUND_FILES[event]}.m4a`;
+}
 
 export const NATIVE_INPUT_BOX_CONTROLLER = Object.freeze({
   /** Serialized Color fields at controller offsets 0x78 / 0x88 / 0x98. */

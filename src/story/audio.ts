@@ -22,7 +22,9 @@ export function isAudioResource(url: string): boolean {
  * their cache keys always agree.
  */
 export function normalizeAudioPath(path: string): string {
-  let normalized = path.trim();
+  // Malformed nested tags (e.g. raw `<SE2><SE2>Gunfight</SE2></SE2>` in
+  // -24-7-2.txt line 10) can leak `<SE2>` into the compiled path/preload list.
+  let normalized = path.trim().replace(/<[^>]*>/g, '');
   if (normalized.endsWith('/Runstep.m4a')) {
     normalized = `${normalized.slice(0, -'Runstep.m4a'.length)}RunStep.m4a`;
   } else if (normalized.endsWith('/AVG_Gray_Hand_Mech.m4a')) {
@@ -33,15 +35,50 @@ export function normalizeAudioPath(path: string): string {
     normalized = normalized.replace(/\/GF_caf[eé]\.m4a$/i, '/GF_Cafe.m4a');
   } else if (normalized.endsWith('/AVG_tinnitus.m4a')) {
     normalized = `${normalized.slice(0, -'AVG_tinnitus.m4a'.length)}AVG_Tinnitus.m4a`;
+  } else if (normalized === '/audio/bgm/GF_Daily.m4a') {
+    // Legacy skin/801 names the daily theme GF_Daily; the installed/mirrored
+    // loop asset used by the rest of the daily stories is GF_Daily_01_loop.
+    normalized = '/audio/bgm/GF_Daily_01_loop.m4a';
   }
   return normalized;
 }
 
-/** Pause/resume are BGM transport commands, not audio files to preload. */
+/** Lower-case filename stem of an audio path, used by SE control/loop checks. */
+export function audioFileStem(raw: string): string {
+  const path = normalizeAudioPath(raw.replace(/<[^>]*>/g, '').trim());
+  const clean = path.split(/[?#]/)[0].replace(/\\/g, '/');
+  const base = clean.slice(clean.lastIndexOf('/') + 1);
+  return base.replace(/\.[A-Za-z0-9]+$/, '').toLowerCase();
+}
+
+/** Stop commands: Stop_AVG_loop clears every looping SE; stop_<name> targets one. */
+export type SeAudioControl =
+  | { stopAllLoops: true }
+  | { stopAllLoops?: false; target: string };
+
+export function seAudioControl(raw: string): SeAudioControl | null {
+  const stem = audioFileStem(raw);
+  if (stem === 'stop_avg_loop') {
+    return { stopAllLoops: true };
+  }
+  if (stem.startsWith('stop_') && stem.length > 5) {
+    return { target: stem.slice(5) };
+  }
+  return null;
+}
+
+/** Whether an SE path is an authored looping ambience (`..._loop.m4a`). */
+export function isLoopingSeAudio(raw: string): boolean {
+  const stem = audioFileStem(raw);
+  return seAudioControl(raw) === null && stem.endsWith('_loop');
+}
+
+/** Pause/resume BGM and SE loop-stop tokens are controls, not preloaded files. */
 export function isAudioControlPath(raw: string): boolean {
   const control = raw.trim().toLowerCase();
   return control === '/audio/bgm/bgm_pause.m4a'
-    || control === '/audio/bgm/bgm_unpause.m4a';
+    || control === '/audio/bgm/bgm_unpause.m4a'
+    || seAudioControl(raw) !== null;
 }
 
 /** Resolve an audio script path to the stable key used by the cache. */

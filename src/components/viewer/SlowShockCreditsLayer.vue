@@ -75,7 +75,8 @@ function measureStage() {
   if (!el) {
     return;
   }
-  const { width, height } = el.getBoundingClientRect();
+  const width = el.clientWidth;
+  const height = el.clientHeight;
   if (width > 0 && height > 0) {
     stageScale.value = Math.min(width / 2048, height / 1152);
   }
@@ -689,7 +690,11 @@ onUnmounted(() => {
     <div class="ss-stage" :style="stageStyle">
       <template v-if="isFull">
         <video ref="videoEl" class="ss-film" :class="{ visible: filmVisible }"
-          :src="videoSrc" muted playsinline preload="auto" @ended="onVideoEnded"></video>
+          :src="videoSrc" muted playsinline preload="auto"
+          :controls="false" :disable-picture-in-picture="true"
+          :disable-remote-playback="true"
+          controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"
+          @contextmenu.prevent @ended="onVideoEnded"></video>
         <div class="ss-black-veil" :style="{ opacity: `${blackAlpha}` }"></div>
 
         <div v-if="logoVisible" class="ss-logo-card">
@@ -757,7 +762,8 @@ onUnmounted(() => {
           <div class="ss-textbox" :style="thanksTextStyle">{{ DATA.outro.thanks.text }}</div>
         </div>
 
-        <img v-if="gfLogoState" class="ss-easter-egg-logo" src="/credits/slow-shock/gf-logo.png"
+        <img v-if="gfLogoState" class="ss-easter-egg-logo"
+          src="/credits/old-ed/sprites/crop_11_9072735847254559280.png"
           alt="" :style="{ opacity: `${gfLogoState.alpha}` }" draggable="false" />
 
         <div v-if="continueState" class="ss-textbox"
@@ -766,7 +772,8 @@ onUnmounted(() => {
         </div>
 
         <div v-if="thankAgainState" class="ss-thank-again">
-          <img class="ss-thank-kalina" src="/credits/slow-shock/kalina.png" alt=""
+          <img class="ss-thank-kalina"
+            src="/credits/old-ed/sprites/crop_11_7315840765538143355.png" alt=""
             :style="{
               opacity: `${thankAgainState.thankAlpha > 0 ? 1 : 1}`,
               transform: `scale(${thankAgainState.scaleX}, ${thankAgainState.scaleY})`,
@@ -784,17 +791,17 @@ onUnmounted(() => {
 <style>
 @font-face {
   font-family: 'SSBorda';
-  src: url('/fonts/slow-shock/SlowShock-Borda.otf') format('opentype');
+  src: url('/fonts/old-ed/OldEd-Borda.otf') format('opentype');
   font-display: swap;
 }
 @font-face {
   font-family: 'SSFangzheng';
-  src: url('/fonts/slow-shock/SlowShock-FZYaSong.ttf') format('truetype');
+  src: url('/fonts/old-ed/OldEd-FZYaSong.ttf') format('truetype');
   font-display: swap;
 }
 @font-face {
   font-family: 'SSNotoDemi';
-  src: url('/fonts/slow-shock/SlowShock-NotoDemi.otf') format('opentype');
+  src: url('/fonts/old-ed/OldEd-NotoDemi.otf') format('opentype');
   font-display: swap;
 }
 @font-face {
@@ -804,7 +811,7 @@ onUnmounted(() => {
 }
 @font-face {
   font-family: 'SSMohave';
-  src: url('/fonts/slow-shock/SlowShock-Mohave.otf') format('opentype');
+  src: url('/fonts/old-ed/OldEd-Mohave.otf') format('opentype');
   font-display: swap;
 }
 .ss-credits-root {

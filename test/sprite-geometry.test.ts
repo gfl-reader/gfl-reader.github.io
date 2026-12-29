@@ -320,3 +320,43 @@ test('StG44 and M4A1 sprite sizes at 2560×1600 follow orderScale/root rules onl
   assert.ok(Math.abs(m4Geometry.boxLeft + 896) < 1e-9);
   assert.ok(Math.abs(m4Geometry.boxTop - 304) < 1e-9);
 });
+
+test('artwork normalization offsets recenter repacked expression portraits', () => {
+  const unit = desktop.containerWidth / NATIVE_STAGE_WIDTH;
+  const layout = {
+    rawPosition: [0, 0] as [number, number],
+    offset: [0, 0] as [number, number],
+    rootPosition: [0, 0] as [number, number],
+  };
+  const baseInput = {
+    ...desktop,
+    naturalWidth: 1024,
+    naturalHeight: 1024,
+    scale: 1.4,
+    center: [-1, -1] as const,
+    nativeLayout: layout,
+  };
+  const base = computeSpriteGeometry(baseInput);
+  const shifted = computeSpriteGeometry({
+    ...baseInput,
+    nativeLayout: {
+      ...layout,
+      artworkOffset: [-27.348, 3.48],
+    },
+  });
+  assert.ok(Math.abs(shifted.boxLeft - (base.boxLeft - 27.348 * unit)) < 1e-9);
+  assert.ok(Math.abs(shifted.boxTop - (base.boxTop - 3.48 * unit)) < 1e-9);
+  assert.equal(shifted.width, base.width);
+  assert.equal(shifted.height, base.height);
+
+  // Authored script Position y still stacks with the artwork recentering.
+  const scripted = computeSpriteGeometry({
+    ...baseInput,
+    nativeLayout: {
+      ...layout,
+      rawPosition: [0, 250],
+      artworkOffset: [0, 3.48],
+    },
+  });
+  assert.ok(Math.abs(scripted.boxTop - (base.boxTop - 253.48 * unit)) < 1e-9);
+});

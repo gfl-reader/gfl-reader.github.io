@@ -75,7 +75,7 @@ describe('white mask native phase', () => {
 describe('StoryTeller white-in scheduling wiring', () => {
   it('defers box-gone white-in directives instead of assigning them at line start', () => {
     expect(teller).toMatch(
-      /if \(visualEffectPhase\(command\.kind\) === 'dialogueBoxDisappear'\) \{\s+pendingBoxGoneVisuals\.push\(command\);\s+\} else \{\s+visualFxCommand\.value = command;\s+\}/,
+      /if \(visualEffectPhase\(command\.kind\) === 'dialogueBoxDisappear'\) \{\s+pendingBoxGoneVisuals\.push\(command\);\s+\} else \{\s+scene\.value\?\.cancelMaskFx\?\.\(\);\s+visualFxCommand\.value = command;\s+currentLineMaskReveal = true;\s+pendingBoxGoneVisualGateDeadline = 0;\s+\}/,
     );
   });
 

@@ -61,7 +61,7 @@ test('donor prefab pivots are retained as metadata but do not define placement',
 });
 
 test('native script Scale multiplies prefab root scale and resolves absolute URLs', () => {
-  const kac = 'https://gfl-reader.github.io/images/kac/pic_KAC_4706_2.png';
+  const kac = 'https://gfl-reader.github.io/images/kac/pic_KAC_4706.png';
   assert.equal(effectivePortraitScale(kac, 0.9), 1.35);
   assert.equal(effectivePortraitScale('http://127.0.0.1:5199/images/fairytaunt/target_3.png', -1), 0.5);
   assert.equal(effectivePortraitScale('/images/unknown/whatever.png', -1), 1);

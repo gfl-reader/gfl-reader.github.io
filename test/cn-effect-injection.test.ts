@@ -98,30 +98,31 @@ describe('CN effect injection mapping', () => {
   });
 
   it('covers every injected directive family including CGDelay and merged prefixes', () => {
-    expect(CN_EFFECT_COUNTS.cueOccurrences).toBe(44034);
-    expect(CN_EFFECT_COUNTS.mappedOccurrences).toBe(43782);
-    expect(CN_EFFECT_COUNTS.unmappedOccurrences).toBe(252);
-    expect(CN_EFFECT_COUNTS.byFamily.cg_delay).toEqual({ total: 2906, mapped: 2897, unmapped: 9 });
-    expect(CN_EFFECT_COUNTS.byFamily['visual:white-in'].mapped).toBe(307);
-    expect(CN_EFFECT_COUNTS.byFamily['visual:flicker'].mapped).toBe(126);
-    expect(CN_EFFECT_COUNTS.byFamily['avg:BlackMask1'].mapped).toBe(10151);
-    expect(CN_EFFECT_COUNTS.byFamily['avg:BlackMask2'].mapped).toBe(7506);
+    expect(CN_EFFECT_COUNTS.cueOccurrences).toBe(44575);
+    expect(CN_EFFECT_COUNTS.mappedOccurrences).toBe(44520);
+    expect(CN_EFFECT_COUNTS.unmappedOccurrences).toBe(55);
+    expect(CN_EFFECT_COUNTS.byFamily.cg_delay).toEqual({ total: 2928, mapped: 2924, unmapped: 4 });
+    expect(CN_EFFECT_COUNTS.byFamily['visual:white-in'].mapped).toBe(319);
+    expect(CN_EFFECT_COUNTS.byFamily['visual:flicker'].mapped).toBe(143);
+    expect(CN_EFFECT_COUNTS.byFamily['avg:BlackMask1'].mapped).toBe(10303);
+    expect(CN_EFFECT_COUNTS.byFamily['avg:BlackMask2'].mapped).toBe(7624);
     expect(CN_EFFECT_COUNTS.byFamily.bg_move.mapped).toBe(116);
-    expect(CN_EFFECT_COUNTS.byFamily.common_fx.mapped).toBe(307);
-    expect(CN_EFFECT_COUNTS.byFamily.sfx_drop.mapped).toBe(572);
+    expect(CN_EFFECT_COUNTS.byFamily.common_fx.mapped).toBe(309);
+    expect(CN_EFFECT_COUNTS.byFamily.sfx_drop.mapped).toBe(576);
     expect(CN_EFFECT_COUNTS.byFamily['video:cutscene'].mapped).toBe(24);
     expect(CN_EFFECT_COUNTS.byFamily['video:transition'].mapped).toBe(7);
     expect(CN_EFFECT_COUNTS.byFamily['video:overlay'].mapped).toBe(16);
-    expect(CN_EFFECT_COUNTS.byFamily['spark-start'].mapped).toBe(88);
-    expect(CN_EFFECT_COUNTS.byFamily['spark-stop'].mapped).toBe(58);
-    expect(CN_EFFECT_COUNTS.byFamily['eye-open'].mapped).toBe(207);
-    expect(CN_EFFECT_COUNTS.byFamily['frame-start'].mapped).toBe(190);
-    expect(CN_EFFECT_COUNTS.byFamily['frame-stop'].mapped).toBe(178);
+    expect(CN_EFFECT_COUNTS.byFamily['spark-start'].mapped).toBe(92);
+    expect(CN_EFFECT_COUNTS.byFamily['spark-stop'].mapped).toBe(60);
+    expect(CN_EFFECT_COUNTS.byFamily['eye-open'].mapped).toBe(216);
+    expect(CN_EFFECT_COUNTS.byFamily['frame-start'].mapped).toBe(192);
+    expect(CN_EFFECT_COUNTS.byFamily['frame-stop'].mapped).toBe(180);
     expect(CN_EFFECT_COUNTS.byFamily.tips).toEqual({ total: 8, mapped: 8, unmapped: 0 });
     expect(CN_EFFECT_COUNTS.byFamily['bin-slow-in']).toEqual({ total: 7, mapped: 7, unmapped: 0 });
-    expect(CN_EFFECT_COUNTS.byFamily['box-gone-last']).toEqual({ total: 13455, mapped: 13377, unmapped: 78 });
-    expect(CN_EFFECT_COUNTS.byFamily['narrator-mode']).toEqual({ total: 987, mapped: 979, unmapped: 8 });
+    expect(CN_EFFECT_COUNTS.byFamily['box-gone-last']).toEqual({ total: 13609, mapped: 13594, unmapped: 15 });
+    expect(CN_EFFECT_COUNTS.byFamily['narrator-mode']).toEqual({ total: 993, mapped: 992, unmapped: 1 });
     expect(CN_EFFECT_COUNTS.byFamily['hit-sea-cat']).toEqual({ total: 3, mapped: 3, unmapped: 0 });
+    expect(CN_EFFECT_COUNTS.byFamily['npc-news-clear']).toEqual({ total: 35, mapped: 35, unmapped: 0 });
     // BIN_SlowIn relocates onto the corresponding CN background lines.
     const slowInCn = injectCnEffectTags(readCn('-20-3-2end.txt'), '-20-3-2end.txt').split('\n');
     [414, 420, 424, 430, 434, 440, 466].forEach((line) => {
@@ -133,25 +134,116 @@ describe('CN effect injection mapping', () => {
     const delayLines = injectCnEffectTags(readCn('-24-1-2first.txt'), '-24-1-2first.txt').split('\n');
     expect(getCnEffectCuesAtLine('-24-1-2first.txt', 62)?.delay).toEqual(['0.8']);
     expect(delayLines[61]).toContain(':cg_delay[0.8]');
-    // A CN-only script has no EN cue source and is returned untouched.
-    const cnOnly = readCn('-19-1-2.txt');
-    expect(injectCnEffectTags(cnOnly, '-19-1-2.txt')).toBe(cnOnly);
-    expect(getCnEffectStory('-19-1-2.txt')).toBeUndefined();
+    // A CN-only script with no raw US source has no cue source and is untouched.
+    const cnOnlyNoSource = readCn('anniversary6/-1.txt');
+    expect(injectCnEffectTags(cnOnlyNoSource, 'anniversary6/-1.txt')).toBe(cnOnlyNoSource);
+    expect(getCnEffectStory('anniversary6/-1.txt')).toBeUndefined();
+  });
+
+  it('injects raw-US parsed cues into raw-backed CN-only stories', () => {
+    const story = getCnEffectStory('-24-15-2.txt');
+    expect(story?.source).toBe('raw-us');
+    expect(story?.unmapped).toEqual([]);
+    expect(story?.rawLineMap?.['1']).toBe(6);
+    expect(story?.rawLineMap?.['14']).toBe(60);
+    expect(getCnEffectCuesAtLine('-24-15-2.txt', 6)?.avg).toEqual(['BlackMask1,10,0']);
+    expect(getCnEffectCuesAtLine('-24-15-2.txt', 60)?.delay).toEqual(['0.8']);
+    expect(getCnEffectCuesAtLine('-24-15-2.txt', 60)?.avg)
+      .toEqual(['BlackMask2,1,0', 'BlackMask1,1,0']);
+    expect(getCnEffectCuesAtLine('-24-15-2.txt', 36)?.cg)
+      .toEqual(['box-gone-last', 'visual:white-in:0:4:0.25']);
+    const source = readCn('-24-15-2.txt');
+    const lines = injectCnEffectTags(source, '-24-15-2.txt').split('\n');
+    expect(lines.length).toBe(source.split('\n').length);
+    expect(lines[5]).toContain(':avg_anim[BlackMask1,10,0]');
+    expect(lines[59]).toContain(':cg_delay[0.8]');
+    expect(lines[59]).toContain(':avg_anim[BlackMask2,1,0;BlackMask1,1,0]');
+    expect(lines[35]).toContain(':cg_effect[box-gone-last;visual:white-in:0:4:0.25]');
+
+    // 13_3 raw 16 (<黑屏2><关闭蒙版>) maps to CN 62; 关闭蒙版 is already in
+    // CN's compiled classes on the following dialogue line, so no extra cue.
+    expect(getCnEffectStory('13_3.txt')?.rawLineMap?.['16']).toBe(62);
+    expect(getCnEffectCuesAtLine('13_3.txt', 62)?.avg).toEqual(['BlackMask2,1,0']);
+    expect(getCnEffectCuesAtLine('13_3.txt', 64)).toBeUndefined();
+    const cn13 = readCn('13_3.txt').split('\n');
+    expect(cn13[63]).toContain(':classes[fade-in !blank !night]');
+    expect(injectCnEffectTags(cn13.join('\n'), '13_3.txt').split('\n')[63]).toBe(cn13[63]);
+
+    expect(getCnEffectStory('-19-1-2.txt')?.rawLineMap?.['33']).toBe(104);
+    expect(getCnEffectCuesAtLine('-19-1-2.txt', 104)?.avg).toEqual(['BlackMask1,1,0']);
+    expect(getCnEffectCuesAtLine('-19-1-2.txt', 108)?.cg).toEqual(['eye-open']);
+    expect(getCnEffectCuesAtLine('-19-1-2.txt', 112)?.avg).toEqual(['Shake,1,0']);
+    // Single-number <黑屏1>5</黑屏1> is delay (isDelayOrSpeed=true).
+    expect(getCnEffectCuesAtLine('-19-1-2.txt', 208)?.avg).toEqual(['BlackMask1,1,5']);
+
+    expect(getCnEffectCuesAtLine('-24-4-2first.txt', 74))
+      .toEqual({ delay: ['0.5'], cg: ['frame-start', 'visual:white-out:0:1:1'] });
+    expect(getCnEffectCuesAtLine('-24-4-2first.txt', 76)?.cg).toEqual(['box-gone-last']);
+    expect(getCnEffectCuesAtLine('-24-4-2first.txt', 80))
+      .toEqual({ avg: ['BlackMask2,1,0'], cg: ['frame-stop'] });
+  });
+
+  it('classifies raw-backed and no-source CN-only stories honestly', () => {
+    expect(CN_EFFECT_COUNTS.cnOnlyStories).toBe(614);
+    expect(CN_EFFECT_COUNTS.cnOnlyRawStories).toBe(227);
+    expect(CN_EFFECT_COUNTS.cnOnlyNoRawStories).toBe(387);
+    expect(CN_EFFECT_COUNTS.cnOnlyRawCueStories).toBe(30);
+    expect(CN_EFFECT_COUNTS.cnOnlyRawNoCueStories).toBe(197);
+    expect(CN_EFFECT_COUNTS.cnOnlyRawCueLines).toBe(327);
+    expect(CN_EFFECT_COUNTS.cnOnlyRawOccurrences).toBe(407);
+    expect(CN_EFFECT_COUNTS.cnOnlyRawMappedOccurrences).toBe(407);
+    expect(CN_EFFECT_COUNTS.cnOnlyRawUnmappedOccurrences).toBe(0);
+    expect(CN_EFFECT_COUNTS.cnCueStoriesWithLines).toBe(3033);
+    expect(CN_EFFECT_COUNTS.mappedCueLines).toBe(35402);
+    expect(CN_EFFECT_COUNTS.cnOnlyRawUnmappedReasons).toEqual({});
+    expect(CN_EFFECT_COUNTS.cnOnlyRawByFamily).toMatchObject({
+      'avg:BlackMask1': { total: 94, mapped: 94, unmapped: 0 },
+      'avg:BlackMask2': { total: 68, mapped: 68, unmapped: 0 },
+      'avg:BlackPoint1': { total: 30, mapped: 30, unmapped: 0 },
+      'avg:BlackPoint2': { total: 22, mapped: 22, unmapped: 0 },
+      'avg:Shake': { total: 13, mapped: 13, unmapped: 0 },
+      'visual:flicker': { total: 14, mapped: 14, unmapped: 0 },
+      'visual:white-in': { total: 2, mapped: 2, unmapped: 0 },
+      'visual:white-out': { total: 2, mapped: 2, unmapped: 0 },
+      cg_delay: { total: 11, mapped: 11, unmapped: 0 },
+      'eye-open': { total: 8, mapped: 8, unmapped: 0 },
+      'spark-start': { total: 3, mapped: 3, unmapped: 0 },
+      'spark-stop': { total: 2, mapped: 2, unmapped: 0 },
+      'frame-start': { total: 1, mapped: 1, unmapped: 0 },
+      'frame-stop': { total: 1, mapped: 1, unmapped: 0 },
+      'box-gone-last': { total: 136, mapped: 136, unmapped: 0 },
+    });
+    expect(CN_EFFECT_COUNTS.cnOnlyNote).toContain('387');
+    expect(Object.keys(CN_EFFECT_STORIES).filter((key) => (
+      CN_EFFECT_STORIES[key].source === 'raw-us'
+    ))).toHaveLength(30);
   });
 
   it('reports unmapped reasons and never injects into the wrong extra CN line', () => {
-    expect(CN_EFFECT_COUNTS.unmappedReasons['divergent-cn-counterpart']).toBe(242);
-    expect(CN_EFFECT_COUNTS.unmappedReasons['no-corresponding-cn-line']).toBe(6);
-    expect(CN_EFFECT_COUNTS.unmappedReasons['low-confidence-alignment']).toBe(3);
-    expect(CN_EFFECT_COUNTS.unmappedReasons['no-cn-counterpart-story']).toBe(1);
+    expect(CN_EFFECT_COUNTS.unmappedReasons['divergent-cn-counterpart']).toBe(29);
+    expect(CN_EFFECT_COUNTS.unmappedReasons['directive-payload-mismatch']).toBeUndefined();
+    expect(CN_EFFECT_COUNTS.unmappedReasons['no-corresponding-cn-line']).toBe(2);
+    expect(CN_EFFECT_COUNTS.unmappedReasons['low-confidence-alignment']).toBeUndefined();
+    expect(CN_EFFECT_COUNTS.unmappedReasons['no-cn-counterpart-story']).toBe(24);
     // -44-t2-2-ex CN keeps only the first battle hint; EN epilogue cues are not mapped.
     const story = CN_EFFECT_STORIES['-44-t2-2-ex.txt'];
     expect(story).toBeDefined();
     expect(story.lines['10']).toBeUndefined();
     expect(story.unmapped.length).toBeGreaterThan(0);
     expect(story.unmapped.every((cue) => cue.reason === 'divergent-cn-counterpart')).toBe(true);
-    // A divergent counterpart is left untouched rather than misplacing cues.
+    // Divergent stories inject only manually verified anchors and leave the
+    // remaining unmapped lines untouched.
     const divergent = readCn('-38-5-1end.txt');
-    expect(injectCnEffectTags(divergent, '-38-5-1end.txt')).toBe(divergent);
+    const injected = injectCnEffectTags(divergent, '-38-5-1end.txt');
+    expect(injected).not.toBe(divergent);
+    expect(CN_EFFECT_STORIES['-38-5-1end.txt'].lines).toEqual({
+      6: { avg: ['BlackMask1,10,0'] },
+      10: { cg: ['box-gone-last'] },
+      12: { avg: ['BlackMask2,1,0'] },
+      204: { avg: ['BlackMask1,1,0'], cg: ['box-gone-last'] },
+      206: { avg: ['BlackMask2,1,0'] },
+      214: { avg: ['BlackMask1,1,0'], cg: ['box-gone-last'] },
+    });
+    expect(CN_EFFECT_STORIES['-38-5-1end.txt'].unmapped).toEqual([]);
   });
 });

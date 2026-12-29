@@ -103,7 +103,7 @@ const chapterTypes: ChapterType[] = [
 // the gaps; these ids are checked against it at runtime by the unit tests.
 const HAND_AUTHORED = new Set([
   'main::Prologue',
-  'main::EP. 0 Chapter 0',
+  'main::EP. 0 Seed',
   'main::EP. 10.75 Continuum Turbulence',
   'main::EP. 11.75 Shattered Connexion',
   'main::EP. 12.5 Polarized Light',
@@ -311,6 +311,7 @@ const MIRROR_TITLES: Record<string, string> = {
   '-48-2-1-gd-3.txt': 'Named Morridow',
   '-48-2-1-gd-4.txt': "The Sister's Trap",
   '-48-2-1-gd-5.txt': 'The Only Morridow',
+  '-48-d1-3-1-gd-1.txt': 'The Black Tile Legend',
   '-48-d1-3-1-gd-2.txt': 'The Black Tile Legend',
   '-48-d2-3-1-gd-1.txt': "Bailey's Discovery",
   '-48-d2-3-1-gd-3.txt': 'Beneath the Tiles',
@@ -429,15 +430,15 @@ const PROLOGUE_PARTS: [file: string, title: string][] = [
   ['startavg/start11.txt', 'Part 12'],
 ];
 const CHAPTER_ZERO_PARTS: [file: string, title: string][] = [
-  ['0-1-1.txt', 'Warm-Up Exercise · Stage 1-1'],
-  ['0-1-2.txt', 'Warm-Up Exercise · Stage 1-2'],
-  ['0-2-1.txt', 'Dark Information · Stage 2-1'],
-  ['0-2-3round2.txt', 'Dark Information · Stage 2-3 Round2'],
-  ['0-2-2.txt', 'Dark Information · Stage 2-2'],
-  ['0-3-1.txt', 'Defend the Base · Stage 3-1'],
-  ['0-3-2.txt', 'Defend the Base · Stage 3-2'],
-  ['0-4-1.txt', 'Final Challenge · Stage 4-1'],
-  ['0-4-2.txt', 'Final Challenge · Stage 4-2'],
+  ['0-1-1.txt', 'Warm-Up Exercise I'],
+  ['0-1-2.txt', 'Warm-Up Exercise II'],
+  ['0-2-1.txt', 'Dark Information I'],
+  ['0-2-3round2.txt', 'Dark Information II'],
+  ['0-2-2.txt', 'Dark Information III'],
+  ['0-3-1.txt', 'Defend the Base I'],
+  ['0-3-2.txt', 'Defend the Base II'],
+  ['0-4-1.txt', 'Final Challenge I'],
+  ['0-4-2.txt', 'Final Challenge II'],
 ];
 
 // Elmo Library lists every stage as its own chapter. The upstream catalog
@@ -764,6 +765,21 @@ const EXTRA_PLACEMENTS: Record<string, Record<string, ExtraPlacement>> = {
     // node, so point2 follows that node before c-16.
     '-54-c-15point2.txt': { after: '-54-c-14.txt' },
   },
+  'main::EP. 13.75 Poincaré Recurrence': {
+    // Hidden point scenes from Rekindling Starlight III (P1-P5) sit between
+    // Rekindling Starlight II and IV in the walkthrough.
+    '-48-2-1-gd-1.txt': { after: '-48-2-2.txt' },
+    '-48-2-1-gd-2.txt': { after: '-48-2-1-gd-1.txt' },
+    '-48-2-1-gd-3.txt': { after: '-48-2-1-gd-2.txt' },
+    '-48-2-1-gd-4.txt': { after: '-48-2-1-gd-3.txt' },
+    '-48-2-1-gd-5.txt': { after: '-48-2-1-gd-4.txt' },
+    // Reversing Entropy IIIB P1/P2 and H-P1..H-P4 hidden point scenes sit
+    // between IIA and IVB, not after Post-credits.
+    '-48-d1-3-1-gd-1.txt': { after: '-48-3-2.txt' },
+    '-48-d2-3-1-gd-1.txt': { after: '-48-d1-3-1-gd-1.txt' },
+    '-48-d2-3-1-gd-3.txt': { after: '-48-d2-3-1-gd-1.txt' },
+    '-48-d2-3-1-gd-4.txt': { after: '-48-d2-3-1-gd-3.txt' },
+  },
   'colab::Dream Theater': {
     // Bonus shooting-range skit, separate from the play chapters.
     'battleavg/-38-specialbattletips.txt': { ownLane: true },
@@ -965,6 +981,8 @@ function applyPlaylistStoryOverrides(chapters: Chapters): void {
 
 function main() {
   const chapters = JSON.parse(fs.readFileSync(chapterPath, 'utf8')) as Chapters;
+  const chapterZero = chapters.main.find((chapter) => chapter.name === 'EP. 0 Chapter 0');
+  if (chapterZero) chapterZero.name = 'EP. 0 Seed';
   // Only the Doll Library cards and collection doll names are renamed; story
   // text, file paths and reading-order IDs are untouched. Idempotent: canonical
   // names have no key.
@@ -1129,7 +1147,7 @@ function main() {
       });
     };
     splitEarlyStages('Prologue', PROLOGUE_PARTS);
-    splitEarlyStages('EP. 0 Chapter 0', CHAPTER_ZERO_PARTS);
+    splitEarlyStages('EP. 0 Seed', CHAPTER_ZERO_PARTS);
 
     // The upstream English catalog collapsed consecutive interpreter episodes
     // under their shared title prefix. Restore one story per stage, keeping
@@ -1494,6 +1512,96 @@ function main() {
     }
   }
 
+  // EP. 13.75's hidden point scenes belong to their own stages, not after the
+  // credits. The interpreter exposes EXT/D1/D2 as trailing bonus episodes,
+  // while the walkthrough places the same blocks in-stage:
+  //   Rekindling Starlight II (-48-2-2) -> III P1-P5 (GD 1-5) -> IV (-48-2-4)
+  //   Reversing Entropy IIA (-48-3-2) -> IIIB P1/P2 + H-P1..H-P4 -> IVB (-48-3-4)
+  // The one-line theta-EX field note (-48-ext-4-3-2) belongs to Falling Star
+  // theta after Eta and folds into Falling Star Eta through the normal
+  // short-scene collapse rule.
+  function normalizePoincareHiddenScenes(): void {
+    const chapter = chapters.main.find((item) => item.name === 'EP. 13.75 Poincaré Recurrence');
+    if (!chapter) return;
+
+    const keyOf = (file: string | string[]): string => (Array.isArray(file) ? file[0] : file);
+    const hiddenPatterns = [
+      /^-48-2-1-gd-\d+\.txt$/i,
+      /^-48-ext-4-3-2\.txt$/i,
+      /^-48-d1-3-1-gd-\d+\.txt$/i,
+      /^-48-d2-3-1-gd-\d+\.txt$/i,
+    ];
+    const isHiddenFile = (file: string) => hiddenPatterns.some((pattern) => pattern.test(file));
+    const hiddenFiles = new Set<string>();
+    const oldByFile = new Map<string, Story>();
+    chapter.stories.forEach((story) => {
+      filesOf(story).forEach((file) => {
+        if (isHiddenFile(file)) {
+          hiddenFiles.add(file);
+          oldByFile.set(file, story);
+        }
+      });
+    });
+    if (hiddenFiles.size === 0) return;
+
+    chapter.stories = chapter.stories
+      .map((story) => ({
+        ...story,
+        files: story.files.filter((file) => !isHiddenFile(keyOf(file))),
+      }))
+      .filter((story) => story.files.length > 0);
+
+    const hiddenStory = (name: string, files: string[]): Story | undefined => {
+      const present = files.filter((file) => hiddenFiles.has(file));
+      if (present.length === 0) return undefined;
+      return {
+        name,
+        description: oldByFile.get(present[0])?.description ?? '',
+        files: present,
+      };
+    };
+
+    const rekindlingSpecs: [string, string][] = [
+      ['-48-2-1-gd-1.txt', 'No. 10876'],
+      ['-48-2-1-gd-2.txt', 'Who Am I?'],
+      ['-48-2-1-gd-3.txt', 'Named Morridow'],
+      ['-48-2-1-gd-4.txt', "The Sister's Trap"],
+      ['-48-2-1-gd-5.txt', 'The Only Morridow'],
+    ];
+    const reversingSpecs: [string, string[]][] = [
+      ['The Black Tile Legend', ['-48-d1-3-1-gd-1.txt', '-48-d1-3-1-gd-2.txt']],
+      ["Bailey's Discovery", ['-48-d2-3-1-gd-1.txt', '-48-d2-3-1-gd-2.txt']],
+      ['Beneath the Tiles', ['-48-d2-3-1-gd-3.txt']],
+      ['The Order Manifest', ['-48-d2-3-1-gd-4.txt']],
+    ];
+    const required = (story: Story | undefined): story is Story => story !== undefined;
+    const rekindling = rekindlingSpecs
+      .map(([file, name]) => hiddenStory(name, [file]))
+      .filter(required);
+    const reversing = reversingSpecs
+      .map(([name, files]) => hiddenStory(name, files))
+      .filter(required);
+
+    const insertAfter = (anchor: string, additions: Story[]) => {
+      if (additions.length === 0) return;
+      const anchorIndex = chapter.stories.findIndex((story) => filesOf(story).includes(anchor));
+      if (anchorIndex < 0) {
+        chapter.stories.push(...additions);
+        return;
+      }
+      chapter.stories.splice(anchorIndex + 1, 0, ...additions);
+    };
+
+    if (hiddenFiles.has('-48-ext-4-3-2.txt')) {
+      const eta = chapter.stories.find((story) => filesOf(story).includes('-48-4-7.txt'));
+      if (eta && !filesOf(eta).includes('-48-ext-4-3-2.txt')) {
+        eta.files.push('-48-ext-4-3-2.txt');
+      }
+    }
+    insertAfter('-48-2-2.txt', rekindling);
+    insertAfter('-48-3-2.txt', reversing);
+  }
+
   // Restore the separate Post-credits node that plays after a credits roll
   // when the epilogue lines live in a dedicated mirrored script
   // (<credit-story>-postcredits.txt). Both files are real extracted scripts:
@@ -1501,8 +1609,8 @@ function main() {
   // as its own node in the catalog/map/reading timeline.
   const CREDITS_POST_STORY_FILES: Record<string, { after: string; name: string }[]> = {
     // Installed older Credits2 endings: the original node stops at its END
-    // title; the post-credits script starts with the actual Credits2 cue so
-    // normal reading opens the native timeline there before the epilogue.
+    // title and carries the re-anchored native Credits2 cue at its end; the
+    // post-credits node holds the epilogue prose without a duplicate cue.
     'EP. 13.75 Poincaré Recurrence': [
       { after: '-48-6-12.txt', name: '-48-6-12-postcredits.txt' },
     ],
@@ -1511,6 +1619,9 @@ function main() {
     ],
     'EP. 13.9 Longitudinal Strain': [
       { after: '-54-o-15.txt', name: '-54-o-15-postcredits.txt' },
+    ],
+    'EP. 14 Slow Shock': [
+      { after: '-58-3-f20.txt', name: '-58-3-f20-postcredits.txt' },
     ],
     'EP. 13.5 Mirror Stage': [
       { after: '-44-b4-4-2.txt', name: '-44-b4-4-2-postcredits.txt' },
@@ -1554,6 +1665,7 @@ function main() {
   // post-credits label after them.
   applyCreditsPostStoryNames();
   applyCreditsPostStoryNodes();
+  normalizePoincareHiddenScenes();
 
   let mirrorTitlesApplied = 0;
   let ordinalTitlesChanged = 0;
@@ -2050,9 +2162,14 @@ function main() {
         flows = merged;
       }
 
-      // Attach explicitly placed extras only after lane ordering/merging.
+      // Move explicitly placed nodes only after lane ordering/merging. This
+      // also pulls mapped nodes out of the interpreter's trailing bonus
+      // episodes and back into their narrative stage.
       Object.entries(explicitPlacements).forEach(([key, placement]) => {
         if (!nodeIndex.has(key)) return;
+        flows = flows
+          .map((flow) => flow.filter((item) => item !== key))
+          .filter((flow) => flow.length > 0);
         if ('ownLane' in placement) {
           flows.push([key]);
           return;

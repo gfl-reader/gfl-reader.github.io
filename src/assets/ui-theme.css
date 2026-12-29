@@ -1,0 +1,241 @@
+/* Exact Unity Font binaries from the installed GFL EN client, deduplicated by
+ * SHA-256 against public/fonts/old-ed and public/fonts/slow-shock:
+ *  - PID 3191 NotoSansHans-DemiLight (OTTO, 8,389,940 B, 25033438cfa41f18...)
+ *    -> OldEd-NotoDemi.otf (internal style Medium)
+ *  - PID 3197 NOTOSANSHANS-REGULAR (OTTO, 8,364,644 B, 7db3c634bbd0301b...)
+ *    -> SlowShock-NotoRegular.otf
+ *  - PID 3196 Novecentowide-Medium (OTTO, 45,684 B, 2ce34a99841a653f...)
+ *    -> Novecentowide-Medium.otf (InputBox Tex_Num)
+ *  - PID 3192 MICROGME / MicrogrammaDMedExt (00010000, 55,796 B,
+ *    525a6b89b6cb58b4...) -> MicrogrammaDMedExt.ttf (AVG language labels)
+ *  - PID 3186 JDJSCU / 经典粗宋简 (00010000, 4,154,592 B,
+ *    4e7459911f044294...) -> JDJSCU-Cusong.ttf (native CJK UI/credits)
+ *  - PID 3189 NOVECENTOWIDE-BOOK (OTTO, 46,728 B, 629f4a526044aaa4...)
+ *    -> Novecentowide-Book.otf (uppercase UI chrome)
+ *  - PID 3194 JDJYX / 经典细圆简 (00010000, 4,468,696 B,
+ *    fd10bc73263ac835...) -> JDJYX-Xiyuan.ttf (native CJK labels)
+ *  - assetfonts.ab ENGR / Engravers MT (00010000, 40,800 B,
+ *    f816e3204644af88...) -> EngraversMT.ttf
+ * All 13 Font Materials in resources.assets share the built-in UI shader with
+ * white _Color and a dynamic glyph atlas: no custom outline/shadow material. */
+@font-face {
+  font-family: 'GFNotoSansHansMedium';
+  src: url('/fonts/old-ed/OldEd-NotoDemi.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GFNotoSansHans';
+  src: url('/fonts/slow-shock/SlowShock-NotoRegular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GFNovecentowideMedium';
+  src: url('/fonts/native/Novecentowide-Medium.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GFMicrogrammaDMedExt';
+  src: url('/fonts/native/MicrogrammaDMedExt.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GFNovecentowideBook';
+  src: url('/fonts/native/Novecentowide-Book.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GFJDJSCUCusong';
+  src: url('/fonts/native/JDJSCU-Cusong.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GFJDJYXXiyuan';
+  src: url('/fonts/native/JDJYX-Xiyuan.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GFEngraversMT';
+  src: url('/fonts/native/EngraversMT.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Shared chrome/homepage/timeline stacks stay on the original condensed UI
+   * and Noto Sans SC faces. Native AVG fonts (PIDs 3191/3196/3197/...) are
+   * applied explicitly only in reader-mode dialogue and InputBox styles. */
+  --font-ui: 'Bahnschrift', 'Bahnschrift Light', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Noto Sans SC', 'Noto Sans', sans-serif;
+  --font-cgtips: 'GFNotoSansHans', 'Noto Sans SC', sans-serif;
+  --font-avg-language: 'GFMicrogrammaDMedExt', sans-serif;
+  --menu-border: #c7cbc9;
+  --menu-border-hover: #f2f4f3;
+  --menu-accent: #fdb300;
+  --menu-accent-border: #f0b53b;
+  --menu-fill: #171a1d;
+  --menu-fill-hover: #272c31;
+  --menu-fill-active: #33270c;
+}
+
+/* Shared site/homepage/menu/timeline body font; reader dialogue uses native
+ * PID 3191/3197 stacks explicitly in StoryScene.vue. */
+body {
+  font-family: var(--font-body);
+}
+
+/* Seamless 1px chamfered frame: the outer polygon paints the border colour and
+ * ::before fills the 1px-inset region with a parallel diagonal, so the 45°
+ * stroke matches the straight edges exactly at every width and DPR. */
+.menu-button {
+  --button-height: 26px;
+  --menu-chamfer: calc(var(--button-height) * 0.27);
+  --button-border: var(--menu-border);
+  --button-fill: var(--menu-fill);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--button-height);
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--button-border);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--menu-chamfer)) 0,
+    100% var(--menu-chamfer),
+    100% 100%,
+    0 100%
+  );
+  color: #cbcecc;
+  font-family: var(--font-ui);
+  font-stretch: condensed;
+  font-size: 0.86em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.45);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.menu-button::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--button-fill);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--menu-chamfer) + 0.586px) 0,
+    100% calc(var(--menu-chamfer) - 0.586px),
+    100% 100%,
+    0 100%
+  );
+  transition: background-color 0.15s ease;
+}
+
+/* Mirror the chamfer onto the top-left corner for the left button of a pair. */
+.menu-button-chamfer-left {
+  clip-path: polygon(
+    var(--menu-chamfer) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 var(--menu-chamfer)
+  );
+}
+
+.menu-button-chamfer-left::before {
+  clip-path: polygon(
+    calc(var(--menu-chamfer) - 0.586px) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(var(--menu-chamfer) - 0.586px)
+  );
+}
+
+.menu-button-square {
+  background: var(--button-border);
+  border: 0;
+  clip-path: none;
+}
+
+.menu-button-square::before {
+  display: block;
+  clip-path: none;
+}
+
+.menu-button:hover {
+  --button-border: var(--menu-border-hover);
+  --button-fill: var(--menu-fill-hover);
+  color: #d8dbd9;
+}
+
+.menu-button:active {
+  --button-border: var(--menu-border-hover);
+  --button-fill: #101214;
+}
+
+.menu-button:focus-visible,
+.menu-button.active {
+  --button-border: var(--menu-accent-border);
+  --button-fill: var(--menu-fill-active);
+  color: var(--menu-accent);
+  outline: none;
+}
+
+.menu-button.active:hover {
+  --button-border: var(--menu-accent);
+}
+
+/* Chamfered frame for homepage callout panels, using the same seamless stroke. */
+.menu-frame {
+  --frame-chamfer: 24px;
+  --frame-border: var(--menu-accent-border);
+  --frame-fill: var(--menu-fill);
+  position: relative;
+  isolation: isolate;
+  background: var(--frame-border);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--frame-chamfer)) 0,
+    100% var(--frame-chamfer),
+    100% 100%,
+    0 100%
+  );
+}
+
+.menu-frame::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--frame-fill);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--frame-chamfer) + 0.586px) 0,
+    100% calc(var(--frame-chamfer) - 0.586px),
+    100% 100%,
+    0 100%
+  );
+}

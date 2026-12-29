@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
-  observationKind, observationTitle, poincareAfterDetective, poincareGameplay,
-  poincareGameplayStageKey, poincareGameplayStageNodes, poincareMission,
+  observationKind, observationTitle, poincareAfterDetective, poincareDetectiveBgm, poincareGameplay,
+  poincareGameplayStageNodes, poincareMission,
   nextPoincareDetectiveStage, parsePoincareGameplayKey,
 } from '../src/story/poincareGameplay';
 
@@ -45,6 +45,12 @@ describe('Poincare Recurrence detective gameplay nodes', () => {
       });
     });
     expect(Object.keys(poincareGameplay.objectives)).toEqual(['10801', '10813', '10833']);
+    Object.values(poincareGameplay.objectives).forEach((text) => {
+      expect(text).toContain('Click each marker');
+    });
+    expect(poincareGameplay.objectives['10801']).not.toMatch(/chandelier/i);
+    expect(poincareDetectiveBgm('10801')).toBe('/audio/bgm/GF_21summer_avg_SecretAgent.m4a');
+    expect(poincareDetectiveBgm('10813')).toBe('/audio/bgm/GF_21summer_battle_4.m4a');
   });
 
   it('projects stage ③ OPS71_Y with four clickable observations covering their nodes', () => {
@@ -116,21 +122,18 @@ describe('Poincare Recurrence detective gameplay nodes', () => {
     });
   });
 
-  it('publishes only the three detective stages as real reader nodes in flow order', () => {
+  it('publishes only the two distinct detective stages as real reader nodes in flow order', () => {
     const stages = poincareGameplayStageNodes();
     expect(stages.map((stage) => [stage.key, stage.label, stage.afterStoryKey, stage.continueKey])).toEqual([
-      ['gameplay:poincare:10801', '③ · Map', '-48-1-1.txt', '-48-1-3.txt'],
-      ['gameplay:poincare:10813', 'delta · Map', '-48-4-3.txt', '-48-4-5.txt'],
-      ['gameplay:poincare:10833', 'delta-EX · Map', '-48-4-3.txt', '-48-4-5.txt'],
+      ['gameplay:poincare:10801', 'Decreasing Entropy ③', '-48-1-1.txt', '-48-1-3.txt'],
+      ['gameplay:poincare:10813', 'Falling Star Delta', '-48-4-3.txt', '-48-4-5.txt'],
     ]);
+    expect(parsePoincareGameplayKey('gameplay:poincare:10833')).toBeUndefined();
     expect(nextPoincareDetectiveStage('-48-1-1.txt')?.missionId).toBe('10801');
     expect(nextPoincareDetectiveStage('-48-4-3.txt')?.missionId).toBe('10813');
     expect(nextPoincareDetectiveStage('-48-4-5.txt')).toBeUndefined();
     expect(poincareAfterDetective('10801')).toEqual({ key: '-48-1-3.txt', gameplay: false });
-    expect(poincareAfterDetective('10813')).toEqual({
-      key: poincareGameplayStageKey('10833'), gameplay: true,
-    });
-    expect(poincareAfterDetective('10833')).toEqual({ key: '-48-4-5.txt', gameplay: false });
+    expect(poincareAfterDetective('10813')).toEqual({ key: '-48-4-5.txt', gameplay: false });
     expect(parsePoincareGameplayKey('gameplay:poincare:10813')).toBe('10813');
     expect(parsePoincareGameplayKey('gameplay:poincare:10802')).toBeUndefined();
     expect(parsePoincareGameplayKey('10801')).toBeUndefined();
@@ -155,7 +158,12 @@ describe('Poincare Recurrence detective gameplay nodes', () => {
     expect(component).toContain('@click.stop="openPin(pin)"');
     expect(component).toContain('@keydown.enter.prevent.stop="openPin(pin)"');
     expect(component).toContain(':href="layer.image"');
-    expect(component).toContain('layer.value.spots.filter((spot) => !pinSpotIds.value.has(spot.id))');
+    expect(component).not.toContain('gp-edges');
+    expect(component).not.toContain('gp-nodes');
+    expect(component).not.toContain('gp-agent');
+    expect(component).not.toContain('moveAgent');
+    expect(component).not.toContain('agentNeighbors');
+    expect(component).not.toContain('pic_NPC-Keven');
     expect(component).toContain("import StoryTeller from '../viewer/StoryTeller.vue';");
     expect(component).toContain('import { compileMarkdown }');
     expect(component).toContain('<StoryTeller');
@@ -165,12 +173,22 @@ describe('Poincare Recurrence detective gameplay nodes', () => {
     expect(component).not.toContain('advance()');
     expect(component).toContain('const showBriefing = ref(true)');
     expect(component).toContain('showBriefing.value = false');
-    expect(component).toContain('v-if="activePin || allInvestigated || showBriefing"');
-    expect(component).toContain("walkable.get(id)?.kind === 'normal'");
+    expect(component).not.toContain('v-if="activePin || showBriefing"');
+    expect(component).toContain(':class="{ \'gp-reader-idle\': readerIdle }"');
+    expect(component).toContain(':timeline="readerTimeline"');
+    expect(component).toContain('@timeline-select="onTimelineSelect"');
+    expect(component).toContain(':instant-node-changes="true"');
+    expect(component).toContain(':preserve-history="true"');
+    expect(component).toContain(':continuous-bgm="true"');
+    expect(component).toContain(':fallback-bgm="stageBgm"');
+    expect(component).toContain("if (!activePin.value) return 'Investigation';");
+    expect(component).not.toContain('Detective mode');
+    expect(component).toContain('@mousedown.prevent');
+    expect(component).toContain('menu-button');
+    expect(component).toContain('@menu="onMenu"');
+    expect(component).not.toContain('Investigation complete');
+    expect(component).toContain("if (allInvestigated.value) emit('continue', currentMissionId.value);");
     expect(component).not.toContain('nativeReader.value?.restartStory()');
-    expect(component).toContain('function moveAgent(spotId: string)');
-    expect(component).toContain('agentSpotId.value = spotId');
-    expect(component).toContain('/images/npc-keven/pic_NPC-Keven_0.png');
     expect(component).toContain("investigated.value.includes('64302')");
     expect(component).toContain('isMansionDetective.value');
     expect(component).not.toContain('gp-dialogue');
@@ -181,13 +199,19 @@ describe('Poincare Recurrence detective gameplay nodes', () => {
     expect(component).not.toContain('gp-observation');
     expect(component).not.toContain('no map binding');
     expect(teller).toContain('parsePoincareGameplayKey(key)');
+    expect(teller).toContain('instantNodeChanges?: boolean');
+    expect(teller).toContain('&& !props.instantNodeChanges');
     expect(teller).toContain("kind?: 'pv' | 'song' | 'credits' | 'hub' | 'gameplay'");
     expect(teller).not.toContain('open-gameplay-map');
     expect(teller).not.toContain('hasGameplayMap');
     expect(simulator).toContain('const detectiveNext = nextPoincareDetectiveStage(current.key);');
     expect(simulator).toContain('function continueDetectiveStage(missionId: string)');
     expect(simulator).toContain('<poincare-gameplay-map :mission-id="gameplayMapMission"');
+    expect(simulator).toContain(':timeline="chapterTimeline"');
     expect(simulator).toContain('@continue="continueDetectiveStage"');
+    expect(simulator).toContain('@timeline-select="selectGameplayTimeline"');
+    expect(simulator).toContain('class="gameplay-fade-cover"');
+    expect(simulator).toContain('function transitionGameplay(action: () => void, waitForStory = false)');
     expect(simulator).toContain('class="poincare-gameplay-screen"');
     expect(simulator).not.toContain('gameplay-map-modal');
     expect(chart).toContain('function withPoincareGameplayStages(input: StageChartGraph)');

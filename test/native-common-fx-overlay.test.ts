@@ -1,10 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { advancePool, createSimPool, spawnParticle } from '../src/story/nativeParticleSim';
 import {
+  AVG_HUI_BLEND_DISSOLVE,
+  HZ_ZZ_MASK_MOVE,
   NATIVE_FX,
   NATIVE_UI_ANIMATION_CLIPS,
   atlasColumn,
+  avgHuiBlendDissolvePixel,
+  hzZzMaskMoveAt,
+  sampleZeroTangentKeys,
   createSeededRandom,
   easeTweenProgress,
   lerp,
@@ -333,6 +339,128 @@ describe('native common-effect runtime descriptors', () => {
     expect(overlay).toContain('rotateY(');
     expect(overlay).toContain('rotationY.toFixed(4)');
     expect(overlay).toContain('drawImage(');
+  });
+
+  it('keeps the restored AVG_hui and CJX_yanhua_bf native emitter families', () => {
+    const hui = nativeFxDescriptor('AVG_hui');
+    expect(hui?.particles).toHaveLength(2);
+    expect(hui?.particles.map((particle) => [particle.node, particle.file])).toEqual([
+      ['AVG_hui', 'kxz_yan.png'],
+      ['AVG_hui_lz', 'wsj_dlz.png'],
+    ]);
+    expect(hui?.particles[1].blend).toBe(1);
+    const fireworks = nativeFxDescriptor('CJX_yanhua_bf');
+    expect(fireworks?.particles).toHaveLength(35);
+    expect(fireworks?.particles.every((particle) => (
+      particle.file === 'qms_lz.png' || particle.file === 'sgd_bzgq.png'
+    ))).toBe(true);
+    expect(fireworks?.particles.filter((particle) => particle.file === 'sgd_bzgq.png')).toHaveLength(7);
+    expect(fireworks?.particles.filter((particle) => (
+      particle.subEmitters.length > 0
+    ))).toHaveLength(14);
+    expect(fireworks?.particles[0].subEmitters).toEqual([{
+      targetIndex: 1, targetNode: 'yanhua_fashe_tw', type: 0, properties: 0, probability: 1,
+    }]);
+    const target = fireworks?.particles[1];
+    expect(target).toBeDefined();
+    const pool = createSimPool('CJX_yanhua_bf', target!, 7);
+    const born = spawnParticle('CJX_yanhua_bf', target!, pool.random, 0, { px: 12, py: -34, pz: 56 });
+    expect([born.px, born.py, born.pz]).toEqual([12, -34, 56]);
+    const overlaySource = readFileSync(new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url), 'utf8');
+    const parentSpec = fireworks?.particles[0];
+    expect(parentSpec).toBeDefined();
+    const parentPool = createSimPool('CJX_yanhua_bf', parentSpec!, 11);
+    const births: number[] = [];
+    advancePool(parentPool, 1 / 60, (particle) => births.push(particle.px));
+    expect(births.length).toBeGreaterThan(0);
+    expect(overlaySource).toContain('pool.spec.subEmitters.forEach((sub) => {');
+    expect(overlaySource).toContain('targetSpec.maxParticles');
+    expect(hui?.extraFiles).toEqual(['dapai_kpsctx_rj.png']);
+    expect(existsSync(resolve(process.cwd(), 'public/common-fx/dapai_kpsctx_rj.png'))).toBe(true);
+  });
+
+  it('reproduces AVG_hui Particles/BlendDissolve erosion math exactly', () => {
+    // Recovered native constants: _Value 0.28, _DissolveWidth 0.337,
+    // _TintColor .5220588, _DissolveColor (1,.2689655,0,1).
+    expect(AVG_HUI_BLEND_DISSOLVE.value).toBe(0.28);
+    expect(AVG_HUI_BLEND_DISSOLVE.width).toBe(0.337);
+    const white = [1, 1, 1, 1] as const;
+    // d.r*d.a below _Value-0.01 is discarded.
+    expect(avgHuiBlendDissolvePixel(white, [0.5, 0.5, 0.5, 0.5])).toEqual([0, 0, 0, 0]);
+    expect(avgHuiBlendDissolvePixel(white, [1, 1, 1, 0.269])).toEqual([0, 0, 0, 0]);
+    // At v=0.27: t=(0.27-0.28+0.1)/0.337, smoothstep s, orange rim and 2x alpha.
+    const edge = avgHuiBlendDissolvePixel(white, [0.54, 0, 0, 0.5]);
+    const t = (0.27 - 0.28 + 0.1) / 0.337;
+    const s = t * t * (3 - 2 * t);
+    expect(edge[0]).toBeCloseTo(0.5220588 * (s + 2 * 1 * (1 - s)), 5);
+    expect(edge[1]).toBeCloseTo(0.5220588 * (s + 2 * 0.2689655 * (1 - s)), 5);
+    expect(edge[2]).toBeCloseTo(0.5220588 * s, 5);
+    expect(edge[3]).toBe(1); // main.a * (2-s) blend factor clamps to 1
+    // v >= 0.517 makes smoothstep s=1: plain tinted main texture.
+    const solid = avgHuiBlendDissolvePixel([0.8, 0.6, 0.4, 0.5], [1, 0, 0, 0.6]);
+    expect(solid[0]).toBeCloseTo(0.8 * 0.5220588, 5);
+    expect(solid[1]).toBeCloseTo(0.6 * 0.5220588, 5);
+    expect(solid[2]).toBeCloseTo(0.4 * 0.5220588, 5);
+    expect(solid[3]).toBeCloseTo(0.5, 5);
+    const overlaySource = readFileSync(new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url), 'utf8');
+    expect(overlaySource).toContain('function avgHuiCellSprite(');
+    expect(overlaySource).toContain('avgHuiBlendDissolvePixel(');
+    expect(overlaySource).toContain(
+      'const dissolveImg = texture(AVG_HUI_BLEND_DISSOLVE.dissolveTexture);',
+    );
+    const nodeAssets = readFileSync(new URL('../src/story/nodeAssets.ts', import.meta.url), 'utf8');
+    expect(nodeAssets).toContain('descriptor.extraFiles?.forEach((file) => {');
+  });
+
+  it('reproduces Medal_item HZ_zz MaskMoveModify clip timing and material path', () => {
+    const medal = nativeFxDescriptor('Medal_item');
+    expect(medal?.extraFiles).toEqual(['move.png']);
+    expect(medal?.particles[0]).toMatchObject({
+      node: 'HZ_zz', file: 'hz_zz.png', blend: 1,
+    });
+    expect(HZ_ZZ_MASK_MOVE).toMatchObject({
+      moveTexture: 'move.png',
+      maskTexture: 'hz_zz.png',
+      durationSeconds: 2.5,
+    });
+    expect(existsSync(resolve(process.cwd(), 'public/common-fx/move.png'))).toBe(true);
+    expect(hzZzMaskMoveAt(0.5)).toMatchObject({ colorAlpha: 0 });
+    expect(hzZzMaskMoveAt(0.5).uvXOffset).toBeCloseTo(-0.35, 8);
+    const k1 = hzZzMaskMoveAt(1.05);
+    expect(k1.colorAlpha).toBeCloseTo(0.4401513, 7);
+    expect(k1.uvXOffset).toBeCloseTo(-0.0490741, 7);
+    // Zero-tangent Hermite over the 0.5->1.05 segment = smoothstep midpoint.
+    const mid = hzZzMaskMoveAt(0.775);
+    expect(mid.colorAlpha).toBeCloseTo(0.22007565, 7);
+    expect(mid.uvXOffset).toBeCloseTo((-0.35 - 0.0490741) / 2, 7);
+    expect(hzZzMaskMoveAt(2.5)).toMatchObject({ colorAlpha: 0 });
+    expect(hzZzMaskMoveAt(2.5).uvXOffset).toBeCloseTo(0.45, 8);
+    expect(hzZzMaskMoveAt(99).colorAlpha).toBe(0);
+    expect(sampleZeroTangentKeys([[0, 0], [1, 10]], 0.5)).toBeCloseTo(5, 8);
+    const overlaySource = readFileSync(new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url), 'utf8');
+    expect(overlaySource).toContain('function hzZzMaskMoveSprite(');
+    expect(overlaySource).toContain('hzZzMaskMoveAt(effectTime)');
+    expect(overlaySource).toContain('const shift = -state.uvXOffset * w;');
+    expect(overlaySource).toContain('color[3] * 2 * hzState.colorAlpha');
+  });
+
+  it('restores all three native 202412_Jet_a rotated preserve-aspect layers', () => {
+    const jet = nativeFxDescriptor('202412_Jet_a');
+    expect(jet?.layers).toHaveLength(3);
+    expect(jet?.layers.map((layer) => [layer.node, layer.x, layer.y])).toEqual([
+      ['202412_Jet_a_anim_1', -1773, -855],
+      ['202412_Jet_a_anim_2', -2254, -779],
+      ['202412_Jet_a_anim_3', -2142, -1294],
+    ]);
+    jet?.layers.forEach((layer) => {
+      expect(layer.file).toBe('202412_jet_a.png');
+      expect(layer.boxW).toBeCloseTo(2048 - 898.085693359375, 5);
+      expect(layer.boxH).toBeCloseTo(2048 - 898.085693359375, 5);
+      expect(layer.rotationZ).toBeCloseTo(-29.718, 3);
+    });
+    const overlaySource = readFileSync(new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url), 'utf8');
+    expect(overlaySource).toContain('layer.rotationZ ?? 0');
+    expect(overlaySource).toContain('totalRotationZ.toFixed(4)');
   });
 
   it('restores the recovered Hudie sparkle, LIVE sprite and CJX_avg_hb mesh layer', () => {

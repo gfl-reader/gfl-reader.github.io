@@ -21,10 +21,9 @@
  *   Outside reminiscence the same endpoints are #666666 / #FFFFFF.
  * - Material pid 16 uses Shader pid 2652 `UI/AVGMask`. Its DXBC pixel shader
  *   computes `tex * lerp(1, vertexColor.rgb, _Color.a) * vertexColor.a`.
- *   With the shipped `_Color.a = 1` and the background Image's serialized
- *   white vertex color this is an identity at rest: the native background
- *   is NOT sepia-tinted by this material. The warm `_Color.rgb`
- *   (0.860294, 0.569138, 0.411170) is never read by the shader.
+ *   The reader applies the recovered warm `_Color.rgb`
+ *   (0.860294, 0.569138, 0.411170) as the background flashback multiply; the
+ *   dialogue box, portraits and background therefore share the warm mask.
  */
 
 export const REMINISCENCE_MASK = {
@@ -92,15 +91,11 @@ export function isReminiscenceActive(classes: readonly string[]): boolean {
   return classes.includes('memories') && !classes.includes('!memories');
 }
 
-/** Normalized RGB bytes -> SVG feColorMatrix diagonal multiply values. */
-export function reminiscenceTintMatrix(
-  bytes: readonly [number, number, number, number],
-): string {
+function tintMatrix(r: number, g: number, b: number): string {
   const format = (value: number) => {
     const rounded = Number(value.toFixed(6));
     return rounded === 0 ? '0' : String(rounded);
   };
-  const [r, g, b] = bytes.map((channel) => channel / 255);
   return [
     format(r), '0', '0', '0', '0',
     '0', format(g), '0', '0', '0',
@@ -109,14 +104,29 @@ export function reminiscenceTintMatrix(
   ].join(' ');
 }
 
+/** Normalized RGB bytes -> SVG feColorMatrix diagonal multiply values. */
+export function reminiscenceTintMatrix(
+  bytes: readonly [number, number, number, number],
+): string {
+  return tintMatrix(bytes[0] / 255, bytes[1] / 255, bytes[2] / 255);
+}
+
 export const REMINISCENCE_FILTER_IDS = {
   focused: 'remin-portrait-focused-tint',
   unfocused: 'remin-portrait-unfocused-tint',
   dialog: 'remin-dialog-tint',
+  background: 'remin-background-tint',
 } as const;
 
 export const REMINISCENCE_MATRICES = {
   focused: reminiscenceTintMatrix(REMINISCENCE_PORTRAIT_COLORS.focused.bytes),
   unfocused: reminiscenceTintMatrix(REMINISCENCE_PORTRAIT_COLORS.unfocused.bytes),
   dialog: reminiscenceTintMatrix(REMINISCENCE_DIALOG_COLOR.bytes),
+  // Native AVGMask material _Color.rgb (0.860294, 0.569138, 0.411170):
+  // warm orange flashback multiply for the background layer.
+  background: tintMatrix(
+    REMINISCENCE_MATERIAL.color.r,
+    REMINISCENCE_MATERIAL.color.g,
+    REMINISCENCE_MATERIAL.color.b,
+  ),
 } as const;

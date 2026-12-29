@@ -19,6 +19,11 @@ import {
 type ScaleRow = (number | null)[];
 type PositionRow = ([number, number] | null)[];
 
+// Context-verified manual anchors where translation merges EN pages on one CN line.
+const MANUAL_RELOCATIONS: Record<string, Record<number, number>> = {
+  '-64-3-4.txt': { 23: 72 },
+};
+
 const scaleOverrides = scaleData as Record<string, Record<string, ScaleRow>>;
 const positionOverrides = positionData as unknown as Record<string, Record<string, PositionRow>>;
 
@@ -207,11 +212,9 @@ function isDivergent(
   const correlation = dialogueLengthCorrelation(pairs);
   const dialoguePairs = pairs.filter((pair) => pair.en.kind === 'dialogue' && pair.cn.kind === 'dialogue');
   const ratio = enDialogues > 0 ? cnDialogues / enDialogues : 1;
-  return (enDialogues >= 5 && (
-    ratio < 0.78 || ratio > 1.28
-    || Math.abs(cnDialogues - enDialogues)
-      > Math.max(10, 0.18 * Math.max(enDialogues, cnDialogues))
-  )) || (dialoguePairs.length >= 20 && correlation !== null && correlation < 0.72);
+  // Match the CN effect relocation guard: moderate splits/merges align reliably.
+  return (enDialogues >= 5 && (ratio < 0.5 || ratio > 2))
+    || (dialoguePairs.length >= 20 && correlation !== null && correlation < 0.55);
 }
 
 function sortedNumericRecord<T>(record: Record<string, T>): Record<string, T> {
@@ -302,7 +305,10 @@ function main() {
         reject('low-confidence-alignment', en.line);
         return;
       }
-      const cnAtLine = cnOccurrences.filter((occurrence) => occurrence.line === pair.cn.physical);
+      const manualCnLine = MANUAL_RELOCATIONS[story]?.[enOrdinal];
+      const cnAtLine = cnOccurrences.filter(
+        (occurrence) => occurrence.line === (manualCnLine ?? pair.cn.physical),
+      );
       if (cnAtLine.length === 0) {
         reject('target-occurrence-missing', en.line);
         return;

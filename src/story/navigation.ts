@@ -45,6 +45,10 @@ import {
   loveBakeryNextUnreadKey,
 } from './loveBakery';
 
+/** Longitudinal Strain's Hanging Screen POV hub and its post-credits epilogue. */
+const LONGITUDINAL_POV_HUB_KEY = '-54-o-15.txt';
+const LONGITUDINAL_POSTCREDITS_KEY = '-54-o-15-postcredits.txt';
+
 export const CHAPTER_TYPE_ORDER: ChapterType[] = [
   'main', 'event', 'colab', 'upgrading', 'bonding',
   'anniversary', 'anniversary5', 'anniversary4', 'anniversary3', 'help', 'skin',
@@ -272,7 +276,16 @@ export class Navigation {
         groups: CHAPTER_GROUPS[ep] ?? [],
         virtualNodes: CHAPTER_VIRTUAL_NODES[ep] ?? [],
         ...(chapter.name === LONGITUDINAL_STRAIN_CHAPTER
-          ? { branchLabel: longitudinalBranchLabel }
+          ? {
+            // The post-credits epilogue carries the POV fork edges; keep the
+            // Hanging Screen character labels for those branch options.
+            branchLabel: (parentKey: string, childKey: string) => longitudinalBranchLabel(
+              parentKey === LONGITUDINAL_POSTCREDITS_KEY
+                ? LONGITUDINAL_POV_HUB_KEY
+                : parentKey,
+              childKey,
+            ),
+          }
           : {}),
       })
       : undefined;
@@ -503,6 +516,17 @@ export class Navigation {
       };
     }
     const graph = this.branchGraphForChapter(entry.chapter);
+    // Hanging Screen's native script continues through the credits roll to
+    // its Post-credits epilogue before offering the six character POVs. The
+    // epilogue carries the fork edges, but the POV selector still belongs to
+    // the Hanging Screen bookend so selecting from either node works.
+    if (entry.chapter.name === LONGITUDINAL_STRAIN_CHAPTER
+      && entry.key === LONGITUDINAL_POV_HUB_KEY) {
+      const choices = graph?.branchChoices(LONGITUDINAL_POSTCREDITS_KEY);
+      if (choices) {
+        return { ...choices, nodeKey: entry.key };
+      }
+    }
     return graph?.branchChoices(graphNodeKey(entry));
   }
 

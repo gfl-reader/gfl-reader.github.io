@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { sanitizeNarratorName } from '../src/story/storyTextLines';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const readBytes = (path: string) => readFileSync(new URL(path, import.meta.url));
@@ -8,16 +9,18 @@ const scene = read('../src/components/viewer/StoryScene.vue');
 const orderView = read('../src/components/simulator/ReadingOrderView.vue');
 const simulator = read('../src/components/simulator/StorySimulator.vue');
 const spriteImage = read('../src/components/media/SpriteImage.vue');
-const dirtyEffect = read('../src/components/viewer/CgDirtyEffect.vue');
+const dirtyEffect = read('../src/components/viewer/CgEffectsLayer.vue');
 const circleOriginal = read('../src/assets/circle.svg');
 const circleOuter = read('../src/assets/circle-outer.svg');
 const circleInner = read('../src/assets/circle-inner.svg');
 
 describe('reader interaction regressions', () => {
   it('keeps the history log modal until the LOG control closes it', () => {
-    expect(teller).toMatch(/function requestNextLine\(option\?: number\) \{\s+\/\/[^\n]+\n\s+\/\/[^\n]+\n\s+if \(showingHistory\.value\) \{\n\s+cancelAuto\(\);\n\s+return;\n\s+\}/);
+    const requestStart = teller.slice(teller.indexOf('function requestNextLine(option?: number) {'));
+    expect(requestStart.slice(0, 700)).toContain('if (showingHistory.value) {\n    cancelAuto();\n    return;\n  }');
     expect(teller).toContain('watch(showingHistory, (open) => {');
-    expect(teller).toMatch(/async function nextLine\(option\?: number\) \{\n\s+if \(showingHistory\.value\) \{\n\s+return;\n\s+\}/);
+    const nextLineStart = teller.slice(teller.indexOf('async function nextLine(option?: number) {'));
+    expect(nextLineStart.slice(0, 300)).toContain('if (showingHistory.value) {\n    return;\n  }');
     expect(teller).toContain('@close-history="showHistory"');
     expect(teller).toContain('<button @click.stop="showHistory">');
     expect(scene).toContain("emit('close-history');");
@@ -82,7 +85,7 @@ describe('reader interaction regressions', () => {
       + '  return unfinishedReadingTarget(flowKeys, progress.stories);',
     );
     expect(orderView).toContain("{{ resumeTarget ? 'Continue reading' : 'Last read' }}");
-    expect(orderView).toContain('<button v-if="resumeTarget" class="primary" @click="resume">');
+    expect(orderView).toContain('class="primary menu-button menu-button-chamfer-left" @click="resume">');
     expect(orderView).toContain('<button v-if="nextUnfinishedChapter" ref="resumeNextButton"');
     expect(orderView).toContain("emit('resume', resumeTarget.value.key)");
     // Home Resume auto-restores the saved line without the extra prompt, while
@@ -98,7 +101,7 @@ describe('reader interaction regressions', () => {
 
   it('adds a settings-aware node veil and limits vertical resizing to the speaker tab', () => {
     expect(teller).toContain('class="node-transition-veil"');
-    expect(teller).toContain('const switchingNode = !restart && loadedStoryKey.value !== \'\';');
+    expect(teller).toContain('const switchingNode = !restart && loadedStoryKey.value !== \'\' && !props.instantNodeChanges;');
     expect(teller).toContain('await coverNodeTransition(generation);');
     expect(teller).toContain('nodeTransitionActive.value = false;');
     expect(teller).toContain(':node-transition-active="nodeTransitionActive"');
@@ -110,11 +113,13 @@ describe('reader interaction regressions', () => {
     expect(scene).toContain('.story-background.dialog-awaiting-reveal .dialog');
     expect(scene).toContain('clearNodeRevealTimer();');
     expect(scene).toContain('const fadeMs = masksEnabled.value ? 280 : 0;');
-    // Width is normalized only; no right-edge pill/width handle or full-width
-    // vertical strip. The grab hitbox is the raised speaker/name tab.
-    expect(scene).not.toContain('resize-handle-side');
-    expect(scene).not.toContain('startWidthResize');
-    expect(scene).not.toContain('moveWidthResize');
+    // The right-edge pill extends the textbox horizontally; vertical resizing
+    // stays on the raised speaker/name tab, and neither shows a tooltip.
+    expect(scene).toContain('resize-handle-side');
+    expect(scene).toContain('startWidthResize');
+    expect(scene).toContain('moveWidthResize');
+    expect(scene).not.toContain('Drag vertically to resize the textbox');
+    expect(scene).not.toContain('Drag horizontally to resize the textbox');
     expect(scene).toContain('width: min(100%, calc(45.08 * var(--dialog-ui-vmin)));');
     expect(scene).toContain('cursor: ns-resize;');
   });
@@ -228,8 +233,17 @@ describe('reader interaction regressions', () => {
     expect(scene).toContain('heldDialogAnimations = state.animations;');
   });
 
+  it('keeps the night blue tint luminance-preserving and background-only', () => {
+    expect(scene).toContain('background-color: #58a0ff;\n  isolation: isolate;');
+    expect(scene).toContain('mix-blend-mode: multiply;');
+    expect(scene).not.toContain('mix-blend-mode: color;');
+    expect(scene).not.toContain('mix-blend-mode: luminosity;');
+    expect(scene).not.toMatch(/\.night\.story-background[^{]*\.sprite/);
+    expect(scene).not.toMatch(/\.night\.story-background[^{]*\.dialog/);
+  });
+
   it('draws native scratch plates and covers wide stages without stretching', () => {
-    expect(dirtyEffect).toMatch(/getCachedImage\(`\.\/cg-fx\/scratch-plate-\$\{frame\.plate\}\.png`\)/);
+    expect(dirtyEffect).toMatch(/getCachedImage\(`\.\/cg-fx\/scratch-plate-\$\{plateFile\}\.png`\)/);
     expect(dirtyEffect).not.toMatch(/new Image\([\s\S]{0,300}scratch-plate/);
     expect(dirtyEffect).toContain('Math.max(\n    fitted.width / CG_STAGE_WIDTH,');
     expect(dirtyEffect).toContain('ctx.drawImage(sprite, offsetX, offsetY, drawWidth, drawHeight);');
@@ -237,11 +251,46 @@ describe('reader interaction regressions', () => {
     expect(dirtyEffect).toContain("ctx.fillStyle = '#000';");
     // Dirty canvases may not escape above the dialogue box's stacking order.
     expect(dirtyEffect).toContain('  z-index: 0;\n  isolation: isolate;');
-    for (let index = 0; index < 5; index += 1) {
+    [0, 2, 3, 4].forEach((index) => {
       const png = readBytes(`../public/cg-fx/scratch-plate-${index}.png`);
       expect(png.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))).toBe(true);
       expect(png.readUInt32BE(16)).toBe(512);
       expect(png.readUInt32BE(20)).toBe(286);
-    }
+    });
+  });
+
+  it('cleans malformed duplicate Speaker tags from compiled narrator names', () => {
+    expect(sanitizeNarratorName('Ange</Speaker>Ange')).toBe('Ange');
+    expect(sanitizeNarratorName('???</Speaker>UMP45')).toBe('UMP45');
+    expect(sanitizeNarratorName('Alma</Speaker><Speaker>')).toBe('Alma');
+    expect(sanitizeNarratorName('M4A1</Speaker><Speaker>M4A1')).toBe('M4A1');
+    expect(sanitizeNarratorName('Commander</Speaker><通讯框><Speaker>Commander')).toBe('Commander');
+    expect(sanitizeNarratorName('</Speaker>')).toBe('');
+    expect(sanitizeNarratorName('Commander')).toBe('Commander');
+    expect(teller).toContain('sanitizeNarratorName(toText(tags.narrator ?? \'\'))');
+    expect(read('../src/story/compiler.ts')).toContain("narrator: sanitizeNarratorName(tags.narrator ?? '')");
+    expect(read('../public/stories/-17-1-1.txt').split('\n')[13]).toContain(':narrator[Ange]');
+    expect(read('../public/stories-cn/-17-1-1.txt').split('\n')[13]).toContain(':narrator[安洁]');
+  });
+
+  it('renders the gray dialogue line as the native #A9A9A9 color span', () => {
+    const en = read('../public/stories/-72-a-18.txt').split('\n')[497];
+    const cn = read('../public/stories-cn/-72-a-18.txt').split('\n')[503];
+    expect(en).toContain('<span style="color: #A9A9A9">Stop... stop...</span>');
+    expect(cn).toContain('<span style="color: #A9A9A9">停下……停下……</span>');
+    expect(en).not.toContain('<gray>');
+  });
+
+  it('keeps the repaired -38-4-1first comm line free of embedded raw tags', () => {
+    const en = read('../public/stories/-38-4-1first.txt').split('\n')[347];
+    expect(en).toContain(':sprites[Triela/1/通讯框]');
+    expect(en).toContain(':narrator[Commander]');
+    expect(en).not.toContain('<通讯框>');
+    expect(en).not.toContain('</Speaker>');
+    const cn = read('../public/stories-cn/-38-4-1first.txt').split('\n')[347];
+    expect(cn).toContain(':sprites[Triela/1/通讯框]');
+    expect(cn).toContain(':narrator[指挥官]');
+    expect(cn).not.toContain('<通讯框>');
+    expect(cn).not.toContain('</Speaker>');
   });
 });

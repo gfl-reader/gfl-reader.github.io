@@ -8,7 +8,7 @@ import {
   gridEdgeKey, routeGridEdges,
 } from '../src/components/simulator/gridRouting';
 import {
-  canonicalRouteForDeadEnds, chapterHasDeadEnds,
+  buildStageChartGraph, canonicalRouteForDeadEnds, chapterHasDeadEnds,
 } from '../src/components/simulator/stageChartGraph';
 import { navigation } from '../src/story/navigation';
 import type { Chapter } from '../src/types/assets';
@@ -221,6 +221,67 @@ describe('coordinated grid edge routing', () => {
       path.includes(` ${p3.x} ${p3.y} L `),
       `a straight lane follows the S-curve: ${path}`,
     );
+  });
+
+  test('Longitudinal Strain Credits fan-out gives each branch its own exit and S-curve', () => {
+    const chapter = chapterById('main::EP. 13.9 Longitudinal Strain');
+    const edges = navigation.edgesForChapter(chapter);
+    const graph = buildStageChartGraph(chapter, edges);
+    const branchGraph = navigation.branchGraphForChapter(chapter);
+    const layout = layoutStoryChart(graph.nodes, graph.edges, {
+      canonicalRoute: canonicalRouteForDeadEnds(branchGraph),
+    });
+    const routes = routeGridEdges(layout.nodes, graph.edges);
+    const hub = layout.nodes.find((node) => node.id === '-54-o-15-postcredits.txt')!;
+    const children = [
+      '-54-t-1.txt', '-54-p-1.txt', '-54-k-1.txt',
+      '-54-d-1.txt', '-54-w-1.txt', '-54-n-1.txt',
+    ].sort((a, b) => (
+      center(layout.nodes.find((node) => node.id === a)!).y
+      - center(layout.nodes.find((node) => node.id === b)!).y
+    ));
+    const right = hub.x + hub.width;
+    const start = center(hub);
+    const exitY = (path: string) => {
+      const tokens = path.split(' ');
+      assert.equal(tokens[0], 'M');
+      assert.equal(tokens[3], 'C');
+      const p1 = { x: Number(tokens[4]), y: Number(tokens[5]) };
+      const p2 = { x: Number(tokens[6]), y: Number(tokens[7]) };
+      const p3 = { x: Number(tokens[8]), y: Number(tokens[9]) };
+      if (p3.x <= right + 0.01) {
+        return p3.y;
+      }
+      let low = 0;
+      let high = 1;
+      for (let step = 0; step < 40; step += 1) {
+        const middle = (low + high) / 2;
+        if (cubicAt(start, p1, p2, p3, middle).x < right) low = middle;
+        else high = middle;
+      }
+      return cubicAt(start, p1, p2, p3, (low + high) / 2).y;
+    };
+    const exits = children.map((childId) => {
+      assert.equal(
+        graph.edges.some((edge) => edge.source === hub.id && edge.target === childId),
+        true,
+      );
+      const path = routes.get(gridEdgeKey(hub.id, childId))!;
+      assert.ok(path, `Credits -> ${childId} is routed`);
+      return exitY(path);
+    });
+    // Branches leave top-to-bottom in target order with clear spacing, and
+    // none is a corridor detour along a sibling row.
+    exits.forEach((exit, index) => {
+      assert.ok(exit > hub.y && exit < hub.y + hub.height, `exit ${exit} stays on the border`);
+      if (index > 0) {
+        assert.ok(exit - exits[index - 1] >= 4, 'fan-out exits stay separated');
+      }
+    });
+    ['-54-n-1.txt', '-54-k-1.txt'].forEach((childId) => {
+      const path = routes.get(gridEdgeKey(hub.id, childId))!;
+      assert.equal(path.split(' C ').length - 1, 1, `${childId} uses one direct S-curve`);
+    });
   });
 
   test('every mapped chapter routes every edge cleanly into the target left edge', () => {

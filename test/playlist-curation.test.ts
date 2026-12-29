@@ -550,18 +550,20 @@ describe('playlist-derived node curation', () => {
       '-54-b-5.txt->-54-b-7.txt', '-54-b-7.txt->-54-o-6.txt',
       '-54-o-5.txt->-54-c-5.txt', '-54-c-5.txt->-54-c-7.txt',
       '-54-c-7.txt->-54-c-8point1.txt', '-54-c-8point1.txt->-54-o-6.txt',
-      // Hanging Screen forks into six character lanes, all ending at Vox Lux.
-      '-54-o-15.txt->-54-t-1.txt', '-54-t-1.txt->-54-t-2.txt', '-54-t-2.txt->-54-t-3.txt',
+      // Hanging Screen continues through its credits into Post-credits, then
+      // forks into six character lanes, all ending at Vox Lux.
+      '-54-o-15.txt->-54-o-15-postcredits.txt',
+      '-54-o-15-postcredits.txt->-54-t-1.txt', '-54-t-1.txt->-54-t-2.txt', '-54-t-2.txt->-54-t-3.txt',
       '-54-t-3.txt->-54-t-4.txt', '-54-t-4.txt->-54-a-15.txt',
-      '-54-o-15.txt->-54-p-1.txt', '-54-p-1.txt->-54-p-2.txt', '-54-p-2.txt->-54-p-3.txt',
+      '-54-o-15-postcredits.txt->-54-p-1.txt', '-54-p-1.txt->-54-p-2.txt', '-54-p-2.txt->-54-p-3.txt',
       '-54-p-3.txt->-54-a-15.txt',
-      '-54-o-15.txt->-54-k-1.txt', '-54-k-1.txt->-54-k-2.txt', '-54-k-2.txt->-54-k-3.txt',
+      '-54-o-15-postcredits.txt->-54-k-1.txt', '-54-k-1.txt->-54-k-2.txt', '-54-k-2.txt->-54-k-3.txt',
       '-54-k-3.txt->-54-k-4.txt', '-54-k-4.txt->-54-a-15.txt',
-      '-54-o-15.txt->-54-d-1.txt', '-54-d-1.txt->-54-d-2.txt', '-54-d-2.txt->-54-d-3.txt',
+      '-54-o-15-postcredits.txt->-54-d-1.txt', '-54-d-1.txt->-54-d-2.txt', '-54-d-2.txt->-54-d-3.txt',
       '-54-d-3.txt->-54-d-4.txt', '-54-d-4.txt->-54-a-15.txt',
-      '-54-o-15.txt->-54-w-1.txt', '-54-w-1.txt->-54-w-2.txt', '-54-w-2.txt->-54-w-3.txt',
+      '-54-o-15-postcredits.txt->-54-w-1.txt', '-54-w-1.txt->-54-w-2.txt', '-54-w-2.txt->-54-w-3.txt',
       '-54-w-3.txt->-54-w-4.txt', '-54-w-4.txt->-54-a-15.txt',
-      '-54-o-15.txt->-54-n-1.txt', '-54-n-1.txt->-54-n-2.txt', '-54-n-2.txt->-54-n-3.txt',
+      '-54-o-15-postcredits.txt->-54-n-1.txt', '-54-n-1.txt->-54-n-2.txt', '-54-n-2.txt->-54-n-3.txt',
       '-54-n-3.txt->-54-a-15.txt',
     ].forEach((edge) => assert.ok(strain.includes(edge), `Longitudinal missing ${edge}`));
     // Tracks within a character lane are sequential, not siblings fanned
@@ -591,7 +593,7 @@ describe('playlist-derived node curation', () => {
       // Then the straight shared trunk.
       '-58-2-r1.txt->-58-2-t1.txt', '-58-2-t1.txt->-58-2-t2.txt',
     ].forEach((edge) => assert.ok(slow.includes(edge), `Slow Shock missing ${edge}`));
-    assert.equal(slow.length, 58);
+    assert.equal(slow.length, 59);
     assert.equal(
       slow.some((edge) => /^-58-1-a1\.txt->-58-1-a[467]\.txt$/.test(edge)),
       false,

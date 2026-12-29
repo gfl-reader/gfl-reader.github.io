@@ -6,7 +6,7 @@ import {
 } from '@vue-flow/core';
 import { MiniMap } from '@vue-flow/minimap';
 import {
-  computed, ref, nextTick, onMounted, watch,
+  computed, ref, nextTick, onBeforeUnmount, onMounted, watch,
 } from 'vue';
 
 import '@vue-flow/core/dist/style.css';
@@ -39,6 +39,7 @@ import { buildDualRandomnessChart } from './dualRandomnessChart';
 import {
   hasPoincareGameplayMap, poincareGameplayStageNodes,
 } from '../../story/poincareGameplay';
+import { forceLandscapeActive, rotatedScreenToLogicalPoint } from '../../story/viewport';
 
 /**
  * Splice native gameplay-map stages into the stage selector as real nodes
@@ -119,6 +120,7 @@ function readStatus(key: string): 'unread' | 'reading' | 'read' {
   return saved.status === 'read' ? 'read' : 'reading';
 }
 
+const chartRoot = ref<HTMLDivElement | null>(null);
 const nodes = ref<Node<NodeData>[]>([]);
 const edges = ref<Edge[]>([]);
 const emptyMessage = ref('');
@@ -339,8 +341,62 @@ function updateChart(chapter: string) {
   });
 }
 
+/** Vue Flow reads clientX/clientY directly; under CSS rotation those are
+ * screen axes, so translate trusted pointer events into the logical #app axes
+ * before the graph's pan/zoom/selection handlers see them. */
+type AdaptedPointerEvent = PointerEvent & { gflRotationAdapted?: boolean };
+const POINTER_TYPES = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'] as const;
+function adaptRotatedPointer(event: PointerEvent) {
+  const pointer = event as AdaptedPointerEvent;
+  if (pointer.gflRotationAdapted || !forceLandscapeActive()) {
+    return;
+  }
+  const root = chartRoot.value;
+  const app = typeof document !== 'undefined' ? document.getElementById('app') : null;
+  if (!root || !app || !(event.target instanceof Element) || !root.contains(event.target)) {
+    return;
+  }
+  const { x, y } = rotatedScreenToLogicalPoint(
+    event.clientX,
+    event.clientY,
+    app.getBoundingClientRect(),
+    app.clientHeight,
+  );
+  const synthetic = new PointerEvent(event.type, {
+    bubbles: true,
+    cancelable: true,
+    composed: true,
+    clientX: x,
+    clientY: y,
+    screenX: x,
+    screenY: y,
+    pointerId: event.pointerId,
+    pointerType: event.pointerType,
+    button: event.button,
+    buttons: event.buttons,
+    altKey: event.altKey,
+    ctrlKey: event.ctrlKey,
+    metaKey: event.metaKey,
+    shiftKey: event.shiftKey,
+    isPrimary: event.isPrimary,
+    pressure: event.pressure,
+  });
+  Object.defineProperty(synthetic, 'gflRotationAdapted', { value: true });
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  (event.target as Element).dispatchEvent(synthetic);
+}
+
 onMounted(() => {
   updateChart(props.epName);
+  POINTER_TYPES.forEach((type) => {
+    chartRoot.value?.addEventListener(type, adaptRotatedPointer, true);
+  });
+});
+onBeforeUnmount(() => {
+  POINTER_TYPES.forEach((type) => {
+    chartRoot.value?.removeEventListener(type, adaptRotatedPointer, true);
+  });
 });
 watch(() => props.epName, (newEpName) => {
   updateChart(newEpName);
@@ -387,7 +443,7 @@ window.exportChart = () => {
 <style scoped>
 .story-chart {
   width: 100%;
-  height: 70vh;
+  height: calc(var(--viewport-height, 100vh) * 0.7);
   touch-action: none;
   background: #0b0b0d;
   border: 1px solid #ffffff12;
@@ -398,10 +454,10 @@ window.exportChart = () => {
 .story-chart :deep(.vue-flow__pane) {
   touch-action: none;
 }
-@media (max-width: 900px), (pointer: coarse) {
+@media (max-width: 900px), (max-height: 540px) {
   .story-chart {
     /* Leave room for the modal header and compact padding in landscape. */
-    height: clamp(220px, 60dvh, 520px);
+    height: clamp(220px, calc(var(--viewport-height, 100dvh) * 0.6), 520px);
   }
 }
 .story-chart-empty {

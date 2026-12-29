@@ -26,8 +26,10 @@ describe('portrait focus on speaker-less lines', () => {
     expect(teller).toContain("tags.remote.split('|').map(toText).filter((id) => id !== '')");
     expect(scene).toContain('activeSpeaker?.id ?? retainedSpeakerId.value ?? undefined,');
     const sprite = fs.readFileSync(new URL('../src/components/media/SpriteImage.vue', import.meta.url), 'utf8');
-    expect(sprite).toContain('.sprite.sprite-leave-active:not(.comm-box) {');
-    expect(sprite).toContain('display: none !important;');
+    expect(sprite).not.toContain('.sprite.sprite-leave-active:not(.comm-box) {');
+    expect(sprite).toContain('.sprite.sprite-leave-to {');
+    expect(sprite).toContain('opacity: 0;');
+    expect(sprite).toContain('--sprite-leave-x');
     const commBox = fs.readFileSync(new URL('../src/components/media/CommBoxArt.vue', import.meta.url), 'utf8');
     expect(commBox).toContain('.sprite.comm-box.sprite-leave-active .comm-card {');
     expect(commBox).toContain('animation: comm-hide var(--comm-move-duration, 233.333ms) linear both;');

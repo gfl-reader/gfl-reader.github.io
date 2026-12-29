@@ -10,7 +10,7 @@ describe('reader root sizing and removed script viewer', () => {
     // StoryTeller/StoryScene load asynchronously, so their `.story-background
     // { height: 100% }` style is injected after StorySimulator's styles. The
     // n-config-provider wrapper must therefore have a definite height.
-    expect(simulator).toMatch(/#app \{\s+height: 100vh;\s+\}/);
+    expect(simulator).toMatch(/#app \{\s+height: 100vh;\s+height: 100dvh;\s+\}/);
     expect(simulator).toMatch(
       /#app > \.n-config-provider \{\s+height: 100%;\s+\}/,
     );

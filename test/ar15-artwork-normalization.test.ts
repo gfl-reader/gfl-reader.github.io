@@ -93,7 +93,7 @@ test('AR15_T keeps native prefab metadata but applies the artwork correction', (
   assert.ok(Math.abs(effectivePortraitScale(T_VARIANT.src, 0.9) - 1.601376770908) < 1e-9);
 });
 
-test('artwork normalization leaves other AR-15 variants and characters native', () => {
+test('artwork normalization leaves unnormalized AR-15 variants and characters native', () => {
   const nativeOnly: Array<[string, number]> = [
     ['/images/ar15/pic_AR15_1.png', 1.5],
     ['/images/ar15/pic_AR15_D.png', 1.5],
@@ -101,13 +101,9 @@ test('artwork normalization leaves other AR-15 variants and characters native', 
     ['/images/ar15/AR15(7).png', 1.5],
     ['/images/ar15/pic_AR15_4508.png', 2],
     ['/images/m4a1/pic_M4A1.png', 1.4],
-    ['/images/m4a1/M4A1_T.png', 1.4],
-    ['/images/m4a1/M4A1_SAD.png', 1.4],
+    ['/images/m4a1/pic_M4A1_D.png', 1.4],
     ['/images/m16/pic_M16A1.png', 1.25],
-    ['/images/m16/M16A1_T.png', 1.25],
     ['/images/sopii/pic_M4 SOPMOD II.png', 1.35],
-    ['/images/sopii/SOPII_T.png', 1.35],
-    ['/images/sopii/SOPII_SAD.png', 1.35],
   ];
   nativeOnly.forEach(([src, expected]) => {
     const prefab = resolvePortraitPrefab(src, -1);

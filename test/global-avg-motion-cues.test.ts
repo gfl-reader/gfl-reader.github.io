@@ -210,22 +210,22 @@ describe('global native mask cue inventory', () => {
       黑屏1: 10382, 黑屏2: 7688, 黑点1: 2983, 黑点2: 2478,
     });
     expect(GLOBAL_AVG_MASK_COUNTS.mappedNativeEffects).toEqual({
-      黑屏1: 10217, 黑屏2: 7563, 黑点1: 2950, 黑点2: 2453,
+      黑屏1: 10222, 黑屏2: 7568, 黑点1: 2952, 黑点2: 2454,
     });
     expect(GLOBAL_AVG_MASK_COUNTS.mappedStories).toEqual({
       // Mirror Stage's Chaos' Abyss III epilogue and Dual Randomness's Bridge
       // of Eternity epilogue moved to their own post-credits scripts.
-      黑屏1: 2953, 黑屏2: 1994, 黑点1: 1234, 黑点2: 1022,
+      黑屏1: 2954, 黑屏2: 1995, 黑点1: 1234, 黑点2: 1023,
     });
     expect(GLOBAL_AVG_MASK_COUNTS.noEnMirrorOccurrences).toEqual({
-      黑屏1: 143, 黑屏2: 107, 黑点1: 33, 黑点2: 24,
+      黑屏1: 138, 黑屏2: 102, 黑点1: 31, 黑点2: 23,
     });
     expect(GLOBAL_AVG_MASK_COUNTS.duplicateSameTagOpeningsOnOneRawLine).toEqual({
       黑屏1: 21, 黑屏2: 18, 黑点1: 0, 黑点2: 1,
     });
-    expect(GLOBAL_AVG_MASK_COUNTS.totalMappedEffects).toBe(23183);
-    expect(GLOBAL_AVG_MASK_COUNTS.totalMappedStories).toBe(2998);
-    expect(GLOBAL_AVG_MASK_CUES).toHaveLength(23183);
+    expect(GLOBAL_AVG_MASK_COUNTS.totalMappedEffects).toBe(23196);
+    expect(GLOBAL_AVG_MASK_COUNTS.totalMappedStories).toBe(2999);
+    expect(GLOBAL_AVG_MASK_CUES).toHaveLength(23196);
     expect(Object.keys(GLOBAL_AVG_CUES_BY_STORY).length).toBeGreaterThan(2992);
   });
 
@@ -392,7 +392,7 @@ describe('global AVG cue lookup and reader injection format', () => {
 
   it('queues BlackMask1 at box disappearance with the native 1.0s finish gate', () => {
     const blackMask1 = GLOBAL_AVG_MASK_CUES.filter((cue) => cue.clip === 'BlackMask1');
-    expect(blackMask1.length).toBe(10217);
+    expect(blackMask1.length).toBe(10222);
     expect(getGlobalAvgCuesAtLine('-24-1-1.txt', 6).find((cue) => cue.clip === 'BlackMask1')?.phase)
       .toBe('dialogueBoxDisappear');
     expect(GLOBAL_AVG_MASK_CUES.filter((cue) => cue.clip === 'BlackMask1' && cue.delay > 0))
@@ -434,7 +434,7 @@ describe('global AVG cue lookup and reader injection format', () => {
     expect(teller).toContain('if (!specialized\n    && (pendingBoxGoneClips.length > 0 || pendingBoxGoneVisuals.length > 0)) {');
     // Staging-only blank paragraphs (no visible dialogue turn) fire their
     // box-gone effects immediately instead of carrying them into a later line.
-    expect(teller).toContain('else if (pendingBoxGoneClips.length > 0 || pendingBoxGoneVisuals.length > 0) {');
+    expect(teller).toContain('else if ((pendingBoxGoneClips.length > 0 || pendingBoxGoneVisuals.length > 0)\n      && currentLineEndsBoxGoneNode) {');
     const apply = teller.slice(teller.indexOf('function applyAvgAnimTag'), teller.indexOf('function flushBoxGoneClips'));
     expect(apply).toContain('flushBoxGoneClips();');
     expect(apply).not.toContain('pendingBoxGoneClips = [];');

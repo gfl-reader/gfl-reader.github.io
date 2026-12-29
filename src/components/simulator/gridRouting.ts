@@ -161,8 +161,41 @@ function exitCurves(source: GridNode, end: Point, assignedExitY?: number): Cubic
   const inside = yAtRight >= source.y + 0.25
     && yAtRight <= source.y + source.height - 0.25;
   // A standard symmetric S-curve is already the cleanest branch start when
-  // it leaves the box through the right border. Only steep bends that would
-  // spill past the top/bottom border need the corner-guided continuation.
+  // it leaves the box through the right border. Fan-out branches still have
+  // to honour their assigned border exit, though: a legacy curve that ignores
+  // it can collide with a sibling's exit and push that sibling onto a detour
+  // through the neighbour's row. Solve one horizontal-tangent cubic through
+  // the assigned exit instead; only tolerate a legacy curve already at it.
+  if (inside && assignedExitY !== undefined
+    && Math.abs(yAtRight - assignedExitY) > 1.5) {
+    let low = 0;
+    let high = 1;
+    for (let step = 0; step < 44; step += 1) {
+      const probe = (low + high) / 2;
+      const inverse = 1 - probe;
+      const y = start.y * (inverse ** 3 + 3 * inverse ** 2 * probe)
+        + end.y * (3 * inverse * probe ** 2 + probe ** 3);
+      if ((end.y > start.y && y < assignedExitY)
+        || (end.y < start.y && y > assignedExitY)) {
+        low = probe;
+      } else {
+        high = probe;
+      }
+    }
+    const t = (low + high) / 2;
+    const inverse = 1 - t;
+    const controlX = (
+      right - start.x * inverse ** 3 - end.x * t ** 3
+    ) / (3 * t * inverse);
+    if (controlX > start.x && controlX < end.x) {
+      return [{
+        p0: startPoint,
+        p1: { x: controlX, y: start.y },
+        p2: { x: controlX, y: end.y },
+        p3: end,
+      }];
+    }
+  }
   if (inside || end.x <= right + 0.01) {
     return [legacy];
   }

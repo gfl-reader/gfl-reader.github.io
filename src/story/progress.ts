@@ -3,6 +3,10 @@ import { reactive, ref } from 'vue';
 import type { SelectLine } from '@brocatel/mdc';
 
 import { storage } from '../db/storage';
+import { chapters as chapterPresets } from './chapterData';
+import type { BackgroundRectState } from './backgroundMoves';
+import type { NativeInputBoxCue } from './nativeInputBox';
+import type { NativeShootPanelCue } from './shootPanel';
 
 export type StoryStatus = 'reading' | 'read';
 
@@ -21,6 +25,15 @@ export interface SavedBgm {
   paused: boolean;
 }
 
+/** A non-BGM sound effect still playing at the saved turn. */
+export interface SavedAudioEffect {
+  src: string;
+  time: number;
+  loop?: boolean;
+  /** Cut-in/video AudioTrigger SFX that belong to the Video volume bus. */
+  videoBus?: boolean;
+}
+
 /**
  * Everything the viewer needs to redraw the current line without replaying the
  * story. Saved together with the interpreter state.
@@ -37,6 +50,25 @@ export interface StorySnapshot {
   options: SelectLine['select'];
   ended: boolean;
   bgm?: SavedBgm;
+  /** Non-BGM SE voices (including looping ambience) active at save time. */
+  effects?: SavedAudioEffect[];
+  /** Active CG effect layers that outlive the line that started them. */
+  cgSpark?: boolean;
+  cgSparkDelay?: number;
+  cgScratch?: boolean;
+  cgFrame?: boolean;
+  cgPan?: boolean;
+  hitSeaCat?: boolean;
+  /** Active native/procedural common-effect particle codes. */
+  commonFx?: string[];
+  /** Native bg_move RectTransform state (persistent zoom/pan). */
+  backgroundRect?: BackgroundRectState;
+  /** Presentation state that belongs to the current displayed turn. */
+  narratorMode?: boolean;
+  hideDialogue?: boolean;
+  dialogueTip?: string;
+  nativeInputBox?: NativeInputBoxCue | null;
+  nativeShootPanel?: NativeShootPanelCue | null;
 }
 
 export interface SavedHistoryLine {
@@ -181,6 +213,62 @@ function cloneRecord(record: StoryProgress | undefined): StoryProgress | undefin
   };
 }
 
+const COLLECTION_PROGRESS_TYPES = [
+  'anniversary', 'anniversary3', 'anniversary4', 'anniversary5', 'help',
+] as const;
+
+function recordHasReadingEvidence(record: StoryProgress): boolean {
+  return record.snapshot !== undefined
+    || record.save !== undefined
+    || (record.history?.length ?? 0) > 0
+    || record.checkpoint !== undefined;
+}
+
+/**
+ * Older builds treated anniversary/letters stories as one chronological
+ * cursor and pre-marked every earlier story read in one timestamp batch.
+ * Those synthetic plain records have no saved snapshot/history. Remove them
+ * so collection tabs count only the individual stories actually read.
+ */
+export function repairLegacyCollectionProgress(
+  stories: Record<string, StoryProgress>,
+): boolean {
+  let changed = false;
+  COLLECTION_PROGRESS_TYPES.forEach((type) => {
+    (chapterPresets[type] ?? []).forEach((chapter) => {
+      const orderedKeys = chapter.stories.flatMap((story) => (
+        story.files.map((file) => (typeof file === 'string' ? file : file[0]))
+      ));
+      const leadingRead: string[] = [];
+      for (let index = 0; index < orderedKeys.length; index += 1) {
+        const key = orderedKeys[index];
+        if (stories[key]?.status !== 'read') {
+          break;
+        }
+        leadingRead.push(key);
+      }
+      if (leadingRead.length < 2) {
+        return;
+      }
+      const plain = leadingRead.filter((key) => !recordHasReadingEvidence(stories[key]));
+      if (plain.length < 2) {
+        return;
+      }
+      const timestamps = plain.map((key) => stories[key]?.updatedAt ?? 0);
+      if (Math.max(...timestamps) - Math.min(...timestamps) > 2000) {
+        return;
+      }
+      plain.forEach((key) => {
+        // Legacy repair mutates the caller-owned progress record map in place.
+        // eslint-disable-next-line no-param-reassign
+        delete stories[key];
+        changed = true;
+      });
+    });
+  });
+  return changed;
+}
+
 /**
  * Loaded/imported progress may come from an older build that kept a saved
  * position on every visited node. Retain only the last-read node's position
@@ -269,12 +357,14 @@ export function loadProgress(): Promise<void> {
   }
   loadPromise = (async () => {
     const cached = storage.getCached<ProgressState>(STORAGE_KEY);
+    let repaired = false;
     if (cached?.version === 1) {
       const normalized = normalizeStoredProgress(cached);
       progress.stories = normalized.stories;
       progress.lastStory = normalized.lastStory;
       progress.checkpoints = normalized.checkpoints;
       progress.playedMedia = normalized.playedMedia;
+      repaired = repairLegacyCollectionProgress(progress.stories);
     }
     loaded = true;
     progressReady.value = true;
@@ -287,6 +377,10 @@ export function loadProgress(): Promise<void> {
       progress.lastStory = normalized.lastStory;
       progress.checkpoints = normalized.checkpoints;
       progress.playedMedia = normalized.playedMedia;
+      repaired = repairLegacyCollectionProgress(progress.stories) || repaired;
+    }
+    if (repaired) {
+      write();
     }
   })();
   return loadPromise;
@@ -523,6 +617,7 @@ export async function importProgress(json: string): Promise<boolean> {
     progress.lastStory = normalized.lastStory;
     progress.checkpoints = normalized.checkpoints;
     progress.playedMedia = normalized.playedMedia;
+    repairLegacyCollectionProgress(progress.stories);
     revision += 1;
     write();
     return true;

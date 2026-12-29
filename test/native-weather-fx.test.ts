@@ -172,7 +172,8 @@ describe('native weather particle emitters', () => {
     const overlay = fs.readFileSync(new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url), 'utf8');
     const sim = fs.readFileSync(new URL('../src/story/nativeParticleSim.ts', import.meta.url), 'utf8');
     expect(overlay).toContain("from '../../story/nativeParticleSim'");
-    expect(overlay).toContain('rt.pools[index] = advancePool(pool, step);');
+    expect(overlay).toContain('const next = advancePool(pool, step, (particle) => {');
+    expect(overlay).toContain('rt.pools[index] = next;');
     expect(sim).toContain('function sampleRate(spec: FxParticleSpec, simAge: number, random: () => number): number {');
     expect(sim).toContain('const fraction = spec.lengthSeconds > 0 ? clamp(simAge / spec.lengthSeconds, 0, 1) : 1;');
     expect(sim).toContain('return Math.max(0, sampleUiCurve(spec.rateKeys, fraction, spec.rateMax) ?? spec.rateMax);');
@@ -228,5 +229,74 @@ describe('native weather particle emitters', () => {
     });
     expect(NATIVE_FX.Snowstorm_01.particles[0].renderMode).toBe(1);
     expect(NATIVE_FX.Snowstorm_01.particles[1].renderMode).toBe(0);
+  });
+
+  it('exports exact native NoiseModule fields for snow and every other noise-enabled emitter', () => {
+    const raw = JSON.parse(
+      fs.readFileSync(new URL('../src/data/native-common-fx-emitters.json', import.meta.url), 'utf8'),
+    );
+    const allRows = Object.values(raw.emitters).flat() as Record<string, unknown>[];
+    const noiseRows = allRows.filter((row) => row.noiseEnabled === true);
+    // All installed emitter rows with an enabled NoiseModule.
+    expect(noiseRows.length).toBe(33);
+    const snow = raw.emitters.AVG_xiaxue[0];
+    expect(snow).toMatchObject({
+      noiseEnabled: true,
+      noiseStrengthMin: -0.3,
+      noiseStrengthMax: 0.3,
+      noiseStrengthYMin: 1,
+      noiseStrengthYMax: 1,
+      noiseStrengthZMin: 1,
+      noiseStrengthZMax: 1,
+      noiseSeparateAxes: false,
+      noiseFrequency: 0.5,
+      noiseDamping: true,
+      noiseOctaves: 1,
+      noiseOctaveMultiplier: 0.5,
+      noiseOctaveScale: 2,
+      noiseQuality: 2,
+      noiseScrollSpeed: [0, 0],
+      noiseRemapEnabled: false,
+      noisePositionAmount: [1, 1],
+      noiseRotationAmount: [0, 0],
+      noiseSizeAmount: [0, 0],
+    });
+    // Consistent schema across all exported noise fields, including other
+    // weather emitters (CJ_snow) and every noise-enabled emitter.
+    noiseRows.forEach((row) => {
+      expect(typeof row.noiseStrengthMin).toBe('number');
+      expect(typeof row.noiseStrengthMax).toBe('number');
+      expect(typeof row.noiseFrequency).toBe('number');
+      expect(row.noiseRemapEnabled).toBe(false);
+      expect(row.noisePositionAmount).toEqual([1, 1]);
+      expect(row.noiseRotationAmount).toEqual([0, 0]);
+      expect(row.noiseSizeAmount).toEqual([0, 0]);
+      expect(row.noiseDamping).toBe(true);
+      expect(row.noiseOctaves).toBe(1);
+    });
+    expect(raw.emitters.CJ_snow[0]).toMatchObject({
+      noiseEnabled: true, noiseStrengthMin: -0.2, noiseStrengthMax: 0.2, noiseFrequency: 1,
+    });
+    expect(raw.emitters.CJ_fire[0]).toMatchObject({
+      noiseEnabled: true, noiseStrengthMin: -0.2, noiseStrengthMax: 0.2, noiseFrequency: 1,
+    });
+    // Runtime descriptor carries the exact exported fields without guessing.
+    expect(NATIVE_FX.AVG_xiaxue.particles[0].noise).toMatchObject({
+      enabled: true,
+      strengthMin: -0.3,
+      strengthMax: 0.3,
+      separateAxes: false,
+      frequency: 0.5,
+      damping: true,
+      octaves: 1,
+      octaveMultiplier: 0.5,
+      octaveScale: 2,
+      quality: 2,
+      remapEnabled: false,
+      scrollSpeed: [0, 0],
+      positionAmount: [1, 1],
+      rotationAmount: [0, 0],
+      sizeAmount: [0, 0],
+    });
   });
 });

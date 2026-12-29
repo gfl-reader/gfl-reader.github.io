@@ -9,8 +9,8 @@ describe('AVG FX and overlay stacking', () => {
   it('places rain/fire ambient FX between background and portraits, below dialogue and controls', () => {
     const scene = read('../src/components/viewer/StoryScene.vue');
     const common = read('../src/components/viewer/CommonEffectsLayer.vue');
-    const dirty = scene.indexOf('<cg-dirty-effect');
-    const ambient = scene.indexOf('<slot name="ambientFx"></slot>');
+    const dirty = scene.indexOf('<cg-effects-layer');
+    const ambient = scene.indexOf('<slot name="ambientFx"');
     const sprites = scene.indexOf('<transition-group name="sprite"');
     const effectUi = scene.indexOf('<slot name="effectUi"></slot>');
     const options = scene.indexOf('<div class="options"');
@@ -46,9 +46,10 @@ describe('AVG FX and overlay stacking', () => {
     expect(teller).toContain('const nativeAbovePortraitFxCodes = computed(\n  () => nativeFxCodes.value.filter(nativeFxAbovePortraits),\n);');
     expect(teller).not.toContain('NATIVE_ABOVE_PORTRAIT_CODES');
     expect(teller).toContain('const nativeBelowPortraitFxCodes = computed(() => nativeFxCodes.value.filter(');
-    expect(teller.indexOf('<template #ambientFx>')).toBeLessThan(teller.indexOf('<template #effectUi>'));
+    const ambientFxStart = teller.indexOf('<template #ambientFx="');
+    expect(ambientFxStart).toBeLessThan(teller.indexOf('<template #effectUi>'));
     expect(teller.indexOf('<template #effectUi>')).toBeLessThan(teller.indexOf('<template #overlay>'));
-    expect(teller.slice(teller.indexOf('<template #ambientFx>'), teller.indexOf('<template #effectUi>'))).toContain('z-layer="belowPortraits"');
+    expect(teller.slice(ambientFxStart, teller.indexOf('<template #effectUi>'))).toContain('z-layer="belowPortraits"');
     expect(teller.slice(teller.indexOf('<template #effectUi>'), teller.indexOf('<template #overlay>'))).toContain('z-layer="abovePortraits"');
     expect(native).toContain("zLayer?: 'belowPortraits' | 'abovePortraits';");
     expect(native).toContain("'native-fx-above': zLayer === 'abovePortraits'");
@@ -84,13 +85,13 @@ describe('AVG FX and overlay stacking', () => {
   });
 
   it('puts the CG frame matte above portraits and UI cut-ins but below dialogue', () => {
-    const dirty = read('../src/components/viewer/CgDirtyEffect.vue');
+    const dirty = read('../src/components/viewer/CgEffectsLayer.vue');
     const template = dirty.slice(dirty.indexOf('<template>'), dirty.indexOf('<style scoped>'));
     const frame = template.indexOf('ref="frameCanvas"');
     const backgroundRootEnd = template.indexOf('</div>', template.indexOf('ref="scratchCanvas"'));
     expect(frame).toBeGreaterThan(backgroundRootEnd);
-    expect(template).toContain('class="cg-dirty-effect__frame"');
-    const frameCss = dirty.slice(dirty.indexOf('.cg-dirty-effect__frame {'));
+    expect(template).toContain('class="cg-effects-layer__frame"');
+    const frameCss = dirty.slice(dirty.indexOf('.cg-effects-layer__frame {'));
     expect(frameCss).toContain('z-index: 3;');
     const native = read('../src/components/viewer/NativeCommonFxOverlay.vue');
     expect(native).toContain('.native-fx-canvas.native-fx-above {\n  z-index: 2;');

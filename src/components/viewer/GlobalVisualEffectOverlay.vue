@@ -19,6 +19,9 @@ import {
 } from 'vue';
 
 import {
+  AVG_FLASH_FRAME_RATE,
+  flashBackgroundSwapSchedule,
+  flashPortraitSwapSchedule,
   sampleVisualOpacity,
   visualCommandFinished,
   visualCommandWallMs,
@@ -51,10 +54,18 @@ const props = withDefaults(defineProps<{
   effectControls: undefined,
 });
 
+const emit = defineEmits<{
+  'background-swap': [path: string];
+  'portrait-swap': [tokens: readonly string[]];
+}>();
 const opacity = ref(0);
 const visible = ref(false);
+/** WhiteMask1 finished opaque; keep the white backdrop behind dialogue/portraits. */
+const settled = ref(false);
 let frame = 0;
 let startedAt = 0;
+let emittedSwaps = 0;
+let emittedPortraitSwaps = 0;
 
 function cancelFrame(): void {
   if (frame) {
@@ -67,7 +78,32 @@ function clearVisual(): void {
   cancelFrame();
   opacity.value = 0;
   visible.value = false;
+  settled.value = false;
   startedAt = 0;
+  emittedSwaps = 0;
+  emittedPortraitSwaps = 0;
+}
+
+/** Native Flash swaps <Pic> portrait casts right after each white flash. */
+function emitFlashPortraitSwaps(command: VisualEffectCommand, elapsed: number): void {
+  const schedule = flashPortraitSwapSchedule(command);
+  const nativeFrame = elapsed * AVG_FLASH_FRAME_RATE;
+  while (emittedPortraitSwaps < schedule.length) {
+    if (nativeFrame + 1e-6 < schedule[emittedPortraitSwaps].frame) break;
+    emit('portrait-swap', schedule[emittedPortraitSwaps].tokens);
+    emittedPortraitSwaps += 1;
+  }
+}
+
+/** Native Flash swaps <CG> backgrounds after each cycle's transparent gap. */
+function emitFlashBackgroundSwaps(command: VisualEffectCommand, elapsed: number): void {
+  const schedule = flashBackgroundSwapSchedule(command);
+  const nativeFrame = elapsed * AVG_FLASH_FRAME_RATE;
+  while (emittedSwaps < schedule.length) {
+    if (nativeFrame + 1e-6 < schedule[emittedSwaps].frame) break;
+    emit('background-swap', schedule[emittedSwaps].path);
+    emittedSwaps += 1;
+  }
 }
 
 const background = computed(() => ({ opacity: opacity.value }));
@@ -118,6 +154,8 @@ function step(now: number): void {
     return;
   }
   const elapsed = ((now - startedAt) / 1000) * scale;
+  emitFlashPortraitSwaps(command, elapsed);
+  emitFlashBackgroundSwaps(command, elapsed);
   opacity.value = sampleVisualOpacity(command, elapsed);
   if (opacity.value > 0) {
     visible.value = true;
@@ -125,6 +163,10 @@ function step(now: number): void {
   if (visualCommandFinished(command, elapsed)) {
     frame = 0;
     startedAt = 0;
+    if (command.kind === 'white-in' && opacity.value > 0) {
+      // WhiteMask1 ends fully opaque; lower the settled cover behind the UI.
+      settled.value = true;
+    }
     if (opacity.value <= 0) {
       visible.value = false;
     }
@@ -136,6 +178,9 @@ function step(now: number): void {
 function playCommand(command: VisualEffectCommand | null | undefined): void {
   cancelFrame();
   startedAt = 0;
+  emittedSwaps = 0;
+  emittedPortraitSwaps = 0;
+  settled.value = false;
   if (!command) {
     clearVisual();
     return;
@@ -212,6 +257,7 @@ onBeforeUnmount(cancelFrame);
   <div
     v-show="visible && opacity > 0"
     class="global-visual-fx"
+    :class="{ settled }"
     aria-hidden="true"
     :style="background"
   ></div>
@@ -226,5 +272,11 @@ onBeforeUnmount(cancelFrame);
   background: #fff;
   pointer-events: none;
   will-change: opacity;
+}
+/* A finished WhiteMask1 cover stays over the background but behind the
+ * dialogue/portraits so scripted [blank] lines between a white-in/out pair
+ * remain readable instead of trapping the stage under a full cover. */
+.global-visual-fx.settled {
+  z-index: 1;
 }
 </style>

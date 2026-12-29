@@ -37,12 +37,14 @@ export interface HomeSkinCard {
   chapter: string;
   title: string;
   url: string;
+  cover?: string;
 }
 
 interface SkinsData {
   chapter: string;
   title: string;
   url: string;
+  cover?: string;
 }
 
 /** One card per skin story, in the same order as the home Skins tab. */

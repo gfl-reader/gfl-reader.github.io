@@ -67,18 +67,18 @@ describe('native <CGDelay> inventory and mapping', () => {
       rawStories: 308,
       rawOpenings: 2938,
       nativeAppliedOccurrences: 2935,
-      mappedOccurrences: 2915,
-      unmappedOccurrences: 20,
+      mappedOccurrences: 2917,
+      unmappedOccurrences: 18,
       ignoredMalformed: 2,
       ignoredOutsideEffect: 1,
       ignoredInvalid: 0,
-      mappedStories: 291,
-      unmappedStories: 18,
+      mappedStories: 293,
+      unmappedStories: 16,
       multiOccurrenceRawLines: 4,
-      directiveTargets: 2911,
+      directiveTargets: 2913,
     });
-    expect(CG_DELAY_CUES).toHaveLength(2915);
-    expect(Object.keys(CG_DELAY_CUES_BY_STORY)).toHaveLength(291);
+    expect(CG_DELAY_CUES).toHaveLength(2917);
+    expect(Object.keys(CG_DELAY_CUES_BY_STORY)).toHaveLength(293);
     expect(CG_DELAY_IGNORED.map((item) => [item.story, item.rawLine, item.count])).toEqual([
       ['-70-a-2.txt', 100, 1],
       ['-74-a-24.txt', 14, 1],
@@ -91,10 +91,15 @@ describe('native <CGDelay> inventory and mapping', () => {
     ]);
     [
       '-24-12-2.txt', '-24-15-2.txt', '-24-4-2first.txt', '-57-ext-7-81.txt',
-      '-58-bmp-guide.txt', '-75-ext-01.txt', '-76-ext-01.txt', '-79-1-0.txt',
+      '-58-bmp-guide.txt', '-75-ext-01.txt', '-76-ext-01.txt',
     ].forEach((story) => {
       expect(getCgDelayCues(`public/stories/${story}`), story).toEqual([]);
     });
+    expect(storyCue('-79-1-0.txt', 1)).toEqual([
+      expect.objectContaining({
+        firstCompiledLine: 6, line: 8, delaySeconds: 15, occurrence: 1, gateSeconds: 30,
+      }),
+    ]);
     // -78-1-0 was missing from the older mapping artifacts but is mirrored and mapped here.
     expect(storyCue('-78-1-0.txt', 1)).toEqual([
       expect.objectContaining({
@@ -124,23 +129,23 @@ describe('native <CGDelay> inventory and mapping', () => {
       mappingMethods: Record<string, number>;
     };
     expect(file.schemaVersion).toBe(1);
-    expect(file.paramForms).toEqual({ 'numeric->delay': 2935 });
+    expect(file.paramForms).toEqual({ 'numeric->delay': 2937 });
     expect(file.valueDistribution).toMatchObject({
       0.05: 2,
       0.1: 63,
       0.2: 252,
       0.3: 149,
       0.4: 81,
-      0.5: 1706,
+      0.5: 1707,
       0.7: 335,
       1: 145,
       1.5: 18,
-      15: 15,
+      15: 16,
     });
     const distributionTotal = Object.values(file.valueDistribution).reduce((a, b) => a + b, 0);
-    expect(distributionTotal).toBe(2935);
+    expect(distributionTotal).toBe(2937);
     expect(file.mappingMethods).toEqual({
-      'transpiler-exact': 1079,
+      'transpiler-exact': 1081,
       'transpiler-block-structure': 1743,
       'repaired-en-raw-exact': 30,
       'semantic-line-alignment': 63,
@@ -412,8 +417,13 @@ describe('StoryTeller native CGDelay runtime wiring', () => {
     expect(nextLineSource).toMatch(
       /lineCgDelayGateMs = Math\.max\(\s*lineCgDelayGateMs,\s*cgDelayGateMsFromDirective\(cgDelayTag\),\s*\);/,
     );
+    // Native fade suppression must be applied before the line-start reveal
+    // gate so transition-content-pending/native-mask-transition cover the wait.
     expect(nextLineSource).toMatch(
-      /currentCgDelayGateMs = lineCgDelayGateMs;\s*suppressCompiledClassFade\.value = nextCompiledFadeSuppression\([\s\S]*?\);\s*navigationPending\.value = false;[\s\S]*?updateLine\(line\.text, tags\);/,
+      /suppressCompiledClassFade\.value = nextCompiledFadeSuppression\([\s\S]*?\);\s*if \(pendingFxDisplayGateMs > 0\) \{/,
+    );
+    expect(nextLineSource).toMatch(
+      /currentCgDelayGateMs = lineCgDelayGateMs;\s*shootPanelExiting\.value = false;\s*navigationPending\.value = false;[\s\S]*?updateLine\(line\.text, tags\);/,
     );
     // A raw node's last compiled chunk can be staging-only; await it in-loop.
     expect(nextLineSource).toMatch(

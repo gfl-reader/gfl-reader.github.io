@@ -4,13 +4,17 @@ import {
 } from 'vue';
 
 import {
-  clampOldEd, evaluateOldEdNode, getNativeOldEd,
-  oldEdLyricTimelineTime, poincareLyricRevealOpacity,
+  NATIVE_OLD_ED, clampOldEd, evaluateOldEdNode, getNativeOldEd,
+  oldEdLyricNodeTimelineTime, oldEdSongEndTimelineSeconds, poincareLyricRevealOpacity,
+  poincareLyricOpacity, poincareLyricsBranchActive,
   isOldEdLyricNode, isOldEdLyricsBranch, oldEdCssBox, oldEdLineHeightPx,
   oldEdTextAlignment, sampleOldEdHermite, sampleOldEdLinear,
   type NativeOldEdId, type OldEdNode, type OldEdNodeFrame,
 } from '../../story/nativeOldEd';
 import { SLOW_SHOCK_CREDITS } from '../../story/slowShockCredits';
+import { settings } from '../../story/settings';
+import { samplePoincareLogoFrame, type PoincareLogoLayerFrame } from '../../story/poincareLogoAnimation';
+import CgEffectsLayer from './CgEffectsLayer.vue';
 import NativeOldEdNode from './NativeOldEdNode.vue';
 
 const props = defineProps<{
@@ -19,6 +23,8 @@ const props = defineProps<{
   songStartedAt: number | null;
   /** Present for the blocking Credits2 presentation; omitted for early floating lyrics. */
   creditsStartedAt?: number | null;
+  /** performance.now() timestamp when a non-looping ED song ends naturally. */
+  songEndsAt?: number | null;
 }>();
 
 // eslint-disable-next-line no-spaced-func
@@ -32,6 +38,8 @@ const isFull = computed(() => typeof props.creditsStartedAt === 'number');
 const rootEl = ref<HTMLElement | null>(null);
 const nowMs = ref(typeof performance === 'undefined' ? 0 : performance.now());
 const stageScale = ref(1);
+const stageOffsetX = ref(0);
+const stageOffsetY = ref(0);
 let rafHandle: number | undefined;
 let resizeObserver: ResizeObserver | undefined;
 let completeSent = false;
@@ -56,32 +64,104 @@ const songTime = computed(() => {
   if (typeof props.songStartedAt !== 'number') return -1;
   return (nowMs.value - props.songStartedAt) / 1000;
 });
-const lyricTime = computed(() => {
-  const sourceTime = typeof props.songStartedAt === 'number' ? songTime.value : creditsTime.value;
-  return oldEdLyricTimelineTime(props.endingId, sourceTime);
-});
+const lyricSourceTime = computed(() => (
+  typeof props.songStartedAt === 'number' ? songTime.value : creditsTime.value
+));
+function lyricTimeForNode(node: OldEdNode): number {
+  return oldEdLyricNodeTimelineTime(props.endingId, node.path, lyricSourceTime.value);
+}
 /**
- * PoincarÃ© keeps its lyric schedule running on the actual song clock from 6s
+ * Native prefab Timeline clock: logo, opening credits, portraits, closing
+ * cards and the Many thanks card all run from the Credits2 cue, never from the
+ * earlier song start. Only lyric graphics are timed on the audible song clock.
+ */
+const timelineTime = computed(() => creditsTime.value);
+const lyricsNode = ending.nodes.find((node) => node.path === 'Lyrics');
+const lyricsBranchStartSeconds = typeof lyricsNode?.act?.[0]?.[0] === 'number'
+  ? lyricsNode.act[0][0]
+  : null;
+/**
+ * Poincare keeps its lyric schedule running on the actual song clock from 6s
  * elapsed, but the blocking prefab does not fade those lyrics onto screen
  * until its opening voice cast and ED credit cards are gone plus the native
- * spacing between them. The early floating layer has no opening ED cards and
- * is not gated; its lyrics simply follow the same tracked song clock.
+ * spacing between them. Other endings with an opening credits sequence (Fixed
+ * Point starts its Lyrics branch at 43.8s) likewise reveal lyrics only after
+ * those credits have finished; the early floating layer stays ungated.
  */
-const lyricRevealOpacity = computed(() => (
-  props.endingId === '2021summer' && isFull.value
-    ? poincareLyricRevealOpacity(creditsTime.value)
-    : 1
+const lyricRevealOpacity = computed(() => {
+  if (!isFull.value) return 1;
+  if (props.endingId === '2021summer') {
+    return poincareLyricRevealOpacity(creditsTime.value);
+  }
+  if (!(lyricsBranchStartSeconds !== null && lyricsBranchStartSeconds > 0)) return 1;
+  if (creditsTime.value <= lyricsBranchStartSeconds) return 0;
+  return clampOldEd((creditsTime.value - lyricsBranchStartSeconds) / 0.5);
+});
+
+const closingNode = ending.nodes.find((node) => node.path === 'ThankAgain');
+const closingStartSeconds = typeof closingNode?.act?.[0]?.[0] === 'number'
+  ? closingNode.act[0][0]
+  : null;
+/** Credits-timeline coordinate of the natural song end (non-looping only). */
+const songEndTimelineSeconds = computed(() => {
+  if (typeof props.songEndsAt !== 'number'
+    || typeof props.creditsStartedAt !== 'number'
+    || typeof props.songStartedAt !== 'number') {
+    return null;
+  }
+  return oldEdSongEndTimelineSeconds(props.creditsStartedAt, props.songEndsAt);
+});
+/** Hold the closing card until the non-looping song ends (or the normal end). */
+const effectiveEndSeconds = computed(() => Math.max(
+  ending.native.visibleEndSeconds,
+  songEndTimelineSeconds.value ?? Number.NEGATIVE_INFINITY,
 ));
+const closingOverride = computed(() => {
+  const base = NATIVE_OLD_ED.closingAnimator;
+  if (closingStartSeconds === null) return base;
+  return {
+    ...base,
+    cardSeconds: Math.max(
+      base.cardSeconds ?? (ending.native.visibleEndSeconds - closingStartSeconds),
+      effectiveEndSeconds.value - closingStartSeconds,
+    ),
+  };
+});
+
+const THANKS_LYRIC_FADE_SECONDS = 0.5;
+const thanksNode = ending.nodes.find((node) => node.path === 'Thanks' || node.name === 'Thanks');
+const thanksActStartSeconds = typeof thanksNode?.act?.[0]?.[0] === 'number'
+  ? thanksNode.act[0][0]
+  : null;
+/** Fade full-stage lyric content out over 0.5s ending at the Thanks act start. */
+const thanksLyricFadeOpacity = computed(() => {
+  if (!isFull.value || thanksActStartSeconds === null) return 1;
+  return clampOldEd((thanksActStartSeconds - timelineTime.value) / THANKS_LYRIC_FADE_SECONDS);
+});
 
 const frames = computed<Record<string, OldEdNodeFrame>>(() => {
   const result: Record<string, OldEdNodeFrame> = {};
   if (!isFull.value) return result;
   ending.nodes.forEach((node) => {
     const isLyrics = isOldEdLyricsBranch(node);
-    const t = isLyrics ? lyricTime.value : creditsTime.value;
-    const frame = evaluateOldEdNode(node, t);
+    const t = isLyrics ? lyricTimeForNode(node) : timelineTime.value;
+    const frame = evaluateOldEdNode(node, t, closingOverride.value);
+    if (node.path === 'ThankAgain' && closingStartSeconds !== null) {
+      frame.ownActive = timelineTime.value >= closingStartSeconds
+        && timelineTime.value < effectiveEndSeconds.value;
+    }
+    if (isLyrics && props.endingId === '2021summer') {
+      if (node.path === 'Lyrics') {
+        frame.ownActive = poincareLyricsBranchActive(lyricSourceTime.value);
+      } else if (node.path.startsWith('Lyrics/')) {
+        frame.color[3] = poincareLyricOpacity(node, lyricSourceTime.value);
+      }
+    }
     if (isLyrics && lyricRevealOpacity.value < 1) {
       frame.color[3] *= lyricRevealOpacity.value;
+    }
+    if (isLyrics && thanksLyricFadeOpacity.value < 1) {
+      frame.color[3] *= thanksLyricFadeOpacity.value;
     }
     result[node.id] = frame;
   });
@@ -90,10 +170,17 @@ const frames = computed<Record<string, OldEdNodeFrame>>(() => {
 
 const floatingLyrics = computed(() => {
   if (isFull.value || typeof props.songStartedAt !== 'number') return [];
+  // Fixed Point's lyrics belong only to its Credits2 presentation and are
+  // revealed after the opening credits sequence; do not float them over the
+  // preceding ending prose before the credits roll opens.
+  if (props.endingId === '2022winter') return [];
   const items: Array<{ key: string; text: string; style: Record<string, string> }> = [];
   ending.nodes.forEach((node) => {
     if (!isOldEdLyricNode(node) || !node.text) return;
-    const frame = evaluateOldEdNode(node, lyricTime.value);
+    const frame = evaluateOldEdNode(node, lyricTimeForNode(node));
+    if (props.endingId === '2021summer') {
+      frame.color[3] = poincareLyricOpacity(node, lyricSourceTime.value);
+    }
     if (frame.color[3] <= 0.0001) return;
     const box = oldEdCssBox(node, frame, 2048, 1152);
     const align = oldEdTextAlignment(node.text.alignment);
@@ -129,18 +216,61 @@ const stageStyle = computed(() => ({
   transform: `translate(-50%, -50%) scale(${stageScale.value})`,
 }));
 
+/**
+ * Poincaré's opening Logo is the native 3D mesh composition recreated as
+ * full-alpha layers (poincare-logo-ring.png, poincare-logo-brush.png,
+ * poincare-logo-title-poincare.png, poincare-logo-title-recurrence.png) and
+ * animated with the installed huodong_cl_dh Animator clip (0.483333-3.5s
+ * activation, 2.25s clip then held final pose).
+ */
+const poincareLogoFrame = computed(() => (
+  props.endingId === '2021summer' && isFull.value
+    ? samplePoincareLogoFrame(creditsTime.value)
+    : null
+));
+function poincareLayerStyle(layer: PoincareLogoLayerFrame): Record<string, string> {
+  return {
+    left: `${layer.left}px`,
+    top: `${layer.top}px`,
+    width: `${layer.width}px`,
+    height: `${layer.height}px`,
+    opacity: `${layer.opacity}`,
+    transform: layer.transform,
+    ...(layer.transformOrigin ? { transformOrigin: layer.transformOrigin } : {}),
+  };
+}
+const poincareLogoLayers = computed(() => {
+  const frame = poincareLogoFrame.value;
+  if (!frame) return null;
+  return {
+    ring: { src: frame.ring.src, style: poincareLayerStyle(frame.ring) },
+    brush: { src: frame.brush.src, style: poincareLayerStyle(frame.brush) },
+    titlePoincare: {
+      src: frame.titlePoincare.src,
+      style: poincareLayerStyle(frame.titlePoincare),
+    },
+    titleRecurrence: {
+      src: frame.titleRecurrence.src,
+      style: poincareLayerStyle(frame.titleRecurrence),
+    },
+  };
+});
+
 function measureStage() {
   const el = rootEl.value;
   if (!el) return;
-  const { width, height } = el.getBoundingClientRect();
+  const width = el.clientWidth;
+  const height = el.clientHeight;
   if (width > 0 && height > 0) {
     stageScale.value = Math.min(width / 2048, height / 1152);
+    stageOffsetX.value = (width - 2048 * stageScale.value) / 2;
+    stageOffsetY.value = (height - 1152 * stageScale.value) / 2;
   }
 }
 
 function tick(now: number) {
   nowMs.value = now;
-  if (isFull.value && !completeSent && creditsTime.value >= ending.native.visibleEndSeconds) {
+  if (isFull.value && !completeSent && timelineTime.value >= effectiveEndSeconds.value) {
     completeSent = true;
     emit('complete');
   }
@@ -149,7 +279,7 @@ function tick(now: number) {
 
 // ---------- Shared native Produce Animator template (Sunborn / Mica Team) ----------
 const TPL = SLOW_SHOCK_CREDITS.intro;
-const produceTime = computed(() => creditsTime.value);
+const produceTime = computed(() => timelineTime.value);
 const produceLocal = computed(() => produceTime.value - ending.produce.start);
 const produceVisible = computed(() => isFull.value
   && produceTime.value >= ending.produce.start
@@ -282,7 +412,23 @@ onUnmounted(() => {
       <native-old-ed-node v-for="node in rootNodes" :key="node.id"
         :node="node" :children-map="childrenMap" :frames="frames"
         :parent-width="2048" :parent-height="1152"
-        :origin-x="0" :origin-y="0" :timeline-time="creditsTime" />
+        :origin-x="0" :origin-y="0" :timeline-time="creditsTime"
+        :render-scale="stageScale"
+        :stage-offset-x="stageOffsetX" :stage-offset-y="stageOffsetY" />
+      <div v-if="poincareLogoLayers" class="old-ed-poincare-logo" aria-hidden="true">
+        <img class="old-ed-poincare-layer" data-poincare-layer="ring"
+          :src="poincareLogoLayers.ring.src" :style="poincareLogoLayers.ring.style"
+          alt="" draggable="false" />
+        <img class="old-ed-poincare-layer" data-poincare-layer="brush"
+          :src="poincareLogoLayers.brush.src" :style="poincareLogoLayers.brush.style"
+          alt="" draggable="false" />
+        <img class="old-ed-poincare-layer" data-poincare-layer="title-poincare"
+          :src="poincareLogoLayers.titlePoincare.src"
+          :style="poincareLogoLayers.titlePoincare.style" alt="" draggable="false" />
+        <img class="old-ed-poincare-layer" data-poincare-layer="title-recurrence"
+          :src="poincareLogoLayers.titleRecurrence.src"
+          :style="poincareLogoLayers.titleRecurrence.style" alt="" draggable="false" />
+      </div>
       <div v-if="produceVisible" class="old-ed-produce" :style="{ opacity: `${produceAlpha}` }">
         <div class="old-ed-sunborn">
           <img v-for="item in sunbornRender" :key="item.key" :src="item.src" :alt="item.name"
@@ -297,6 +443,12 @@ onUnmounted(() => {
             :style="micaNameRender.style" draggable="false" />
         </div>
       </div>
+    </div>
+    <!-- Fixed Point's native ending <火花> Spark embers have no stop cue and
+         keep compositing over the opaque Credits2 prefab in the installed
+         game; render them above the credits stage as well. -->
+    <div v-if="endingId === '2022winter'" class="old-ed-sparks" aria-hidden="true">
+      <cg-effects-layer :spark="true" :reduce-motion="settings.reduceMotion" />
     </div>
   </div>
   <div v-else ref="rootEl" class="old-ed-root old-ed-float" aria-hidden="true">
@@ -345,6 +497,12 @@ onUnmounted(() => {
 .old-ed-root.old-ed-float {
   z-index: 19;
 }
+.old-ed-sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
 .old-ed-stage {
   position: absolute;
   left: 50%;
@@ -365,6 +523,28 @@ onUnmounted(() => {
   width: 2048px;
   height: 1152px;
   pointer-events: none;
+}
+.old-ed-poincare-logo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2048px;
+  height: 1152px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.old-ed-poincare-layer {
+  position: absolute;
+  display: block;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+  user-select: none;
 }
 .old-ed-produce img {
   position: absolute;

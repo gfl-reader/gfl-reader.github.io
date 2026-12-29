@@ -42,6 +42,16 @@ export function sequentialCheckpointPlan(
 }
 
 /** A node is resumable while it is unfinished and carries a saved, visible cursor. */
+/** End-of-chapter popup handoff: resume only when the unread chapter is not the next chapter. */
+export function chapterPopupResumeAllowed(
+  unreadKey: string | undefined,
+  nextChapterKey: string | undefined,
+): boolean {
+  return unreadKey !== undefined
+    && nextChapterKey !== undefined
+    && unreadKey !== nextChapterKey;
+}
+
 export function isResumableReadingRecord(
   record: ReadingCursorRecord | undefined,
 ): boolean {

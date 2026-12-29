@@ -46,8 +46,14 @@ export interface ViewerSettings {
   autoDelay: number;
   /** Holding Space/Enter (or gamepad A) repeats fast reading after a short delay. */
   holdToSkim: boolean;
-  /** Master BGM/SFX volume, 0..1. */
+  /** Master BGM/SFX/Video volume, 0..1. */
   volume: number;
+  /** BGM bus volume multiplier, 0..1. */
+  bgmVolume: number;
+  /** SFX/SE bus volume multiplier, 0..1. */
+  sfxVolume: number;
+  /** Video bus volume multiplier, 0..1 (persisted legacy `pvVolume` key). */
+  pvVolume: number;
   /** Dialogue text size multiplier, percentage of the base reading size. */
   textSize: number;
   /** Dialogue speaker-tab size multiplier, percentage of the native header. */
@@ -92,6 +98,9 @@ export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   autoDelay: 0.8,
   holdToSkim: true,
   volume: 0.5,
+  bgmVolume: 1,
+  sfxVolume: 1,
+  pvVolume: 1,
   textSize: 100,
   uiSize: 100,
   lineSpacing: 1.4,
@@ -110,6 +119,25 @@ export const settings = reactive<ViewerSettings>({
   ...DEFAULT_SETTINGS,
   animationEffects: {},
 });
+
+function clampUnit(value: number): number {
+  return Math.min(1, Math.max(0, Number.isFinite(value) ? value : 0));
+}
+
+/** Effective BGM volume = master × BGM bus. */
+export function effectiveBgmVolume(source: Pick<ViewerSettings, 'volume' | 'bgmVolume'> = settings): number {
+  return clampUnit(source.volume) * clampUnit(source.bgmVolume);
+}
+
+/** Effective SFX/SE volume = master × SFX bus. */
+export function effectiveSfxVolume(source: Pick<ViewerSettings, 'volume' | 'sfxVolume'> = settings): number {
+  return clampUnit(source.volume) * clampUnit(source.sfxVolume);
+}
+
+/** Effective video volume = master × Video bus. */
+export function effectivePvVolume(source: Pick<ViewerSettings, 'volume' | 'pvVolume'> = settings): number {
+  return clampUnit(source.volume) * clampUnit(source.pvVolume);
+}
 
 let loaded = false;
 let applyingStored = false;
@@ -156,6 +184,9 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
     holdToSkim: typeof value.holdToSkim === 'boolean'
       ? value.holdToSkim : DEFAULT_SETTINGS.holdToSkim,
     volume: finiteNumber(value.volume, DEFAULT_SETTINGS.volume, 0, 1),
+    bgmVolume: finiteNumber(value.bgmVolume, DEFAULT_SETTINGS.bgmVolume, 0, 1),
+    sfxVolume: finiteNumber(value.sfxVolume, DEFAULT_SETTINGS.sfxVolume, 0, 1),
+    pvVolume: finiteNumber(value.pvVolume, DEFAULT_SETTINGS.pvVolume, 0, 1),
     textSize: finiteNumber(value.textSize, DEFAULT_SETTINGS.textSize, 60, 180),
     uiSize: finiteNumber(value.uiSize, DEFAULT_SETTINGS.uiSize, 50, 150),
     lineSpacing: finiteNumber(value.lineSpacing, DEFAULT_SETTINGS.lineSpacing, 1, 2.2),

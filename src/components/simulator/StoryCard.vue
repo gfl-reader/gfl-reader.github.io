@@ -4,7 +4,8 @@ import {
 } from 'vue';
 import {
   CheckCircleFilled, CircleOutlined, CloudDoneOutlined, CloudSyncOutlined,
-  ArrowDownwardOutlined, ErrorOutlineOutlined, MusicNoteFilled, PlayCircleFilled,
+  ArticleFilled, ArrowDownwardOutlined, ErrorOutlineOutlined, MusicNoteFilled,
+  PlayCircleFilled,
 } from '@vicons/material';
 
 import {
@@ -14,6 +15,7 @@ import {
 import { resolveMediaUrl } from '../../story/remote';
 import { resolveCoverGeometry } from '../../story/coverGeometry';
 import type { EventMediaLink } from '../../story/eventMedia';
+import type { ChapterCreditsLink } from '../../story/storyCredits';
 
 const props = defineProps<{
   kicker: string,
@@ -40,6 +42,8 @@ const props = defineProps<{
   variant?: 'main' | 'side' | 'skin' | 'branch',
   /** Embedded PV / ED nodes for this event, shown as edge buttons. */
   media?: EventMediaLink[],
+  /** In-chapter credits rolls offered after the event media buttons. */
+  credits?: ChapterCreditsLink[],
 }>();
 
 // eslint-disable-next-line no-spaced-func
@@ -48,6 +52,7 @@ const emit = defineEmits<{
   (event: 'toggle-read'): void,
   (event: 'toggle-offline'): void,
   (event: 'open-media', media: EventMediaLink): void,
+  (event: 'open-credits', key: string): void,
 }>();
 
 function mediaLabel(item: EventMediaLink): string {
@@ -262,7 +267,8 @@ const chapterBanner = computed<{
             </template>
           </h3>
           <p v-if="subtitle" class="card-meta">{{ subtitle }}</p>
-          <div v-if="media && media.length > 0" class="card-media-links">
+          <div v-if="(media && media.length > 0) || (credits && credits.length > 0)"
+            class="card-media-links">
             <button v-for="item in media" :key="item.key" type="button" class="card-media-link"
               :title="`${item.title} - open in reader`"
               :aria-label="`${item.title} - open in reader`"
@@ -272,6 +278,15 @@ const chapterBanner = computed<{
                 <music-note-filled v-else />
               </span>
               <span class="card-media-label">{{ mediaLabel(item) }}</span>
+            </button>
+            <button v-for="item in credits" :key="item.key" type="button" class="card-media-link"
+              :title="`${item.label} - open in reader`"
+              :aria-label="`${item.label} - open in reader`"
+              @click.stop="emit('open-credits', item.key)">
+              <span class="card-media-icon" aria-hidden="true">
+                <article-filled />
+              </span>
+              <span class="card-media-label">{{ item.label }}</span>
             </button>
           </div>
         </div>
@@ -372,7 +387,7 @@ const chapterBanner = computed<{
  * strength); the footer is a sibling of the cover, not a child, so it stays
  * above .card-hit and remains clickable. */
 .card-cover.night-stage {
-  background-color: #00f8;
+  background-color: #58a0ff;
   isolation: isolate;
 }
 .card-cover.night-stage .card-image {
@@ -468,6 +483,7 @@ const chapterBanner = computed<{
   flex-direction: column;
   align-items: center;
   gap: 0.25em;
+  width: 2.1em;
   padding: 0;
   border: none;
   background: none;
@@ -501,6 +517,7 @@ const chapterBanner = computed<{
   line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .card-media-link:hover .card-media-icon,
 .card-media-link:focus-visible .card-media-icon {
@@ -548,6 +565,8 @@ const chapterBanner = computed<{
   position: relative;
   z-index: 2;
   box-sizing: border-box;
+  /* Title typography scales with the card's own width at every viewport. */
+  container-type: inline-size;
   min-height: calc(118px + 3.6em);
   display: flex;
   flex-direction: column;
@@ -564,7 +583,7 @@ const chapterBanner = computed<{
   object-fit: contain;
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 4px 8px #000a);
+  filter: url(#portrait-glow-cleanup) drop-shadow(0 4px 8px #000a);
   opacity: 1;
 }
 .card-kicker {
@@ -576,16 +595,32 @@ const chapterBanner = computed<{
 }
 .card-badge {
   position: absolute;
-  top: 15px;
+  top: 13px;
   right: 10px;
   margin: 0;
-  padding: 0.1em 0.48em;
-  border: 1px solid #ff7a0daa;
+  padding: 0.3em 0.72em;
+  border: 0;
   border-radius: 0;
-  color: #ff7a0d;
-  font-size: 0.62em;
-  letter-spacing: 0.08em;
+  isolation: isolate;
+  background: #ffb066;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+  color: #0b0b0d;
+  font-family: var(--font-ui);
+  font-stretch: condensed;
+  font-size: 0.74em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  text-shadow: none;
+}
+.card-badge::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: #ff7a0d;
+  clip-path: polygon(0 0, calc(100% - 6px + 0.586px) 0,
+    100% calc(6px - 0.586px), 100% 100%, 0 100%);
 }
 .variant-side .card-kicker,
 .variant-branch .card-kicker {
@@ -608,7 +643,7 @@ const chapterBanner = computed<{
   object-fit: contain;
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 4px 10px #000a);
+  filter: url(#portrait-glow-cleanup) drop-shadow(0 4px 10px #000a);
 }
 .card-title {
   margin: 0;
@@ -622,7 +657,7 @@ const chapterBanner = computed<{
   align-items: baseline;
   column-gap: 0.2em;
   row-gap: 0.03em;
-  font-family: 'Noto Sans', 'Noto Sans SC', sans-serif;
+  font-family: var(--font-body);
   text-transform: uppercase;
 }
 .card-chapter-prefix {
@@ -657,6 +692,8 @@ const chapterBanner = computed<{
   font-weight: 900;
   letter-spacing: 0.005em;
   line-height: 0.88;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .card-title:not(.chapter-banner) {
   display: flex;
@@ -685,7 +722,7 @@ const chapterBanner = computed<{
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 0.7em;
+  gap: 0.45em;
   padding: 0.35em 0.8em 0.42em 1.25em;
   text-shadow: 0 1px 3px #000d, 0 0 6px #000a;
 }
@@ -721,10 +758,11 @@ const chapterBanner = computed<{
   align-items: center;
   justify-content: center;
   padding: 0;
-  background: #0b0b0daa;
-  border: 1px solid #ffffff33;
+  background: #0b0b0dc4;
+  border: 1.5px solid #ffffff44;
   border-radius: 50%;
-  color: #aaa;
+  color: #cbcecc;
+  backdrop-filter: blur(3px);
   cursor: pointer;
 }
 .offline-button {
@@ -734,11 +772,11 @@ const chapterBanner = computed<{
   width: 1.7em;
   height: 1.7em;
   padding: 0;
-  margin-right: 0.55em;
-  border: 1px solid #ffffff33;
+  border: 1.5px solid #ff7a0d;
   border-radius: 50%;
-  background: #0b0b0daa;
+  background: #0b0b0dc4;
   color: #ff7a0d;
+  backdrop-filter: blur(3px);
   cursor: pointer;
 }
 .offline-button svg {
@@ -747,10 +785,11 @@ const chapterBanner = computed<{
 }
 .offline-button:hover {
   color: #ffd166;
-  border-color: #ff7a0d;
+  border-color: #ffb066;
 }
 .offline-button.saved {
   color: #63e2b7;
+  border-color: #63e2b7;
 }
 .offline-button.error {
   color: #ff6b6b;
@@ -761,9 +800,13 @@ const chapterBanner = computed<{
 @keyframes offline-spin {
   to { transform: rotate(360deg); }
 }
-.mark-button:hover {
+.story-card.read .mark-button {
   border-color: #ff7a0d;
   color: #ff7a0d;
+}
+.mark-button:hover {
+  border-color: #ffb066;
+  color: #ffb066;
 }
 .mark-button svg {
   width: 1em;
@@ -781,33 +824,36 @@ const chapterBanner = computed<{
   cursor: default;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 540px) {
+  .card-inner {
+    --card-cut: clamp(14px, 4vw, 20px);
+  }
   .card-cover {
-    min-height: 92px;
+    min-height: clamp(78px, 22vw, 108px);
   }
   .card-content {
     min-height: 0;
     padding: 0.6em 0.75em 2.05em;
   }
-  .card-title {
-    font-size: 1.02em;
-  }
   .card-kicker {
     font-size: 0.56em;
   }
   .card-badge {
-    font-size: 0.55em;
+    font-size: 0.62em;
     margin-bottom: 0.2em;
   }
   .card-footer {
     padding: 0.3em 0.7em;
   }
   .variant-side .card-cover {
-    min-height: 82px;
+    min-height: clamp(68px, 19vw, 96px);
   }
   .card-media-links {
     gap: 0.5em;
     margin-top: 1.25em;
+  }
+  .card-media-link {
+    width: 1.85em;
   }
   .card-media-icon {
     width: 1.85em;
@@ -819,6 +865,14 @@ const chapterBanner = computed<{
   }
   .card-media-label {
     font-size: 0.6em;
+  }
+}
+/* Only narrow portrait cards need container scaling. Landscape phones have
+ * enough width for the desktop base titlecard typography. */
+@media (max-width: 700px) {
+  .card-title {
+    font-size: clamp(6px, 1.05vw, 12px);
+    font-size: clamp(6px, 1.05cqw, 12px);
   }
 }
 </style>

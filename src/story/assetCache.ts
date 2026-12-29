@@ -165,6 +165,9 @@ function preloadImage(key: string): Promise<HTMLImageElement> {
   return promise;
 }
 
+/** Cap full-file video blobs: large MP4s stream via <video> byte ranges. */
+const MAX_VIDEO_PRELOAD_BYTES = 2 * 1024 * 1024;
+
 function preloadVideo(key: string): Promise<string | undefined> {
   const existing = videos.get(key);
   if (existing) {
@@ -181,7 +184,15 @@ function preloadVideo(key: string): Promise<string | undefined> {
       if (!response.ok) {
         return undefined;
       }
+      const declaredSize = Number(response.headers?.get('content-length') || 0);
+      if (declaredSize > MAX_VIDEO_PRELOAD_BYTES) {
+        await response.body?.cancel?.().catch(() => undefined);
+        return undefined;
+      }
       const blob = await response.blob();
+      if (blob.size > MAX_VIDEO_PRELOAD_BYTES) {
+        return undefined;
+      }
       if (!targetKeys.has(key) || videos.get(key) !== entry) {
         return undefined;
       }

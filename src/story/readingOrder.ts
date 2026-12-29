@@ -123,11 +123,11 @@ const bonusMod = (name: string): OrderEntry => ({
 
 const SANGFIS: OrderEntry[] = [
   { title: 'Prologue', chapterNames: ['Prologue'] },
-  main('Chapter 0', 0),
   main('Chapter 1', 1),
   main('Chapter 2', 2),
   main('Chapter 3', 3),
   main('Chapter 4', 4),
+  main('Chapter 0', 0),
   main('Chapter 5', 5),
   main('Operation Cube', 5.5, '5.5'),
   main('Chapter 6', 6),

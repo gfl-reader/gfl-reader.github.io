@@ -109,12 +109,12 @@ export function observationTitle(scriptId: string): { en: string; zh: string } {
 }
 
 export const POINCARE_GAMEPLAY_KEY_PREFIX = 'gameplay:poincare:';
-export const POINCARE_DETECTIVE_MISSION_IDS = ['10801', '10813', '10833'] as const;
+export const POINCARE_DETECTIVE_MISSION_IDS = ['10801', '10813'] as const;
 
 export interface PoincareGameplayStageNode {
   key: string;
   missionId: string;
-  /** Native mission label, e.g. "③ · Map" or "delta-EX · Map". */
+  /** Official chapter stage name, matching the surrounding story nodes. */
   label: string;
   /** Stage-chart node that precedes this gameplay stage. */
   afterStoryKey: string;
@@ -130,13 +130,32 @@ export interface PoincareGameplayStageNode {
  */
 const STAGE_GROUPS_AFTER: readonly (readonly [string, readonly string[]])[] = [
   ['-48-1-1.txt', ['10801']],
-  ['-48-4-3.txt', ['10813', '10833']],
+  ['-48-4-3.txt', ['10813']],
 ];
 
 const NEXT_NARRATIVE_AFTER: Record<string, string> = {
   '-48-1-1.txt': '-48-1-3.txt',
   '-48-4-3.txt': '-48-4-5.txt',
 };
+
+/** Official names of the campaign stages represented by the detective maps. */
+const STAGE_TITLES: Record<string, string> = {
+  10801: 'Decreasing Entropy ③',
+  10813: 'Falling Star Delta',
+  10833: 'Falling Star Delta-EX',
+};
+
+/** Native stage map music from the installed audio template. */
+const STAGE_BGMS: Record<string, string> = {
+  10801: 'GF_21summer_avg_SecretAgent',
+  10813: 'GF_21summer_battle_4',
+  10833: 'GF_21summer_battle_4',
+};
+
+export function poincareDetectiveBgm(missionId: string): string | undefined {
+  const bgm = STAGE_BGMS[missionId];
+  return bgm ? `/audio/bgm/${bgm}.m4a` : undefined;
+}
 
 export function poincareGameplayStageKey(missionId: string): string {
   return `${POINCARE_GAMEPLAY_KEY_PREFIX}${missionId}`;
@@ -157,7 +176,7 @@ export function poincareGameplayStageNodes(): PoincareGameplayStageNode[] {
       return [{
         key: poincareGameplayStageKey(missionId),
         missionId,
-        label: `${match.name.split('|')[0]} · Map`,
+        label: STAGE_TITLES[missionId] ?? `${match.name.split('|')[0]} · Map`,
         afterStoryKey,
         continueKey: NEXT_NARRATIVE_AFTER[afterStoryKey],
       }];

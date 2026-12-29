@@ -43,7 +43,7 @@ export const PLAYLIST_CHAPTER_IDS: string[] = [
   "event::One Coin Short",
   "event::The Photo Studio Mystery",
   "event::The Waves Wrangler",
-  "main::EP. 0 Chapter 0",
+  "main::EP. 0 Seed",
   "main::EP. 1 Awakening",
   "main::EP. 1 Night Stage",
   "main::EP. 10 Night Stage",
@@ -1541,6 +1541,7 @@ export const PLAYLIST_NODE_RENAMES: Record<string, Record<string, string>> = {
     "-58-3-f17.txt": "Black Cross",
     "-58-3-f19.txt": "Altarpiece No. 1",
     "-58-3-f20.txt": "Sunset",
+    "-58-3-f20-postcredits.txt": "Post-credits",
     "-58-s1-1.txt": "Platform",
     "-58-s1-2.txt": "Passage Below the Platform",
     "-58-s2-1.txt": "Eastern Tower, Great Hall",
@@ -3324,7 +3325,31 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
       ],
       [
         "-54-o-15.txt",
+        "-54-o-15-postcredits.txt"
+      ],
+      [
+        "-54-o-15-postcredits.txt",
         "-54-t-1.txt"
+      ],
+      [
+        "-54-o-15-postcredits.txt",
+        "-54-p-1.txt"
+      ],
+      [
+        "-54-o-15-postcredits.txt",
+        "-54-k-1.txt"
+      ],
+      [
+        "-54-o-15-postcredits.txt",
+        "-54-d-1.txt"
+      ],
+      [
+        "-54-o-15-postcredits.txt",
+        "-54-w-1.txt"
+      ],
+      [
+        "-54-o-15-postcredits.txt",
+        "-54-n-1.txt"
       ],
       [
         "-54-t-1.txt",
@@ -3343,10 +3368,6 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
         "-54-a-15.txt"
       ],
       [
-        "-54-o-15.txt",
-        "-54-p-1.txt"
-      ],
-      [
         "-54-p-1.txt",
         "-54-p-2.txt"
       ],
@@ -3357,10 +3378,6 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
       [
         "-54-p-3.txt",
         "-54-a-15.txt"
-      ],
-      [
-        "-54-o-15.txt",
-        "-54-k-1.txt"
       ],
       [
         "-54-k-1.txt",
@@ -3379,10 +3396,6 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
         "-54-a-15.txt"
       ],
       [
-        "-54-o-15.txt",
-        "-54-d-1.txt"
-      ],
-      [
         "-54-d-1.txt",
         "-54-d-2.txt"
       ],
@@ -3399,10 +3412,6 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
         "-54-a-15.txt"
       ],
       [
-        "-54-o-15.txt",
-        "-54-w-1.txt"
-      ],
-      [
         "-54-w-1.txt",
         "-54-w-2.txt"
       ],
@@ -3417,10 +3426,6 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
       [
         "-54-w-4.txt",
         "-54-a-15.txt"
-      ],
-      [
-        "-54-o-15.txt",
-        "-54-n-1.txt"
       ],
       [
         "-54-n-1.txt",
@@ -3453,10 +3458,6 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
       [
         "-54-b-6point3.txt",
         "-54-c-15point2.txt"
-      ],
-      [
-        "-54-c-15point2.txt",
-        "-54-o-15-postcredits.txt"
       ]
     ],
     "groups": [
@@ -4115,6 +4116,10 @@ export const PLAYLIST_TREES: Record<string, PlaylistTree> = {
       ],
       [
         "-58-3-f20.txt",
+        "-58-3-f20-postcredits.txt"
+      ],
+      [
+        "-58-3-f20-postcredits.txt",
         "-58-s1-1.txt"
       ],
       [

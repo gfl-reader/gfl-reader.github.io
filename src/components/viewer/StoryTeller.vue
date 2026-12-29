@@ -14,8 +14,12 @@ import CommonEffectsLayer from './CommonEffectsLayer.vue';
 import NativeCommonFxOverlay from './NativeCommonFxOverlay.vue';
 import GlobalVisualEffectOverlay from './GlobalVisualEffectOverlay.vue';
 import NativeInputBox from './NativeInputBox.vue';
+import NativeShootPanel from './NativeShootPanel.vue';
 import { NATIVE_FX, nativeFxAbovePortraits } from '../../story/nativeCommonFx';
 import { getNativeInputBoxCue, type NativeInputBoxCue } from '../../story/nativeInputBox';
+import { inputBoxSoundUrl, type InputBoxSoundEvent } from '../../story/inputBoxController';
+import { getNativeShootPanelCue, type NativeShootPanelCue } from '../../story/shootPanel';
+import { resetShootPanelPostProcess } from '../../story/shootPanelPostProcess';
 import {
   parseVisualDirective, visualCommandWallMs, visualEffectPhase,
   type VisualEffectCommand,
@@ -23,7 +27,9 @@ import {
 import {
   StoryInterpreter, type HistoryLine, type SpriteImage, type Tags,
 } from '../../story/interpreter';
-import { loadSettings, settings } from '../../story/settings';
+import {
+  effectiveBgmVolume, effectivePvVolume, effectiveSfxVolume, loadSettings, settings,
+} from '../../story/settings';
 import {
   effectiveEffectDurationMs, effectiveTypewriterIntervalMs, NATIVE_ANIMATION_SPEED,
   resolveAnimationControls,
@@ -34,8 +40,12 @@ import {
   isAdvanceHoldKeyDown, isAdvanceKey, isStoryAdvanceContext,
 } from '../../story/advanceHold';
 import { gamepadStatus } from '../../story/gamepadStatus';
-import { getPreloadedAudio, normalizeAudioPath } from '../../story/audio';
+import {
+  audioFileStem, canonicalAudioUrl, getPreloadedAudio, isLoopingSeAudio, normalizeAudioPath,
+  seAudioControl,
+} from '../../story/audio';
 import { isUsableAssetPath, resolveMediaUrl } from '../../story/remote';
+import { getGameplayBgmFallback } from '../../story/gameplayBgm';
 import { contextualRouteLabel, resolveRouteChoice } from '../../story/routeChoices';
 import {
   backgroundMoveDurationMs, backgroundMoveTarget, getBackgroundMove,
@@ -49,14 +59,27 @@ import { parseCompiledSpriteToken, parseSpriteEffects } from '../../story/sprite
 import { nextCompiledFadeSuppression } from '../../story/contentFilters';
 import {
   timelineCurrentIndex, timelineNodeWidthForViewport, timelineProgressWidth,
+  timelineUsesCompactLayout,
 } from '../../story/timelineProgress';
-import { defaultReaderTextHeight, readerUsesNormalizedLayout } from '../../story/readerLayout';
+import {
+  defaultReaderTextHeight, readerUsesNormalizedLayout,
+} from '../../story/readerLayout';
+import { logicalViewportSize, usesLandscapeLockControl } from '../../story/viewport';
 import {
   planPortraitDelayUpdate, portraitDelayKey, type PortraitDelayPending,
 } from '../../story/portraitDelay';
 import { nativeClipWallDuration, type NativeClipName } from '../../story/prologueEffects';
+import { storyHasActiveSparkStart } from '../../story/cgEffects';
+import { sanitizeNarratorName } from '../../story/storyTextLines';
 import { EYE_OPEN_DURATION_MS } from '../../story/eyeOpenEffect';
-import { STORY_VIDEO_DEFINITIONS, storyVideoEndBackground } from '../../story/pvCues';
+import {
+  STORY_VIDEO_DEFINITIONS, getStageCutinSoundEvents, getStoryVideoCues,
+  storyVideoEndBackground,
+} from '../../story/pvCues';
+import {
+  findBossCutinDefinition, getBossCutinSoundEvents, getBossCutinsForStory,
+  type BossCutinCue,
+} from '../../story/bossCutins';
 import { findInGameEdMarker } from '../../story/inGameEdMarkers';
 import {
   isSlowShockSongPath, isSlowShockStory,
@@ -72,13 +95,13 @@ import {
   StoryVideoRuntime, isStoryVideoSkippable, parseStoryVideoDirective,
   type StoryVideoRequest,
 } from '../../story/storyVideoRuntime';
-import { getEnabledPrefabAudioTriggers } from '../../story/globalSfxCoverage';
+import { getEnabledPrefabAudioTriggers } from '../../story/sfxRuntimeCues';
 import { CgDelayGate, cgDelayGateMsFromDirective } from '../../story/cgDelayCues';
 import {
   parseControllerShakeDirective, type ControllerShakeCommand,
 } from '../../story/controllerShake';
 import { parseNewShakeDirective } from '../../story/newShake';
-import type { EventMediaLink } from '../../story/eventMedia';
+import { eventEndLinks, type EventMediaLink } from '../../story/eventMedia';
 import type { BranchChoice, NextSuggestion } from './chapterEnd';
 import {
   clearSavedPosition, flushProgress, getStoryCheckpoint, getStoryProgress, loadProgress,
@@ -126,6 +149,16 @@ const props = withDefaults(defineProps<{
   endTitleOverride?: string,
   chapterComplete?: boolean,
   timeline?: TimelinePart[],
+  /** Skip the black node-swap veil when the chunk changes in place. */
+  instantNodeChanges?: boolean,
+  /** Keep the Log history when a new chunk replaces the scene. */
+  preserveHistory?: boolean,
+  /** Keep the current BGM playing when a chunk replaces the scene. */
+  continuousBgm?: boolean,
+  /** Explicit fallback BGM URL for synthetic gameplay gameplay chunks. */
+  fallbackBgm?: string,
+  /** True while a gameplay overlay owns input and audio. */
+  inactive?: boolean,
   /** Event ED / PV links offered once the event is finished. */
   eventEndMedia?: EventMediaLink[],
   /** Only show the GFL2 sequel link at the very end of the main story. */
@@ -147,12 +180,16 @@ const props = withDefaults(defineProps<{
 }>(), {
   allowResume: true,
   trackProgress: true,
+  instantNodeChanges: false,
+  preserveHistory: false,
+  continuousBgm: false,
+  inactive: false,
 });
 
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{
   (event: 'menu'): void,
-  (event: 'home'): void,
+  (event: 'home', options?: { preserveProgress?: boolean }): void,
   (event: 'navigate', key: string): void,
   (event: 'timeline-select', key: string): void,
   (event: 'open-map'): void,
@@ -166,6 +203,21 @@ const story = new StoryInterpreter();
 let backgroundMusic: HTMLAudioElement | null = null;
 /** Playback-start promise of the BGM last started, for credits start gating. */
 let lastAudioPlay: { src: string; promise: Promise<boolean> } | null = null;
+let startTime = 0;
+let lastBGM = '';
+/**
+ * The outgoing node's still-playing BGM during a node switch. If the next
+ * node's first soundtrack cue is the exact same track, playback continues
+ * instead of restarting; a different cue or the first dialogue stops it.
+ */
+interface CarriedBgm {
+  src: string;
+  key: string;
+  element: HTMLAudioElement;
+}
+let pendingCarriedBgm: CarriedBgm | null = null;
+/** Fallback gameplay BGM for scripts extracted from battle maps without a BGM cue. */
+let gameplayFallbackBgm = '';
 /**
  * performance.now() when the raw BGM_23S_ED line started the song. The lyric
  * layer is shown from this instant, before the later Credits2 cards/film.
@@ -174,28 +226,166 @@ const slowShockSongStartedAt = ref<number | null>(null);
 /** Actual song clock / ending id for the three older native Credits2 prefabs. */
 const oldEdSongStartedAt = ref<number | null>(null);
 const oldEdSongId = ref<NativeOldEdId | null>(null);
+const videoRuntime = reactive(new StoryVideoRuntime());
 /**
  * The exact audio element currently owned by an older native ED. Finish/skip
  * and scene teardown pause this element directly rather than relying on refs
  * that a competing BGM update may already have cleared.
  */
 let oldEdSongElement: HTMLAudioElement | null = null;
-/**
- * A direct Credits replay hands off to the post-credits prose node after its
- * overlay closes. That node also carries the native Credits2 cue for normal
- * reading handoff, so consume only its duplicate cue after the replay.
- */
-let suppressNativeOldEdCueFor: string | null = null;
-const playingEffects = new Set<HTMLAudioElement>();
+/** Smooth fade-out applied to the credit song after its overlay closes. */
+const OLD_ED_FADE_OUT_MS = 1500;
+/** Bus used by an active fade so live slider changes remain audible. */
+type AudioBus = 'bgm' | 'sfx' | 'video';
+function effectiveAudioBusVolume(bus: AudioBus): number {
+  if (bus === 'bgm') return effectiveBgmVolume();
+  if (bus === 'video') return effectivePvVolume();
+  return effectiveSfxVolume();
+}
+interface PlayingEffectVoice {
+  src: string;
+  stem: string;
+  loop: boolean;
+  /** Video-bus voices (cut-in/video AudioTrigger SFX) follow the Video slider. */
+  videoBus: boolean;
+}
+const playingEffects = new Map<HTMLAudioElement, PlayingEffectVoice>();
+function stopEffectAudio() {
+  Array.from(playingEffects.keys()).forEach((player) => {
+    try {
+      player.pause();
+    } catch (_) { /* detached media */ }
+  });
+  playingEffects.clear();
+}
+function stopEffectVoices(predicate: (voice: PlayingEffectVoice) => boolean) {
+  Array.from(playingEffects.entries()).forEach(([player, voice]) => {
+    if (!predicate(voice)) return;
+    try {
+      player.pause();
+    } catch (_) { /* detached media */ }
+    playingEffects.delete(player);
+  });
+}
 let disposed = false;
 let loadGeneration = 0;
+let postStoryCutinTimers: ReturnType<typeof setTimeout>[] = [];
+interface ActiveAudioFade {
+  audio: HTMLAudioElement;
+  bus: AudioBus;
+  interval: ReturnType<typeof setInterval>;
+  startedAt: number;
+  durationMs: number;
+}
+const activeAudioFades = new Map<HTMLAudioElement, ActiveAudioFade>();
+function applyAudioFadeLevel(fade: ActiveAudioFade): number {
+  const fadeProgress = Math.min(1, (performance.now() - fade.startedAt) / fade.durationMs);
+  const target = fade.audio;
+  target.volume = Math.max(0, effectiveAudioBusVolume(fade.bus) * (1 - fadeProgress));
+  return fadeProgress;
+}
+function syncActiveAudioFades() {
+  activeAudioFades.forEach((fade) => applyAudioFadeLevel(fade));
+}
+const CUTIN_AUDIO_FADE_MS = 500;
+const CUTIN_CURTAIN_FADE_MS = 600;
+const cutinCurtainOpacity = ref(0);
+const cutinCurtainWhite = ref(false);
+let postStoryBossCutinsPlayed = false;
+let bossCutinBlocking = false;
+let pendingInlineBossCutin: BossCutinCue | null = null;
+function clearPostStoryCutinTimers() {
+  postStoryCutinTimers.forEach(clearTimeout);
+  postStoryCutinTimers = [];
+}
+function cancelAudioFade(audio: HTMLAudioElement) {
+  const fade = activeAudioFades.get(audio);
+  if (!fade) return;
+  clearInterval(fade.interval);
+  activeAudioFades.delete(audio);
+}
+function clearAudioFades() {
+  activeAudioFades.forEach((fade) => clearInterval(fade.interval));
+  activeAudioFades.clear();
+}
+function fadeAudioOut(audio: HTMLAudioElement, ms: number, bus: AudioBus) {
+  cancelAudioFade(audio);
+  if (!(ms > 0)) {
+    try { audio.pause(); } catch (_) { /* detached media */ }
+    return;
+  }
+  const fade: ActiveAudioFade = {
+    audio,
+    bus,
+    startedAt: performance.now(),
+    durationMs: ms,
+    interval: 0 as unknown as ReturnType<typeof setInterval>,
+  };
+  fade.interval = setInterval(() => {
+    if (activeAudioFades.get(audio) !== fade) {
+      clearInterval(fade.interval);
+      return;
+    }
+    const fadeProgress = applyAudioFadeLevel(fade);
+    if (fadeProgress >= 1) {
+      clearInterval(fade.interval);
+      activeAudioFades.delete(audio);
+      try { audio.pause(); } catch (_) { /* detached media */ }
+    }
+  }, 30);
+  activeAudioFades.set(audio, fade);
+}
+function fadeOutCurrentAudio(ms: number) {
+  clearPostStoryCutinTimers();
+  const audios = new Map<HTMLAudioElement, AudioBus>();
+  if (backgroundMusic) {
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    audios.set(backgroundMusic, backgroundUsesVideoVolume() ? 'video' : 'bgm');
+  }
+  if (oldEdSongElement && oldEdSongElement !== backgroundMusic) {
+    audios.set(oldEdSongElement, 'video');
+  }
+  Array.from(playingEffects.entries()).forEach(([player, voice]) => {
+    if (!audios.has(player)) audios.set(player, voice.videoBus ? 'video' : 'sfx');
+  });
+  backgroundMusic = null;
+  oldEdSongElement = null;
+  playingEffects.clear();
+  pendingCarriedBgm = null;
+  lastBGM = '';
+  startTime = 0;
+  lastAudioPlay = null;
+  audios.forEach((bus, audio) => fadeAudioOut(audio, ms, bus));
+}
+function fadeOutCutinSound(ms: number) {
+  clearPostStoryCutinTimers();
+  const voices = Array.from(playingEffects.entries());
+  playingEffects.clear();
+  voices.forEach(([player, voice]) => fadeAudioOut(player, ms, voice.videoBus ? 'video' : 'sfx'));
+}
+function resetCutinCurtain() {
+  cutinCurtainOpacity.value = 0;
+  cutinCurtainWhite.value = false;
+  postStoryBossCutinsPlayed = false;
+  bossCutinBlocking = false;
+  pendingInlineBossCutin = null;
+}
 function stopAllAudio() {
+  clearPostStoryCutinTimers();
+  activeAudioFades.forEach((fade, audio) => {
+    clearInterval(fade.interval);
+    try { audio.pause(); } catch (_) { /* detached media */ }
+  });
+  activeAudioFades.clear();
   backgroundMusic?.pause();
   backgroundMusic = null;
   oldEdSongElement?.pause();
   oldEdSongElement = null;
-  Array.from(playingEffects).forEach((player) => player.pause());
-  playingEffects.clear();
+  stopEffectAudio();
+  pendingCarriedBgm = null;
+  lastBGM = '';
+  startTime = 0;
+  lastAudioPlay = null;
 }
 const background = ref('');
 const classes = ref<string[]>([]);
@@ -230,8 +420,6 @@ const nodeTransitionActive = ref(false);
 const navigationPending = ref(false);
 const options = ref<SelectLine['select']>([]);
 const history: HistoryLine[] = [];
-let startTime = 0;
-let lastBGM = '';
 
 function hashString(value: string) {
   let hash = 5381;
@@ -259,6 +447,9 @@ const hideText = ref(false);
 const hideDialogueBox = ref(false);
 const nativeDialogueTip = ref('');
 const nativeInputBox = ref<NativeInputBoxCue | null>(null);
+const nativeShootPanel = ref<NativeShootPanelCue | null>(null);
+/** Keeps the VN scene hidden across the handoff after the ShootPanel closes. */
+const shootPanelExiting = ref(false);
 /** Native raw `<narrator>` mode: centered text without the dialogue box. */
 const narratorMode = ref(false);
 const scene = ref<InstanceType<typeof StoryScene>>();
@@ -400,6 +591,10 @@ function showHistory() {
   showingHistory.value = history;
 }
 
+let pendingBoxGoneClips: { name: string; speed: number; delaySeconds: number }[] = [];
+/** Defer scripted blank classes from box-gone blackout pages until the effect fires. */
+let deferredBoxGoneBlank = false;
+
 function updateClasses(classString: string) {
   const classUpdates = classString.split(' ').map((s) => s.trim()).filter((s) => s !== '');
   const newClasses = classes.value.concat(classUpdates.filter((s) => !s.startsWith('!')));
@@ -411,10 +606,87 @@ function updateClasses(classString: string) {
       i = newClasses.indexOf(name);
     }
   });
+  // Compiled [blank] on pages of a raw node with a pending box-gone blackout
+  // belongs to the transition started after the node's final paragraph. Keep
+  // the old background visible on those pages and apply blank when it fires.
+  const deferredClip = pendingBoxGoneClips.some(({ name }) => (
+    name === 'BlackPoint1' || name === 'BlackMask1' || name === 'RunFast'
+  ));
+  if (deferredClip && classUpdates.includes('blank') && !classUpdates.includes('!blank')) {
+    deferredBoxGoneBlank = true;
+    for (let i = newClasses.length - 1; i >= 0; i -= 1) {
+      if (newClasses[i] === 'blank') newClasses.splice(i, 1);
+    }
+  }
+  if (classUpdates.includes('!blank')) {
+    deferredBoxGoneBlank = false;
+  }
   classes.value = newClasses;
   if (!newClasses.includes('fade-in')) {
     suppressCompiledClassFade.value = false;
   }
+}
+
+function stopPendingCarriedBgm() {
+  const carried = pendingCarriedBgm;
+  pendingCarriedBgm = null;
+  if (!carried) {
+    return;
+  }
+  if (backgroundMusic === carried.element) {
+    backgroundMusic.pause();
+    backgroundMusic = null;
+    lastBGM = '';
+    lastAudioPlay = null;
+  } else {
+    try {
+      carried.element.pause();
+    } catch (_) { /* detached media */ }
+  }
+}
+
+/** Keep the outgoing BGM only when the next node's first cue is the same track. */
+function resumeCarriedBgm(audio: string): boolean {
+  const carried = pendingCarriedBgm;
+  if (!carried) {
+    return false;
+  }
+  const sameTrack = audio !== ''
+    && canonicalAudioUrl(audio) === carried.key
+    && backgroundMusic === carried.element
+    && !carried.element.paused
+    && !carried.element.ended;
+  if (sameTrack) {
+    pendingCarriedBgm = null;
+    lastBGM = audio;
+    return true;
+  }
+  stopPendingCarriedBgm();
+  return false;
+}
+
+/**
+ * Credits whose song is a normal BGM audio element (in-chapter `<名单>` rolls,
+ * Slow Shock's ED, the older native Credits2 timelines) still belong to the
+ * Video audio bus, so the Video slider controls them like embedded video audio.
+ */
+function backgroundUsesVideoVolume(): boolean {
+  if (!backgroundMusic) return false;
+  if (oldEdSongId.value !== null) {
+    const song = getNativeOldEd(oldEdSongId.value).song.toLowerCase();
+    if (lastBGM.toLowerCase().endsWith(song)) return true;
+  }
+  if (slowShockSongStartedAt.value !== null && isSlowShockSongPath(lastBGM)) {
+    return true;
+  }
+  const { credits } = videoRuntime;
+  return !!credits && !!credits.credits.bgm && credits.credits.bgm === lastBGM;
+}
+function currentBackgroundVolume(): number {
+  return backgroundUsesVideoVolume() ? effectivePvVolume() : effectiveBgmVolume();
+}
+function applyBackgroundVolume() {
+  if (backgroundMusic) backgroundMusic.volume = currentBackgroundVolume();
 }
 
 function updateAudio(audio: string): Promise<boolean> {
@@ -424,41 +696,52 @@ function updateAudio(audio: string): Promise<boolean> {
   // Empty-name remnants such as `/audio/bgm/.m4a` / `/audio/se/.m4a` are
   // placeholders in mirrored scripts; never request the HTML fallback as audio.
   const usableAudio = audio !== '' && !isUsableAssetPath(audio) ? '' : audio;
+  if (resumeCarriedBgm(usableAudio)) {
+    return Promise.resolve(true);
+  }
   const control = usableAudio.toLowerCase();
-  if (control === '/audio/bgm/bgm_pause.m4a' && backgroundMusic !== null) {
-    startTime = backgroundMusic.currentTime;
-  }
-  if (control !== '/audio/bgm/bgm_pause.m4a' && control !== '/audio/bgm/bgm_unpause.m4a') {
-    lastBGM = usableAudio;
-  }
-  if (backgroundMusic !== null) {
-    if (backgroundMusic === oldEdSongElement) oldEdSongElement = null;
-    backgroundMusic.pause();
-    backgroundMusic = null;
-  }
-  if (usableAudio === '') {
+  if (control === '/audio/bgm/bgm_pause.m4a') {
+    if (backgroundMusic !== null) {
+      startTime = backgroundMusic.currentTime;
+      backgroundMusic.pause();
+    }
     lastAudioPlay = null;
     return Promise.resolve(false);
   }
-  if (control === '/audio/bgm/bgm_unpause.m4a') {
-    backgroundMusic = getPreloadedAudio(resolveMediaUrl(lastBGM))
-      ?? new Audio(resolveMediaUrl(lastBGM));
-    backgroundMusic.currentTime = startTime;
-  } else {
-    // Reuse the preloaded element: the file is already buffered, so music
-    // starts without the mobile stutter caused by loading it on demand.
-    backgroundMusic = getPreloadedAudio(resolveMediaUrl(usableAudio))
-      ?? new Audio(resolveMediaUrl(usableAudio));
-    try {
-      backgroundMusic.currentTime = 0;
-    } catch (_) { /* not loaded yet */ }
+  const unpausing = control === '/audio/bgm/bgm_unpause.m4a';
+  if (!unpausing) {
+    lastBGM = usableAudio;
+    if (backgroundMusic !== null) {
+      if (backgroundMusic === oldEdSongElement) oldEdSongElement = null;
+      backgroundMusic.pause();
+      backgroundMusic = null;
+    }
+    if (usableAudio === '') {
+      lastAudioPlay = null;
+      return Promise.resolve(false);
+    }
   }
-  if (control !== '/audio/bgm/bgm_unpause.m4a'
+  // Reuse the preloaded element: the file is already buffered, so music
+  // starts without the mobile stutter caused by loading it on demand.
+  const nextAudio = unpausing
+    ? (backgroundMusic ?? getPreloadedAudio(resolveMediaUrl(lastBGM))
+      ?? new Audio(resolveMediaUrl(lastBGM)))
+    : (getPreloadedAudio(resolveMediaUrl(usableAudio))
+      ?? new Audio(resolveMediaUrl(usableAudio)));
+  if (backgroundMusic !== null && backgroundMusic !== nextAudio) {
+    if (backgroundMusic === oldEdSongElement) oldEdSongElement = null;
+    backgroundMusic.pause();
+  }
+  backgroundMusic = nextAudio;
+  try {
+    backgroundMusic.currentTime = unpausing ? startTime : 0;
+  } catch (_) { /* not loaded yet */ }
+  if (!unpausing
     && isSlowShockStory(loadedStoryKey.value) && isSlowShockSongPath(usableAudio)) {
     slowShockSongStartedAt.value = performance.now();
   }
   let nativeSongId: NativeOldEdId | null = null;
-  if (control !== '/audio/bgm/bgm_unpause.m4a') {
+  if (!unpausing) {
     nativeSongId = isNativeOldEdStorySong(loadedStoryKey.value, usableAudio);
     if (nativeSongId) {
       oldEdSongId.value = nativeSongId;
@@ -469,8 +752,9 @@ function updateAudio(audio: string): Promise<boolean> {
       oldEdSongStartedAt.value = null;
     }
   }
+  cancelAudioFade(backgroundMusic);
   backgroundMusic.loop = true;
-  backgroundMusic.volume = settings.volume;
+  backgroundMusic.volume = currentBackgroundVolume();
   const target = backgroundMusic;
   let playing: Promise<void>;
   try {
@@ -496,14 +780,35 @@ function updateAudio(audio: string): Promise<boolean> {
   return started;
 }
 
-function playAudio(audio: string) {
+function playAudio(
+  audio: string,
+  audioPlayback: { startTime?: number; loop?: boolean; bus?: 'sfx' | 'video' } = {},
+) {
   if (disposed) {
     return;
   }
   // Normalize malformed nested-tag paths and case mismatches recovered from
   // the raw scripts so deployed case-sensitive hosts find the valid file.
   const normalizedAudio = normalizeAudioPath(audio.replace(/<[^>]*>/g, ''));
+  const control = seAudioControl(normalizedAudio);
+  if (control) {
+    if (control.stopAllLoops) {
+      stopEffectVoices((voice) => voice.loop);
+    } else {
+      const { target } = control;
+      stopEffectVoices((voice) => (
+        voice.stem === target || voice.stem === `${target}_loop`
+      ));
+    }
+    return;
+  }
   const url = resolveMediaUrl(normalizedAudio);
+  const stem = audioFileStem(normalizedAudio);
+  const loop = audioPlayback.loop ?? isLoopingSeAudio(normalizedAudio);
+  if (loop) {
+    // Starting a loop again replaces its previous voice instead of stacking.
+    stopEffectVoices((voice) => voice.loop && voice.stem === stem);
+  }
   const cached = getPreloadedAudio(url);
   // Reuse the preloaded element for non-overlapping sound effects (no new
   // media resource is created). Only an overlapping replay needs a clone of
@@ -522,9 +827,13 @@ function playAudio(audio: string) {
       sePlayer.currentTime = 0;
     } catch (_) { /* not loaded yet */ }
   }
-  sePlayer.loop = false;
-  sePlayer.volume = settings.volume;
-  playingEffects.add(sePlayer);
+  cancelAudioFade(sePlayer);
+  sePlayer.loop = loop;
+  const videoBus = audioPlayback.bus === 'video';
+  sePlayer.volume = videoBus ? effectivePvVolume() : effectiveSfxVolume();
+  playingEffects.set(sePlayer, {
+    src: normalizedAudio, stem, loop, videoBus,
+  });
   const release = () => {
     playingEffects.delete(sePlayer);
     sePlayer.removeEventListener('ended', release);
@@ -532,6 +841,23 @@ function playAudio(audio: string) {
   };
   sePlayer.addEventListener('ended', release, { once: true });
   sePlayer.addEventListener('error', release, { once: true });
+  const startAt = Math.max(0, Number(audioPlayback.startTime) || 0);
+  if (startAt > 0) {
+    if (!loop && Number.isFinite(sePlayer.duration) && startAt >= sePlayer.duration) {
+      release();
+      return;
+    }
+    const seek = () => {
+      try {
+        sePlayer.currentTime = startAt;
+      } catch (_) { /* media not seekable yet */ }
+    };
+    if (sePlayer.readyState >= 1) {
+      seek();
+    } else {
+      sePlayer.addEventListener('loadedmetadata', seek, { once: true });
+    }
+  }
   try {
     const playback = sePlayer.play();
     playback?.catch(release);
@@ -541,7 +867,7 @@ function playAudio(audio: string) {
 }
 
 function updateLine(line: string, tags: Tags) {
-  narrator.value = toText(tags.narrator ?? '');
+  narrator.value = sanitizeNarratorName(toText(tags.narrator ?? ''));
   const color = (tags.color ?? '').replace('\\', '');
   narratorColor.value = color;
   if (tags.sprites !== undefined) {
@@ -581,34 +907,6 @@ function updateLine(line: string, tags: Tags) {
   lineRevision.value += 1;
 }
 
-function makeSnapshot(): StorySnapshot {
-  const bgm = backgroundMusic && lastBGM !== ''
-    ? {
-      src: lastBGM,
-      time: backgroundMusic.currentTime,
-      paused: backgroundMusic.paused,
-    }
-    : undefined;
-  return {
-    background: background.value,
-    style: style.value,
-    classes: [...classes.value],
-    narrator: narrator.value,
-    narratorColor: narratorColor.value,
-    sprites: sprites.value.map((s) => ({
-      key: s.id,
-      effects: s.effects,
-      ...(typeof s.scale === 'number' && s.scale > 0 ? { scale: s.scale } : {}),
-      ...(s.layoutPosition ? { layoutPosition: s.layoutPosition } : {}),
-    })),
-    remote: [...remote.value],
-    text: text.value,
-    options: options.value,
-    ended: ended.value,
-    bgm,
-  };
-}
-
 let progressTimer: ReturnType<typeof setTimeout> | undefined;
 function saveProgressNow() {
   if (!canPersist.value || loadedStoryKey.value === '' || !storyLoaded.value) {
@@ -616,6 +914,7 @@ function saveProgressNow() {
   }
   try {
     const save = story.saveState();
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
     const snapshot = makeSnapshot();
     const savedHistory = history.map((line) => ({ ...line }));
     const branchPoint = snapshot.options.length > 0
@@ -732,7 +1031,6 @@ const fxClips = ref<{ name: string; speed: number; revision: number; delaySecond
 const controllerShakeCommand = ref<ControllerShakeCommand | null>(null);
 let controllerShakeRevision = 0;
 let fxRevision = 0;
-let pendingBoxGoneClips: { name: string; speed: number; delaySeconds: number }[] = [];
 /** Later same-line BGM tags dropped by the transpiler's single :audio[] slot. */
 let pendingDroppedBgmPaths: string[] = [];
 /** `visual:white-in` cues deferred to the outgoing box's disappear event. */
@@ -745,6 +1043,8 @@ let hasDisplayedDialogue = false;
 let pendingBoxGoneVisualGateDeadline = 0;
 let pendingFxGateMs = 0;
 let pendingFxDisplayGateMs = 0;
+/** Native line-start transition (BlackPoint2/eye/narrator lead) still revealing. */
+const fxDisplayGateActive = ref(false);
 /** Native ~1 s beat after an inline movie before the next textbox may spawn. */
 let postVideoRevealDeadline = 0;
 let nativeMaskCueOnTurn = false;
@@ -753,6 +1053,14 @@ let currentLineNarratorMode = false;
 /** Unscaled <CGDelay> (type 31) hold for the outgoing displayed line. */
 const cgDelayGate = new CgDelayGate();
 let currentCgDelayGateMs = 0;
+/** True when this compiled line itself starts a mask/visual transition. */
+let currentLineMaskReveal = false;
+/** True when this compiled line queued any BlackMask/BlackPoint clip. */
+let lineQueuedMaskClip = false;
+/** Reveal clip already queued/playing since the latest cover clip, if any. */
+let queuedMaskReveal: 'BlackPoint2' | 'BlackMask2' | null = null;
+/** True when this compiled line carries a native eye-open reveal. */
+let currentLineEyeOpen = false;
 
 function queueFxClip(name: string, speed: number, delaySeconds = 0) {
   if (!['Shake', 'Fire', 'RunFast', 'BlackScale', 'BlackMask1', 'BlackMask2',
@@ -760,9 +1068,22 @@ function queueFxClip(name: string, speed: number, delaySeconds = 0) {
     return;
   }
   fxRevision += 1;
+  if (/^(?:BlackMask1|BlackMask2|BlackPoint1|BlackPoint2)$/.test(name)) {
+    lineQueuedMaskClip = true;
+  }
+  if (name === 'BlackPoint1' || name === 'BlackMask1' || name === 'RunFast') {
+    queuedMaskReveal = null;
+  } else if (name === 'BlackPoint2' || name === 'BlackMask2') {
+    queuedMaskReveal = name;
+  }
   fxClips.value = [...fxClips.value, {
     name, speed: Number(speed) || 1, revision: fxRevision, delaySeconds,
   }];
+  if (['BlackMask1', 'BlackMask2', 'RunFast'].includes(name)) {
+    // Shared native Animator Image: a black mask state replaces any white
+    // mask overlay/fade still held from WhiteMask1..4.
+    visualFxCommand.value = null;
+  }
   // Camera clips (Shake/Fire/RunFast/BlackScale) use camera-shake; mask clips
   // (BlackMask/BlackPoint) use masks. Disabled effects skip their gate.
   const { masks } = resolvedEffects.value;
@@ -830,6 +1151,10 @@ function applyAvgAnimTag(raw: string) {
     if (/^(BlackMask1|BlackMask2|BlackPoint1|BlackPoint2)$/.test(clip)) {
       nativeMaskCueOnTurn = true;
     }
+    if (clip === 'BlackMask2' || clip === 'BlackPoint2') {
+      // Line-start reveal; stop a background swap from cancelling it below.
+      currentLineMaskReveal = true;
+    }
     // Native listEffect1 at box-gone; all other global cue clips are lineStart.
     if (['RunFast', 'BlackPoint1', 'BlackMask1'].includes(clip)) {
       pendingBoxGoneClips.push({
@@ -846,12 +1171,23 @@ function applyAvgAnimTag(raw: string) {
 function flushBoxGoneClips() {
   const clips = pendingBoxGoneClips;
   pendingBoxGoneClips = [];
+  if (deferredBoxGoneBlank && clips.some(({ name }) => (
+    name === 'BlackPoint1' || name === 'BlackMask1' || name === 'RunFast'
+  ))) {
+    deferredBoxGoneBlank = false;
+    if (!classes.value.includes('blank')) {
+      classes.value = [...classes.value, 'blank'];
+    }
+  }
   clips.forEach(({ name, speed, delaySeconds }) => queueFxClip(name, speed, delaySeconds));
   const visuals = pendingBoxGoneVisuals;
   pendingBoxGoneVisuals = [];
   visuals.forEach((queued) => {
     visualFxSeq += 1;
     const command = { ...queued, seq: visualFxSeq };
+    // WhiteMask1..4 write the same native Image as BlackMask1/2; replacing
+    // the Animator state clears any running/holding black mask immediately.
+    scene.value?.cancelMaskFx?.();
     visualFxCommand.value = command;
     // Native listEffect1 (白屏1/WhiteMask1) must finish fading to opaque white
     // before Effect1FinishHandle releases CanPlayNextNode. Gate the next node
@@ -898,7 +1234,6 @@ function applyNewShakeTag(raw: string) {
 const eyeOpenRevision = ref(0);
 let fxGateTimer: ReturnType<typeof setTimeout> | undefined;
 let fxGateResolve: (() => void) | undefined;
-const videoRuntime = reactive(new StoryVideoRuntime());
 /** Native endBackgroundId path to restore when the active AVG movie closes. */
 let nativeVideoRestoreBackground: string | null = null;
 const activeVideo = computed(() => videoRuntime.active?.video ?? null);
@@ -920,7 +1255,14 @@ const videoSkippable = computed(() => (
   || isStoryVideoSkippable(activeVideo.value, STORY_VIDEO_DEFINITIONS)
 ));
 const commonFxCodes = ref<string[]>([]);
-const nativeFxFallbackCodes = ref<string[]>([]);
+/**
+ * Native CJ_rain (200 max, 0.2-0.4 s lifetime on default_particle.png) renders
+ * far sparser than the archived 30 fps story recording. The calibrated
+ * multi-scale procedural rain table (weatherFx.ts) matches the reference
+ * temporal coverage/mean luma, so keep CJ_rain on the procedural path.
+ */
+const DEFAULT_NATIVE_FX_FALLBACKS = ['CJ_rain'];
+const nativeFxFallbackCodes = ref<string[]>([...DEFAULT_NATIVE_FX_FALLBACKS]);
 const nativeFxCodes = computed(() => commonFxCodes.value.filter((code) => code in NATIVE_FX));
 /**
  * Native tier placement comes from serialized Canvas/ParticleSystemRenderer
@@ -943,6 +1285,56 @@ function onNativeFxFallback(code: string) {
     nativeFxFallbackCodes.value = [...nativeFxFallbackCodes.value, code];
   }
 }
+function makeSnapshot(): StorySnapshot {
+  const bgm = backgroundMusic && lastBGM !== ''
+    ? {
+      src: lastBGM,
+      time: backgroundMusic.currentTime,
+      paused: backgroundMusic.paused,
+    }
+    : undefined;
+  const effects = Array.from(playingEffects.entries())
+    .filter(([player]) => !player.paused && !player.ended)
+    .map(([player, voice]) => ({
+      src: voice.src,
+      time: Number.isFinite(player.currentTime) ? player.currentTime : 0,
+      ...(voice.loop ? { loop: true } : {}),
+      ...(voice.videoBus ? { videoBus: true } : {}),
+    }));
+  return {
+    background: background.value,
+    style: style.value,
+    classes: [...classes.value],
+    narrator: narrator.value,
+    narratorColor: narratorColor.value,
+    sprites: sprites.value.map((s) => ({
+      key: s.id,
+      effects: s.effects,
+      ...(typeof s.scale === 'number' && s.scale > 0 ? { scale: s.scale } : {}),
+      ...(s.layoutPosition ? { layoutPosition: s.layoutPosition } : {}),
+    })),
+    remote: [...remote.value],
+    text: text.value,
+    options: options.value,
+    ended: ended.value,
+    bgm,
+    ...(effects.length > 0 ? { effects } : {}),
+    cgSpark: cgSpark.value,
+    cgSparkDelay: cgSparkDelay.value,
+    cgScratch: cgScratch.value,
+    cgFrame: cgFrame.value,
+    cgPan: cgPan.value,
+    hitSeaCat: hitSeaCat.value,
+    ...(commonFxCodes.value.length > 0 ? { commonFx: [...commonFxCodes.value] } : {}),
+    ...(backgroundRect.value ? { backgroundRect: { ...backgroundRect.value } } : {}),
+    narratorMode: narratorMode.value,
+    hideDialogue: hideDialogueBox.value,
+    ...(nativeDialogueTip.value !== '' ? { dialogueTip: nativeDialogueTip.value } : {}),
+    ...(nativeInputBox.value ? { nativeInputBox: { ...nativeInputBox.value } } : {}),
+    ...(nativeShootPanel.value ? { nativeShootPanel: { ...nativeShootPanel.value } } : {}),
+  };
+}
+
 function waitForVideo(): Promise<void> {
   return videoRuntime.wait();
 }
@@ -955,7 +1347,9 @@ function playPrefabAudioTriggers(effect: string) {
     .filter((trigger) => trigger.effect === effect && trigger.playOnStart
       && trigger.assetStatus === 'played')
     .forEach((trigger) => {
-      setTimeout(() => playAudio(`/audio/se/${trigger.code}.m4a`), trigger.delay * 1000);
+      setTimeout(() => playAudio(`/audio/se/${trigger.code}.m4a`, {
+        ...(trigger.pvHandled ? { bus: 'video' as const } : {}),
+      }), trigger.delay * 1000);
     });
 }
 
@@ -971,14 +1365,112 @@ function closeStoryVideo() {
   applyNativeVideoEndBackground();
 }
 
+/** Native AVG Flash <CG> background swaps during the transparent gaps. */
+function onFlashBackgroundSwap(path: string) {
+  if (!isUsableAssetPath(path)) return;
+  background.value = path;
+}
+
+/** Native AVG Flash <Pic> JudgePicPos casts during the white-flash cycles. */
+function onFlashPortraitSwap(tokens: readonly string[]) {
+  const nextSprites: SpriteImage[] = [];
+  tokens.forEach((token) => {
+    const match = /^(.+)\(([^)]*)\)$/.exec(token);
+    if (!match) return;
+    const image = story.getImage(`${match[1]}/${match[2]}`);
+    if (image) nextSprites.push(image);
+  });
+  sprites.value = nextSprites;
+  resetSpritePresentation(nextSprites);
+}
+
 function onNativeVideoStart(request: StoryVideoRequest) {
   // Playback itself (and its muted fallback) lives in the shared overlay;
   // StoryTeller only owns the native prefab start-AudioTriggers.
   playPrefabAudioTriggers(request.video);
+  const bossCutin = findBossCutinDefinition(request.video);
+  if (bossCutin) {
+    // Hidden behind the opaque movie; white-tail cut-ins reveal white when
+    // the overlay closes so the next story part fades in from white.
+    cutinCurtainWhite.value = bossCutin.endsWhite;
+  }
   // Native AVGVideoPlayer restores the prefab's endBackgroundId (e.g. ink
   // transitions start over fullwhite but return to black) when playback ends,
   // errors, or is skipped/dismissed.
   nativeVideoRestoreBackground = storyVideoEndBackground(request.video);
+}
+
+function delayWall(ms: number): Promise<void> {
+  return new Promise((resolve) => { setTimeout(resolve, ms); });
+}
+
+/**
+ * Stage-only boss cut-ins: fade story audio out, hold a black curtain over the
+ * scene, play the matching battle cut-in with its native Battle.acb SFX, then
+ * let the following story part fade in from black (or the cut-in's white tail).
+ */
+function scheduleBossCutinSounds(cutin: BossCutinCue) {
+  getBossCutinSoundEvents(cutin.video).forEach((event) => {
+    if (!/^[A-Za-z0-9_]+\.m4a$/.test(event.asset)) {
+      return;
+    }
+    const timer = setTimeout(
+      () => playAudio(`/audio/se/${event.asset}`, { bus: 'video' }),
+      Math.max(0, event.atMs),
+    );
+    postStoryCutinTimers.push(timer);
+  });
+}
+
+async function playBossCutinSequence(
+  cutins: readonly BossCutinCue[],
+  sequenceOptions: { holdCurtain?: boolean } = {},
+): Promise<void> {
+  const generation = loadGeneration;
+  bossCutinBlocking = true;
+  // Defined later in setup; the function only runs after initialization.
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  advanceHold.stop();
+  try {
+    fadeOutCurrentAudio(CUTIN_AUDIO_FADE_MS);
+    cutinCurtainWhite.value = false;
+    cutinCurtainOpacity.value = 1;
+    await delayWall(CUTIN_CURTAIN_FADE_MS);
+    if (disposed || generation !== loadGeneration) {
+      return;
+    }
+    for (let index = 0; index < cutins.length; index += 1) {
+      const cutin = cutins[index];
+      if (disposed || generation !== loadGeneration) {
+        return;
+      }
+      cutinCurtainWhite.value = false;
+      videoRuntime.startBossCutin(cutin.definition);
+      scheduleBossCutinSounds(cutin);
+      // eslint-disable-next-line no-await-in-loop
+      await waitForVideo();
+      clearPostStoryCutinTimers();
+      fadeOutCutinSound(CUTIN_AUDIO_FADE_MS);
+      if (disposed || generation !== loadGeneration) {
+        return;
+      }
+      if (navigationPending.value) {
+        return;
+      }
+      if (index < cutins.length - 1) {
+        // Only a small beat between consecutive cut-ins in the same batch.
+        // eslint-disable-next-line no-await-in-loop
+        await delayWall(180);
+      }
+    }
+    // Inline cut-ins keep the curtain until the reaction line is prepared, so
+    // the scene underneath can reveal like a fresh node after the curtain lifts.
+    if (!sequenceOptions.holdCurtain) {
+      cutinCurtainOpacity.value = 0;
+    }
+  } finally {
+    bossCutinBlocking = false;
+  }
 }
 
 /**
@@ -987,6 +1479,10 @@ function onNativeVideoStart(request: StoryVideoRequest) {
  * following lines until it ends or is skipped.
  */
 let pendingCreditsNextKey: string | null = null;
+/** One-shot guard for the stage-only movie after this story node. */
+let postStoryVideoPlayed = false;
+/** True when a credits preview started from the home screen must return there. */
+let creditsReturnHome = false;
 
 /**
  * Guarantee the credit song is playing before the roll appears. In normal
@@ -1000,6 +1496,7 @@ async function ensureCreditsMusic(sequence: { bgm?: string }): Promise<void> {
     return;
   }
   if (backgroundMusic && !backgroundMusic.paused && lastBGM === bgm) {
+    pendingCarriedBgm = null;
     // A script `:audio[]` line starts the song immediately before the credits
     // cue; wait for that play() promise instead of restarting the song.
     const started = lastAudioPlay?.src === bgm ? await lastAudioPlay.promise : true;
@@ -1051,17 +1548,28 @@ function creditsRemainingSeconds(
   return Math.max(0, total - current);
 }
 
-function playCredits(missionId: string, nextKey?: string) {
+function playCredits(missionId: string, nextKey?: string, returnHome = false) {
   const sequence = getCreditsSequence(missionId);
   if (!sequence) return;
   const generation = loadGeneration;
   pendingCreditsNextKey = nextKey ?? null;
+  creditsReturnHome = returnHome;
   const task = (async () => {
     await ensureCreditsMusic(sequence);
     if (disposed || generation !== loadGeneration) {
       return;
     }
-    videoRuntime.startCredits(sequence, creditsRemainingSeconds(sequence));
+    // The credit song plays once, even when it began before the cue; do not
+    // restart it underneath the held end of the roll.
+    if (backgroundMusic && lastBGM === sequence.bgm) {
+      backgroundMusic.loop = false;
+    }
+    const remaining = creditsRemainingSeconds(sequence);
+    const songEndsAt = remaining !== undefined
+      ? performance.now() + remaining * 1000
+      : undefined;
+    videoRuntime.startCredits(sequence, remaining, songEndsAt);
+    applyBackgroundVolume();
   })();
   pendingCreditsStart = task;
   const clearPendingStart = () => {
@@ -1077,13 +1585,14 @@ function playCredits(missionId: string, nextKey?: string) {
  * `Credits` node. If the ending song is already playing, keep it untouched and
  * derive the song clock from its real position; otherwise start it once here.
  */
-function playNativeOldEd(endingId: string, nextKey?: string) {
+function playNativeOldEd(endingId: string, nextKey?: string, returnHome = false) {
   if (endingId !== '2021summer' && endingId !== '2022winter' && endingId !== '2022summer') {
     return;
   }
   const ending = getNativeOldEd(endingId);
   const generation = loadGeneration;
   pendingCreditsNextKey = nextKey ?? null;
+  creditsReturnHome = returnHome;
   const task = (async () => {
     const alreadyPlaying = !!backgroundMusic && !backgroundMusic.paused
       && lastBGM === ending.song;
@@ -1100,6 +1609,7 @@ function playNativeOldEd(endingId: string, nextKey?: string) {
     oldEdSongId.value = endingId;
     oldEdSongStartedAt.value = songStartedAt;
     videoRuntime.startNativeOldEd(endingId, songStartedAt, now);
+    applyBackgroundVolume();
   })();
   pendingCreditsStart = task;
   const clearPendingStart = () => {
@@ -1109,9 +1619,10 @@ function playNativeOldEd(endingId: string, nextKey?: string) {
 }
 
 /** Replay Slow Shock's native Credits2 presentation from its `Credits` node. */
-function playSlowShockCredits(nextKey?: string) {
+function playSlowShockCredits(nextKey?: string, returnHome = false) {
   const generation = loadGeneration;
   pendingCreditsNextKey = nextKey ?? null;
+  creditsReturnHome = returnHome;
   const task = (async () => {
     await ensureCreditsMusic({ bgm: '/audio/bgm/BGM_23S_ED.m4a' });
     if (disposed || generation !== loadGeneration) {
@@ -1120,6 +1631,7 @@ function playSlowShockCredits(nextKey?: string) {
     const now = performance.now();
     slowShockSongStartedAt.value = now;
     videoRuntime.startSlowShock(now, now);
+    applyBackgroundVolume();
   })();
   pendingCreditsStart = task;
   const clearPendingStart = () => {
@@ -1129,45 +1641,57 @@ function playSlowShockCredits(nextKey?: string) {
 }
 
 /**
- * Stop the ED element owned by an older native credits overlay. The returned
- * boolean records that this teardown actually released the song, so a later
- * unrelated overlay close cannot clear a newly started ED from another path.
+ * Detach the ED song owned by a finished/skipped credits overlay and let it
+ * fade out smoothly instead of cutting off abruptly. Detaching clears the
+ * reader's BGM/ED references first so the next node's reset/audio update
+ * cannot pause the element mid-fade; the fade interval always reaches zero
+ * and pauses the element even when the overlay was skipped early.
  */
-function stopOldEdSong(): NativeOldEdId | null {
-  const owned = oldEdSongElement;
-  const endingId = oldEdSongId.value;
-  if (owned === null && endingId === null) return null;
-  if (owned !== null) owned.pause();
-  // In case an earlier path lost the direct element reference, the reader's
-  // sole BGM element is still the owned ED when an ending id is active.
-  if (backgroundMusic !== null && backgroundMusic !== owned) {
-    backgroundMusic.pause();
+function releaseCreditsSongForFade(includeCreditsBgm = false) {
+  const hadOldEd = oldEdSongElement !== null || oldEdSongId.value !== null
+    || oldEdSongStartedAt.value !== null;
+  const hadSlowShock = slowShockSongStartedAt.value !== null;
+  let audio: HTMLAudioElement | null = null;
+  if (hadOldEd) {
+    audio = oldEdSongElement ?? backgroundMusic;
+  } else if (hadSlowShock || includeCreditsBgm) {
+    audio = backgroundMusic;
   }
-  if (backgroundMusic !== null && (backgroundMusic === owned || endingId !== null)) {
-    backgroundMusic = null;
-    lastAudioPlay = null;
-    lastBGM = '';
-    startTime = 0;
+  if (audio !== null) {
+    if (backgroundMusic === audio) {
+      backgroundMusic = null;
+      lastBGM = '';
+      startTime = 0;
+    }
+    if (oldEdSongElement === audio) oldEdSongElement = null;
+    if (hadOldEd || hadSlowShock) lastAudioPlay = null;
   }
   oldEdSongElement = null;
   oldEdSongStartedAt.value = null;
   oldEdSongId.value = null;
-  return endingId;
+  slowShockSongStartedAt.value = null;
+  if (audio === null) return;
+  if (audio.paused) {
+    return;
+  }
+  fadeAudioOut(audio, OLD_ED_FADE_OUT_MS, 'video');
 }
 
 /** After a credits roll closes from the timeline node, move to the next node. */
 function onStoryVideoFinish() {
   applyNativeVideoEndBackground();
-  const finishedOldEd = stopOldEdSong();
-  slowShockSongStartedAt.value = null;
+  releaseCreditsSongForFade();
+  if (creditsReturnHome) {
+    creditsReturnHome = false;
+    pendingCreditsNextKey = null;
+    emit('home', { preserveProgress: true });
+    return;
+  }
   if (!pendingCreditsNextKey) {
     return;
   }
   const target = pendingCreditsNextKey;
   pendingCreditsNextKey = null;
-  if (finishedOldEd !== null && getNativeOldEd(finishedOldEd).creditsStory === target) {
-    suppressNativeOldEdCueFor = target;
-  }
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   navigateTo(target);
 }
@@ -1180,6 +1704,15 @@ function clearFxGate() {
   const resolve = fxGateResolve;
   fxGateResolve = undefined;
   resolve?.();
+}
+
+/** Release every pending display gate when motion/mask/textbox is disabled. */
+function clearDisplayGates() {
+  clearFxGate();
+  pendingFxGateMs = 0;
+  pendingFxDisplayGateMs = 0;
+  pendingBoxGoneVisualGateDeadline = 0;
+  fxDisplayGateActive.value = false;
 }
 
 function waitFxGate(durationMs: number): Promise<void> {
@@ -1203,20 +1736,29 @@ function resetCgEffects() {
   // Non-blocking videos have no waiting resolver but still own the overlay.
   nativeVideoRestoreBackground = null;
   closeStoryVideo();
+  scene.value?.cancelCutinReveal?.();
+  postStoryVideoPlayed = false;
+  resetCutinCurtain();
   pendingDroppedBgmPaths = [];
   pendingBoxGoneClips = [];
   pendingBoxGoneVisuals = [];
   pendingBoxGoneVisualGateDeadline = 0;
   currentLineEndsBoxGoneNode = false;
+  deferredBoxGoneBlank = false;
   hasDisplayedDialogue = false;
   nativeInputBox.value = null;
+  nativeShootPanel.value = null;
+  shootPanelExiting.value = false;
+  resetShootPanelPostProcess();
   postVideoRevealDeadline = 0;
   commonFxCodes.value = [];
-  nativeFxFallbackCodes.value = [];
+  nativeFxFallbackCodes.value = [...DEFAULT_NATIVE_FX_FALLBACKS];
   pendingFxGateMs = 0;
   pendingFxDisplayGateMs = 0;
+  fxDisplayGateActive.value = false;
   suppressCompiledClassFade.value = false;
   nativeMaskCueOnTurn = false;
+  queuedMaskReveal = null;
   cgScratch.value = false;
   cgFrame.value = false;
   cgPan.value = false;
@@ -1224,11 +1766,119 @@ function resetCgEffects() {
   hitSeaCatKey.value += 1;
   visualFxCommand.value = null;
   visualFxReset.value += 1;
+  scene.value?.cancelMaskFx?.();
   cgSpark.value = false;
   cgSparkDelay.value = 0;
   fxClips.value = [];
   controllerShakeCommand.value = null;
   eyeOpenRevision.value = 0;
+}
+
+/**
+ * A new background or eye-open reveal clears any full-stage black/white mask
+ * left over from the previous beat. Native scripts use these as scene
+ * transitions even when no explicit BlackMask2/WhiteMask2 follows; leaving the
+ * mask opaque would cover the rest of the node.
+ */
+function clearActiveMaskOverlay() {
+  const kept = fxClips.value.filter(
+    ({ name }) => !/^(?:BlackMask1|BlackMask2|BlackPoint1|BlackPoint2)$/.test(name),
+  );
+  if (kept.length !== fxClips.value.length) {
+    fxClips.value = kept;
+  }
+  scene.value?.cancelMaskFx?.();
+  visualFxCommand.value = null;
+  queuedMaskReveal = null;
+  pendingFxGateMs = 0;
+  pendingBoxGoneVisualGateDeadline = 0;
+}
+
+/**
+ * True when a later compiled line already supplies this cover's scripted
+ * counterpart reveal. Native pairs can span dialogue paragraphs (chapter 1
+ * BlackPoint1 -> lines 34/36 -> BlackPoint2 on 38), so a cover is only
+ * "unresolved" when no reveal remains anywhere ahead.
+ */
+function hasScriptedRevealAhead(counterpart: 'BlackPoint2' | 'BlackMask2' | 'white-out'): boolean {
+  let saved: string | undefined;
+  try {
+    saved = story.saveState();
+    for (let guard = 0; guard < 800; guard += 1) {
+      const next = story.next();
+      if (!next || (next as SelectLine).select) {
+        return false;
+      }
+      const line = next as TextLine;
+      const tags = line.tags as Tags;
+      const avgAnim = (tags as Tags & { avg_anim?: string }).avg_anim ?? '';
+      const cgEffect = (tags as Tags & { cg_effect?: string }).cg_effect ?? '';
+      if (counterpart === 'white-out') {
+        if (/(?:^|;)visual:white-out(?::|;|$)/.test(cgEffect)) {
+          return true;
+        }
+      } else if (
+        avgAnim.split(';').some((entry) => entry.split(',')[0] === counterpart)
+        || cgEffect.split(';').some((entry) => entry.startsWith(`clip:${counterpart}`))
+      ) {
+        return true;
+      }
+      if (tags.background !== undefined && isUsableAssetPath(toText(line.text ?? ''))) {
+        // A background swap clears stale mask overlays; stop looking so a
+        // stuck current dialogue line resolves immediately instead of waiting.
+        return false;
+      }
+    }
+    return false;
+  } catch (_) {
+    return false;
+  } finally {
+    if (saved !== undefined) {
+      story.loadState(saved);
+    }
+  }
+}
+
+/** Fallback for a cover whose scripted reveal is missing: play its native
+ *  counterpart (BlackPoint1→BlackPoint2, BlackMask1→BlackMask2, white-in→
+ *  white-out) instead of popping straight to the next scene. Scripted [blank]
+ *  classes are left untouched so the line settles exactly like the script. */
+function resolveStuckCoverFallback() {
+  const maskAction = scene.value?.unresolvedMaskCounterpart?.();
+  if (maskAction === 'running') {
+    return;
+  }
+  if (maskAction) {
+    if (queuedMaskReveal === maskAction) {
+      // The scripted (or already-requested) counterpart is queued this frame.
+      return;
+    }
+    if (hasScriptedRevealAhead(maskAction)) {
+      return;
+    }
+    pendingFxGateMs = 0;
+    pendingBoxGoneVisualGateDeadline = 0;
+    if (maskAction.startsWith('BlackMask')) {
+      // Shared native mask image: black reveal replaces a stale white mask.
+      visualFxCommand.value = null;
+    }
+    queueFxClip(maskAction, 1, 0);
+    return;
+  }
+  if (visualFxCommand.value?.kind === 'white-in') {
+    if (hasScriptedRevealAhead('white-out')) {
+      return;
+    }
+    visualFxSeq += 1;
+    visualFxCommand.value = {
+      ...visualFxCommand.value,
+      seq: visualFxSeq,
+      kind: 'white-out',
+      delaySeconds: 0,
+      speed: 1,
+      durationSeconds: 1,
+    };
+  }
 }
 
 /** Native AVGBackgroundController.ControlledShake (AVGEffect type 40). */
@@ -1251,11 +1901,18 @@ function applyCgEffectTag(raw: string) {
         playAudio(`/audio/se/${file}.m4a`);
       }
     } else if (kind === 'spark-start') {
+      // Native InvokeSpark returns without instantiating when goParticleSpark
+      // is still live; a repeated start across a transition must keep the
+      // existing emitter running instead of respawning it.
+      if (!cgSpark.value) cgSparkKey.value += 1;
       cgSparkDelay.value = Number(delay) || 0;
       cgSpark.value = true;
-      cgSparkKey.value += 1;
     } else if (kind === 'hide-dialogue') {
       hideDialogueBox.value = true;
+    } else if (kind.startsWith('shoot-panel:')) {
+      const rawLine = Number.parseInt(kind.slice('shoot-panel:'.length), 10);
+      const cue = getNativeShootPanelCue(loadedStoryKey.value, rawLine);
+      if (cue) nativeShootPanel.value = cue;
     } else if (kind === 'box-gone-last') {
       currentLineEndsBoxGoneNode = true;
     } else if (kind.startsWith('tips:')) {
@@ -1276,8 +1933,8 @@ function applyCgEffectTag(raw: string) {
       cgFrame.value = false;
       cgPan.value = false;
     } else if (kind === 'pan-start') {
+      if (!cgPan.value) cgPanKey.value += 1;
       cgPan.value = true;
-      cgPanKey.value += 1;
     } else if (kind === 'bin-slow-in') {
       backgroundSlowInRequested = true;
     } else if (kind === 'narrator-mode') {
@@ -1295,6 +1952,7 @@ function applyCgEffectTag(raw: string) {
       hitSeaCatKey.value += 1;
     } else if (kind === 'eye-open') {
       nativeMaskCueOnTurn = true;
+      currentLineEyeOpen = true;
       eyeOpenRevision.value += 1;
       const eyeMs = effectiveEffectDurationMs(EYE_OPEN_DURATION_MS, motionControls.value, 'masks');
       if (eyeMs > 0) {
@@ -1309,6 +1967,7 @@ function applyCgEffectTag(raw: string) {
       const [, name, speed] = kind.split(':');
       if (/^(BlackMask1|BlackMask2|BlackPoint1|BlackPoint2)$/.test(name)) {
         nativeMaskCueOnTurn = true;
+        currentLineMaskReveal = true;
       }
       queueFxClip(name, Number(speed) || 1);
     } else if (kind.startsWith('visual:')) {
@@ -1319,8 +1978,19 @@ function applyCgEffectTag(raw: string) {
         if (visualEffectPhase(command.kind) === 'dialogueBoxDisappear') {
           pendingBoxGoneVisuals.push(command);
         } else {
+          scene.value?.cancelMaskFx?.();
           visualFxCommand.value = command;
+          currentLineMaskReveal = true;
+          pendingBoxGoneVisualGateDeadline = 0;
         }
+      }
+    } else if (kind.startsWith('boss-cutin:')) {
+      const code = kind.slice('boss-cutin:'.length);
+      const definition = findBossCutinDefinition(code);
+      if (definition) {
+        pendingInlineBossCutin = {
+          video: code, definition, kind: 'cutscene', wait: true,
+        };
       }
     } else if (kind.startsWith('video:')) {
       // Playback is always real-time and controlled by the shared overlay;
@@ -1328,32 +1998,54 @@ function applyCgEffectTag(raw: string) {
       const request = parseStoryVideoDirective(entry);
       const nativeEnding = request ? findNativeOldEdByCode(request.video) : undefined;
       if (request && nativeEnding) {
-        if (suppressNativeOldEdCueFor === loadedStoryKey.value) {
-          // The replay already finished/was skipped and its ED was stopped.
-          // Continue into the post-credits prose without replaying the cue.
-          suppressNativeOldEdCueFor = null;
-        } else {
-          const now = performance.now();
-          const needsSongStart = oldEdSongStartedAt.value === null;
-          const songStartedAt = oldEdSongStartedAt.value ?? now;
-          oldEdSongId.value = nativeEnding.id;
-          oldEdSongStartedAt.value = songStartedAt;
-          // The Credits2 cue opens the native prefab Timeline. Lyric graphics stay
-          // on the actual song clock from the earlier BGM line; BGM is not restarted.
-          videoRuntime.startNativeOldEd(nativeEnding.id, songStartedAt, now);
-          if (needsSongStart) {
-            // Direct entry into a post-credits script (or a timeline replay) has
-            // no prior in-script BGM line: start the ED once at this cue.
-            ensureCreditsMusic({ bgm: nativeEnding.song });
-          }
+        const now = performance.now();
+        const needsSongStart = oldEdSongStartedAt.value === null;
+        const songStartedAt = oldEdSongStartedAt.value ?? now;
+        oldEdSongId.value = nativeEnding.id;
+        oldEdSongStartedAt.value = songStartedAt;
+        // Normal reading finishes the main ending node at this cue; hand off
+        // directly to the matching Post-credits prose node after the overlay.
+        pendingCreditsNextKey = nativeEnding.creditsStory;
+        creditsReturnHome = false;
+        // The Credits2 cue opens the native prefab Timeline. Lyric graphics stay
+        // on the actual song clock from the earlier BGM line; BGM is not restarted.
+        videoRuntime.startNativeOldEd(nativeEnding.id, songStartedAt, now);
+        if (needsSongStart) {
+          // Direct entry into a timeline replay has no prior in-script BGM
+          // line: start the ED once at this cue.
+          ensureCreditsMusic({ bgm: nativeEnding.song });
         }
       } else if (request?.video === '2023SpringEd_2' && isSlowShockStory(loadedStoryKey.value)) {
         const now = performance.now();
         const songStartedAt = slowShockSongStartedAt.value ?? now;
         slowShockSongStartedAt.value = songStartedAt;
+        // Normal reading finishes the ending node at this cue; hand off to
+        // Slow Shock's Post-credits node after the overlay.
+        pendingCreditsNextKey = '-58-3-f20-postcredits.txt';
+        creditsReturnHome = false;
         // The native Credits2 cue owns the opening cards, film and closing
         // cards. Its lyric clock remains anchored to the earlier song line.
         videoRuntime.startSlowShock(songStartedAt, now);
+      } else if (request?.video === '202509Activity_ED1') {
+        // The local in-game ED1 mirror is intentionally absent (YouTube-hosted
+        // Event ED route). Play that hosted ED inline and continue to the
+        // Post-credits node when it ends or is skipped.
+        const hosted = eventEndLinks('EP. 15.9 Quantum Fluctuation')
+          .find((link) => link.kind === 'song');
+        if (hosted) {
+          pendingCreditsNextKey = '-77-a-46-postcredits.txt';
+          creditsReturnHome = false;
+          videoRuntime.startEmbeddedMedia({
+            key: hosted.key,
+            title: hosted.title,
+            label: hosted.label,
+            kind: hosted.kind,
+            url: hosted.url,
+            wait: true,
+          });
+        } else {
+          videoRuntime.startFromDirective(entry);
+        }
       } else {
         videoRuntime.startFromDirective(entry);
       }
@@ -1369,13 +2061,19 @@ function applyCgEffectTag(raw: string) {
       if (/^\d+$/.test(missionId)) {
         playCredits(missionId);
       }
+    } else if (kind === 'npc-news-clear') {
+      // Native <关闭蒙版> (RevertMask) destroys the tracked current common
+      // effect; for the TV news prefabs that means the old plate disappears.
+      commonFxCodes.value = commonFxCodes.value.filter((codeName) => !/^NPC_TV_\d+$/.test(codeName));
     } else if (kind.startsWith('common_fx:')) {
       const [, code] = kind.split(':');
       if (/^[A-Za-z0-9_]+$/.test(code)) {
         if (code.endsWith('_destroy')) {
           const base = code.slice(0, -8);
           commonFxCodes.value = commonFxCodes.value.filter((codeName) => codeName !== base);
-        } else {
+        } else if (!commonFxCodes.value.includes(code)) {
+          // An already-active common effect (rain, fire, petals, ...) stays
+          // running across transitions; re-adding it would retrigger its pools.
           commonFxCodes.value = [...commonFxCodes.value, code];
           playPrefabAudioTriggers(code);
         }
@@ -1570,6 +2268,9 @@ function startBackgroundSlowIn(nextRawUrl: string, nextStyle: string) {
 }
 
 async function nextLine(option?: number) {
+  if (bossCutinBlocking) {
+    return;
+  }
   if (showingHistory.value) {
     return;
   }
@@ -1608,11 +2309,14 @@ async function nextLine(option?: number) {
     }
   }
   let l = story.next(option);
+  let inlineCutinRevealPending = false;
   while (l) {
     if ((l as SelectLine).select) {
       const line = l as SelectLine;
+      shootPanelExiting.value = false;
       navigationPending.value = false;
       suppressCompiledClassFade.value = false;
+      stopPendingCarriedBgm();
       options.value = line.select;
       // Persist the exact interpreter state while the choice is on screen so
       // "back to the choice" can restore it even after this file is finished.
@@ -1640,8 +2344,17 @@ async function nextLine(option?: number) {
     currentLineEndsBoxGoneNode = false;
     backgroundSlowInRequested = false;
     currentLineNarratorMode = false;
+    currentLineMaskReveal = false;
+    lineQueuedMaskClip = false;
+    currentLineEyeOpen = false;
     if (cgEffectTag) {
       applyCgEffectTag(cgEffectTag);
+    }
+    if (nativeShootPanel.value) {
+      // Native ShootingRange panel halts the line flow until CompleteDestory.
+      stopPendingCarriedBgm();
+      navigationPending.value = false;
+      return;
     }
     if (pendingCreditsStart) {
       const creditsStartGeneration = loadGeneration;
@@ -1650,6 +2363,23 @@ async function nextLine(option?: number) {
       // eslint-disable-next-line no-await-in-loop
       await pendingCreditsStart;
       if (disposed || creditsStartGeneration !== loadGeneration) {
+        return;
+      }
+    }
+    if (pendingFxGateMs > 0) {
+      const gateMs = pendingFxGateMs;
+      pendingFxGateMs = 0;
+      const gateGeneration = loadGeneration;
+      // Native Effect1FinishHandle: RunFast starts at box-gone and gates the
+      // following script node, so the old backdrop stays frozen and zoomed
+      // until the effect has completed (or the reader advances to skip it).
+      // This must run before the new node's lineStart clips are queued:
+      // otherwise the reveal clip (BlackMask2) cancels the fade-to-black clip
+      // (BlackMask1) while the gate is still waiting, and the blackout finishes
+      // before the next line even appears.
+      // eslint-disable-next-line no-await-in-loop
+      await waitFxGate(gateMs);
+      if (disposed || gateGeneration !== loadGeneration) {
         return;
       }
     }
@@ -1672,18 +2402,42 @@ async function nextLine(option?: number) {
     if (ctrlShakeTag) {
       applyControllerShakeTag(ctrlShakeTag);
     }
-    if (pendingFxGateMs > 0) {
-      const gateMs = pendingFxGateMs;
-      pendingFxGateMs = 0;
-      const gateGeneration = loadGeneration;
-      // Native Effect1FinishHandle: RunFast starts at box-gone and gates the
-      // following script node, so the old backdrop stays frozen and zoomed
-      // until the effect has completed (or the reader advances to skip it).
+    // Inline boss cut-in: the cue rides the line shown AFTER the lead-in, so
+    // play the battle movie (curtain, native SFX, Skip-only control) before
+    // revealing that reaction line. This allows a dramatic mid-node beat
+    // instead of restricting cut-ins to story-part boundaries.
+    if (pendingInlineBossCutin) {
+      const cutin = pendingInlineBossCutin;
+      pendingInlineBossCutin = null;
+      stopPendingCarriedBgm();
+      scene.value?.prepareCutinReveal?.();
+      const inlineGeneration = loadGeneration;
+      // Mid-node cut-ins return to the same scene, so keep the current BGM
+      // element (faded out by the sequence) and resume it at the same point.
+      const inlineBgm = backgroundMusic && !backgroundMusic.paused
+        && backgroundMusic !== oldEdSongElement ? backgroundMusic : null;
+      const inlineBgmPath = lastBGM;
+      // Hold the curtain after the movie: the reaction line is prepared hidden
+      // behind it, then the curtain lifts and portraits/textbox enter exactly
+      // like the start of a fresh story node.
       // eslint-disable-next-line no-await-in-loop
-      await waitFxGate(gateMs);
-      if (disposed || gateGeneration !== loadGeneration) {
+      await playBossCutinSequence([cutin], { holdCurtain: true });
+      if (disposed || inlineGeneration !== loadGeneration || navigationPending.value) {
         return;
       }
+      if (inlineBgm && inlineBgmPath) {
+        cancelAudioFade(inlineBgm);
+        try {
+          // Assign before sampling the bus: currentBackgroundVolume() reads
+          // backgroundMusic to detect credits/ED songs.
+          backgroundMusic = inlineBgm;
+          inlineBgm.volume = currentBackgroundVolume();
+          lastBGM = inlineBgmPath;
+          startTime = inlineBgm.currentTime;
+          inlineBgm.play().catch(() => {});
+        } catch (_) { /* detached media */ }
+      }
+      inlineCutinRevealPending = true;
     }
     // Hold the script while any native movie overlay is still up, including
     // wait=0 ink/eye/noise cues. Otherwise the next line commits unseen under
@@ -1693,6 +2447,7 @@ async function nextLine(option?: number) {
     if (videoRuntime.blocksNextLine || videoRuntime.active !== null) {
       // A movie boundary is a scene boundary: never leave the outgoing box
       // open under/after the movie or suppress the incoming line's reveal.
+      stopPendingCarriedBgm();
       scene.value?.prepareDialogForVideo?.();
       const videoGeneration = loadGeneration;
       const waitedCredits = videoRuntime.credits !== null;
@@ -1702,6 +2457,12 @@ async function nextLine(option?: number) {
       // eslint-disable-next-line no-await-in-loop
       await waitForVideo();
       if (disposed || videoGeneration !== loadGeneration) {
+        return;
+      }
+      // A closing credits/ending overlay may already have routed to the next
+      // node (normal reading or timeline replay). Do not resume this old
+      // node's line loop and race a second navigation/end transition.
+      if (navigationPending.value) {
         return;
       }
       if (!waitedCredits && !waitedSlowShock && !waitedOldEd
@@ -1724,6 +2485,9 @@ async function nextLine(option?: number) {
     if (tags.classes) {
       updateClasses(tags.classes);
     }
+    if (currentLineEyeOpen && !currentLineMaskReveal) {
+      clearActiveMaskOverlay();
+    }
 
     if (tags.background !== undefined) {
       const nextBackground = toText(line.text);
@@ -1735,12 +2499,19 @@ async function nextLine(option?: number) {
         // AVGBackgroundController destroys the HitSeaCat clone when the base
         // background is replaced (prologue start0 line12 / recollection).
         hitSeaCat.value = false;
+        const backgroundChanged = background.value !== nextBackground || style.value !== display;
         if (backgroundSlowInRequested) {
           startBackgroundSlowIn(nextBackground, display);
         } else {
           finishBackgroundSlowIn();
           background.value = nextBackground;
           style.value = display;
+        }
+        // A background swap is a scene reveal: drop any stale full-stage black
+        // mask left open from an earlier transition (unless this same line
+        // starts a new mask reveal such as BlackMask2).
+        if (backgroundChanged && !currentLineMaskReveal) {
+          clearActiveMaskOverlay();
         }
       }
     } else if (tags.se !== undefined) {
@@ -1756,12 +2527,38 @@ async function nextLine(option?: number) {
       // Staging-only blank lines at the end of a file are not reader turns.
       // Leave the last real line untouched so the completion panel appears
       // over it, instead of over an extra empty click or a wiped-out text box.
+      // Suppress the legacy compiled CSS fade for native mask turns before any
+      // gate wait: the incoming background/classes may already be committed
+      // while the previous turn's sprites are still on stage, and the CSS
+      // fade-in would otherwise re-animate those outgoing portraits over the
+      // new background during a BlackPoint/eye/narrator gate.
+      // Fail-safe: a black/white cover whose reveal is missing must never
+      // leave the stage opaque under the next dialogue turn; finish it with
+      // its native counterpart reveal instead of popping abruptly.
+      if (!nativeMaskCueOnTurn && !currentLineMaskReveal && !lineQueuedMaskClip) {
+        resolveStuckCoverFallback();
+      }
+      suppressCompiledClassFade.value = nextCompiledFadeSuppression(
+        suppressCompiledClassFade.value,
+        classes.value.includes('fade-in'),
+        nativeMaskCueOnTurn || lineQueuedMaskClip,
+      );
       if (pendingFxDisplayGateMs > 0) {
         const gateMs = pendingFxDisplayGateMs;
         pendingFxDisplayGateMs = 0;
         const gateGeneration = loadGeneration;
-        // eslint-disable-next-line no-await-in-loop
-        await waitFxGate(gateMs);
+        // Hold the stage on the incoming transition: the previous turn's
+        // portraits and textbox must not linger over the new background while
+        // BlackPoint2 (or another line-start native reveal) is still playing.
+        fxDisplayGateActive.value = true;
+        try {
+          // eslint-disable-next-line no-await-in-loop
+          await waitFxGate(gateMs);
+        } finally {
+          if (gateGeneration === loadGeneration) {
+            fxDisplayGateActive.value = false;
+          }
+        }
         if (disposed || gateGeneration !== loadGeneration) {
           return;
         }
@@ -1784,29 +2581,47 @@ async function nextLine(option?: number) {
       // Native CGDelay type31: leaving this displayed turn waits max(2*d)
       // unscaled real time after its box-disappear animation completes.
       currentCgDelayGateMs = lineCgDelayGateMs;
-      suppressCompiledClassFade.value = nextCompiledFadeSuppression(
-        suppressCompiledClassFade.value,
-        classes.value.includes('fade-in'),
-        nativeMaskCueOnTurn,
-      );
+      shootPanelExiting.value = false;
       navigationPending.value = false;
       narratorMode.value = currentLineNarratorMode;
       nativeInputBox.value = getNativeInputBoxCue(loadedStoryKey.value, line.text);
+      stopPendingCarriedBgm();
       updateLine(line.text, tags);
       hasDisplayedDialogue = true;
+      if (inlineCutinRevealPending) {
+        inlineCutinRevealPending = false;
+        bossCutinBlocking = true;
+        const revealGeneration = loadGeneration;
+        // Lift the curtain first; while it fades only the incoming background
+        // is visible. Once fully gone, play the normal node-start portrait and
+        // textbox entrance animations.
+        cutinCurtainOpacity.value = 0;
+        // eslint-disable-next-line no-await-in-loop
+        await delayWall(CUTIN_CURTAIN_FADE_MS);
+        if (disposed || revealGeneration !== loadGeneration) {
+          bossCutinBlocking = false;
+          return;
+        }
+        scene.value?.revealAfterCutin?.();
+        bossCutinBlocking = false;
+      }
       afterAdvance();
       return;
-    } else if (pendingBoxGoneClips.length > 0 || pendingBoxGoneVisuals.length > 0) {
-      // A staging-only blank paragraph (no visible dialogue text) ends a raw
+    } else if ((pendingBoxGoneClips.length > 0 || pendingBoxGoneVisuals.length > 0)
+      && currentLineEndsBoxGoneNode) {
+      // A staging-only final paragraph (no visible dialogue text) ends a raw
       // node whose dialogue box never appears. Fire its box-gone effects now,
       // like native, instead of leaving them pending to fire on a later line's
       // advance (which blacked out Chaos' Abyss III and other stage-only cues).
+      // Internal empty '+' pages of a visible raw node keep the batch pending
+      // until the marked final paragraph (box-gone-last).
       // Before the first visible turn there is no outgoing dialogue box: opening
       // BlackMask1 cues (e.g. Departure Time I raw1) must not leave an opaque
       // mask over the opening narration when the following node has no reveal.
       if (!hasDisplayedDialogue) {
         pendingBoxGoneClips = [];
         pendingBoxGoneVisuals = [];
+        deferredBoxGoneBlank = false;
       }
       flushBoxGoneClips();
     }
@@ -1826,7 +2641,56 @@ async function nextLine(option?: number) {
     }
     l = story.next();
   }
+  // Stage-only mid-chapter PVs (battle_action_config 9999 M4OGAScutin for
+  // All-Devouring Sea of Flowers - Combat) run after the story node finishes,
+  // matching native where the combat stage starts after the story stage.
+  if (!postStoryVideoPlayed) {
+    const postStoryVideo = getStoryVideoCues(loadedStoryKey.value)
+      .find((cue) => cue.afterStory);
+    if (postStoryVideo) {
+      postStoryVideoPlayed = true;
+      fadeOutCurrentAudio(CUTIN_AUDIO_FADE_MS);
+      const request = videoRuntime.startFromDirective(
+        `video:${postStoryVideo.video}:${postStoryVideo.kind}:${postStoryVideo.wait ? 1 : 0}`,
+      );
+      getStageCutinSoundEvents(postStoryVideo.video).forEach((event) => {
+        if (!/^[A-Za-z0-9_]+\.m4a$/.test(event.asset)) return;
+        const timer = setTimeout(
+          () => playAudio(`/audio/se/${event.asset}`, { bus: 'video' }),
+          event.atMs,
+        );
+        postStoryCutinTimers.push(timer);
+      });
+      if (request) {
+        const videoGeneration = loadGeneration;
+        // eslint-disable-next-line no-await-in-loop
+        await waitForVideo();
+        clearPostStoryCutinTimers();
+        fadeOutCutinSound(CUTIN_AUDIO_FADE_MS);
+        if (disposed || videoGeneration !== loadGeneration) {
+          return;
+        }
+        if (navigationPending.value) {
+          return;
+        }
+      }
+    }
+  }
+  if (!postStoryBossCutinsPlayed) {
+    const bossCutins = getBossCutinsForStory(loadedStoryKey.value);
+    if (bossCutins.length > 0) {
+      postStoryBossCutinsPlayed = true;
+      // eslint-disable-next-line no-await-in-loop
+      await playBossCutinSequence(bossCutins);
+      if (disposed || navigationPending.value) {
+        return;
+      }
+    }
+  }
   visualFxCommand.value = null;
+  scene.value?.cancelMaskFx?.();
+  stopPendingCarriedBgm();
+  queuedMaskReveal = null;
   pendingBoxGoneVisuals = [];
   pendingBoxGoneVisualGateDeadline = 0;
   options.value = [];
@@ -1836,6 +2700,7 @@ async function nextLine(option?: number) {
     text.value = '<i>End of story</i>';
   }
   ended.value = true;
+  shootPanelExiting.value = false;
   suppressCompiledClassFade.value = false;
   navigationPending.value = false;
   if (canPersist.value) {
@@ -1955,13 +2820,27 @@ function advanceAfterDialogHide(option?: number) {
  * next line which triggers its reveal. Motion-disabled settings advance
  * immediately; any click/Space while hiding skips straight to the next line.
  */
+function playInputBoxSound(event: InputBoxSoundEvent) {
+  playAudio(inputBoxSoundUrl(event));
+}
+
 function solveNativeInputBox() {
   nativeInputBox.value = null;
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   requestNextLine();
 }
 
+function solveNativeShootPanel() {
+  shootPanelExiting.value = true;
+  nativeShootPanel.value = null;
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  requestNextLine();
+}
+
 function requestNextLine(option?: number) {
+  if (bossCutinBlocking) {
+    return;
+  }
   // The log is modal for reading progression: Space/click/auto must neither
   // advance the script nor dismiss it. Only the LOG toggle closes the log.
   if (showingHistory.value) {
@@ -1975,6 +2854,11 @@ function requestNextLine(option?: number) {
   }
   // The native InputBox consumes input until the exact passcode is confirmed.
   if (nativeInputBox.value) {
+    cancelAuto();
+    return;
+  }
+  // The native ShootPanel consumes input until the shooting panel completes.
+  if (nativeShootPanel.value) {
     cancelAuto();
     return;
   }
@@ -2070,7 +2954,14 @@ function requestNextLine(option?: number) {
  * line; only this input's skip path completes them early.
  */
 function requestFastAdvance() {
+  if (bossCutinBlocking) {
+    return;
+  }
   if (showingHistory.value || showResumePrompt.value) {
+    cancelAuto();
+    return;
+  }
+  if (nativeShootPanel.value || nativeInputBox.value) {
     cancelAuto();
     return;
   }
@@ -2093,10 +2984,15 @@ function requestFastAdvance() {
     // Only the Skip button may close a movie; fast advance must leave it up.
     return;
   }
-  scene.value?.skipPresentationAnimation();
-  visualFxOverlay.value?.skipVisualEffect?.();
+  // Skimming advances turns quickly but keeps the FX cues themselves:
+  // finish the wall-clock slow-in/bg_move immediately, flush pending box-gone
+  // cues, skip only their completion gates, and let masks, flashes and camera
+  // clips play out normally.
   finishBackgroundMove();
   finishBackgroundSlowIn();
+  flushBoxGoneClipsAtAdvance();
+  pendingFxGateMs = 0;
+  pendingBoxGoneVisualGateDeadline = 0;
   if (fxGateResolve) {
     clearFxGate();
     return;
@@ -2105,7 +3001,6 @@ function requestFastAdvance() {
     cgDelayGate.skip();
     return;
   }
-  flushBoxGoneClipsAtAdvance();
   advanceAfterDialogHide();
 }
 
@@ -2193,8 +3088,15 @@ async function dismissCreditsWithFade() {
       return;
     }
     const nextKey = pendingCreditsNextKey;
+    const returnHome = creditsReturnHome;
     pendingCreditsNextKey = null;
+    creditsReturnHome = false;
+    releaseCreditsSongForFade(true);
     videoRuntime.finish();
+    if (returnHome) {
+      emit('home', { preserveProgress: true });
+      return;
+    }
     if (nextKey) {
       // Timeline-node path: the next node takes over while the veil is opaque.
       // eslint-disable-next-line @typescript-eslint/no-use-before-define
@@ -2219,7 +3121,8 @@ async function dismissCreditsWithFade() {
   }
 }
 
-function resetScene(preserveOldEdSong = false) {
+function resetScene(preserveOldEdSong = false, preservePlayingBgm = false) {
+  gameplayFallbackBgm = '';
   cancelBackgroundSlowIn();
   narratorMode.value = false;
   background.value = '';
@@ -2233,22 +3136,42 @@ function resetScene(preserveOldEdSong = false) {
   text.value = '';
   ended.value = false;
   options.value = [];
+  pendingCarriedBgm = null;
   if (preserveOldEdSong) {
     // The credits-bearing node hands over to its post-credits script while
     // the ED song is already playing. Keep that actual audio element (and its
     // song clock) running; stop only one-shot SFX from the previous node.
-    Array.from(playingEffects).forEach((player) => player.pause());
-    playingEffects.clear();
+    stopEffectAudio();
+  } else if (preservePlayingBgm && backgroundMusic !== null && lastBGM !== ''
+    && !backgroundMusic.paused && !backgroundMusic.ended) {
+    // The next node may open on the same soundtrack; keep the current element
+    // running until its first audio cue or first dialogue confirms/replaces it.
+    postStoryCutinTimers.forEach(clearTimeout);
+    postStoryCutinTimers = [];
+    stopEffectAudio();
+    if (oldEdSongElement !== null && oldEdSongElement !== backgroundMusic) {
+      oldEdSongElement.pause();
+    }
+    oldEdSongElement = null;
+    lastAudioPlay = null;
+    pendingCarriedBgm = {
+      src: lastBGM,
+      key: canonicalAudioUrl(lastBGM),
+      element: backgroundMusic,
+    };
   } else {
     stopAllAudio();
     slowShockSongStartedAt.value = null;
     oldEdSongStartedAt.value = null;
     oldEdSongId.value = null;
   }
-  history.splice(0);
+  if (!props.preserveHistory) history.splice(0);
 }
 
 function advanceHoldTick(): boolean {
+  if (bossCutinBlocking) {
+    return false;
+  }
   // The log is modal: never dismiss or advance it, and stop the hold so it
   // cannot leak into whatever is underneath after the modal closes.
   if (showingHistory.value || showResumePrompt.value) {
@@ -2292,9 +3215,6 @@ async function updateStory(chunk?: string, restart = false) {
     return;
   }
   const nextStoryName = storyKey.value.replace(/\\/g, '/').replace(/^.*\//, '');
-  if (suppressNativeOldEdCueFor !== null && suppressNativeOldEdCueFor !== nextStoryName) {
-    suppressNativeOldEdCueFor = null;
-  }
   const preserveOldEdSong = !restart
     && oldEdSongStartedAt.value !== null
     && oldEdSongId.value !== null
@@ -2306,6 +3226,7 @@ async function updateStory(chunk?: string, restart = false) {
     oldEdSongId.value = null;
   }
   pendingCreditsNextKey = null;
+  creditsReturnHome = false;
   navigationPending.value = true;
   const generation = loadGeneration + 1;
   loadGeneration = generation;
@@ -2322,7 +3243,7 @@ async function updateStory(chunk?: string, restart = false) {
     clearTimeout(progressTimer);
     progressTimer = undefined;
   }
-  const switchingNode = !restart && loadedStoryKey.value !== '';
+  const switchingNode = !restart && loadedStoryKey.value !== '' && !props.instantNodeChanges;
   if (switchingNode) {
     await coverNodeTransition(generation);
     if (disposed || generation !== loadGeneration) {
@@ -2332,8 +3253,21 @@ async function updateStory(chunk?: string, restart = false) {
   // Hide the previous story's end/resume overlays immediately; the parent's
   // loading prop is cleared before the new chunk finishes compiling here.
   preloading.value = true;
-  const s = chunk ?? await getGlobalStory();
+  let s: string;
+  try {
+    s = chunk ?? await getGlobalStory();
+  } catch {
+    if (!disposed && generation === loadGeneration) {
+      clearNodeTransitionTimer();
+      nodeTransitionActive.value = false;
+      preloading.value = false;
+      navigationPending.value = false;
+    }
+    return;
+  }
   if (disposed || s.trim() === '') {
+    clearNodeTransitionTimer();
+    nodeTransitionActive.value = false;
     preloading.value = false;
     navigationPending.value = false;
     return;
@@ -2351,14 +3285,37 @@ async function updateStory(chunk?: string, restart = false) {
   resumeRecord.value = undefined;
   endPanelDismissed.value = false;
   hideText.value = false;
-  resetScene(preserveOldEdSong);
+  const carriedSpark = cgSpark.value;
+  resetScene(preserveOldEdSong, switchingNode || props.continuousBgm);
   resetBackgroundMove();
   resetCgEffects();
-  await story.reload(s);
+  // Native goParticleSpark lives on AVGController across story files: when the
+  // incoming node re-declares <火花> before any <关闭火花>, keep the existing
+  // emitter running rather than resetting and respawning it.
+  if (carriedSpark && storyHasActiveSparkStart(storyKey.value)) {
+    cgSpark.value = true;
+  }
+  try {
+    await story.reload(s);
+  } catch {
+    if (!disposed && generation === loadGeneration) {
+      resetCgEffects();
+      clearNodeTransitionTimer();
+      nodeTransitionActive.value = false;
+      preloading.value = false;
+      navigationPending.value = false;
+    }
+    return;
+  }
   if (disposed || generation !== loadGeneration) {
     return;
   }
   loadedStoryKey.value = storyKey.value;
+  gameplayFallbackBgm = props.fallbackBgm ?? getGameplayBgmFallback(storyKey.value) ?? '';
+  if (gameplayFallbackBgm !== '' && !preserveOldEdSong
+    && (backgroundMusic === null || pendingCarriedBgm !== null)) {
+    updateAudio(gameplayFallbackBgm);
+  }
   if (props.resetKeys && props.resetKeys.length > 0) {
     setStoriesRead(props.resetKeys.filter((key) => key !== loadedStoryKey.value), false);
   }
@@ -2447,13 +3404,31 @@ function chooseDisplayedOption(option: number) {
 
 function applySnapshot(snapshot: StorySnapshot) {
   cancelBackgroundSlowIn();
-  narratorMode.value = false;
+  stopEffectAudio();
+  pendingCarriedBgm = null;
+  narratorMode.value = snapshot.narratorMode === true;
+  hideDialogueBox.value = snapshot.hideDialogue === true;
+  nativeDialogueTip.value = snapshot.dialogueTip ?? '';
+  nativeInputBox.value = snapshot.nativeInputBox ?? null;
+  nativeShootPanel.value = snapshot.nativeShootPanel ?? null;
+  shootPanelExiting.value = false;
   background.value = snapshot.background;
   style.value = snapshot.style;
   classes.value = [...snapshot.classes];
   narrator.value = snapshot.narrator;
   narratorColor.value = snapshot.narratorColor;
   remote.value = new Set(snapshot.remote);
+  if (snapshot.backgroundRect) {
+    backgroundRect.value = { ...snapshot.backgroundRect };
+    backgroundController.value = {
+      pivotX: snapshot.backgroundRect.pivotX,
+      pivotY: snapshot.backgroundRect.pivotY,
+      sizeDelta: snapshot.backgroundRect.sizeDelta,
+    };
+  } else {
+    backgroundRect.value = null;
+    backgroundController.value = { ...NATIVE_BACKGROUND_REST };
+  }
   const restoredSprites = snapshot.sprites.flatMap((saved) => {
     const image = story.getImage(saved.key);
     if (!image) {
@@ -2470,16 +3445,30 @@ function applySnapshot(snapshot: StorySnapshot) {
   resetSpritePresentation(restoredSprites);
   options.value = snapshot.options ?? [];
   ended.value = snapshot.ended;
+  cgSpark.value = snapshot.cgSpark === true;
+  cgSparkDelay.value = Number(snapshot.cgSparkDelay) || 0;
+  if (cgSpark.value) cgSparkKey.value += 1;
+  cgScratch.value = snapshot.cgScratch === true;
+  cgFrame.value = snapshot.cgFrame === true;
+  cgPan.value = snapshot.cgPan === true;
+  if (cgPan.value) cgPanKey.value += 1;
+  hitSeaCat.value = snapshot.hitSeaCat === true;
+  if (hitSeaCat.value) hitSeaCatKey.value += 1;
+  commonFxCodes.value = [...(snapshot.commonFx ?? [])];
+  commonFxCodes.value.forEach((code) => playPrefabAudioTriggers(code));
   const restoredText = cleanStoryText(snapshot.text);
   text.value = restoredText;
   scene.value?.showTextInstant(restoredText);
 
+  slowShockSongStartedAt.value = null;
+  oldEdSongId.value = null;
+  oldEdSongStartedAt.value = null;
+  oldEdSongElement = null;
   if (snapshot.bgm?.src) {
     backgroundMusic?.pause();
     const cachedAudio = getPreloadedAudio(snapshot.bgm.src);
     const audio = cachedAudio ?? new Audio(resolveMediaUrl(snapshot.bgm.src));
     audio.loop = true;
-    audio.volume = settings.volume;
     lastBGM = snapshot.bgm.src;
     startTime = snapshot.bgm.time;
     if (isSlowShockStory(loadedStoryKey.value) && isSlowShockSongPath(snapshot.bgm.src)
@@ -2506,7 +3495,25 @@ function applySnapshot(snapshot: StorySnapshot) {
       audio.addEventListener('loadedmetadata', restorePlayback, { once: true });
     }
     backgroundMusic = audio;
+    backgroundMusic.volume = currentBackgroundVolume();
+  } else {
+    backgroundMusic?.pause();
+    backgroundMusic = null;
+    lastBGM = '';
+    startTime = 0;
+    lastAudioPlay = null;
+    if (gameplayFallbackBgm !== '') {
+      updateAudio(gameplayFallbackBgm);
+    }
   }
+  (snapshot.effects ?? []).forEach((effect) => {
+    if (!effect?.src) return;
+    playAudio(effect.src, {
+      startTime: effect.time,
+      ...(effect.loop === undefined ? {} : { loop: effect.loop }),
+      ...(effect.videoBus ? { bus: 'video' as const } : {}),
+    });
+  });
 }
 
 function startOver() {
@@ -2586,6 +3593,7 @@ watch(() => settings.reduceMotion, (reduced) => {
   clearNodeTransitionTimer();
   nodeTransitionActive.value = false;
   finishBackgroundSlowIn();
+  clearDisplayGates();
 });
 watch(
   () => [resolvedEffects.value.portraits.enabled, settings.reduceMotion],
@@ -2615,7 +3623,14 @@ watch(
       // Release an in-flight node veil immediately instead of fading it out.
       clearNodeTransitionTimer();
       nodeTransitionActive.value = false;
+      clearDisplayGates();
     }
+  },
+);
+watch(
+  () => resolvedEffects.value.textbox.enabled,
+  (enabled) => {
+    if (!enabled) clearDisplayGates();
   },
 );
 
@@ -2629,7 +3644,14 @@ function storyAdvanceKeyContext(event: KeyboardEvent): boolean {
 }
 
 function handleAdvanceKeyDown(event: KeyboardEvent) {
-  if (!isAdvanceKey(event) || !storyAdvanceKeyContext(event)) {
+  if (props.inactive || !isAdvanceKey(event) || !storyAdvanceKeyContext(event)) {
+    return;
+  }
+  if (bossCutinBlocking) {
+    // A boss cut-in owns the screen until the video ends or Skip is pressed.
+    // Holding Space must not skim through the lead-in or dismiss the movie.
+    event.preventDefault();
+    advanceHold.stop();
     return;
   }
   if (showResumePrompt.value) {
@@ -2682,6 +3704,14 @@ watch(() => settings.holdToSkim, (enabled) => {
     releaseAdvanceHold();
   }
 });
+watch(() => props.inactive, (inactive) => {
+  if (!inactive) return;
+  // A gameplay overlay owns the stage audio while it is visible.
+  if (backgroundMusic) backgroundMusic.pause();
+  pendingCarriedBgm = null;
+  lastAudioPlay = null;
+  stopEffectAudio();
+});
 watch(showingHistory, (open) => {
   if (open) {
     cancelAuto();
@@ -2689,10 +3719,28 @@ watch(showingHistory, (open) => {
     scheduleAuto();
   }
 });
-watch(() => settings.volume, (volume) => {
-  if (backgroundMusic) {
-    backgroundMusic.volume = Math.min(1, Math.max(0, volume));
+watch([
+  () => settings.volume,
+  () => settings.bgmVolume,
+  () => settings.sfxVolume,
+  () => settings.pvVolume,
+  () => videoRuntime.credits?.key ?? null,
+  () => oldEdSongId.value,
+  () => slowShockSongStartedAt.value,
+], () => {
+  applyBackgroundVolume();
+  const video = effectivePvVolume();
+  if (oldEdSongElement && oldEdSongElement !== backgroundMusic) {
+    oldEdSongElement.volume = video;
   }
+  // Live slider changes must reach every active one-shot/looping SE voice,
+  // including timed M4 cut-in UI/shot clips, not only BGM.
+  const sfx = effectiveSfxVolume();
+  playingEffects.forEach((voice, player) => {
+    const audio = player;
+    audio.volume = voice.videoBus ? video : sfx;
+  });
+  syncActiveAudioFades();
 });
 const autoContinues = computed(() => auto.value && !!props.nextSuggestion
   && !props.nextSuggestion.alternativeBranch
@@ -2709,17 +3757,30 @@ const endTitle = computed(() => {
 });
 
 const viewport = ref({ width: window.innerWidth, height: window.innerHeight });
-const coarsePointer = ref(window.matchMedia('(pointer: coarse)').matches);
 function updateViewport() {
   viewport.value = { width: window.innerWidth, height: window.innerHeight };
-  coarsePointer.value = window.matchMedia('(pointer: coarse)').matches;
+  // Compact CSS must follow the logical (unrotated) viewport under Safari's
+  // forced-landscape fallback, not the physical portrait media query axes.
+  const logical = logicalViewportSize(viewport.value.width, viewport.value.height);
+  document.documentElement.dataset.logicalCompact = String(
+    readerUsesNormalizedLayout(logical.width, logical.height),
+  );
+  document.documentElement.dataset.timelineCompact = String(
+    timelineUsesCompactLayout(logical.width, logical.height),
+  );
 }
 
+/** Logical (unrotated) viewport; reactive to resize, orientation and lock. */
+// Toggling settings.landscapeLock calls updateViewport(), which replaces the
+// viewport ref even when the raw window dimensions did not change.
+const logicalViewport = computed(
+  () => logicalViewportSize(viewport.value.width, viewport.value.height),
+);
 const timelineEntries = computed(() => props.timeline ?? []);
 const timelineIndex = computed(() => timelineCurrentIndex(timelineEntries.value, storyKey.value));
 const timelineNodeWidth = computed(() => {
-  const { width } = viewport.value;
-  return timelineNodeWidthForViewport(width, coarsePointer.value);
+  const { width, height } = logicalViewport.value;
+  return timelineNodeWidthForViewport(width, timelineUsesCompactLayout(width, height));
 });
 const timelineProgressPx = computed(() => {
   const entries = timelineEntries.value;
@@ -2737,15 +3798,8 @@ const timelineAriaLabel = computed(() => {
   return 'Open story timeline';
 });
 
-function fakeLandscapeActive() {
-  return settings.landscapeLock && window.matchMedia('(orientation: portrait)').matches;
-}
-function logicalViewport() {
-  const { width, height } = viewport.value;
-  return fakeLandscapeActive() ? { width: height, height: width } : { width, height };
-}
 function defaultTextHeight() {
-  const { width, height } = logicalViewport();
+  const { width, height } = logicalViewport.value;
   // Native default outer box is 26.301vmin; borders (0.422vmin), narrator row
   // (3.657vmin) and the text top margin (4.45vmin) leave this text height.
   // Device-normalized vmin keeps both phone orientations at the same logical
@@ -2755,14 +3809,14 @@ function defaultTextHeight() {
   return defaultReaderTextHeight(
     width,
     height,
-    readerUsesNormalizedLayout() ? 'normalized' : 'native',
+    readerUsesNormalizedLayout(width, height) ? 'normalized' : 'native',
     settings.uiSize / 100,
   );
 }
 
 const textHeight = computed(() => {
   if (showingHistory.value) {
-    return 'calc(100vh - 6em - 24px)';
+    return 'calc(var(--viewport-height, 100vh) - 6em - 24px)';
   }
   return `${settings.textHeight ?? defaultTextHeight()}px`;
 });
@@ -2771,7 +3825,7 @@ const typographyRevision = computed(() => (
 ));
 
 function updateTextHeight(height: number) {
-  const max = Math.max(logicalViewport().height * 0.85, 120);
+  const max = Math.max(logicalViewport.value.height * 0.85, 120);
   settings.textHeight = Math.round(Math.min(Math.max(height, 24), max));
 }
 
@@ -2779,12 +3833,25 @@ function resetTextHeight() {
   settings.textHeight = null;
 }
 
+function updateTextWidth(width: number) {
+  settings.textWidth = width;
+}
+
+function resetTextWidth() {
+  settings.textWidth = null;
+}
+
 const landscape = computed({
   get: () => settings.landscapeLock,
   set: (value: boolean) => { settings.landscapeLock = value; },
 });
 
-const touchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+// Landscape lock is a phone/iOS control. Do not infer a phone from touch
+// hardware alone (desktop Firefox on touchscreen laptops exposes it too).
+const landscapeControl = computed(() => {
+  const { width, height } = logicalViewport.value;
+  return usesLandscapeLockControl(width, height);
+});
 
 const timelineOpen = ref(false);
 const timelineToggleEl = ref<HTMLButtonElement>();
@@ -2891,8 +3958,12 @@ async function toggleFullscreen() {
 }
 
 async function toggleLandscape() {
-  landscape.value = !landscape.value;
-  if (landscape.value) {
+  const next = !landscape.value;
+  landscape.value = next;
+  // Apply the rotated layout class immediately; the settings watcher keeps it
+  // in sync, but Safari may reject the orientation lock before any resize.
+  document.documentElement.classList.toggle('force-landscape', next);
+  if (next) {
     try {
       const el = document.documentElement;
       if (!document.fullscreenElement && el.requestFullscreen) {
@@ -2915,6 +3986,7 @@ async function toggleLandscape() {
       // Ignore: nothing was locked.
     }
   }
+  updateViewport();
 }
 
 function releaseLandscapeMode() {
@@ -2936,6 +4008,7 @@ function releaseLandscapeMode() {
 
 watch(() => settings.landscapeLock, (locked) => {
   document.documentElement.classList.toggle('force-landscape', locked);
+  nextTick(updateViewport);
 }, { immediate: true });
 
 const currentTitle = computed(() => props.storyTitle ?? loadedStoryKey.value);
@@ -2971,9 +4044,11 @@ onMounted(() => {
       timelineOutlineObserver.observe(timelineToggleEl.value);
     }
   });
+  updateViewport();
   window.addEventListener('resize', updateViewport);
   window.addEventListener('orientationchange', updateViewport);
   window.visualViewport?.addEventListener('resize', updateViewport);
+  window.screen?.orientation?.addEventListener?.('change', updateViewport);
   window.addEventListener('pagehide', handlePageHide);
   window.addEventListener('blur', releaseAdvanceHold);
   document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -3002,6 +4077,7 @@ onUnmounted(() => {
   window.removeEventListener('resize', updateViewport);
   window.removeEventListener('orientationchange', updateViewport);
   window.visualViewport?.removeEventListener('resize', updateViewport);
+  window.screen?.orientation?.removeEventListener?.('change', updateViewport);
   window.removeEventListener('pagehide', handlePageHide);
   window.removeEventListener('blur', releaseAdvanceHold);
   document.removeEventListener('visibilitychange', handleVisibilityChange);
@@ -3012,13 +4088,18 @@ onUnmounted(() => {
   document.removeEventListener(ADVANCE_HOLD_START_EVENT, handleGamepadAdvanceHoldStart);
   document.removeEventListener(ADVANCE_HOLD_END_EVENT, handleGamepadAdvanceHoldEnd);
   stopAllAudio();
+  clearAudioFades();
   videoRuntime.finish();
   story.dispose();
+  delete document.documentElement.dataset.logicalCompact;
+  delete document.documentElement.dataset.timelineCompact;
 });
 </script>
 
 <template>
   <story-scene
+    :class="{ 'shoot-panel-active': !!nativeShootPanel || shootPanelExiting,
+      'transition-content-pending': fxDisplayGateActive }"
     ref="scene"
     :story-key="loadedStoryKey"
     :background-rect="backgroundRect"
@@ -3070,8 +4151,11 @@ onUnmounted(() => {
     :narrator-mode="narratorMode"
     resizable
     :text-height="textHeight"
+    :text-width="settings.textWidth"
     @update:text-height="updateTextHeight"
     @reset:text-height="resetTextHeight"
+    @update:text-width="updateTextWidth"
+    @reset:text-width="resetTextWidth"
   >
     <button v-if="menuButton" @click="emit('menu')">
       <svg class="native-menu-icon" xmlns="http://www.w3.org/2000/svg"
@@ -3096,7 +4180,7 @@ onUnmounted(() => {
     </button>
     <button @click="auto = !auto" :class="{ toggled: auto }" :disabled="ended && !auto">
       <svg class="native-auto-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17 24" aria-hidden="true">
-        <path d="M0 0L17 12L0 24Z" fill="#fafcfa" />
+        <path d="M0 0L17 12L0 24Z" fill="currentColor" />
       </svg><span>Auto</span>
       <i v-if="settings.enableGamepad && gamepadStatus.connected"
         class="gamepad-attached-prompt gamepad-attached-prompt--auto" aria-hidden="true">
@@ -3105,12 +4189,10 @@ onUnmounted(() => {
     </button>
     <button @click="hideText = !hideText" :class="{ toggled: hideText }">
       <svg class="native-hide-icon" xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 18" aria-hidden="true">
-        <path fill="none" stroke="currentColor" stroke-width="2"
-          d="M2 9c2.6-4.2 6-6.3 10-6.3S19.4 4.8 22 9c-2.6 4.2-6 6.3-10 6.3S4.6 13.2 2 9Z" />
-        <circle cx="12" cy="9" r="3.2" fill="currentColor" />
-        <path v-if="!hideText" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" d="M3.2 1.7 20.8 17.2" />
+        viewBox="0 0 26 19" aria-hidden="true">
+        <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+          d="M2 12a11.56 11.56 0 0 1 22 0" />
+        <circle cx="13" cy="11" r="3.75" fill="currentColor" />
       </svg>
       <span>{{ hideText ? 'Show' : 'Hide' }}</span>
       <i v-if="settings.enableGamepad && gamepadStatus.connected"
@@ -3118,20 +4200,25 @@ onUnmounted(() => {
         <kbd class="gamepad-key gamepad-key--b">B</kbd>
       </i>
     </button>
-    <button v-if="touchDevice" @click="toggleLandscape" :class="{ toggled: landscape }">
+    <button v-if="landscapeControl" @click="toggleLandscape" :class="{ toggled: landscape }">
       <screen-lock-landscape-filled class="native-land-icon" />
       <span>Land</span>
     </button>
-    <button v-if="!touchDevice" @click="toggleFullscreen" :class="{ toggled: isFullscreen }">
+    <button v-if="!landscapeControl" @click="toggleFullscreen" :class="{ toggled: isFullscreen }">
       <svg class="native-full-icon" xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 18 18" aria-hidden="true">
         <path fill="none" stroke="currentColor" stroke-width="2"
           d="M1 6V1h5M12 1h5v5M17 12v5h-5M6 17H1v-5" />
       </svg><span>{{ isFullscreen ? 'Exit' : 'Full' }}</span>
     </button>
-    <template #ambientFx>
+    <template #ambientFx="{
+      backgroundUrl: ambientBackgroundUrl,
+      backgroundStyle: ambientBackgroundStyle,
+    }">
       <common-effects-layer :codes="proceduralFxCodes" :reduce-motion="settings.reduceMotion"
-        :ambient-effects="resolvedEffects['ambient-particles'].enabled" />
+        :ambient-effects="resolvedEffects['ambient-particles'].enabled"
+        :background-url="ambientBackgroundUrl"
+        :background-style="ambientBackgroundStyle" />
       <native-common-fx-overlay :codes="nativeBelowPortraitFxCodes"
         z-layer="belowPortraits"
         :reduce-motion="settings.reduceMotion"
@@ -3146,14 +4233,21 @@ onUnmounted(() => {
         @native-fallback="onNativeFxFallback" />
     </template>
     <template #overlay>
+      <NativeShootPanel v-if="nativeShootPanel" :cue="nativeShootPanel"
+        :reduce-motion="settings.reduceMotion"
+        :enable-gamepad="settings.enableGamepad"
+        @solved="solveNativeShootPanel" />
       <NativeInputBox v-if="nativeInputBox" :cue="nativeInputBox"
         :reduce-motion="settings.reduceMotion"
-        @solved="solveNativeInputBox" />
+        @solved="solveNativeInputBox"
+        @se="playInputBoxSound" />
       <global-visual-effect-overlay :command="visualFxCommand" :reset-key="visualFxReset"
         ref="visualFxOverlay"
         :effect-controls="resolvedEffects"
         :reduce-motion="settings.reduceMotion"
-        :ambient-effects="resolvedEffects['ambient-particles'].enabled" />
+        :ambient-effects="resolvedEffects['ambient-particles'].enabled"
+        @background-swap="onFlashBackgroundSwap"
+        @portrait-swap="onFlashPortraitSwap" />
       <div class="node-transition-veil" :class="{ active: nodeTransitionActive }"
         :style="{ transitionDuration: `${nodeTransitionDurationMs}ms` }"
         aria-hidden="true"></div>
@@ -3166,6 +4260,8 @@ onUnmounted(() => {
       <native-old-ed-credits-layer v-if="showNativeOldEdEarlyLyrics && oldEdSongId"
         :key="`old-ed-lyrics:${oldEdSongId}:${oldEdSongStartedAt}`"
         :ending-id="oldEdSongId" :song-started-at="oldEdSongStartedAt" />
+      <div class="boss-cutin-curtain" :class="{ white: cutinCurtainWhite }"
+        :style="{ opacity: cutinCurtainOpacity }" aria-hidden="true"></div>
       <story-video-layer :runtime="videoRuntime"
         @native-start="onNativeVideoStart" @finish="onStoryVideoFinish"
         @credits-dismiss="dismissCreditsWithFade" />
@@ -3210,6 +4306,7 @@ onUnmounted(() => {
     <template #topRight>
       <div v-if="!videoSkippable && timeline && timeline.length > 1"
         class="timeline-widget"
+        :class="{ 'timeline-widget--shoot-panel': !!nativeShootPanel }"
         :style="{ '--timeline-node-width': `${timelineNodeWidth}px` }">
         <button ref="timelineToggleEl" class="timeline-toggle"
           :class="{ open: timelineOpen }"
@@ -3218,6 +4315,16 @@ onUnmounted(() => {
           @click="timelineOpen = !timelineOpen">
     <svg class="timeline-frame" aria-hidden="true" :viewBox="timelineViewBox"
       preserveAspectRatio="none">
+            <defs>
+              <filter id="timeline-frame-shadow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur" />
+                <feFlood flood-color="#000" flood-opacity="0.55" result="color" />
+                <feComposite in="color" in2="blur" operator="in" result="shadow" />
+                <feComposite in="shadow" in2="SourceAlpha" operator="out" />
+              </filter>
+            </defs>
+            <path class="timeline-frame-shadow" :d="timelineOutline"
+              filter="url(#timeline-frame-shadow)" />
             <path :d="timelineOutline" stroke-width="1"
               vector-effect="non-scaling-stroke" />
           </svg>
@@ -3247,7 +4354,8 @@ onUnmounted(() => {
               }">
               <template v-for="part in timeline" :key="part.key">
                 <button v-if="part.status === 'media'"
-                  type="button" class="timeline-node media" :class="[part.kind ?? 'external']"
+                  type="button" class="timeline-node media"
+                  :class="[part.kind ?? 'external', { current: part.current }]"
                   :title="part.kind === 'hub' ? part.title
                     : part.kind === 'gameplay' ? `${part.title} - open gameplay map`
                       : `${part.title} - open in reader`"
@@ -3276,149 +4384,39 @@ onUnmounted(() => {
 </template>
 
 <style>
-.timeline-widget {
-  --timeline-node-width: 132px;
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  font-family: 'Noto Sans SC', sans-serif;
+/* Keep the timeline above the ShootPanel stage (native reader chrome). */
+.timeline-widget.timeline-widget--shoot-panel {
+  z-index: 8;
 }
-.timeline-widget.video-skip-mode {
-  z-index: 21;
-}
-.timeline-toggle.video-skip {
-  gap: 0.28em;
-  font-weight: 600;
-  letter-spacing: 0.055em;
-}
-.timeline-skip-chevron {
-  color: #fdb300;
-  font-size: 0.88em;
-  letter-spacing: -0.12em;
-  line-height: 1;
-}
-.timeline-toggle {
-  /* Fixed native desktop metrics on every viewport/pointer type. */
-  --timeline-chamfer: 7px;
-  position: relative;
-  isolation: isolate;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  height: 25px;
-  box-sizing: border-box;
-  /* Keep the right counter clear of the chamfer at every font/zoom. */
-  padding: 0 max(12px, calc(var(--timeline-chamfer) + 4px)) 0 12px;
-  color: #e1e1de;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  font: inherit;
-  font-family: 'Bahnschrift', 'Arial Narrow', 'Roboto Condensed', sans-serif;
-  font-stretch: condensed;
-  font-size: 22px;
-  line-height: 1;
-  letter-spacing: 0.025em;
-  text-transform: uppercase;
-  cursor: pointer;
-  backdrop-filter: blur(5px) saturate(0.88);
-  -webkit-backdrop-filter: blur(5px) saturate(0.88);
-  box-shadow: none;
-  outline: none;
-  transition: color 0.15s ease;
-}
-/* Real vector stroke: complete at any DPR/zoom, unlike clipped CSS borders. */
-.timeline-toggle svg.timeline-frame {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  fill: rgba(30, 33, 35, 0.5);
-  stroke: rgba(214, 219, 216, 0.58);
-  stroke-width: 1px;
-  overflow: visible;
-  pointer-events: none;
-  transition: fill 0.15s ease, stroke 0.15s ease;
-}
-.timeline-toggle:hover {
-  color: #e1e1de;
-  background: transparent;
-}
-.timeline-toggle:hover svg.timeline-frame {
-  fill: rgba(48, 52, 54, 0.6);
-  stroke: #e7e5d8;
-}
-.timeline-toggle:active svg.timeline-frame {
-  fill: rgba(18, 20, 22, 0.72);
-  stroke: #e7e5d8;
-}
-.timeline-toggle.open {
-  color: #fdb300;
-  background: transparent;
-}
-.timeline-toggle.open svg.timeline-frame {
-  fill: rgba(48, 38, 14, 0.52);
-  stroke: #e8b548;
-}
-.timeline-toggle::before,
-.timeline-toggle::after {
-  content: none;
-}
-.timeline-toggle > svg:not(.timeline-frame) {
-  width: 1.7em;
-  height: 20px;
-  fill: #f0f2f1;
-  stroke: none;
-  transition: fill 0.15s ease;
-}
-.timeline-toggle > svg:not(.timeline-frame),
-.timeline-toggle > span {
-  position: relative;
-  top: 1.5px;
-}
-.timeline-position {
-  padding-left: 0.4em;
-  border-left: 1px solid #ffffff4d;
-  color: #fdb300;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.timeline-toggle:hover > svg:not(.timeline-frame) {
-  fill: #f0f2f1;
-}
-.timeline-toggle.open > svg:not(.timeline-frame) {
-  fill: #fdb300;
+/* Hide the VN scene while the ShootPanel is active or handing back, so the
+ * static portrait/background cannot flash between panel and next line. */
+.story-background.shoot-panel-active .background-image,
+.story-background.shoot-panel-active .sprites,
+.story-background.shoot-panel-active .dialog,
+.story-background.shoot-panel-active .options,
+.story-background.shoot-panel-active .narrator-background-dim {
+  visibility: hidden !important;
 }
 .timeline-panel {
   position: absolute;
   top: calc(100% + 0.4em);
   right: 0;
-  width: min(640px, calc(100dvw - 1.2em));
+  width: min(640px, calc(var(--viewport-width, 100dvw) - 1.2em));
   max-width: none;
   padding: 0.65em 0.7em 0.75em;
-  background: #111116f2;
-  border: 1px solid #fdb30099;
-  box-shadow: 0 8px 24px #000b;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-@media (orientation: portrait) {
-  html.force-landscape .timeline-panel {
-    width: min(640px, calc(100dvh - 1.2em));
-  }
+  background: rgba(17, 17, 22, 0.62);
+  border: 1px solid #fff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px) saturate(0.88);
+  -webkit-backdrop-filter: blur(2px) saturate(0.88);
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.45);
 }
 .timeline-panel-head {
   display: flex;
   justify-content: space-between;
   gap: 1em;
   margin-bottom: 0.55em;
-  color: #ffffffb3;
+  color: #fff;
   font-size: 0.68em;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -3448,6 +4446,15 @@ onUnmounted(() => {
   scrollbar-width: thin;
   scrollbar-color: #fdb30088 transparent;
   touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+/* Under Safari's forced landscape the #app box is rotated 90deg, so logical
+ * horizontal timeline scrolling follows the physical vertical touch axis. */
+@media (orientation: portrait) {
+  html.force-landscape .timeline-track {
+    touch-action: pan-y;
+  }
 }
 .timeline-track-inner {
   position: relative;
@@ -3603,27 +4610,23 @@ onUnmounted(() => {
 /* Compact chapter timeline for phones/narrow windows. The toggle button above
  * stays at its fixed desktop metrics; only the expanded panel, nodes and rail
  * cell width tighten so the popover fits the viewport without overflow. */
-@media (max-width: 900px), (pointer: coarse) {
-  .timeline-widget {
-    top: 8px;
-    right: 8px;
-  }
-  .timeline-panel {
+@media (max-width: 900px), (max-height: 540px) {
+  html:not([data-timeline-compact="false"]) .timeline-panel {
     top: calc(100% + 6px);
     box-sizing: border-box;
-    width: min(360px, calc(100dvw - 16px));
-    max-width: calc(100dvw - 16px);
+    width: min(360px, calc(var(--viewport-width, 100dvw) - 16px));
+    max-width: calc(var(--viewport-width, 100dvw) - 16px);
     padding: 6px 8px 8px;
     box-shadow: 0 5px 14px #000b;
   }
-  .timeline-panel-head {
+  html:not([data-timeline-compact="false"]) .timeline-panel-head {
     align-items: center;
     gap: 8px;
     margin-bottom: 4px;
     font-size: 10px;
     letter-spacing: 0.1em;
   }
-  .timeline-stages {
+  html:not([data-timeline-compact="false"]) .timeline-stages {
     display: inline-flex;
     align-items: center;
     min-height: 24px;
@@ -3631,23 +4634,23 @@ onUnmounted(() => {
     font-size: 10px;
     line-height: 1.2;
   }
-  .timeline-track {
+  html:not([data-timeline-compact="false"]) .timeline-track {
     padding: 5px 0 2px;
     scrollbar-width: thin;
   }
-  .timeline-track-inner::before,
-  .timeline-track-inner::after {
+  html:not([data-timeline-compact="false"]) .timeline-track-inner::before,
+  html:not([data-timeline-compact="false"]) .timeline-track-inner::after {
     left: calc(var(--timeline-node-width, 92px) / 2);
     top: calc(4px + var(--timeline-node-pad-top, 0px));
     height: 2px;
   }
-  .timeline-track-inner::before {
+  html:not([data-timeline-compact="false"]) .timeline-track-inner::before {
     right: calc(var(--timeline-node-width, 92px) / 2);
   }
-  .timeline-track-inner::after {
+  html:not([data-timeline-compact="false"]) .timeline-track-inner::after {
     max-width: calc(100% - var(--timeline-node-width, 92px));
   }
-  .timeline-node {
+  html:not([data-timeline-compact="false"]) .timeline-node {
     flex: 0 0 var(--timeline-node-width, 92px);
     gap: 3px;
     min-height: 0;
@@ -3655,33 +4658,17 @@ onUnmounted(() => {
     font-size: 10.5px;
     line-height: 1.25;
   }
-  .timeline-node-dot {
+  html:not([data-timeline-compact="false"]) .timeline-node-dot {
     width: 10px;
     height: 10px;
     border-width: 1.5px;
   }
-  .timeline-node.current .timeline-node-dot {
+  html:not([data-timeline-compact="false"]) .timeline-node.current .timeline-node-dot {
     box-shadow: 0 0 0 2.5px #fdb30033;
     transform: scale(1.2);
   }
-  .timeline-node-label {
+  html:not([data-timeline-compact="false"]) .timeline-node-label {
     -webkit-line-clamp: 2;
-  }
-}
-@media (orientation: portrait) {
-  html.force-landscape .timeline-widget {
-    top: 8px;
-  }
-  html.force-landscape .timeline-panel {
-    width: min(360px, calc(100dvh - 16px));
-    max-width: none;
-  }
-}
-@media (max-width: 560px) {
-  /* Both controls keep their fixed desktop size; on a narrow portrait phone
-   * the timeline toggle moves to its own row below the five-button toolbar. */
-  .timeline-widget {
-    top: 72px;
   }
 }
 .native-tips {
@@ -3695,7 +4682,7 @@ onUnmounted(() => {
   background: rgba(10, 12, 16, 0.86);
   border: 1px solid #fdb30099;
   color: #fff;
-  font-size: clamp(13px, 1.8vw, 20px);
+  font-size: clamp(13px, calc(var(--viewport-width, 100vw) * 0.018), 20px);
   text-align: center;
   pointer-events: none;
 }
@@ -3707,6 +4694,18 @@ onUnmounted(() => {
   align-items: center;
   justify-content: center;
   background: #000;
+}
+.boss-cutin-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 19;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms ease;
+}
+.boss-cutin-curtain.white {
+  background: #fff;
 }
 .node-transition-veil {
   position: absolute;

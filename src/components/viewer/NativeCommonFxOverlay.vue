@@ -21,8 +21,12 @@ import {
   computed, onMounted, onUnmounted, ref, watch,
 } from 'vue';
 import {
+  AVG_HUI_BLEND_DISSOLVE,
+  HZ_ZZ_MASK_MOVE,
   NATIVE_FX,
   atlasFrame,
+  avgHuiBlendDissolvePixel,
+  hzZzMaskMoveAt,
   easeTweenProgress,
   lerp,
   nativeFxDescriptor,
@@ -43,9 +47,11 @@ import {
   noiseDisplacement,
   particleColorAt,
   prewarmSimPool,
+  spawnParticle,
   type SimPool,
 } from '../../story/nativeParticleSim';
 import { getCachedImage } from '../../story/assetCache';
+import { tuneNativeSnowSpec } from './nativeSnowFx';
 
 const props = defineProps<{
   codes: string[];
@@ -122,7 +128,8 @@ function textureFailed(file: string) {
   Object.values(NATIVE_FX).forEach((entry) => {
     const uses = entry.layers.some((layer) => layer.file === file)
       || entry.particles.some((particle) => particle.file === file)
-      || entry.meshes.some((mesh) => mesh.file === file);
+      || entry.meshes.some((mesh) => mesh.file === file)
+      || entry.extraFiles?.includes(file) === true;
     if (uses && props.codes.includes(entry.code) && !failedCodes.has(entry.code)) {
       failedCodes.add(entry.code);
       emit('native-fallback', entry.code);
@@ -176,6 +183,160 @@ function colorizedSprite(
   return canvas;
 }
 
+/** Cache for AVG_hui's baked native BlendDissolve atlas cells (3x4). */
+const dissolveCellCache = new Map<string, HTMLCanvasElement | null>();
+let dissolveWorkCanvas: HTMLCanvasElement | null = null;
+
+/**
+ * Bake one AVG_hui 3x4 atlas cell with the recovered native
+ * `Particles/BlendDissolve` shader. Both the main kxz_yan cell and the
+ * dapai_kpsctx_rj dissolve cell use the same cell-local UV (the native
+ * UVModule rewrites UV0 for both textures; `_DissolveTex_ST` is identity).
+ */
+function avgHuiCellSprite(
+  mainImg: HTMLImageElement,
+  dissolveImg: HTMLImageElement,
+  cellFrame: { readonly column: number; readonly row: number },
+): HTMLCanvasElement | null {
+  if (typeof document === 'undefined') return null;
+  if (!mainImg.complete || mainImg.naturalWidth === 0
+    || !dissolveImg.complete || dissolveImg.naturalWidth === 0) return null;
+  const columns = 3;
+  const rows = 4;
+  if (cellFrame.column < 0 || cellFrame.column >= columns
+    || cellFrame.row < 0 || cellFrame.row >= rows) {
+    return null;
+  }
+  const key = `${mainImg.src}|${dissolveImg.src}|${cellFrame.column},${cellFrame.row}`;
+  if (dissolveCellCache.has(key)) {
+    return dissolveCellCache.get(key) ?? null;
+  }
+  const cellWidth = Math.max(1, Math.round(mainImg.naturalWidth / columns));
+  const cellHeight = Math.max(1, Math.round(mainImg.naturalHeight / rows));
+  if (!dissolveWorkCanvas) dissolveWorkCanvas = document.createElement('canvas');
+  const work = dissolveWorkCanvas;
+  work.width = cellWidth;
+  work.height = cellHeight;
+  const workCtx = work.getContext('2d', { willReadFrequently: true });
+  if (!workCtx) return null;
+  const readCell = (img: HTMLImageElement): ImageData | null => {
+    const sourceCellW = img.naturalWidth / columns;
+    const sourceCellH = img.naturalHeight / rows;
+    workCtx.setTransform(1, 0, 0, 1, 0, 0);
+    workCtx.clearRect(0, 0, cellWidth, cellHeight);
+    workCtx.drawImage(
+      img,
+      cellFrame.column * sourceCellW,
+      cellFrame.row * sourceCellH,
+      sourceCellW,
+      sourceCellH,
+      0,
+      0,
+      cellWidth,
+      cellHeight,
+    );
+    return workCtx.getImageData(0, 0, cellWidth, cellHeight);
+  };
+  const mainData = readCell(mainImg);
+  const dissolveData = readCell(dissolveImg);
+  if (!mainData || !dissolveData) return null;
+  const outCanvas = document.createElement('canvas');
+  outCanvas.width = cellWidth;
+  outCanvas.height = cellHeight;
+  const outCtx = outCanvas.getContext('2d');
+  if (!outCtx) return null;
+  const out = outCtx.createImageData(cellWidth, cellHeight);
+  const length = cellWidth * cellHeight;
+  for (let pixel = 0; pixel < length; pixel += 1) {
+    const i = pixel * 4;
+    const result = avgHuiBlendDissolvePixel(
+      [
+        mainData.data[i] / 255,
+        mainData.data[i + 1] / 255,
+        mainData.data[i + 2] / 255,
+        mainData.data[i + 3] / 255,
+      ],
+      [
+        dissolveData.data[i] / 255,
+        dissolveData.data[i + 1] / 255,
+        dissolveData.data[i + 2] / 255,
+        dissolveData.data[i + 3] / 255,
+      ],
+    );
+    out.data[i] = Math.round(result[0] * 255);
+    out.data[i + 1] = Math.round(result[1] * 255);
+    out.data[i + 2] = Math.round(result[2] * 255);
+    out.data[i + 3] = Math.round(result[3] * 255);
+  }
+  outCtx.putImageData(out, 0, 0);
+  dissolveCellCache.set(key, outCanvas);
+  return outCanvas;
+}
+
+/** Scratch canvases for Medal_item HZ_zz MaskMoveModify shader (256x256). */
+let hzZzRawCanvas: HTMLCanvasElement | null = null;
+let hzZzSpriteCanvas: HTMLCanvasElement | null = null;
+
+/**
+ * Native HZ_zz material `Particles/Alpha Blended MaskMoveModify` with the
+ * HZ_zz_dh clip applied: draw move.png shifted horizontally by _UVXOffset
+ * (wrap), multiply RGB by 2*_Color.rgb*vertexRGB, multiply alpha by the
+ * hz_zz mask alpha twice (shader * k.a and SrcAlpha blend * k.a), then
+ * additive-draw with globalAlpha = 2*_Color.a*vertexAlpha.
+ */
+function hzZzMaskMoveSprite(
+  moveImg: HTMLImageElement,
+  maskImg: HTMLImageElement,
+  color: RGBA,
+  state: { readonly uvXOffset: number; readonly colorRgb: readonly [number, number, number] },
+): HTMLCanvasElement | null {
+  if (typeof document === 'undefined') return null;
+  if (!moveImg.complete || moveImg.naturalWidth === 0
+    || !maskImg.complete || maskImg.naturalWidth === 0) return null;
+  const w = moveImg.naturalWidth;
+  const h = moveImg.naturalHeight;
+  if (!hzZzRawCanvas) hzZzRawCanvas = document.createElement('canvas');
+  const raw = hzZzRawCanvas;
+  raw.width = w;
+  raw.height = h;
+  const rctx = raw.getContext('2d');
+  if (!rctx) return null;
+  rctx.setTransform(1, 0, 0, 1, 0, 0);
+  rctx.globalAlpha = 1;
+  rctx.globalCompositeOperation = 'source-over';
+  rctx.clearRect(0, 0, w, h);
+  const shift = -state.uvXOffset * w;
+  [shift - w, shift, shift + w].forEach((dx) => {
+    rctx.drawImage(moveImg, dx, 0, w, h);
+  });
+  if (!hzZzSpriteCanvas) hzZzSpriteCanvas = document.createElement('canvas');
+  const sprite = hzZzSpriteCanvas;
+  sprite.width = w;
+  sprite.height = h;
+  const sctx = sprite.getContext('2d');
+  if (!sctx) return null;
+  sctx.setTransform(1, 0, 0, 1, 0, 0);
+  sctx.globalAlpha = 1;
+  sctx.globalCompositeOperation = 'source-over';
+  sctx.clearRect(0, 0, w, h);
+  sctx.drawImage(raw, 0, 0);
+  sctx.globalCompositeOperation = 'multiply';
+  const channel = (value: number) => Math.round(
+    Math.min(255, Math.max(0, 2 * value * 255)),
+  );
+  sctx.fillStyle = `rgb(${channel(state.colorRgb[0] * color[0])},`
+    + `${channel(state.colorRgb[1] * color[1])},`
+    + `${channel(state.colorRgb[2] * color[2])})`;
+  sctx.fillRect(0, 0, w, h);
+  sctx.globalCompositeOperation = 'destination-in';
+  sctx.drawImage(raw, 0, 0);
+  const maskW = maskImg.naturalWidth;
+  const maskH = maskImg.naturalHeight;
+  sctx.drawImage(maskImg, 0, 0, maskW, maskH, 0, 0, w, h);
+  sctx.drawImage(maskImg, 0, 0, maskW, maskH, 0, 0, w, h);
+  return sprite;
+}
+
 function sizeFactor(
   maxKeys: readonly AnimKey[] | null,
   minKeys: readonly AnimKey[] | null,
@@ -199,7 +360,16 @@ function makePool(
     broken.add(spec.file);
     return null;
   }
-  const pool = createSimPool(code, spec, spec.seed + index * 131, start);
+  const extraFiles = descriptor(code)?.extraFiles ?? [];
+  const missingExtra = extraFiles.find((extra) => !texture(extra));
+  if (missingExtra) {
+    broken.add(missingExtra);
+    return null;
+  }
+  // Composite-parity presentation tuning (snow) widens/densifies the native
+  // emitter to match the archived 30 fps recording; non-snow specs are unchanged.
+  const tunedSpec = tuneNativeSnowSpec(code, spec);
+  const pool = createSimPool(code, tunedSpec, spec.seed + index * 131, start, index);
   let current = pool;
   if (spec.prewarm) {
     current = prewarmSimPool(pool);
@@ -219,6 +389,9 @@ function addNewPools(code: string, list: SimPool[], broken: Set<string>) {
   });
   entry.meshes.forEach((mesh) => {
     if (!texture(mesh.file)) broken.add(mesh.file);
+  });
+  entry.extraFiles?.forEach((file) => {
+    if (!texture(file)) broken.add(file);
   });
   entry.particles.forEach((spec, index) => {
     const pool = makePool(code, spec, index, rt.elapsed, broken);
@@ -258,6 +431,7 @@ function reconcilePools() {
 }
 
 function advancePools(step: number) {
+  const pending: { code: string; targetIndex: number; px: number; py: number; pz: number }[] = [];
   rt.pools.forEach((pool, index) => {
     const entry = descriptor(pool.code);
     if (!entry) return;
@@ -266,7 +440,46 @@ function advancePools(step: number) {
       if (pool.particles.length > 0) rt.pools[index] = { ...pool, particles: [] };
       return;
     }
-    rt.pools[index] = advancePool(pool, step);
+    const specIndex = pool.specIndex ?? entry.particles.indexOf(pool.spec);
+    const next = advancePool(pool, step, (particle) => {
+      if (specIndex < 0) return;
+      pool.spec.subEmitters.forEach((sub) => {
+        if (sub.type !== 0) return;
+        if (sub.probability < 1 && pool.random() > sub.probability) return;
+        pending.push({
+          code: pool.code,
+          targetIndex: sub.targetIndex,
+          px: particle.px,
+          py: particle.py,
+          pz: particle.pz,
+        });
+      });
+    });
+    rt.pools[index] = next;
+  });
+  pending.forEach(({
+    code, targetIndex, px, py, pz,
+  }) => {
+    const entry = descriptor(code);
+    const targetSpec = entry?.particles[targetIndex];
+    if (!targetSpec) return;
+    const targetIndexPool = rt.pools.findIndex((pool) => (
+      pool.code === code && pool.spec === targetSpec
+    ));
+    if (targetIndexPool < 0) return;
+    const targetPool = rt.pools[targetIndexPool];
+    if (targetPool.particles.length >= targetSpec.maxParticles) return;
+    const particle = spawnParticle(
+      code,
+      targetSpec,
+      targetPool.random,
+      Math.max(0, targetPool.age),
+      { px, py, pz },
+    );
+    rt.pools[targetIndexPool] = {
+      ...targetPool,
+      particles: [...targetPool.particles, particle],
+    };
   });
 }
 
@@ -285,10 +498,16 @@ function paintParticles(ctx: CanvasRenderingContext2D, w: number, h: number) {
     ctx.globalCompositeOperation = spec.blend === 1 ? 'lighter' : 'source-over';
     const sourceW = img.naturalWidth;
     const sourceH = img.naturalHeight;
+    const effectTime = Math.max(0, rt.elapsed - (codeStarts[pool.code] ?? rt.elapsed));
     pool.particles.forEach((p) => {
       const lifeFraction = Math.max(0, Math.min(1, p.age / p.maxLife));
       const color = particleColorAt(spec, p);
-      const alpha = Math.min(1, color[3]);
+      const hzZz = pool.code === 'Medal_item' && spec.node === 'HZ_zz';
+      const hzState = hzZz ? hzZzMaskMoveAt(effectTime) : null;
+      if (hzState && hzState.colorAlpha <= 0) return;
+      const alpha = hzState
+        ? Math.min(1, color[3] * 2 * hzState.colorAlpha)
+        : Math.min(1, color[3]);
       if (alpha <= 0.003) return;
       if (spec.blend === 1 && color[0] + color[1] + color[2] <= 0) return;
       let factorX: number;
@@ -328,6 +547,8 @@ function paintParticles(ctx: CanvasRenderingContext2D, w: number, h: number) {
       }
       drawW = spec.atlas ? Math.max(1.25, drawW) : Math.max(1.1, drawW);
       drawH = spec.atlas ? Math.max(1.25, drawH) : Math.max(1.1, drawH);
+      // Native NoiseModule turbulence drives drift for every emitter that
+      // exports one (including AVG_xiaxue); no per-effect sine sway remains.
       const [ndx, ndy] = noiseDisplacement(spec, p);
       const nativeX = 0.5 + (p.px + ndx) / STAGE_W;
       const nativeY = 0.5 - (p.py + ndy) / STAGE_H;
@@ -339,13 +560,45 @@ function paintParticles(ctx: CanvasRenderingContext2D, w: number, h: number) {
         : { column: 0, row: 0 };
       const sw = sourceW / cols;
       const sh = sourceH / rows;
-      const white = color[0] >= 0.999 && color[1] >= 0.999 && color[2] >= 0.999;
-      // White particle RGB multiplied by the original texture is an identity;
-      // skip the scratch recolour and preserve the native pixel colours.
-      const sprite = white
-        ? img
-        : colorizedSprite(img, spriteFrame.column * sw, spriteFrame.row * sh, sw, sh, color);
-      if (!sprite) return;
+      let drawSource: CanvasImageSource = img;
+      let sourceX = 0;
+      let sourceY = 0;
+      let sourceRegionW = sw;
+      let sourceRegionH = sh;
+      const avgHuiDissolve = spec.file === AVG_HUI_BLEND_DISSOLVE.mainTexture
+        && spec.atlas?.tilesX === 3 && spec.atlas?.tilesY === 4;
+      if (hzState) {
+        const moveImg = texture(HZ_ZZ_MASK_MOVE.moveTexture);
+        const baked = moveImg
+          ? hzZzMaskMoveSprite(moveImg, img, color, hzState)
+          : null;
+        if (!baked) return;
+        drawSource = baked;
+        sourceRegionW = baked.width;
+        sourceRegionH = baked.height;
+      } else if (avgHuiDissolve) {
+        // Native AVG_hui main emitter uses Particles/BlendDissolve, not the
+        // plain texture multiply path. Bake its exact per-cell erosion/rim.
+        const dissolveImg = texture(AVG_HUI_BLEND_DISSOLVE.dissolveTexture);
+        const baked = dissolveImg
+          ? avgHuiCellSprite(img, dissolveImg, spriteFrame)
+          : null;
+        if (!baked) return;
+        drawSource = baked;
+        sourceRegionW = baked.width;
+        sourceRegionH = baked.height;
+      } else {
+        const white = color[0] >= 0.999 && color[1] >= 0.999 && color[2] >= 0.999;
+        // White particle RGB multiplied by the original texture is an identity;
+        // skip the scratch recolour and preserve the native pixel colours.
+        const sprite = white
+          ? img
+          : colorizedSprite(img, spriteFrame.column * sw, spriteFrame.row * sh, sw, sh, color);
+        if (!sprite) return;
+        drawSource = sprite;
+        sourceX = white ? spriteFrame.column * sw : 0;
+        sourceY = white ? spriteFrame.row * sh : 0;
+      }
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.translate(x, y);
@@ -354,11 +607,11 @@ function paintParticles(ctx: CanvasRenderingContext2D, w: number, h: number) {
         ctx.scale(p.flipU ? -1 : 1, p.flipV ? -1 : 1);
       }
       ctx.drawImage(
-        sprite,
-        white ? spriteFrame.column * sw : 0,
-        white ? spriteFrame.row * sh : 0,
-        Math.ceil(sw),
-        Math.ceil(sh),
+        drawSource,
+        sourceX,
+        sourceY,
+        Math.ceil(sourceRegionW),
+        Math.ceil(sourceRegionH),
         -drawW / 2,
         -drawH / 2,
         drawW,
@@ -461,6 +714,7 @@ function updateLayers() {
       const rotationX = sample?.eulerX ?? 0;
       const rotationY = sample?.eulerY ?? 0;
       const rotationZ = sample?.eulerZ ?? 0;
+      const totalRotationZ = rotationZ + (layer.rotationZ ?? 0);
       const left = 50 + (x / STAGE_W) * 100;
       const top = 50 - (y / STAGE_H) * 100;
       const width = (layer.boxW / STAGE_W) * 100;
@@ -468,7 +722,7 @@ function updateLayers() {
       // Native Euler rotation order is applied right-to-left by CSS: Z, then
       // Y, then X. Hit's constant 18.29° Y tilt and its Z sweep are both kept.
       const cssTransform = `translate(-50%,-50%) rotateX(${rotationX.toFixed(4)}deg) `
-        + `rotateY(${rotationY.toFixed(4)}deg) rotateZ(${rotationZ.toFixed(4)}deg) `
+        + `rotateY(${rotationY.toFixed(4)}deg) rotateZ(${totalRotationZ.toFixed(4)}deg) `
         + `scale(${sx.toFixed(5)},${sy.toFixed(5)})`;
       // Native ExImage color: prefab RGBA multiplied by Animator m_Color RGB.
       const red = layer.rgb[0] * (sample?.colorR ?? 1);
@@ -602,6 +856,10 @@ onUnmounted(() => {
   window.removeEventListener('orientationchange', handleViewportResize);
   resetState();
   colorScratch = null;
+  dissolveCellCache.clear();
+  dissolveWorkCanvas = null;
+  hzZzRawCanvas = null;
+  hzZzSpriteCanvas = null;
 });
 </script>
 

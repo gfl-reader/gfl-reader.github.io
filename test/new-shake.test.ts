@@ -52,9 +52,9 @@ describe('native 震屏3 NewShake inventory and EN mapping', () => {
       inertOutsideEffectSegmentOccurrences: 1,
       nativeAppliedEffects: 1419,
       bareWithoutCloseOccurrences: 1419,
-      mappedEffects: 1401,
-      mappedStories: 432,
-      unmappedEffects: 18,
+      mappedEffects: 1404,
+      mappedStories: 433,
+      unmappedEffects: 15,
       rawStories: 441,
       effectStories: 441,
       duplicateSameTagOpeningsOnOneRawLine: [{
@@ -65,18 +65,18 @@ describe('native 震屏3 NewShake inventory and EN mapping', () => {
     expect(NEW_SHAKE_COUNTS.mappingMethods).toEqual({
       'transpiler-block-structure': 1090,
       'semantic-line-alignment': 26,
-      'transpiler-exact': 280,
+      'transpiler-exact': 283,
       'repaired-en-raw-exact': 5,
     });
-    expect(NEW_SHAKE_CUES).toHaveLength(1401);
-    expect(new Set(NEW_SHAKE_CUES.map((cue) => cue.story))).toHaveLength(432);
+    expect(NEW_SHAKE_CUES).toHaveLength(1404);
+    expect(new Set(NEW_SHAKE_CUES.map((cue) => cue.story))).toHaveLength(433);
     expect(NEW_SHAKE_CUES.every((cue) => (
       cue.clip === 'Shake' && cue.speed === 1 && cue.delay === 0
       && cue.line === cue.firstCompiledLine
     ))).toBe(true);
   });
 
-  it('keeps only the inert prefix occurrence out and reports the 18 no-mirror stories', () => {
+  it('keeps only the inert prefix occurrence out and reports the 15 no-mirror stories', () => {
     expect(NEW_SHAKE_IGNORED).toEqual([{
       story: 'skin/4303.txt',
       rawLine: 114,
@@ -84,9 +84,9 @@ describe('native 震屏3 NewShake inventory and EN mapping', () => {
       reason: 'outside native effect segment (speaker prefix or dialogue content)',
     }]);
     const anomalies = NEW_SHAKE_ANOMALIES as { story: string; rawLine: number; reason: string }[];
-    expect(anomalies).toHaveLength(18);
+    expect(anomalies).toHaveLength(15);
     expect(anomalies.every((entry) => entry.reason === 'no-en-mirror')).toBe(true);
-    expect(anomalies.map((entry) => entry.story)).toContain('-79-1-1.txt');
+    expect(anomalies.map((entry) => entry.story)).not.toContain('-79-1-1.txt');
     // Duplicate same-tag openings on one raw line are one native effect.
     const duplicate = getNewShakeCues('-69-a-20.txt').filter((cue) => cue.rawLine === 13);
     expect(duplicate).toHaveLength(1);
@@ -95,7 +95,7 @@ describe('native 震屏3 NewShake inventory and EN mapping', () => {
 
   it('injects every mapped EN cue on its real physical compiled line, idempotently', () => {
     const stories = [...new Set(NEW_SHAKE_CUES.map((cue) => cue.story))];
-    expect(stories).toHaveLength(432);
+    expect(stories).toHaveLength(433);
     stories.forEach((story) => {
       const original = readFileSync(resolve(process.cwd(), 'public/stories', story), 'utf8');
       const originalLines = original.split('\n');
@@ -127,22 +127,21 @@ describe('native 震屏3 NewShake inventory and EN mapping', () => {
 describe('CN relocated 震屏3 cues', () => {
   it('pins CN coverage and conservative skips', () => {
     expect(CN_NEW_SHAKE_COUNTS).toMatchObject({
-      enCueStories: 432,
-      enCueLines: 1401,
-      cueOccurrences: 1401,
-      cnCueStories: 427,
-      cnCueLines: 1388,
-      mappedCueLines: 1388,
-      mappedOccurrences: 1388,
-      unmappedCueLines: 13,
-      unmappedOccurrences: 13,
+      enCueStories: 433,
+      enCueLines: 1404,
+      cueOccurrences: 1404,
+      cnCueStories: 432,
+      cnCueLines: 1401,
+      mappedCueLines: 1401,
+      mappedOccurrences: 1401,
+      unmappedCueLines: 3,
+      unmappedOccurrences: 3,
     });
     expect(CN_NEW_SHAKE_COUNTS.unmappedReasons).toEqual({
-      'divergent-cn-counterpart': 12,
-      'directive-payload-mismatch': 1,
+      'no-cn-counterpart-story': 3,
     });
-    expect((CN_NEW_SHAKE_COUNTS.divergentStories as unknown[]).length).toBe(5);
-    expect(Object.keys(CN_NEW_SHAKE_STORIES)).toHaveLength(432);
+    expect((CN_NEW_SHAKE_COUNTS.divergentStories as unknown[]).length).toBe(0);
+    expect(Object.keys(CN_NEW_SHAKE_STORIES)).toHaveLength(433);
     expect(CN_NEW_SHAKE_DATA.stories['no-such-story.txt']).toBeUndefined();
   });
 
@@ -180,7 +179,7 @@ describe('CN relocated 震屏3 cues', () => {
       });
       expect(getCnNewShakeStory(story)).toBe(entry);
     });
-    expect(mappedLines).toBe(1388);
+    expect(mappedLines).toBe(1401);
     const plain = 'hello\nworld';
     expect(injectNewShakeTagsCn(plain, 'no-such-story.txt')).toBe(plain);
   });

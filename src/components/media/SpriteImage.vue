@@ -216,21 +216,28 @@ function finishShakeAnimation(): boolean {
 }
 
 /**
- * Fast-forward CSS enter/leave/slide/focus transitions for a short window so
- * an advance doesn't wait behind a slow portrait transition.
+ * End only CSS transitions already running on this portrait (enter/leave
+ * fade/slide, focus dimming). A timed blanket skip class used to swallow the
+ * next line's side-to-middle slot relocation too when the player advanced
+ * quickly, which made that glide snap instantly. Finishing the animations
+ * that exist now leaves upcoming transitions untouched.
  */
-const cssSkipMotion = ref(false);
-let cssSkipTimer: ReturnType<typeof setTimeout> | undefined;
-const PORTRAIT_SKIP_WINDOW_MS = 120;
-function beginCssSkipMotion() {
-  cssSkipMotion.value = true;
-  if (cssSkipTimer !== undefined) {
-    clearTimeout(cssSkipTimer);
+function finishPortraitCssTransitions(): boolean {
+  const root = frameEl.value?.parentElement;
+  if (!root || typeof root.getAnimations !== 'function') {
+    return false;
   }
-  cssSkipTimer = setTimeout(() => {
-    cssSkipTimer = undefined;
-    cssSkipMotion.value = false;
-  }, PORTRAIT_SKIP_WINDOW_MS);
+  const running = root.getAnimations().filter((animation) => (
+    animation.playState === 'running'
+  ));
+  running.forEach((animation) => {
+    try {
+      animation.finish();
+    } catch (_) {
+      // Already finished/cancelled by a concurrent update.
+    }
+  });
+  return running.length > 0;
 }
 
 /** Advance/input skip for this portrait (PicShake, gradient and CSS tweens). */
@@ -240,12 +247,7 @@ function skipPortraitMotion(): boolean {
   if (finishShakeAnimation()) skipped = true;
   // Comm appearance has its own native entrance glitch and quick CSS
   // lifecycle; advancing must never fast-forward or cancel it.
-  if (!props.framed) {
-    // CSS transitions are not introspectable here; applying the short
-    // fast-forward class is harmless when nothing is moving.
-    beginCssSkipMotion();
-    skipped = true;
-  }
+  if (!props.framed && finishPortraitCssTransitions()) skipped = true;
   return skipped;
 }
 defineExpose({ skipPortraitMotion });
@@ -265,12 +267,15 @@ function computeImageProperties() {
     framed: props.framed,
     ...(prefab ? {
       nativeLayout: {
-        // Authored script Position plus any reader-side painted-figure
-        // recentering for repacked artwork canvases.
+        // Authored script Position. Lateral script Position is applied by the
+        // slot centre in StoryScene; nativeLayout handles the vertical offset.
         rawPosition: [
-          (sprite.layoutPosition?.[0] ?? 0) + prefab.artworkOffset[0],
-          (sprite.layoutPosition?.[1] ?? 0) + prefab.artworkOffset[1],
+          sprite.layoutPosition?.[0] ?? 0,
+          sprite.layoutPosition?.[1] ?? 0,
         ] as [number, number],
+        // Reader-side painted-figure recentering for repacked expression
+        // canvases whose artwork placement differs from the reference sprite.
+        artworkOffset: prefab.artworkOffset,
         offset: prefab.offset,
         rootPosition: prefab.position,
         pivot: prefab.pivot,
@@ -288,6 +293,7 @@ const boxTop = ref(0);
 const left = ref(0);
 const top = ref(0);
 const clipPath = ref('');
+const rotationDeg = ref(0);
 
 function updateImageProperties() {
   commUnit.value = Math.min(
@@ -307,6 +313,10 @@ function updateImageProperties() {
   left.value = geometry.left;
   top.value = geometry.top;
   clipPath.value = geometry.clipPath;
+  rotationDeg.value = resolvePortraitPrefab(
+    props.sprite.image.src,
+    props.sprite.scale,
+  )?.artworkRotation ?? 0;
 }
 watch(
   () => [
@@ -346,10 +356,6 @@ onUnmounted(() => {
   containerObserver = undefined;
   cancelGradientAnimation();
   cancelShakeAnimation();
-  if (cssSkipTimer !== undefined) {
-    clearTimeout(cssSkipTimer);
-    cssSkipTimer = undefined;
-  }
 });
 watch(() => [props.framed, props.container], () => {
   observeContainer();
@@ -376,9 +382,11 @@ watch(
     :class="[sprite.effects ?? [], {
       'speaker-dimmed': dimmed && !gradientEffect,
       'portrait-gradient-active': !!gradientEffect,
-      'sprite-skip-motion': cssSkipMotion,
     }]"
-    :style="{ left: `${center}px`, ...portraitMotionStyle(center, container.clientWidth) }"
+    :style="{
+      '--sprite-center-x': `${center}px`,
+      ...portraitMotionStyle(center, container.clientWidth),
+    }"
   >
     <div ref="frameEl" class="sprite-frame"
       :data-portrait-gradient="gradientEffect?.kind"
@@ -388,6 +396,7 @@ watch(
         top: `${boxTop}px`,
         width: `${boxWidth}px`,
         height: `${boxHeight}px`,
+        rotate: rotationDeg ? `${rotationDeg}deg` : undefined,
       }"
     >
       <img :src="sprite.image.classList.contains('failed') ? '' : sprite.image.src"
@@ -410,14 +419,25 @@ watch(
 .sprite {
   /* Native SlowInOrDisappear slide is ±79 logical units on the 2048×1152
    * stage, so its CSS length follows the same min(W/2048, H/1152) scalar as
-   * the stage. Both opacity and transform tween linearly over 0.233333 s. */
-  --sprite-enter-x: min(3.857421875vw, 6.857638888888889vh);
-  --sprite-leave-x: max(-3.857421875vw, -6.857638888888889vh);
+   * the stage. Opacity and translate both run linearly over 0.233333 s for a
+   * gradual, evenly paced spawn. */
+  --sprite-enter-x: min(
+    calc(var(--viewport-width, 100vw) * 0.03857421875),
+    calc(var(--viewport-height, 100vh) * 0.06857638888888889)
+  );
+  --sprite-leave-x: max(
+    calc(var(--viewport-width, 100vw) * -0.03857421875),
+    calc(var(--viewport-height, 100vh) * -0.06857638888888889)
+  );
+  --sprite-fade-ease: linear;
+  --sprite-center-x: 0px;
   transition:
     filter 0.2s ease,
-    opacity var(--reader-portrait-move-duration, 233.333ms) linear,
+    opacity var(--reader-portrait-move-duration, 233.333ms)
+      var(--sprite-fade-ease),
     transform var(--reader-portrait-move-duration, 233.333ms) linear;
-  transform: translateX(-50%);
+  left: 0;
+  transform: translateX(calc(var(--sprite-center-x, 0px) - 50%));
   overflow: visible;
   position: absolute;
   user-select: none;
@@ -427,6 +447,7 @@ watch(
 }
 .sprite .sprite-frame img {
   position: absolute;
+  filter: url(#portrait-glow-cleanup);
 }
 .sprite .sprite-frame .frame-background {
   position: relative;
@@ -480,13 +501,15 @@ watch(
   transition:
     filter var(--reader-portrait-duration, 0.266667s) linear
       var(--reader-portrait-focus-delay, 0.233333s),
-    opacity var(--reader-portrait-move-duration, 233.333ms) linear,
+    opacity var(--reader-portrait-move-duration, 233.333ms)
+      var(--sprite-fade-ease),
     transform var(--reader-portrait-move-duration, 233.333ms) linear;
 }
 .sprite.speaker-dimmed:not(.stealth) {
   transition:
     filter var(--reader-portrait-duration, 0.266667s) linear 0s,
-    opacity var(--reader-portrait-move-duration, 233.333ms) linear,
+    opacity var(--reader-portrait-move-duration, 233.333ms)
+      var(--sprite-fade-ease),
     transform var(--reader-portrait-move-duration, 233.333ms) linear;
 }
 
@@ -497,28 +520,25 @@ watch(
  * to stealth portraits too. */
 .sprite.sprite-enter-from {
   opacity: 0;
-  transform: translateX(calc(-50% + var(--sprite-enter-x)));
+  transform: translateX(calc(var(--sprite-center-x, 0px) - 50% + var(--sprite-enter-x)));
+}
+/* New portraits committed behind an opaque node-switch veil are held in their
+ * native enter pose until the veil has finished lifting. Removing the class
+ * then starts the normal TweenFade opacity + linear slide transitions. */
+.story-background.node-sprites-reveal-pending .sprites .sprite:not(.comm-box) {
+  opacity: 0;
+  transform: translateX(calc(var(--sprite-center-x, 0px) - 50% + var(--sprite-enter-x)));
 }
 .sprite.sprite-leave-to {
   opacity: 0;
-  transform: translateX(calc(-50% + var(--sprite-leave-x)));
+  transform: translateX(calc(var(--sprite-center-x, 0px) - 50% + var(--sprite-leave-x)));
 }
 .sprite.sprite-leave-active {
   pointer-events: none;
 }
-/* Removed ordinary portraits must disappear into the scene transition
- * instead of staying painted over the incoming background. Comm boxes keep
- * their native comm-hide lifecycle and exit glitch burst. */
-.sprite.sprite-leave-active:not(.comm-box) {
-  display: none !important;
-}
-.sprite.sprite-skip-motion,
-.sprite.sprite-skip-motion * {
-  animation-duration: 0.0001ms !important;
-  animation-delay: 0s !important;
-  transition-duration: 0.0001ms !important;
-  transition-delay: 0s !important;
-}
+/* Removed ordinary portraits use the native DoFadePosition leave fade/slide
+ * (233.333 ms, ±79 logical units) via .sprite-leave-to above. Hide immediately
+ * only during a node-swap veil; comm boxes keep their comm-hide lifecycle. */
 /* Native gradient lines take the PicGradientShow/Hide branch instead of
  * SetPicActEffect, so a portrait that first appears with the effect does not
  * run the SlowInOrDisappear enter slide/fade. It pops in at its slot while
@@ -553,7 +573,7 @@ watch(
     mask-image: v-bind(url);
     mask-size: cover;
     mask-mode: luminance;
-    filter: grayscale(1) brightness(0.5) contrast(5);
+    filter: url(#portrait-glow-cleanup) grayscale(1) brightness(0.5) contrast(5);
   }
 }
 

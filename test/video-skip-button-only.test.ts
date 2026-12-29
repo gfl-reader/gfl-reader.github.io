@@ -18,6 +18,10 @@ describe('videos are only skipped through the Skip button', () => {
     new URL('../src/components/viewer/StoryScene.vue', import.meta.url),
     'utf8',
   );
+  const eventMediaView = fs.readFileSync(
+    new URL('../src/components/viewer/EventMediaView.vue', import.meta.url),
+    'utf8',
+  );
 
   it('clicking a movie, ending film or ED marker no longer closes the overlay', () => {
     const onOverlayClick = videoLayer.slice(
@@ -81,5 +85,15 @@ describe('videos are only skipped through the Skip button', () => {
   it('lets Space/Enter activate a focused Skip button as the button itself', () => {
     expect(scene).toContain("if (active?.matches('.timeline-widget button.video-skip')) {");
     expect(scene).toContain('// Space/Enter on the focused Skip button activate that button normally.');
+  });
+
+  it('ships the Skip button styling with the shared layer used by menu PV/ED routes', () => {
+    expect(videoLayer).toContain('.timeline-widget.video-skip-mode {\n  z-index: 21;\n  opacity: 0.18;');
+    expect(videoLayer).toContain('.timeline-widget.video-skip-mode:hover,\n.timeline-widget.video-skip-mode:focus-within {\n  opacity: 1;\n}');
+    expect(videoLayer).toContain('.video-volume-widget {\n  --volume-chamfer: 7px;\n  --volume-border: #c0c4c2;\n  --volume-fill: rgba(30, 33, 35, 0.24);\n  position: absolute;\n  top: calc(18px + var(--stage-safe-top, 0px));\n  left: calc(18px + var(--stage-safe-left, 0px));\n  z-index: 21;\n  isolation: isolate;\n  opacity: 0.18;');
+    expect(videoLayer).toContain('.timeline-toggle.video-skip {');
+    expect(eventMediaView).toContain('<story-video-layer :runtime="mediaRuntime"');
+    // Hiding the reader UI must not hide the blocking video/credits Skip control.
+    expect(scene).toContain('.story-background.ui-hidden .timeline-widget:not(.video-skip-mode),');
   });
 });

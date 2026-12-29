@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { resolve } from 'node:path';
 import {
-  inputBoxTintMatrix, NATIVE_INPUT_BOX_CONTROLLER,
-  NATIVE_INPUT_BOX_NUMBER_FLICKER_TOTAL_MS, outQuad, sampleInputBoxDashOpacity,
-  sampleInputBoxNumberColor,
+  inputBoxSoundUrl, inputBoxTintMatrix, NATIVE_INPUT_BOX_CONTROLLER,
+  NATIVE_INPUT_BOX_NUMBER_FLICKER_TOTAL_MS, NATIVE_INPUT_BOX_SOUND_FILES,
+  outQuad, sampleInputBoxDashOpacity, sampleInputBoxNumberColor,
 } from '../src/story/inputBoxController';
 
 const read = (relative: string) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
@@ -102,5 +103,29 @@ describe('native AVGInputBoxController visual feedback', () => {
     expect(box).toContain('filter: url(#native-inputbox-tint-body);');
     expect(box).toContain('filter: url(#native-inputbox-tint-lead);');
     expect(box).toContain('opacity: index === 0 ? String(leadDashOpacity.value) : \'1\',');
+  });
+
+  it('plays the serialized AVG_2023Slow_Keyboard sound events and ships all five clips', () => {
+    expect(NATIVE_INPUT_BOX_SOUND_FILES).toEqual({
+      input: 'AVG_2023Slow_Keyboard_Input',
+      backspace: 'AVG_2023Slow_Keyboard_Backspace',
+      enter: 'AVG_2023Slow_Keyboard_Enter',
+      correct: 'AVG_2023Slow_Keyboard_Correct',
+      error: 'AVG_2023Slow_Keyboard_Error',
+    });
+    Object.entries(NATIVE_INPUT_BOX_SOUND_FILES).forEach(([event, stem]) => {
+      expect(inputBoxSoundUrl(event as keyof typeof NATIVE_INPUT_BOX_SOUND_FILES))
+        .toBe(`/audio/se/${stem}.m4a`);
+      expect(fs.existsSync(resolve(process.cwd(), `public/audio/se/${stem}.m4a`))).toBe(true);
+    });
+    const box = read('../src/components/viewer/NativeInputBox.vue');
+    expect(box).toContain("emit('se', 'input');");
+    expect(box).toContain("emit('se', 'backspace');");
+    expect(box).toContain("emit('se', 'enter');");
+    expect(box).toContain("emit('se', result === 'correct' ? 'correct' : 'error');");
+    const teller = read('../src/components/viewer/StoryTeller.vue');
+    expect(teller).toContain('function playInputBoxSound(event: InputBoxSoundEvent)');
+    expect(teller).toContain('playAudio(inputBoxSoundUrl(event));');
+    expect(teller).toContain('@se="playInputBoxSound"');
   });
 });

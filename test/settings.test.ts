@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { DEFAULT_SETTINGS, normalizeSettings } from '../src/story/settings';
+import {
+  DEFAULT_SETTINGS, effectiveBgmVolume, effectivePvVolume, effectiveSfxVolume,
+  normalizeSettings,
+} from '../src/story/settings';
 
 describe('reader settings normalization', () => {
   it('returns complete defaults for missing or non-object input', () => {
@@ -23,6 +26,9 @@ describe('reader settings normalization', () => {
       autoDelay: 2.3,
       holdToSkim: false,
       volume: 0.85,
+      bgmVolume: 0.4,
+      sfxVolume: 0.7,
+      pvVolume: 0.9,
       textSize: 125,
       uiSize: 80,
       lineSpacing: 1.7,
@@ -48,6 +54,9 @@ describe('reader settings normalization', () => {
       autoDelay: 2.3,
       holdToSkim: false,
       volume: 0.85,
+      bgmVolume: 0.4,
+      sfxVolume: 0.7,
+      pvVolume: 0.9,
       textSize: 125,
       uiSize: 80,
       lineSpacing: 1.7,
@@ -94,6 +103,8 @@ describe('reader settings normalization', () => {
       .toMatchObject({ textHeight: null, textWidth: null });
     expect(normalizeSettings({ volume: Number.NaN, textSpeed: Infinity }).volume)
       .toBe(DEFAULT_SETTINGS.volume);
+    expect(normalizeSettings({ bgmVolume: 4, sfxVolume: -1, pvVolume: 'loud' }))
+      .toMatchObject({ bgmVolume: 1, sfxVolume: 0, pvVolume: DEFAULT_SETTINGS.pvVolume });
     expect(normalizeSettings({ reduceMotion: 'yes' }).reduceMotion).toBe(false);
     expect(normalizeSettings({ reduceMotion: true }).reduceMotion).toBe(true);
     expect(normalizeSettings({ enableGamepad: 'yes' }).enableGamepad).toBe(true);
@@ -109,6 +120,13 @@ describe('reader settings normalization', () => {
     expect(normalizeSettings({ uiSize: 1 }).uiSize).toBe(50);
     expect(normalizeSettings({ uiSize: 'big' }).uiSize).toBe(100);
     expect(normalizeSettings({ textHeight: 8 }).textHeight).toBe(24);
+  });
+
+  it('multiplies master and category buses for BGM, SFX and PV', () => {
+    expect(effectiveBgmVolume({ volume: 0.5, bgmVolume: 0.4 })).toBeCloseTo(0.2);
+    expect(effectiveSfxVolume({ volume: 0.5, sfxVolume: 0.7 })).toBeCloseTo(0.35);
+    expect(effectivePvVolume({ volume: 0.5, pvVolume: 1 })).toBeCloseTo(0.5);
+    expect(effectiveSfxVolume({ volume: 0, sfxVolume: 1 })).toBe(0);
   });
 
   it('normalizes sparse per-effect animation overrides', () => {

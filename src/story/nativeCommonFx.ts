@@ -17,6 +17,7 @@ import ORDERS_JSON from '../data/native-common-fx-orders.json';
 
 type RGBA = readonly [number, number, number, number];
 type Key = readonly [number, number];
+type Vec3Tuple = readonly [number, number, number];
 /** [time, value, inSlope, outSlope] as decoded from the native AnimationClip. */
 export type AnimKey = readonly [number, number, number, number];
 
@@ -57,6 +58,8 @@ export interface FxLayerSpec {
   readonly loop: boolean;
   readonly color: RGBA;
   readonly tween?: FxTweenSpec;
+  /** Static native euler-Z rotation in degrees, added to any clip eulerZ. */
+  readonly rotationZ?: number;
 }
 
 export interface UiAnimationSample {
@@ -138,6 +141,8 @@ export interface FxNoiseSpec {
   readonly octaves: number;
   readonly octaveMultiplier: number;
   readonly octaveScale: number;
+  readonly quality: number;
+  readonly remapEnabled: boolean;
   readonly scrollSpeed: readonly [number, number];
   readonly positionAmount: readonly [number, number];
   readonly rotationAmount: readonly [number, number];
@@ -174,6 +179,16 @@ export interface FxShapeSpec {
   readonly randomPositionAmount: number;
   readonly alignToDirection: boolean;
   readonly donutRadius: number;
+}
+
+export interface FxSubEmitterSpec {
+  readonly targetIndex: number;
+  readonly targetNode: string;
+  /** Unity SubEmittersModule type; 0 = Birth (the only native CJX type). */
+  readonly type: number;
+  /** Unity inherited-property bitmask; 0 = no inherited properties. */
+  readonly properties: number;
+  readonly probability: number;
 }
 
 export interface FxParticleSpec {
@@ -296,6 +311,7 @@ export interface FxParticleSpec {
   readonly seed: number;
   /** Vertical screen direction: -1 upward, +1 downward, 0 stationary. */
   readonly motion: number;
+  readonly subEmitters: readonly FxSubEmitterSpec[];
 }
 
 /**
@@ -337,6 +353,8 @@ export interface NativeFxDescriptor {
   readonly particleOrders: readonly number[];
   /** Recovered MeshRenderer order(s) when serialized; empty when not decoded. */
   readonly meshOrders: readonly number[];
+  /** Additional native textures needed by a custom material shader. */
+  readonly extraFiles?: readonly string[];
 }
 
 interface RawEmitter {
@@ -363,6 +381,13 @@ interface RawEmitter {
     cycleCount: number; repeatInterval: number; probability: number;
   }[];
   shape: { type: number; angle: number; radius: number } | null;
+  subEmitters?: {
+    targetIndex: number;
+    targetNode: string;
+    type: number;
+    properties: number;
+    probability: number;
+  }[];
   shapeType?: number; shapeAngle?: number;
   shapeEnabled?: boolean; shapeRadius?: number; shapeLength?: number;
   shapeRadiusThickness?: number; shapeArc?: number; shapePlacementMode?: number;
@@ -377,6 +402,7 @@ interface RawEmitter {
   noiseStrengthZMin?: number; noiseStrengthZMax?: number;
   noiseSeparateAxes?: boolean; noiseDamping?: boolean; noiseOctaves?: number;
   noiseOctaveMultiplier?: number; noiseOctaveScale?: number;
+  noiseQuality?: number; noiseRemapEnabled?: boolean;
   noiseScrollSpeed?: [number, number]; noisePositionAmount?: [number, number];
   noiseRotationAmount?: [number, number]; noiseSizeAmount?: [number, number];
   noiseEnabled?: boolean;
@@ -513,12 +539,138 @@ function blendFor(file: string): number {
   // Recovered material shaders: Legacy/Mobile additive families use additive
   // compositing. CJ_zidan's Particles/Alpha Blended material is source-over.
   return ['qms_lz.png', 'juyuan_huo01.png', 'juyuan_huo02.png', 'ddl_an_g.png',
-    'cj_piaodai.png', 'avg_hudie.png', 'penqi_xx.png', 'dhsd_lz.png'].includes(file) ? 1 : 0;
+    'cj_piaodai.png', 'avg_hudie.png', 'penqi_xx.png', 'dhsd_lz.png',
+    'wsj_dlz.png', 'sgd_bzgq.png', 'hz_zz.png'].includes(file) ? 1 : 0;
 }
+
+/**
+ * Recovered native material AVG_hui / shader `Particles/BlendDissolve`
+ * (assetparticlesother.ab, D3D11 SM4.0 bytecode). The main 3x4 atlas uses
+ * kxz_yan and the same cell-local UV samples the `_DissolveTex`
+ * dapai_kpsctx_rj; `_Value=0.28`/`_DissolveWidth=0.337` are static (the
+ * prefab MaterialTweenPlay tween is a 0-duration start=end no-op).
+ */
+export interface AvgHuiDissolveConfig {
+  readonly mainTexture: string;
+  readonly dissolveTexture: string;
+  readonly value: number;
+  readonly width: number;
+  readonly tint: readonly [number, number, number];
+  readonly dissolveColor: readonly [number, number, number, number];
+}
+
+export const AVG_HUI_BLEND_DISSOLVE: AvgHuiDissolveConfig = Object.freeze({
+  mainTexture: 'kxz_yan.png',
+  dissolveTexture: 'dapai_kpsctx_rj.png',
+  value: 0.28,
+  width: 0.337,
+  tint: [0.5220588, 0.5220588, 0.5220588] as const,
+  dissolveColor: [1.0, 0.2689655, 0.0, 1.0] as const,
+});
+
+/**
+ * One fragment of AVG_hui's Particles/BlendDissolve shader in 0..1 RGBA.
+ * Native math:
+ *   v = dissolve.r * dissolve.a; discard if v < _Value - 0.01
+ *   t = saturate((v - _Value + 0.1) / _DissolveWidth); s = smoothstep(0,1,t)
+ *   out.rgb = main.rgb * _TintColor * (s + 2*_DissolveColor.rgb*(1-s))
+ *   out.a   = main.a * (s + 2*_DissolveColor.a*(1-s))
+ * The source-over blend uses out.a as SrcAlpha (fixed-point blend clamps the
+ * factor to 1), so the returned alpha is clamped.
+ */
+export function avgHuiBlendDissolvePixel(
+  main: readonly [number, number, number, number],
+  dissolve: readonly [number, number, number, number],
+  config: AvgHuiDissolveConfig = AVG_HUI_BLEND_DISSOLVE,
+): readonly [number, number, number, number] {
+  const v = dissolve[0] * dissolve[3];
+  if (v < config.value - 0.01) return [0, 0, 0, 0];
+  const t = Math.max(0, Math.min(1, (v - config.value + 0.1) / config.width));
+  const s = t * t * (3 - 2 * t);
+  const edge = 1 - s;
+  const clamp = (value: number) => Math.max(0, Math.min(1, value));
+  const factorR = s + 2 * config.dissolveColor[0] * edge;
+  const factorG = s + 2 * config.dissolveColor[1] * edge;
+  const factorB = s + 2 * config.dissolveColor[2] * edge;
+  const factorA = s + 2 * config.dissolveColor[3] * edge;
+  return [
+    clamp(main[0] * config.tint[0] * factorR),
+    clamp(main[1] * config.tint[1] * factorG),
+    clamp(main[2] * config.tint[2] * factorB),
+    clamp(main[3] * factorA),
+  ];
+}
+
+/** Native Medal_item HZ_zz animation/material constants (round 97). */
+export interface HzZzMaskMoveConfig {
+  readonly moveTexture: string;
+  readonly maskTexture: string;
+  readonly durationSeconds: number;
+  readonly colorRgb: readonly [number, number, number];
+  readonly colorAlphaKeys: readonly (readonly [number, number])[];
+  readonly uvXOffsetKeys: readonly (readonly [number, number])[];
+}
+
+export const HZ_ZZ_MASK_MOVE: HzZzMaskMoveConfig = Object.freeze({
+  moveTexture: 'move.png',
+  maskTexture: 'hz_zz.png',
+  durationSeconds: 2.5,
+  colorRgb: [0.5019608, 0.5019608, 0.5019608] as const,
+  colorAlphaKeys: [
+    [0, 0], [0.5, 0], [1.05, 0.4401513], [1.70, 0.5], [2.1666667, 0.1], [2.5, 0],
+  ] as const,
+  uvXOffsetKeys: [
+    [0, -0.35], [0.5, -0.35], [1.05, -0.0490741], [2.5, 0.45],
+  ] as const,
+});
+
+/**
+ * Zero-tangent cubic Hermite key sampling (Unity AnimationCurve keys all have
+ * zero in/out slopes in HZ_zz_dh, so each segment is a smoothstep between the
+ * two key values).
+ */
+export function sampleZeroTangentKeys(
+  keys: readonly (readonly [number, number])[],
+  seconds: number,
+): number {
+  if (keys.length === 0) return 0;
+  if (seconds <= keys[0][0]) return keys[0][1];
+  const last = keys[keys.length - 1];
+  if (seconds >= last[0]) return last[1];
+  for (let i = 1; i < keys.length; i += 1) {
+    const [x0, y0] = keys[i - 1];
+    const [x1, y1] = keys[i];
+    if (seconds <= x1) {
+      const u = Math.max(0, Math.min(1, (seconds - x0) / Math.max(1e-9, x1 - x0)));
+      const s = u * u * (3 - 2 * u);
+      return y0 + (y1 - y0) * s;
+    }
+  }
+  return last[1];
+}
+
+/** HZ_zz_dh Animator/material state at effect elapsed seconds. */
+export function hzZzMaskMoveAt(seconds: number): {
+  readonly uvXOffset: number;
+  readonly colorAlpha: number;
+  readonly colorRgb: readonly [number, number, number];
+  readonly durationSeconds: number;
+} {
+  const t = Math.max(0, seconds);
+  return {
+    uvXOffset: sampleZeroTangentKeys(HZ_ZZ_MASK_MOVE.uvXOffsetKeys, t),
+    colorAlpha: sampleZeroTangentKeys(HZ_ZZ_MASK_MOVE.colorAlphaKeys, t),
+    colorRgb: HZ_ZZ_MASK_MOVE.colorRgb,
+    durationSeconds: HZ_ZZ_MASK_MOVE.durationSeconds,
+  };
+}
+
 const arranged = (
   v: readonly number[] | undefined,
   fallback: readonly number[],
-): readonly number[] => (Array.isArray(v) && v.length >= 3 ? v : fallback);
+): readonly number[] => (
+  Array.isArray(v) && v.length >= 3 ? v : fallback
+);
 
 function particleSpecs(code: string, rawList: readonly RawEmitter[]): FxParticleSpec[] {
   const nativeOrders = recoveredOrders(code).particleOrders;
@@ -528,6 +680,7 @@ function particleSpecs(code: string, rawList: readonly RawEmitter[]): FxParticle
     if (!size) return [];
     const radius = raw.shape?.radius ?? 0;
     const renderScale = raw.renderScale || 1;
+    const renderScaleTriple: Vec3Tuple = [renderScale, renderScale, renderScale];
     const angle = raw.shape?.angle ?? 0;
     const colorMin: RGBA = [
       raw.startColorMin[0] ?? 1, raw.startColorMin[1] ?? 1,
@@ -633,18 +786,9 @@ function particleSpecs(code: string, rawList: readonly RawEmitter[]): FxParticle
       anchor: raw.anchor,
       renderScale,
       simulationSpeed: raw.simulationSpeed ?? 1,
-      hierarchyScale: arranged(
-        raw.hierarchyScale,
-        [renderScale, renderScale, renderScale],
-      ) as readonly [number, number, number],
-      shapeRenderScale: arranged(
-        raw.shapeRenderScale,
-        [renderScale, renderScale, renderScale],
-      ) as readonly [number, number, number],
-      speedRenderScale: arranged(
-        raw.speedRenderScale,
-        [renderScale, renderScale, renderScale],
-      ) as readonly [number, number, number],
+      hierarchyScale: arranged(raw.hierarchyScale, renderScaleTriple) as Vec3Tuple,
+      shapeRenderScale: arranged(raw.shapeRenderScale, renderScaleTriple) as Vec3Tuple,
+      speedRenderScale: arranged(raw.speedRenderScale, renderScaleTriple) as Vec3Tuple,
       spawnRadius: [(radius * renderScale) / STAGE[0], (radius * renderScale) / STAGE[1]],
       shapeAngle: angle,
       shape: {
@@ -687,6 +831,8 @@ function particleSpecs(code: string, rawList: readonly RawEmitter[]): FxParticle
         octaves: raw.noiseOctaves ?? 1,
         octaveMultiplier: raw.noiseOctaveMultiplier ?? 0.5,
         octaveScale: raw.noiseOctaveScale ?? 2,
+        quality: raw.noiseQuality ?? 0,
+        remapEnabled: raw.noiseRemapEnabled === true,
         scrollSpeed: raw.noiseScrollSpeed ?? [0, 0],
         positionAmount: raw.noisePositionAmount ?? [1, 1],
         rotationAmount: raw.noiseRotationAmount ?? [0, 0],
@@ -738,6 +884,7 @@ function particleSpecs(code: string, rawList: readonly RawEmitter[]): FxParticle
       sortingOrder: nativeOrders[index] ?? 0,
       seed: 1103 + index * 97 + code.length * 13,
       motion: motionFor(code, raw.node),
+      subEmitters: raw.subEmitters ?? [],
     } satisfies FxParticleSpec];
   });
 }
@@ -793,6 +940,34 @@ interface NativeItemFx {
   readonly meshes: readonly FxMeshSpec[];
   readonly particles?: readonly RawEmitter[];
 }
+
+/**
+ * 202412_Jet_a (-74-a-8.txt): three native ExImage children share the
+ * 512x512 `202412_jet_a` sprite inside a preserve-aspect square. Each child
+ * stretches horizontally (anchorMin.x 0, anchorMax.x 1, sizeDelta.x
+ * -898.0857 on the 2048 stage => 1149.9143 square) and is rotated +29.718 deg.
+ * Their anchored positions are relative to the centered stage. The extracted
+ * Animator clips carry no float/pptr curves, so the layers render at their
+ * serialized transforms.
+ */
+const NATIVE_JET_FX: Readonly<Record<string, {
+  readonly file: string;
+  readonly boxSize: number;
+  readonly rotationZ: number;
+  readonly layers: readonly { readonly node: string; readonly x: number; readonly y: number }[];
+}>> = Object.freeze({
+  '202412_Jet_a': Object.freeze({
+    file: '202412_jet_a.png',
+    boxSize: 2048 - 898.085693359375,
+    // Native Unity euler-Z is +29.718 deg (CCW in Y-up); CSS rotateZ is Y-down.
+    rotationZ: -29.718,
+    layers: Object.freeze([
+      Object.freeze({ node: '202412_Jet_a_anim_1', x: -1773, y: -855 }),
+      Object.freeze({ node: '202412_Jet_a_anim_2', x: -2254, y: -779 }),
+      Object.freeze({ node: '202412_Jet_a_anim_3', x: -2142, y: -1294 }),
+    ]),
+  }),
+});
 
 const SAGA_TWEEN: FxTweenSpec = Object.freeze({
   ease: 0,
@@ -1010,6 +1185,9 @@ function buildNativeFx(): Record<string, NativeFxDescriptor> {
       meshes: [],
       windowSeconds: NATIVE_PARTICLE_ONESHOT_SECONDS[code] ?? null,
       canvasOrder: 0,
+      ...(code === 'AVG_hui'
+        ? { extraFiles: [AVG_HUI_BLEND_DISSOLVE.dissolveTexture] }
+        : {}),
       ...recoveredOrders(code),
     };
   });
@@ -1021,6 +1199,40 @@ function buildNativeFx(): Record<string, NativeFxDescriptor> {
       layers: [],
       particles: [],
       meshes: valid,
+      windowSeconds: null,
+      canvasOrder: 0,
+      ...recoveredOrders(code),
+    };
+  });
+  Object.entries(NATIVE_JET_FX).forEach(([code, jet]) => {
+    const size = dim(jet.file);
+    if (!size) return;
+    out[code] = {
+      code,
+      layers: jet.layers.map((layer, index) => ({
+        node: layer.node,
+        file: jet.file,
+        solid: false,
+        rgb: [1, 1, 1],
+        width: size[0],
+        height: size[1],
+        boxW: jet.boxSize,
+        boxH: jet.boxSize,
+        z: index,
+        x: layer.x,
+        y: layer.y,
+        sx: 1,
+        sy: 1,
+        sizeX: size[0],
+        sizeY: size[1],
+        clip: null,
+        durationSeconds: null,
+        loop: false,
+        color: [1, 1, 1, 1],
+        rotationZ: jet.rotationZ,
+      } satisfies FxLayerSpec)),
+      particles: [],
+      meshes: [],
       windowSeconds: null,
       canvasOrder: 0,
       ...recoveredOrders(code),
@@ -1057,6 +1269,7 @@ function buildNativeFx(): Record<string, NativeFxDescriptor> {
       meshes: item.meshes,
       windowSeconds: null,
       canvasOrder: 0,
+      ...(code === 'Medal_item' ? { extraFiles: [HZ_ZZ_MASK_MOVE.moveTexture] } : {}),
       ...recoveredOrders(code),
     };
   });

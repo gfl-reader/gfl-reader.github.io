@@ -30,7 +30,7 @@ const types = Object.keys(rawChapters) as (keyof GfChaptersInfo)[];
 
 const HAND_AUTHORED = [
   'main::Prologue',
-  'main::EP. 0 Chapter 0',
+  'main::EP. 0 Seed',
   'main::EP. 10.75 Continuum Turbulence',
   'main::EP. 11.75 Shattered Connexion',
   'main::EP. 12.5 Polarized Light',
@@ -240,9 +240,9 @@ describe('hand-authored Storyline Connections maps', () => {
       terminals: ['startavg/start11.txt'],
     },
     {
-      id: 'main::EP. 0 Chapter 0',
+      id: 'main::EP. 0 Seed',
       type: 'main',
-      chapter: 'EP. 0 Chapter 0',
+      chapter: 'EP. 0 Seed',
       terminals: ['0-4-2.txt'],
     },
     {
@@ -276,7 +276,7 @@ describe('hand-authored Storyline Connections maps', () => {
 
   test('opening archive keeps every prologue part and EP 0 stage as its own story', () => {
     const prologue = rawChapters.main.find((chapter) => chapter.name === 'Prologue');
-    const chapterZero = rawChapters.main.find((chapter) => chapter.name === 'EP. 0 Chapter 0');
+    const chapterZero = rawChapters.main.find((chapter) => chapter.name === 'EP. 0 Seed');
     if (!prologue || !chapterZero) throw new Error('opening chapters missing');
     assert.equal(prologue.stories.length, 12);
     assert.deepEqual(
@@ -295,21 +295,21 @@ describe('hand-authored Storyline Connections maps', () => {
     assert.deepEqual(
       chapterZero.stories.map((story) => story.name),
       [
-        'Warm-Up Exercise · Stage 1-1',
-        'Warm-Up Exercise · Stage 1-2',
-        'Dark Information · Stage 2-1',
-        'Dark Information · Stage 2-3 Round2',
-        'Dark Information · Stage 2-2',
-        'Defend the Base · Stage 3-1',
-        'Defend the Base · Stage 3-2',
-        'Final Challenge · Stage 4-1',
-        'Final Challenge · Stage 4-2',
+        'Warm-Up Exercise I',
+        'Warm-Up Exercise II',
+        'Dark Information I',
+        'Dark Information II',
+        'Dark Information III',
+        'Defend the Base I',
+        'Defend the Base II',
+        'Final Challenge I',
+        'Final Challenge II',
       ],
     );
     // Both tutorial routes are linear; Final Challenge is an official abridged
     // retelling, not a duplicate catalog entry to delete.
     assert.equal(CHAPTER_EDGES['main::Prologue'].length, 11);
-    assert.equal(CHAPTER_EDGES['main::EP. 0 Chapter 0'].length, 8);
+    assert.equal(CHAPTER_EDGES['main::EP. 0 Seed'].length, 8);
   });
 
   test('Sangvis Ferri Arc early modes stay separate stages in one unified tree', () => {
@@ -559,6 +559,32 @@ describe('story titles from the interpreter', () => {
     assert.deepEqual(tempLike, []);
   });
 
+  test('Poincare hidden point scenes stay linear with their stages', () => {
+    const poincare = generatedMaps.chapters['main::EP. 13.75 Poincaré Recurrence'];
+    const chain = poincare.edges.map((edge) => `${edge.source}->${edge.target}`);
+    [
+      '-48-2-2.txt->-48-2-1-gd-1.txt',
+      '-48-2-1-gd-1.txt->-48-2-1-gd-2.txt',
+      '-48-2-1-gd-5.txt->-48-2-4.txt',
+      '-48-3-2.txt->-48-d1-3-1-gd-1.txt',
+      '-48-d1-3-1-gd-1.txt->-48-d2-3-1-gd-1.txt',
+      '-48-d2-3-1-gd-1.txt->-48-d2-3-1-gd-3.txt',
+      '-48-d2-3-1-gd-3.txt->-48-d2-3-1-gd-4.txt',
+      '-48-d2-3-1-gd-4.txt->-48-3-4.txt',
+      '-48-6-12.txt->-48-6-12-postcredits.txt',
+    ].forEach((edge) => assert.ok(chain.includes(edge), `missing Poincare edge ${edge}`));
+    assert.equal(
+      poincare.edges.some((edge) => edge.source === '-48-6-12-postcredits.txt'),
+      false,
+      'Post-credits must stay terminal',
+    );
+    const poincareCatalog = rawChapters.main.find((chapter) => (
+      chapter.name === 'EP. 13.75 Poincaré Recurrence'
+    ));
+    const eta = poincareCatalog?.stories.find((story) => firstKey(story) === '-48-4-7.txt');
+    assert.ok(eta?.files.includes('-48-ext-4-3-2.txt'), 'theta field note folds into Falling Star Eta');
+  });
+
   test('interpreter-backed lanes keep their order and evidence-free extras stay separate', () => {
     const mirror = generatedMaps.chapters['main::EP. 13.5 Mirror Stage'];
     const mirrorEdges = mirror.edges.map((e) => `${e.source}->${e.target}`);
@@ -600,12 +626,13 @@ describe('story titles from the interpreter', () => {
       '-54-c-5.txt->-54-c-7.txt',
       '-54-c-7.txt->-54-c-8point1.txt',
       '-54-c-8point1.txt->-54-o-6.txt',
-      '-54-o-15.txt->-54-t-1.txt',
+      '-54-o-15.txt->-54-o-15-postcredits.txt',
+      '-54-o-15-postcredits.txt->-54-t-1.txt',
       '-54-t-1.txt->-54-t-2.txt',
       '-54-t-2.txt->-54-t-3.txt',
       '-54-t-3.txt->-54-t-4.txt',
       '-54-t-4.txt->-54-a-15.txt',
-      '-54-o-15.txt->-54-d-1.txt',
+      '-54-o-15-postcredits.txt->-54-d-1.txt',
       '-54-d-1.txt->-54-d-2.txt',
       '-54-d-2.txt->-54-d-3.txt',
       '-54-d-3.txt->-54-d-4.txt',

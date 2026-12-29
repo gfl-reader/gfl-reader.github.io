@@ -449,7 +449,7 @@ function download() {
   min-height: 100vh;
   background: #0b0b0d;
   color: #e8e8ea;
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: var(--font-body);
   padding-bottom: 4em;
 }
 .audit-toolbar {
@@ -564,7 +564,7 @@ function download() {
 }
 /* Match the cover card's night-stage treatment (StoryScene night recipe). */
 .audit-preview.night-stage {
-  background-color: #00f8;
+  background-color: #58a0ff;
   isolation: isolate;
 }
 .audit-preview.night-stage .audit-preview-cover {

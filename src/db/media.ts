@@ -77,10 +77,19 @@ export class MediaDatabase extends Dexie {
     return items;
   }
 
+  revokeCachedUrl(type: typeof MEDIA_TYPES[number], name: string) {
+    const url = this.cache[type][name];
+    if (url?.startsWith('blob:')) {
+      URL.revokeObjectURL(url);
+    }
+    delete this.cache[type][name];
+  }
+
   getMediaDataUrl(type: typeof MEDIA_TYPES[number], media: RawMedia) {
     if (typeof media.blob === 'string') {
       return media.blob;
     }
+    this.revokeCachedUrl(type, media.name);
     const url = URL.createObjectURL(media.blob);
     this.cache[type][media.name] = url;
     return url;
@@ -115,13 +124,14 @@ export class MediaDatabase extends Dexie {
   }
 
   async addMedia(type: typeof MEDIA_TYPES[number], name: string, blob: string | Blob) {
+    this.revokeCachedUrl(type, name);
     const media: RawMedia = { name, blob };
     await this[type].put(media);
     return media;
   }
 
   deleteMedia(type: typeof MEDIA_TYPES[number], name: string) {
-    delete this.cache[type][name];
+    this.revokeCachedUrl(type, name);
     return this[type].delete(name);
   }
 

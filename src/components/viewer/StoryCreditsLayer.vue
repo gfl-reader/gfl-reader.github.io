@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  computed, nextTick, onMounted, onUnmounted, ref,
+  computed, nextTick, onMounted, onUnmounted, ref, watch,
 } from 'vue';
 
 import { settings } from '../../story/settings';
@@ -11,6 +11,8 @@ const props = defineProps<{
   credits: CreditsSequence;
   /** Remaining credit-song seconds at roll start (falls back to full song). */
   durationSeconds?: number;
+  /** Wall-clock performance.now() instant when the credit song ends. */
+  songEndsAt?: number;
 }>();
 
 // eslint-disable-next-line no-spaced-func
@@ -36,6 +38,7 @@ const rollEl = ref<HTMLElement | null>(null);
 const held = ref(false);
 let rafHandle: number | undefined;
 let startedAt = 0;
+let scrollEndsAt = 0;
 let scrollDistance = 0;
 
 function markHeld() {
@@ -51,8 +54,8 @@ function animateRoll(now: number) {
   if (!roll) {
     return;
   }
-  const elapsed = now - startedAt;
-  const progress = durationMs.value > 0 ? Math.min(1, elapsed / durationMs.value) : 1;
+  const span = scrollEndsAt - startedAt;
+  const progress = span > 0 ? Math.min(1, Math.max(0, (now - startedAt) / span)) : 1;
   roll.style.transform = `translateY(${(-scrollDistance * progress).toFixed(2)}px)`;
   if (progress < 1) {
     rafHandle = window.requestAnimationFrame(animateRoll);
@@ -76,11 +79,33 @@ onMounted(() => {
       return;
     }
     // Start just below the viewport and scroll until the entire roll has
-    // passed above the top; no line is ever paused or centred.
+    // passed above the top; no line is ever paused or centred. When the song
+    // was already playing before the cue, anchor the roll to its absolute end
+    // time so mount/startup delay cannot push the credits past the music.
     scrollDistance = (stage.clientHeight || window.innerHeight) + roll.offsetHeight;
     startedAt = window.performance.now();
+    scrollEndsAt = typeof props.songEndsAt === 'number'
+      && Number.isFinite(props.songEndsAt)
+      ? props.songEndsAt
+      : startedAt + durationMs.value;
+    if (scrollEndsAt <= startedAt) {
+      roll.style.transform = `translateY(${(-scrollDistance).toFixed(2)}px)`;
+      markHeld();
+      return;
+    }
     rafHandle = window.requestAnimationFrame(animateRoll);
   });
+});
+
+// Toggling the master switch on mid-roll must stop the rAF loop and put the
+// static view in its held state immediately, so Space/click can dismiss it.
+watch(creditsStatic, (staticRoll) => {
+  if (!staticRoll) return;
+  if (rafHandle !== undefined) {
+    window.cancelAnimationFrame(rafHandle);
+    rafHandle = undefined;
+  }
+  markHeld();
 });
 
 onUnmounted(() => {
@@ -128,7 +153,7 @@ function spanStyle(span: CreditsSpan): Record<string, string> {
   color: #fff;
   /* Native AVGCreditsController renders centered serif text on black. */
   font-family: 'Times New Roman', Times, Georgia, serif;
-  font-size: clamp(16px, 3.516vw, 120px);
+  font-size: clamp(16px, calc(var(--viewport-width, 100vw) * 0.03516), 120px);
   font-weight: 400;
   line-height: 1.25;
   text-align: center;
@@ -136,7 +161,7 @@ function spanStyle(span: CreditsSpan): Record<string, string> {
 }
 .credits-stage.static {
   overflow-y: auto;
-  padding: 3.4em 6vw 5em;
+  padding: 3.4em calc(var(--viewport-width, 100vw) * 0.06) 5em;
   cursor: default;
 }
 .credits-roll {
@@ -144,7 +169,7 @@ function spanStyle(span: CreditsSpan): Record<string, string> {
   top: 100%;
   left: 0;
   right: 0;
-  padding: 0 6vw;
+  padding: 0 calc(var(--viewport-width, 100vw) * 0.06);
   will-change: transform;
 }
 .credits-stage.static .credits-roll {

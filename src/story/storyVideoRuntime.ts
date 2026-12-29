@@ -7,6 +7,12 @@ export interface StoryVideoRequest {
   kind: StoryVideoKind;
   /** Native AVG `wait=1`: hold following lines until the movie closes. */
   wait: boolean;
+  /** Installed/known duration for skip visibility (stage boss cut-ins). */
+  durationSeconds?: number;
+  /** Explicit skip flag; when omitted, `isStoryVideoSkippable` uses definitions. */
+  skippable?: boolean;
+  /** Stage boss cut-in whose final frame is white (next story part fades in). */
+  endsWhite?: boolean;
 }
 
 export type EmbeddedStoryMediaKind = 'pv' | 'song';
@@ -24,6 +30,8 @@ export interface EmbeddedStoryMedia {
   kind: EmbeddedStoryMediaKind;
   /** Normalized external media URL. */
   url: string;
+  /** Inline hosted ED substitution: hold script flow until finished/skipped. */
+  wait?: boolean;
 }
 
 /** Native in-chapter `<名单>` credits roll, rendered by the shared PV overlay. */
@@ -33,6 +41,8 @@ export interface StoryCreditsMedia {
   credits: CreditsSequence;
   /** Remaining credit-song time when the roll starts; defaults to full song. */
   durationSeconds?: number;
+  /** performance.now() timestamp when the already-playing credit song ends. */
+  songEndsAt?: number;
 }
 
 /** Local, non-playable stand-in at a missing native in-game ending film. */
@@ -69,6 +79,8 @@ export interface NativeOldEdMedia {
   endingId: '2021summer' | '2022winter' | '2022summer';
   songStartedAt: number;
   creditsStartedAt: number;
+  /** performance.now() timestamp when a non-looping ED song ends naturally. */
+  songEndsAt?: number;
 }
 
 export type StoryMedia = (
@@ -202,7 +214,8 @@ export class StoryVideoRuntime {
       || this.slowShock !== null
       || this.nativeOldEd !== null
       || this.endingMarker !== null
-      || this.active?.wait === true;
+      || this.active?.wait === true
+      || this.embedded?.wait === true;
   }
 
   /** The single media item owning the overlay, if any. */
@@ -233,6 +246,34 @@ export class StoryVideoRuntime {
     return request;
   }
 
+  /** Start a gameplay-stage boss cut-in movie (installed USM converted to mp4). */
+  startBossCutin(cutin: {
+    code: string;
+    durationSeconds: number;
+    endsWhite: boolean;
+  }): StoryVideoRequest {
+    if (this.active !== null || this.credits !== null || this.waiting) {
+      this.finish();
+    }
+    this.embedded = null;
+    this.credits = null;
+    this.endingMarker = null;
+    this.slowShock = null;
+    this.nativeOldEd = null;
+    this.creditsAtEnd = false;
+    const request: StoryVideoRequest = {
+      video: cutin.code,
+      kind: 'cutscene',
+      wait: true,
+      durationSeconds: cutin.durationSeconds,
+      // Boss cut-ins are always skippable, including short ones.
+      skippable: true,
+      endsWhite: cutin.endsWhite,
+    };
+    this.active = request;
+    return request;
+  }
+
   /**
    * Put an event PV/ED node on the shared overlay. It is always non-blocking:
    * `wait()` is never called for it, and native `active`/gate state is cleared
@@ -248,6 +289,7 @@ export class StoryVideoRuntime {
       label: media.label,
       kind: media.kind,
       url: media.url,
+      ...(media.wait ? { wait: true } : {}),
     };
     this.embedded = request;
     this.creditsAtEnd = false;
@@ -261,7 +303,11 @@ export class StoryVideoRuntime {
    * Put an in-chapter credits roll on the shared overlay. It blocks following
    * lines until finished/skipped, exactly like a native `wait=1` movie.
    */
-  startCredits(credits: CreditsSequence, durationSeconds?: number): StoryCreditsMedia {
+  startCredits(
+    credits: CreditsSequence,
+    durationSeconds?: number,
+    songEndsAt?: number,
+  ): StoryCreditsMedia {
     if (this.active !== null || this.embedded !== null || this.credits !== null || this.waiting) {
       this.finish();
     }
@@ -271,6 +317,9 @@ export class StoryVideoRuntime {
       credits,
       ...(durationSeconds !== undefined && Number.isFinite(durationSeconds)
         ? { durationSeconds: Math.max(0, durationSeconds) }
+        : {}),
+      ...(songEndsAt !== undefined && Number.isFinite(songEndsAt)
+        ? { songEndsAt }
         : {}),
     };
     this.credits = request;
@@ -312,6 +361,7 @@ export class StoryVideoRuntime {
     endingId: NativeOldEdMedia['endingId'],
     songStartedAt: number,
     creditsStartedAt: number,
+    songEndsAt?: number,
   ): NativeOldEdMedia {
     if (!this.isIdle || this.waiting) {
       this.finish();
@@ -322,6 +372,7 @@ export class StoryVideoRuntime {
       endingId,
       songStartedAt,
       creditsStartedAt,
+      ...(songEndsAt !== undefined && Number.isFinite(songEndsAt) ? { songEndsAt } : {}),
     };
     this.nativeOldEd = request;
     this.creditsAtEnd = false;

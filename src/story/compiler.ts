@@ -4,6 +4,7 @@ import { type Character, type CharacterSprite } from '../types/character';
 import { type GfStory, type SceneLine, type TextLine } from '../types/lines';
 import { db } from '../db/media';
 import { collectNodeAssetManifest } from './nodeAssets';
+import { sanitizeNarratorName } from './storyTextLines';
 
 export type CompactSprite = Omit<CharacterSprite, 'id'> & { id?: unknown };
 export type CompactCharacter = Omit<Omit<Omit<Character, 'sprites'>, 'imported'> & { sprites: CompactSprite[] }, 'id'>;
@@ -93,7 +94,7 @@ function parseLine(line: string) {
     type: 'text',
     remote: Object.fromEntries((tags.remote ?? '').split('|').filter((s) => s !== '')
       .map((s) => [s, true])),
-    narrator: tags.narrator ?? '',
+    narrator: sanitizeNarratorName(tags.narrator ?? ''),
     narratorColor: tags.color ?? '',
     sprites: (tags.sprites ?? '').split('|').filter((s) => s !== ''),
     text: l.replace(/\\/g, ''),

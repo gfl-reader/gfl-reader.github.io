@@ -286,6 +286,8 @@ export interface SimPool {
   /** Simulation time relative to the native StartDelay (negative before it). */
   age: number;
   start: number;
+  /** Index of the descriptor particle layer when presentation tuning replaced `spec`. */
+  specIndex?: number;
 }
 
 export interface WarmResult {
@@ -300,6 +302,7 @@ export function createSimPool(
   spec: FxParticleSpec,
   seed: number,
   start = 0,
+  specIndex?: number,
 ): SimPool {
   const random = createSeededRandom(seed);
   const delay = spec.startDelay[0] === spec.startDelay[1]
@@ -314,7 +317,14 @@ export function createSimPool(
     random,
     age: -delay,
     start,
+    ...(specIndex === undefined ? {} : { specIndex }),
   };
+}
+
+export interface SpawnOrigin {
+  readonly px: number;
+  readonly py: number;
+  readonly pz: number;
 }
 
 export function spawnParticle(
@@ -322,6 +332,7 @@ export function spawnParticle(
   spec: FxParticleSpec,
   random: () => number,
   emissionAge = 0,
+  origin?: SpawnOrigin,
 ): SimParticle {
   const sample = sampleNativeSpawn(spec, random, emissionAge);
   const maxLife = sampleKeysPair(
@@ -393,9 +404,9 @@ export function spawnParticle(
   return {
     age: 0,
     maxLife: Math.max(1e-4, maxLife),
-    px: sample.px,
-    py: sample.py,
-    pz: sample.pz,
+    px: origin ? origin.px : sample.px,
+    py: origin ? origin.py : sample.py,
+    pz: origin ? origin.pz : sample.pz,
     vx: sample.vx,
     vy: sample.vy,
     vz: sample.vz,
@@ -451,6 +462,7 @@ function fireBurst(
   pool: SimPool,
   burst: FxBurstSpec,
   emissionAge: number,
+  onSpawn?: (particle: SimParticle) => void,
 ): void {
   const scale = 1;
   let count = Math.floor(burstCount(burst, pool.random, 0) * scale);
@@ -460,7 +472,9 @@ function fireBurst(
     count = hits;
   }
   for (let i = 0; i < count && pool.particles.length < pool.spec.maxParticles; i += 1) {
-    pool.particles.push(spawnParticle(pool.code, pool.spec, pool.random, emissionAge));
+    const particle = spawnParticle(pool.code, pool.spec, pool.random, emissionAge);
+    pool.particles.push(particle);
+    onSpawn?.(particle);
   }
 }
 
@@ -578,7 +592,11 @@ function advanceParticles(
   return kept;
 }
 
-function advancePoolTick(source: SimPool, step: number): SimPool {
+function advancePoolTick(
+  source: SimPool,
+  step: number,
+  onSpawn?: (particle: SimParticle) => void,
+): SimPool {
   const { spec } = source;
   const simAge = source.age + step;
   const pool: SimPool = {
@@ -594,7 +612,7 @@ function advancePoolTick(source: SimPool, step: number): SimPool {
       const times = burstOccurrences(burst);
       let fired = pool.burstFired[i] ?? 0;
       while (fired < times.length && times[fired] <= simAge + 1e-9) {
-        fireBurst(pool, burst, simAge);
+        fireBurst(pool, burst, simAge, onSpawn);
         fired += 1;
       }
       pool.burstFired[i] = fired;
@@ -605,7 +623,9 @@ function advancePoolTick(source: SimPool, step: number): SimPool {
       let count = Math.floor(pool.carry);
       pool.carry -= count;
       while (count > 0 && pool.particles.length < spec.maxParticles) {
-        pool.particles.push(spawnParticle(pool.code, spec, pool.random, simAge));
+        const particle = spawnParticle(pool.code, spec, pool.random, simAge);
+        pool.particles.push(particle);
+        onSpawn?.(particle);
         count -= 1;
       }
     }
@@ -630,7 +650,11 @@ export function prewarmSimPool(pool: SimPool): SimPool {
 }
 
 /** Advance a pool by dt seconds using native 60 Hz fixed simulation sub-steps. */
-export function advancePool(pool: SimPool, dt: number): SimPool {
+export function advancePool(
+  pool: SimPool,
+  dt: number,
+  onSpawn?: (particle: SimParticle) => void,
+): SimPool {
   if (dt <= 0) return pool;
   const simRate = Math.max(0.01, Math.min(4, pool.spec.simulationSpeed || 1));
   const total = dt * simRate;
@@ -639,7 +663,7 @@ export function advancePool(pool: SimPool, dt: number): SimPool {
   const step = total / steps;
   let advanced = pool;
   for (let i = 0; i < steps; i += 1) {
-    advanced = advancePoolTick(advanced, step);
+    advanced = advancePoolTick(advanced, step, onSpawn);
   }
   return advanced;
 }

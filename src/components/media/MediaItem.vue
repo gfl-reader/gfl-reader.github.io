@@ -9,6 +9,7 @@ import {
 
 import { db, type MediaUrl } from '../../db/media';
 import { getUrlType } from '../../types/assets';
+import { effectiveSfxVolume, settings } from '../../story/settings';
 
 const props = defineProps<{
   wide?: boolean,
@@ -41,9 +42,13 @@ function play(state: boolean) {
   }
   if (state) {
     player.value = new Audio(dataUrl.value);
+    player.value.volume = effectiveSfxVolume();
     player.value.play();
   }
 }
+watch([() => settings.volume, () => settings.sfxVolume], () => {
+  if (player.value) player.value.volume = effectiveSfxVolume();
+});
 
 const showPopover = ref(false);
 function preventHide(e: MouseEvent) {

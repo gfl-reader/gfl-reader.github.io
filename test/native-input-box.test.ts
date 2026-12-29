@@ -82,7 +82,9 @@ describe('native InputBox password prompt', () => {
     expect(box).toContain('left: `calc(var(--ib-u) * ');
     expect(box).toContain('23 + col * 119})`');
     expect(box).toContain('18 + row * 119})`');
-    expect(box).toContain('--ib-u: min(0.048828125vw, 0.086805556vh);');
+    expect(box).toContain('--ib-u: min(');
+    expect(box).toContain('calc(var(--viewport-width, 100vw) * 0.00048828125)');
+    expect(box).toContain('calc(var(--viewport-height, 100vh) * 0.00086805556)');
     expect(teller).toContain("import { getNativeInputBoxCue, type NativeInputBoxCue } from '../../story/nativeInputBox';");
     expect(teller).toContain('nativeInputBox.value = getNativeInputBoxCue(loadedStoryKey.value, line.text);');
     expect(teller).toContain('if (nativeInputBox.value) {\n    cancelAuto();\n    return;\n  }');

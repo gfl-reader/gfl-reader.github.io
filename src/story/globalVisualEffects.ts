@@ -122,6 +122,110 @@ export const WHITE_MASK_CLIPS: Readonly<Record<WhiteMaskTag, WhiteTagMeta>> = Ob
   白屏4: VISUAL_DATA.tags['白屏4'] as unknown as WhiteTagMeta,
 });
 
+export const FLASH_BACKGROUND_PATHS: Readonly<Record<number, string>> = Object.freeze({
+  9: '/images/background/black.png',
+  36: '/images/background/6cg-m4.png',
+  37: '/images/background/6cg-ar15a.png',
+  41: '/images/background/cg4n.png',
+  44: '/images/background/cg7-3.png',
+  52: '/images/background/cg8-1.png',
+  55: '/images/background/metro.png',
+  77: '/images/background/cg9-2.1.png',
+  82: '/images/background/bg-dorm.png',
+  96: '/images/background/bg-theatre.png',
+  98: '/images/background/bg-burncity.png',
+  99: '/images/background/bg-wildbattle.png',
+  105: '/images/background/cg10-2-3.png',
+  113: '/images/background/cg10-5-2.png',
+  116: '/images/background/cg10-6-2.png',
+  149: '/images/background/2018summercg2-2.png',
+  157: '/images/background/bg-contaminatedzone.png',
+  169: '/images/background/bg-wall.png',
+  173: '/images/background/19wintercg4.png',
+  174: '/images/background/19wintercg5.png',
+  175: '/images/background/19wintercg5-1.png',
+  195: '/images/background/2019summer_1.png',
+  201: '/images/background/2019summer_6.png',
+  206: '/images/background/2019summer_11.png',
+  226: '/images/background/19winter_doorexplode.png',
+  235: '/images/background/abyss_~1.png',
+  316: '/images/background/2021white_berlin_dream.png',
+  317: '/images/background/2021white_berlinstreet_dream.png',
+  318: '/images/background/2021white_bernvillage.png',
+  327: '/images/background/2021white_jail.png',
+  328: '/images/background/2021white_jail_people.png',
+  393: '/images/background/2021summer_corridor_broken.png',
+  394: '/images/background/2021summer_dorm_broken.png',
+  398: '/images/background/2021summer_hq_broken.png',
+  419: '/images/background/2021summer_targetrange_broken.png',
+  446: '/images/background/2022winter_tower_inside_e.png',
+  569: '/images/background/2022saros_seasurface_b.png',
+  574: '/images/background/2023saga_aisle_a.png',
+  588: '/images/background/2023saga_livingroom_b.png',
+  604: '/images/background/2023saga_villa_d.png',
+  670: '/images/background/2023sac_jailphoto.png',
+});
+
+/** Resolve a native background id used by an AVG `Flash` CG list. */
+export function flashBackgroundPath(id: number): string | null {
+  return FLASH_BACKGROUND_PATHS[id] ?? null;
+}
+
+export interface FlashBackgroundSwap {
+  /** Native 30 fps frame boundary after the transparent gap. */
+  readonly frame: number;
+  readonly path: string;
+}
+
+/**
+ * Stage 3 `<闪屏>` coroutine schedule: after each cycle's `duration` white
+ * frames and `rate` gap frames, ChangeBackgroundImage is called with
+ * `cgFrames[cycle]` (when that index exists). Frames are native 30 Hz.
+ */
+export interface FlashPortraitSwap {
+  /** Native 30 fps frame boundary after the cycle's white flash. */
+  readonly frame: number;
+  readonly tokens: readonly string[];
+}
+
+/**
+ * Native Flash portrait schedule: after each cycle's `duration` white frames
+ * (before the transparent gap), JudgePicPos replaces the stage cast with
+ * `picGroups[cycle]` when that cycle has a group.
+ */
+export function flashPortraitSwapSchedule(
+  command: VisualEffectCommand,
+): readonly FlashPortraitSwap[] {
+  if (command.kind !== 'flicker' || !command.picGroups?.length) return [];
+  const cycleFrames = command.durationFrames + command.rateFrames;
+  if (!(cycleFrames > 0)) return [];
+  const count = Math.min(command.picGroups.length, command.cycles);
+  return command.picGroups.slice(0, count).map((tokens, index) => ({
+    frame: command.delayFrames + index * cycleFrames + command.durationFrames,
+    tokens,
+  }));
+}
+
+export function flashBackgroundSwapSchedule(
+  command: VisualEffectCommand,
+): readonly FlashBackgroundSwap[] {
+  if (command.kind !== 'flicker' || !command.cgFrames?.length) return [];
+  const cycleFrames = command.durationFrames + command.rateFrames;
+  if (!(cycleFrames > 0)) return [];
+  const count = Math.min(command.cgFrames.length, command.cycles);
+  const swaps: FlashBackgroundSwap[] = [];
+  for (let index = 0; index < count; index += 1) {
+    const path = flashBackgroundPath(command.cgFrames[index]);
+    if (path) {
+      swaps.push({
+        frame: command.delayFrames + (index + 1) * cycleFrames,
+        path,
+      });
+    }
+  }
+  return swaps;
+}
+
 /** Native coroutine yields one frame per count at the 30 fps AVG frame rate. */
 export const AVG_FLASH_FRAME_RATE = 30;
 
@@ -228,6 +332,10 @@ export interface VisualEffectCommand {
   readonly durationFrames: number;
   readonly rateFrames: number;
   readonly cycles: number;
+  /** Native Flash <CG> background ids, swapped after each cycle gap. */
+  readonly cgFrames?: readonly number[];
+  /** Native Flash <Pic> portrait groups; each group is one cycle's cast. */
+  readonly picGroups?: readonly (readonly string[])[];
 }
 
 function commandValue(entry: string, index: number): number {
@@ -259,6 +367,17 @@ export function parseVisualDirective(entry: string, seq = 1): VisualEffectComman
     };
   }
   if (kind === 'flicker') {
+    const extras = parts.slice(6);
+    const cgField = extras.find((field) => field.startsWith('cg='));
+    const picField = extras.find((field) => field.startsWith('pic='));
+    const cgFrames = cgField === undefined || cgField === 'cg=' ? []
+      : cgField.slice(3).split(',')
+        .map((value) => Number(value))
+        .filter((value) => Number.isInteger(value) && value >= 0);
+    const picGroups = picField === undefined ? []
+      : picField.slice(4).split('|').map((group) => (
+        group === '' ? [] : group.split('&').map((token) => decodeURIComponent(token)).filter(Boolean)
+      ));
     return {
       seq,
       kind,
@@ -269,6 +388,8 @@ export function parseVisualDirective(entry: string, seq = 1): VisualEffectComman
       durationFrames: Math.max(0, commandValue(entry, 3)),
       rateFrames: Math.max(0, commandValue(entry, 4)),
       cycles: Math.max(1, commandValue(entry, 5) || 1),
+      ...(cgFrames.length > 0 ? { cgFrames } : {}),
+      ...(picGroups.length > 0 ? { picGroups } : {}),
     };
   }
   if (kind === 'white-pulse') {
@@ -295,8 +416,13 @@ export function visualDirectiveForCue(cue: VisualCue): string {
     case 'white-pulse-3':
     case 'white-pulse-4':
       return `visual:${cue.kind}:${cue.delaySeconds ?? 0}:${cue.speed ?? 1}:${cue.durationSeconds ?? 1}`;
-    case 'flicker':
-      return `visual:flicker:${cue.delayFrames ?? 0}:${cue.durationFrames ?? 0}:${cue.rateFrames ?? 0}:${cue.cycles ?? 1}`;
+    case 'flicker': {
+      const cg = cue.cgFrames?.length ? `:cg=${cue.cgFrames.join(',')}` : '';
+      const pic = cue.picGroups?.length
+        ? `:pic=${cue.picGroups.map((group) => group.map(encodeURIComponent).join('&')).join('|')}`
+        : '';
+      return `visual:flicker:${cue.delayFrames ?? 0}:${cue.durationFrames ?? 0}:${cue.rateFrames ?? 0}:${cue.cycles ?? 1}${cg}${pic}`;
+    }
     case 'white-pulse':
       return `visual:white-pulse:${cue.delayFrames ?? 0}:${cue.durationFrames ?? 5}:${cue.cycles ?? 1}`;
     default:

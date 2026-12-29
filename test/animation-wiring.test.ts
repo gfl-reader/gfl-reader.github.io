@@ -24,7 +24,7 @@ const scene = read('../src/components/viewer/StoryScene.vue');
 const animatedText = read('../src/components/viewer/AnimatedText.vue');
 const spriteImage = read('../src/components/media/SpriteImage.vue');
 const commBox = read('../src/components/media/CommBoxArt.vue');
-const dirty = read('../src/components/viewer/CgDirtyEffect.vue');
+const dirty = read('../src/components/viewer/CgEffectsLayer.vue');
 const globalFx = read('../src/components/viewer/GlobalVisualEffectOverlay.vue');
 const credits = read('../src/components/viewer/StoryCreditsLayer.vue');
 const simulator = read('../src/components/simulator/StorySimulator.vue');
@@ -159,7 +159,9 @@ describe('resolved controls propagate to the reader', () => {
     expect(spriteImage).toContain('finalPortraitGradientBrightness');
     expect(spriteImage).toContain('function skipPortraitMotion(): boolean {');
     expect(spriteImage).toContain('defineExpose({ skipPortraitMotion });');
-    expect(spriteImage).toContain('sprite-skip-motion');
+    expect(spriteImage).toContain('function finishPortraitCssTransitions(): boolean {');
+    expect(spriteImage).toContain('root.getAnimations()');
+    expect(spriteImage).not.toContain('sprite-skip-motion');
     // Comm entrance glitch/CSS lifecycle is never advance-skipped.
     expect(spriteImage).not.toContain('skipMotion');
     expect(spriteImage).not.toContain('commRef');
@@ -171,29 +173,32 @@ describe('resolved controls propagate to the reader', () => {
   it('CommBoxArt lifecycle, focus/slide, scan and glitch use its own toggle and variables at native timing', () => {
     expect(commBox).toContain('const commEffect = computed(() => resolveAnimationControls(settings).effects.comm);');
     expect(commBox).toContain('const motionReduced = computed(() => prefersReducedMotion()\n  || !commEffect.value.enabled);');
+    expect(commBox).toContain("resolveAnimationControls(settings).effects['comm-brackets']");
     expect(commBox).toContain('const durationScale = control.enabled ? 1 : 0;');
     expect(commBox).toContain("'--comm-move-duration':");
+    expect(commBox).toContain("'--comm-height-duration':");
     expect(commBox).toContain("'--comm-focus-duration':");
     expect(commBox).toContain("'--comm-focus-delay':");
     expect(commBox).toMatch(
-      /'--comm-scan-duration': `\$\{\(SCAN_SWEEP_SECONDS \* durationScale\)\.toFixed\(3\)\}s`,/,
+      /'--comm-fallback-scan-duration': `\$\{\(FALLBACK_SCAN_SWEEP_SECONDS \* durationScale\)\.toFixed\(3\)\}s`,/,
     );
     expect(commBox).toContain('var(--comm-move-duration, 233.333ms)');
     expect(commBox).toContain('var(--comm-focus-duration, 0.266667s)');
     expect(commBox).not.toContain('var(--reader-portrait-move-duration');
     expect(commBox).not.toContain('var(--reader-portrait-duration');
     expect(commBox).not.toContain('var(--reader-portrait-focus-delay');
-    expect(commBox).toContain('const shaderVisible = computed(() => webglReady.value && !motionReduced.value);');
+    expect(commBox).toContain('const shaderVisible = computed(() => webglReady.value);');
+    expect(commBox).toContain('uniform float u_scanMix;');
+    expect(commBox).toContain('gl.uniform1f(uniforms.u_scanMix, reduced ? 0 : 1);');
+    expect(commBox).toContain('reducedFrameTime = now;');
     expect(commBox).toContain('if (disposed || motionReduced.value) {\n    glitchBurst = null;\n    return;\n  }');
-    expect(commBox).toContain('if (!state || motionReduced.value) {\n    return;\n  }');
-    expect(commBox).toContain('const time = (now - startTime) / 1000;');
-    expect(commBox).toContain('const scanDt = Math.max(0, (now - lastScanNow) / 1000);');
+    expect(commBox).toContain('if (!state) {\n    return;\n  }');
+    expect(commBox).toContain('(reduced && reducedFrameTime !== null ? reducedFrameTime : now) / 1000,');
     expect(commBox).toContain('startedAt: performance.now(),');
-    expect(commBox).toContain('durationSeconds: burst.frames * COMM_GLITCH_FRAME_STEP_SECONDS,');
-    expect(commBox).toContain('const elapsedMs = Math.max(0, now - startedAt);');
-    expect(commBox).toContain('const step = elapsedMs / (COMM_GLITCH_FRAME_STEP_SECONDS * 1000);');
-    expect(commBox).toContain('const env = commGlitchEnvelopeAtFrame(step, durationSeconds, power);');
-    expect(commBox).not.toContain('glitchBurst.frame = ');
+    expect(commBox).toContain('durationSeconds: burst.frames / COMM_GLITCH_REFERENCE_FPS,');
+    expect(commBox).toContain('const elapsedMs = Math.max(0, now - glitchBurst.startedAt);');
+    expect(commBox).toContain('offsets = sampleCommGlitchFrame(glitchBurst.burst, step);');
+    expect(commBox).toContain('idleGlitch = sampleCommIdleGlitch();');
     expect(commBox).not.toContain('skipMotion');
     expect(commBox).not.toContain('comm-skip-motion');
     expect(commBox).not.toContain('scanSpeedScale');
@@ -227,7 +232,7 @@ describe('resolved controls propagate to the reader', () => {
       teller.indexOf('function requestNextLine'),
       teller.indexOf('async function getGlobalStory'),
     );
-    expect(requestSource).not.toMatch(/skipPan|panActive|panFrameRequest|panStartTime|applyPanTransform|CgDirtyEffect/);
+    expect(requestSource).not.toMatch(/skipPan|panActive|panFrameRequest|panStartTime|applyPanTransform|CgEffectsLayer/);
     const holdSource = teller.slice(
       teller.indexOf('function advanceHoldTick'),
       teller.indexOf('const advanceHold = new AdvanceHoldLoop'),
@@ -317,7 +322,11 @@ describe('resolved controls propagate to the reader', () => {
     expect(credits).toContain('const durationMs = computed(() => (creditsStatic.value ? 0 : baseDurationSeconds.value * 1000));');
     expect(credits).toContain(':class="{ static: creditsStatic, held }"');
     expect(credits).toContain('if (creditsStatic.value || durationMs.value <= 0) {');
-    expect(credits).toContain('const progress = durationMs.value > 0 ? Math.min(1, elapsed / durationMs.value) : 1;');
+    expect(credits).toContain('watch(creditsStatic, (staticRoll) => {');
+    expect(credits).toContain('markHeld();\n});');
+    expect(credits).toContain('const span = scrollEndsAt - startedAt;');
+    expect(credits).toContain('const progress = span > 0 ? Math.min(1, Math.max(0, (now - startedAt) / span)) : 1;');
+    expect(credits).toContain("typeof props.songEndsAt === 'number'");
     expect(ANIMATION_EFFECT_IDS as readonly string[]).not.toContain('credits');
     // Timing is fixed to the credit song / bounded base pace; no speed UI input.
     expect(credits).toContain('const baseDurationSeconds = computed(() => props.durationSeconds');
@@ -325,8 +334,8 @@ describe('resolved controls propagate to the reader', () => {
     expect(credits).toContain('Math.max(14, props.credits.lines.length * 0.5)');
   });
 
-  it('settings drawer has only the simple master and eight plain toggle labels', () => {
-    const start = simulator.indexOf('<n-drawer-content title="Story Selection"');
+  it('settings drawer has only the simple master and nine plain toggle labels', () => {
+    const start = simulator.indexOf('<n-drawer-content title="Menu"');
     const end = simulator.indexOf('</n-drawer-content>', start);
     const drawer = simulator.slice(start, end);
     const motionStart = drawer.indexOf('>Motion &amp; effects</div>');
@@ -355,11 +364,26 @@ describe('resolved controls propagate to the reader', () => {
     expect(reading).toContain('<span>Enable gamepad</span>');
     expect(reading).toContain('v-model="settings.holdToSkim"');
     expect(reading).toContain('<span>Hold Space/Enter to skim</span>');
+    expect(drawer).toContain('<span>Video</span>');
+    expect(drawer).not.toContain('<span>PV</span>');
     expect(drawer).toContain('drawer-effect-toggle');
   });
 
-  it('all eight effects resolve independently and default to enabled at native timing', () => {
-    expect([...ANIMATION_EFFECT_IDS]).toHaveLength(8);
+  it('disabling textbox/masks/reduce-motion mid-transition never strands advance or display gates', () => {
+    const sceneSrc = read('../src/components/viewer/StoryScene.vue');
+    expect(sceneSrc).toContain(`if (runningDialog?.direction === 'out') {
+      skipDialogTransition();
+    } else {
+      cancelRunningDialog();
+    }`);
+    expect(teller).toContain('function clearDisplayGates() {');
+    expect(teller).toContain('fxDisplayGateActive.value = false;');
+    expect(teller).toContain('  finishBackgroundSlowIn();\n  clearDisplayGates();\n});');
+    expect(teller).toContain('() => resolvedEffects.value.textbox.enabled,');
+  });
+
+  it('all nine effects resolve independently and default to enabled at native timing', () => {
+    expect([...ANIMATION_EFFECT_IDS]).toHaveLength(9);
     expect(NATIVE_ANIMATION_SPEED).toBe(100);
     const defaults = resolveAnimationControls(DEFAULT_SETTINGS);
     ANIMATION_EFFECT_IDS.forEach((id: AnimationEffectId) => {

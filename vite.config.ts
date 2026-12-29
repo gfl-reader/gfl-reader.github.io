@@ -98,6 +98,14 @@ export default defineConfig(({ mode }) => {
   const BUILD_VIEWER = process.env.BUILD_TARGET === 'viewer' || mode === 'viewer';
   return {
     base: './',
+    // GitHub Pages builds set VITE_REMOTE_MEDIA=1. Default to the same remote
+    // mirrors on fresh local checkouts (where public/images and public/audio
+    // are gitignored); set VITE_REMOTE_MEDIA=0 to use a local asset mirror.
+    define: mode === 'test' ? undefined : {
+      'import.meta.env.VITE_REMOTE_MEDIA': JSON.stringify(
+        process.env.VITE_REMOTE_MEDIA ?? '1',
+      ),
+    },
     plugins: [
       deferHmrDuringVideo(),
       ckeditor5({ theme: require.resolve('@ckeditor/ckeditor5-theme-lark') }),

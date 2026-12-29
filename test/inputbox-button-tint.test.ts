@@ -56,6 +56,8 @@ describe('native InputBox UGUI Button ColorTint', () => {
     expect(box).toContain("window.addEventListener('pointercancel', cancelPointerTracking, true);");
     expect(box).toContain("window.addEventListener('blur', cancelPointerTracking);");
     const teller = read('../src/components/viewer/StoryTeller.vue');
-    expect(teller).toContain(':reduce-motion="settings.reduceMotion"\n        @solved="solveNativeInputBox" />');
+    expect(teller).toContain(':reduce-motion="settings.reduceMotion"');
+    expect(teller).toContain('@solved="solveNativeInputBox"');
+    expect(teller).toContain('@se="playInputBoxSound"');
   });
 });

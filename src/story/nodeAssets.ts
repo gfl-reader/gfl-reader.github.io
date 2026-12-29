@@ -10,7 +10,8 @@
 import COMMON_EFFECT_ASSETS_JSON from '../data/common-effect-assets.json';
 import {
   getEnabledPrefabAudioTriggers,
-} from './globalSfxCoverage';
+} from './sfxRuntimeCues';
+import { SCRATCH_PLATE_FILES } from './cgEffects';
 import {
   NATIVE_FX,
 } from './nativeCommonFx';
@@ -26,6 +27,9 @@ import {
 import {
   parseCompiledSpriteToken,
 } from './spriteTransforms';
+import {
+  SHOOT_PANEL_PRELOAD_AUDIO, SHOOT_PANEL_PRELOAD_IMAGES,
+} from './shootPanelAssets';
 import { isUsableAssetPath } from './remote';
 
 export interface NodeAssetManifest {
@@ -56,7 +60,7 @@ interface CommonEffectAssetData {
 
 const COMMON_EFFECT_ASSETS = COMMON_EFFECT_ASSETS_JSON as unknown as CommonEffectAssetData;
 const CG_FX_ROOT = '/cg-fx/';
-const SCRATCH_PLATE_URLS = [0, 1, 2, 3, 4].map(
+const SCRATCH_PLATE_URLS = Array.from(new Set(SCRATCH_PLATE_FILES)).map(
   (index) => `${CG_FX_ROOT}scratch-plate-${index}.png`,
 );
 const CG_FRAME_URL = `${CG_FX_ROOT}CGframe.png`;
@@ -144,10 +148,13 @@ function collectCommonEffectAssets(
     descriptor.meshes.forEach((mesh) => {
       images.add(nodeAssetPath(`/common-fx/${mesh.file}`));
     });
+    descriptor.extraFiles?.forEach((file) => {
+      images.add(nodeAssetPath(`/common-fx/${file}`));
+    });
     return;
   }
-  // Effects with no native overlay descriptor (e.g. 202412_Jet_a) are drawn
-  // by CommonEffectsLayer through their sprite image.
+  // Effects with no native overlay descriptor are drawn by CommonEffectsLayer
+  // through their sprite image.
   const assets = COMMON_EFFECT_ASSETS.codes[code];
   assets?.forEach((entry) => {
     if (entry.uses.some((use) => use.kind === 'sprite')) {
@@ -165,6 +172,7 @@ function collectDirectiveAssets(
   let usesScratch = false;
   let usesCgFrame = false;
   let usesBlackPoint = false;
+  let usesShootPanel = false;
 
   const addAudio = (raw: string) => {
     const path = nodeAssetPath(normalizeAudioPath(
@@ -225,6 +233,8 @@ function collectDirectiveAssets(
         usesScratch = true;
       } else if (kind === 'frame-start') {
         usesCgFrame = true;
+      } else if (kind.startsWith('shoot-panel:')) {
+        usesShootPanel = true;
       }
     });
   });
@@ -253,6 +263,10 @@ function collectDirectiveAssets(
   }
   if (usesBlackPoint) {
     images.add(BLACK_POINT_PATTERN_URL);
+  }
+  if (usesShootPanel) {
+    SHOOT_PANEL_PRELOAD_IMAGES.forEach((url) => images.add(nodeAssetPath(url)));
+    SHOOT_PANEL_PRELOAD_AUDIO.forEach((url) => audio.add(nodeAssetPath(url)));
   }
 }
 

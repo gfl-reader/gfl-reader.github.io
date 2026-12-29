@@ -6,6 +6,11 @@ import jsonChapters from '../src/assets/chapters.json';
 import jsonAnchors from '../src/data/collection-face-anchors.json';
 import jsonPortraits from '../src/data/collection-portraits.json';
 import type { GfChaptersInfo } from '../src/types/assets';
+import { chapterNodes, navigation } from '../src/story/navigation';
+import {
+  nodeStatsFor, repairLegacyCollectionProgress, setStoriesRead, statsFor,
+  type StoryProgress,
+} from '../src/story/progress';
 
 interface Anchor {
   x: number;
@@ -137,8 +142,53 @@ describe('collection bust alignment on the home cards', () => {
 
   test('collection tabs do not infer read status from linear list position', () => {
     assert.ok(simulatorSource.includes('isIndependentCollectionChapter(target.chapter)'));
+    assert.ok(simulatorSource.includes('isIndependentCollectionChapter(current.chapter)'));
+    assert.ok(simulatorSource.includes('!isIndependentCollectionChapter(entry.chapter)'));
     assert.ok(simulatorSource.includes("'anniversary3', 'anniversary4', 'anniversary5', 'help'"));
     assert.ok(orderSource.includes('function chapterPercent(chapter: Chapter)'));
     assert.ok(orderSource.includes('Math.round((stats.read / stats.total) * 100)'));
+  });
+
+  test('reading one collection story counts as one story in the pool', () => {
+    const dolls = navigation.chapters.anniversary?.find((chapter) => chapter.name === 'Dolls');
+    if (!dolls) throw new Error('missing anniversary Dolls chapter');
+    const target = 'anniversary/249.txt';
+    setStoriesRead(navigation.chapterKeys(dolls), false);
+    try {
+      setStoriesRead([target], true);
+      assert.deepEqual(
+        nodeStatsFor(chapterNodes(dolls).map((node) => node.files)),
+        {
+          total: 383, read: 1, reading: 0, unread: 382,
+        },
+      );
+      assert.deepEqual(
+        statsFor(navigation.chapterKeys(dolls)),
+        {
+          total: 383, read: 1, reading: 0, unread: 382,
+        },
+      );
+    } finally {
+      setStoriesRead(navigation.chapterKeys(dolls), false);
+    }
+  });
+
+  test('legacy chronological collection prefix is removed on load', () => {
+    const dolls = navigation.chapters.anniversary?.find((chapter) => chapter.name === 'Dolls');
+    if (!dolls) throw new Error('missing anniversary Dolls chapter');
+    const keys = navigation.chapterKeys(dolls);
+    const stories: Record<string, StoryProgress> = {};
+    keys.slice(0, 241).forEach((key) => {
+      stories[key] = { status: 'read', updatedAt: 1000 };
+    });
+    const actuallyRead = keys[241];
+    stories[actuallyRead] = {
+      status: 'read',
+      updatedAt: 5000,
+      save: '{}',
+      snapshot: { text: 'read' } as StoryProgress['snapshot'],
+    };
+    assert.equal(repairLegacyCollectionProgress(stories), true);
+    assert.deepEqual(Object.keys(stories), [actuallyRead]);
   });
 });

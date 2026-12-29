@@ -7,7 +7,7 @@ import {
   type MenuInst,
 } from 'naive-ui';
 import {
-  computed, defineAsyncComponent, onMounted, ref, watch,
+  computed, defineAsyncComponent, nextTick, onMounted, ref, watch,
 } from 'vue';
 
 import GamepadControls from './GamepadControls.vue';
@@ -20,7 +20,9 @@ import {
 } from '../../types/assets';
 import { navigation } from '../../story/navigation';
 import { prioritizeBranchOptions, type RouteInfo } from '../../story/branches';
-import { isResumableReadingRecord, sequentialCheckpointPlan } from '../../story/readingCheckpoint';
+import {
+  chapterPopupResumeAllowed, isResumableReadingRecord, sequentialCheckpointPlan,
+} from '../../story/readingCheckpoint';
 import {
   eventEndLinks, eventMediaByKey, eventMediaForChapter, eventStartLinks,
   finaleMediaLinks, type EventMediaLink,
@@ -44,7 +46,6 @@ import {
 import {
   DUAL_RANDOMNESS_PARTS,
   DUAL_RANDOMNESS_POSTCREDITS_KEY,
-  dualRandomnessCreditsReady,
   dualRandomnessEndingPart,
   dualRandomnessFirstUnreadInLane,
   dualRandomnessHubKey,
@@ -95,7 +96,7 @@ import {
   poincareGameplayStageNodes,
 } from '../../story/poincareGameplay';
 import {
-  isMediaPlayed, isStoryRead, loadProgress, progress, setStoriesRead,
+  clearSavedPosition, isMediaPlayed, isStoryRead, loadProgress, progress, setStoriesRead,
 } from '../../story/progress';
 import { exportBackupData, importBackupData } from '../../story/backup';
 import {
@@ -132,6 +133,18 @@ const resumePromptAllowed = ref(true);
 const volumePercent = computed({
   get: () => Math.round(settings.volume * 100),
   set: (value: number) => { settings.volume = Math.min(1, Math.max(0, value / 100)); },
+});
+const bgmVolumePercent = computed({
+  get: () => Math.round(settings.bgmVolume * 100),
+  set: (value: number) => { settings.bgmVolume = Math.min(1, Math.max(0, value / 100)); },
+});
+const sfxVolumePercent = computed({
+  get: () => Math.round(settings.sfxVolume * 100),
+  set: (value: number) => { settings.sfxVolume = Math.min(1, Math.max(0, value / 100)); },
+});
+const pvVolumePercent = computed({
+  get: () => Math.round(settings.pvVolume * 100),
+  set: (value: number) => { settings.pvVolume = Math.min(1, Math.max(0, value / 100)); },
 });
 const width = ref(window.innerWidth);
 const COMMON_READING_FONTS = [
@@ -231,11 +244,15 @@ function onEffectToggleChange(id: AnimationEffectId, event: Event) {
 const value = ref('');
 /** Whether a played event PV may continue into its chapter when it ends. */
 const mediaAutoContinue = ref(true);
+/** True while a PV/ED/credits launched from the home screen is playing. */
+const standaloneMedia = ref(false);
 /**
  * Chapter-end choices captured when an ED is opened from its finished
  * chapter. Only present for chapter-ending EDs reached through the reader.
  */
 const mediaEndMenuContext = ref<ChapterEndCardProps | undefined>(undefined);
+/** Carries an end-card resume decision across a chapter-start PV into its first story. */
+let pendingPopupChapterResume: { chapter: string; resume: boolean } | undefined;
 const pendingReset = ref<string[]>([]);
 /**
  * Drop the last compiled story before leaving the reader UI. A remounted
@@ -361,6 +378,13 @@ const stageMapEp = ref('');
 const stageMapFocus = ref('');
 const showGameplayMap = ref(false);
 const gameplayMapMission = ref(POINCARE_DEFAULT_GAMEPLAY_MISSION);
+const gameplayFadeActive = ref(false);
+const instantStorySwap = ref(false);
+const gameplayFadeMs = computed(() => (
+  resolveAnimationControls(settings).effects.masks.enabled ? 220 : 0
+));
+let gameplayFadeSequence = 0;
+let storyLoadedWaiters: (() => void)[] = [];
 const showDualPartMenu = ref(false);
 const dualPartMenuId = ref('');
 const dualPartMenuNotice = ref('');
@@ -373,6 +397,7 @@ let pendingCreditsFromMap: {
   missionId: string;
   nativeEndingId?: string;
   nextKey?: string;
+  returnHome?: boolean;
 } | null = null;
 
 function creditsNextStoryKey(cueStoryKey: string): string | undefined {
@@ -390,36 +415,44 @@ function creditsNextStoryKey(cueStoryKey: string): string | undefined {
     ?.target;
 }
 
-function playCreditsFromStageMap(key: string): void {
+function nativeCreditsNextKey(
+  cue: { nativeEndingId?: string; cueStory?: string },
+  fallback: string | undefined,
+): string | undefined {
+  if (cue.nativeEndingId && cue.cueStory) {
+    const entry = navigation.getEntry(cue.cueStory);
+    if (entry) return entry.key;
+  }
+  return fallback;
+}
+
+function playCreditsFromStageMap(key: string, returnHome = false): void {
   const target = parseCreditsTimelineKey(key);
   if (!target) return;
   const entry = navigation.getEntry(target.storyKey);
   if (!entry) return;
-  if (isDualRandomnessChapterName(entry.chapter.name)
-    && !dualRandomnessCreditsReady(isStoryRead)) {
-    showStageMap.value = false;
-    // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    openDualPartMenu(
-      dualRandomnessEndingPart().id,
-      'Read both Ending POVs before watching the credits.',
-    );
-    return;
-  }
   const storyKey = navigation.storyStartKey(target.storyKey);
-  const nextKey = creditsNextStoryKey(target.storyKey);
+  const nextKey = returnHome
+    ? undefined
+    : nativeCreditsNextKey(target.cue, creditsNextStoryKey(target.storyKey));
   const pending = {
     storyKey,
     missionId: target.cue.missionId,
     nativeEndingId: target.cue.nativeEndingId,
     nextKey,
+    returnHome,
   };
   if (value.value === storyKey && teller.value) {
     if (pending.nativeEndingId === '2023spring') {
-      teller.value.playSlowShockCredits(pending.nextKey);
+      teller.value.playSlowShockCredits(pending.nextKey, pending.returnHome);
     } else if (pending.nativeEndingId) {
-      teller.value.playNativeOldEd(pending.nativeEndingId, pending.nextKey);
+      teller.value.playNativeOldEd(
+        pending.nativeEndingId,
+        pending.nextKey,
+        pending.returnHome,
+      );
     } else {
-      teller.value.playCredits(pending.missionId, pending.nextKey);
+      teller.value.playCredits(pending.missionId, pending.nextKey, pending.returnHome);
     }
     return;
   }
@@ -427,10 +460,9 @@ function playCreditsFromStageMap(key: string): void {
   mediaAutoContinue.value = true;
   mediaEndMenuContext.value = undefined;
   // Preserve the reader's progress: the selector is only previewing the roll.
+  // Home credits never touch progress or leave a chapter URL in history.
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
-  openStory(storyKey, false, true);
-  trackReadingProgress.value = false;
-  resumePromptAllowed.value = false;
+  openStory(storyKey, false, true, returnHome);
 }
 
 function selectStageFromMap(key: string) {
@@ -478,8 +510,10 @@ watch(() => value.value, (file) => {
     loading.value = false;
     pendingReset.value = [];
     clearCompiledStory();
-    // eslint-disable-next-line @typescript-eslint/no-use-before-define
-    syncUrl(file);
+    if (!standaloneMedia.value) {
+      // eslint-disable-next-line @typescript-eslint/no-use-before-define
+      syncUrl(file);
+    }
     return;
   }
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
@@ -491,8 +525,10 @@ watch(() => value.value, (file) => {
   menu.value?.showOption(target);
   showMenu.value = false;
   showHome.value = false;
-  // eslint-disable-next-line @typescript-eslint/no-use-before-define
-  syncUrl(target);
+  if (!standaloneMedia.value) {
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    syncUrl(target);
+  }
   switchStory();
 });
 
@@ -561,29 +597,39 @@ function openStory(
   key: string,
   preserveRouteContext = false,
   preserveProgress = false,
+  homeMedia = false,
 ) {
   if (key === '') {
     return;
   }
+  showGameplayMap.value = false;
   if (!preserveRouteContext) {
     routeDecision.value = undefined;
   }
   const target = eventMediaByKey(key) ? key : prepareStoryKey(key);
-  trackReadingProgress.value = true;
+  standaloneMedia.value = homeMedia;
+  trackReadingProgress.value = !homeMedia;
   if (!eventMediaByKey(target) && !preserveProgress) {
     applySequentialReadingCheckpoint(target);
   }
-  resumePromptAllowed.value = true;
+  resumePromptAllowed.value = !homeMedia;
   showHome.value = false;
+  if (homeMedia) {
+    mediaAutoContinue.value = false;
+  }
   if (value.value === target) {
     if (!eventMediaByKey(target)) {
       switchStory();
     }
-    syncUrl(target);
+    if (!homeMedia) {
+      syncUrl(target);
+    }
     return;
   }
   value.value = target;
-  syncUrl(target);
+  if (!homeMedia) {
+    syncUrl(target);
+  }
 }
 
 /**
@@ -597,8 +643,8 @@ function openStoryKeyDirect(key: string) {
   mediaEndMenuContext.value = undefined;
   const resume = isResumableReadingRecord(progress.stories[key]);
   autoResumeNext.value = false;
-  openStory(key, false, resume);
   resumePromptAllowed.value = true;
+  openStory(key, false, resume);
 }
 
 function openStoryFromMenu(key: string) {
@@ -628,13 +674,15 @@ function openStoryFromMenu(key: string) {
   openStoryKeyDirect(key);
 }
 
-/** Dedicated PV/ED button: never auto-advance a PV into the chapter. */
+/** Dedicated home PV/ED/Credits button: standalone playback, no chapter or progress changes. */
 function openMediaFromMenu(key: string) {
-  mediaAutoContinue.value = eventMediaByKey(key)?.kind !== 'pv';
+  if (parseCreditsTimelineKey(key)) {
+    playCreditsFromStageMap(key, true);
+    return;
+  }
   mediaEndMenuContext.value = undefined;
   autoResumeNext.value = false;
-  openStory(key, false, false);
-  resumePromptAllowed.value = false;
+  openStory(key, false, false, true);
 }
 
 function resumeStoryFromHome(key: string) {
@@ -667,6 +715,9 @@ function handleOptionSelected(choice: { key: number; text: string }) {
 }
 
 function onStoryLoaded() {
+  const waiters = storyLoadedWaiters;
+  storyLoadedWaiters = [];
+  waiters.forEach((resolve) => resolve());
   pendingReset.value = [];
   autoResumeNext.value = false;
   resumeAtChoice.value = false;
@@ -675,9 +726,15 @@ function onStoryLoaded() {
   pendingCreditsFromMap = null;
   if (pending && value.value === pending.storyKey) {
     if (pending.nativeEndingId === '2023spring') {
-      teller.value?.playSlowShockCredits(pending.nextKey);
+      teller.value?.playSlowShockCredits(pending.nextKey, pending.returnHome);
     } else if (pending.nativeEndingId) {
-      teller.value?.playNativeOldEd(pending.nativeEndingId, pending.nextKey);
+      teller.value?.playNativeOldEd(
+        pending.nativeEndingId,
+        pending.nextKey,
+        pending.returnHome,
+      );
+    } else if (pending.returnHome) {
+      teller.value?.playCredits(pending.missionId, pending.nextKey, true);
     } else {
       teller.value?.playCredits(pending.missionId, pending.nextKey);
     }
@@ -699,10 +756,65 @@ function openMap() {
   openMapForEp(ep);
 }
 
+function nextPaintFrames(): Promise<void> {
+  return new Promise((resolve) => {
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => resolve()));
+  });
+}
+
+function waitForStoryLoaded(): Promise<void> {
+  return new Promise((resolve) => {
+    let settled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      if (timer !== undefined) clearTimeout(timer);
+      resolve();
+    };
+    timer = setTimeout(finish, 2500);
+    storyLoadedWaiters.push(finish);
+  });
+}
+
+/** Fade through black around entry to, exit from, or swaps between maps. */
+async function transitionGameplay(action: () => void, waitForStory = false) {
+  const fadeMs = gameplayFadeMs.value;
+  gameplayFadeSequence += 1;
+  const sequence = gameplayFadeSequence;
+  if (fadeMs <= 0) {
+    action();
+    return;
+  }
+  if (waitForStory) instantStorySwap.value = true;
+  gameplayFadeActive.value = true;
+  await new Promise<void>((resolve) => { setTimeout(resolve, fadeMs); });
+  if (sequence !== gameplayFadeSequence) {
+    if (waitForStory) instantStorySwap.value = false;
+    return;
+  }
+  if (waitForStory) {
+    const loaded = waitForStoryLoaded();
+    action();
+    await loaded;
+    instantStorySwap.value = false;
+    await nextTick();
+    await nextPaintFrames();
+  } else {
+    action();
+    await nextTick();
+    await nextPaintFrames();
+  }
+  if (sequence !== gameplayFadeSequence) return;
+  gameplayFadeActive.value = false;
+}
+
 function openGameplayMap(missionId = POINCARE_DEFAULT_GAMEPLAY_MISSION) {
-  gameplayMapMission.value = missionId;
-  showStageMap.value = false;
-  showGameplayMap.value = true;
+  transitionGameplay(() => {
+    gameplayMapMission.value = missionId;
+    showStageMap.value = false;
+    showGameplayMap.value = true;
+  });
 }
 
 function continueDetectiveStage(missionId: string) {
@@ -713,8 +825,24 @@ function continueDetectiveStage(missionId: string) {
     if (nextMission) openGameplayMap(nextMission);
     return;
   }
-  showGameplayMap.value = false;
-  openStoryKeyDirect(next.key);
+  transitionGameplay(() => {
+    showGameplayMap.value = false;
+    openStoryKeyDirect(next.key);
+  }, true);
+}
+
+/** Timeline selection while a detective map overlays the reader. */
+function selectGameplayTimeline(key: string) {
+  if (parsePoincareGameplayKey(key)) {
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    timelineSelect(key);
+    return;
+  }
+  transitionGameplay(() => {
+    showGameplayMap.value = false;
+    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+    timelineSelect(key);
+  }, navigation.getEntry(key) !== undefined);
 }
 
 function openDualPartMenu(partId: string, notice = '') {
@@ -1019,12 +1147,16 @@ const currentMediaNavigation = computed<{ previous?: MediaJump; next?: MediaJump
 const currentMediaAtChapterEnd = computed(() => (
   eventMediaEndsChapter(currentMedia.value, currentMediaNavigation.value.next?.key)
 ));
-/** Chapter-ending EDs never drop straight into the next chapter. */
-const mediaAutoContinueForView = computed(() => (
-  currentMedia.value?.kind === 'song' && currentMediaAtChapterEnd.value
-    ? false
-    : mediaAutoContinue.value
-));
+/** Standalone home media and chapter-ending EDs never drop into the next chapter. */
+const mediaAutoContinueForView = computed(() => {
+  if (standaloneMedia.value) {
+    return false;
+  }
+  if (currentMedia.value?.kind === 'song' && currentMediaAtChapterEnd.value) {
+    return false;
+  }
+  return mediaAutoContinue.value;
+});
 const mediaEndMenu = computed<ChapterEndCardProps | undefined>(() => (
   currentMediaAtChapterEnd.value ? mediaEndMenuContext.value : undefined
 ));
@@ -1736,6 +1868,63 @@ function handleNavigate(key: string) {
   }
   const current = currentEntry.value;
   const targetEntry = navigation.getEntry(navigation.storyStartKey(key));
+  const targetMedia = eventMediaByKey(key);
+  const targetChapterName = targetMedia
+    ? targetMedia.chapter
+    : targetEntry?.chapter.name;
+  const targetChapter = targetChapterName
+    ? navigation.chapterOrder.find((chapter) => chapter.name === targetChapterName)
+    : undefined;
+  let preserveProgress = false;
+  if (pendingPopupChapterResume) {
+    if (pendingPopupChapterResume.chapter === targetChapterName) {
+      preserveProgress = pendingPopupChapterResume.resume;
+      if (!targetMedia) {
+        pendingPopupChapterResume = undefined;
+      }
+    } else {
+      pendingPopupChapterResume = undefined;
+    }
+  }
+  let popupTargets: { unread?: string; next?: string } | undefined;
+  if (currentMedia.value) {
+    popupTargets = mediaEndMenuContext.value ? {
+      unread: mediaEndMenuContext.value.nextUnreadChapter?.key,
+      next: mediaEndMenuContext.value.nextChapter?.key,
+    } : undefined;
+  } else {
+    popupTargets = {
+      unread: nextUnreadSuggestion.value?.key,
+      next: nextChapterSuggestion.value?.key,
+    };
+  }
+  if (popupTargets && (key === popupTargets.unread || key === popupTargets.next)) {
+    // End-card chapter buttons: resume only when the unread chapter is not the
+    // immediate next chapter; otherwise start at line 0 and drop saved cursors.
+    preserveProgress = chapterPopupResumeAllowed(popupTargets.unread, popupTargets.next);
+    if (!preserveProgress) {
+      pendingPopupChapterResume = undefined;
+      const reading = targetChapter
+        ? navigation.readingEntryForChapter(targetChapter)
+        : undefined;
+      const keys = new Set<string>();
+      reading?.keys.forEach((entryKey) => keys.add(entryKey));
+      if (targetChapter) {
+        navigation.flowOrderForChapter(targetChapter)
+          .forEach((entry) => keys.add(entry.key));
+      }
+      if (!targetMedia) {
+        keys.add(key);
+        const startKey = navigation.storyStartKey(key);
+        if (startKey) keys.add(startKey);
+      }
+      keys.forEach((entryKey) => clearSavedPosition(entryKey));
+    } else if (targetMedia && targetChapterName) {
+      pendingPopupChapterResume = { chapter: targetChapterName, resume: true };
+    } else {
+      pendingPopupChapterResume = undefined;
+    }
+  }
   let preservesRoute = false;
   if (current && targetEntry && current.chapter === targetEntry.chapter) {
     const route = activeRoute.value;
@@ -1749,7 +1938,6 @@ function handleNavigate(key: string) {
   // Route decisions resolve to a branch target; keep that context while the
   // reader advances along the chosen route. Explicit menu/home navigation
   // calls openStory without this flag and starts a fresh context.
-  const targetMedia = eventMediaByKey(key);
   if (targetMedia?.kind === 'song') {
     if (currentEntry.value) {
       // eslint-disable-next-line @typescript-eslint/no-use-before-define
@@ -1759,7 +1947,7 @@ function handleNavigate(key: string) {
     mediaEndMenuContext.value = undefined;
   }
   mediaAutoContinue.value = true;
-  openStory(key, preservesRoute);
+  openStory(key, preservesRoute, preserveProgress);
 }
 const endTitleOverride = computed(() => {
   if (branchChoices.value.length > 0) {
@@ -1907,7 +2095,8 @@ function openMediaMap() {
 function markEarlierTimelineRead(targetKey: string) {
   const current = currentEntry.value;
   const target = navigation.getEntry(targetKey);
-  if (!current || !target || current.chapter !== target.chapter) {
+  if (!current || !target || current.chapter !== target.chapter
+    || isIndependentCollectionChapter(current.chapter)) {
     return;
   }
   const route = activeRoute.value;
@@ -1955,15 +2144,6 @@ function timelineSelect(key: string) {
   }
   const creditsTarget = parseCreditsTimelineKey(key);
   if (creditsTarget) {
-    const creditEntry = navigation.getEntry(creditsTarget.storyKey);
-    if (creditEntry && isDualRandomnessChapterName(creditEntry.chapter.name)
-      && !dualRandomnessCreditsReady(isStoryRead)) {
-      openDualPartMenu(
-        dualRandomnessEndingPart().id,
-        'Read both Ending POVs before watching the credits.',
-      );
-      return;
-    }
     // Like an ED node: play the roll from the timeline and, when it ends or
     // is skipped, continue to the next story node in this chapter timeline.
     // timelineSelect only runs after setup has initialised chapterTimeline.
@@ -1983,7 +2163,10 @@ function timelineSelect(key: string) {
     if (creditsTarget.cue.nativeEndingId === '2023spring') {
       teller.value?.playSlowShockCredits(nextKey);
     } else if (creditsTarget.cue.nativeEndingId) {
-      teller.value?.playNativeOldEd(creditsTarget.cue.nativeEndingId, nextKey);
+      teller.value?.playNativeOldEd(
+        creditsTarget.cue.nativeEndingId,
+        nativeCreditsNextKey(creditsTarget.cue, nextKey),
+      );
     } else {
       teller.value?.playCredits(creditsTarget.cue.missionId, nextKey);
     }
@@ -1999,7 +2182,13 @@ function timelineSelect(key: string) {
     teller.value?.restartStory();
     return;
   }
-  markEarlierTimelineRead(targetKey);
+  const targetEntry = navigation.getEntry(targetKey);
+  const sharedDualTail = targetEntry !== undefined
+    && isDualRandomnessChapterName(targetEntry.chapter.name)
+    && targetKey === DUAL_RANDOMNESS_POSTCREDITS_KEY;
+  if (!sharedDualTail) {
+    markEarlierTimelineRead(targetKey);
+  }
   const targetMedia = eventMediaByKey(targetKey);
   if (targetMedia) {
     // Timeline PV/ED buttons are replays, not a chapter-start handoff.
@@ -2129,29 +2318,27 @@ const chapterTimeline = computed(() => {
         });
       });
     });
-    // Shared credits and Event ED connect only after both Ending POVs are read.
-    if (dualRandomnessCreditsReady(isStoryRead)) {
+    // Shared credits, Post-credits and Event ED appear on both POV timelines.
+    timelineItems.push({
+      key: dualRandomnessCreditsKey(),
+      title: 'Credits',
+      status: 'media',
+      kind: 'credits',
+    });
+    const postCredits = navigation.getEntry(DUAL_RANDOMNESS_POSTCREDITS_KEY);
+    if (postCredits) {
+      const record = progress.stories[postCredits.key];
+      let status: 'unread' | 'reading' | 'read' = 'unread';
+      if (record?.status === 'read') status = 'read';
+      else if (record) status = 'reading';
       timelineItems.push({
-        key: dualRandomnessCreditsKey(),
-        title: 'Credits',
-        status: 'media',
-        kind: 'credits',
+        key: postCredits.key,
+        title: storyNodeTitle(postCredits.chapter.name, postCredits.story),
+        status,
+        current: postCredits.key === entry.key,
       });
-      const postCredits = navigation.getEntry(DUAL_RANDOMNESS_POSTCREDITS_KEY);
-      if (postCredits) {
-        const record = progress.stories[postCredits.key];
-        let status: 'unread' | 'reading' | 'read' = 'unread';
-        if (record?.status === 'read') status = 'read';
-        else if (record) status = 'reading';
-        timelineItems.push({
-          key: postCredits.key,
-          title: storyNodeTitle(postCredits.chapter.name, postCredits.story),
-          status,
-          current: postCredits.key === entry.key,
-        });
-      }
-      timelineItems.push(...media.end.map(mediaPart));
     }
+    timelineItems.push(...media.end.map(mediaPart));
     return [
       ...(includePv ? media.start.map(mediaPart) : []),
       ...timelineItems,
@@ -2304,6 +2491,8 @@ function updateFromLocation() {
     autoResumeNext.value = false;
     resumeAtChoice.value = false;
     resumeAtBranchEnd.value = false;
+    standaloneMedia.value = false;
+    mediaAutoContinue.value = true;
     trackReadingProgress.value = true;
     showHome.value = false;
     if (value.value === route.key) {
@@ -2340,9 +2529,14 @@ onMounted(() => {
   });
 });
 
+let preserveProgressOnHome = false;
+
 function goHome() {
+  pendingPopupChapterResume = undefined;
   const entry = currentEntry.value;
-  if (entry) {
+  const preserveProgress = preserveProgressOnHome;
+  preserveProgressOnHome = false;
+  if (entry && !preserveProgress && !isIndependentCollectionChapter(entry.chapter)) {
     const route = activeRoute.value;
     let onLastPart = false;
     if (route && route.steps.length > 0) {
@@ -2356,11 +2550,19 @@ function goHome() {
     }
   }
   showMenu.value = false;
+  showGameplayMap.value = false;
   showHome.value = true;
   homeTab.value = 'reading';
+  standaloneMedia.value = false;
+  mediaAutoContinue.value = true;
   mediaEndMenuContext.value = undefined;
   clearCompiledStory();
   syncUrl(null);
+}
+
+function onStoryTellerHome(options?: { preserveProgress?: boolean }) {
+  preserveProgressOnHome = options?.preserveProgress === true;
+  goHome();
 }
 
 const importInput = ref<HTMLInputElement>();
@@ -2389,10 +2591,10 @@ async function importBackup(event: Event) {
       <gamepad-controls />
       <n-drawer
         v-model:show="showMenu" :width="Math.min(width * 0.8, 400)"
-        placement="left" display-directive="show"
+        placement="left" display-directive="show" to="#app"
       >
-        <n-drawer-content title="Story Selection" :native-scrollbar="false">
-          <button class="drawer-home" @click="goHome">Home / Reading order</button>
+        <n-drawer-content title="Menu" :native-scrollbar="false">
+          <button class="drawer-home menu-button" @click="goHome()">Home / Reading order</button>
           <div class="drawer-setting drawer-appearance-heading">Reading</div>
           <div class="drawer-setting">
             <span>Text size</span>
@@ -2446,9 +2648,24 @@ async function importBackup(event: Event) {
           </p>
           <div class="drawer-setting drawer-appearance-heading">Audio</div>
           <div class="drawer-setting">
-            <span>Volume</span>
+            <span>Master</span>
             <input type="range" min="0" max="100" step="5" v-model.number="volumePercent" />
             <span class="drawer-setting-value">{{ volumePercent }}%</span>
+          </div>
+          <div class="drawer-setting">
+            <span>BGM</span>
+            <input type="range" min="0" max="100" step="5" v-model.number="bgmVolumePercent" />
+            <span class="drawer-setting-value">{{ bgmVolumePercent }}%</span>
+          </div>
+          <div class="drawer-setting">
+            <span>SFX</span>
+            <input type="range" min="0" max="100" step="5" v-model.number="sfxVolumePercent" />
+            <span class="drawer-setting-value">{{ sfxVolumePercent }}%</span>
+          </div>
+          <div class="drawer-setting">
+            <span>Video</span>
+            <input type="range" min="0" max="100" step="5" v-model.number="pvVolumePercent" />
+            <span class="drawer-setting-value">{{ pvVolumePercent }}%</span>
           </div>
           <div class="drawer-setting drawer-appearance-heading">Display</div>
           <label class="drawer-setting drawer-toggle-setting">
@@ -2479,22 +2696,26 @@ async function importBackup(event: Event) {
               @change="onEffectToggleChange(effect.id, $event)" />
             <span>{{ effect.label }}</span>
           </label>
-          <button class="drawer-reset-appearance" @click="resetAppearance">
-            Reset reading &amp; display
+          <button class="drawer-reset-appearance menu-button" @click="resetAppearance">
+            Reset settings to default
           </button>
           <div class="drawer-setting drawer-appearance-heading">Language &amp; data</div>
           <div class="drawer-setting drawer-language">
             <span>Language</span>
             <div class="language-toggle">
-              <button :class="{ active: settings.language === 'en' }"
+              <button class="menu-button menu-button-chamfer-left"
+                :class="{ active: settings.language === 'en' }"
                 @click="settings.language = 'en'">English</button>
-              <button :class="{ active: settings.language === 'zh' }"
+              <button class="menu-button"
+                :class="{ active: settings.language === 'zh' }"
                 @click="settings.language = 'zh'">中文</button>
             </div>
           </div>
           <div class="drawer-data">
-            <button class="drawer-secondary" @click="exportBackup">Export data</button>
-            <button class="drawer-secondary" @click="importInput?.click()">Import data</button>
+            <button class="drawer-secondary menu-button menu-button-chamfer-left"
+              @click="exportBackup">Export data</button>
+            <button class="drawer-secondary menu-button"
+              @click="importInput?.click()">Import data</button>
             <input ref="importInput" class="drawer-file" type="file"
               accept="application/json,.json" @change="importBackup" />
           </div>
@@ -2513,6 +2734,7 @@ async function importBackup(event: Event) {
         :media="currentMedia"
         :next="currentMediaNavigation.next"
         :auto-continue="mediaAutoContinueForView"
+        :track-progress="!standaloneMedia"
         :end-menu="mediaEndMenu"
         @home="goHome"
         @navigate="handleNavigate"
@@ -2543,12 +2765,14 @@ async function importBackup(event: Event) {
         :auto-resume="autoResumeNext"
         :resume-at-choice="resumeAtChoice"
         :resume-at-branch-end="resumeAtBranchEnd"
+        :instant-node-changes="instantStorySwap"
+        :inactive="showGameplayMap"
         @story-loaded="onStoryLoaded"
         @option-selected="handleOptionSelected"
         @back-to-choice="openAtChoice"
         @resume-checked="resumePromptAllowed = false"
         @timeline-select="timelineSelect"
-        @menu="showMenu = true" @home="goHome"
+        @menu="showMenu = true" @home="onStoryTellerHome"
         @navigate="handleNavigate" @open-map="openMap"
         :chunk="chunk"
         :loading="loading"
@@ -2556,7 +2780,7 @@ async function importBackup(event: Event) {
       </story-teller>
       <n-modal
         v-model:show="showStageMap" preset="card" size="huge"
-        class="story-map-modal"
+        class="story-map-modal" to="#app"
       >
         <template #header>
           <span>Stage selection</span>
@@ -2566,8 +2790,13 @@ async function importBackup(event: Event) {
       </n-modal>
       <div v-if="showGameplayMap" class="poincare-gameplay-screen">
         <poincare-gameplay-map :mission-id="gameplayMapMission"
-          @continue="continueDetectiveStage" />
+          :timeline="chapterTimeline"
+          @continue="continueDetectiveStage"
+          @timeline-select="selectGameplayTimeline"
+          @menu="showMenu = true" />
       </div>
+      <div class="gameplay-fade-cover" :class="{ active: gameplayFadeActive }"
+        :style="{ transitionDuration: `${gameplayFadeMs}ms` }" aria-hidden="true"></div>
       <div v-if="showDualPartMenu && dualPartMenuPart"
         class="viewer-overlay dual-part-menu" @click.stop @mousedown.stop>
         <div class="overlay-card end-card">
@@ -2615,6 +2844,7 @@ async function importBackup(event: Event) {
 <style>
 #app {
   height: 100vh;
+  height: 100dvh;
 }
 
 /* The reader and its styles load lazily, after this component's styles.
@@ -2624,23 +2854,45 @@ async function importBackup(event: Event) {
 }
 
 .n-drawer {
+  --menu-chamfer: 7px;
+  --menu-border: #c7cbc9;
+  --menu-border-hover: #f2f4f3;
+  --menu-accent: #fdb300;
+  --menu-accent-border: #f0b53b;
+  --menu-fill: #171a1d;
+  --menu-fill-hover: #272c31;
+  --menu-fill-active: #33270c;
   background-color: #0b0b0d !important;
 }
 
 .n-drawer .n-drawer-content,
 .n-drawer .n-drawer-body-content-wrapper {
   background-color: #0b0b0d !important;
+  color: #e8e8ea;
 }
 
 .n-drawer .n-drawer-header {
+  min-height: 46px;
+  padding: 12px 16px;
   border-bottom: 1px solid #ffffff12;
 }
 
 .n-drawer .n-drawer-header__main {
-  text-transform: uppercase;
+  color: var(--menu-accent);
+  font-family: var(--font-ui);
+  font-stretch: condensed;
+  font-size: 1.05em;
+  font-weight: 600;
   letter-spacing: 0.12em;
-  font-size: 0.9em;
-  color: #fdb300;
+  text-transform: uppercase;
+}
+
+.n-drawer .n-base-close {
+  color: #cbcecc;
+}
+
+.n-drawer .n-base-close:hover {
+  color: #fff;
 }
 
 .story-heading {
@@ -2652,22 +2904,35 @@ async function importBackup(event: Event) {
   color: #63e2b7;
 }
 
-.drawer-home {
-  width: 100%;
-  margin-bottom: 0.8em;
-  padding: 0.5em 0.7em;
-  text-align: left;
-  background: none;
-  border: 1px solid #fdb30066;
-  color: #fdb300;
-  font-size: 0.85em;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  cursor: pointer;
+/* Drawer buttons share the chamfered .menu-button frame with the homepage. */
+.menu-button.drawer-home,
+.menu-button.drawer-home:hover {
+  --button-border: var(--menu-accent-border);
+  --button-fill: var(--menu-fill-active);
+  color: var(--menu-accent);
 }
 
-.drawer-home:hover {
-  background: #fdb3001a;
+.drawer-home {
+  justify-content: space-between;
+  gap: 0.8em;
+  width: 100%;
+  margin-bottom: 0.8em;
+  padding: 0 14px;
+  font-size: 0.95em;
+  letter-spacing: 0.06em;
+}
+
+.drawer-home::after {
+  content: '»';
+  color: var(--menu-accent);
+  font-size: 0.9em;
+  letter-spacing: -0.12em;
+  line-height: 1;
+}
+
+.menu-button.drawer-home:hover {
+  --button-border: var(--menu-accent);
+  --button-fill: #3a2d0e;
 }
 
 .drawer-setting {
@@ -2676,124 +2941,258 @@ async function importBackup(event: Event) {
   gap: 0.6em;
   margin-bottom: 0.8em;
   font-size: 0.78em;
-  color: #ffffffaa;
+  color: #cbcecc;
 }
 
-.drawer-setting input {
-  flex: 1;
-  accent-color: #fdb300;
+.drawer-setting:has(> input[type="range"]) > span:first-child {
+  flex: 0 0 9.5em;
+  min-width: 0;
+  line-height: 1.15;
 }
+
+.drawer-setting input[type="range"] {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  accent-color: var(--menu-accent);
+  cursor: pointer;
+}
+
+.drawer-setting input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  box-sizing: border-box;
+  border: 1px solid rgba(192, 196, 194, 0.7);
+  border-radius: 1px;
+  background: #171a1d;
+}
+
+.drawer-setting input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 8px;
+  height: 14px;
+  margin-top: -5px;
+  box-sizing: border-box;
+  border: 1px solid #c0c4c2;
+  border-radius: 1px;
+  background: #fdb300;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.drawer-setting input[type="range"]::-moz-range-track {
+  height: 4px;
+  box-sizing: border-box;
+  border: 1px solid rgba(192, 196, 194, 0.7);
+  border-radius: 1px;
+  background: #171a1d;
+}
+
+.drawer-setting input[type="range"]::-moz-range-progress {
+  height: 4px;
+  border-radius: 1px;
+  background: #fdb300;
+}
+
+.drawer-setting input[type="range"]::-moz-range-thumb {
+  width: 8px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 1px solid #c0c4c2;
+  border-radius: 1px;
+  background: #fdb300;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.drawer-setting input[type="range"]:hover::-webkit-slider-thumb {
+  border-color: #d8dbd9;
+}
+
+.drawer-setting input[type="range"]:hover::-moz-range-thumb {
+  border-color: #d8dbd9;
+}
+
+.drawer-setting input[type="range"]:focus-visible {
+  outline: 1px solid var(--menu-accent);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+.drawer-setting input[type="checkbox"] {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--menu-border);
+  border-radius: 0;
+  background-color: var(--menu-fill);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.drawer-setting input[type="checkbox"]:hover {
+  border-color: #fff;
+  background-color: var(--menu-fill-hover);
+}
+
+.drawer-setting input[type="checkbox"]:checked {
+  border-color: var(--menu-accent-border);
+  background-color: var(--menu-fill-active);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.2 5.6 10.2 11.4 3.8' fill='none' stroke='%23fdb300' stroke-width='1.8'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 11px 11px;
+}
+
+.drawer-setting input[type="checkbox"]:focus-visible {
+  outline: 1px solid var(--menu-accent);
+  outline-offset: 2px;
+}
+
 .drawer-toggle-setting {
   cursor: pointer;
 }
-.drawer-toggle-setting input {
-  flex: none;
-  width: auto;
-  margin: 0;
+
+.drawer-toggle-setting:hover {
+  color: #d8dbd9;
 }
+
 .drawer-master-motion {
   color: #f0f0f2;
   font-weight: 600;
 }
+
 .drawer-setting-disabled {
   opacity: 0.45;
 }
 
 .drawer-setting-value {
-  flex: none;
-  min-width: 3.4em;
+  flex: 0 0 3.4em;
+  min-width: 0;
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   color: #fdb300;
 }
+
 .drawer-appearance-heading {
   margin-top: 1em;
   padding-top: 0.7em;
   border-top: 1px solid #ffffff22;
-  font-size: 0.68em;
+  font-family: var(--font-ui);
+  font-stretch: condensed;
+  font-size: 0.8em;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #fdb300;
 }
+
+.drawer-font-setting > span:first-child {
+  flex: 0 0 9.5em;
+  min-width: 0;
+  line-height: 1.15;
+}
+
 .drawer-font-setting select {
   flex: 1;
   min-width: 0;
-  height: 2em;
-  padding: 0 0.4em;
-  background: #18181d;
-  color: #f0f0f2;
-  border: 1px solid #ffffff33;
+  height: 26px;
+  padding: 0 0.5em;
+  background: var(--menu-fill);
+  color: #e8e8ea;
+  border: 1px solid var(--menu-border);
+  border-radius: 0;
   font-family: inherit;
   font-size: 1em;
+  color-scheme: dark;
 }
+
+.drawer-font-setting select:hover {
+  border-color: #fff;
+}
+
+.drawer-font-setting select:focus-visible {
+  outline: 1px solid var(--menu-accent);
+  outline-offset: 1px;
+}
+
 .drawer-reset-appearance {
+  justify-content: center;
+  width: 100%;
   margin: -0.1em 0 0.9em;
-  padding: 0.28em 0.6em;
-  background: transparent;
-  color: #ffffff99;
-  border: 1px solid #ffffff33;
-  font-family: inherit;
-  font-size: 0.7em;
-  cursor: pointer;
+  padding: 0 12px;
+  font-size: 0.78em;
 }
-.drawer-reset-appearance:hover {
-  color: #fdb300;
-  border-color: #fdb300aa;
-}
+
 .drawer-language .language-toggle {
   margin-left: auto;
+  display: inline-flex;
+  gap: 4px;
+  border: 0;
 }
+
+.drawer-language .language-toggle button {
+  --button-height: 24px;
+  padding: 0 10px;
+  font-size: 0.82em;
+}
+
 .drawer-data {
   display: flex;
   gap: 0.6em;
   margin: 0.2em 0 0.8em;
 }
+
 .drawer-secondary {
   flex: 1;
-  padding: 0.45em 0.6em;
-  background: #ffffff0a;
-  border: 1px solid #ffffff2a;
-  color: #e8e8ea;
+  justify-content: center;
+  padding: 0 10px;
   font-size: 0.78em;
-  cursor: pointer;
 }
-.drawer-secondary:hover {
-  border-color: #fdb300aa;
-  color: #fdb300;
-}
+
 .drawer-file {
   display: none;
 }
+
 .drawer-message {
   margin: -0.3em 0 0.8em;
   font-size: 0.75em;
   color: #fdb300;
 }
-.language-toggle {
-  display: inline-flex;
-  border: 1px solid #ffffff26;
-}
-
-.language-toggle button {
-  background: none;
-  border: none;
-  color: #ffffff99;
-  padding: 0.25em 0.6em;
-  font-size: 0.9em;
-  cursor: pointer;
-}
-
-.language-toggle button.active {
-  background: #fdb300;
-  color: #111;
-}
 
 .story-map-modal.n-card {
   background: #0b0b0d;
   border: 1px solid #ffffff14;
-  max-width: calc(100vw - 16px);
+  max-width: calc(var(--viewport-width, 100vw) - 16px);
+}
+/* Safari's forced-landscape rotates #app; keep the stage-selection modal and
+ * any body-level Naive UI portal in the same logical landscape axes. */
+@media (orientation: portrait) {
+  html.force-landscape .story-map-modal.n-card {
+    max-width: calc(var(--viewport-width, 100dvh) - 16px);
+    max-height: calc(var(--viewport-height, 100dvw) - 16px);
+  }
+  html.force-landscape body > .n-modal-container,
+  html.force-landscape body > .v-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100dvh;
+    height: 100dvw;
+    transform: rotate(90deg) translateY(-100%);
+    transform-origin: top left;
+  }
 }
 .poincare-gameplay-screen {
   position: fixed;
@@ -2801,6 +3200,19 @@ async function importBackup(event: Event) {
   z-index: 40;
   overflow: auto;
   background: #07080a;
+}
+.gameplay-fade-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease-in-out;
+}
+.gameplay-fade-cover.active {
+  opacity: 1;
+  pointer-events: auto;
 }
 .story-map-modal .n-card-header {
   border-bottom: 1px solid #ffffff12;
@@ -2811,9 +3223,9 @@ async function importBackup(event: Event) {
   font-size: 0.9em;
   color: #fdb300;
 }
-@media (max-width: 900px), (pointer: coarse) {
+@media (max-width: 900px), (max-height: 540px) {
   .story-map-modal.n-card {
-    width: calc(100vw - 16px);
+    width: calc(var(--viewport-width, 100vw) - 16px);
     margin: 8px;
   }
   .story-map-modal .n-card-header {

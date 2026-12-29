@@ -1,5 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import {
+  NIUQU_BW_HEAT_SCALE_PX, NIUQU_BW_HEAT_ENCODED_SCALE_PX, niuqubwAlphaAt, niuqubwQuadScaleAt,
+} from '../src/story/cgEffects';
 
 import {
   ANIMATION_EFFECTS,
@@ -10,7 +13,7 @@ import {
 } from '../src/story/settings';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
-const dirty = read('../src/components/viewer/CgDirtyEffect.vue');
+const dirty = read('../src/components/viewer/CgEffectsLayer.vue');
 const comm = read('../src/components/media/CommBoxArt.vue');
 const commonFx = read('../src/components/viewer/CommonEffectsLayer.vue');
 const nativeFx = read('../src/components/viewer/NativeCommonFxOverlay.vue');
@@ -127,7 +130,7 @@ describe('"Disable animations" is the master presentation switch', () => {
   });
 
   it('groups the drawer logically with simple toggles and no speed/description UI', () => {
-    const start = simulator.indexOf('<n-drawer-content title="Story Selection"');
+    const start = simulator.indexOf('<n-drawer-content title="Menu"');
     const end = simulator.indexOf('</n-drawer-content>', start);
     const drawer = simulator.slice(start, end);
     const headings = [...drawer.matchAll(
@@ -155,7 +158,11 @@ describe('"Disable animations" is the master presentation switch', () => {
       'Text size', 'Line spacing', 'Reading font', 'Text speed', 'Auto delay',
       'Enable gamepad',
     ]);
-    expectOrder(section('Audio'), ['Volume']);
+    expectOrder(section('Audio'), ['Master', 'BGM', 'SFX', 'Video']);
+    expect(simulator).toContain('<n-drawer-content title="Menu" :native-scrollbar="false">');
+    expect(simulator).toContain('.drawer-setting:has(> input[type="range"]) > span:first-child {\n  flex: 0 0 9.5em;');
+    expect(simulator).toContain('.drawer-setting input[type="range"] {\n  flex: 1 1 0;\n  width: 0;');
+    expect(simulator).toContain('.drawer-setting-value {\n  flex: 0 0 3.4em;');
     expectOrder(section('Display'), [
       'Auto-zoom scenery backgrounds', 'Auto-zoom CG artwork', 'Keep CG visible',
     ]);
@@ -181,13 +188,13 @@ describe('"Disable animations" is the master presentation switch', () => {
     expect(motionSection).not.toContain('Credits');
     expect(drawer).not.toContain('settings.animationSpeed');
     expect(drawer).not.toContain('animationSpeed');
-    // Only the 8 remaining effects are rendered as plain checkboxes.
+    // Only the 9 remaining effects are rendered as plain checkboxes.
     expect(ANIMATION_EFFECTS.map((effect) => effect.id)).toEqual([
-      'textbox', 'typewriter', 'portraits', 'comm', 'cg-fx', 'camera-shake',
+      'textbox', 'typewriter', 'portraits', 'comm', 'comm-brackets', 'cg-fx', 'camera-shake',
       'masks', 'ambient-particles',
     ]);
     expect(ANIMATION_EFFECTS.map((effect) => effect.label)).toEqual([
-      'Textbox motion', 'Text reveal', 'Portrait motion', 'Comm motion',
+      'Textbox motion', 'Text reveal', 'Portrait motion', 'Comm motion', 'Comm bracket motion',
       'CG effects', 'Camera & background motion', 'Screen masks', 'Ambient particles',
     ]);
     ANIMATION_EFFECTS.forEach((effect) => {
@@ -232,6 +239,7 @@ describe('"Disable animations" is the master presentation switch', () => {
     // All existing bindings/controls remain present.
     [
       'textSize', 'uiSize', 'lineSpacing', 'readingFont', 'textSpeed', 'autoDelay', 'volumePercent',
+      'bgmVolumePercent', 'sfxVolumePercent', 'pvVolumePercent',
       'zoomBackgrounds', 'zoomCgs', 'cgVisible', 'reduceMotion',
       'ANIMATION_EFFECTS', 'effectEnabled', 'onEffectToggleChange',
       'enableGamepad', 'language', 'resetAppearance',
@@ -267,7 +275,7 @@ describe('"Disable animations" is the master presentation switch', () => {
 });
 
 describe('disabled animation removes animated CG and comm overlays instead of freezing them', () => {
-  it('CgDirtyEffect hides scratch/spark/pan entirely and keeps only the static frame matte', () => {
+  it('CgEffectsLayer hides scratch/spark/pan entirely and keeps only the static frame matte', () => {
     expect(dirty).toContain('const motionEnabled = computed(() => props.enabled && !props.reduceMotion');
     expect(dirty).toContain('const scratchVisible = computed(() => motionEnabled.value && props.scratch);');
     expect(dirty).toContain('const sparkVisible = computed(() => motionEnabled.value && props.spark);');
@@ -301,40 +309,49 @@ describe('disabled animation removes animated CG and comm overlays instead of fr
     expect(dirty).toContain('const particles = sparkParticlesAt(ageSeconds, props.seed);');
   });
 
-  it('CommBoxArt suspends WebGL scan/glitch, shows the plain portrait and removes fallback scanlines', () => {
+  it('CommBoxArt freezes scan/glitch motion but keeps the static WebGL tint layers', () => {
     expect(comm).toContain("return settings.reduceMotion === true || (typeof window !== 'undefined'");
     expect(comm).toContain('const motionReduced = computed(() => prefersReducedMotion()\n  || !commEffect.value.enabled);');
-    expect(comm).toContain('const shaderVisible = computed(() => webglReady.value && !motionReduced.value);');
+    expect(comm).toContain('const shaderVisible = computed(() => webglReady.value);');
+    expect(comm).toContain('vec4 scan = texture2D(u_scanTex, scanCoord) * u_vertexColor * u_scanMix;');
+    expect(comm).toContain('float lineAmt = clamp(texture2D(u_lineTex, lineUV).r - 0.1, 0.0, 1.0);');
+    expect(comm).toContain('gl.uniform1f(uniforms.u_scanMix, reduced ? 0 : 1);');
+    expect(comm).toContain('const tint = reduced\n    ? commTintTarget(Boolean(props.dimmed))\n    : commTintAt(now);');
     expect(comm).toContain('<canvas v-show="shaderVisible" ref="canvasRef"');
     expect(comm).toContain('<img v-if="!shaderVisible" class="comm-portrait"');
     expect(comm).toContain('<div v-if="!webglReady && !motionReduced" class="comm-scanlines-fallback"');
     expect(comm).toContain("'comm-reduced-motion': motionReduced,");
     expect(comm).toContain('.comm-reduced-motion .comm-scanlines-fallback {\n  display: none;\n  animation: none;\n}');
+    expect(comm).toContain('.comm-tip-motion-off .comm-tip {\n  animation: none;\n}');
     // Glitch bursts are never sampled or drawn while disabled.
     expect(comm).toMatch(
       /function triggerGlitch\(\) \{\s+if \(disposed \|\| motionReduced\.value\) \{\s+glitchBurst = null;\s+return;/,
     );
-    expect(comm).toContain('if (!state || motionReduced.value) {\n    return;\n  }');
-    // Native 100% scan timing: no speed scaling/frozen crawl remains.
-    expect(comm).toContain('const time = (now - startTime) / 1000;');
-    expect(comm).toContain('const scanDt = Math.max(0, (now - lastScanNow) / 1000);');
+    expect(comm).toContain('if (!state) {\n    return;\n  }');
+    // Shader time is the global Unity-style clock: no per-mount reset and no
+    // speed scaling; disabling/re-enabling motion resumes the same phase.
+    expect(comm).toContain('let reducedFrameTime: number | null = null;');
+    expect(comm).toContain('reducedFrameTime = now;');
+    expect(comm).not.toContain('lastScanNow');
+    expect(comm).not.toContain('scanPosition');
     expect(comm).not.toContain('scanSpeedScale');
     expect(comm).not.toContain('commEffect.value.speed');
     expect(comm).not.toContain('settings.reduceMotion ? 0 :');
     expect(comm).toContain('const commEffect = computed(() => resolveAnimationControls(settings).effects.comm);');
     expect(comm).toContain("'--comm-move-duration':");
     expect(comm).not.toContain('var(--reader-portrait-move-duration');
-    // Stopping cancels rAF and discards a stale burst; resuming restarts cleanly.
+    // Stopping cancels rAF and discards a stale burst; reduced motion draws a
+    // single static tinted frame; resuming restarts the animation loop.
     expect(comm).toMatch(
       /function stopShaderMotion\(\) \{\s+if \(raf\) \{\s+cancelAnimationFrame\(raf\);\s+raf = 0;\s+\}\s+glitchBurst = null;\s+\}/,
     );
     expect(comm).toMatch(
-      /function resumeShaderMotion\(\) \{\s+stopShaderMotion\(\);\s+if \(disposed \|\| !glTexture \|\| motionReduced\.value\) \{\s+return;\s+\}\s+const now = performance\.now\(\);\s+startTime = now;\s+lastScanNow = now;\s+scanPosition = -SCAN_EDGE_MARGIN;\s+scanMode = 'single';\s+scanGapLeft = 0;\s+triggerGlitch\(\);\s+raf = requestAnimationFrame\(frame\);/,
+      /function resumeShaderMotion\(\) \{\s+stopShaderMotion\(\);\s+if \(disposed \|\| !glTexture\) \{\s+return;\s+\}\s+if \(motionReduced\.value\) \{\s+drawFrame\(performance\.now\(\)\);\s+return;\s+\}\s+raf = requestAnimationFrame\(frame\);\s+\}/,
     );
     expect(comm).toMatch(
-      /watch\(motionReduced, \(reduced\) => \{\s+if \(reduced\) \{\s+stopShaderMotion\(\);\s+\} else if \(glTexture\) \{\s+resumeShaderMotion\(\);\s+\}\s+\}\);/,
+      /watch\(motionReduced, \(reduced\) => \{\s+if \(reduced\) \{\s+stopShaderMotion\(\);\s+if \(glTexture && webglReady\.value\) \{\s+drawFrame\(performance\.now\(\)\);\s+\}\s+\} else if \(glTexture\) \{\s+resumeShaderMotion\(\);\s+\}\s+\}\);/,
     );
-    expect(comm).toContain('loadTexture(state);\n  loadLineTexture(state);\n  resumeShaderMotion();');
+    expect(comm).toContain('loadTexture(state);\n  loadLineTexture(state);\n  loadScanTexture(state);\n  resumeShaderMotion();\n  triggerGlitch();');
   });
 
   it('draws no ambient, snow/particle or white-flash overlay while disabled', () => {
@@ -342,6 +359,37 @@ describe('disabled animation removes animated CG and comm overlays instead of fr
     expect(commonFx).toContain('context.clearRect(0, 0, canvasRef.value.width, canvasRef.value.height);');
     expect(commonFx).toContain('v-show="ambientEffects !== false && !reduceMotion && (animationSpeed ?? 100) > 0"');
     expect(commonFx).toContain('heatVisible.value = props.codes.includes(\'AVG_niuqubw\') && props.ambientEffects !== false\n    && !props.reduceMotion && (props.animationSpeed ?? 100) > 0;');
+    expect(commonFx).toContain('AVG_niuqubw: 3600,');
+    expect(commonFx).toContain('Math.round(3600 * (100 / speed))');
+    expect(commonFx).toContain('const HEAT_QUADS = [');
+    expect(commonFx).toContain('delay: 0.6, rotStart: 203, rotDelta: -118,');
+    expect(commonFx).toContain('@keyframes common-heat-quad {');
+    expect(commonFx).toContain('image.src = \'/common-fx/jzs_shui_bw02.png\';');
+    expect(commonFx).toContain('bytes[i] = Math.round(127.5 + 127.5 * (bytes[i] / 255) * alpha);');
+    expect(commonFx).toContain(':id="`common-heat-distort-');
+    expect(commonFx).toContain(':scale="heatQuadScales[quad.id]"');
+    expect(commonFx).toContain('niuqubwQuadScaleAt(t, quad.delay, vw)');
+    expect(commonFx).toContain('heatAxisValues');
+    expect(commonFx).toContain(':href="heatNoiseUri" :xlink:href="heatNoiseUri"');
+    expect(commonFx).toContain('common-fx/dapai_kpsctx_rj.png');
+    expect(commonFx).toContain('heatUsesBackdropSvg');
+    expect(commonFx).toContain('class="common-heat-haze-image"');
+    expect(commonFx).toContain('result="heatZeroNoise"');
+    expect(NIUQU_BW_HEAT_SCALE_PX).toBe(18.624);
+    expect(NIUQU_BW_HEAT_ENCODED_SCALE_PX).toBe(37.248);
+    expect(niuqubwAlphaAt(-0.1)).toBe(0);
+    expect(niuqubwAlphaAt(0)).toBe(0);
+    expect(niuqubwAlphaAt(3 * 0.1382)).toBeCloseTo(1, 8);
+    expect(niuqubwAlphaAt(1.5)).toBeCloseTo((3 - 1.5) / (3 - 3 * 0.1382), 8);
+    expect(niuqubwAlphaAt(3)).toBe(0);
+    // Independent per-quad envelopes: quad0 peaks at 0.4146 s, quad1 at 1.0146 s.
+    expect(niuqubwQuadScaleAt(3 * 0.1382, 0, 640)).toBeCloseTo(37.248, 8);
+    expect(niuqubwQuadScaleAt(3 * 0.1382, 0.6, 640)).toBe(0);
+    expect(niuqubwQuadScaleAt(0.6 + 3 * 0.1382, 0.6, 640)).toBeCloseTo(37.248, 8);
+    expect(niuqubwQuadScaleAt(1.5, 0.6, 1280)).toBeCloseTo(74.496 * niuqubwAlphaAt(0.9), 8);
+    expect(commonFx).not.toContain('feTurbulence');
+    expect(commonFx).not.toContain('heatDisplacementScale');
+    expect(commonFx).toContain('rotate(calc(var(--heat-rot-start) + var(--heat-rot-delta))) scale(1);');
     expect(nativeFx).toContain('const enabled = computed(() => props.ambientEffects !== false\n  && props.reduceMotion !== true && (props.animationSpeed ?? 100) > 0);');
     expect(nativeFx).toContain('if (!enabled.value) {\n    resetState();');
     expect(nativeFx).toContain('if (canvas && ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);');

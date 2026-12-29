@@ -12,7 +12,7 @@ import {
   isStoryRead, loadProgress, recordStoryState, setStoriesRead,
 } from '../src/story/progress';
 import {
-  storyLineCount, weightedReadingProgress, type StoryLineCountData,
+  storyLineCount, weightedNodeReadingProgress, weightedReadingProgress, type StoryLineCountData,
   type StoryLanguage,
 } from '../src/story/readingProgress';
 import {
@@ -203,6 +203,82 @@ test('weighted progress follows stored read status, not started/reading status',
   );
 
   setStoriesRead([startedKey, readKey], false);
+});
+
+test('a node counts as finished only when every part is read', async () => {
+  await loadProgress();
+  const a1 = '__node-progress-a1.txt';
+  const a2 = '__node-progress-a2.txt';
+  const b1 = '__node-progress-b1.txt';
+  const keys = [a1, a2, b1];
+  setStoriesRead(keys, false);
+  const counts = fixture({
+    [a1]: 30, [a2]: 20, [b1]: 50,
+  });
+  const nodes = [[a1, a2], [b1]];
+  const started = (key: string) => ({
+    save: `save-${key}`,
+    snapshot: {
+      background: '',
+      style: '',
+      classes: [],
+      narrator: '',
+      narratorColor: '#fff',
+      sprites: [],
+      remote: [],
+      text: 'Still reading.',
+      options: [],
+      ended: false,
+    },
+    history: [],
+    language: 'en' as const,
+  });
+  try {
+    // Finishing the first part of a two-part node does not finish the node.
+    recordStoryState(a1, { ...started(a1), snapshot: { ...started(a1).snapshot, ended: true } });
+    assert.deepEqual(
+      weightedNodeReadingProgress(nodes, isStoryRead, 'en', counts),
+      { totalLines: 100, readLines: 0, percent: 0 },
+    );
+
+    // The current part is in progress; still no finished node.
+    recordStoryState(a2, started(a2));
+    assert.deepEqual(
+      weightedNodeReadingProgress(nodes, isStoryRead, 'en', counts),
+      { totalLines: 100, readLines: 0, percent: 0 },
+    );
+
+    setStoriesRead([a2, b1], true);
+    assert.deepEqual(
+      weightedNodeReadingProgress(nodes, isStoryRead, 'en', counts),
+      { totalLines: 100, readLines: 100, percent: 100 },
+    );
+  } finally {
+    setStoriesRead(keys, false);
+  }
+});
+
+test('weighted node progress deduplicates shared nodes and handles zero weights', () => {
+  const counts = fixture({
+    'a1.txt': 25,
+    'a2.txt': 25,
+    'b.txt': 50,
+    'zero.txt': 0,
+  });
+  const read = (key: string) => key === 'a1.txt' || key === 'a2.txt' || key === 'zero.txt';
+  assert.deepEqual(
+    weightedNodeReadingProgress(
+      [['a1.txt', 'a2.txt'], ['b.txt'], ['a1.txt', 'a2.txt'], ['zero.txt']],
+      read,
+      'en',
+      counts,
+    ),
+    { totalLines: 100, readLines: 50, percent: 50 },
+  );
+  assert.deepEqual(
+    weightedNodeReadingProgress([], read, 'en', counts),
+    { totalLines: 0, readLines: 0, percent: 0 },
+  );
 });
 
 test('generated line counts match the current EN and CN story mirrors', () => {

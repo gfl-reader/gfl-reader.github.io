@@ -7,7 +7,9 @@
  * lines. CN scripts are translations with independent compiled line numbers,
  * so `src/data/cn-effect-cues.json` stores those same directive tokens already
  * relocated onto CN physical lines by the structural alignment in
- * `cnLineAlignment.ts` / `test/build-cn-effect-cues.ts`.
+ * `cnLineAlignment.ts` / `test/build-cn-effect-cues.ts`. Raw-backed CN-only
+ * stories with no EN mirror have their native raw effect tags parsed directly
+ * and mapped syntactically onto CN compiled lines by the same generator.
  *
  * Runtime injection is pure and idempotent: repeated calls merge tokens into
  * the same canonical prefixes without duplicating directives.
@@ -31,6 +33,10 @@ export interface CnStoryCueData {
   lines: Record<string, CnCueEntry>;
   /** EN physical line -> CN physical line for every mapped cue line. */
   lineMap: Record<string, number>;
+  /** Raw US line -> CN physical line for raw-backed CN-only story cues. */
+  rawLineMap?: Record<string, number>;
+  /** Where the cue data came from: EN alignment or direct raw US parsing. */
+  source?: 'en-alignment' | 'raw-us';
   unmapped: CnUnmappedCue[];
 }
 
@@ -55,6 +61,18 @@ export interface CnEffectCounts {
   mappedOccurrences: number;
   unmappedOccurrences: number;
   byFamily: Record<string, CnEffectFamilyCounts>;
+  /** CN-only scripts with a raw US AVTXT source (227 of the 614 CN-only). */
+  cnOnlyRawStories: number;
+  /** CN-only scripts without any raw US source; no cues are fabricated. */
+  cnOnlyNoRawStories: number;
+  cnOnlyRawCueStories: number;
+  cnOnlyRawNoCueStories: number;
+  cnOnlyRawCueLines: number;
+  cnOnlyRawOccurrences: number;
+  cnOnlyRawMappedOccurrences: number;
+  cnOnlyRawUnmappedOccurrences: number;
+  cnOnlyRawByFamily: Record<string, CnEffectFamilyCounts>;
+  cnOnlyRawUnmappedReasons: Record<string, number>;
   unmappedReasons: Record<string, number>;
   divergentStories: {
     story: string;

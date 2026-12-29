@@ -9,6 +9,8 @@ import {
   WHITE_MASK_CLIPS,
   countGlobalVisualEffectCues,
   evaluateWhiteMaskAlpha,
+  flashBackgroundSwapSchedule,
+  flashPortraitSwapSchedule,
   getGlobalVisualEffectCues,
   getGlobalVisualEffectCuesAtLine,
   injectGlobalVisualEffectTags,
@@ -43,18 +45,18 @@ describe('global visual effect cue dataset', () => {
       白屏1: 325, 白屏2: 443, 白屏3: 0, 白屏4: 0, 闪屏: 144, 白屏闪光: 4,
     });
     expect(GLOBAL_VISUAL_EFFECT_COUNTS.mappedCuesByTag).toEqual({
-      白屏1: 320, 白屏2: 437, 闪屏: 130, 白屏闪光: 4,
+      白屏1: 320, 白屏2: 438, 闪屏: 130, 白屏闪光: 4,
     });
     expect(GLOBAL_VISUAL_EFFECT_COUNTS.totalMappedCues).toBe(
       GLOBAL_VISUAL_EFFECT_CUES.length,
     );
-    expect(GLOBAL_VISUAL_EFFECT_CUES).toHaveLength(891);
+    expect(GLOBAL_VISUAL_EFFECT_CUES).toHaveLength(892);
     expect(GLOBAL_VISUAL_EFFECT_COUNTS.deduplicatedSameLineOccurrences).toBe(4);
-    expect(GLOBAL_VISUAL_EFFECT_COUNTS.mappedStories).toBe(317);
-    expect(GLOBAL_VISUAL_EFFECT_COUNTS.ignoredUnmapped).toBe(21);
+    expect(GLOBAL_VISUAL_EFFECT_COUNTS.mappedStories).toBe(318);
+    expect(GLOBAL_VISUAL_EFFECT_COUNTS.ignoredUnmapped).toBe(20);
     expect(GLOBAL_VISUAL_EFFECT_COUNTS.tagsWithNoRawOccurrence).toEqual(['白屏3', '白屏4']);
     expect(countGlobalVisualEffectCues()).toEqual({
-      'white-in': 320, 'white-out': 437, flicker: 130, 'white-pulse': 4,
+      'white-in': 320, 'white-out': 438, flicker: 130, 'white-pulse': 4,
     });
   });
 
@@ -74,6 +76,8 @@ describe('global visual effect cue dataset', () => {
     expect(getGlobalVisualEffectCues('skin/2806.txt').filter((cue) => cue.kind === 'flicker')
       .map((cue) => [cue.rawLine, cue.compiledLine, cue.durationFrames]))
       .toEqual([[19, 66, 5], [46, 134, 5], [63, 182, 5], [79, 230, 5]]);
+    expect(getGlobalVisualEffectCues('-79-1-1.txt').filter((cue) => cue.rawLine === 20))
+      .toMatchObject([{ compiledLine: 100, kind: 'white-out', tag: '白屏2' }]);
     // The recovered cue is actually injected as a white-out directive.
     const md = fs.readFileSync('public/stories/-62-2.txt', 'utf8');
     expect(injectGlobalVisualEffectTags(md, '-62-2.txt').split('\n')[187]).toContain('visual:white-out');
@@ -107,7 +111,7 @@ describe('global visual effect cue dataset', () => {
       expect(cue.compiledLine as number).toBeGreaterThan(0);
       ids.add(`${cue.story}:${cue.rawLine}:${cue.kind}`);
     });
-    expect(ids.size).toBe(891);
+    expect(ids.size).toBe(892);
     const ticks = GLOBAL_VISUAL_EFFECT_CUES.find(
       (cue) => cue.story === '-24-1-2first.txt' && cue.rawLine === 9,
     );
@@ -135,7 +139,7 @@ describe('global visual effect cue dataset', () => {
     expect(getGlobalVisualEffectCues('-24-13-1').map((cue) => [cue.rawLine, cue.compiledLine, cue.kind]))
       .toEqual([
         [2, 28, 'white-in'], [3, 34, 'white-out'], [74, 372, 'white-in'],
-        [75, 378, 'white-out'], [76, 388, 'flicker'],
+        [75, 378, 'white-out'], [76, 386, 'flicker'],
       ]);
     expect(getGlobalVisualEffectCuesAtLine('-24-13-1.txt', 34)).toMatchObject([
       { rawLine: 3, kind: 'white-out' },
@@ -315,6 +319,42 @@ describe('reader directives and global injection', () => {
     expect(parseVisualDirective('visual:flicker:1:5:10:2')).toMatchObject({
       kind: 'flicker', delayFrames: 1, durationFrames: 5, rateFrames: 10, cycles: 2,
     });
+    expect(parseVisualDirective('visual:flicker:1:5:10:2:cg=55,98')).toMatchObject({
+      kind: 'flicker', cgFrames: [55, 98],
+    });
+    const alternate = getGlobalVisualEffectCues('-25-10-1.txt')
+      .find((cue) => cue.rawLine === 6);
+    const alternateDirective = alternate && visualDirectiveForCue(alternate);
+    expect(alternateDirective).toBe(
+      'visual:flicker:0:5:10:6:cg=55,55,98,98,99,99'
+      + ':pic=UMP45(0)&UMP9(0)|G11(0)|Cx4Storm(0)&Mk12(0)|MP40(0)&A91(0)|9A91(0)&AK74U(0)|Python(0)',
+    );
+    expect(parseVisualDirective(alternateDirective!, 1)?.picGroups).toEqual([
+      ['UMP45(0)', 'UMP9(0)'], ['G11(0)'], ['Cx4Storm(0)', 'Mk12(0)'],
+      ['MP40(0)', 'A91(0)'], ['9A91(0)', 'AK74U(0)'], ['Python(0)'],
+    ]);
+    expect(flashPortraitSwapSchedule(parseVisualDirective(alternateDirective!, 1)!)
+      .map((swap) => swap.frame)).toEqual([5, 20, 35, 50, 65, 80]);
+    const emptyPic = parseVisualDirective('visual:flicker:1:1:10:2:pic=', 1)!;
+    expect(emptyPic.picGroups).toEqual([[]]);
+    expect(flashPortraitSwapSchedule(emptyPic).map((swap) => swap.frame)).toEqual([2]);
+    const scheduled = flashBackgroundSwapSchedule(
+      parseVisualDirective('visual:flicker:30:10:20:3:cg=195,206,201', 1)!,
+    );
+    expect(scheduled.map((swap) => swap.frame)).toEqual([60, 90, 120]);
+    expect(scheduled.map((swap) => swap.path)).toEqual([
+      '/images/background/2019summer_1.png',
+      '/images/background/2019summer_11.png',
+      '/images/background/2019summer_6.png',
+    ]);
+    const overlay = fs.readFileSync('src/components/viewer/GlobalVisualEffectOverlay.vue', 'utf8');
+    expect(overlay).toContain("emit('background-swap', schedule[emittedSwaps].path)");
+    expect(overlay).toContain('emitFlashBackgroundSwaps(command, elapsed);');
+    expect(overlay).toContain('emitFlashPortraitSwaps(command, elapsed);');
+    expect(overlay).toContain("emit('portrait-swap', schedule[emittedPortraitSwaps].tokens)");
+    const teller = fs.readFileSync('src/components/viewer/StoryTeller.vue', 'utf8');
+    expect(teller).toContain('@background-swap="onFlashBackgroundSwap"');
+    expect(teller).toContain('@portrait-swap="onFlashPortraitSwap"');
   });
 
   it('merges visual directives into existing cg_effect prefixes idempotently', () => {
@@ -338,7 +378,7 @@ describe('reader directives and global injection', () => {
     expect(lines[33]).toBe(':cg_effect[visual:white-out:0:1:1] line 34');
     expect(lines[371]).toBe(':cg_effect[visual:white-in:0:1:1] line 372');
     expect(lines[377]).toBe(':cg_effect[visual:white-out:0:1:1] line 378');
-    expect(lines[387]).toBe(':cg_effect[visual:flicker:0:5:0:1] line 388');
+    expect(lines[385]).toBe(':cg_effect[visual:flicker:0:5:0:1] line 386');
     expect(injectGlobalVisualEffectTags(markdown, '-24-13-1.txt').split('\n').filter((line) => line.includes('visual:')).length).toBeGreaterThanOrEqual(5);
   });
 });

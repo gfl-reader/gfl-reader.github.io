@@ -48,7 +48,7 @@ function legacyCss(prefs: {
 }
 
 describe('per-effect animation registry', () => {
-  it('lists the eight simple motion toggles once with plain labels', () => {
+  it('lists the nine simple motion toggles once with plain labels', () => {
     expect(new Set(ANIMATION_EFFECT_IDS).size).toBe(ANIMATION_EFFECT_IDS.length);
     expect(ANIMATION_EFFECTS.map((effect) => effect.id)).toEqual([...ANIMATION_EFFECT_IDS]);
     expect(ANIMATION_EFFECT_IDS).toEqual([
@@ -56,6 +56,7 @@ describe('per-effect animation registry', () => {
       'typewriter',
       'portraits',
       'comm',
+      'comm-brackets',
       'cg-fx',
       'camera-shake',
       'masks',
@@ -66,6 +67,7 @@ describe('per-effect animation registry', () => {
       'Text reveal',
       'Portrait motion',
       'Comm motion',
+      'Comm bracket motion',
       'CG effects',
       'Camera & background motion',
       'Screen masks',

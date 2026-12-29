@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import { assert, describe, test } from 'vitest';
 
 import { navigation } from '../src/story/navigation';
@@ -219,6 +220,18 @@ describe('Dual Randomness Parts and POV lanes', () => {
     const postRouteKeys = postRoute.steps.map((step) => step.nodeKey);
     assert.deepEqual(postRouteKeys, [DUAL_RANDOMNESS_POSTCREDITS_KEY]);
     assert.equal(postRoute.terminal, true);
+  });
+
+  test('shared credits open directly and the shared tail shows on both POV timelines', () => {
+    const simulator = fs.readFileSync('src/components/simulator/StorySimulator.vue', 'utf8');
+    assert.ok(
+      !simulator.includes('dualRandomnessCreditsReady'),
+      'opening Dual Randomness credits is not gated by Ending POV progress',
+    );
+    assert.ok(!simulator.includes('Read both Ending POVs before watching the credits.'));
+    assert.ok(simulator.includes('key: dualRandomnessCreditsKey(),'));
+    assert.ok(simulator.includes('key: postCredits.key,'));
+    assert.ok(simulator.includes('timelineItems.push(...media.end.map(mediaPart));'));
   });
 });
 

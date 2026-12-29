@@ -13,6 +13,11 @@ function injected(story: string): string[] {
 describe('box-gone clip batches follow raw-node pages', () => {
   it('marks only the final compiled paragraph of each raw node that carries a box-gone cue', () => {
     expect(data.stories['-16-2-1.txt']).toEqual([20, 78, 88, 94, 104, 112, 266]);
+    // 1-1-1 raw8 has one empty '+' page plus two visible pages (c32/c34/c36).
+    expect(data.stories['1-1-1.txt']).toEqual([36]);
+    const one = injected('1-1-1.txt');
+    expect(one[33]).not.toContain('box-gone-last');
+    expect(one[35]).toContain('box-gone-last');
     const lines = injected('-16-2-1.txt');
     // Singularity Starting Point raw2 BlackMask1: raw has three '+' pages
     // (c16/c18/c20). Only c20 ends the node, so the fade flushes after page 3.
@@ -31,6 +36,10 @@ describe('box-gone clip batches follow raw-node pages', () => {
   it('holds pending batches on internal advances and flushes on the marked final paragraph', () => {
     const teller = fs.readFileSync(new URL('../src/components/viewer/StoryTeller.vue', import.meta.url), 'utf8');
     expect(teller).toContain("} else if (kind === 'box-gone-last') {\n      currentLineEndsBoxGoneNode = true;");
+    expect(teller).toContain('let deferredBoxGoneBlank = false;');
+    expect(teller).toContain("if (deferredClip && classUpdates.includes('blank') && !classUpdates.includes('!blank')) {");
+    expect(teller).toContain('deferredBoxGoneBlank = true;');
+    expect(teller).toContain('if (!classes.value.includes(\'blank\')) {\n      classes.value = [...classes.value, \'blank\'];');
     expect(teller).toContain('function flushBoxGoneClipsAtAdvance() {');
     expect(teller).toContain('if (currentLineEndsBoxGoneNode) {\n    flushBoxGoneClips();');
     const advance = teller.slice(teller.indexOf('function requestNextLine'), teller.indexOf('async function getGlobalStory'));

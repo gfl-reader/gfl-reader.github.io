@@ -16,8 +16,11 @@
  *   0x1DF4970 places the frame at L=-350, M=0 or R=+450.
  * - AVGPicController.DoFadePosition RVA 0x1DF28D0 slides the newly created
  *   portrait layer by -79 logical units on show (and +79 on hide) over
- *   0.233333 s linear; for the comm-box branch the animated TweenPosition is
- *   the prefab root's own component, so the whole card enters/exits that way.
+ *   0.233333 s linear while TweenFade opacity eases OutQuad; for the comm-box
+ *   branch the animated TweenPosition is the prefab root's own component, so
+ *   the whole card enters/exits that way. On hide `AVGPicController.DesotrySelf`
+ *   calls `CommunicationBoxEffect(false)` instead of DoFadePosition; the
+ *   controller's stepped Loop alpha is the card's hide fade.
  *   The pre-slide anchor positions are therefore L=-350, M=0, R=+450 and the
  *   settled show positions are L=-429, M=-79, R=+371. A 640x360 capture of
  *   the native game confirms the R card's root centre at x=435.94px

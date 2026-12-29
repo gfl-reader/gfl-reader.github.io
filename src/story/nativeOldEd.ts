@@ -43,7 +43,7 @@ export interface OldEdTween {
 }
 
 export interface OldEdImage {
-  kind: 'cg' | 'raw' | 'crop';
+  kind: 'cg' | 'raw' | 'crop' | 'solid';
   src: string;
   rawWidth?: number;
   rawHeight?: number;
@@ -54,10 +54,13 @@ export interface OldEdImage {
   preserveAspect: boolean;
   enabled: number;
   type: number;
-  /** Native train-pass vignette is drawn horizontally mirrored. */
-  flipX?: boolean;
+  /** Native UGUI Sliced Image borders (texture pixels / canvas units). */
+  slicedBorders?: { left: number; right: number; bottom?: number; top?: number };
   /** Native light-sweep Material used by the Longitudinal train-pass portraits. */
   lightEffect?: 'train-pass';
+  /** Native 180-degree horizontal/vertical RectTransform mirror. */
+  flipX?: boolean;
+  flipY?: boolean;
 }
 
 export interface OldEdRuntimeChild {
@@ -128,7 +131,7 @@ export interface NativeOldEdEnding {
   rawCode: string;
   title: string;
   story: string;
-  /** Post-credits script that starts with the actual Credits2 cue. */
+  /** Post-credits prose script that follows the main ending node. */
   creditsStory: string;
   song: string;
   songStartCompiledLine: number;
@@ -158,6 +161,10 @@ export interface NativeOldEdData {
     kind: string;
     controller: number;
     stopSeconds: number;
+    /** Total on-screen lifetime of the final thank-you card and its fade. */
+    cardSeconds?: number;
+    /** Final fade-out duration after the thank-you wording. */
+    fadeOutSeconds?: number;
     curves: Record<string, [number, number][]>;
   };
   endings: Record<NativeOldEdId, NativeOldEdEnding>;
@@ -171,8 +178,9 @@ export const NATIVE_OLD_ED_IDS: readonly NativeOldEdId[] = ['2021summer', '2022w
  * Per-ending lyric tracking on the audible song clock. Native lyric fade keys
  * stay untouched; each ending only declares where its first lyric fade sits
  * relative to the vocal entry:
- * - Poincaré: tracking starts 6s into the ED (first lyric native key 59.98333).
- * - Fixed Point: its vocal entry is at 46s in the installed song (first lyric
+ * - Poincaré: native lyric keys align directly with the song clock (first
+ *   lyric fade at 59.98333s in the installed audio, matching the vocal entry).
+ * - Fixed Point: its vocal entry is at 48s in the installed song (first lyric
  *   native key 48.1).
  * - Longitudinal: the requested one-second-earlier shift places the native
  *   0.58333 first-line key at song elapsed 1.58333.
@@ -183,8 +191,8 @@ export interface OldEdLyricClock {
 }
 
 export const OLD_ED_LYRIC_CLOCKS: Readonly<Record<NativeOldEdId, OldEdLyricClock>> = {
-  '2021summer': { nativeFirstLyricStartSeconds: 59.98333, songElapsedStartSeconds: 6 },
-  '2022winter': { nativeFirstLyricStartSeconds: 48.1, songElapsedStartSeconds: 46 },
+  '2021summer': { nativeFirstLyricStartSeconds: 59.98333, songElapsedStartSeconds: 59.98333 },
+  '2022winter': { nativeFirstLyricStartSeconds: 48.1, songElapsedStartSeconds: 48 },
   '2022summer': { nativeFirstLyricStartSeconds: 0.58333, songElapsedStartSeconds: 1.58333 },
 };
 
@@ -227,6 +235,118 @@ export function oldEdLyricTimelineTime(
     + (songElapsedSeconds - clock.songElapsedStartSeconds);
 }
 
+/**
+ * Poincaré's prefab lyric keys are an 8-line montage clock that does not
+ * match the installed 242.5s song. Manually timed audible lyric entries
+ * (song elapsed seconds) anchor each native lyric block, while each block
+ * keeps the prefab's own fade-in/hold/fade-out timing.
+ */
+const POINCARE_LYRIC_SONG_STARTS: Record<string, { nativeStart: number; songStart: number }> = {
+  // Preserve the native 0.75333s lead over first lyric: at song 6s the name's
+  // keyed timeline equals Tex_Lyrics1's keyed timeline (59.98333s).
+  'Lyrics/Tex_Name': { nativeStart: 59.23, songStart: 5.24667 },
+  'Lyrics/Tex_Lyrics1': { nativeStart: 59.98333, songStart: 6 },
+  'Lyrics/Tex_Lyrics2': { nativeStart: 68.31667, songStart: 33 },
+  'Lyrics/Tex_Lyrics3': { nativeStart: 77.48333, songStart: 61 },
+  'Lyrics/Tex_Lyrics4': { nativeStart: 87.58333, songStart: 88 },
+  'Lyrics/Tex_Lyrics5': { nativeStart: 97.48333, songStart: 124 },
+  'Lyrics/Tex_Lyrics6': { nativeStart: 107.46667, songStart: 152 },
+  'Lyrics/Tex_Lyrics7': { nativeStart: 117.48333, songStart: 191 },
+  'Lyrics/Tex_Lyrics8': { nativeStart: 127.4, songStart: 203 },
+};
+
+/** Ordered Poincare lyric batches; each holds until just before the next one. */
+const POINCARE_LYRIC_BATCH_PATHS = [
+  'Lyrics/Tex_Lyrics1',
+  'Lyrics/Tex_Lyrics2',
+  'Lyrics/Tex_Lyrics3',
+  'Lyrics/Tex_Lyrics4',
+  'Lyrics/Tex_Lyrics5',
+  'Lyrics/Tex_Lyrics6',
+  'Lyrics/Tex_Lyrics7',
+  'Lyrics/Tex_Lyrics8',
+] as const;
+
+/** Short blank beat between consecutive Poincare lyric batches. */
+export const POINCARE_LYRIC_BATCH_GAP_SECONDS = 0.5;
+
+/** Song elapsed time of Poincare's first lyric/name entry (6s after BGM). */
+export const POINCARE_FIRST_LYRIC_SONG_SECONDS = 6;
+
+function poincareNextBatchStartSeconds(nodePath: string): number | undefined {
+  const index = POINCARE_LYRIC_BATCH_PATHS.indexOf(
+    nodePath as (typeof POINCARE_LYRIC_BATCH_PATHS)[number],
+  );
+  if (index < 0 || index + 1 >= POINCARE_LYRIC_BATCH_PATHS.length) return undefined;
+  return POINCARE_LYRIC_SONG_STARTS[POINCARE_LYRIC_BATCH_PATHS[index + 1]].songStart;
+}
+
+/**
+ * Poincare's blocking prefab keeps its Lyrics branch active only for the
+ * original 58.6-139.6s montage window. Retimed batches continue until 3:23, so
+ * the branch stays active from the first lyric/name entry onward.
+ */
+export function poincareLyricsBranchActive(songElapsedSeconds: number): boolean {
+  return songElapsedSeconds >= POINCARE_FIRST_LYRIC_SONG_SECONDS;
+}
+
+/**
+ * Fixed Point lyric entries timed against the audible song clock. Each line
+ * keeps its native prefab fade-in/hold/fade-out shape, anchored to the listed
+ * start time; the gaps between timed entries therefore remain as supplied.
+ */
+const FIXED_POINT_LYRIC_SONG_STARTS: Record<string, { nativeStart: number; songStart: number }> = {
+  // The prefab fades in the song name at 46.9s, 1.2s before the first lyric
+  // line (48.1s). Anchor it with that same native lead so the runtime keeps
+  // the song name ahead of the first retimed lyric entry at song 46s.
+  'Lyrics/Tex_Name': { nativeStart: 46.9, songStart: 44.8 },
+  'Lyrics/Tex_Lyrics1': { nativeStart: 48.1, songStart: 46 },
+  'Lyrics/Tex_Lyrics2': { nativeStart: 59.5, songStart: 58 },
+  'Lyrics/Tex_Lyrics3': { nativeStart: 70.36667, songStart: 69 },
+  'Lyrics/Tex_Lyrics4': { nativeStart: 80.26667, songStart: 80 },
+  'Lyrics/Tex_Lyrics5': { nativeStart: 92.41666, songStart: 91 },
+  'Lyrics/Tex_Lyrics6': { nativeStart: 104.41666, songStart: 103 },
+  'Lyrics/Tex_Lyrics7': { nativeStart: 139.81667, songStart: 138 },
+  'Lyrics/Tex_Lyrics8': { nativeStart: 150.38333, songStart: 150 },
+  'Lyrics/Tex_Lyrics9': { nativeStart: 160.43333, songStart: 160 },
+  'Lyrics/Tex_Lyrics10': { nativeStart: 172.38333, songStart: 172 },
+  'Lyrics/Tex_Lyrics11': { nativeStart: 184.56667, songStart: 184 },
+  'Lyrics/Tex_Lyrics12': { nativeStart: 195.28334, songStart: 195 },
+  'Lyrics/Tex_Lyrics13': { nativeStart: 229.8, songStart: 230 },
+  'Lyrics/Tex_Lyrics14': { nativeStart: 241.8, songStart: 241 },
+};
+
+/**
+ * Per-node lyric timeline clock. Both Poincaré and Fixed Point anchor each
+ * lyric block to its timed audible entry while preserving the native block's
+ * own fade-in/hold/fade-out timing.
+ */
+export function oldEdLyricNodeTimelineTime(
+  endingId: NativeOldEdId,
+  nodePath: string,
+  songElapsedSeconds: number,
+): number {
+  if (endingId === '2021summer') {
+    const anchor = POINCARE_LYRIC_SONG_STARTS[nodePath];
+    if (anchor) return anchor.nativeStart + (songElapsedSeconds - anchor.songStart);
+  } else if (endingId === '2022winter') {
+    const anchor = FIXED_POINT_LYRIC_SONG_STARTS[nodePath];
+    if (anchor) return anchor.nativeStart + (songElapsedSeconds - anchor.songStart);
+  }
+  return oldEdLyricTimelineTime(endingId, songElapsedSeconds);
+}
+
+/**
+ * Map a non-looping ED song's natural wall-clock end onto the credits-prefab
+ * timeline clock (all non-lyric prefab motion starts at credits cue time).
+ */
+export function oldEdSongEndTimelineSeconds(
+  creditsStartedAt: number,
+  songEndsAt: number,
+): number {
+  return (songEndsAt - creditsStartedAt) / 1000;
+}
+
 export function clampOldEd(value: number, lower = 0, upper = 1): number {
   return Math.min(upper, Math.max(lower, value));
 }
@@ -266,6 +386,38 @@ export function sampleOldEdHermite(keys: readonly OldEdHermiteKey[], time: numbe
     }
   }
   return keys[keys.length - 1].v;
+}
+
+/**
+ * Poincare lyric/name opacity on the audible song clock. Each lyric block
+ * keeps its native fade-in and fade-out Hermite shapes, but holds across the
+ * gap until a short beat before the next batch (instead of vanishing after
+ * the ~8s native montage slot). The song name stays visible once introduced;
+ * the last lyric block holds to the end of the presentation.
+ */
+export function poincareLyricOpacity(node: OldEdNode, songElapsedSeconds: number): number {
+  const anchor = POINCARE_LYRIC_SONG_STARTS[node.path];
+  const keys = node.chan?.colorAlpha;
+  if (!anchor || !Array.isArray(keys) || keys.length < 2) return 0;
+  const { songStart } = anchor;
+  if (songElapsedSeconds <= songStart) return 0;
+  const nativeTime = anchor.nativeStart + (songElapsedSeconds - songStart);
+  const fullSongSeconds = songStart + (keys[1].t - keys[0].t);
+  if (songElapsedSeconds < fullSongSeconds) {
+    return clampOldEd(sampleOldEdHermite(keys, nativeTime));
+  }
+  if (node.path === 'Lyrics/Tex_Name') return 1;
+  const nextStart = poincareNextBatchStartSeconds(node.path);
+  if (nextStart === undefined) return 1;
+  const lastIndex = keys.length - 1;
+  const fadeOutDuration = keys[lastIndex].t - keys[lastIndex - 1].t;
+  const fadeOutEnd = nextStart - POINCARE_LYRIC_BATCH_GAP_SECONDS;
+  const fadeOutStart = fadeOutEnd - fadeOutDuration;
+  if (songElapsedSeconds <= fadeOutStart) return 1;
+  if (songElapsedSeconds >= fadeOutEnd) return 0;
+  const fadeProgress = (songElapsedSeconds - fadeOutStart) / fadeOutDuration;
+  const nativeFadeTime = keys[lastIndex - 1].t + fadeProgress * fadeOutDuration;
+  return clampOldEd(sampleOldEdHermite(keys, nativeFadeTime));
 }
 
 /** Piecewise-linear sample for Animator/TweenPlay key lists. */
@@ -345,8 +497,9 @@ export function isNativeOldEdStorySong(storyKey: string, audioPath: string): Nat
   const story = storyKey.replace(/\\/g, '/').replace(/^.*\//, '');
   const normalizedAudio = audioPath.replace(/\\/g, '/').toLowerCase();
   // Normal reading starts the ED from the main story's earlier raw BGM
-  // line. Direct entry to the post-credits catalog node starts that same ED
-  // from the Credits2 cue, so both scripts own the ending song element.
+  // line and the post-END Credits2 cue reuses that running song. Keep the
+  // post-credits match so a direct replay/timeline path still owns the ending
+  // song element without restarting it.
   return NATIVE_OLD_ED_IDS.find((id) => {
     const ending = getNativeOldEd(id);
     return (ending.story === story || ending.creditsStory === story)
@@ -489,6 +642,12 @@ export function evaluateOldEdNode(
       scaleZ = sampleOldEdLinear(closing.curves['2'], local);
     } else if (node.rel === 'Thank') {
       groupOpacity = clampOldEd(sampleOldEdLinear(closing.curves['3'], local));
+      const { cardSeconds, fadeOutSeconds } = closing;
+      if (typeof cardSeconds === 'number' && typeof fadeOutSeconds === 'number'
+        && fadeOutSeconds > 0 && local > cardSeconds - fadeOutSeconds) {
+        const fade = 1 - (local - (cardSeconds - fadeOutSeconds)) / fadeOutSeconds;
+        groupOpacity *= clampOldEd(fade);
+      }
     }
   }
   return {

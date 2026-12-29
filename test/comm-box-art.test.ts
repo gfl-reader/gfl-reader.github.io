@@ -41,12 +41,11 @@ test('whole white box and whole orange box are separate full-frame vector layers
   assert.include(orange, 'x="241.63" y="13.5" width="1.45" height="152.5"');
 });
 
-test('outer L brackets end in a seamless stepped fork: outside shorter, inside longer', () => {
+test('outer L brackets keep their fused split tips; matching prong overlays animate them', () => {
   const white = readAsset('LayerBord_Audio.svg');
   const orange = readAsset('LayerBord_Graphic.svg');
-  // Every outer bracket is one fused outline: the outside two-unit line of
-  // each arm stops 2 units before the inside line, so there is no gap or
-  // antialiasing seam between the two lines and no separate overlay.
+  // The static SVGs keep the original fused stepped forks so the moving prong
+  // overlays copy and extend those exact lines (same thickness, same edges).
   [
     // top-left
     '<path d="M28 0H89V2H91V4H32V63H30V61H28Z"/>',
@@ -67,12 +66,16 @@ test('outer L brackets end in a seamless stepped fork: outside shorter, inside l
     // bottom-right
     '<path d="M223.4 145H225.4V147H227.4V208H166.8V206H164.8V204H223.4Z"/>',
   ].forEach((line) => assert.include(white, line));
-  // Each bracket is a single filled outline rather than two touching paths.
   assert.equal(orange.match(/<path /g)?.length, 4);
   assert.equal(white.match(/<path /g)?.length, 4);
-  // No unsplit outer-bracket rectangles remain in either frame layer.
-  assert.notInclude(orange, '<rect x="28" y="0" width="63" height="4"/>');
-  assert.notInclude(white, '<rect x="0" y="29" width="42" height="4"/>');
+  assert.include(component, 'class="comm-tips"');
+  assert.include(component, 'audioBracketFixedTips');
+  assert.include(component, 'audioBracketBandTips');
+  assert.include(component, 'graphicBracketTips');
+  assert.include(component, 'animation-name: comm-tip-line-a, comm-tip-line-b;');
+  assert.include(component, '@keyframes comm-tip-line-a {');
+  assert.include(component, '@keyframes comm-tip-line-b {');
+  assert.include(component, '.comm-tip-motion-off .comm-tip {\n  animation: none;\n}');
 });
 
 test('labels are a separate layer with one font, size, tracking and weight', () => {
@@ -130,21 +133,39 @@ test('portrait sits above white box and below tinted video layer and orange box'
   // No duplicated shader grade: hue is supplied by the layer stack.
 });
 
-test('scanline is dimmer and thicker; distortion is rightward at half strength', () => {
-  assert.include(component, 'float core = exp(-(d1 * d1) / (2.0 * 4.5 * 4.5));');
-  assert.include(component, 'float warpX = band * u_scanDisturb * 1.1875;');
-  assert.include(component, 'float warpY = 0.0;');
-  assert.include(component, 'float scanAlpha = clamp(core * (0.38 + 0.30 * core), 0.0, 1.0)');
-  // One stripe, a two-second gap, then two stripes, repeating.
-  assert.include(component, "scanMode === 'double' ? SCAN_STRIPE_SPACING : 0");
-  assert.include(component, 'scanGapLeft = 2;');
-  // A double sweep starts one spacing higher so the second stripe also enters
-  // from the top edge instead of popping in mid-mask.
-  assert.include(component, '- (scanMode === \'double\' ? SCAN_STRIPE_SPACING : 0);');
-  assert.include(component, 'u_scanColor * 1.0 + vec3(0.01, 0.07, 0.09)');
-  assert.include(component, 'vec3(0.0, 0.55, 0.6) * base.a');
-  assert.include(component, 'col *= vec3(0.985, 1.035, 1.01);');
-  assert.notInclude(component, 'float ripple =');
+test('WebGL scan and glitch port the native UGUITexEffect equations', () => {
+  assert.include(component, 'uniform sampler2D u_scanTex;');
+  assert.include(component, 'uniform sampler2D u_lineTex;');
+  assert.include(component, 'uniform vec4 u_offR;');
+  assert.include(component, 'float timeX = u_time / 20.0;');
+  assert.include(component, 'uv.y * u_scanDistance + u_scanSpeed * timeX');
+  assert.include(component, 'vec2 qD = uv + scan.rr * u_scanDisturb;');
+  assert.include(component, 'float scanBand = max(scan.r, max(scan.g, scan.b));');
+  assert.include(component, 'scanBand * u_scanColor.a * 1.5');
+  assert.include(component, 'float rowParity = fract(row * 0.5);');
+  assert.include(component, 'u_moveX * 0.02');
+  assert.include(component, 'lineAmt * shifted.a');
+  assert.include(component, 'vec4 splitBase = vec4(\n    sampleR.r,\n    sampleG.g,\n    sampleB.b,');
+  assert.include(component, 'texture2D(u_lineTex, lineUV).r - 0.1');
+  assert.include(component, 'float coverage = max(splitBase.a, shifted.a);');
+  assert.include(component, 'result += u_scanColor * 0.2 * coverage;');
+  assert.include(component, 'result = max(result, scanAdd);');
+  assert.include(component, 'result *= u_vertexColor;');
+  assert.include(component, 'gl_FragColor = vec4(result.rgb * result.a, result.a);');
+  assert.notInclude(component, 'GLITCH_RGB_GAIN');
+  assert.notInclude(component, 'u_scanFocus');
+  assert.notInclude(component, 'u_stripePos');
+  assert.notInclude(component, 'u_frameSeed');
+  assert.notInclude(component, 'scanGapLeft');
+  // The reader recreates the scan atlas as vector rows instead of bundling
+  // the original Texture2D.
+  const scan = readAsset('scan.svg');
+  assert.include(scan, 'width="128" height="128"');
+  assert.include(scan, 'fill="#d6d6d6"');
+  assert.include(scan, '<rect x="0" y="5" width="128" height="1" fill="#d6d6d6"/>');
+  assert.include(scan, '<rect x="0" y="98" width="128" height="1" fill="#d6d6d6"/>');
+  assert.notInclude(scan, '#343434');
+  assert.notInclude(scan, '#9c9c9c');
 });
 
 test('canvas backing never magnifies the source texture', () => {
@@ -169,32 +190,50 @@ test('comm card slides between slots and suppresses scanlines when unfocused', (
     component.indexOf('.comm-card {'),
     component.indexOf('.sprite.comm-box.sprite-enter-active .comm-card {'),
   );
-  assert.include(cardRule, 'transition: translate var(--comm-move-duration, 233.333ms) linear;');
+  assert.include(cardRule, 'translate var(--comm-move-duration, 233.333ms) linear');
+  assert.include(cardRule, 'height var(--comm-height-duration, 66.667ms) linear;');
+  const rootRule = component.slice(
+    component.indexOf('.sprite.comm-box {'),
+    component.indexOf('.sprite.comm-box.sprite-enter-active,'),
+  );
+  assert.include(rootRule, '--comm-fade-ease: linear;');
+  assert.include(rootRule, 'transition: opacity var(--comm-move-duration, 233.333ms)');
+  assert.include(rootRule, 'var(--comm-fade-ease);');
+  assert.include(component, '.sprite.comm-box.sprite-leave-active {\n  transition: none;\n}');
+  assert.include(component, '.sprite.comm-box.sprite-leave-to {\n  opacity: 1;\n}');
   // Comm lifecycle/focus has its own variables instead of riding portrait motion.
   assert.include(component, "'--comm-move-duration':");
   assert.include(component, "'--comm-focus-duration':");
   assert.include(component, "'--comm-focus-delay':");
   assert.notInclude(component, 'var(--reader-portrait-move-duration');
   assert.notInclude(component, 'var(--reader-portrait-duration');
-  assert.include(component, 'uniform float u_scanFocus;');
-  assert.include(component, 'float scanFocus = mix(0.08, 1.0, clamp(u_scanFocus, 0.0, 1.0));');
-  assert.include(component, 'col += scanHue * scanAlpha * scanFocus;');
-  assert.include(component, 'gl.uniform1f(uniforms.u_scanFocus, props.dimmed ? 0 : 1);');
-  assert.include(component, '.comm-dimmed .comm-scanlines-fallback {\n  opacity: 0.08;\n}');
+  // Dimming/focus uses the native Image vertex-colour multiply and linear
+  // 266.667 ms tween with no undim delay (native show path never colorLerps).
+  assert.include(component, 'gl.uniform4f(uniforms.u_vertexColor, tint, tint, tint, 1);');
+  assert.include(component, 'const NEUTRAL_DIM_TINT = REMINISCENCE_PORTRAIT_COLORS.neutralFocused.bytes[0] / 255;');
+  assert.include(component, 'delay: 0,');
+  assert.include(component, 'duration: PORTRAIT_FOCUS_TWEEN.durationMs * enabled,');
+  assert.include(component, '.comm-dimmed .comm-scanlines-fallback {\n  opacity: 0.16;\n}');
+  // Node-switch veil holds incoming comm cards in their pre-entrance pose;
+  // removing the veil class lets the normal opacity/slide/height transitions play.
+  assert.include(component, '.story-background.node-sprites-reveal-pending .sprites .sprite.comm-box {\n  opacity: 0;\n}');
+  assert.include(component, '.story-background.node-sprites-reveal-pending .sprites .sprite.comm-box .comm-card {');
+  assert.include(component, 'height: calc(var(--cu) * 273);');
+  assert.include(component, 'translate: calc(var(--cu) * var(--comm-raw)) 0;');
 });
 
-test('glitch burst uses wall-clock native frame steps independent of display refresh', () => {
-  // PlayEffect advances 0.032 s per native frame (13-19 frames). Presenting
-  // that sequence on wall time prevents 120/144 Hz displays from burning
-  // through the entrance glitch in a few fast frames.
+test('glitch burst runs native ranges at the native 60 Hz frame cadence', () => {
+  // PlayEffect samples 13-19 rendered frames (0.217-0.317 s at 60 Hz), not
+  // the old 0.416-0.608 s wall-clock length that assumed a 31.25 fps game.
   assert.notInclude(component, 'COMM_GLITCH_PRESENTATION_SCALE');
-  assert.notInclude(component, 'glitchBurst.frame = ');
+  assert.notInclude(component, 'GLITCH_RGB_GAIN');
   assert.include(component, 'startedAt: performance.now(),');
-  assert.include(component, 'durationSeconds: burst.frames * COMM_GLITCH_FRAME_STEP_SECONDS,');
-  assert.include(component, 'const elapsedMs = Math.max(0, now - startedAt);');
-  assert.include(component, 'const step = elapsedMs / (COMM_GLITCH_FRAME_STEP_SECONDS * 1000);');
-  assert.include(component, 'const env = commGlitchEnvelopeAtFrame(step, durationSeconds, power);');
-  assert.include(component, 'if (elapsedMs >= durationSeconds * 1000) {');
+  assert.include(component, 'durationSeconds: burst.frames / COMM_GLITCH_REFERENCE_FPS,');
+  assert.include(component, 'const elapsedMs = Math.max(0, now - glitchBurst.startedAt);');
+  assert.include(component, 'if (elapsedMs >= glitchBurst.durationSeconds * 1000) {');
+  assert.include(component, 'const step = (elapsedMs / 1000) * COMM_GLITCH_REFERENCE_FPS;');
+  assert.include(component, 'offsets = sampleCommGlitchFrame(glitchBurst.burst, step);');
+  assert.include(component, 'idleGlitch = sampleCommIdleGlitch();');
   // No reader speed configuration scales the burst any more.
   assert.notInclude(component, 'scanSpeedScale');
   assert.notInclude(component, 'commEffect.value.speed');

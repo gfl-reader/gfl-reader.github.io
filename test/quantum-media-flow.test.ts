@@ -6,6 +6,7 @@ import {
 import { navigation } from '../src/story/navigation';
 import { getStoryPvCues } from '../src/story/pvCues';
 import { injectCgEffectTags } from '../src/story/cgEffects';
+import { StoryVideoRuntime } from '../src/story/storyVideoRuntime';
 
 const QUANTUM = 'EP. 15.9 Quantum Fluctuation';
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -86,6 +87,27 @@ describe('Quantum Fluctuation ED and ending offers', () => {
       .toEqual(['-77-a-46-postcredits.txt']);
     expect(chapter?.stories.some((story) => /202509Activity_ED2|Activity ED2/.test(story.name)))
       .toBe(false);
+  });
+
+  test('hosted Activity ED1 plays inline and continues to Post-credits', () => {
+    const teller = read('../src/components/viewer/StoryTeller.vue');
+    expect(teller).toContain("request?.video === '202509Activity_ED1'");
+    expect(teller).toContain("pendingCreditsNextKey = '-77-a-46-postcredits.txt';");
+    expect(teller).toContain('videoRuntime.startEmbeddedMedia({');
+    expect(teller).toContain('wait: true,');
+    const [ed] = eventEndLinks(QUANTUM);
+    const runtime = new StoryVideoRuntime();
+    runtime.startEmbeddedMedia({
+      key: ed!.key,
+      title: ed!.title,
+      label: ed!.label,
+      kind: ed!.kind,
+      url: ed!.url,
+      wait: true,
+    });
+    expect(runtime.blocksNextLine).toBe(true);
+    runtime.finish();
+    expect(runtime.blocksNextLine).toBe(false);
   });
 
   test('the midpoint Event ED continues into Post-credits, not the bonus finale', () => {

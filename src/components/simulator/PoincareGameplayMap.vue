@@ -6,33 +6,42 @@ import { settings } from '../../story/settings';
 import StoryTeller from '../viewer/StoryTeller.vue';
 import { compileMarkdown } from '../../story/compiler';
 import {
-  observationKind, observationTitle, poincareGameplay, poincareInitialMission,
-  poincareMission, type PoincareGameplayPoint, type PoincareGameplaySpot,
+  observationKind, observationTitle, poincareDetectiveBgm, poincareGameplay,
+  poincareGameplayStageKey, poincareInitialMission, poincareMission,
+  type PoincareGameplayPoint,
 } from '../../story/poincareGameplay';
+
+interface GameplayTimelinePart {
+  key: string;
+  title: string;
+  status: 'unread' | 'reading' | 'read' | 'media';
+  current?: boolean;
+  kind?: 'pv' | 'song' | 'credits' | 'hub' | 'gameplay';
+}
 
 const props = defineProps<{
   /** Detective mission entered from the reading flow. */
   missionId?: string;
+  /** Chapter timeline shared with the surrounding story reader. */
+  timeline?: GameplayTimelinePart[];
 }>();
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{ (event: 'continue', missionId: string): void;
+  (event: 'timeline-select', key: string): void;
+  (event: 'menu'): void;
 }>();
 
 const currentMissionId = ref(poincareInitialMission(props.missionId));
 const investigated = ref<string[]>([]);
 const activeSpotId = ref<string | null>(null);
-const agentSpotId = ref('64318');
 const showBriefing = ref(true);
 
 const mission = computed(() => poincareMission(currentMissionId.value)!);
 const layer = computed(() => mission.value.layers[0]);
 const missionName = computed(() => mission.value.name.split('|')[0]);
+const stageBgm = computed(() => poincareDetectiveBgm(currentMissionId.value));
 const objective = computed(() => poincareGameplay.objectives[currentMissionId.value] ?? '');
 const pins = computed(() => mission.value.points.filter((point) => point.layer === 0));
-const pinSpotIds = computed(() => new Set(pins.value.map((point) => point.spotId)));
-const visibleSpots = computed(() => (
-  layer.value.spots.filter((spot) => !pinSpotIds.value.has(spot.id))
-));
 const activePin = computed(() => pins.value.find((pin) => pin.spotId === activeSpotId.value));
 const activeScript = computed(() => mission.value.scripts
   .find((script) => script.id === activePin.value?.scripts[0]));
@@ -53,44 +62,51 @@ const allInvestigated = computed(() => (
     ? investigated.value.includes('64302')
     : pins.value.length > 0 && pins.value.every((pin) => investigated.value.includes(pin.spotId))
 ));
-const agentSpot = computed(() => layer.value.spots.find((spot) => spot.id === agentSpotId.value));
-const agentNeighbors = computed(() => {
-  if (!isMansionDetective.value) return new Set<string>();
-  const ids = new Set<string>();
-  const walkable = new Map(layer.value.spots.map((spot) => [spot.id, spot]));
-  const canEnter = (id: string) => walkable.get(id)?.kind === 'normal';
-  layer.value.edges.forEach((edge) => {
-    if (edge.source === agentSpotId.value && canEnter(edge.target)) ids.add(edge.target);
-    if (edge.target === agentSpotId.value && canEnter(edge.source)) ids.add(edge.source);
-  });
-  return ids;
-});
 const speaker = computed(() => {
-  if (!activePin.value) return 'Detective mode';
+  if (!activePin.value) return 'Investigation';
   return observationKind(activePin.value.scripts[0]) === 'data'
     ? 'Data Interface' : 'Investigation';
 });
-const dialogueSpeaker = computed(() => {
-  if (allInvestigated.value) return 'Detective';
-  if (activePin.value) return `${speaker.value} · ${activeTitle.value}`;
-  return `${missionName.value} · Detective mode`;
-});
+const dialogueSpeaker = computed(() => (
+  activePin.value
+    ? `${speaker.value} · ${activeTitle.value}`
+    : speaker.value
+));
 const escapeHtml = (text: string) => text
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const activeGameplayKey = computed(() => poincareGameplayStageKey(currentMissionId.value));
+const readerTimeline = computed(() => (props.timeline ?? []).map((part) => ({
+  ...part,
+  current: part.key === activeGameplayKey.value,
+})));
+const readerIdle = computed(() => !activePin.value && !showBriefing.value);
 const nativeChunk = ref('');
 const nativeReader = ref<InstanceType<typeof StoryTeller> | null>(null);
 let nativeFinished = false;
 let compileGeneration = 0;
+const readerReadyForEnd = ref(false);
+
+function onNativeStoryLoaded(): void {
+  readerReadyForEnd.value = true;
+}
+
+function onTimelineSelect(key: string): void {
+  emit('timeline-select', key);
+}
+
+function onMenu(): void {
+  emit('menu');
+}
 
 // Everything the player reads in a gameplay stage is rendered by the normal
 // StoryTeller reader (same dialog, typing, log, Auto/Hide/Full controls).
-watch([dialogueSpeaker, activePin, allInvestigated, () => settings.language], async () => {
+watch([dialogueSpeaker, activePin, () => settings.language], async () => {
   compileGeneration += 1;
   const generation = compileGeneration;
   nativeFinished = false;
-  let lines = [objective.value];
-  if (allInvestigated.value) lines = ['Investigation complete. Continue to the next story node.'];
-  else if (activePin.value) lines = activeLines.value;
+  readerReadyForEnd.value = false;
+  if (!activePin.value && !showBriefing.value) return;
+  const lines = activePin.value ? activeLines.value : [objective.value];
   const md = lines.map((line) => (
     `:sprites[/0/] :remote[] :narrator[${escapeHtml(dialogueSpeaker.value.split(' · ')[0])}] :color[#fff] <p>${escapeHtml(line)}</p>`
   )).join('\n\n');
@@ -101,17 +117,14 @@ watch([dialogueSpeaker, activePin, allInvestigated, () => settings.language], as
 function onNativeStoryEnd(): void {
   if (nativeFinished) return;
   nativeFinished = true;
-  if (allInvestigated.value) {
-    emit('continue', currentMissionId.value);
-    return;
-  }
   if (activePin.value) {
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
     recordObservation();
+    if (allInvestigated.value) emit('continue', currentMissionId.value);
     return;
   }
-  // The opening objective is also native dialogue. Once dismissed, unmount
-  // the reader so the box disappears and the next map point is unobstructed.
+  // The opening objective is also native dialogue. Once dismissed, hide the
+  // dialogue while keeping the reader toolbar and timeline available.
   showBriefing.value = false;
 }
 
@@ -128,8 +141,9 @@ watch(() => props.missionId, (id) => {
   currentMissionId.value = poincareInitialMission(id);
   investigated.value = [];
   activeSpotId.value = null;
-  agentSpotId.value = '64318';
   showBriefing.value = true;
+  nativeChunk.value = '';
+  readerReadyForEnd.value = false;
 });
 
 /** Frame the native map on its spots while keeping every node visible. */
@@ -153,13 +167,6 @@ const viewBox = computed(() => {
   return `${left.toFixed(2)} ${top.toFixed(2)} ${width.toFixed(2)} ${height.toFixed(2)}`;
 });
 
-function spotDescription(spot: PoincareGameplaySpot): string {
-  if (spot.kind === 'enemy') return `Enemy ${spot.label ?? ''}${spot.building ? ` · ${spot.building}` : ''} (spot ${spot.id})`;
-  if (spot.kind === 'ally') return `Friendly ${spot.label ?? 'unit'} (spot ${spot.id})`;
-  if (spot.kind === 'port' || spot.kind === 'neutral-port') return `Heliport (spot ${spot.id})`;
-  return `Map node ${spot.id}`;
-}
-
 function pinLabel(pin: PoincareGameplayPoint): string {
   const title = observationTitle(pin.scripts[0]);
   const text = settings.language === 'zh' ? title.zh : title.en;
@@ -167,30 +174,29 @@ function pinLabel(pin: PoincareGameplayPoint): string {
   return `Investigate spot ${pin.spotId}: ${text}${done}`;
 }
 
-function inspectPin(pin: PoincareGameplayPoint): void {
-  if (allInvestigated.value) return;
-  activeSpotId.value = pin.spotId;
+function releaseMapFocus(): void {
+  const active = document.activeElement;
+  if (active instanceof HTMLElement
+    || (typeof SVGElement !== 'undefined' && active instanceof SVGElement)) {
+    active.blur();
+  }
 }
 
-function moveAgent(spotId: string): void {
-  if (!isMansionDetective.value || activePin.value || allInvestigated.value) return;
-  if (!agentNeighbors.value.has(spotId)) return;
-  agentSpotId.value = spotId;
-  const pin = pins.value.find((item) => item.spotId === spotId);
-  if (pin && !investigated.value.includes(spotId)) inspectPin(pin);
+function inspectPin(pin: PoincareGameplayPoint): void {
+  if (allInvestigated.value) return;
+  showBriefing.value = false;
+  activeSpotId.value = pin.spotId;
+  releaseMapFocus();
 }
 
 function openPin(pin: PoincareGameplayPoint): void {
-  if (isMansionDetective.value) {
-    moveAgent(pin.spotId);
-    return;
-  }
   inspectPin(pin);
 }
 
 let endPoll: number | undefined;
 onMounted(() => {
   endPoll = window.setInterval(() => {
+    if (!readerReadyForEnd.value || readerIdle.value) return;
     if (document.querySelector('.poincare-gameplay .viewer-overlay .end-card')) onNativeStoryEnd();
   }, 80);
 });
@@ -207,29 +213,6 @@ onUnmounted(() => {
         role="img" :aria-label="`${missionName} native gameplay map`">
         <image :href="layer.image" x="0" y="0" width="2048" height="2048"
           preserveAspectRatio="none" />
-        <g class="gp-edges">
-          <line v-for="edge in layer.edges" :key="`${edge.source}-${edge.target}`"
-            :x1="layer.spots.find((spot) => spot.id === edge.source)?.x"
-            :y1="layer.spots.find((spot) => spot.id === edge.source)?.y"
-            :x2="layer.spots.find((spot) => spot.id === edge.target)?.x"
-            :y2="layer.spots.find((spot) => spot.id === edge.target)?.y" />
-        </g>
-        <g class="gp-nodes">
-          <g v-for="spot in visibleSpots" :key="spot.id"
-            class="gp-node"
-            :class="[`gp-node--${spot.kind}`, { reachable: agentNeighbors.has(spot.id) }]"
-            @click.stop="moveAgent(spot.id)">
-            <title>{{ spotDescription(spot) }}</title>
-            <circle class="gp-node-outer" :cx="spot.x" :cy="spot.y" r="21" />
-            <circle class="gp-node-inner" :cx="spot.x" :cy="spot.y"
-              :r="spot.kind === 'port' || spot.kind === 'neutral-port' ? 16.5 : 17.5" />
-            <g v-if="spot.kind === 'ally' || spot.kind === 'port'" class="gp-port-mark">
-              <path :d="`M ${spot.x} ${spot.y - 10} L ${spot.x + 10} ${spot.y}
-                L ${spot.x} ${spot.y + 10} L ${spot.x - 10} ${spot.y} Z`" />
-              <circle :cx="spot.x" :cy="spot.y" r="3.2" />
-            </g>
-          </g>
-        </g>
         <g class="gp-marks">
           <g v-for="pin in pins" :key="pin.spotId" class="gp-mark"
             :class="[
@@ -240,6 +223,7 @@ onUnmounted(() => {
               },
             ]"
             role="button" tabindex="0" :aria-label="pinLabel(pin)"
+            @mousedown.prevent
             @click.stop="openPin(pin)"
             @keydown.enter.prevent.stop="openPin(pin)"
             @keydown.space.prevent.stop="openPin(pin)">
@@ -259,24 +243,28 @@ onUnmounted(() => {
             </g>
           </g>
         </g>
-        <g v-if="isMansionDetective && agentSpot" class="gp-agent" aria-label="Agent J">
-          <title>Agent J at spot {{ agentSpot.id }}</title>
-          <ellipse :cx="agentSpot.x" :cy="agentSpot.y + 19" rx="24" ry="7" fill="#00000088" />
-          <image :href="'/images/npc-keven/pic_NPC-Keven_0.png'"
-            :x="agentSpot.x - 100" :y="agentSpot.y - 180" width="200" height="240"
-            preserveAspectRatio="xMidYMid meet" />
-        </g>
       </svg>
 
       <StoryTeller
-        v-if="activePin || allInvestigated || showBriefing"
+        :key="activeGameplayKey"
         ref="nativeReader"
         class="gp-native-reader"
-        :story-key="`gameplay:${mission.id}`"
+        :class="{ 'gp-reader-idle': readerIdle }"
+        menu-button
+        :story-key="activeGameplayKey"
         :chunk="nativeChunk"
         :loading="!nativeChunk"
         :track-progress="false"
+        :allow-resume="false"
+        :instant-node-changes="true"
+        :preserve-history="true"
+        :continuous-bgm="true"
+        :fallback-bgm="stageBgm"
         :resizable="false"
+        :timeline="readerTimeline"
+        @story-loaded="onNativeStoryLoaded"
+        @timeline-select="onTimelineSelect"
+        @menu="onMenu"
       />
     </div>
   </div>
@@ -298,7 +286,7 @@ onUnmounted(() => {
   position: relative;
   width: min(100%, 1480px);
   aspect-ratio: 16 / 9;
-  max-height: calc(100vh - 24px);
+  max-height: calc(var(--viewport-height, 100vh) - 24px);
   overflow: hidden;
   border: 1px solid #ffffff1f;
   background: #08090b;
@@ -309,74 +297,6 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   user-select: none;
-}
-.gp-edges {
-  pointer-events: none;
-}
-.gp-edges line {
-  stroke: #fffdf5;
-  stroke-width: 3.4px;
-  stroke-dasharray: 3 7.5;
-  stroke-linecap: round;
-  opacity: .92;
-  vector-effect: non-scaling-stroke;
-}
-.gp-node {
-  pointer-events: none;
-}
-.gp-node.reachable {
-  pointer-events: auto;
-  cursor: pointer;
-}
-.gp-node.reachable .gp-node-inner {
-  stroke: #ffc552;
-  stroke-width: 2;
-}
-.gp-agent {
-  pointer-events: none;
-  filter: drop-shadow(0 2px 3px #000c);
-}
-.gp-node-outer {
-  fill: #17191d;
-  stroke: #0a0b0e;
-  stroke-width: 1.5;
-}
-.gp-node-inner {
-  fill: #f7f4e9;
-  stroke: #d8d3c3;
-  stroke-width: 1.2;
-}
-.gp-node--enemy .gp-node-inner {
-  fill: #ca433c;
-  stroke: #f29286;
-}
-.gp-node--enemy .gp-node-outer {
-  fill: #401617;
-  stroke: #1a0a0a;
-}
-.gp-node--ally .gp-node-inner {
-  fill: #3b90d2;
-  stroke: #bde4ff;
-}
-.gp-node--ally .gp-node-outer {
-  fill: #11314b;
-  stroke: #071725;
-}
-.gp-node--neutral-port .gp-node-inner {
-  fill: #6f747b;
-  stroke: #bcc2c9;
-}
-.gp-node--neutral-port .gp-node-outer {
-  fill: #272b31;
-}
-.gp-port-mark path {
-  fill: none;
-  stroke: #eaf6ff;
-  stroke-width: 2.4;
-  stroke-linejoin: round;
-}
-.gp-port-mark circle {
-  fill: #eaf6ff;
 }
 .gp-mark {
   cursor: pointer;
@@ -450,9 +370,21 @@ onUnmounted(() => {
 .gp-native-reader :deep(.chapter-end-card) {
   display: none;
 }
+.gp-native-reader :deep(.node-transition-veil),
+.gp-native-reader :deep(.prologue-black-mask),
+.gp-native-reader :deep(.prologue-black-point),
+.gp-native-reader :deep(.pv-overlay) {
+  display: none !important;
+}
 .gp-native-reader :deep(.dialog),
-.gp-native-reader :deep(.button-slot) {
+.gp-native-reader :deep(.button-slot),
+.gp-native-reader :deep(.timeline-widget) {
   pointer-events: auto;
+}
+.gp-native-reader.gp-reader-idle :deep(.dialog:not(.is-history)),
+.gp-native-reader.gp-reader-idle :deep(.options),
+.gp-native-reader.gp-reader-idle :deep(.narrator-background-dim) {
+  display: none;
 }
 @media (max-width: 760px) {
   .poincare-gameplay { padding: 4px; }

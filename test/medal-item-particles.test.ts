@@ -14,7 +14,7 @@ describe('Medal_item native particles', () => {
       file: 'hz_zz.png',
       width: 256,
       height: 256,
-      blend: 0,
+      blend: 1,
       renderScale: 75,
       maxParticles: 1,
       lengthSeconds: 5,

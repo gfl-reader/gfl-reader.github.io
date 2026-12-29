@@ -4,7 +4,7 @@ import {
 } from 'vitest';
 
 import {
-  disposeNodeAssets, getCachedImage, preloadedVideoUrl,
+  disposeNodeAssets, getCachedImage, loadNodeAssets, preloadedVideoUrl,
 } from '../src/story/assetCache';
 import { getPreloadedAudio, preloadAudio } from '../src/story/audio';
 import { compileMarkdown } from '../src/story/compiler';
@@ -278,7 +278,7 @@ describe('node asset manifest collection', () => {
       '/common-fx/202412_jet_a.png',
       '/cg-fx/CGframe.png',
       '/cg-fx/Transition0.25.png',
-      ...Array.from({ length: 5 }, (_, index) => `/cg-fx/scratch-plate-${index}.png`),
+      ...Array.from([0, 2, 3, 4], (index) => `/cg-fx/scratch-plate-${index}.png`),
     ]));
     expect(manifest.images).not.toContain('/images/hero/unused.png');
     expect(manifest.audio).toEqual([
@@ -307,6 +307,7 @@ describe('node asset manifest collection', () => {
       });
       descriptor.particles.forEach((particle) => files.add(nativeFxFileUrl(particle.file)));
       descriptor.meshes.forEach((mesh) => files.add(nativeFxFileUrl(mesh.file)));
+      descriptor.extraFiles?.forEach((file) => files.add(nativeFxFileUrl(file)));
       expect(manifest.images, code).toEqual(expect.arrayContaining([...files]));
       const triggers = getEnabledPrefabAudioTriggers()
         .filter((trigger) => trigger.effect === code && trigger.playOnStart
@@ -447,4 +448,18 @@ describe('node asset lifecycle', () => {
     expect(getCachedImage('/images/background/shared.png')).toBeUndefined();
     expect(getPreloadedAudio('/audio/bgm/theme.m4a')).toBeUndefined();
   });
+});
+
+test('streams large videos instead of buffering whole MP4s in RAM', async () => {
+  const blob = vi.fn(async () => new Blob(['video']));
+  vi.stubGlobal('fetch', vi.fn(async () => ({
+    ok: true,
+    headers: { get: (name: string) => (name === 'content-length' ? '46976205' : null) },
+    body: { cancel: vi.fn(async () => undefined) },
+    blob,
+  })));
+  await loadNodeAssets({ images: [], audio: [], videos: ['/pv/2023SpringEd_2.mp4'] });
+  expect(blob).not.toHaveBeenCalled();
+  expect(preloadedVideoUrl('/pv/2023SpringEd_2.mp4')).toBe('/pv/2023SpringEd_2.mp4');
+  disposeNodeAssets();
 });

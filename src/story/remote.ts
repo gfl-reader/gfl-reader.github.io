@@ -28,10 +28,10 @@ const CORRECTED_MEDIA: Record<string, string> = {
 };
 
 /**
- * Valid mirrored audio that is absent from the community remote media host.
- * These files are vendored in Git so GitHub Pages serves them locally even
- * when VITE_REMOTE_MEDIA=1; the deployed resolver must not prefix them with
- * the remote origin.
+ * Valid mirrored audio and image files that are absent from the community
+ * remote media host. These files are vendored in Git so GitHub Pages serves
+ * them locally even when VITE_REMOTE_MEDIA=1; the deployed resolver must not
+ * prefix them with the remote origin.
  */
 export const VENDORED_MEDIA_PATHS: ReadonlySet<string> = new Set([
   '/audio/bgm/Room.m4a',
@@ -45,6 +45,24 @@ export const VENDORED_MEDIA_PATHS: ReadonlySet<string> = new Set([
   '/audio/se/UI_Omnivision_Eye_01.m4a',
   '/audio/se/UI_Omnivision_Eye_02.m4a',
   '/audio/se/UI_Omnivision_Eye_03.m4a',
+  '/audio/se/cutin_m4shot_19summer_shot.m4a',
+  '/audio/se/cutin_m4shot_19summer_ui.m4a',
+  '/images/eye-open/Blink_00001.png',
+  '/images/eye-open/Blink_00002.png',
+  '/images/eye-open/Blink_00012.png',
+  '/images/eye-open/Blink_00017_18.png',
+  '/images/eye-open/Blink_00704.png',
+  '/images/gameplay/poincare/ops5_y.webp',
+  '/images/gameplay/poincare/ops68_y.webp',
+  '/images/gameplay/poincare/ops71_y.webp',
+  '/images/gameplay/poincare/ops72_y.webp',
+  '/images/gameplay/poincare/ops78_y.webp',
+  '/images/gameplay/poincare/ops79_y.webp',
+  '/images/gameplay/poincare/ops80_y.webp',
+  '/images/gameplay/poincare/ops81_y.webp',
+  '/images/gameplay/poincare/ops82_y.webp',
+  '/images/gameplay/poincare/ops83_y.webp',
+  '/images/gameplay/poincare/ops84_y.webp',
 ]);
 
 /**

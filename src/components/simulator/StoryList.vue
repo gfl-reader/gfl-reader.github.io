@@ -10,6 +10,7 @@ import {
 } from 'vue';
 
 import { type StorySection } from './chapterLabels';
+import type { Chapter } from '../../types/assets';
 import { navigation } from '../../story/navigation';
 import {
   isMediaPlayed, isStoryRead, progress, setStoriesRead, statsFor,
@@ -171,23 +172,23 @@ function renderLabel(option: StoryMenuOption) {
 const showSearch = ref(false);
 
 function selectItem(v: string) {
-  const openHomeChapter = (section: StorySection, index: number) => {
-    const chapter = homeLibraryChapters(section)[index];
-    if (!chapter) return;
-    const keys = navigation.chapterKeys(chapter);
+  // Keep selector opens on the same target path as home chapter/entry cards:
+  // unfinished reading opens on its last node and lets the reader choose
+  // Resume or Start over, instead of silently restoring the saved line.
+  const openChapterKeys = (keys: string[], chapter?: Chapter) => {
     if (keys.length === 0) return;
     const stats = statsFor(keys);
     const wasAllRead = stats.total > 0 && stats.read === stats.total;
-    const startMedia = eventStartLinks(chapter.name)
-      .find((link) => !isMediaPlayed(link.key));
+    const startMedia = chapter
+      ? eventStartLinks(chapter.name).find((link) => !isMediaPlayed(link.key))
+      : undefined;
     const untouched = !keys.some((key) => isStoryRead(key));
     if (wasAllRead) {
       setStoriesRead(keys, false);
     }
-    // Same targets as home chapter cards: resume unfinished reading, or start
-    // at the first unplayed PV / canonical node. Cards mirror the home tab.
-    const flowKeys = navigation.flowOrderForChapter(chapter)
-      .map((entry) => entry.key);
+    const flowKeys = chapter
+      ? navigation.flowOrderForChapter(chapter).map((entry) => entry.key)
+      : keys;
     const unfinished = unfinishedReadingTarget(flowKeys, progress.stories);
     if (unfinished) {
       showSearch.value = false;
@@ -196,21 +197,8 @@ function selectItem(v: string) {
     }
     const start = startMedia && (untouched || wasAllRead) ? startMedia.key : undefined;
     const key = start
-      ?? navigation.chapterStartKey(chapter)
-      ?? navigation.storyStartKey(keys[0]);
-    if (!key) return;
-    showSearch.value = false;
-    emit('update:value', key);
-  };
-  const openStoryStart = (keys: string[]) => {
-    const chapter = keys.length > 0 ? navigation.getEntry(keys[0])?.chapter : undefined;
-    const flowKeys = chapter
-      ? navigation.flowOrderForChapter(chapter).map((entry) => entry.key)
-      : keys;
-    const unfinished = unfinishedReadingTarget(flowKeys, progress.stories);
-    const key = unfinished?.key
       ?? (chapter ? navigation.chapterStartKey(chapter) : undefined)
-      ?? (keys.length > 0 ? navigation.storyStartKey(keys[0]) : undefined);
+      ?? navigation.storyStartKey(keys[0]);
     if (!key) return;
     showSearch.value = false;
     emit('update:value', key);
@@ -219,9 +207,7 @@ function selectItem(v: string) {
     const index = Number(v.split('|')[1]);
     const entry = navigation.readingOrder[index];
     if (entry) {
-      // Menu chapter selection jumps straight into its first node instead of
-      // stopping at the Storyline Connections map.
-      openStoryStart(entry.keys);
+      openChapterKeys(entry.keys, entry.chapters[0]);
     }
     return;
   }
@@ -229,12 +215,13 @@ function selectItem(v: string) {
     const saga = READING_ORDER_SAGAS[Number(v.split('|')[1])];
     const entries = navigation.readingOrder.filter((entry) => entry.saga === saga);
     const first = entries.find((entry) => entry.keys.length > 0);
-    if (first) openStoryStart(first.keys);
+    if (first) openChapterKeys(first.keys, first.chapters[0]);
     return;
   }
   if (v.startsWith('home-chapter|')) {
     const [, section, index] = v.split('|');
-    openHomeChapter(section as StorySection, Number(index));
+    const chapter = homeLibraryChapters(section as StorySection)[Number(index)];
+    if (chapter) openChapterKeys(navigation.chapterKeys(chapter), chapter);
     return;
   }
   showSearch.value = false;
@@ -447,14 +434,16 @@ async function search() {
 </script>
 
 <template>
-  <n-flex>
+  <n-flex class="story-search" align="center">
     <n-input v-model:value="filter" placeholder="Search" clearable autosize
       :disabled="preventAutofocus" style="flex: 1" @keyup.enter="search()">
       <template #prefix>
         <n-icon :component="SearchFilled" />
       </template>
     </n-input>
-    <n-button :loading="searchLoading" @click="search()">Full-text Search</n-button>
+    <n-button class="story-search-submit" :loading="searchLoading" @click="search()">
+      Full-text Search
+    </n-button>
   </n-flex>
   <n-menu ref="menu" :options="data" :value="selectedKey" @update-value="selectItem"
     :accordion="filter === '' || expandedKeys === undefined"
@@ -463,7 +452,9 @@ async function search() {
     :indent="12" :render-label="(v) => renderLabel(v as StoryMenuOption)">
   </n-menu>
   <n-modal v-model:show="showSearch" preset="card" size="huge" title="Full-text Search"
-    style="max-width: 90vw; max-height: 90vh; overflow-y: auto;">
+    to="#app"
+    style="max-width: min(90vw, var(--viewport-width, 100vw));
+      max-height: min(90vh, var(--viewport-height, 100vh)); overflow-y: auto;">
     <n-spin v-if="searchLoading" />
     <p v-else-if="searchError" class="search-error">{{ searchError }}</p>
     <p v-else-if="!searchedQuery" class="search-hint">
@@ -518,28 +509,131 @@ async function search() {
   background: #fdb300;
 }
 
-:deep(.n-menu-item-group-title) {
+.story-search {
+  align-items: center;
+  margin-bottom: 0.45em;
+}
+
+.story-search :deep(.n-input) {
+  --n-color: #171a1d !important;
+  --n-color-focus: #171a1d !important;
+  --n-text-color: #e8e8ea !important;
+  --n-placeholder-color: #8a8f8d !important;
+  --n-border: 1px solid #c7cbc9 !important;
+  --n-border-hover: 1px solid #f2f4f3 !important;
+  --n-border-focus: 1px solid #fdb300 !important;
+  --n-border-radius: 0 !important;
+  --n-box-shadow-focus: 0 0 0 1px #fdb30055 !important;
+  height: 28px;
+  box-sizing: border-box;
+  font-size: 0.82em;
+}
+
+.story-search :deep(.n-input .n-input-wrapper) {
+  height: 100%;
+  min-height: 0;
+  padding: 0 10px;
+}
+
+.story-search :deep(.n-input__input-el) {
+  height: 100%;
+  line-height: normal;
+}
+
+.story-search :deep(.n-input__prefix),
+.story-search :deep(.n-base-clear) {
+  color: #cbcecc;
+}
+
+.story-search :deep(.n-input:focus-within .n-input__prefix) {
+  color: #fdb300;
+}
+
+.story-search-submit.n-button {
+  --n-color: #171a1d !important;
+  --n-color-hover: #272c31 !important;
+  --n-color-pressed: #33270c !important;
+  --n-color-focus: #272c31 !important;
+  --n-border: 1px solid #c7cbc9 !important;
+  --n-border-hover: 1px solid #f2f4f3 !important;
+  --n-border-pressed: 1px solid #f0b53b !important;
+  --n-border-focus: 1px solid #fdb300 !important;
+  --n-text-color: #d5d8d6 !important;
+  --n-text-color-hover: #f2f4f3 !important;
+  --n-text-color-pressed: #fdb300 !important;
+  --n-text-color-focus: #fdb300 !important;
+  --n-border-radius: 0 !important;
+  --n-height: 28px !important;
+  box-sizing: border-box;
+  height: 28px;
+  padding: 0 10px;
+  box-shadow: none !important;
+  font-family: var(--font-ui);
+  font-stretch: condensed;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.72em;
+}
+
+:deep(.n-menu) {
+  --n-item-text-color: #cbcecc;
+  --n-item-text-color-hover: #f2f4f3;
+  --n-item-text-color-active: #fdb300;
+  --n-item-text-color-active-hover: #fdb300;
+  --n-item-icon-color: #cbcecc;
+  --n-item-icon-color-hover: #f2f4f3;
+  --n-item-icon-color-active: #fdb300;
+  --n-item-color-hover: #272c31;
+  --n-item-color-active: #33270c;
+  --n-item-color-active-hover: #3a2d0e;
+  --n-item-height: 28px;
+  --n-item-font-size: 0.82em;
+  --n-arrow-color: #8a8f8d;
+  --n-arrow-color-hover: #f2f4f3;
+  --n-arrow-color-active: #fdb300;
+}
+
+:deep(.n-menu-item-group-title) {
+  padding-top: 0.9em;
+  padding-bottom: 0.25em;
   color: #fdb300 !important;
-  padding-top: 1em;
+  font-family: var(--font-ui);
+  font-stretch: condensed;
+  font-size: 0.74em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 :deep(.n-menu-item-content) {
   border-left: 2px solid transparent;
+  border-radius: 0;
+}
+
+:deep(.n-menu-item-content::before) {
+  border-radius: 0;
 }
 
 :deep(.n-menu-item-content:hover) {
+  border-left-color: #c7cbc9;
+}
+
+:deep(.n-menu-item-content--selected) {
   border-left-color: #fdb300;
 }
 
 .search-results li {
+  margin-bottom: 0.35em;
+  padding: 0.4em 0.55em;
+  border-left: 2px solid transparent;
+  background: #171a1d;
   cursor: pointer;
 }
 
 .search-results li:hover {
-  background-color: #222;
+  border-left-color: #fdb300;
+  background-color: #272c31;
 }
 
 .search-results li span.title {
@@ -557,7 +651,7 @@ async function search() {
 .search-summary,
 .search-empty,
 .search-hint {
-  color: #bbb;
+  color: #cbcecc;
   margin: 0 0 0.75em;
 }
 

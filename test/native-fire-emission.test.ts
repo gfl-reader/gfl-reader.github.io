@@ -150,7 +150,8 @@ describe('native CJ_fire full-stage 3D emitters', () => {
   it('runtime uses the generic 3D simulator and draws native 3D size axes', () => {
     const overlay = fs.readFileSync(new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url), 'utf8');
     expect(overlay).toContain("from '../../story/nativeParticleSim'");
-    expect(overlay).toContain('advancePool(pool, step);');
+    expect(overlay).toContain('const next = advancePool(pool, step, (particle) => {');
+    expect(overlay).toContain('rt.pools[index] = next;');
     expect(overlay).toContain('let drawW = p.size * spec.renderScale * stageScale * factorX;');
     expect(overlay).toContain('let drawH = p.sizeY * spec.renderScale * stageScale * factorY;');
     const [hy01] = NATIVE_FX.CJ_fire.particles;

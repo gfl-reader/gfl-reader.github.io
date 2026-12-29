@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import {
-  computed, onMounted, onUnmounted, ref, watch,
+  computed, onMounted, onUnmounted, ref, watch, type StyleValue,
 } from 'vue';
 import COMMON_EFFECT_ASSETS from '../../data/common-effect-assets.json';
 import {
   createRainParticles, createSnowParticles, type WeatherParticle,
 } from './weatherFx';
+import { niuqubwQuadScaleAt } from '../../story/cgEffects';
 
 const props = defineProps<{
   codes: string[];
   reduceMotion?: boolean;
   animationSpeed?: number;
   ambientEffects?: boolean;
+  /** Current stage background, used by the SVG-filter fallback on Gecko/WebKit. */
+  backgroundUrl?: string;
+  backgroundStyle?: StyleValue;
 }>();
 const NATIVE_ITEM_CODES = new Set([
   'Medal_item', 'Saga_Ai_item', 'Saga_Junko_item', 'Saga_Lily_item', 'Saga_Saki_item',
@@ -19,6 +23,24 @@ const NATIVE_ITEM_CODES = new Set([
 ]);
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 const heatVisible = ref(false);
+const heatQuadScales = ref<number[]>([0, 0]);
+// Neutral (128,128,0) 1x1 map until /common-fx/jzs_shui_bw02.png is baked.
+const heatDiffuseUri = ref(
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNoaGD4DwAEhAIACiyZ1gAAAABJRU5ErkJggg==',
+);
+const heatAxisValues = ref('1 0 0 0 0  0 0.5625 0 0 0.21875  0 0 1 0 0  0 0 0 1 0');
+/**
+ * Chromium implements SVG url() references in backdrop-filter; Firefox and
+ * WebKit (including iOS Safari and all iOS browsers) ignore them. Those
+ * engines use a filtered duplicate of the live background instead, so
+ * AVG_niuqubw still renders on every mobile browser engine.
+ */
+const heatUsesBackdropSvg = typeof navigator !== 'undefined'
+  && /Chrome|Chromium|Edg\/|OPR\//i.test(navigator.userAgent)
+  && !/Firefox|FxiOS/i.test(navigator.userAgent);
+const heatNoiseUri = typeof document !== 'undefined'
+  ? new URL(`${import.meta.env.BASE_URL || './'}common-fx/dapai_kpsctx_rj.png`, document.baseURI).href
+  : '/common-fx/dapai_kpsctx_rj.png';
 const nativeNewsImages = computed(() => {
   const catalog = COMMON_EFFECT_ASSETS.codes as Record<string, {
     file: string;
@@ -61,6 +83,26 @@ interface Particle {
 }
 
 let particles: Particle[] = [];
+/**
+ * Native AVG_niuqubw (LD/daoguang_rongjie): three one-shot 3 s billboard
+ * systems at startDelay 0 / 0.3 / 0.6 s with burst probability 1 / 0 / 1
+ * (emitter 02 never fires), size curve 0->1 (20 * root scale 100 = 2000 stage
+ * units), random rotation +/-60 deg/s and alpha 0->1@13.82%->0. The proxy
+ * renders the two live quads with the recovered growth/rotation/alpha timing
+ * (rotStart/rotDelta are deterministic samples of the native random start
+ * angle and +/-60 deg/s rotation); the backdrop displacement uses the
+ * recovered JZS_shui_bw02 diffuse RG texture (native LD/daoguang_rongjie has
+ * no scrolling/time). The exact full-scene GrabPass still cannot be sampled
+ * by DOM backdrop-filter.
+ */
+const HEAT_QUADS = [
+  {
+    id: 0, delay: 0, rotStart: 18, rotDelta: 132,
+  },
+  {
+    id: 1, delay: 0.6, rotStart: 203, rotDelta: -118,
+  },
+] as const;
 const oneShotMs: Record<string, number> = {
   AVG_chuxian_yan: 4000,
   CJ_zidan: 300,
@@ -71,7 +113,7 @@ const oneShotMs: Record<string, number> = {
   '202410_Nele_2': 2500,
   CJX_yanhua_bf: 3000,
   '202412_kx_yan': 4000,
-  AVG_niuqubw: 3000,
+  AVG_niuqubw: 3600,
 };
 let codeStarts: Record<string, number> = {};
 const families: Record<string, 'rain' | 'snow' | 'speed' | 'bubble' | 'gold' | 'smoke' | 'dust' | 'petal' | 'zidan' | 'ash' | 'ribbon' | 'fire'> = {
@@ -154,6 +196,18 @@ function render(now: number) {
       canvas.height = h;
     }
     const speed = Math.max(0, props.animationSpeed ?? 100) / 100;
+    if (heatVisible.value && codeStarts.AVG_niuqubw !== undefined) {
+      // Native AVG_niuqubw draws two independent GrabPass billboards (0 s and
+      // 0.6 s): each quad's filter uses its own vertexAlpha envelope instead
+      // of a shared max(alpha) scale.
+      const t = ((now - codeStarts.AVG_niuqubw) / 1000) * Math.max(0.25, speed);
+      const vw = canvas.clientWidth || window.innerWidth;
+      const vh = canvas.clientHeight || window.innerHeight;
+      heatQuadScales.value = HEAT_QUADS.map((quad) => niuqubwQuadScaleAt(t, quad.delay, vw));
+      const aspect = vh / vw;
+      const values = `1 0 0 0 0  0 ${aspect.toFixed(6)} 0 0 ${((1 - aspect) / 2).toFixed(6)}  0 0 1 0 0  0 0 0 1 0`;
+      if (values !== heatAxisValues.value) heatAxisValues.value = values;
+    }
     const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)) * speed;
     last = now;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -445,6 +499,22 @@ function render(now: number) {
   raf = requestAnimationFrame(render);
 }
 
+function heatQuadStyle(quad: { readonly id: number; readonly delay: number;
+  readonly rotStart: number; readonly rotDelta: number }) {
+  const speed = Math.max(25, props.animationSpeed ?? 100);
+  const factor = 100 / speed;
+  const filter = `url(#common-heat-distort-${quad.id})`;
+  return {
+    ...(heatUsesBackdropSvg
+      ? { backdropFilter: filter, WebkitBackdropFilter: filter }
+      : {}),
+    animationDuration: `${Math.round(3000 * factor)}ms`,
+    animationDelay: `${Math.round(quad.delay * 1000 * factor)}ms`,
+    '--heat-rot-start': `${quad.rotStart}deg`,
+    '--heat-rot-delta': `${quad.rotDelta}deg`,
+  };
+}
+
 function restart() {
   const now = performance.now();
   const nextStarts: Record<string, number> = {};
@@ -458,13 +528,16 @@ function restart() {
     heatTimer = undefined;
   }
   const speed = Math.max(25, props.animationSpeed ?? 100);
+  heatQuadScales.value = HEAT_QUADS.map(() => 0);
   heatVisible.value = props.codes.includes('AVG_niuqubw') && props.ambientEffects !== false
     && !props.reduceMotion && (props.animationSpeed ?? 100) > 0;
   if (heatVisible.value) {
+    // Native AVG_niuqubw has three one-shot 3 s billboards emitted at 0 / 0.3
+    // (serialized probability 0) / 0.6 s: visible span 3.6 s at 100% speed.
     heatTimer = setTimeout(() => {
       heatVisible.value = false;
       heatTimer = undefined;
-    }, Math.round(3000 * (100 / speed)));
+    }, Math.round(3600 * (100 / speed)));
   }
   rebuild();
   if (raf !== 0) {
@@ -483,10 +556,48 @@ function restart() {
   }
 }
 
+/**
+ * Bake the native JZS_shui_bw02 diffuse `RG * A` into an opaque half-amplitude
+ * displacement map once (Canvas2D feComposite arithmetic k4=0.5 distorts the
+ * alpha channel in Chromium, so the exact product is baked explicitly). The
+ * stored data URI keeps the filter independent of file:// feImage restrictions
+ * and requires no per-frame work.
+ */
+function bakeHeatDiffuseMap() {
+  if (typeof Image === 'undefined' || typeof document === 'undefined') return;
+  const image = new Image();
+  image.onload = () => {
+    if (disposed) return;
+    const size = 512;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    context.drawImage(image, 0, 0, size, size);
+    const frame = context.getImageData(0, 0, size, size);
+    const bytes = frame.data;
+    for (let i = 0; i < bytes.length; i += 4) {
+      const alpha = bytes[i + 3] / 255;
+      bytes[i] = Math.round(127.5 + 127.5 * (bytes[i] / 255) * alpha);
+      bytes[i + 1] = Math.round(127.5 + 127.5 * (bytes[i + 1] / 255) * alpha);
+      bytes[i + 2] = 0;
+      bytes[i + 3] = 255;
+    }
+    context.putImageData(frame, 0, 0);
+    heatDiffuseUri.value = canvas.toDataURL('image/png');
+  };
+  image.src = '/common-fx/jzs_shui_bw02.png';
+}
+
 watch(() => [
   props.codes.join('|'), props.reduceMotion, props.animationSpeed, props.ambientEffects,
 ], restart);
-onMounted(() => { disposed = false; restart(); });
+onMounted(() => {
+  disposed = false;
+  restart();
+  bakeHeatDiffuseMap();
+});
 onUnmounted(() => {
   disposed = true;
   if (heatTimer !== undefined) {
@@ -501,20 +612,50 @@ onUnmounted(() => {
   <canvas v-show="codes.length > 0 && ambientEffects !== false" ref="canvasRef"
     class="common-effects-layer"
     aria-hidden="true"></canvas>
-  <div v-if="heatVisible"
-    class="common-heat-haze" aria-hidden="true"></div>
+  <div v-if="heatVisible" class="common-heat-haze-layer" aria-hidden="true">
+    <div v-for="quad in HEAT_QUADS" :key="quad.id"
+      class="common-heat-haze" :style="heatQuadStyle(quad)" aria-hidden="true">
+      <img v-if="!heatUsesBackdropSvg && backgroundUrl"
+        class="common-heat-haze-image"
+        :src="backgroundUrl"
+        :style="[backgroundStyle, { filter: `url(#common-heat-distort-${quad.id})` }]"
+        alt="" aria-hidden="true" />
+    </div>
+  </div>
   <svg v-if="heatVisible"
-    class="common-heat-defs" aria-hidden="true">
-    <filter id="common-heat-distort" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.027" numOctaves="2"
-        seed="3" result="heatNoise">
-        <animate attributeName="baseFrequency"
-          values="0.009 0.027;0.013 0.041;0.009 0.027"
-          :dur="`${(1.8 * (100 / Math.max(25, animationSpeed ?? 100))).toFixed(2)}s`"
-          repeatCount="indefinite" />
-      </feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="heatNoise" scale="16"
-        xChannelSelector="R" yChannelSelector="G" />
+    class="common-heat-defs" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <!-- Native LD/daoguang_rongjie GrabPass per billboard:
+         grabUV = screenUV + diff.rg * diff.a * vertexAlpha * 0.0291.
+         heatDiffuseUri bakes diff.rg * diff.a at half amplitude around neutral
+         0.5; each quad's filter scales it by its own vertexAlpha and viewport
+         width, while heatAxisValues rescales G by height/width to keep the
+         native isotropic UV offset exact at any aspect ratio. -->
+    <filter v-for="quad in HEAT_QUADS" :id="`common-heat-distort-${quad.id}`"
+      :key="quad.id" x="0%" y="0%" width="100%" height="100%">
+      <feImage :href="heatDiffuseUri" :xlink:href="heatDiffuseUri"
+        preserveAspectRatio="none" result="heatDiffuse" />
+      <feColorMatrix in="heatDiffuse" type="matrix"
+        :values="heatAxisValues" result="heatAxisMap" />
+      <feDisplacementMap in="SourceGraphic" in2="heatAxisMap"
+        :scale="heatQuadScales[quad.id]"
+        xChannelSelector="R" yChannelSelector="G" result="heatDisplaced" />
+      <!-- Native rare black mask where _Noise=dapai_kpsctx_rj is zero.
+           Chromium data-URI CDP check: affects 0.094% of pixels (0.193 mean
+           luma delta) and leaves the displaced backdrop intact. -->
+      <feImage :href="heatNoiseUri" :xlink:href="heatNoiseUri"
+        preserveAspectRatio="none" result="heatNoise" />
+      <feColorMatrix in="heatNoise" type="matrix"
+        values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0"
+        result="heatNoiseMask" />
+      <feComposite in="heatNoiseMask" in2="heatNoiseMask" operator="arithmetic"
+        k1="0" k2="12" k3="0" k4="0" result="heatNoiseMaskHi" />
+      <feFlood flood-color="black" result="heatBlack" />
+      <feComposite in="heatBlack" in2="heatNoiseMaskHi" operator="out"
+        result="heatZeroNoise" />
+      <feMerge>
+        <feMergeNode in="heatDisplaced" />
+        <feMergeNode in="heatZeroNoise" />
+      </feMerge>
     </filter>
   </svg>
   <img v-for="source in nativeNewsImages" :key="`${source}-${codes.length}`"
@@ -532,13 +673,51 @@ onUnmounted(() => {
   height: 100%;
   pointer-events: none;
 }
-.common-heat-haze {
+.common-heat-haze-layer {
   position: absolute;
   inset: 0;
   z-index: 1;
+  overflow: hidden;
   pointer-events: none;
-  backdrop-filter: url(#common-heat-distort);
-  -webkit-backdrop-filter: url(#common-heat-distort);
+}
+.common-heat-haze {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(
+    calc(var(--viewport-width, 100vw) * 0.9765625),
+    calc(var(--viewport-height, 100vh) * 1.7361111111)
+  );
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.common-heat-haze-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  animation-name: common-heat-quad;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  animation-iteration-count: 1;
+  will-change: transform, opacity;
+}
+@keyframes common-heat-quad {
+  0% {
+    transform: translate(-50%, -50%) rotate(var(--heat-rot-start)) scale(0);
+    opacity: 0;
+  }
+  13.82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%)
+      rotate(calc(var(--heat-rot-start) + var(--heat-rot-delta))) scale(1);
+    opacity: 0;
+  }
 }
 .common-heat-defs {
   position: absolute;

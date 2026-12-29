@@ -18,6 +18,7 @@
  * homescreen event-media link.
  */
 import CREDITS_DATA from '../data/story-credits.json';
+import type { Chapter } from '../types/assets';
 
 export interface CreditsSpan {
   text: string;
@@ -91,6 +92,15 @@ export function getStoryCreditsCues(storyKey: string): readonly StoryCreditsCue[
 
 export function isNativeCreditsCue(cue: StoryCreditsCue): boolean {
   return cue.missionId.startsWith('native:');
+}
+
+/** Stable backend-like link to one credits roll on a chapter's home card. */
+export interface ChapterCreditsLink {
+  key: string;
+  label: string;
+  storyKey: string;
+  index: number;
+  cue: StoryCreditsCue;
 }
 
 function decodeEntities(text: string): string {
@@ -266,4 +276,30 @@ export function parseCreditsTimelineKey(key: string): {
   const index = Number(rest.slice(split + 1));
   const cue = getStoryCreditsCues(storyKey)[index];
   return cue && Number.isInteger(index) ? { storyKey, index, cue } : undefined;
+}
+
+/** Credits rolls available in a chapter, in catalog story order. */
+export function chapterCreditsLinks(chapter: Chapter): ChapterCreditsLink[] {
+  const links: ChapterCreditsLink[] = [];
+  const seen = new Set<string>();
+  chapter.stories.forEach((story) => {
+    story.files.forEach((file) => {
+      const storyKey = typeof file === 'string' ? file : file[0];
+      getStoryCreditsCues(storyKey).forEach((cue, index) => {
+        const key = creditsTimelineKey(storyKey, index);
+        if (seen.has(key)) {
+          return;
+        }
+        seen.add(key);
+        links.push({
+          key,
+          label: 'Credits',
+          storyKey,
+          index,
+          cue,
+        });
+      });
+    });
+  });
+  return links;
 }

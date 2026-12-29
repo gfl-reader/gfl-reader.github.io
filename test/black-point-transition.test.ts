@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { samplePrologueClip } from '../src/story/prologueMotion';
 
 const scene = readFileSync(new URL('../src/components/viewer/StoryScene.vue', import.meta.url), 'utf8');
+const teller = readFileSync(new URL('../src/components/viewer/StoryTeller.vue', import.meta.url), 'utf8');
 
 function coverage(x: number): number {
   // Same panel geometry as blackPointPanels(): offsets 821/3546 with widths
@@ -42,23 +43,43 @@ describe('BlackPoint cover/reveal continuity', () => {
 
   it('does not reset the previous painted clip frame before the incoming clip samples', () => {
     const startNext = scene.slice(
-      scene.indexOf('function startNextFxClip()'),
+      scene.indexOf('function startNextFxClip('),
       scene.indexOf('let lastPlayedFxRevision = 0;'),
     );
-    // Only the motion-disabled branch may clear; normal clips hold the prior
-    // final frame until their first requestAnimationFrame sample overwrites it.
-    expect(startNext.match(/resetFxVisuals\(\)/g)).toHaveLength(1);
+    // Only the motion-disabled branch may clear its own channel; normal clips
+    // hold the prior final frame until their first rAF sample overwrites it.
     expect(startNext).toMatch(
-      /const control = clipControl\(request\.name\);\s+if \(!control\.enabled\) \{\s+activeFxClip = null;\s+resetFxVisuals\(\);\s+startNextFxClip\(\);\s+return;\s+\}/,
+      /if \(!control\.enabled\) \{\s+runner\.active = null;\s+resetChannelVisuals\(channel\);\s+startNextFxClip\(channel\);\s+return;\s+\}/,
     );
-    expect(startNext).not.toMatch(/const request = clipQueue\.shift\(\);[\s\S]{0,80}resetFxVisuals\(\)/);
-    // The fresh-clips branch queues and starts without clearing; the empty
-    // branch (reset/unmount) still clears.
+    expect(startNext).not.toMatch(
+      /const request = runner\.queue\.shift\(\);[\s\S]{0,120}resetChannelVisuals\(/,
+    );
+    // The fresh-clips branch replaces only the matching channel without
+    // clearing its previous frame; the empty branch (reset/unmount) clears all.
     expect(scene).toMatch(
-      /lastPlayedFxRevision = fresh\[fresh\.length - 1\]\.revision;\s+clipQueue = fresh\.map\([^;]+;\s+\/\/ Keep the previous clip's final painted frame[\s\S]*?startNextFxClip\(\);/,
+      /if \(maskClips\.length > 0\) \{\s+clearFxRunner\(maskFxRunner\);\s+maskFxRunner\.active = null;\s+maskFxRunner\.queue = maskClips;\s+startNextFxClip\('mask'\);/,
     );
     expect(scene).toMatch(
-      /if \(!clips\?\.length\) \{\s+clipQueue = \[\];\s+activeFxClip = null;\s+resetFxVisuals\(\);\s+return;\s+\}/,
+      /if \(!clips\?\.length\) \{[\s\S]*?resetFxVisuals\(\);/,
+    );
+  });
+
+  it('hides outgoing portraits and textbox while a line-start native reveal gate is pending', () => {
+    expect(teller).toContain('const fxDisplayGateActive = ref(false);');
+    expect(teller).toContain("'transition-content-pending': fxDisplayGateActive");
+    const gate = teller.slice(
+      teller.indexOf('if (pendingFxDisplayGateMs > 0) {'),
+      teller.indexOf('if (postVideoRevealDeadline > 0) {'),
+    );
+    expect(gate).toContain('fxDisplayGateActive.value = true;');
+    expect(gate).toContain('await waitFxGate(gateMs);');
+    expect(gate.indexOf('nextCompiledFadeSuppression(')).toBeLessThan(
+      gate.indexOf('fxDisplayGateActive.value = true;'),
+    );
+    expect(scene).toContain('.story-background.transition-content-pending .sprites,');
+    expect(scene).toContain('.story-background.transition-content-pending .dialog {');
+    expect(scene).toContain(
+      '.story-background.native-mask-transition .sprites .sprite-leave-active:not(.comm-box) {',
     );
   });
 });

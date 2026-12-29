@@ -30,9 +30,11 @@ import NATIVE_CG_CUES from '../data/native-cg-cues.json';
 import NATIVE_BG_SLOW_IN_DATA from '../data/native-bg-slow-in-cues.json';
 import NATIVE_NARRATOR_DATA from '../data/native-narrator-cues.json';
 import BOX_GONE_LAST_LINES from '../data/box-gone-last-lines.json';
+import { NATIVE_SHOOT_PANEL_CUES } from './shootPanel';
 import { getStoryVideoCues } from './pvCues';
-import { getUnhandledCommonEffectCues } from './globalCommonEffectCues';
-import { getDroppedGlobalSfxCues } from './globalSfxCoverage';
+import { getBossCutinLineCues } from './bossCutins';
+import { getNpcNewsClearLines, getUnhandledCommonEffectCues } from './globalCommonEffectCues';
+import { getDroppedGlobalSfxCues } from './sfxRuntimeCues';
 
 export const CG_STAGE_WIDTH = 2048;
 export const CG_STAGE_HEIGHT = 1152;
@@ -171,6 +173,13 @@ export const SCRATCH_PLATES: readonly (readonly ScratchMark[])[] = [
   SCRATCH_MARKS_D,
 ];
 
+/** Native Film1 repeats Film0 byte-for-byte, so both share one PNG on disk. */
+export const SCRATCH_PLATE_FILES: readonly number[] = [0, 0, 2, 3, 4];
+
+export function scratchPlateFile(index: number): number {
+  return SCRATCH_PLATE_FILES[index] ?? index;
+}
+
 /** Source facts for the Scratch prefab, useful for diagnostics/coverage tests. */
 export const SCRATCH_NATIVE = Object.freeze({
   prefab: 'UGUIPrefabs/AVG/Scratch',
@@ -278,6 +287,18 @@ export const SPARK_NATIVE = Object.freeze({
   texture: 'jiaopianhuohua 1',
   texturePathId: 2045,
   textureSize: [128, 128] as const,
+  /** Extracted RGBA texture stats: peak alpha 171/255, yellow core (255,220,38). */
+  textureAlphaMax: 171 / 255,
+  textureCoreRgb: [255, 220, 38] as const,
+  materialFloats: Object.freeze({
+    _InvFade: 1,
+    _UVXMoveSpeed: 0,
+    _UVYMoveSpeed: 0,
+    _XLength: 1,
+    _YLength: 1,
+    _ZTest: 0,
+    _ZWrite: 0,
+  }),
   tintColor: [0.5, 0.5, 0.5, 0.5] as const,
   blend: 'SrcAlpha, One (additive)',
   lengthInSec: 80,
@@ -437,8 +458,14 @@ export interface SparkParticle {
   /** Stage pixel position (2048x1152 canvas, origin top-left, y down). */
   x: number;
   y: number;
-  /** Particle diameter in stage pixels (`startSize * 100`). */
+  /** Particle diameter across the velocity in stage pixels (`startSize * 100`). */
   size: number;
+  /** Same as `size`; the across-velocity quad width. */
+  width: number;
+  /** Stretch-billboard length along velocity (`width * lengthScale 1.5`). */
+  length: number;
+  /** Native MainModule Start Rotation in radians (uniform 0..2π). */
+  rotation: number;
   /** Color-over-lifetime alpha in [0, 1]. */
   alpha: number;
   /** Age in seconds since this particle was emitted. */
@@ -522,6 +549,7 @@ export function sparkParticlesAt(ageSeconds: number, seed = SPARK_DEFAULT_SEED):
       const r5 = sparkRandom(seed, key + 5);
       const r6 = sparkRandom(seed, key + 6);
       const r7 = sparkRandom(seed, key + 7);
+      const r8 = sparkRandom(seed, key + 8);
 
       // Unity 2018.4 ShapeModule type 8 (ConeVolume): positions fill the cone
       // body with radius growing from the apex; start velocity is radial with
@@ -539,6 +567,14 @@ export function sparkParticlesAt(ageSeconds: number, seed = SPARK_DEFAULT_SEED):
       const dirY = dirLocalX * axis.x.y + dirLocalY * axis.y.y + dirLocalZ * axis.z.y;
       const speed = 12 + (14 - 12) * r3;
       const size = (0.5 + (0.7 - 0.5) * r4) * scale;
+      // PSR87881 Stretch billboard: width is the native startSize diameter;
+      // length is lengthScale 1.5 × width along the velocity direction.
+      const width = size;
+      const length = width * SPARK_NATIVE.renderer.lengthScale;
+      // MainModule startRotation is random 0..2π around the velocity axis.
+      // Stretch fixes the long axis to velocity, so this roll is silhouette-
+      // neutral in the orthographic 2D projection but retained as native data.
+      const rotation = r8 * Math.PI * 2;
 
       // Spawn radius 2.56 grows linearly with z across the 4.16 unit length.
       const zPos = SPARK_NATIVE.shape.length * r5;
@@ -566,6 +602,9 @@ export function sparkParticlesAt(ageSeconds: number, seed = SPARK_DEFAULT_SEED):
         x,
         y,
         size,
+        width,
+        length,
+        rotation,
         alpha: sparkAlphaAt(progress),
         age,
         lifetime,
@@ -586,6 +625,47 @@ export const SPARK_STATIC_AGE_SECONDS = 1.55;
 export const SPARK_STATIC_PARTICLES: readonly SparkParticle[] = Object.freeze(
   sparkParticlesAt(SPARK_STATIC_AGE_SECONDS),
 );
+
+/* ------------------------------------------------------------------------- */
+/* Native AVG_niuqubw (LD/daoguang_rongjie) GrabPass ramp                    */
+/* ------------------------------------------------------------------------- */
+
+/**
+ * Native billboard vertexAlpha over its 3 s lifetime: linear 0 -> 1 at 13.82%
+ * -> 0 (serialized colorOverLifetime alphaKeys). Scales the GrabPass
+ * displacement in step with each quad's fade.
+ */
+export const NIUQU_BW_HEAT_SCALE_PX = 18.624;
+/** Native 0.0291 UV coefficient expressed at the 640 px reference width. */
+export const NIUQU_BW_HEAT_REFERENCE_WIDTH = 640;
+/** Half-amplitude encoding of `diff.rg * diff.a` around SVG neutral 0.5. */
+export const NIUQU_BW_HEAT_ENCODED_SCALE_PX = NIUQU_BW_HEAT_SCALE_PX * 2;
+export const NIUQU_BW_LIFETIME_SECONDS = 3;
+export function niuqubwAlphaAt(effectSeconds: number): number {
+  if (effectSeconds < 0 || effectSeconds >= NIUQU_BW_LIFETIME_SECONDS) return 0;
+  const peak = NIUQU_BW_LIFETIME_SECONDS * 0.1382;
+  if (effectSeconds <= peak) return effectSeconds / peak;
+  return (NIUQU_BW_LIFETIME_SECONDS - effectSeconds)
+    / (NIUQU_BW_LIFETIME_SECONDS - peak);
+}
+
+/**
+ * Per-quad `feDisplacementMap` scale for the half-amplitude encoded diffuse
+ * map. Each billboard uses its own vertexAlpha at `effectSeconds - delay`,
+ * avoiding the shared max(alpha) envelope of a single filter. `viewportWidthPx`
+ * maps the native 0.0291 UV coefficient to screen pixels; the G channel is
+ * rescaled by viewportHeight/viewportWidth in the SVG filter so vertical
+ * displacement matches native isotropic UV offset at any aspect ratio.
+ */
+export function niuqubwQuadScaleAt(
+  effectSeconds: number,
+  delaySeconds: number,
+  viewportWidthPx: number,
+): number {
+  return NIUQU_BW_HEAT_ENCODED_SCALE_PX
+    * (viewportWidthPx / NIUQU_BW_HEAT_REFERENCE_WIDTH)
+    * niuqubwAlphaAt(effectSeconds - delaySeconds);
+}
 
 /* ------------------------------------------------------------------------- */
 /* Native grunge frame (`<边框>2</边框>`, sprite CGframe 6720)                */
@@ -855,6 +935,21 @@ export const GLOBAL_SPARK_CUES = SPARK_CUES as unknown as {
   stories: Record<string, GlobalSparkEvent[]>;
   ignored: { story: string; rawLine: number; kind: string; reason: string }[];
 };
+
+/**
+ * True when the incoming story re-declares `<火花>` before any `<关闭火花>`.
+ * Used to carry a live native `goParticleSpark` across node transitions
+ * without respawning the emitter at the new file's first spark-start cue.
+ */
+export function storyHasActiveSparkStart(storyKey: string): boolean {
+  const key = storyKey.replace(/\\/g, '/').replace(/^\/+/, '')
+    .replace(/^public\/stories\//, '');
+  const normalized = key.endsWith('.txt') ? key : `${key}.txt`;
+  const cues = GLOBAL_SPARK_CUES.stories[normalized] ?? [];
+  const firstStart = cues.findIndex((cue) => cue.kind === 'spark-start');
+  const firstStop = cues.findIndex((cue) => cue.kind === 'spark-stop');
+  return firstStart >= 0 && (firstStop < 0 || firstStart < firstStop);
+}
 
 /** Exact text-aligned native `<睁眼>` occurrences outside the prologue. */
 export const GLOBAL_EYE_OPEN_CUES = EYE_OPEN_CUES as unknown as {
@@ -1153,7 +1248,7 @@ export const SCRATCH_RAW_OCCURRENCES: readonly {
 
 /**
  * Native tags around the prologue CG that belong to other subsystems (not
- * implemented by CgDirtyEffect): background pan/translation, frame border and
+ * implemented by CgEffectsLayer): background pan/translation, frame border and
  * the later minigame/fire/speed-line effects.
  */
 export const PROLOGUE_NEIGHBOURING_TAGS = Object.freeze({
@@ -1219,6 +1314,10 @@ export function getGlobalFrameEvents(storyKey: string): readonly (readonly [numb
  * independent of the (often renamed/fallback) background asset URLs.
  */
 export function injectCgEffectTags(markdown: string, storyKey: string): string {
+  // Chapter 43 retains legacy Chinese tags inside dialogue text. Native
+  // binaries contain no <下雪>/<火焰销毁> parser strings, so they are inert;
+  // strip them so the browser never displays literal tags. Keep line count.
+  const cleaned = markdown.replace(/<\/?(?:下雪|火焰销毁)>/g, '');
   const key = storyKey.replace(/\\/g, '/').replace(/^\/+/, '').replace(/^public\/stories\//, '');
   const normalized = key.endsWith('.txt') ? key : `${key}.txt`;
   const cues = PROLOGUE_EFFECT_CUES.filter((cue) => (
@@ -1228,9 +1327,14 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
   const secondarySe = PROLOGUE_SECONDARY_SE_CUES[normalized] ?? [];
   const globalSpark = GLOBAL_SPARK_CUES.stories[normalized] ?? [];
   const globalEye = GLOBAL_EYE_OPEN_CUES.stories[normalized] ?? [];
-  const storyVideos = getStoryVideoCues(normalized);
+  // Stage-only after-story movies (battle_action_config) are started by
+  // StoryTeller when the node ends, never on a dialogue line.
+  const storyVideos = getStoryVideoCues(normalized).filter((cue) => !cue.afterStory);
+  const bossCutinLines = getBossCutinLineCues(normalized);
   const commonFx = getUnhandledCommonEffectCues(normalized);
+  const npcNewsClearLines = getNpcNewsClearLines(normalized);
   const nativeUi = NATIVE_UI_CUES.cues.filter((cue) => cue.story === normalized);
+  const nativeShootPanel = NATIVE_SHOOT_PANEL_CUES.filter((cue) => cue.story === normalized);
   const nativeScratch = NATIVE_CG_CUES.scratch.filter((cue) => cue.story === normalized);
   const nativePan = NATIVE_CG_CUES.pan.filter((cue) => cue.story === normalized);
   const nativeBgSlowIn = NATIVE_BG_SLOW_IN_CUES.cues.filter((cue) => cue.story === normalized);
@@ -1256,13 +1360,15 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
     ));
   if (cues.length === 0 && secondarySe.length === 0 && globalSpark.length === 0
     && globalEye.length === 0 && storyVideos.length === 0 && commonFx.length === 0
+    && bossCutinLines.length === 0 && npcNewsClearLines.length === 0
     && droppedSfx.length === 0 && globalFrames.length === 0 && nativeUi.length === 0
+    && nativeShootPanel.length === 0
     && nativeScratch.length === 0 && nativePan.length === 0 && nativeBgSlowIn.length === 0
     && narratorModeLines.length === 0 && hitSeaCatLine === undefined
     && boxGoneLast.size === 0) {
-    return markdown;
+    return cleaned;
   }
-  const lines = markdown.split('\n');
+  const lines = cleaned.split('\n');
   const byLine = new Map<number, string[]>();
   cues.forEach((cue) => {
     const directives = byLine.get(cue.compiledLine) ?? [];
@@ -1284,6 +1390,11 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
     if (cue.hideDialogue) directives.push('hide-dialogue');
     if (cue.tips) directives.push(`tips:${encodeURIComponent(cue.tips)}`);
     byLine.set(cue.line, directives);
+  });
+  nativeShootPanel.forEach((cue) => {
+    const directives = byLine.get(cue.compiledLine) ?? [];
+    directives.push(`shoot-panel:${cue.rawLine}`);
+    byLine.set(cue.compiledLine, directives);
   });
   nativeScratch.forEach((cue) => {
     const start = byLine.get(cue.startLine) ?? [];
@@ -1324,6 +1435,18 @@ export function injectCgEffectTags(markdown: string, storyKey: string): string {
     const directives = byLine.get(cue.line) ?? [];
     directives.push(`video:${cue.video}:${cue.kind}:${cue.wait ? 1 : 0}`);
     byLine.set(cue.line, directives);
+  });
+  bossCutinLines.forEach((cue) => {
+    const directives = byLine.get(cue.line) ?? [];
+    directives.push(`boss-cutin:${cue.video}`);
+    byLine.set(cue.line, directives);
+  });
+  npcNewsClearLines.forEach((line) => {
+    // Native RevertMask destroys the current common-effect object before a
+    // same-line <common_effect> starts; keep this directive ahead of common_fx.
+    const directives = byLine.get(line) ?? [];
+    directives.push('npc-news-clear');
+    byLine.set(line, directives);
   });
   commonFx.forEach((cue) => {
     const directives = byLine.get(cue.firstCompiledLine) ?? [];

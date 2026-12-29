@@ -26,6 +26,7 @@ export const ANIMATION_EFFECT_IDS = [
   'typewriter',
   'portraits',
   'comm',
+  'comm-brackets',
   'cg-fx',
   'camera-shake',
   'masks',
@@ -64,6 +65,11 @@ export const ANIMATION_EFFECTS: readonly AnimationEffectDefinition[] = Object.fr
   Object.freeze({
     id: 'comm',
     label: 'Comm motion',
+    legacyFlag: null,
+  }),
+  Object.freeze({
+    id: 'comm-brackets',
+    label: 'Comm bracket motion',
     legacyFlag: null,
   }),
   Object.freeze({

@@ -2,12 +2,18 @@
 export const TIMELINE_NODE_WIDTH = 132;
 /** Compact touch/narrow-screen node cell width (matches --timeline-node-width). */
 export const TIMELINE_COMPACT_NODE_WIDTH = 92;
-/** CSS breakpoint shared with the compact timeline media query. */
+/** CSS breakpoints shared with the compact timeline media query. */
 export const TIMELINE_COMPACT_MAX_WIDTH = 900;
+export const TIMELINE_COMPACT_MAX_HEIGHT = 540;
 
-/** Node width chosen for the current viewport and pointer type. */
-export function timelineNodeWidthForViewport(width: number, coarsePointer: boolean): number {
-  return width <= TIMELINE_COMPACT_MAX_WIDTH || coarsePointer
+/** Compact timeline for narrow windows or phone landscape height. */
+export function timelineUsesCompactLayout(width: number, height: number): boolean {
+  return width <= TIMELINE_COMPACT_MAX_WIDTH || height <= TIMELINE_COMPACT_MAX_HEIGHT;
+}
+
+/** Node width chosen for the current logical viewport. */
+export function timelineNodeWidthForViewport(width: number, compact: boolean): number {
+  return width <= TIMELINE_COMPACT_MAX_WIDTH || compact
     ? TIMELINE_COMPACT_NODE_WIDTH
     : TIMELINE_NODE_WIDTH;
 }

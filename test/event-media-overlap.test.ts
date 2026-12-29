@@ -87,6 +87,11 @@ describe('event PV/ED boundaries vs native in-chapter PV cues', () => {
       kinds: Record<string, number>;
       cueFiles: string[];
     }> = {
+      'EP. 11.75 Shattered Connexion': {
+        videos: ['M4OGAScutin'],
+        kinds: { cutscene: 1 },
+        cueFiles: ['-33-42-1first.txt'],
+      },
       'EP. 13.5 Mirror Stage': {
         videos: ['ink1', 'ink2', 'ink3', 'ink4', 'ink4', 'ink6'],
         kinds: { transition: 6 },
@@ -104,7 +109,8 @@ describe('event PV/ED boundaries vs native in-chapter PV cues', () => {
         kinds: { cutscene: 8 },
         cueFiles: [
           '-48-1-0.txt', '-48-1-1.txt', '-48-1-14.txt', '-48-2-15.txt',
-          '-48-3-14.txt', '-48-4-13.txt', '-48-6-12-postcredits.txt',
+          '-48-3-14.txt', '-48-4-13.txt', '-48-6-12.txt',
+          '-48-6-12-postcredits.txt',
         ],
       },
       'EP. 13.8 Fixed Point': {
@@ -115,13 +121,13 @@ describe('event PV/ED boundaries vs native in-chapter PV cues', () => {
         kinds: { cutscene: 5 },
         cueFiles: [
           '-51-1-1.txt', '-51-2-1.txt', '-51-3-1.txt', '-51-4-1.txt',
-          '-51-4-14-postcredits.txt',
+          '-51-4-14.txt',
         ],
       },
       'EP. 13.9 Longitudinal Strain': {
         videos: ['2022Summer_Credit'],
         kinds: { cutscene: 1 },
-        cueFiles: ['-54-o-15-postcredits.txt'],
+        cueFiles: ['-54-o-15.txt'],
       },
       'EP. 14 Slow Shock': {
         videos: [
@@ -175,7 +181,7 @@ describe('event PV/ED boundaries vs native in-chapter PV cues', () => {
     });
     expect(actualOverlaps).toEqual(overlaps);
     // The remaining native cue story (memoir) is outside event media chapters.
-    expect(Object.keys(STORY_VIDEO_CUES_BY_STORY)).toHaveLength(39);
+    expect(Object.keys(STORY_VIDEO_CUES_BY_STORY)).toHaveLength(41);
   });
 
   it('keeps event media keys out of story keys and native cue tables', () => {
@@ -223,7 +229,9 @@ describe('event PV/ED boundaries vs native in-chapter PV cues', () => {
         eventUrls.forEach((url) => expect(source).not.toContain(url));
         const injectedLines = injectCgEffectTags(source, file).split('\n');
         const expectedByLine = new Map(
-          getStoryVideoCues(file).map((cue) => [cue.line, videoDirectiveFor(cue)]),
+          getStoryVideoCues(file)
+            .filter((cue) => !cue.afterStory)
+            .map((cue) => [cue.line, videoDirectiveFor(cue)]),
         );
         let seen = 0;
         injectedLines.forEach((line, index) => {
@@ -244,7 +252,7 @@ describe('event PV/ED boundaries vs native in-chapter PV cues', () => {
           expect(line).not.toContain('youtube.com');
           expect(line).not.toContain('youtu.be');
         });
-        expect(seen).toBe(getStoryVideoCues(file).length);
+        expect(seen).toBe(getStoryVideoCues(file).filter((cue) => !cue.afterStory).length);
       });
     });
   });

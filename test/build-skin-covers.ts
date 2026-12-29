@@ -4,9 +4,9 @@ import path from 'node:path';
 import type { GfChaptersInfo } from '../src/types/assets';
 
 /**
- * Extracts the featured outfit artwork from every Skin Stories script so the
- * Skins tab can show each skin with its own doll sprite instead of a generic
- * background.
+ * Extracts the featured outfit artwork and a default background cover from
+ * every Skin Stories script so the Skins tab can show each skin with its own
+ * doll sprite over the most frequently used background in that skin node.
  */
 
 const STORIES_DIR = 'public/stories';
@@ -14,6 +14,46 @@ const OUTPUT = 'src/data/skin-covers.json';
 
 interface RawSprite { name: string; url: string }
 interface RawCharacter { name: string; sprites: RawSprite[] }
+
+function isGeneric(url: string): boolean {
+  const name = url.substring(url.lastIndexOf('/') + 1).toLowerCase();
+  return name === 'black.png' || name === 'white.png' || name === 'transparent.png';
+}
+
+/** Every background a script switches to, ignoring leading directives. */
+function backgroundsOf(content: string): string[] {
+  const result: string[] = [];
+  content.split('\n').forEach((raw) => {
+    let line = raw.trim();
+    if (!line.startsWith(':background[')) {
+      return;
+    }
+    while (/^:\w+\[[^\]]*\]\s*/.test(line)) {
+      line = line.replace(/^:\w+\[[^\]]*\]\s*/, '');
+    }
+    const url = line.replace(/\\/g, '').trim();
+    if (url.startsWith('/') || url.startsWith('http')) {
+      result.push(url);
+    }
+  });
+  return result;
+}
+
+function mostUsedBackground(files: string[]): string | undefined {
+  const counts = new Map<string, number>();
+  files.forEach((file) => {
+    const full = path.join(STORIES_DIR, file);
+    if (!fs.existsSync(full)) {
+      return;
+    }
+    backgroundsOf(fs.readFileSync(full, 'utf-8')).forEach((url) => {
+      counts.set(url, (counts.get(url) ?? 0) + 1);
+    });
+  });
+  const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  const preferred = ranked.find(([url]) => !isGeneric(url));
+  return (preferred ?? ranked[0])?.[0];
+}
 
 const chapters = JSON.parse(
   fs.readFileSync(path.join(STORIES_DIR, 'chapters.json'), 'utf-8'),
@@ -58,7 +98,12 @@ function skinArtwork(file: string): string | undefined {
   return match?.[0];
 }
 
-const result: Record<string, { chapter: string; title: string; url: string }> = {};
+const result: Record<string, {
+  chapter: string;
+  title: string;
+  url: string;
+  cover?: string;
+}> = {};
 
 chapters.skin.forEach((chapter) => {
   chapter.stories.forEach((story) => {
@@ -71,7 +116,13 @@ chapters.skin.forEach((chapter) => {
     if (!url || !fs.existsSync(path.join('public', url))) {
       return;
     }
-    result[key] = { chapter: chapter.name, title: story.name, url };
+    const cover = mostUsedBackground(files);
+    result[key] = {
+      chapter: chapter.name,
+      title: story.name,
+      url,
+      ...(cover && fs.existsSync(path.join('public', cover)) ? { cover } : {}),
+    };
   });
 });
 

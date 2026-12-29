@@ -104,15 +104,22 @@ test('StoryScene wires the recovered filters to the active memories state', () =
   });
   assert.ok(sceneSource.includes('color-interpolation-filters="sRGB"'));
   assert.match(sceneSource, /\.reminiscence-active \.dialog-bg\s*\{\s*filter: url\(#remin-dialog-tint\);/);
+  // Reader-visible mapping: idle portraits get the darker focused palette
+  // and the active speaker gets the lighter unfocused palette (swapped from
+  // the earlier assumption after live report).
   assert.match(
     sceneSource,
-    /\.reminiscence-active \.sprite:not\(\.speaker-dimmed\):not\(\.stealth\) \.sprite-frame img\s*\{\s*filter: url\(#remin-portrait-focused-tint\);/,
+    /\.reminiscence-active \.sprite:not\(\.speaker-dimmed\):not\(\.stealth\) \.sprite-frame img\s*\{\s*filter: url\(#portrait-glow-cleanup\) url\(#remin-portrait-unfocused-tint\);/,
   );
   assert.match(
     sceneSource,
-    /\.reminiscence-active \.sprite:not\(\.stealth\) \.sprite-frame img\s*\{\s*filter: url\(#remin-portrait-unfocused-tint\);/,
+    /\.reminiscence-active \.sprite:not\(\.stealth\) \.sprite-frame img\s*\{\s*filter: url\(#portrait-glow-cleanup\) url\(#remin-portrait-focused-tint\);/,
   );
-  // The recovered native background material is an identity at rest; do not
-  // claim a sepia/tint overlay on the background.
-  assert.notMatch(sceneSource, /\.reminiscence-active \.background-image/);
+  // Background also receives the warm AVGMask flashback multiply.
+  assert.match(
+    sceneSource,
+    /\.reminiscence-active \.background-image > img \{\s*filter: url\(#remin-background-tint\);/,
+  );
+  assert.ok(sceneSource.includes(':id="REMINISCENCE_FILTER_IDS.background"'));
+  assert.match(REMINISCENCE_MATRICES.background, /^0\.860294 0 0 0 0 0 0\.569138 0 0 0 0 0 0\.41117 0 0 0 0 0 1 0$/);
 });

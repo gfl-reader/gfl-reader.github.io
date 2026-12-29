@@ -32,6 +32,12 @@ export interface SpriteGeometry {
 
 export interface NativeSpriteLayout {
   rawPosition?: [number, number];
+  /**
+   * Reader-side painted-artwork recentering in logical stage units,
+   * [x right, y up]. Used for repacked expression variants whose canvas
+   * placement differs from the character's reference artwork.
+   */
+  artworkOffset?: [number, number];
   /** orderScale.avgOffset in native canvas units. */
   offset?: [number, number];
   /** Serialized prefab root anchoredPosition. */
@@ -77,6 +83,8 @@ export function computeSpriteGeometry(input: SpriteGeometryInput): SpriteGeometr
       - scale * (centerY > 0 ? centerY : naturalHeight / 2);
     if (input.nativeLayout) {
       const rawY = input.nativeLayout.rawPosition?.[1] ?? 0;
+      const artworkX = input.nativeLayout.artworkOffset?.[0] ?? 0;
+      const artworkY = input.nativeLayout.artworkOffset?.[1] ?? 0;
       // Native normal portraits do not apply orderScale.avgOffset; that is
       // only used by the communication-box branch. The visible image is the
       // template PicController's own Image on a 1024×1024 RectTransform with
@@ -85,9 +93,9 @@ export function computeSpriteGeometry(input: SpriteGeometryInput): SpriteGeometr
       // controller RectTransform; it never reads the donor prefab's pivot.
       // So top-pivot and centre-pivot prefabs all centre their artwork on the
       // slot point (art near the controller centre, not hanging from its top).
-      left = -width / 2;
+      left = -width / 2 + artworkX * unit;
       const anchorY = containerHeight / 2
-        - (NATIVE_MIDDLE_Y + rawY) * unit;
+        - (NATIVE_MIDDLE_Y + rawY + artworkY) * unit;
       // Small top-pivot actor prefabs (e.g. DJMAXSUEE rabbit-eared fairy,
       // pivot 0.5/1, scale 0.6) are authored to float above the default
       // textbox rather than centre their canvas over it. Lift them by the

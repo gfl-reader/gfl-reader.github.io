@@ -23,6 +23,8 @@ const props = defineProps<{
   next?: MediaJump;
   /** Chapter-start playback continues into the chapter; dedicated PV buttons do not. */
   autoContinue?: boolean;
+  /** Standalone home-screen viewing must not mark the media played in saved progress. */
+  trackProgress?: boolean;
   /**
    * End-of-chapter card to show after an ED reached from the finished
    * chapter. When present it replaces automatic chapter navigation.
@@ -62,8 +64,11 @@ function advanceAfterMedia(reason: StoryVideoFinishReason) {
   if (reason !== 'ended' && reason !== 'skip') {
     return;
   }
-  // Mark the media as played so it is skipped on re-visit.
-  markMediaPlayed(props.media.key);
+  // Mark the media as played so it is skipped on re-visit, except for
+  // standalone home-screen viewing which never touches reading progress.
+  if (props.trackProgress !== false) {
+    markMediaPlayed(props.media.key);
+  }
   if (props.endMenu) {
     showEndMenu.value = true;
     return;
@@ -115,8 +120,9 @@ onUnmounted(() => {
 .event-media-view {
   position: relative;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: #000;
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: var(--font-body);
 }
 </style>

@@ -31,11 +31,11 @@ describe('native AVG story video cues', () => {
   it('accounts for every confirmed raw AVG movie-triggering common_effect and Credits2 cue', () => {
     const all = Object.values(STORY_VIDEO_CUE_DATA.stories).flat();
     expect(STORY_VIDEO_CUE_DATA.counts).toEqual({
-      totalCues: 47,
-      stories: 39,
-      distinctVideosUsed: 27,
-      cutsceneCues: 24,
-      cutsceneStories: 23,
+      totalCues: 48,
+      stories: 41,
+      distinctVideosUsed: 28,
+      cutsceneCues: 25,
+      cutsceneStories: 25,
       transitionCues: 7,
       overlayCues: 16,
       installedAvgVideoPrefabs: 19,
@@ -45,12 +45,12 @@ describe('native AVG story video cues', () => {
       unresolvedCredits2Cues: 1,
       excludedTestCredits2Cues: 1,
     });
-    expect(all).toHaveLength(47);
-    expect(all.filter((cue) => cue.kind === 'cutscene')).toHaveLength(24);
+    expect(all).toHaveLength(48);
+    expect(all.filter((cue) => cue.kind === 'cutscene')).toHaveLength(25);
     expect(all.filter((cue) => cue.kind === 'transition')).toHaveLength(7);
     expect(all.filter((cue) => cue.kind === 'overlay')).toHaveLength(16);
-    expect(new Set(all.map((cue) => cue.video))).toHaveLength(27);
-    expect(Object.keys(STORY_VIDEO_CUE_DATA.videos)).toHaveLength(30);
+    expect(new Set(all.map((cue) => cue.video))).toHaveLength(28);
+    expect(Object.keys(STORY_VIDEO_CUE_DATA.videos)).toHaveLength(31);
   });
 
   it('maps every cue onto an existing compiled chunk and a known installed movie', () => {
@@ -88,6 +88,76 @@ describe('native AVG story video cues', () => {
         expect(typeof cue.wait).toBe('boolean');
       });
     });
+  });
+
+  it('records the stage-only M4OGAScutin movie after All-Devouring Sea of Flowers', () => {
+    expect(getStoryVideoCues('-33-42-1first.txt')).toEqual([{
+      line: 314,
+      rawLine: 90,
+      textLine: 314,
+      code: 'M4OGAScutin',
+      video: 'M4OGAScutin',
+      kind: 'cutscene',
+      wait: true,
+      afterStory: true,
+      source: 'battle_action_config:9999',
+      endBackgroundId: null,
+    }]);
+    expect(STORY_VIDEO_CUE_DATA.videos.M4OGAScutin).toMatchObject({
+      prefab: null,
+      videoCode: 'M4OGAScutin',
+      kind: 'cutscene',
+      file: 'M4OGAScutin.usm.bytes',
+      bytes: 3770080,
+      width: 1280,
+      height: 720,
+      frameRate: '24/1',
+      frames: 140,
+      durationSeconds: 5.8333,
+      embeddedAudio: null,
+      prefabAudioTrigger: null,
+      playerLua: null,
+      endBackgroundId: null,
+      stageTrigger: {
+        source: 'battle_action_config.hjson id 9999',
+        campaign: -33,
+        missionIds: [10337, 10362],
+        avgOrder: '-33-44-1First',
+        soundOrder: 'cutin_m4shot_19summer',
+        cutinSoundCue: {
+          cueName: 'cutin_m4shot_19summer',
+          sequenceIndex: 216,
+          trackIndex: 240,
+          events: [
+            {
+              atMs: 1100,
+              kind: 'ui',
+              synthIndex: 240,
+              waveformIndex: 228,
+              memoryAwbId: 378,
+              vgmstreamSubsong: 379,
+              samples: 127890,
+              durationSeconds: 2.9,
+              asset: 'cutin_m4shot_19summer_ui.m4a',
+            },
+            {
+              atMs: 4000,
+              kind: 'shot',
+              synthIndex: 241,
+              waveformIndex: 229,
+              memoryAwbId: 377,
+              vgmstreamSubsong: 378,
+              samples: 133799,
+              durationSeconds: 3.034,
+              asset: 'cutin_m4shot_19summer_shot.m4a',
+            },
+          ],
+        },
+        bgmOrder: 'm_19summer_song',
+        afterStory: '-33-42-1first.txt',
+      },
+    });
+    expect(mirroredLines('-33-42-1first.txt')[313]).toContain('wrapped up this absurd farce');
   });
 
   it('anchors the AllSeeingEye cutscene at the start of each chapter 51 part', () => {
@@ -436,9 +506,9 @@ describe('native AVG story video cues', () => {
       '2021Summer_Credit', '2022Summer_Credit', '2022Winter_Credit',
     ]);
     const expected = {
-      '2021Summer_Credit': ['-48-6-12-postcredits.txt', 6, 119, 153.8833, 153],
-      '2022Winter_Credit': ['-51-4-14-postcredits.txt', 6, 131, 269.2833, 266],
-      '2022Summer_Credit': ['-54-o-15-postcredits.txt', 6, 58, 207.6993, 180],
+      '2021Summer_Credit': ['-48-6-12.txt', 380, 119, 155.6833, 153],
+      '2022Winter_Credit': ['-51-4-14.txt', 454, 131, 271.0833, 266],
+      '2022Summer_Credit': ['-54-o-15.txt', 220, 58, 209.4993, 180],
     } as const;
     Object.entries(native).forEach(([code, definition]) => {
       const [story, line, rawLine, duration, endButton] = expected[code as keyof typeof expected];

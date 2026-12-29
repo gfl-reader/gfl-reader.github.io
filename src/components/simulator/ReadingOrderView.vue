@@ -7,10 +7,10 @@ import { PlayCircleFilled } from '@vicons/material';
 import type { Chapter, ChapterType } from '../../types/assets';
 import { chapterNodes, navigation } from '../../story/navigation';
 import {
-  READING_ORDER_BONUS_SAGA, READING_ORDER_SAGAS, mandatoryReadingKeys, mangaBundleKeys,
-  nextUnfinishedReadingEntry, type ResolvedReadingEntry,
+  READING_ORDER_BONUS_SAGA, READING_ORDER_SAGAS, mangaBundleKeys,
+  nextUnfinishedReadingEntry, readingEntryIsOptional, type ResolvedReadingEntry,
 } from '../../story/readingOrder';
-import { weightedReadingProgress } from '../../story/readingProgress';
+import { weightedNodeReadingProgress } from '../../story/readingProgress';
 import {
   isMediaPlayed, isStoryRead, nodeStatsFor, progress, setStoriesRead, statsFor,
 } from '../../story/progress';
@@ -18,17 +18,19 @@ import { unfinishedReadingTarget } from '../../story/readingCheckpoint';
 import { settings } from '../../story/settings';
 import { useInstallPrompt } from '../../story/pwa';
 import {
-  chapterCardKicker, chapterCardTitle, readingEntryKicker, readingEntryTitle,
-  readingEntryIsSideBranch,
+  chapterCardKicker, chapterCardTitle, chapterShortTitle, storyNodeTitle,
+  readingEntryKicker, readingEntryTitle, readingEntryIsSideBranch,
 } from '../../story/display';
 import {
   COLLECTION_FACE_WIDTH_CQW, collectionCoverForStory, collectionPortraitForStory,
   coverForChapter, coverForChapters, cropForChapter, modDollForChapter,
 } from '../../story/covers';
 import StoryCard from './StoryCard.vue';
+import PortraitGlowFilterDefs from '../common/PortraitGlowFilterDefs.vue';
 import {
   eventMediaForChapter, eventStartLinks, finaleMediaLinks, type EventMediaLink,
 } from '../../story/eventMedia';
+import { chapterCreditsLinks } from '../../story/storyCredits';
 import type { StorySection } from './chapterLabels';
 import {
   HOME_SKIN_CARDS, HOME_TABS, homeLibraryChapters,
@@ -124,8 +126,20 @@ const activeTabLabel = computed(() => (
   TABS.find((tab) => tab.key === activeTab.value)?.label ?? ''
 ));
 
-const overallProgress = computed(() => weightedReadingProgress(
-  mandatoryReadingKeys(navigation.readingOrder),
+/** Script parts of every visible stage-map node in the given chapters. */
+function nodeFilesForChapters(chapters: readonly Chapter[]): string[][] {
+  return chapters.flatMap((chapter) => (
+    chapterNodes(chapter).map((node) => node.files)
+  ));
+}
+
+const mandatoryNodeFiles = computed(() => nodeFilesForChapters(
+  navigation.readingOrder
+    .filter((entry) => !readingEntryIsOptional(entry))
+    .flatMap((entry) => entry.chapters),
+));
+const overallProgress = computed(() => weightedNodeReadingProgress(
+  mandatoryNodeFiles.value,
   isStoryRead,
   settings.language,
 ));
@@ -164,7 +178,13 @@ const resumeEntry = computed(() => (
   resumeKey.value ? navigation.getEntry(resumeKey.value) : undefined
 ));
 const canResume = computed(() => !!resumeKey.value && !!resumeEntry.value);
-const resumeTitle = computed(() => resumeEntry.value?.title ?? resumeKey.value ?? '');
+const resumeTitle = computed(() => {
+  const entry = resumeEntry.value;
+  if (!entry) return resumeKey.value ?? '';
+  const chapter = chapterCardKicker(entry.chapter, entry.chapterType)
+    || chapterShortTitle(entry.chapter.name);
+  return `${chapter} - ${storyNodeTitle(entry.chapter.name, entry.story)}`;
+});
 const resumeTarget = computed(() => {
   const entry = resumeEntry.value;
   if (!entry) {
@@ -217,15 +237,18 @@ function pad(n: number) {
   return String(n).padStart(2, '0');
 }
 
-function percent(keys: string[]) {
-  return weightedReadingProgress(keys, isStoryRead, settings.language).percent;
+/** Card progress bar: a node contributes its lines only when all parts are read. */
+function nodePercent(chapters: readonly Chapter[]) {
+  return weightedNodeReadingProgress(
+    nodeFilesForChapters(chapters),
+    isStoryRead,
+    settings.language,
+  ).percent;
 }
 
 /** Card stage counter: visible story nodes rather than individual script files. */
 function nodeStats(chapters: Chapter[]) {
-  return nodeStatsFor(chapters.flatMap((chapter) => (
-    chapterNodes(chapter).map((node) => node.files)
-  )));
+  return nodeStatsFor(nodeFilesForChapters(chapters));
 }
 
 function chapterPercent(chapter: Chapter) {
@@ -233,7 +256,7 @@ function chapterPercent(chapter: Chapter) {
     const stats = nodeStats([chapter]);
     return stats.total > 0 ? Math.round((stats.read / stats.total) * 100) : 0;
   }
-  return percent(navigation.chapterKeys(chapter));
+  return nodePercent([chapter]);
 }
 
 function allRead(keys: string[]) {
@@ -301,6 +324,14 @@ function entryMedia(entry: ResolvedReadingEntry): EventMediaLink[] {
 function chapterMedia(chapter: Chapter): EventMediaLink[] {
   const media = eventMediaForChapter(chapter.name);
   return [...media.start, ...media.end];
+}
+
+function entryCredits(entry: ResolvedReadingEntry) {
+  return entry.chapters.flatMap((chapter) => chapterCreditsLinks(chapter));
+}
+
+function chapterCredits(chapter: Chapter) {
+  return chapterCreditsLinks(chapter);
 }
 
 const finaleLinks = computed(() => finaleMediaLinks());
@@ -372,60 +403,84 @@ function coverOfChapter(chapter: Chapter) {
   return coverForChapter(chapter);
 }
 
-function scrollTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+const activeSection = ref('');
+let homeScrollContainer: HTMLElement | null = null;
+
+function scrollTo(target: string) {
+  activeSection.value = target;
+  document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function updateActiveSection() {
+  if (!homeScrollContainer || activeTab.value !== 'reading') {
+    return;
+  }
+  const headings = Array.from(homeScrollContainer
+    .querySelectorAll('[id^="reading-continue"], [id^="reading-saga-"]'));
+  if (headings.length === 0) {
+    return;
+  }
+  const topbar = document.querySelector('.reading-topbar')?.getBoundingClientRect().height ?? 0;
+  const threshold = homeScrollContainer.getBoundingClientRect().top + topbar + 140;
+  let current = headings[0].id;
+  headings.forEach((heading) => {
+    if (heading.getBoundingClientRect().top <= threshold) {
+      current = heading.id;
+    }
+  });
+  activeSection.value = current;
 }
 
 function scrollToNextUnread(index: number) {
-  const element = document.getElementById(`reading-entry-${index}`);
+  const entry = document.getElementById(`reading-entry-${index}`);
   const container = document.querySelector('.reading-home');
-  if (!element || !(container instanceof HTMLElement)) {
+  if (!entry || !(container instanceof HTMLElement)) {
     return;
   }
-  const header = document.querySelector('.reading-topbar')?.getBoundingClientRect().height ?? 0;
-  const offset = element.getBoundingClientRect().top - container.getBoundingClientRect().top;
-  const top = container.scrollTop + offset - header - 150;
-  container.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  const topbar = document.querySelector('.reading-topbar')?.getBoundingClientRect().height ?? 0;
+  const offset = entry.getBoundingClientRect().top - container.getBoundingClientRect().top;
+  container.scrollTo({
+    top: Math.max(0, container.scrollTop + offset - topbar - 150),
+    behavior: 'smooth',
+  });
 }
 
-const resumeNextButton = ref<HTMLElement>();
-const topNextButtonVisible = ref(false);
-let homeScrollContainer: HTMLElement | null = null;
+const resumeNextButton = ref<HTMLButtonElement>();
+const nextButtonInView = ref(false);
 let stopInitialPosition: (() => void) | undefined;
 
-/** Bring the last-read card near the top of the home viewport (below sticky chrome). */
 function positionHomeAtLastRead() {
   const container = homeScrollContainer;
   if (!container || !resumeKey.value) {
     return;
   }
-  const target = container.querySelector<HTMLElement>('[data-last-read="true"]');
-  if (!target) {
+  const last = container.querySelector('[data-last-read="true"]');
+  if (!last) {
     return;
   }
-  const topbar = container.querySelector<HTMLElement>('.reading-topbar');
-  const stickyHeader = topbar && getComputedStyle(topbar).position === 'sticky'
-    ? topbar.getBoundingClientRect().height
-    : 0;
-  const offset = target.getBoundingClientRect().top - container.getBoundingClientRect().top;
-  container.scrollTop = Math.max(0, container.scrollTop + offset - stickyHeader - 140);
+  const topbar = container.querySelector('.reading-topbar');
+  const topbarHeight = topbar && getComputedStyle(topbar).position === 'sticky'
+    ? topbar.getBoundingClientRect().height : 0;
+  const offset = last.getBoundingClientRect().top - container.getBoundingClientRect().top;
+  container.scrollTop = Math.max(0, container.scrollTop + offset - topbarHeight - 140);
 }
 
 const showFloatingNext = computed(() => !!nextUnfinishedChapter.value && !(
-  canResume.value && topNextButtonVisible.value
+  canResume.value && nextButtonInView.value
 ));
 const floatingNext = computed(() => (
   showFloatingNext.value ? nextUnfinishedChapter.value : undefined
 ));
 
 function updateTopNextVisibility() {
-  const element = resumeNextButton.value;
-  if (!element) {
-    topNextButtonVisible.value = false;
+  updateActiveSection();
+  const button = resumeNextButton.value;
+  if (!button) {
+    nextButtonInView.value = false;
     return;
   }
-  const rect = element.getBoundingClientRect();
-  topNextButtonVisible.value = rect.bottom > 8 && rect.top < window.innerHeight - 8;
+  const rect = button.getBoundingClientRect();
+  nextButtonInView.value = rect.bottom > 8 && rect.top < window.innerHeight - 8;
 }
 
 function bindHomeScroll() {
@@ -436,12 +491,10 @@ function bindHomeScroll() {
     updateTopNextVisibility();
     positionHomeAtLastRead();
     const container = homeScrollContainer;
-    const content = container?.querySelector<HTMLElement>('.reading-body, .library-body');
+    const content = container?.querySelector('.reading-body, .library-body');
     if (!container || !content || !resumeKey.value) {
       return;
     }
-    // Keep the card anchored if the install banner or lazy cover images settle
-    // just after mount; stop as soon as the reader starts scrolling themselves.
     let active = true;
     const reposition = () => {
       if (active) {
@@ -477,7 +530,7 @@ onUnmounted(() => {
   homeScrollContainer?.removeEventListener('scroll', updateTopNextVisibility);
   window.removeEventListener('resize', updateTopNextVisibility);
 });
-watch([canResume, resumeTarget, nextUnfinishedChapter], () => {
+watch([canResume, resumeTarget, nextUnfinishedChapter, activeTab], () => {
   nextTick(updateTopNextVisibility);
 }, { flush: 'post' });
 
@@ -490,9 +543,14 @@ function resume() {
 
 <template>
   <div class="reading-home">
+    <portrait-glow-filter-defs />
     <header class="reading-topbar">
       <div class="topbar-row">
         <div class="brand">
+          <img class="brand-tololo" src="/covers/good-girl-tololo-titlebar.png"
+            srcset="/covers/good-girl-tololo-titlebar.png 192w,
+              /covers/good-girl-tololo.png 1500w"
+            sizes="3.9em" alt="" aria-hidden="true" />
           <div>
             <div class="brand-title">
               <img class="brand-wordmark" src="/covers/gfl1-logo.png"
@@ -505,25 +563,31 @@ function resume() {
         <div class="topbar-actions">
           <div class="topbar-stores">
             <span class="home-store-label">Play the game on:</span>
-            <a class="home-data-button home-store-link"
+            <a class="home-data-button home-store-link menu-button menu-button-chamfer-left"
               href="https://store.steampowered.com/app/3887700/Girls_Frontline/"
               target="_blank" rel="noopener" title="Girls' Frontline on Steam">Steam</a>
-            <a class="home-data-button home-store-link"
+            <a class="home-data-button home-store-link menu-button menu-button-square"
               href="https://play.google.com/store/apps/details?id=com.sunborn.girlsfrontline.en"
               target="_blank" rel="noopener" title="Girls' Frontline on Google Play">Google Play</a>
-            <a class="home-data-button home-store-link"
+            <a class="home-data-button home-store-link menu-button"
               href="https://apps.apple.com/us/app/girls-frontline/id1313126006"
               target="_blank" rel="noopener" title="Girls' Frontline on the App Store">App Store</a>
           </div>
-          <button class="home-data-button" @click="exportData">Export data</button>
-          <button class="home-data-button" @click="homeImportInput?.click()">Import data</button>
-          <input ref="homeImportInput" class="home-file" type="file"
-            accept="application/json,.json" @change="importData" />
-          <span v-if="homeBackupMessage" class="home-data-message">{{ homeBackupMessage }}</span>
+          <div class="topbar-data">
+            <button class="home-data-button menu-button menu-button-chamfer-left"
+              @click="exportData">Export data</button>
+            <button class="home-data-button menu-button"
+              @click="homeImportInput?.click()">Import data</button>
+            <input ref="homeImportInput" class="home-file" type="file"
+              accept="application/json,.json" @change="importData" />
+            <span v-if="homeBackupMessage" class="home-data-message">{{ homeBackupMessage }}</span>
+          </div>
           <div class="language-toggle compact">
-            <button :class="{ active: settings.language === 'en' }"
+            <button class="menu-button menu-button-chamfer-left"
+              :class="{ active: settings.language === 'en' }"
               @click="settings.language = 'en'">EN</button>
-            <button :class="{ active: settings.language === 'zh' }"
+            <button class="menu-button"
+              :class="{ active: settings.language === 'zh' }"
               @click="settings.language = 'zh'">中</button>
           </div>
         </div>
@@ -538,10 +602,13 @@ function resume() {
 
     <div v-if="activeTab === 'reading'" class="reading-body">
       <nav class="reading-nav">
-        <button v-if="canResume" class="nav-item" @click="scrollTo('reading-continue')">
+        <button v-if="canResume" class="nav-item"
+          :class="{ active: activeSection === 'reading-continue' }"
+          @click="scrollTo('reading-continue')">
           00 Continue
         </button>
         <button v-for="saga in sagas" :key="saga.name" class="nav-item"
+          :class="{ active: activeSection === `reading-saga-${saga.index}` }"
           @click="scrollTo(`reading-saga-${saga.index}`)">
           {{ pad(saga.index + 1) }} {{ saga.name }}
         </button>
@@ -563,8 +630,9 @@ function resume() {
             </p>
           </div>
           <div class="install-actions">
-            <button v-if="canPrompt" class="primary" @click="install">Install app</button>
-            <button class="secondary" @click="dismiss">Not now</button>
+            <button v-if="canPrompt" class="primary menu-button menu-button-chamfer-left"
+              @click="install">Install app</button>
+            <button class="secondary menu-button" @click="dismiss">Not now</button>
           </div>
         </section>
 
@@ -577,12 +645,14 @@ function resume() {
             <p v-if="resumePreview" class="resume-text">{{ resumePreview }}</p>
           </div>
           <div class="resume-actions">
-            <button v-if="resumeTarget" class="primary" @click="resume">
+            <button v-if="resumeTarget"
+              class="primary menu-button menu-button-chamfer-left" @click="resume">
               <play-circle-filled class="resume-icon" />
               Resume
             </button>
             <button v-if="nextUnfinishedChapter" ref="resumeNextButton"
-              :class="resumeTarget ? 'secondary' : 'primary'"
+              :class="resumeTarget ? 'secondary menu-button'
+                : 'primary menu-button menu-button-chamfer-left'"
               @click="scrollToNextUnread(nextUnfinishedChapter.index)">
               <span>Next chapter</span>
               <span class="resume-arrow chapter-arrow" aria-hidden="true">
@@ -600,7 +670,7 @@ function resume() {
             </div>
             <span class="saga-count">{{ saga.entries.length }} entries</span>
           </header>
-          <aside v-if="saga.name === 'Sangvis Ferri Arc'" class="manga-notice">
+          <aside v-if="saga.name === 'Sangvis Ferri Arc'" class="manga-notice menu-frame">
             <img class="manga-cover" src="/covers/manga-sangvis-ferri.jpg"
               alt="Girls' Frontline manga cover" loading="lazy" />
             <div class="manga-info">
@@ -610,10 +680,11 @@ function resume() {
               alternative way to experience the Sangvis Ferri Arc.
               </p>
               <div class="manga-actions">
-                <a class="manga-link"
+                <a class="manga-link menu-button menu-button-chamfer-left"
                   href="https://mangadex.org/title/f677ba49-3348-4922-a772-f402a8aa0fb7/girls-frontline"
                   target="_blank" rel="noopener">Read on MangaDex</a>
-                <button v-if="!mangaArcRead" class="manga-read-button" @click="markMangaArcRead">
+                <button v-if="!mangaArcRead" class="manga-read-button menu-button"
+                    @click="markMangaArcRead">
                   I read the manga
                 </button>
               </div>
@@ -631,7 +702,8 @@ function resume() {
               :cover-crop="entry.chapters[0] ? cropForChapter(entry.chapters[0]) : undefined"
               :doll="entry.chapters[0] ? modDollForChapter(entry.chapters[0]) : undefined"
               :media="entryMedia(entry)"
-              :percent="percent(entry.keys)"
+              :credits="entryCredits(entry)"
+              :percent="nodePercent(entry.chapters)"
               :read-count="nodeStats(entry.chapters).read"
               :total="nodeStats(entry.chapters).total"
               :read="allRead(entry.keys)"
@@ -641,6 +713,7 @@ function resume() {
               :offline-progress="entryOfflineProgress(entry)"
               @open="openEntry(entry)"
               @open-media="emit('open-media', $event.key)"
+              @open-credits="emit('open-media', $event)"
               @toggle-offline="toggleEntryOffline(entry)"
               @toggle-read="toggleRead(entry.keys)">
             </story-card>
@@ -649,13 +722,13 @@ function resume() {
 
         <section v-if="finaleLinks.length > 0" class="reading-finale">
           <button v-for="media in finaleLinks" :key="media.key" type="button"
-            class="finale-media-button" @click="emit('open-media', media.key)">
+            class="finale-media-button menu-button" @click="emit('open-media', media.key)">
             <play-circle-filled aria-hidden="true" />
             <span>{{ finaleButtonLabel(media) }}</span>
           </button>
         </section>
 
-        <footer class="reading-next-game">
+        <footer class="reading-next-game menu-frame">
           <img class="next-game-art" src="/covers/gfl2-exilium.jpg"
             alt="Girls' Frontline 2: Exilium key art" loading="lazy" />
           <div>
@@ -663,7 +736,7 @@ function resume() {
             <h2>Girls' Frontline 2: Exilium</h2>
             <p>The story continues in Girls' Frontline 2.</p>
           </div>
-          <a href="https://ogas.app/gf2/story/" target="_blank" rel="noopener">
+          <a class="menu-button" href="https://ogas.app/gf2/story/" target="_blank" rel="noopener">
             Open the GFL2 reader
           </a>
         </footer>
@@ -689,7 +762,8 @@ function resume() {
               :cover-crop="entry.chapters[0] ? cropForChapter(entry.chapters[0]) : undefined"
               :doll="entry.chapters[0] ? modDollForChapter(entry.chapters[0]) : undefined"
               :media="entryMedia(entry)"
-              :percent="percent(entry.keys)"
+              :credits="entryCredits(entry)"
+              :percent="nodePercent(entry.chapters)"
               :read-count="nodeStats(entry.chapters).read"
               :total="nodeStats(entry.chapters).total"
               :read="allRead(entry.keys)"
@@ -699,6 +773,7 @@ function resume() {
               :offline-progress="entryOfflineProgress(entry)"
               @open="openEntry(entry)"
               @open-media="emit('open-media', $event.key)"
+              @open-credits="emit('open-media', $event)"
               @toggle-offline="toggleEntryOffline(entry)"
               @toggle-read="toggleRead(entry.keys)">
             </story-card>
@@ -708,10 +783,9 @@ function resume() {
         <section class="reading-about">
           <h2>About</h2>
           <p>
-            An unofficial story reader for
-            <a href="https://gf.sunborngame.com/" target="_blank" rel="noopener">Girls' Frontline</a>
-            (also known as Dolls' Frontline), developed by MICA Team. It is not
-            affiliated with MICA Team or Sunborn.
+            An unofficial story reader for Girls' Frontline (also known as Dolls' Frontline),
+            an actual game developed by MICA Team. It is not affiliated with MICA Team or Sunborn.
+            You are encouraged to try out the original game though!
           </p>
           <p>
             The reader is built on top of
@@ -721,33 +795,32 @@ function resume() {
             <a href="https://github.com/yutsuku/gfStory-en" target="_blank" rel="noopener">moh's</a>
             and
             <a href="https://github.com/mnpqraven/gfStory-en" target="_blank" rel="noopener">mnpqraven's</a>
-            forks works. This project additionally replicates the original reading
-            experience with all of its' effects, transitions and such and targets
-            to provide the ideal and faithful reading experience.
+            forks works. This project additionally replicates the original reading experience with
+            all of its' effects, transitions and such and targets to provide the ideal and faithful
+            reading experience.
           </p>
           <p>
-            The story scripts, backgrounds, audio, effects and other assets are
-            sourced from the game (the sources include
+            The story scripts, backgrounds, audio, effects and other assets are sourced from the
+            game (additional sources include
             <a href="https://gfl.amaryllisworks.pw/" target="_blank" rel="noopener">Cutscene Interpreter</a>,
             <a href="https://elmolibrary.com/" target="_blank" rel="noopener">Elmo Library</a>
-            and <a href="https://iopwiki.com/wiki" target="_blank" rel="noopener">IOP Wiki</a>).
-            The reading order is a community
-            recommendation and is based on release order and contextual
-            relevance, not an official order - things like 8.5 being placed after
-            9 are on purpose.
+            and
+            <a href="https://iopwiki.com/wiki" target="_blank" rel="noopener">IOP Wiki</a>).
+            The reading order is a community recommendation and is based on release order and
+            contextual relevance, not an official order - things like 8.5 being placed after 9
+            are on purpose.
           </p>
           <p class="reading-about-links">
             <a href="https://iopwiki.com/wiki" target="_blank" rel="noopener">IOP Wiki</a>
-            <a href="https://gf2-bbs.sunborngame.com/threadInfo?id=4511"
-              target="_blank" rel="noopener">Forum thread (CN)</a>
-            <a href="https://nga.178.com/read.php?tid=37662006&rand=406"
-              target="_blank" rel="noopener">NGA reading guide (CN)</a>
-            <a href="./covers.html" target="_blank" rel="noopener">Cover audit &amp; editor</a>
+            <a href="https://github.com/gfl-reader/gfl-reader.github.io" target="_blank" rel="noopener">GitHub repository</a>
+            <a href="https://docs.google.com/document/d/1AZCd6vYkJpxLKJd7kV3WTjI3cqoRPSHv-mW8NwwbV9E/edit?pli=1&amp;tab=t.0"
+              target="_blank" rel="noopener">Ferrari's lore documents</a>
           </p>
         </section>
       </main>
-      <button v-if="floatingNext"
-        class="next-unread-fab" :title="`Next unread: ${floatingNext.title}`"
+
+      <button v-if="floatingNext" class="next-unread-fab menu-button menu-button-chamfer-left"
+        :title="`Next unread: ${floatingNext.title}`"
         :aria-label="`Next unread: ${floatingNext.title}`"
         @click="scrollToNextUnread(floatingNext.index)">
         <span class="next-unread-label">Next chapter</span>
@@ -770,6 +843,7 @@ function resume() {
           variant="skin"
           :kicker="skin.chapter"
           :title="skin.title"
+          :cover="skin.cover"
           :art="skin.url"
           :percent="isStoryRead(skin.key) ? 100 : 0"
           :read-count="isStoryRead(skin.key) ? 1 : 0"
@@ -812,6 +886,7 @@ function resume() {
           :cover-crop="cropForChapter(chapter)"
           :doll="modDollForChapter(chapter)"
           :media="chapterMedia(chapter)"
+          :credits="chapterCredits(chapter)"
           :percent="chapterPercent(chapter)"
           :read-count="nodeStats([chapter]).read"
           :total="nodeStats([chapter]).total"
@@ -821,6 +896,7 @@ function resume() {
           :offline-progress="offlineProgress(chapter)"
           @open="openChapter(chapter)"
           @open-media="emit('open-media', $event.key)"
+          @open-credits="emit('open-media', $event)"
           @toggle-offline="toggleOffline(chapter)"
           @toggle-read="toggleRead(navigation.chapterKeys(chapter))">
         </story-card>
@@ -831,798 +907,871 @@ function resume() {
 
 <style scoped>
 .reading-home {
-  height: 100vh;
-  overflow-y: auto;
-  background: #0b0b0d;
-  color: #e8e8ea;
-  font-family: 'Noto Sans SC', sans-serif;
+  height:100vh;
+  height:100dvh;
+  overflow-y:auto;
+  background:#0b0b0d;
+  color:#e8e8ea;
+  font-family:var(--font-body);
 }
 .reading-topbar {
-  position: sticky;
-  top: 0;
-  z-index: 4;
-  padding: 0.8em clamp(1em, 4vw, 3em) 0;
-  background: #0b0b0dee;
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid #ffffff12;
+  position:sticky;
+  top:0;
+  z-index:4;
+  padding:.8em clamp(1em,4vw,3em) 0;
+  background:#0b0b0dee;
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid #ffffff12;
 }
 .topbar-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1em;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1em;
 }
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.7em;
+  display:flex;
+  align-items:center;
+  gap:.7em;
+  padding-left:4.1em;
 }
 .brand-title {
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
+  display:flex;
+  align-items:center;
+  gap:.5em;
 }
 .brand-wordmark {
-  height: 1.65em;
-  width: auto;
-  display: block;
+  height:1.65em;
+  width:auto;
+  display:block;
+}
+.brand-tololo {
+  position:absolute;
+  top:0;
+  left:clamp(1em,4vw,3em);
+  height:3.9em;
+  width:auto;
+  display:block;
+  image-rendering:-webkit-optimize-contrast;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.6));
+  pointer-events:none;
 }
 .brand-title span {
-  color: #f4f4f5;
-  font-size: 1.7em;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  line-height: 1;
+  color:var(--menu-accent);
+  font-family:var(--font-ui);
+  font-stretch:condensed;
+  font-size:1.75em;
+  font-weight:700;
+  letter-spacing:.18em;
+  line-height:1;
+  transform:translateY(.08em);
 }
 .reading-topbar h1 {
-  margin: 0;
-  font-size: 1.2em;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  margin:0;
+  font-size:1.2em;
+  font-weight:500;
+  letter-spacing:.02em;
 }
 .reading-topbar p {
-  margin: 0.1em 0 0;
-  font-size: 0.76em;
-  color: #ffffffaa;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  margin:.1em 0 0;
+  font-size:.76em;
+  color:#fffa;
+  text-transform:uppercase;
+  letter-spacing:.12em;
 }
 .reading-library {
-  background: none;
-  color: #e8e8ea;
-  border: 1px solid #ff7a0dc0;
-  padding: 0.45em 0.8em;
-  font-size: 0.85em;
-  cursor: pointer;
-  white-space: nowrap;
+  background:none;
+  color:#e8e8ea;
+  border:1px solid #ff7a0dc0;
+  padding:.45em .8em;
+  font-size:.85em;
+  cursor:pointer;
+  white-space:nowrap;
 }
 .reading-library:hover {
-  background: #ff7a0d22;
+  background:#ff7a0d22;
 }
 .topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  display:flex;
+  align-items:center;
+  gap:.45em;
+  flex-wrap:wrap;
+  justify-content:flex-end;
 }
 .topbar-stores {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  margin-right: 1.1em;
+  display:flex;
+  align-items:center;
+  gap:.45em;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  margin-right:.6em;
+}
+.topbar-data {
+  display:flex;
+  align-items:center;
+  gap:.45em;
+  flex-wrap:wrap;
+  justify-content:flex-end;
 }
 .home-data-button {
-  background: #ffffff0a;
-  color: #e8e8ea;
-  border: 1px solid #ffffff2a;
-  padding: 0.35em 0.65em;
-  font-size: 0.76em;
-  font-family: inherit;
-  line-height: normal;
-  cursor: pointer;
+  --button-height: 24px;
+  padding:0 10px;
+  font-size:.74em;
 }
 .home-store-link {
-  display: block;
-  text-decoration: none;
+  display:inline-flex;
 }
 .home-store-label {
-  color: #ffffff99;
-  font-size: 0.76em;
-  white-space: nowrap;
+  color:#fff9;
+  font-size:.76em;
+  white-space:nowrap;
 }
 .collection-back {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  margin: 0 0 0.9em 0.2em;
-  padding: 0.35em 0.65em;
-  background: #ffffff0a;
-  color: #e8e8ea;
-  border: 1px solid #ffffff2a;
-  font-family: inherit;
-  font-size: 0.76em;
-  cursor: pointer;
+  display:inline-flex;
+  align-items:center;
+  align-self:flex-start;
+  margin:0 0 .9em .2em;
+  padding:.35em .65em;
+  background:#ffffff0a;
+  color:#e8e8ea;
+  border:1px solid #ffffff2a;
+  font-family:inherit;
+  font-size:.76em;
+  cursor:pointer;
 }
 .collection-back:hover {
-  border-color: #ff7a0daa;
-  color: #ff7a0d;
-}
-.home-data-button:hover {
-  border-color: #ff7a0daa;
-  color: #ff7a0d;
+  border-color:#ff7a0daa;
+  color:#ff7a0d;
 }
 .home-file {
-  display: none;
+  display:none;
 }
 .home-data-message {
-  font-size: 0.72em;
-  color: #ff7a0d;
+  font-size:.72em;
+  color:#ff7a0d;
 }
 .language-toggle {
-  display: inline-flex;
-  border: 1px solid #ffffff26;
+  display:inline-flex;
+  gap:3px;
+  margin-left:.6em;
+  border:0;
 }
 .language-toggle button {
-  background: none;
-  border: none;
-  color: #ffffff99;
-  padding: 0.25em 0.5em;
-  font-size: 0.8em;
-  cursor: pointer;
-}
-.language-toggle button.active {
-  background: #ff7a0d;
-  color: #111;
+  --button-height: 24px;
+  padding:0 10px;
+  font-size:.74em;
 }
 .topbar-tabs {
-  display: flex;
-  gap: 1.3em;
-  margin-top: 0.8em;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.topbar-tabs::-webkit-scrollbar {
-  display: none;
+  display:flex;
+  align-items:center;
+  gap:.55em;
+  margin-top:.6em;
+  border-bottom:1px solid #ffffff18;
 }
 .tab {
-  flex: none;
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: #ffffff88;
-  padding: 0.35em 0;
-  font-size: 0.8em;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  cursor: pointer;
-  white-space: nowrap;
+  position:relative;
+  flex:0 1 auto;
+  min-width:0;
+  padding:.45em .2em;
+  background:none;
+  border:0;
+  color:#cbcecc99;
+  font-family:var(--font-ui);
+  font-stretch:condensed;
+  font-size:clamp(.62em,.82vw,.82em);
+  font-weight:600;
+  letter-spacing:.06em;
+  text-align:center;
+  text-transform:uppercase;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:color .15s ease;
+}
+.tab:after {
+  content:"";
+  position:absolute;
+  left:.25em;
+  right:.25em;
+  bottom:-1px;
+  height:2px;
+  background:#cbcecc55;
+  clip-path:polygon(4px 0,100% 0,calc(100% - 4px) 100%,0 100%);
+  opacity:0;
+  transition:opacity .15s ease;
 }
 .tab:hover {
-  color: #fff;
+  color:#e8e8ea;
+}
+.tab:hover:after {
+  opacity:.55;
 }
 .tab.active {
-  color: #ff7a0d;
-  border-bottom-color: #ff7a0d;
+  color:var(--menu-accent);
+  text-shadow:0 0 6px #fdb30044;
+}
+.tab.active:after {
+  background:var(--menu-accent);
+  opacity:1;
+}
+.tab:first-child:before {
+  content:"�-+";
+  margin-right:.4em;
+  color:var(--menu-accent);
+  font-size:.7em;
+  opacity:.75;
 }
 .reading-body {
-  display: flex;
-  gap: 2em;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 1.5em clamp(1em, 3vw, 2em) 5em;
+  display:flex;
+  gap:2em;
+  max-width:1400px;
+  margin:0 auto;
+  padding:1.5em clamp(1em,3vw,2em) 5em;
 }
 .reading-nav {
-  position: sticky;
-  top: 130px;
-  align-self: flex-start;
-  width: 220px;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15em;
+  position:sticky;
+  top:130px;
+  align-self:flex-start;
+  width:220px;
+  flex:none;
+  display:flex;
+  flex-direction:column;
+  gap:.2em;
+  padding-left:.35em;
+  border-left:1px solid #ffffff14;
 }
 .nav-item {
-  text-align: left;
-  background: none;
-  border: none;
-  border-left: 2px solid transparent;
-  color: #ffffff99;
-  padding: 0.45em 0.7em;
-  font-size: 0.78em;
-  line-height: 1.3;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
+  position:relative;
+  text-align:left;
+  background:none;
+  border:0;
+  border-left:2px solid transparent;
+  color:#fff9;
+  padding:.45em .65em;
+  font-family:var(--font-ui);
+  font-stretch:condensed;
+  font-size:.8em;
+  font-weight:600;
+  line-height:1.3;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:color .15s ease,border-color .15s ease,background-color .15s ease;
+}
+.nav-item:before {
+  content:"";
+  position:absolute;
+  left:-2px;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:var(--menu-accent);
+  clip-path:polygon(0 4px,100% 0,100% 100%,0 calc(100% - 4px));
+  opacity:0;
+  transition:opacity .15s ease;
 }
 .nav-item:hover {
-  color: #fff;
-  background: #ffffff08;
-  border-left-color: #ff7a0d;
+  color:#fff;
+  background:#ffffff08;
+  border-left-color:#ff7a0d66;
+}
+.nav-item.active {
+  color:var(--menu-accent);
+  background:linear-gradient(90deg,#fdb30016,transparent 80%);
+}
+.nav-item.active:before {
+  opacity:1;
 }
 .reading-main {
-  flex: 1;
-  min-width: 0;
+  flex:1;
+  min-width:0;
 }
 .reading-resume {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1em;
-  padding: 1em 1.2em;
-  margin-bottom: 2em;
-  border: 1px solid #ff7a0d80;
-  background: linear-gradient(90deg, #ff7a0d12, transparent 60%);
-  scroll-margin-top: 118px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1em;
+  padding:1em 1.2em;
+  margin-bottom:2em;
+  border:1px solid #ff7a0d80;
+  background:linear-gradient(90deg,#ff7a0d12,transparent 60%);
+  scroll-margin-top:118px;
 }
 .install-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1em;
-  flex-wrap: wrap;
-  margin-bottom: 1.2em;
-  padding: 0.9em 1.1em;
-  border: 1px solid #6fb3e066;
-  background: linear-gradient(90deg, #6fb3e014, transparent 65%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1em;
+  flex-wrap:wrap;
+  margin-bottom:1.2em;
+  padding:.9em 1.1em;
+  border:1px solid #6fb3e066;
+  background:linear-gradient(90deg,#6fb3e014,transparent 65%);
 }
 .install-info h3 {
-  margin: 0.1em 0 0.2em;
-  font-size: 1em;
-  font-weight: 600;
+  margin:.1em 0 .2em;
+  font-size:1em;
+  font-weight:600;
 }
 .install-info p {
-  margin: 0;
-  color: #ffffff8c;
-  font-size: 0.82em;
-  line-height: 1.5;
+  margin:0;
+  color:#ffffff8c;
+  font-size:.82em;
+  line-height:1.5;
 }
 .install-kicker {
-  color: #6fb3e0;
-  font-size: 0.68em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color:#6fb3e0;
+  font-size:.68em;
+  letter-spacing:.14em;
+  text-transform:uppercase;
 }
 .install-actions {
-  display: flex;
-  gap: 0.5em;
-  flex: none;
+  display:flex;
+  gap:.5em;
+  flex:none;
 }
-.install-actions .primary {
-  background: #6fb3e0;
-  color: #0b0b0d;
-  border: none;
-  padding: 0.5em 0.9em;
-  font-size: 0.82em;
-  cursor: pointer;
+.menu-button.primary {
+  --button-border: var(--menu-accent-border);
+  --button-fill: var(--menu-fill-active);
+  color:var(--menu-accent);
 }
-.install-actions .secondary {
-  background: none;
-  border: 1px solid #ffffff33;
-  color: #ffffff99;
-  padding: 0.5em 0.9em;
-  font-size: 0.82em;
-  cursor: pointer;
+.menu-button.primary:hover {
+  --button-border: var(--menu-accent);
+  --button-fill: #3a2d0e;
+}
+.menu-button.secondary {
+  --button-border: var(--menu-border);
+  --button-fill: var(--menu-fill);
+}
+.install-actions .menu-button, .reading-resume .menu-button {
+  --button-height: 30px;
+  padding:0 14px;
+  gap:.35em;
+  white-space:nowrap;
+  font-size:.8em;
 }
 .reading-resume h3 {
-  margin: 0.1em 0 0.2em;
-  font-weight: 500;
+  margin:.1em 0 .2em;
+  font-weight:500;
 }
 .resume-label {
-  font-size: 0.75em;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #ff7a0d;
+  font-family:var(--font-ui);
+  font-stretch:condensed;
+  font-size:.8em;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--menu-accent);
 }
 .resume-text {
-  margin: 0;
-  opacity: 0.7;
-  font-size: 0.88em;
-  max-height: 3em;
-  overflow: hidden;
-}
-.reading-resume .primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  background: #ff7a0d;
-  color: #111;
-  border: none;
-  padding: 0.55em 1em;
-  cursor: pointer;
-  white-space: nowrap;
+  margin:0;
+  opacity:.7;
+  font-size:.88em;
+  max-height:3em;
+  overflow:hidden;
 }
 .resume-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.6em;
-  flex: none;
-  flex-wrap: wrap;
-}
-.reading-resume .secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  background: none;
-  color: #e8e8ea;
-  border: 1px solid #ffffff40;
-  padding: 0.53em 0.98em;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.reading-resume .secondary:hover {
-  color: #fff;
-  border-color: #ff7a0d;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:.6em;
+  flex:none;
+  flex-wrap:wrap;
 }
 .resume-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.05em;
-  height: 1.05em;
-  margin-left: 0.05em;
-  color: inherit;
-  line-height: 0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:1.05em;
+  height:1.05em;
+  margin-left:.05em;
+  color:inherit;
+  line-height:0;
 }
 .chapter-arrow svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.15s ease;
+  display:block;
+  width:100%;
+  height:100%;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  transition:transform .15s ease;
 }
 .reading-resume .primary:hover .chapter-arrow svg,
 .reading-resume .secondary:hover .chapter-arrow svg {
-  transform: translateY(2px);
+  transform:translateY(2px);
 }
 .next-unread-fab {
-  position: fixed;
-  right: 1.4rem;
-  bottom: 1.4rem;
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.42rem 0.5rem 0.42rem 1rem;
-  border-radius: 0;
-  border: 1px solid #ff7a0db8;
-  background: linear-gradient(135deg, #17140def, #0b0b0df2);
-  color: #f4f4f5;
-  font-family: 'Noto Sans SC', sans-serif;
-  font-size: 0.82rem;
-  letter-spacing: 0.02em;
-  cursor: pointer;
-  box-shadow: none;
-  backdrop-filter: blur(6px);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  --button-height: 36px;
+  --button-border: var(--menu-accent-border);
+  --button-fill: #17140d;
+  position:fixed;
+  right:1.4rem;
+  bottom:1.4rem;
+  z-index:20;
+  gap:.65rem;
+  height:auto;
+  min-height:36px;
+  padding:.42rem .5rem .42rem 1rem;
+  color:#f4f4f5;
+  font-size:.8em;
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  transition:background-color .15s ease,transform .15s ease;
 }
 .next-unread-fab:hover {
-  border-color: #ff7a0d;
-  transform: translateY(-2px);
+  --button-border: var(--menu-accent);
+  --button-fill: #2c2109;
+  transform:translateY(-2px);
 }
 .next-unread-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.85rem;
-  height: 1.85rem;
-  border-radius: 50%;
-  background: #ffad25;
-  color: #0b0b0d;
-  font-size: 1rem;
-  line-height: 1;
-  box-shadow: none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:1.85rem;
+  height:1.85rem;
+  border-radius:50%;
+  background:#ffad25;
+  color:#0b0b0d;
+  font-size:1rem;
+  line-height:1;
+  box-shadow:none;
 }
 .next-unread-arrow svg {
-  width: 1em;
-  height: 1em;
-  stroke-width: 2.6;
+  width:1em;
+  height:1em;
+  stroke-width:2.6;
 }
 .resume-icon {
-  width: 1.1em;
-  height: 1.1em;
+  width:1.1em;
+  height:1.1em;
 }
 .saga-heading {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.9em;
-  margin: 3em 0 1.2em;
-  padding-top: 1em;
-  border-top: 1px solid #ffffff22;
-  scroll-margin-top: 130px;
+  display:flex;
+  align-items:flex-end;
+  gap:.9em;
+  margin:3em 0 1.2em;
+  padding-top:1em;
+  border-top:1px solid #ffffff22;
+  scroll-margin-top:130px;
 }
 .manga-notice {
-  display: flex;
-  gap: 1em;
-  align-items: center;
-  margin: 1em 0 1.1em 2.1em;
-  padding: 0.8em;
-  border: 1px solid #ff7a0d55;
-  background: linear-gradient(100deg, #17130b, #121216 70%);
+  --frame-chamfer: 24px;
+  --frame-border: var(--menu-accent-border);
+  --frame-fill: #17130b;
+  display:flex;
+  gap:.8em;
+  align-items:center;
+  margin:.9em 0 1em 2.1em;
+  padding:.7em;
 }
 .manga-info {
-  flex: 1;
-  min-width: 0;
+  flex:1;
+  min-width:0;
 }
 .manga-cover {
-  width: 82px;
-  height: 116px;
-  object-fit: cover;
-  object-position: top center;
-  flex: none;
-  border: 1px solid #ffffff22;
+  width:68px;
+  height:96px;
+  object-fit:cover;
+  object-position:top center;
+  flex:none;
+  border:1px solid #ffffff22;
 }
 .manga-kicker {
-  color: #ff7a0d;
-  font-size: 0.66em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color:#ff7a0d;
+  font-size:.66em;
+  letter-spacing:.14em;
+  text-transform:uppercase;
 }
 .manga-info h3 {
-  margin: 0.15em 0 0.3em;
-  font-size: 1.05em;
-  font-weight: 600;
+  margin:.15em 0 .3em;
+  font-size:.98em;
+  font-weight:600;
 }
 .manga-info p {
-  margin: 0 0 0.6em;
-  font-size: 0.8em;
-  color: #ffffffaa;
-  line-height: 1.55;
+  margin:0 0 .5em;
+  font-size:.76em;
+  color:#fffa;
+  line-height:1.55;
 }
 .manga-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.55em;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:.55em;
 }
-.manga-link,
-.manga-read-button {
-  display: inline-block;
-  color: #ff7a0d;
-  border: 1px solid #ff7a0daa;
-  padding: 0.3em 0.75em;
-  background: transparent;
-  font-family: inherit;
-  font-size: 0.78em;
-  line-height: 1.35;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
+.manga-link, .manga-read-button {
+  --button-border: var(--menu-accent-border);
+  --button-fill: var(--menu-fill-active);
+  color:var(--menu-accent);
+  height:26px;
+  padding:0 12px;
+  font-size:.74em;
 }
-.manga-link:hover,
-.manga-read-button:hover {
-  background: #ff7a0d22;
+.manga-link:hover, .manga-read-button:hover {
+  --button-border: var(--menu-accent);
+  --button-fill: #3a2d0e;
+  color:#ffb066;
 }
 .next-game-art {
-  width: 148px;
-  height: 84px;
-  object-fit: cover;
-  flex: none;
-  border: 1px solid #ffffff22;
+  width:148px;
+  height:84px;
+  object-fit:cover;
+  flex:none;
+  border:1px solid #ffffff22;
 }
-.reading-next-game > div {
-  flex: 1;
+.reading-next-game>div {
+  flex:1;
 }
 .reading-next-game {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1em;
-  margin-top: 3em;
-  padding: 1.2em 0 0;
-  border-top: 1px solid #ffffff22;
+  --frame-chamfer: 24px;
+  --frame-border: var(--menu-border);
+  --frame-fill: var(--menu-fill);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1em;
+  margin-top:3em;
+  padding:1.2em 1.4em;
 }
 .reading-next-kicker {
-  color: #ff7a0d;
-  font-size: 0.7em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color:#ff7a0d;
+  font-size:.7em;
+  letter-spacing:.14em;
+  text-transform:uppercase;
 }
 .reading-next-game h2 {
-  margin: 0.15em 0;
-  font-size: 1.2em;
-  font-weight: 600;
+  margin:.15em 0;
+  font-size:1.2em;
+  font-weight:600;
 }
 .reading-next-game p {
-  margin: 0;
-  color: #ffffff66;
-  font-size: 0.85em;
+  margin:0;
+  color:#fff6;
+  font-size:.85em;
 }
 .reading-next-game a {
-  flex: none;
-  color: #ff7a0d;
-  border: 1px solid #ff7a0dc0;
-  padding: 0.5em 0.9em;
-  text-decoration: none;
-  white-space: nowrap;
+  --button-height: 30px;
+  --button-border: var(--menu-accent-border);
+  --button-fill: var(--menu-fill-active);
+  flex:none;
+  height:30px;
+  padding:0 14px;
+  font-size:.8em;
 }
 .reading-next-game a:hover {
-  background: #ff7a0d22;
+  --button-border: var(--menu-accent);
+  --button-fill: #3a2d0e;
+  color:#ffb066;
 }
 .reading-finale {
-  display: flex;
-  justify-content: center;
-  margin-top: 2em;
+  display:flex;
+  justify-content:center;
+  margin-top:2em;
 }
 .finale-media-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  padding: 0.7em 1.25em;
-  border: 1px solid #ff7a0daa;
-  background: #1b1209;
-  color: #ff7a0d;
-  font: inherit;
-  font-size: 0.95em;
-  cursor: pointer;
+  --button-height: 34px;
+  --button-border: var(--menu-accent-border);
+  --button-fill: var(--menu-fill-active);
+  gap:.6em;
+  height:34px;
+  padding:0 16px;
+  font-size:.85em;
 }
 .finale-media-button svg {
-  width: 1.4em;
-  height: 1.4em;
+  width:1.4em;
+  height:1.4em;
 }
-.finale-media-button:hover,
-.finale-media-button:focus-visible {
-  border-color: #ff7a0d;
-  background: #331908;
-  color: #ffb066;
-  outline: 2px solid #ff7a0daa;
-  outline-offset: 2px;
+.finale-media-button:hover, .finale-media-button:focus-visible {
+  --button-border: var(--menu-accent);
+  --button-fill: #3a2d0e;
+  color:#ffb066;
+  outline:none;
 }
 .reading-about {
-  margin-top: 2.5em;
-  padding-top: 1.2em;
-  border-top: 1px solid #ffffff14;
-  color: #ffffff99;
-  font-size: 0.88em;
-  max-width: 52em;
+  margin-top:2.5em;
+  padding-top:1.2em;
+  border-top:1px solid #ffffff14;
+  color:#fff9;
+  font-size:.88em;
+  max-width:52em;
 }
 .reading-about h2 {
-  margin: 0 0 0.5em;
-  font-size: 0.85em;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #ffffffcc;
+  margin:0 0 .5em;
+  font-size:.85em;
+  font-weight:500;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#fffc;
 }
 .reading-about p {
-  margin: 0 0 0.7em;
-  line-height: 1.6;
+  margin:0 0 .7em;
+  line-height:1.6;
 }
 .reading-about a {
-  color: #63e2b7;
-  text-decoration: none;
+  color:#63e2b7;
+  text-decoration:none;
 }
 .reading-about a:hover {
-  text-decoration: underline;
+  text-decoration:underline;
 }
 .reading-about-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1em;
+  display:flex;
+  flex-wrap:wrap;
+  gap:1em;
 }
 .reading-saga:first-of-type .saga-heading {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: none;
+  margin-top:0;
+  padding-top:0;
+  border-top:none;
 }
 .saga-index {
-  font-size: 2.6em;
-  line-height: 0.85;
-  color: #ffffff2e;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  font-size:2.6em;
+  line-height:.85;
+  color:#ffffff2e;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
 }
 .saga-titles {
-  flex: 1;
+  flex:1;
 }
 .saga-kicker {
-  display: block;
-  color: #ff7a0d;
-  font-size: 0.7em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-bottom: 0.2em;
+  display:block;
+  color:#ff7a0d;
+  font-size:.7em;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  margin-bottom:.2em;
 }
 .saga-heading h2 {
-  margin: 0;
-  font-size: 1.4em;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  margin:0;
+  font-size:1.4em;
+  font-weight:600;
+  letter-spacing:.02em;
+  text-transform:uppercase;
 }
 .saga-count {
-  color: #ffffff55;
-  font-size: 0.75em;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding-bottom: 0.2em;
+  color:#fff5;
+  font-size:.75em;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  padding-bottom:.2em;
 }
 .timeline {
-  position: relative;
-  padding: 0.4em 0 0.4em 2.4em;
+  position:relative;
+  padding:.4em 0 .4em 2.4em;
 }
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 0.55em;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: #ff7a0d;
-  opacity: 0.75;
+.timeline:before {
+  content:"";
+  position:absolute;
+  left:.55em;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:#ff7a0d;
+  opacity:.75;
 }
-.side-timeline::before {
-  background: repeating-linear-gradient(to bottom, #6fb3e0 0 6px, transparent 6px 12px);
-  opacity: 0.6;
+.side-timeline:before {
+  background:repeating-linear-gradient(to bottom,#6fb3e0 0 6px,transparent 6px 12px);
+  opacity:.6;
 }
 .library-body {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 2em clamp(1em, 4vw, 3em) 5em;
+  max-width:1000px;
+  margin:0 auto;
+  padding:2em clamp(1em,4vw,3em) 5em;
 }
 .library-heading {
-  margin-bottom: 1.2em;
+  margin-bottom:1.2em;
 }
 .library-kicker {
-  color: #6fb3e0;
-  font-size: 0.7em;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  color:#6fb3e0;
+  font-size:.7em;
+  letter-spacing:.14em;
+  text-transform:uppercase;
 }
 .library-heading h2 {
-  margin: 0.1em 0;
-  font-size: 1.6em;
-  font-weight: 600;
-  text-transform: uppercase;
+  margin:.1em 0;
+  font-size:1.6em;
+  font-weight:600;
+  text-transform:uppercase;
 }
 .library-heading p {
-  margin: 0;
-  color: #ffffff66;
-  font-size: 0.8em;
+  margin:0;
+  color:#fff6;
+  font-size:.8em;
 }
 @media (max-width: 900px) {
   .reading-body {
-    display: block;
+    display:block;
   }
   .reading-nav {
-    position: static;
-    width: auto;
-    flex-direction: row;
-    flex-wrap: wrap;
-    margin-bottom: 1em;
+    position:static;
+    width:auto;
+    max-width:100%;
+    flex-direction:row;
+    flex-wrap:wrap;
+    margin-bottom:1em;
+    overflow-x:hidden;
   }
   .nav-item {
-    border-left: none;
-    border-bottom: 2px solid transparent;
-    font-size: 0.72em;
+    min-width:0;
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    border-left:none;
+    border-bottom:2px solid transparent;
+    font-size:.72em;
   }
-  .reading-topbar p {
-    display: none;
+  .nav-item:before {
+    display:none;
   }
-  .saga-count {
-    display: none;
+  .nav-item.active {
+    border-bottom-color:var(--menu-accent);
+  }
+  .reading-topbar p, .saga-count {
+    display:none;
   }
 }
-
-:global(html), :global(body) {
-  max-width: 100%;
-  overflow-x: hidden;
+html, body {
+  max-width:100%;
+  overflow-x:hidden;
 }
-@media (max-width: 700px) {
+@media (max-width: 700px),(max-height: 540px) {
   .reading-home {
-    max-width: 100vw;
-    overflow-x: hidden;
+    max-width:100%;
+    height:100dvh;
+    font-size:clamp(11px,min(3.2vw,3.6vh),15px);
+    overflow-x:hidden;
   }
   .reading-topbar {
-    position: static;
-    padding: 0.6em 0.75em 0;
+    position:static;
+    padding:.6em max(.75em,env(safe-area-inset-right)) 0 max(.75em,env(safe-area-inset-left));
   }
   .topbar-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.45em;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"brand lang" "stores data";
+    align-items:center;
+    gap:.45em .5em;
   }
   .brand-title {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.18em;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:.18em;
+  }
+  .brand {
+    padding-left:0;
   }
   .brand-wordmark {
-    height: 1.28em;
+    height:1.15em;
+    max-height:20px;
+  }
+  .brand-tololo {
+    display:none;
   }
   .brand-title span {
-    font-size: 1.02em;
-    letter-spacing: 0.16em;
-    line-height: 1;
+    font-size:.92em;
+    letter-spacing:.14em;
+    line-height:1;
   }
   .reading-topbar p {
-    display: none;
+    display:none;
   }
   .topbar-actions {
-    width: 100%;
-    justify-content: flex-start;
-    gap: 0.4em;
+    display:contents;
   }
   .topbar-stores {
-    width: 100%;
-    justify-content: flex-start;
-    gap: 0.35em;
-    margin-right: 0;
+    grid-area:stores;
+    width:auto;
+    justify-content:flex-start;
+    gap:.3em;
+    margin-right:0;
+  }
+  .topbar-data {
+    grid-area:data;
+    justify-content:flex-end;
+    gap:.3em;
+  }
+  .home-data-message {
+    grid-column:1 / -1;
   }
   .home-store-label {
-    font-size: 0.66em;
+    font-size:.62em;
   }
-  .home-data-button {
-    font-size: 0.68em;
-    padding: 0.28em 0.45em;
+  .home-data-button, .language-toggle button {
+    --button-height: 20px;
+    padding:0 7px;
+    font-size:.64em;
   }
   .language-toggle.compact {
-    margin-left: auto;
+    grid-area:lang;
+    justify-self:end;
+    margin-left:0;
   }
   .topbar-tabs {
-    margin-top: 0.45em;
-    gap: 0.9em;
-    max-width: 100%;
-    overflow-x: auto;
+    margin-top:.45em;
+    overflow-x:auto;
   }
   .tab {
-    font-size: 0.72em;
-    padding: 0.35em 0;
-    white-space: nowrap;
+    flex:0 0 auto;
+    padding:.4em .5em;
+    font-size:.68em;
   }
   .reading-body {
-    padding: 0.9em 0.8em 4em;
-    overflow-x: hidden;
+    padding:.9em max(.8em,env(safe-area-inset-right)) calc(4em + env(safe-area-inset-bottom))
+      max(.8em,env(safe-area-inset-left));
+    overflow-x:hidden;
   }
   .reading-nav {
-    gap: 0.1em 0.7em;
-    margin-bottom: 0.8em;
+    gap:.25em .45em;
+    margin-bottom:.8em;
   }
   .reading-nav .nav-item {
-    padding: 0.3em 0.45em;
-    font-size: 0.68em;
+    padding:.3em .45em;
+    font-size:.68em;
   }
   .reading-resume {
-    flex-wrap: wrap;
-    padding: 0.8em;
-    gap: 0.6em;
+    flex-wrap:wrap;
+    padding:.8em;
+    gap:.6em;
   }
   .reading-resume h3 {
-    font-size: 1em;
+    font-size:1em;
   }
   .resume-text {
-    display: none;
+    display:none;
   }
   .install-banner {
-    padding: 0.8em;
+    padding:.8em;
   }
   .saga-heading {
-    margin: 2em 0 0.8em;
+    margin:2em 0 .8em;
   }
   .saga-heading h2 {
-    font-size: 1.15em;
+    font-size:1.15em;
   }
   .saga-index {
-    font-size: 2em;
+    font-size:2em;
   }
   .manga-notice {
-    padding: 0.7em;
-    gap: 0.6em;
-    flex-wrap: wrap;
+    padding:.7em;
+    gap:.6em;
+    flex-wrap:wrap;
   }
   .manga-notice img {
-    width: 64px;
+    width:64px;
   }
   .next-unread-fab {
-    right: 0.7rem;
-    bottom: 0.7rem;
+    right:max(.7rem,env(safe-area-inset-right));
+    bottom:max(.7rem,env(safe-area-inset-bottom));
+  }
+  .reading-next-game {
+    flex-wrap:wrap;
+  }
+  .reading-next-game a {
+    flex:none;
   }
 }
 </style>

@@ -23,5 +23,6 @@ module.exports = {
     'vite.config.ts',
     '.eslintrc.cjs',
     'public/sw.js',
+    'public/vendor/**',
   ],
 };

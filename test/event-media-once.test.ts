@@ -74,14 +74,28 @@ describe('chapter-start PV played state', () => {
     expect(simulator).not.toContain('if (start && !hasRead) {');
   });
 
-  it('keeps dedicated PV buttons from continuing into the chapter', () => {
+  it('plays home PV/ED/credits standalone without chapter or progress changes', () => {
     expect(orderView).toContain("(event: 'open-media', key: string): void");
     expect(orderView).toContain('@open-media="emit(\'open-media\', $event.key)"');
     expect(orderView).toContain('@click="emit(\'open-media\', media.key)"');
     expect(simulator).toContain('@open-media="openMediaFromMenu"');
-    expect(simulator).toContain('function openMediaFromMenu(key: string) {');
-    expect(simulator).toContain("mediaAutoContinue.value = eventMediaByKey(key)?.kind !== 'pv';");
+    expect(simulator).toContain('const standaloneMedia = ref(false);');
+    const menuStart = simulator.indexOf('function openMediaFromMenu(key: string) {');
+    const menuBody = simulator.slice(menuStart, simulator.indexOf('\n}', menuStart));
+    expect(menuBody).toContain('playCreditsFromStageMap(key, true)');
+    expect(menuBody).toContain('openStory(key, false, false, true)');
+    expect(menuBody).not.toContain("eventMediaByKey(key)?.kind !== 'pv'");
+    expect(simulator).toContain('openStory(storyKey, false, true, returnHome);');
+    const openStart = simulator.indexOf('function openStory(');
+    const openBody = simulator.slice(openStart, simulator.indexOf('\n}', openStart));
+    expect(openBody).toContain('standaloneMedia.value = homeMedia;');
+    expect(openBody).toContain('trackReadingProgress.value = !homeMedia;');
+    expect(openBody).toContain('resumePromptAllowed.value = !homeMedia;');
+    expect(openBody).toContain('mediaAutoContinue.value = false;');
+    expect(openBody).toContain('if (!homeMedia) {');
     expect(simulator).toContain(':auto-continue="mediaAutoContinueForView"');
+    expect(simulator).toContain(':track-progress="!standaloneMedia"');
+    expect(eventMediaView).toContain('if (props.trackProgress !== false) {');
     expect(eventMediaView).toContain('if (props.autoContinue !== false && props.next) {');
     expect(eventMediaView).toContain("emit('home');");
   });

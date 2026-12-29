@@ -5,7 +5,8 @@ import {
 } from 'vue';
 
 import AnimatedText from './AnimatedText.vue';
-import CgDirtyEffect from './CgDirtyEffect.vue';
+import PortraitGlowFilterDefs from '../common/PortraitGlowFilterDefs.vue';
+import CgEffectsLayer from './CgEffectsLayer.vue';
 import SpriteImageView from '../media/SpriteImage.vue';
 import type { HistoryLine, SpriteImage } from '../../story/interpreter';
 import { isCgArtwork, resolveCoverGeometry } from '../../story/coverGeometry';
@@ -34,6 +35,7 @@ import {
 import { settings } from '../../story/settings';
 import { gamepadStatus } from '../../story/gamepadStatus';
 import { readerDialogVmin, readerUsesNormalizedLayout } from '../../story/readerLayout';
+import { forceLandscapeActive, logicalViewportSize } from '../../story/viewport';
 import {
   NATIVE_ANIMATION_SPEED,
   type AnimationEffectId, type ResolvedEffectControl,
@@ -79,6 +81,7 @@ const props = defineProps<{
   remote: Set<string>,
   textHtml: string,
   textHeight?: string,
+  textWidth?: number | null,
   popCharAnimationInterval?: number,
   /** Typewriter reveal enabled; false renders every new line instantly. */
   typewriterEnabled?: boolean,
@@ -151,6 +154,8 @@ const typewriterEnabled = computed(() => {
   return props.reduceMotion !== true;
 });
 
+/** Held skim keeps the box open/visible while transitions are skipped. */
+const skimReading = ref(false);
 const textBox = ref<HTMLDivElement>();
 const narratorName = ref<HTMLDivElement>();
 const dialogCorner = ref<HTMLDivElement>();
@@ -160,6 +165,8 @@ const dialogFrame = ref({ width: 0, height: 0, unit: 0 });
 let dialogFrameObserver: ResizeObserver | undefined;
 const textAnimating = ref(false);
 const textFit = ref(1);
+/** Logical viewport (swapped under the Safari/iOS rotated landscape fallback). */
+const viewportSize = ref(logicalViewportSize());
 /** Shrink long speaker/narrator names to stay inside the raised name tab. */
 function fitNarratorName() {
   const element = narratorName.value;
@@ -168,8 +175,14 @@ function fitNarratorName() {
   }
   element.style.setProperty('--narrator-fit', '1');
   const span = element.querySelector('span') as HTMLElement | null;
-  const natural = span?.getBoundingClientRect().width ?? element.scrollWidth;
-  const vmin = readerDialogVmin(window.innerWidth, window.innerHeight, readerUsesNormalizedLayout() ? 'normalized' : 'native');
+  // offsetWidth is layout width unaffected by ancestor CSS rotation.
+  const natural = Math.max(1, span?.offsetWidth || element.scrollWidth);
+  const { width, height } = viewportSize.value;
+  const vmin = readerDialogVmin(
+    width,
+    height,
+    readerUsesNormalizedLayout(width, height) ? 'normalized' : 'native',
+  );
   // Raised tab ends at the 45.08vmin bevel; text starts 4.3vmin in. Both
   // scale with the UI size, while the name font also scales with text size.
   const uiScale = settings.uiSize / 100;
@@ -179,6 +192,8 @@ function fitNarratorName() {
 }
 const fxBackgroundStyle = ref<Record<string, string>>({});
 const fxMaskOpacity = ref(0);
+/** BlackMask1 finished covering; keep the settled black backdrop behind UI. */
+const fxMaskSettled = ref(false);
 interface PointPanel {
   left: string;
   width: string;
@@ -191,6 +206,8 @@ interface PointPanel {
   backgroundRepeat: string;
 }
 const fxBlackPoint = ref<PointPanel[] | null>(null);
+/** BlackPoint1 finished covering; keep panels as backdrop but below dialogue/portraits. */
+const fxBlackPointSettled = ref(false);
 const eyeOverlay = ref<{ url: string; opacity: number } | null>(null);
 /** True from eye-open activation until the held dialogue turn is committed. */
 const eyeRevealPending = ref(false);
@@ -236,15 +253,41 @@ function isPortraitDimmed(sprite: SpriteImage, index: number): boolean {
   previousPortraitDim.set(key, dimmed);
   return dimmed;
 }
-let fxRaf: number | undefined;
-let fxDelayTimer: ReturnType<typeof setTimeout> | undefined;
 let eyeOpenRaf: number | undefined;
-let clipQueue: { name: string; speed: number; delaySeconds?: number }[] = [];
 type FxClipRequest = { name: string; speed: number; delaySeconds?: number };
-let activeFxClip: FxClipRequest | null = null;
+type FxChannel = 'mask' | 'camera';
+interface FxRunner {
+  raf?: number;
+  timer?: ReturnType<typeof setTimeout>;
+  queue: FxClipRequest[];
+  active: FxClipRequest | null;
+}
 const MASK_FX_CLIP_NAMES: ReadonlySet<string> = new Set([
   'BlackMask1', 'BlackMask2', 'BlackPoint1', 'BlackPoint2',
 ]);
+function createFxRunner(): FxRunner {
+  return { queue: [], active: null };
+}
+/** Mask wipes and camera shake are independent native controllers/states, so
+ * a shake/effect clip on a later line must not cancel a running BlackMask fade. */
+const maskFxRunner = createFxRunner();
+const cameraFxRunner = createFxRunner();
+function fxRunner(channel: FxChannel): FxRunner {
+  return channel === 'mask' ? maskFxRunner : cameraFxRunner;
+}
+function clearFxRunner(runner: FxRunner): void {
+  // The shared runner object is intentionally cleared in place.
+  /* eslint-disable no-param-reassign */
+  if (runner.timer !== undefined) {
+    clearTimeout(runner.timer);
+    runner.timer = undefined;
+  }
+  if (runner.raf !== undefined) {
+    cancelAnimationFrame(runner.raf);
+    runner.raf = undefined;
+  }
+  /* eslint-enable no-param-reassign */
+}
 /** Motion source of a native clip: mask wipes vs camera transforms. */
 function clipControl(name: string): { enabled: boolean } {
   const resolved = MASK_FX_CLIP_NAMES.has(name) ? masksControl.value : cameraControl.value;
@@ -259,7 +302,19 @@ function clipControl(name: string): { enabled: boolean } {
 function resetFxVisuals() {
   fxBackgroundStyle.value = {};
   fxMaskOpacity.value = 0;
+  fxMaskSettled.value = false;
   fxBlackPoint.value = null;
+  fxBlackPointSettled.value = false;
+}
+function resetChannelVisuals(channel: FxChannel): void {
+  if (channel === 'mask') {
+    fxMaskOpacity.value = 0;
+    fxMaskSettled.value = false;
+    fxBlackPoint.value = null;
+    fxBlackPointSettled.value = false;
+  } else {
+    fxBackgroundStyle.value = {};
+  }
 }
 
 // Native AVGBackgroundController.ControlledShake (AVGEffectType 40): DOTween
@@ -385,12 +440,13 @@ watch(
 function blackPointPanels(x: number) {
   // Uniform cover scale preserves the native aspect ratio on every viewport
   // (zooming into the effect when needed instead of stretching its height).
+  const { width: viewportWidth, height: viewportHeight } = viewportSize.value;
   const unit = Math.max(
-    window.innerWidth / NATIVE_STAGE_WIDTH,
-    window.innerHeight / NATIVE_STAGE_HEIGHT,
+    viewportWidth / NATIVE_STAGE_WIDTH,
+    viewportHeight / NATIVE_STAGE_HEIGHT,
   );
-  const centerX = window.innerWidth / 2 + x * unit;
-  const centerY = window.innerHeight / 2;
+  const centerX = viewportWidth / 2 + x * unit;
+  const centerY = viewportHeight / 2;
   // Native prefab RectTransforms: anchors stretch vertically in the 100-unit
   // parent, so sizeDelta height 1052 yields a 1152-unit full-stage panel.
   // Both children have localScale.x = 4 (displayed widths 3380 / 2160), and
@@ -431,63 +487,103 @@ function blackPointPanels(x: number) {
 }
 
 function clipTransform(sx: number, sy: number, deg: number, tx: number, ty: number): string {
-  const unit = Math.max(1, window.innerWidth) / NATIVE_STAGE_WIDTH;
+  // Native prologue/eye clips use 2048x1152 NewAVG stage units, matching
+  // sprite placement and controller shake. Derived from width alone, 16:10
+  // and other non-16:9 viewports over-translate the camera relative to the
+  // rest of the stage.
+  const { width, height } = viewportSize.value;
+  const unit = Math.min(
+    Math.max(1, width) / NATIVE_STAGE_WIDTH,
+    Math.max(1, height) / NATIVE_STAGE_HEIGHT,
+  );
   return `translate(${tx * unit}px, ${-ty * unit}px) `
     + `rotate(${deg}deg) scale(${sx}, ${sy})`;
 }
 
-function startNextFxClip() {
-  if (fxDelayTimer !== undefined) {
-    clearTimeout(fxDelayTimer);
-    fxDelayTimer = undefined;
-  }
-  if (fxRaf !== undefined) {
-    cancelAnimationFrame(fxRaf);
-    fxRaf = undefined;
-  }
-  const request = clipQueue.shift();
+function startNextFxClip(channel: FxChannel) {
+  const runner = fxRunner(channel);
+  clearFxRunner(runner);
+  const request = runner.queue.shift();
   if (!request) {
-    activeFxClip = null;
+    runner.active = null;
     return;
   }
-  activeFxClip = request;
+  runner.active = request;
   const control = clipControl(request.name);
   if (!control.enabled) {
-    activeFxClip = null;
-    resetFxVisuals();
-    startNextFxClip();
+    runner.active = null;
+    resetChannelVisuals(channel);
+    startNextFxClip(channel);
     return;
   }
   const begin = () => {
-    fxDelayTimer = undefined;
+    runner.timer = undefined;
     const started = performance.now();
+    if (channel === 'mask') {
+      if (request.name.includes('BlackPoint')) {
+        // A newly entering BlackPoint clip owns the foreground wipe again.
+        fxBlackPointSettled.value = false;
+      } else {
+        fxMaskSettled.value = false;
+      }
+    } else if (request.name === 'RunFast') {
+      fxMaskSettled.value = false;
+    }
     const step = (now: number) => {
       const clip = request.name as NativeClipName;
       const frame = samplePrologueClip(clip, now - started, request.speed, NATIVE_ANIMATION_SPEED);
-      const {
-        scaleX, scaleY, rotationDeg, positionX, positionY,
-      } = frame;
-      fxBackgroundStyle.value = {
-        transform: clipTransform(scaleX, scaleY, rotationDeg, positionX, positionY),
-        filter: `brightness(${frame.backgroundShade})`,
-      };
-      fxMaskOpacity.value = Math.min(1, Math.max(0, frame.blackMaskAlpha));
-      fxBlackPoint.value = frame.blackPointX === null ? null : blackPointPanels(frame.blackPointX);
+      if (channel === 'mask') {
+        if (request.name.includes('BlackPoint')) {
+          fxBlackPoint.value = frame.blackPointX === null
+            ? null
+            : blackPointPanels(frame.blackPointX);
+        } else {
+          fxMaskOpacity.value = Math.min(1, Math.max(0, frame.blackMaskAlpha));
+        }
+      } else {
+        const {
+          scaleX, scaleY, rotationDeg, positionX, positionY,
+        } = frame;
+        fxBackgroundStyle.value = {
+          transform: clipTransform(scaleX, scaleY, rotationDeg, positionX, positionY),
+          filter: `brightness(${frame.backgroundShade})`,
+        };
+        // RunFast is the one camera clip that also drives the BlackMask alpha.
+        if (request.name === 'RunFast') {
+          fxMaskOpacity.value = Math.min(1, Math.max(0, frame.blackMaskAlpha));
+        }
+      }
       if (frame.done) {
-        fxRaf = undefined;
-        activeFxClip = null;
-        if (clipQueue.length > 0) {
-          startNextFxClip();
+        runner.raf = undefined;
+        runner.active = null;
+        if (channel === 'mask') {
+          if (request.name === 'BlackPoint2') {
+            // The reveal panels end fully offscreen left: the cover is gone,
+            // never leave stale panels detectable as an unresolved mask.
+            fxBlackPoint.value = null;
+            fxBlackPointSettled.value = false;
+          } else if (request.name === 'BlackPoint1') {
+            // Cover reached: keep the panels as the black backdrop behind the
+            // script's [blank] dialogue/portraits until the scripted reveal.
+            fxBlackPointSettled.value = true;
+          } else if (request.name === 'BlackMask1') {
+            fxMaskSettled.value = true;
+          } else if (request.name === 'BlackMask2') {
+            fxMaskSettled.value = false;
+          }
+        }
+        if (runner.queue.length > 0) {
+          startNextFxClip(channel);
         }
         return;
       }
-      fxRaf = requestAnimationFrame(step);
+      runner.raf = requestAnimationFrame(step);
     };
-    fxRaf = requestAnimationFrame(step);
+    runner.raf = requestAnimationFrame(step);
   };
   const delayMs = Math.max(0, request.delaySeconds ?? 0) * 1000;
   if (delayMs > 0) {
-    fxDelayTimer = setTimeout(begin, delayMs);
+    runner.timer = setTimeout(begin, delayMs);
   } else {
     begin();
   }
@@ -495,53 +591,99 @@ function startNextFxClip() {
 
 let lastPlayedFxRevision = 0;
 watch(() => props.fxClips, (clips) => {
-  if (fxDelayTimer !== undefined) {
-    clearTimeout(fxDelayTimer);
-    fxDelayTimer = undefined;
-  }
-  if (fxRaf !== undefined) {
-    cancelAnimationFrame(fxRaf);
-    fxRaf = undefined;
-  }
   if (!clips?.length) {
-    clipQueue = [];
-    activeFxClip = null;
+    [maskFxRunner, cameraFxRunner].forEach((runner) => {
+      // Shared runners are intentionally cleared in place.
+      /* eslint-disable no-param-reassign */
+      clearFxRunner(runner);
+      runner.queue = [];
+      runner.active = null;
+      /* eslint-enable no-param-reassign */
+    });
     resetFxVisuals();
     return;
   }
   // StoryTeller keeps an append-only cue log; play only newly added clips.
   const fresh = clips.filter(({ revision }) => revision > lastPlayedFxRevision);
   if (fresh.length === 0) {
-    activeFxClip = null;
     return;
   }
-  activeFxClip = null;
   lastPlayedFxRevision = fresh[fresh.length - 1].revision;
-  clipQueue = fresh.map(({ name, speed, delaySeconds }) => ({ name, speed, delaySeconds }));
-  // Keep the previous clip's final painted frame (e.g. BlackPoint1's opaque
-  // halftone cover) until the incoming clip's first sampled frame replaces it.
-  // Clearing here exposed the new background for a frame between the cover and
-  // the reveal wipe (BlackPoint2). resetFxVisuals() still runs on skip/unmount.
-  startNextFxClip();
+  const maskClips = fresh
+    .filter(({ name }) => MASK_FX_CLIP_NAMES.has(name))
+    .map(({ name, speed, delaySeconds }) => ({ name, speed, delaySeconds }));
+  const cameraClips = fresh
+    .filter(({ name }) => !MASK_FX_CLIP_NAMES.has(name))
+    .map(({ name, speed, delaySeconds }) => ({ name, speed, delaySeconds }));
+  if (maskClips.length > 0) {
+    clearFxRunner(maskFxRunner);
+    maskFxRunner.active = null;
+    maskFxRunner.queue = maskClips;
+    startNextFxClip('mask');
+  }
+  if (cameraClips.length > 0) {
+    clearFxRunner(cameraFxRunner);
+    cameraFxRunner.active = null;
+    cameraFxRunner.queue = cameraClips;
+    startNextFxClip('camera');
+  }
 });
+
+/** Native BlackMask/WhiteMask share one Animator Image; a new mask state
+ *  (e.g. WhiteMask1/2 or a BlackMask) replaces the whole mask clip/state. */
+function cancelMaskFx(): void {
+  clearFxRunner(maskFxRunner);
+  maskFxRunner.queue = [];
+  maskFxRunner.active = null;
+  resetChannelVisuals('mask');
+}
+
+/** Counterpart reveal needed for an unresolved cover, or 'running' when a
+ *  cover/reveal transition is still active; null when no cover remains. */
+function unresolvedMaskCounterpart(): 'BlackPoint2' | 'BlackMask2' | 'running' | null {
+  const queued = [maskFxRunner.active?.name, ...maskFxRunner.queue.map((clip) => clip.name)];
+  const cameraQueued = [
+    cameraFxRunner.active?.name,
+    ...cameraFxRunner.queue.map((clip) => clip.name),
+  ];
+  const pointReveal = queued.includes('BlackPoint2');
+  const maskReveal = queued.includes('BlackMask2');
+  if (queued.includes('BlackPoint1')) {
+    // A BlackPoint1 wipe is still playing; wait for its cover handoff.
+    return 'running';
+  }
+  if (fxBlackPoint.value !== null) {
+    return pointReveal ? 'running' : 'BlackPoint2';
+  }
+  if (queued.includes('BlackMask1') || cameraQueued.includes('RunFast')) {
+    // BlackMask1/RunFast are still fading the shared black mask to opaque.
+    return 'running';
+  }
+  if (maskReveal) {
+    return 'running';
+  }
+  if (fxMaskOpacity.value > 0.001) {
+    return maskReveal ? 'running' : 'BlackMask2';
+  }
+  return null;
+}
+
+/** True while a BlackMask/BlackPoint cover is opaque, running, or queued. */
+function hasUnresolvedBlackMask(): boolean {
+  return unresolvedMaskCounterpart() !== null;
+}
 
 /** Stop the active clip (only when it belongs to the disabled effect). */
 function stopActiveFxClipFor(name: string): void {
-  if (!activeFxClip || MASK_FX_CLIP_NAMES.has(activeFxClip.name)
-    !== MASK_FX_CLIP_NAMES.has(name)) {
+  const channel: FxChannel = MASK_FX_CLIP_NAMES.has(name) ? 'mask' : 'camera';
+  const runner = fxRunner(channel);
+  if (!runner.active) {
     return;
   }
-  if (fxDelayTimer !== undefined) {
-    clearTimeout(fxDelayTimer);
-    fxDelayTimer = undefined;
-  }
-  if (fxRaf !== undefined) {
-    cancelAnimationFrame(fxRaf);
-    fxRaf = undefined;
-  }
-  activeFxClip = null;
-  resetFxVisuals();
-  startNextFxClip();
+  clearFxRunner(runner);
+  runner.queue = [];
+  runner.active = null;
+  resetChannelVisuals(channel);
 }
 
 /** Stop eye-open and clear its overlay/background transform. */
@@ -635,7 +777,12 @@ function measureDialogFrame() {
   const style = getComputedStyle(element);
   const width = Number.parseFloat(style.width);
   const height = Number.parseFloat(style.height);
-  const unit = readerDialogVmin(window.innerWidth, window.innerHeight, readerUsesNormalizedLayout() ? 'normalized' : 'native');
+  const viewport = viewportSize.value;
+  const unit = readerDialogVmin(
+    viewport.width,
+    viewport.height,
+    readerUsesNormalizedLayout(viewport.width, viewport.height) ? 'normalized' : 'native',
+  );
   if (!Number.isFinite(width) || !Number.isFinite(height) || unit <= 0) {
     return;
   }
@@ -760,9 +907,8 @@ const backgroundSlowInImageStyle = computed(() => {
     ? resolveBackgroundImageStyle(overlay.url, overlay.style)
     : {};
 });
-const viewportSize = ref({ width: window.innerWidth, height: window.innerHeight });
 function countViewportResize() {
-  viewportSize.value = { width: window.innerWidth, height: window.innerHeight };
+  viewportSize.value = logicalViewportSize();
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   measureStage();
   fitNarratorName();
@@ -814,6 +960,8 @@ const emit = defineEmits<{
   (event: 'unhide'): void,
   (event: 'update:textHeight', value: number): void,
   (event: 'reset:textHeight'): void,
+  (event: 'update:textWidth', value: number): void,
+  (event: 'reset:textWidth'): void,
 }>();
 
 interface RunningDialogTransition {
@@ -867,16 +1015,25 @@ let heldDialogAnimations: Animation[] = [];
 let dialogTimer: ReturnType<typeof setTimeout> | undefined;
 let suppressNextDialogReveal = false;
 const nodeRevealPending = ref(false);
+const nodeSpriteRevealPending = ref(false);
+/** Inline boss cut-in: hold portraits/textbox until the curtain has lifted. */
+const cutinRevealPending = ref(false);
 /** Fresh mounts start with no line yet: keep the empty box hidden until its reveal. */
 const dialogPreReveal = ref(true);
-/** Held skim keeps the box open/visible: only background/portrait motion runs. */
-const skimReading = ref(false);
 let nodeRevealTimer: ReturnType<typeof setTimeout> | undefined;
+let nodeSpriteRevealTimer: ReturnType<typeof setTimeout> | undefined;
 
 function clearNodeRevealTimer() {
   if (nodeRevealTimer !== undefined) {
     clearTimeout(nodeRevealTimer);
     nodeRevealTimer = undefined;
+  }
+}
+
+function clearNodeSpriteRevealTimer() {
+  if (nodeSpriteRevealTimer !== undefined) {
+    clearTimeout(nodeSpriteRevealTimer);
+    nodeSpriteRevealTimer = undefined;
   }
 }
 
@@ -921,10 +1078,36 @@ function prepareDialogForVideo() {
   clearNodeRevealTimer();
   cancelRunningDialog();
   clearHeldDialogAnimations();
+  cutinRevealPending.value = false;
   nodeRevealPending.value = false;
   eyeRevealPending.value = false;
   suppressNextDialogReveal = false;
   dialogPreReveal.value = true;
+}
+
+/**
+ * Inline boss cut-in: hide both portraits and textbox while the movie/curtain
+ * is up, and hold the next line in its pre-entrance pose until the curtain
+ * finishes lifting. The reaction line then reveals like a fresh story node.
+ */
+function prepareCutinReveal() {
+  prepareDialogForVideo();
+  nodeSpriteRevealPending.value = true;
+  cutinRevealPending.value = true;
+}
+
+function cancelCutinReveal() {
+  cutinRevealPending.value = false;
+}
+
+/** Curtain fully lifted: run the normal node-start portrait/textbox reveal. */
+function revealAfterCutin() {
+  if (!cutinRevealPending.value) return;
+  cutinRevealPending.value = false;
+  nodeRevealPending.value = false;
+  nodeSpriteRevealPending.value = false;
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  playDialogReveal();
 }
 
 function dialogMotionEnabled(): boolean {
@@ -948,6 +1131,14 @@ function playDialogReveal() {
   clearNodeRevealTimer();
   cancelRunningDialog();
   clearHeldDialogAnimations();
+  if (cutinRevealPending.value) {
+    // Inline boss cut-in still behind its curtain: keep the box hidden until
+    // revealAfterCutin() fires after the curtain has fully faded out.
+    nodeRevealPending.value = true;
+    dialogPreReveal.value = false;
+    suppressNextDialogReveal = false;
+    return;
+  }
   if (skimReading.value) {
     // Fast-reading keeps the dialogue box open instead of collapsing between
     // turns; new lines simply swap their text in place.
@@ -1156,9 +1347,33 @@ watch(() => props.nodeTransitionActive, (active, previous) => {
     playDialogReveal();
   }, fadeMs);
 });
+watch(() => props.nodeTransitionActive, (active) => {
+  if (active) {
+    cutinRevealPending.value = false;
+    clearNodeSpriteRevealTimer();
+    nodeSpriteRevealPending.value = true;
+    return;
+  }
+  if (!nodeSpriteRevealPending.value) {
+    return;
+  }
+  clearNodeSpriteRevealTimer();
+  const fadeMs = masksEnabled.value ? 280 : 0;
+  nodeSpriteRevealTimer = setTimeout(() => {
+    nodeSpriteRevealTimer = undefined;
+    nodeSpriteRevealPending.value = false;
+  }, fadeMs);
+});
 watch(textboxEnabled, (enabled) => {
   if (!enabled) {
-    cancelRunningDialog();
+    // A toggle mid-hide must finish the outgoing transition and run its
+    // pending line advance, not cancel the WAAPI animations and leave the
+    // reader waiting for another input.
+    if (runningDialog?.direction === 'out') {
+      skipDialogTransition();
+    } else {
+      cancelRunningDialog();
+    }
     clearHeldDialogAnimations();
   }
 });
@@ -1172,23 +1387,14 @@ watch(() => [props.history, props.hideText], ([history, hideText]) => {
 /** Player-requested skip: finish native camera/mask/eye motion immediately. */
 function skipPresentationAnimation() {
   let skipped = false;
-  if (fxDelayTimer !== undefined) {
-    clearTimeout(fxDelayTimer);
-    fxDelayTimer = undefined;
-    activeFxClip = null;
-    clipQueue = [];
-    resetFxVisuals();
-    skipped = true;
-  }
-  if (fxRaf !== undefined || clipQueue.length > 0
-    || Object.keys(fxBackgroundStyle.value).length > 0 || fxMaskOpacity.value > 0) {
-    if (fxRaf !== undefined) {
-      cancelAnimationFrame(fxRaf);
-      fxRaf = undefined;
-    }
-    activeFxClip = null;
-    clipQueue = [];
-    resetFxVisuals();
+  // Native BlackMask/BlackPoint wipes keep running while dialogue advances;
+  // only camera clips are skipped by the player's advance.
+  if (cameraFxRunner.timer !== undefined || cameraFxRunner.raf !== undefined
+    || cameraFxRunner.queue.length > 0 || Object.keys(fxBackgroundStyle.value).length > 0) {
+    clearFxRunner(cameraFxRunner);
+    cameraFxRunner.active = null;
+    cameraFxRunner.queue = [];
+    fxBackgroundStyle.value = {};
     skipped = true;
   }
   if (eyeOpenRaf !== undefined) {
@@ -1216,19 +1422,19 @@ function skipPresentationAnimation() {
  * poses are left alone; toggling reduced motion off resumes future clips.
  */
 function stopActivePrologueMotion() {
-  if (fxDelayTimer !== undefined) {
-    clearTimeout(fxDelayTimer);
-    fxDelayTimer = undefined;
-    activeFxClip = null;
-    clipQueue = [];
-    resetFxVisuals();
-  } else if (fxRaf !== undefined || clipQueue.length > 0) {
-    if (fxRaf !== undefined) {
-      cancelAnimationFrame(fxRaf);
-      fxRaf = undefined;
+  let cleared = false;
+  [maskFxRunner, cameraFxRunner].forEach((runner) => {
+    if (runner.timer !== undefined || runner.raf !== undefined || runner.queue.length > 0) {
+      // Shared runners are intentionally cleared in place.
+      /* eslint-disable no-param-reassign */
+      clearFxRunner(runner);
+      runner.active = null;
+      runner.queue = [];
+      /* eslint-enable no-param-reassign */
+      cleared = true;
     }
-    activeFxClip = null;
-    clipQueue = [];
+  });
+  if (cleared) {
     resetFxVisuals();
   }
   if (eyeOpenRaf !== undefined) {
@@ -1310,6 +1516,7 @@ function setSkimReading(active: boolean): void {
   cancelRunningDialog();
   clearHeldDialogAnimations();
   clearNodeRevealTimer();
+  cutinRevealPending.value = false;
   nodeRevealPending.value = false;
   dialogPreReveal.value = false;
 }
@@ -1346,6 +1553,9 @@ defineExpose({
   playDialogHide,
   playNarratorExit,
   prepareDialogForVideo,
+  prepareCutinReveal,
+  cancelCutinReveal,
+  revealAfterCutin,
   keepDialogOpenForNextLine,
   skipDialogTransition,
   skipPresentationAnimation,
@@ -1353,6 +1563,9 @@ defineExpose({
   advanceFast,
   setSkimReading,
   cancelControllerShake,
+  cancelMaskFx,
+  hasUnresolvedBlackMask,
+  unresolvedMaskCounterpart,
 });
 function emitClick(event: MouseEvent) {
   if (props.history) {
@@ -1377,7 +1590,7 @@ function emitClick(event: MouseEvent) {
 
 const backgroundSpace = ref<HTMLDivElement>();
 /** Reactive stage box measured from the real story container, not just vw/vh. */
-const stageMetrics = ref({ width: window.innerWidth, height: window.innerHeight });
+const stageMetrics = ref(logicalViewportSize());
 let stageObserver: ResizeObserver | undefined;
 function measureStage() {
   const div = backgroundSpace.value;
@@ -1402,12 +1615,13 @@ function computeCenter(i: number) {
 
 const resizing = ref(false);
 function fakeLandscape() {
-  return document.documentElement.classList.contains('force-landscape')
-    && window.matchMedia('(orientation: portrait)').matches;
+  return forceLandscapeActive();
 }
 let boxStartX = 0;
 let boxStartY = 0;
 let boxStartHeight = 0;
+let boxStartWidth = 0;
+let boxWidthResizing = false;
 let boxResizing = false;
 let boxResizeMoved = false;
 
@@ -1424,6 +1638,48 @@ function startBoxResize(event: PointerEvent) {
   boxResizeMoved = false;
   (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
   event.preventDefault();
+}
+/** Right-edge pill: extend the textbox horizontally (width only). */
+function startWidthResize(event: PointerEvent) {
+  const dialog = textBox.value?.closest('.dialog') as HTMLElement | null;
+  if (!props.resizable || props.history || props.narratorMode || !dialog) {
+    return;
+  }
+  boxWidthResizing = true;
+  boxStartX = event.clientX;
+  boxStartY = event.clientY;
+  boxStartWidth = dialog.clientWidth;
+  resizing.value = false;
+  (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+  event.preventDefault();
+}
+function moveWidthResize(event: PointerEvent) {
+  if (!boxWidthResizing) {
+    return;
+  }
+  const rotated = fakeLandscape();
+  const horizontal = rotated
+    ? event.clientY - boxStartY
+    : event.clientX - boxStartX;
+  if (Math.abs(horizontal) < 2) {
+    return;
+  }
+  resizing.value = true;
+  const available = viewportSize.value.width;
+  emit('update:textWidth', Math.round(Math.min(
+    available - 16,
+    Math.max(180, boxStartWidth + horizontal * 2),
+  )));
+}
+function endWidthResize(event: PointerEvent) {
+  if (!boxWidthResizing) {
+    return;
+  }
+  boxWidthResizing = false;
+  resizing.value = false;
+  (event.currentTarget as HTMLElement).releasePointerCapture?.(event.pointerId);
+  suppressAdvanceClick = true;
+  setTimeout(() => { suppressAdvanceClick = false; }, 0);
 }
 function moveBoxResize(event: PointerEvent) {
   if (!boxResizing) {
@@ -1539,13 +1795,13 @@ watch(() => props.textHtml, async () => {
   scheduleTextFit();
 });
 watch(() => [
-  props.narratorHtml, props.typographyRevision, props.history,
+  props.narratorHtml, props.typographyRevision, props.textWidth, props.history,
 ], async () => {
   await nextTick();
   fitNarratorName();
 });
 watch(() => [
-  props.textHeight, props.typographyRevision, props.history,
+  props.textHeight, props.textWidth, props.typographyRevision, props.history,
 ], async () => {
   await nextTick();
   scheduleTextFit();
@@ -1684,20 +1940,15 @@ onUnmounted(() => {
   cancelRunningDialog();
   historyHeightAnimation?.cancel();
   historyHeightAnimation = undefined;
-  if (fxRaf !== undefined) {
-    cancelAnimationFrame(fxRaf);
-    fxRaf = undefined;
-  }
-  if (fxDelayTimer !== undefined) {
-    clearTimeout(fxDelayTimer);
-    fxDelayTimer = undefined;
-  }
+  clearFxRunner(maskFxRunner);
+  clearFxRunner(cameraFxRunner);
   if (eyeOpenRaf !== undefined) {
     cancelAnimationFrame(eyeOpenRaf);
     eyeOpenRaf = undefined;
   }
   cancelControllerShake();
   clearNodeRevealTimer();
+  clearNodeSpriteRevealTimer();
   clearHeldDialogAnimations();
   backgroundImage.value?.removeEventListener('load', measureBackground);
   document.removeEventListener('keydown', defuseChromeAdvance, true);
@@ -1711,13 +1962,18 @@ watch(() => props.backgroundUrl, async () => {
   await nextTick();
   measureBackground();
 });
+watch(() => settings.landscapeLock, async () => {
+  await nextTick();
+  countViewportResize();
+});
 watch(() => props.history, async (history) => {
   if (history) {
     historyLoadedCount.value = HISTORY_LOAD_CHUNK;
     historyLoadingEarlier = false;
   }
   const dialog = dialogBg.value?.parentElement;
-  const startHeight = dialog?.getBoundingClientRect().height ?? 0;
+  // Layout height; getBoundingClientRect would swap axes under CSS rotation.
+  const startHeight = dialog?.offsetHeight ?? 0;
   historyHeightAnimation?.cancel();
   historyHeightAnimation = undefined;
   await nextTick();
@@ -1729,7 +1985,7 @@ watch(() => props.history, async (history) => {
   if (!dialog || !textboxEnabled.value) {
     return;
   }
-  const endHeight = dialog.getBoundingClientRect().height;
+  const endHeight = dialog.offsetHeight;
   if (Math.abs(endHeight - startHeight) < 0.5) {
     return;
   }
@@ -1758,12 +2014,14 @@ watch(() => props.history, async (history) => {
       'dialog-awaiting-reveal': nodeRevealPending,
       'dialog-pre-reveal': dialogPreReveal,
       'node-swap-reveal-pending': nodeRevealPending,
+      'node-sprites-reveal-pending': nodeSpriteRevealPending,
       'eye-reveal-pending': eyeRevealPending,
       'native-mask-transition': suppressCompiledFade,
       'skim-reading': skimReading,
       'motion-disabled': reduceMotion }]"
     @click.capture="releaseToolbarFocus"
     @click="handleRootClick">
+    <portrait-glow-filter-defs />
     <!-- Native <回忆>/<关闭蒙版> palette. The filters are exact RGB channel
       * multipliers (AVGPicController.FocusOrDefocus Image.color targets);
       * color-interpolation-filters=sRGB keeps the multiply in display space. -->
@@ -1778,6 +2036,9 @@ watch(() => props.history, async (history) => {
         </filter>
         <filter :id="REMINISCENCE_FILTER_IDS.dialog" color-interpolation-filters="sRGB">
           <feColorMatrix type="matrix" :values="REMINISCENCE_MATRICES.dialog" />
+        </filter>
+        <filter :id="REMINISCENCE_FILTER_IDS.background" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" :values="REMINISCENCE_MATRICES.background" />
         </filter>
       </defs>
     </svg>
@@ -1814,7 +2075,7 @@ watch(() => props.history, async (history) => {
       @mousedown="setDownPosition"
       @selectstart="preventSelectionOutsideText"
     >
-      <cg-dirty-effect
+      <cg-effects-layer
         :scratch="!!cgScratch"
         :frame="!!cgFrame"
         :pan="!!cgPan"
@@ -1829,7 +2090,9 @@ watch(() => props.history, async (history) => {
       />
       <!-- Native PSR orders <50 (rain/fire/snow/smoke/etc.): above the
            background canvas, below portraits, dialogue, toolbox and timeline. -->
-      <slot name="ambientFx"></slot>
+      <slot name="ambientFx"
+        :background-url="backgroundUrl"
+        :background-style="backgroundImageStyle"></slot>
       <transition-group name="sprite" tag="div" class="sprites" v-if="backgroundSpace">
         <sprite-image-view
           v-for="sprite, i in sprites"
@@ -1856,7 +2119,10 @@ watch(() => props.history, async (history) => {
       <div ref="dialogRoot" class="dialog"
         :class="{ 'is-history': !!history, 'narrator-mode': narratorMode }"
         v-show="(!hideText && !hideDialogue) || history"
-        >
+        :style="{
+          width: !narratorMode && textWidth ? `${textWidth}px` : undefined,
+          maxWidth: !narratorMode && textWidth ? 'none' : undefined,
+        }">
         <div ref="dialogBg" class="dialog-bg" aria-hidden="true">
           <div class="narrator-corner"></div>
           <div class="dialog-logo"><span v-html="gfSystemSvg"></span></div>
@@ -1868,8 +2134,12 @@ watch(() => props.history, async (history) => {
               :stroke-width="dialogFrame.unit * 0.211" stroke-linejoin="miter" />
           </svg>
         </div>
+        <div v-if="resizable && !history && !narratorMode" class="resize-handle-side"
+          @pointerdown="startWidthResize" @pointermove="moveWidthResize"
+          @pointerup="endWidthResize" @pointercancel="endWidthResize"
+          @dblclick.stop="emit('reset:textWidth')">
+        </div>
         <div class="narrator-box" :class="{ 'box-resizable': resizable && !history }"
-          :title="resizable && !history ? 'Drag vertically to resize the textbox' : undefined"
           @pointerdown="startBoxResize" @pointermove="moveBoxResize"
           @pointerup="endBoxResize" @pointercancel="endBoxResize">
           <div ref="narratorName" class="narrator"
@@ -1917,8 +2187,11 @@ watch(() => props.history, async (history) => {
         </i>
       </div>
     </div>
-    <div class="prologue-black-mask" :style="{ opacity: fxMaskOpacity }" aria-hidden="true"></div>
-    <div v-if="fxBlackPoint" class="prologue-black-point" aria-hidden="true">
+    <div class="prologue-black-mask"
+      :class="{ 'mask-cover-settled': fxMaskSettled }"
+      :style="{ opacity: fxMaskOpacity }" aria-hidden="true"></div>
+    <div v-if="fxBlackPoint" class="prologue-black-point"
+      :class="{ 'black-point-settled': fxBlackPointSettled }" aria-hidden="true">
       <div v-for="(panel, index) in fxBlackPoint" :key="index" :style="panel"></div>
     </div>
     <img v-if="eyeOverlay" class="prologue-eye-overlay"
@@ -1933,32 +2206,48 @@ watch(() => props.history, async (history) => {
 </template>
 
 <style>
-/* Reader UI/home-screen webfont (original). The AVG body face in the installed
- * bundle is mislabelled NotoSansHans-DemiLight: its payload is byte-identical
- * to open-source NotoSansHans-Medium.otf. Medium + Regular are loaded from
- * jsDelivr's copy of frappe/fonts (SIL OFL); no Noto binaries are self-hosted. */
+/* Reader UI/home-screen webfont (original). The exact native AVG Noto faces
+ * (PIDs 3191/3197) are self-hosted via @font-face in src/assets/ui-theme.css;
+ * Noto Sans SC remains available as the site webfont fallback. */
 @import url('https://fonts.font.im/css2?family=Noto+Sans+SC&display=swap');
-@font-face {
-  font-family: 'GFNotoSansHansMedium';
-  src: url('https://cdn.jsdelivr.net/gh/frappe/fonts@master/usr_share_fonts/noto/NotoSansHans-Medium.otf') format('opentype');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
+
+/* Logical viewport size for viewport-unit math. Under the Safari/iOS
+ * forced-landscape rotation the #app box is swapped, so fx/layers must follow
+ * the landscape box instead of the physical portrait vw/vh axes. */
+:root {
+  --viewport-width: 100dvw;
+  --viewport-height: 100dvh;
+  --stage-safe-top: env(safe-area-inset-top, 0px);
+  --stage-safe-right: env(safe-area-inset-right, 0px);
+  --stage-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --stage-safe-left: env(safe-area-inset-left, 0px);
 }
-@font-face {
-  font-family: 'GFNotoSansHans';
-  src: url('https://cdn.jsdelivr.net/gh/frappe/fonts@master/usr_share_fonts/noto/NotoSansHans-Regular.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+@supports not (height: 100dvh) {
+  :root {
+    --viewport-width: 100vw;
+    --viewport-height: 100vh;
+  }
+}
+@media (orientation: portrait) {
+  html.force-landscape {
+    --viewport-width: 100dvh;
+    --viewport-height: 100dvw;
+    /* Rotated 90deg: logical top/right/bottom/left map to physical
+     * right/bottom/left/top, matching native landscape safe-area placement. */
+    --stage-safe-top: env(safe-area-inset-right, 0px);
+    --stage-safe-right: env(safe-area-inset-bottom, 0px);
+    --stage-safe-bottom: env(safe-area-inset-left, 0px);
+    --stage-safe-left: env(safe-area-inset-top, 0px);
+  }
 }
 
 .story-background .button-slot {
   /* Fixed native toolbar metrics: identical on every viewport size. */
   --toolbar-button: 52px;
-  --toolbar-icon: 28px;
-  --toolbar-icon-inset: 9px;
-  --toolbar-label-size: 21px;
+  --toolbar-icon: 26px;
+  --toolbar-icon-inset: 7px;
+  --toolbar-icon-top: 8px;
+  --toolbar-label-size: 20px;
   position: absolute;
   display: flex;
   flex-direction: row;
@@ -1968,7 +2257,8 @@ watch(() => props.history, async (history) => {
    * above the root AVG Canvas60 (dialogue, black/colour masks, frame). */
   z-index: 10;
   /* Native 1264×711 frame: 58px squares at x18/y12, 31px horizontal gap. */
-  margin: 12px 0 0 18px;
+  margin: calc(12px + var(--stage-safe-top, 0px)) 0 0
+    calc(18px + var(--stage-safe-left, 0px));
   gap: 11px;
   max-width: calc(100% - 36px);
 }
@@ -1976,7 +2266,7 @@ watch(() => props.history, async (history) => {
 .story-background.ui-hidden .button-slot,
 .story-background.ui-hidden .dialog,
 .story-background.ui-hidden .options,
-.story-background.ui-hidden .timeline-widget,
+.story-background.ui-hidden .timeline-widget:not(.video-skip-mode),
 .story-background.ui-hidden .viewer-overlay,
 .story-background.ui-hidden .loading-spinner {
   display: none !important;
@@ -2000,106 +2290,119 @@ watch(() => props.history, async (history) => {
 .story-background.node-swap-reveal-pending .sprites .sprite-leave-active {
   display: none !important;
 }
+/* Native line-start reveal in progress (BlackPoint2 / eye / narrator lead):
+ * the previous turn's portraits and textbox are already gone when the new
+ * background appears; never let them linger over the incoming reveal. */
+.story-background.transition-content-pending .sprites,
+.story-background.transition-content-pending .dialog {
+  visibility: hidden !important;
+}
+/* A native mask transition replaces the scene as a unit; outgoing ordinary
+ * portraits must not fade/slide over the incoming background while it plays. */
+.story-background.native-mask-transition .sprites .sprite-leave-active:not(.comm-box) {
+  display: none !important;
+}
 /* Native log playback hides the other playback controls while LOG is open. */
 .story-background.is-logging .button-slot button:not(:nth-child(2)),
 .story-background.is-logging .timeline-widget {
   display: none;
 }
 .story-background .button-slot button {
-  color: #e1e1de;
-  background: rgba(30, 33, 35, 0.5);
-  border: 1px solid rgba(214, 219, 216, 0.58);
+  color: #cbcecc;
+  background: rgba(30, 33, 35, 0.24);
+  border: 1px solid #c0c4c2;
   border-radius: 0;
   box-sizing: border-box;
   width: var(--toolbar-button);
   height: var(--toolbar-button);
   padding: 0;
   position: relative;
-  backdrop-filter: blur(5px) saturate(0.88);
-  -webkit-backdrop-filter: blur(5px) saturate(0.88);
-  box-shadow: none;
+  backdrop-filter: blur(2px) saturate(0.88);
+  -webkit-backdrop-filter: blur(2px) saturate(0.88);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.55);
   filter: none;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .story-background .button-slot button.toggled {
   color: #fdb300;
   border-color: #e8b548;
-  background: rgba(48, 38, 14, 0.52);
-  box-shadow: none;
+  background: rgba(48, 38, 14, 0.26);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.55);
 }
 .story-background .button-slot button:not(:first-child) {
   margin-left: 0;
 }
 .story-background .button-slot button:hover {
-  border-color: #e7e5d8;
-  background: rgba(48, 52, 54, 0.6);
-  box-shadow: none;
+  border-color: #fff;
+  background: rgba(48, 52, 54, 0.32);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.55);
 }
 .story-background .button-slot button:active {
-  background-color: rgba(18, 20, 22, 0.72);
-  box-shadow: none;
+  background-color: rgba(18, 20, 22, 0.4);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.55);
 }
 .story-background .button-slot button > svg {
   position: absolute;
   left: var(--toolbar-icon-inset);
-  top: var(--toolbar-icon-inset);
+  top: var(--toolbar-icon-top);
   width: var(--toolbar-icon);
   height: var(--toolbar-icon);
+  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 3px rgba(0, 0, 0, 0.45));
 }
 .story-background .button-slot button > svg.native-log-icon {
-  left: 7px;
-  top: 8px;
-  width: 28px;
-  height: 18px;
-  color: #fafcfa;
+  left: var(--toolbar-icon-inset);
+  top: calc(var(--toolbar-icon-top) + 2px);
+  width: 26px;
+  height: 17px;
+  color: #cbcecc;
 }
 .story-background .button-slot button > svg.native-auto-icon {
-  left: 7px;
-  top: 4px;
-  width: 18px;
-  height: 26px;
+  left: var(--toolbar-icon-inset);
+  top: var(--toolbar-icon-top);
+  width: 15px;
+  height: 21px;
 }
 .story-background .button-slot button > svg.native-menu-icon {
-  left: 7px;
-  top: 8px;
-  width: 24px;
-  height: 18px;
-  color: #fafcfa;
+  left: var(--toolbar-icon-inset);
+  top: calc(var(--toolbar-icon-top) + 2px);
+  width: 23px;
+  height: 17px;
+  color: #cbcecc;
 }
 .story-background .button-slot button > svg.native-hide-icon {
-  left: 6px;
-  top: 6.5px;
-  width: 28px;
-  height: 20px;
-  color: #fafcfa;
+  left: calc(var(--toolbar-icon-inset) - 2px);
+  top: var(--toolbar-icon-top);
+  width: 26px;
+  height: 19px;
+  color: #cbcecc;
 }
 .story-background .button-slot button > svg.native-full-icon {
-  left: 8px;
-  top: 7px;
-  width: 20px;
-  height: 20px;
-  color: #fafcfa;
+  left: var(--toolbar-icon-inset);
+  top: calc(var(--toolbar-icon-top) + 1px);
+  width: 19px;
+  height: 19px;
+  color: #cbcecc;
 }
 .story-background .button-slot button > svg.native-land-icon {
-  left: 9px;
-  top: 6px;
-  width: 22px;
-  height: 22px;
-  color: #fafcfa;
+  left: var(--toolbar-icon-inset);
+  top: var(--toolbar-icon-top);
+  width: 21px;
+  height: 21px;
+  color: #cbcecc;
 }
 .story-background .button-slot button > span {
   position: absolute;
-  right: 5px;
-  bottom: 1px;
-  color: #a3a5a2;
+  right: 4px;
+  bottom: 0;
+  color: #cdd0ce;
   font-family: 'Bahnschrift Light', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow', sans-serif;
   font-stretch: condensed;
   font-size: var(--toolbar-label-size);
-  font-weight: 300;
+  font-weight: 200;
   line-height: 1;
   letter-spacing: 0;
   text-transform: uppercase;
-  text-shadow: 0 1px 1px #000b;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.45);
   transform: scaleX(0.8);
   transform-origin: right bottom;
 }
@@ -2247,11 +2550,11 @@ watch(() => props.history, async (history) => {
   --dialog-min-inset: 10px;
   --dialog-safe-left: max(
     clamp(var(--dialog-min-inset), calc(2 * var(--dialog-vmin)), 16px),
-    env(safe-area-inset-left, 0px)
+    var(--stage-safe-left, 0px)
   );
   --dialog-safe-right: max(
     clamp(var(--dialog-min-inset), calc(2 * var(--dialog-vmin)), 16px),
-    env(safe-area-inset-right, 0px)
+    var(--stage-safe-right, 0px)
   );
   --dialog-layout-width: min(
     calc(100% - var(--dialog-safe-left) - var(--dialog-safe-right)),
@@ -2264,7 +2567,10 @@ watch(() => props.history, async (history) => {
   min-width: var(--dialog-layout-width);
   min-height: 0;
   margin: auto;
-  margin-bottom: clamp(10px, calc(3.798 * var(--dialog-vmin)), 27px);
+  margin-bottom: max(
+    clamp(10px, calc(3.798 * var(--dialog-vmin)), 27px),
+    var(--stage-safe-bottom, 0px)
+  );
   width: var(--dialog-layout-width);
   max-width: none;
   left: 0;
@@ -2343,21 +2649,23 @@ watch(() => props.history, async (history) => {
 .dialog .corner {
   position: absolute;
   z-index: 1;
-  right: 6px;
-  bottom: 23.4px;
-  width: 19px;
-  height: 19px;
+  /* Keep the continue circle and gamepad A badge anchored to the same
+   * bottom-right corner of the G.F.System-marked frame at every UI size. */
+  right: calc(6px * var(--reader-ui-scale, 1));
+  bottom: calc(23.4px * var(--reader-ui-scale, 1));
+  width: calc(19px * var(--reader-ui-scale, 1));
+  height: calc(19px * var(--reader-ui-scale, 1));
   padding: 0;
 }
 .dialog .corner .loaded-circle {
   display: block;
-  width: 12px;
-  height: 12px;
+  width: calc(12px * var(--reader-ui-scale, 1));
+  height: calc(12px * var(--reader-ui-scale, 1));
 }
 .dialog .corner .loaded-circle svg {
   display: block;
-  width: 12px;
-  height: 12px;
+  width: calc(12px * var(--reader-ui-scale, 1));
+  height: calc(12px * var(--reader-ui-scale, 1));
   margin: 0;
   transform: scale(1.583333);
   transform-origin: center;
@@ -2372,8 +2680,8 @@ watch(() => props.history, async (history) => {
   position: absolute;
   inset: 0;
   display: block;
-  width: 12px;
-  height: 12px;
+  width: calc(12px * var(--reader-ui-scale, 1));
+  height: calc(12px * var(--reader-ui-scale, 1));
 }
 .dialog .corner .continue-ring__outer svg {
   animation: continue-spin 6s linear infinite;
@@ -2433,8 +2741,36 @@ watch(() => props.history, async (history) => {
 .dialog .text.resizing {
   transition: none;
 }
-/* Width is device-normalized only. Vertical resizing is available from the
- * raised speaker/name tab hitbox below; no right-edge or full-width handle. */
+/* Vertical grab pill on the right edge: horizontal width extension only.
+ * No top pill. Vertical extension is exclusively from the raised name tab. */
+.dialog .resize-handle-side {
+  position: absolute;
+  right: 0;
+  /* Center on the main textbox body below the raised name tab, not the
+     outer box or the lower text-content rows alone. */
+  top: calc(3.657 * var(--dialog-ui-vmin));
+  bottom: 0;
+  width: 14px;
+  z-index: 2;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.dialog .resize-handle-side::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  width: 2px;
+  height: 36px;
+  margin-top: -18px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background 0.16s ease;
+}
+.dialog .resize-handle-side:hover::after,
+.dialog .resize-handle-side:active::after {
+  background: rgba(255, 255, 255, 0.46);
+}
 .dialog .text p {
   margin: 0;
 }
@@ -2465,7 +2801,7 @@ watch(() => props.history, async (history) => {
   font-size: calc(3.646 * var(--dialog-vmin) * var(--reader-text-scale, 1));
   line-height: calc(4.371 * var(--dialog-vmin) * var(--reader-text-scale, 1));
   height: auto !important;
-  max-height: 72vh;
+  max-height: calc(var(--viewport-height, 100vh) * 0.72);
   margin: 0;
   padding: 0;
   overflow-y: auto;
@@ -2476,6 +2812,14 @@ watch(() => props.history, async (history) => {
  * aspect, Word alpha hides the live line, and a scroll viewport shows cloned
  * rows with a fixed-width white name column plus wrapping white body text. */
 .dialog.is-history {
+  /* Shrink width and height together when short landscape viewports clamp
+   * the height, so the native 1404/1055 frame ratio stays intact. */
+  --history-width: min(
+    var(--dialog-layout-width),
+    calc((100% - 2.5 * var(--dialog-vmin)) * 1.330806)
+  );
+  width: var(--history-width);
+  min-width: var(--history-width);
   aspect-ratio: 1404 / 1055;
   height: auto;
   max-height: calc(100% - 2.5 * var(--dialog-vmin));
@@ -2622,6 +2966,14 @@ watch(() => props.history, async (history) => {
 .prologue-black-point > div {
   position: absolute;
 }
+/* Settled covers stay above the background but behind dialogue/portraits.
+ * Native scripts keep [blank] dialogue between BlackPoint1 and BlackPoint2
+ * (and between BlackMask/white pairs); the full-screen cover must not hide
+ * that dialogue or the portraits for the whole interval. */
+.prologue-black-mask.mask-cover-settled,
+.prologue-black-point.black-point-settled {
+  z-index: 1;
+}
 .story-background .loading-spinner {
   position: absolute;
   right: 0;
@@ -2654,7 +3006,10 @@ watch(() => props.history, async (history) => {
 
 /* All kinds of effects. */
 .night.story-background .background-image {
-  background-color: #00f8;
+  /* Native AVGNight material (PID 17) multiplies the background by its
+   * serialized _Color = (0.345098, 0.627451, 1.0) = #58a0ff. */
+  background-color: #58a0ff;
+  isolation: isolate;
 }
 .night.story-background .background-image > img {
   mix-blend-mode: multiply;
@@ -2668,10 +3023,11 @@ watch(() => props.history, async (history) => {
  *   RGB channel multiply exactly while preserving the sprite's alpha/clip.
  * - The dialogue-box Image.color RGB is multiplied by #EA6B05 (the shipped
  *   template alpha is already 0, so RGB is the visible part).
- * - The background material swap to UI/AVGMask is identity at rest: its
- *   pixel shader ignores _Color.rgb and _Color.a=1 with the white background
- *   Image.color reproduces the texture unchanged, so no background sepia is
- *   invented here. */
+ * - The background Image also receives the warm AVGMask multiply (#DB9169,
+ *   recovered _Color.rgb) so the flashback filter covers the whole stage.
+ * - Reader-visible focus mapping: idle portraits use the darker focused
+ *   palette (#C5A17A), while the active speaker uses the lighter unfocused
+ *   palette (#FFE5C9). */
 .reminiscence-filter-defs {
   position: absolute;
   width: 0;
@@ -2682,14 +3038,17 @@ watch(() => props.history, async (history) => {
 .reminiscence-active .dialog-bg {
   filter: url(#remin-dialog-tint);
 }
+.reminiscence-active .background-image > img {
+  filter: url(#remin-background-tint);
+}
 .reminiscence-active .sprite.speaker-dimmed:not(.stealth) {
   filter: none;
 }
 .reminiscence-active .sprite:not(.stealth) .sprite-frame img {
-  filter: url(#remin-portrait-unfocused-tint);
+  filter: url(#portrait-glow-cleanup) url(#remin-portrait-focused-tint);
 }
 .reminiscence-active .sprite:not(.speaker-dimmed):not(.stealth) .sprite-frame img {
-  filter: url(#remin-portrait-focused-tint);
+  filter: url(#portrait-glow-cleanup) url(#remin-portrait-unfocused-tint);
 }
 
 .story-background .background-image {
@@ -2754,18 +3113,28 @@ watch(() => props.history, async (history) => {
   transition: none !important;
 }
 
-@media (pointer: coarse) {
-  /* Slightly wider side inset on touch screens (safe-area env() still wins). */
+@media (max-width: 700px), (max-height: 540px) {
+  /* Slightly wider side inset on phone/compact screens (safe-area env() wins). */
   .dialog {
     --dialog-min-inset: 12px;
-  }
-}
-@media (max-width: 700px), (pointer: coarse) {
-  /* Only phones/compact layouts use long-edge device normalization; desktop
-   * aspects keep the original vmin geometry (including 16:10 and ultrawide). */
-  .dialog {
+    /* Only phones/compact layouts use long-edge device normalization; desktop
+     * aspects keep the original vmin geometry (including 16:10 and ultrawide). */
     --dialog-vmin: max(4.6215px, calc(max(100vw, 100vh) * 0.005625));
   }
+}
+/* When the reader has measured the logical (unrotated) viewport, compact CSS
+ * must follow those dimensions rather than the physical portrait axes of a
+ * rotated iPhone/iPad. Absent before mount, the media query above is fallback. */
+html[data-logical-compact="false"] .dialog {
+  --dialog-min-inset: 10px;
+  --dialog-vmin: 1vmin;
+}
+html[data-logical-compact="true"] .dialog {
+  --dialog-min-inset: 12px;
+  --dialog-vmin: max(
+    4.6215px,
+    calc(max(var(--viewport-width), var(--viewport-height)) * 0.005625)
+  );
 }
 
 /* Forced landscape for browsers without the Screen Orientation API (iOS Safari):

@@ -89,5 +89,9 @@ describe('main page card stage counter', () => {
     assert.ok(!readingOrderView.includes('statsFor(entry.keys)'));
     assert.ok(!readingOrderView.includes('statsFor(navigation.chapterKeys(chapter))'));
     assert.ok(readingOrderView.includes('chapterNodes(chapter).map((node) => node.files)'));
+    assert.ok(readingOrderView.includes('weightedNodeReadingProgress('));
+    assert.ok(!readingOrderView.includes('weightedReadingProgress('));
+    assert.ok(!readingOrderView.includes(':percent="percent(entry.keys)"'));
+    assert.ok(readingOrderView.includes(':percent="nodePercent(entry.chapters)"'));
   });
 });

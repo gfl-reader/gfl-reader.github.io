@@ -62,9 +62,9 @@ describe('controller shake native inventory and EN mapping', () => {
       inertOutsideEffectSegmentOccurrences: 0,
       rawStories: 254,
       validStories: 254,
-      mappedOccurrences: 715,
-      mappedStories: 253,
-      unmappedOccurrences: 1,
+      mappedOccurrences: 716,
+      mappedStories: 254,
+      unmappedOccurrences: 0,
       forms: { percent: 716 },
       typeIds: { 2: 715, 3: 1 },
       missingOrUnparseableDelay: 4,
@@ -78,7 +78,7 @@ describe('controller shake native inventory and EN mapping', () => {
       'transpiler-block-structure': 598,
       'semantic-line-alignment': 11,
       'repaired-en-raw-exact': 3,
-      'transpiler-exact': 103,
+      'transpiler-exact': 104,
     });
     expect(CONTROLLER_SHAKE_COUNTS.durations).toMatchObject({
       '1.0': 242,
@@ -100,7 +100,7 @@ describe('controller shake native inventory and EN mapping', () => {
       '10.0': 22,
       '20.0': 1,
     });
-    expect(CONTROLLER_SHAKE_CUES).toHaveLength(715);
+    expect(CONTROLLER_SHAKE_CUES).toHaveLength(716);
   });
 
   it('records malformed closers, unknown params and the single type_id=3 override', () => {
@@ -109,8 +109,7 @@ describe('controller shake native inventory and EN mapping', () => {
       expect.objectContaining({ story: '-49-5-1.txt', rawLine: 299, count: 1 }),
     ]);
     const anomalies = JSON.stringify(CONTROLLER_SHAKE_ANOMALIES);
-    expect(anomalies).toContain('-79-1-1.txt');
-    expect(anomalies).toContain('no-en-mirror');
+    expect(anomalies).not.toContain('-79-1-1.txt');
     expect(anomalies).toContain('delType100Mod(3)');
     const first = getControllerShakeCuesAtLine('-49-0-0.txt', 78)[0];
     expect(first).toMatchObject({
@@ -145,7 +144,7 @@ describe('controller shake native inventory and EN mapping', () => {
 
   it('injects every mapped EN cue on its real compiled physical line, idempotently', () => {
     const stories = [...new Set(CONTROLLER_SHAKE_CUES.map((cue) => cue.story))];
-    expect(stories).toHaveLength(253);
+    expect(stories).toHaveLength(254);
     stories.forEach((story) => {
       const original = readFileSync(resolve(process.cwd(), 'public/stories', story), 'utf8');
       const originalLines = original.split('\n');
@@ -200,19 +199,19 @@ describe('controller shake directive, CN relocation and timing', () => {
 
   it('pins CN relocated coverage and injects only onto CN target lines', () => {
     expect(CN_CONTROLLER_SHAKE_COUNTS).toMatchObject({
-      enCueStories: 253,
-      enCueLines: 715,
-      cueOccurrences: 715,
-      cnCueStories: 250,
-      cnCueLines: 708,
-      mappedCueLines: 708,
-      mappedOccurrences: 708,
-      unmappedCueLines: 7,
-      unmappedOccurrences: 7,
-      unmappedReasons: { 'directive-payload-mismatch': 1, 'divergent-cn-counterpart': 6 },
+      enCueStories: 254,
+      enCueLines: 716,
+      cueOccurrences: 716,
+      cnCueStories: 253,
+      cnCueLines: 715,
+      mappedCueLines: 715,
+      mappedOccurrences: 715,
+      unmappedCueLines: 1,
+      unmappedOccurrences: 1,
+      unmappedReasons: { 'no-cn-counterpart-story': 1 },
     });
     const stories = Object.entries(CN_CONTROLLER_SHAKE_STORIES);
-    expect(stories).toHaveLength(253);
+    expect(stories).toHaveLength(254);
     stories.forEach(([story, entry]) => {
       const cnLines = Object.keys(entry.lines);
       if (cnLines.length === 0) {

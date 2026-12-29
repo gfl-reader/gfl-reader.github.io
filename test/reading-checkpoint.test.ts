@@ -1,8 +1,8 @@
 import { assert, describe, test } from 'vitest';
 
 import {
-  isResumableReadingRecord, isStartingLineReadingRecord, sequentialCheckpointPlan,
-  unfinishedReadingTarget,
+  chapterPopupResumeAllowed, isResumableReadingRecord, isStartingLineReadingRecord,
+  sequentialCheckpointPlan, unfinishedReadingTarget,
   type ReadingCursorRecord,
 } from '../src/story/readingCheckpoint';
 
@@ -134,5 +134,12 @@ describe('reopening an unfinished chapter', () => {
     assert.equal(isStartingLineReadingRecord(undefined), false);
     // Legacy/unbounded records have no display history; keep offering resume.
     assert.equal(isStartingLineReadingRecord(reading(13)), false);
+  });
+
+  test('end-card chapter jumps resume only when the unread chapter is not next', () => {
+    assert.equal(chapterPopupResumeAllowed('ch4-start', 'ch2-start'), true);
+    assert.equal(chapterPopupResumeAllowed('ch2-start', 'ch2-start'), false);
+    assert.equal(chapterPopupResumeAllowed('ch4-start', undefined), false);
+    assert.equal(chapterPopupResumeAllowed(undefined, 'ch2-start'), false);
   });
 });

@@ -2,7 +2,16 @@
 
 Date: 2026-12-24. Scope: scratch-only measurement. No runtime source,
 tests, audio, or tracked assets were changed; the only tracked addition is
-this report. Reproducible scripts and raw captures live under
+this report.
+> Update 2026-12-29: the figures in the main body below are the 2026-12-24
+> baseline. Later live recaptures are in **Round 130 live recapture** and
+> **Round 130 follow-up — weather wiring restoration** at the end of this
+> document; those newer sections supersede the rain/snow/comm numbers below.
+> Exhaustive chapter-by-chapter native-frame certification remains open. Later
+> live recaptures restored the dev server and recalibrated snow to 1450 / 362.5;
+> see the Round 133 section at the end of this document.
+
+Reproducible scripts and raw captures live under
 `.scratch/parity-metrics/`; reference clips under `.scratch/youtube-refs/`.
 
 ## Reproduce
@@ -337,3 +346,372 @@ Source model: resources.assets MB260288 raw colors/timings plus GameAssembly AVG
 - Third wrong hint shown; Space-skip from marker+111.4ms to first empty frame8.9ms later, total120.3ms since confirm.
 - Correct0000 pending:71 frames max RGB error7.5e-10. Body R/B and leadB progress residual min.000655 at628.2ms; G channels remain1. Last visible frame+1003.9ms, first root-absent frame+1010.0ms; advanced dialogue `Click. The door opens.`.
 - Screenshot pixel probes typed1234/0000: dash0 bright peak RGB(0,205,137) cyan from orange source; dash1-3 peak(249,205,137) original; digit0 top region peaks(247,203,140)/(249,205,137) orange. This checks display-space channel multiplication and confirms only cursor/dash ExImages tinted while digits stay original until flicker.
+
+
+## Goal round 46 stage-only movie metadata — M4OGAScutin (Shattered Connexion)
+
+- Native source `StreamingAssets/Res/Pc/M4OGAScutin.usm.bytes`: 3,770,080 bytes,
+  CRI USM containing one MPEG-1 1280x720 yuv420p 24/1 fps video stream, no audio
+  stream. Decode count = 140 frames = 5.8333 s.
+- Reader mirror `public/pv/M4OGAScutin.mp4`: H.264 High yuv420p 1280x720 24/1,
+  2,047,928 bytes; ffprobe `-count_frames` = 140 frames; `-f null -` decode
+  clean. Exact-frame transcode (`setpts=N/24/TB`, `-frames:v 140`).
+- Trigger timing from installed `battle_action_config` id 9999: `M4OGAScutin`
+  at effect delay 25 (duration 150), `cutin_m4shot_19summer` at delay 25,
+  `-33-44-1First` tutorial AVG at delay 27, `m_19summer_song` at delay 28. The
+  reader plays the video after the last line of `-33-42-1first.txt` and blocks
+  until end/Skip; no native-frame screenshot comparison was captured for this
+  gameplay-stage transition, so pixel identity is not certified.
+- Audio follow-up (rounds 49/58): `Battle.acb` cue 215
+  `cutin_m4shot_19summer` sequence 216/track 240 schedules waveform 228
+  (MemoryAwbId 378; `cutin_m4shot_19summer_ui.m4a`, 2.900 s) at +1100 ms and
+  waveform 229 (MemoryAwbId 377; `cutin_m4shot_19summer_shot.m4a`, 3.034 s)
+  at +4000 ms. The reader mirrors both and schedules them at those offsets;
+  story BGM/SE is stopped first and `m_19summer_song` is not played.
+
+
+## Goal round 49 — Night background and M4OGAScutin dedicated SE
+
+- Reader line 122 (`-33-42-1first.txt`, raw line 38) background crop mean
+  (`200x200+900+250` at 1280x800): tinted Night `#58a0ff` multiply
+  `R=.0796 G=.1110 B=.1869`; manually untinted `R=.2308 G=.1770 B=.1869`.
+  Corresponding sprite crop stayed `R=.212/.217` (night/nonight) with max
+  `0.996`; dialogue text max `0.961`, proving the background multiply was the
+  only changed layer. The native Night material is restored in the reader.
+- Dedicated `M4OGAScutin` audio cue: Battle.acb cue 215/sequence 216/track
+  240 has two timed notes verified by reading TrackEventTable commands:
+  +1100 ms note-on synth 240 -> waveform 228 (127890 samples, 2.900 s) and
+  +4000 ms note-on synth 241 -> waveform 229 (133799 samples, 3.034 s).
+  Mirrored as `_ui.m4a` (47,670 B) and `_shot.m4a` (37,559 B), scheduled from
+  the post-story video start.
+- InputBox sound events: extracted AVG.acb subsongs 224-228 (names
+  `AVG_2023Slow_Keyboard_Backspace/Correct/Enter/Error/Input`) to five AAC
+  clips in `public/audio/se/`; NativeInputBox emits accepted-digit/delete/
+  confirm/correct/error events and StoryTeller plays the matching clip via
+  the shared voice map. Event mapping and asset presence are unit-tested.
+
+
+## Native data appendix (2026-12-31) — recovered geometry/timing ledgers
+
+These are native-source numeric ledgers, not captured-frame pixel diffs
+(capture requires an authorized running dev server/browser).
+
+### 202412_Jet_a (-74-a-8.txt line 632; 1 occurrence)
+- Three ExImage layers share `202412_jet_a.png` (512x512).
+- Native stretched box: width `2048 - 898.085693359375 = 1149.914306640625`;
+  height `1439.11474609375`; preserveAspect fits the square sprite to
+  `1149.9143 x 1149.9143`.
+- Anchored centers (relative stage center, Unity Y-up): `anim_1 (-1773,-855)`,
+  `anim_2 (-2254,-779)`, `anim_3 (-2142,-1294)`; native euler-Z `+29.718 deg`
+  (Y-up CCW), rendered in Y-down CSS as `rotateZ(-29.718deg)`.
+- Raw AnimationClip arrays position/rotation/compressed-rotation/euler/scale/
+  float/pptr all have count 0 (duration 1.1667 s / 60 Hz metadata only).
+
+### AVG_hui (2 occurrences: -58-1-b5.txt line 360, -58-3-f20.txt line 228)
+- `AVG_hui`: kxz_yan.png, 150 max particles, 150/s, life 2-5 s, cone/volume
+  radius 11.66, 3x4 UV sheet, size 0.20-0.50, speed 0.3-2.5, 5 s length.
+- `AVG_hui_lz`: wsj_dlz.png, additive, 100 max, 100/s, life 2-5 s,
+  size 0.08-0.15, speed 0.3-2.5, 5 s length.
+- Material shaders: `Particles/BlendDissolve` (exactly reproduced in Canvas2D,
+  see round 94) and legacy additive (reproduced).
+
+### CJX_yanhua_bf (-48-4-13.txt line 200; 1 occurrence)
+- 35 native emitters: 28 qms_lz.png particles, 7 sgd_bzgq.png glow flashes.
+- 14 SubModule Birth links (type 0, properties 0, probability 1.0), 7 groups:
+  `yanhua_fashe` (idx 0/5/10/15/20/25/30) -> `yanhua_fashe_tw` idx +1;
+  `yanhua_baozha` (idx 2/7/12/17/22/27/32) -> `yanhua_baozha_tw` idx +1.
+
+### M4OGAScutin stage cut-in audio
+- Battle.acb cue `cutin_m4shot_19summer`: cue id 215 -> sequence 216 -> track
+  240. Delays: +1100 ms (synth 240 -> wave 228, MemoryAwbId 378, 127890
+  samples / 44.1 kHz stereo = 2.900 s UI clip), +4000 ms (synth 241 -> wave
+  229, MemoryAwbId 377, 133799 samples = 3.034 s shot clip).
+
+### Verification snapshot
+- Latest full suite: 151 files / 5536 tests pass (before round-65 sub-emitter
+  edits); round-65 targeted native overlay/coverage 25 pass + type-check 0.
+
+
+### AVG_hui exact BlendDissolve constants (round 94)
+- Material `AVG_hui`: `_MainTex=kxz_yan` (256x256, 3x4 atlas), `_DissolveTex=dapai_kpsctx_rj`
+  (1024x1024), `_TintColor=(0.5220588,0.5220588,0.5220588,1)`,
+  `_DissolveColor=(1.0,0.2689655,0,1)`, `_Value=0.28`, `_DissolveWidth=0.337`.
+- Fragment: `v=d.r*d.a`; discard `v<0.27`; `t=clamp((v-0.18)/0.337,0,1)`;
+  `s=t*t*(3-2*t)`; RGB=`main*Tint*(s+2*Dcol.rgb*(1-s))`;
+  A=`main.a*(s+2*Dcol.a*(1-s))` (clamped blend factor).
+- Live CDP module check at the running dev server: 3x4 bake cell 85x64,
+  30.23% of all 12-cell pixels survive erosion, max alpha 1.0; no fallback.
+
+### AVG_niuqubw native GrabPass distortion (round 93; proxy gap)
+- `LD/daoguang_rongjie`: `_Diffuse=JZS_shui_bw02`, `_Noise=dapai_kpsctx_rj`,
+  `_0_=-1`, `_1_=0`, `_2_diffuse=0`, `_3_color=(.8,.3,.1,1)`, `_4_=0.291`.
+  Native offset: `grabUV=screenUV+(diff.r,diff.g)*diff.a*vertexAlpha*0.0291`;
+  no `_Time`/scroll. 3 one-shot billboards (start 0/0.3/0.6 s, life 3 s,
+  size curve 0->1, random rotation +/-60 deg/s, alpha keys 0->1@13.82%->0);
+  visible span 3.6 s. Reader proxy is full-screen SVG turbulence (now 3600 ms),
+  not pixel-equivalent; exact needs scene FBO/GrabPass.
+
+### Prologue final transition timing (live CDP probe, start11 line32->36)
+- Pre-fix: dialog hide 0-342 ms; background switches to antirain at ~1239 ms
+  (after BlackPoint1 866 ms gate); old M4A1 sprite remained opacity 1 from
+  1239 ms until next line commit at ~2084 ms; `.fade-in` animated `.sprites`
+  0->1 during the gate; old sprite left 2084-2344 ms over the new background.
+- Post-fix: at 1218-2090 ms story classes include
+  `native-mask-transition transition-content-pending`, dialog visibility hidden,
+  outgoing sprite hidden; gate ends 2090 ms, new textbox reveal 2153-2399 ms,
+  old sprite `display:none` from 2090 ms and removed 2619 ms.
+
+## Round 130 live recapture (2026-12-29)
+
+Fresh `node .scratch/parity-metrics/capture.mjs all` (112.954 s; ran with
+`$env:PARITY_BASE_URL='http://localhost:5173/index.html'` because the running
+dev server listens on `::1:5173`) and `python .scratch/parity-metrics/compare.py`
+(17.238 s), both exit 0. Exact results are in
+`.scratch/parity-metrics/results/summary.{md,json}`. No runtime/source files were
+changed; the historical tables above remain intact.
+
+**Selector caveat:** `capture.mjs` still probes the old prologue DOM
+(`.cg-dirty-effect__*`, `.prologue-eye-overlay`), whereas the current
+`CgEffectsLayer.vue` uses `.cg-effects-layer__*`. Its
+`spark_first_nonzero_canvas_ms: null` (0 alpha pixels in all 259 samples) is
+therefore a stale-selector artifact, not proof that Spark is missing. Snow's
+`.native-fx-canvas` was `display: none` in all 596 DOM samples.
+
+Stage-top ROI (640×360, `x0..640, y42..248`), reference vs live reader:
+
+| Domain / window | Mean luma | Temporal std mean | Temporal std p95 | Active >1 | Active >2 | Absdiff/sec |
+|---|---:|---:|---:|---:|---:|---:|
+| Prologue steady burn — ref abs 29.9–32.5 s | 68.0906 | 1.2864 | 4.5552 | 0.37743 | 0.15413 | 5.8407 |
+| Prologue steady burn — reader 3523.5–6013.0 ms | 70.8874 | 0.4148 (0.323×) | 1.6063 (0.353×) | 0.08272 | 0.04127 | 1.5228 (0.261×) |
+| Rain `CJ_rain` — ref abs 15504.0–15508.1 | 74.5581 | 3.9133 | 8.1323 | 0.91387 | 0.75070 | 34.5571 |
+| Rain `CJ_rain` — reader 37 f / 4.109 s | 74.1208 | 1.5104 (0.386×) | 7.9436 (0.977×) | 0.20234 | 0.13648 | 5.3053 (0.154×) |
+| Snow `AVG_xiaxue` — ref abs 1340.0–1349.9 | 100.9459 | 1.2713 | 4.0753 | 0.42191 | 0.19194 | 0.4365 |
+| Snow `AVG_xiaxue` — reader 88 f / 9.905 s | 99.0821 | 0.2499 (0.197×) | 1.5333 (0.376×) | 0.08299 | 0.02953 | 0.6092 (1.396×) |
+
+Prologue reveal: reference 10→90% rise 2566.7 ms; reader DOM background
+transform 2650.3 ms (**+83.6 ms**), overlay visible 1771.7 ms; screenshot rise
+3040.5 ms (+473.8 ms, sparse-frame sampling).
+
+Comm swap/dim: stage dim ratio (active/baseline) now **0.6299 vs 0.6189** ref
+(Δ +0.0110), superseding the stale 0.9935 headline — stage dimming is fixed.
+Dimmed/active card luma ratio **0.5628 vs 0.5252** (Δ +0.0376; stale 0.5535);
+active card luma 138.539 vs 136.935 ref (corr 0.966), dimmed 77.966 vs 71.483
+ref. Ordering still mismatched: reference bright card plateau → cyan text
+**+533.4 ms** (swap 66.6 ms); reader cyan span at line onset 1558.6 ms while
+`comm-dimmed` still present, active/not-dimmed 1825.4 ms (**266.8 ms** enter;
+cyan precedes active card by 266.8 ms, ~800 ms ordering gap). Return
+`comm-dimmed` on Kalina 1450.3 ms (stale 1527.0 ms).
+
+Superseded stale/round-41 headlines: rain 0.628× / 0.4623 active>1 / 9.7272
+absdiff/sec (and round-41 0.950× / 0.886 / 16.66) → **0.386× / 0.20234 /
+5.3053**; snow round-41 1.005× std / 0.399 active>1 → **0.197× / 0.08299**
+with `.native-fx-canvas` hidden; prologue screenshot rise −238 ms → **+473.8 ms**
+(DOM +83.6 ms unchanged); comm stage dim 0.9935 → **0.6299**, enter 320.1 ms →
+**266.8 ms**, active card +4.70 → **+2.427**.
+
+Ordered remaining quantitative gaps: (1) rain coverage/dynamics (active>1
+0.202 vs 0.914, absdiff/sec 0.154×, static ROI MAE 9.541 vs stale 4.527);
+(2) snow native overlay inactive (tstd 0.197×, active>1 0.083 vs 0.422);
+(3) prologue steady burning motion (tstd 0.323×, absdiff/sec 0.261×);
+(4) comm cyan-text/card ordering (~800 ms reversed) and dimmed card +6.483
+luma / cyan pixels 1596 vs 544.
+
+## Round 130 follow-up — weather wiring restoration (2026-12-29)
+
+The Round 130 recapture above exposed a real regression, not just stale docs:
+the round-41 composite weather tuning survived in `weatherFx.ts` /
+`nativeSnowFx.ts` (with tests) but its runtime wiring had been lost.
+
+- **Rain `CJ_rain`**: once `public/common-fx/default_particle.png` existed,
+  native emulation took over with the bare 200-particle / 0.2–0.4 s emitter.
+  `StoryTeller.vue` now defaults `CJ_rain` to the calibrated procedural multi-
+  scale table (`DEFAULT_NATIVE_FX_FALLBACKS`, reset-safe).
+- **Snow `AVG_xiaxue`**: `tuneNativeSnowSpec`, `nativeSnowSpeed` and snow sway
+  were orphaned. `NativeCommonFxOverlay.vue` now applies the tuned spec and
+  sway, and `nativeSnowFx.ts` scales particle `size` (not `renderScale`, which
+  would also expand the ShapeModule spawn footprint off-screen) and converts
+  normalized fall speed into native stage units. Population/emission is 1150 /
+  287.5/s. Two `.native-fx-canvas` elements exist (below/above portraits):
+  snow renders on the second (`display: block`, 640×360), so the capture
+  harness's `querySelector` reported `display: none` from the empty first one.
+- **Harness fix**: `capture.mjs` now queries `.cg-effects-layer__*` (matching
+  `CgEffectsLayer.vue`) instead of obsolete `.cg-dirty-effect__*`; Spark canvas
+  now logs first nonzero alpha at 3075.4 ms (1148 px).
+
+Same reference clips, stage ROI, and 30 Hz reference; commands:
+`PARITY_BASE_URL=http://localhost:5173/index.html node .scratch/parity-metrics/capture.mjs <mode>`
+and `python .scratch/parity-metrics/compare.py`.
+
+| Domain / window | Mean luma | Temporal std mean | Temporal std p95 | Active >1 | Active >2 | Absdiff/sec |
+|---|---:|---:|---:|---:|---:|---:|
+| Rain `CJ_rain` — ref abs 15504.0–15508.1 | 74.5581 | 3.9133 | 8.1323 | 0.91387 | 0.75070 | 34.5571 |
+| Rain `CJ_rain` — reader 26 f / 4.114 s | 75.2031 | **4.0403 (1.032×)** | 10.2767 (1.264×) | **0.8782** | 0.6611 | 18.9051 (0.547×) |
+| Snow `AVG_xiaxue` — ref abs 1340.0–1349.9 | 100.9458 | 1.2702 | 4.0735 | 0.4220 | 0.1919 | 0.4379 |
+| Snow `AVG_xiaxue` — reader 80 f / 9.878 s | 99.2880 | **1.1380 (0.896×)** | 5.1481 (1.264×) | **0.3291** | 0.1425 | 2.7689 (6.323×) |
+
+Prologue (unchanged, re-captured with fixed selectors): mean luma 70.8896 vs
+68.0906 ref, temporal std 0.311×, absdiff/sec 0.248×. A native-source audit
+confirmed raw `startavg/start0.txt:2` has only `<睁眼>`, `<火花>1.7</火花>`,
+`<SE1>` and `<BIN>11</BIN>` in the steady-burn window; both animations are
+already implemented and calibrated, so the residual is capture cadence plus
+Spark shader/compositing fidelity, not a missing emitter.
+
+Ordered remaining quantitative gaps after this fix: (1) prologue steady
+burning motion (0.311× std, 0.248× rate — shader/cadence, no missing native
+cue); (2) comm cyan-text/card ordering (~800 ms reversed), dimmed card
++6.483 luma, cyan pixels 1596 vs 544; (3) snow active fraction 0.329 vs 0.422
+and absdiff/sec excess from static-background vs slow-camera drift mismatch;
+(4) rain p95 std 1.264× and absdiff/sec 0.547× (cadence-sensitive).
+
+## Round 131 comm card timing + user-preference note (2026-12-29)
+
+- Native `AVGCommunicationBoxController.Loop` (deltaTime 0.03, lerpSpeed 10)
+  expands 273→825 in 4 × 16.667 ms steps (66.667 ms plateau) while
+  `DoFadePosition` slides ±79 over 233.333 ms. `CommBoxArt.vue` now uses
+  14-step 60 Hz `comm-show` keyframes with `--comm-height-duration: 66.667ms`
+  and `delay: 0` on the FocusOrDefocus tint (native show path never colorLerps).
+- The native chain explains the reference's 533.4 ms card-plateau→cyan-text
+  delay (`PicEffectFinish("Communication")" → DialogueBoxIn 333.333 ms →
+  InitDialogueContent`), but **per user preference the delay is intentionally
+  not implemented**: comm text starts immediately like normal dialogue.
+  Live post-revert recapture: cyan span first at 1436.5 ms = narrator onset
+  1436.5 ms; active/not-dimmed 1875.5 ms (439.0 ms); active card luma 139.086
+  vs 136.112 ref (corr 0.960); stage dim ratio 0.6299 vs 0.6189 ref; dimmed
+  card +6.475 luma. Capture harness now measures first *visible* cyan glyph
+  (`visibleText`, `textDisplay`), and `capture.mjs` uses current
+  `.cg-effects-layer__*` selectors.
+- Comm card static-image recovery (round 131 pixel audit): the yellow corner
+  square used the dot-tile scale 51.1875 cu instead of native 39 cu (top
+  6.5625→9.5 cu), and `.comm-dimmed .comm-backdrop` now applies native
+  FocusOrDefocus `brightness(0.4)` to the teal backdrop exposed by the
+  shader's transparent bands. Live recapture: dimmed card luma 74.323 vs
+  71.483 ref (Δ +2.840, down from +6.475), dim/active ratio 0.5367 vs 0.5252
+  (Δ +0.0115, down from +0.0362), active card luma 138.486 vs 136.112
+  (corr 0.969), yellow saturated px 287 vs 265 active / 282 vs 270 dimmed
+  (down from 388/386).
+- CN residual recovery (round 131): `-38-5-1end.txt` EN 100 → CN 204
+  (`BlackMask1,1,0` + `box-gone-last`) verified and regenerated
+  (44520/44575 mapped, 55 unmapped; remaining 55 proven unrecoverable).
+- Particle continuity: repeated `spark-start` / `pan-start` / `common_fx` cues
+  while active no longer respawn; `storyHasActiveSparkStart()` carries a live
+  Spark emitter across story-node files (native `InvokeSpark` null guard).
+
+## Archived reference clip inventory (all 6 clips, 2026-12-29)
+
+Offline full-clip stage-top ROI (`x0..640, y42..248`, 30 fps) summary of every
+archived native reference in `.scratch/youtube-refs/clips/`, generated by
+`.scratch/parity-metrics/ref_clip_inventory.py` into
+`results/ref_clip_inventory.csv`. These are **whole-clip** figures (including
+reveals/transitions), not the steady-window slices used in the per-domain
+comparisons above; they give target baselines for future chapter segments.
+
+| Reference clip | Frames / s | Mean luma | Temporal std | Active >1 | Absdiff/s |
+|---|---:|---:|---:|---:|---:|
+| Prologue dark-to-fire (abs 19.0–46.0) | 810 / 26.97 | 38.310 | 30.890 | 0.9999 | 23.382 |
+| Prologue burning-stage (abs 47.5–65.0) | 525 / 17.47 | 48.751 | 4.447 | 0.9506 | 14.093 |
+| Mirror Stage rain (abs 04:18:21–51) | 900 / 29.97 | 75.797 | 5.689 | 0.9960 | 35.252 |
+| Slow Shock snow a2 (abs 22:20–30) | 300 / 9.97 | 101.436 | 1.277 | 0.4313 | 0.452 |
+| Slow Shock snow alt (abs 255.0–270.5) | 465 / 15.47 | 37.350 | 14.406 | 0.9998 | 12.908 |
+| Ground Zero comm swap/dim (abs 155–170) | 451 / 15.00 | 110.487 | 15.962 | 0.7623 | 12.009 |
+
+## AVG_niuqubw dual-quad displacement error (Chromium-verified, round 133)
+
+Native material `LD/daoguang_rongjie` (`_4_=0.291`, `_Diffuse=JZS_shui_bw02`,
+`_Noise=dapai_kpsctx_rj`, `_Cutoff=0.5`) uses
+`grabUV = screenUV + diff.rg * diff.a * vertexAlpha * 0.0291` on two live
+billboards (0 s and 0.6 s bursts, third at 0.3 s has probability 0), alpha
+0@0 -> 1@0.1382 -> 0@1 over 3 s, random start rotation and +/-60 deg/s.
+
+An earlier SVG filter using `feComposite arithmetic k1=1 k4=0.5` was assumed
+exact from algebra, but Chromium's implementation produced R ~0.987 instead of
+the intended ~0.56, causing ~9 px uniform drift; earlier "0.000 px error"
+claims were based on the assumed formula, not Chromium's rendered output.
+
+Round 133 replaced that chain with a one-time Canvas2D baked half-amplitude
+diffuse data URI (`127.5 + 127.5*diff.rg*diff.a`), two per-quad filters
+`#common-heat-distort-{0,1}` with independent `niuqubwQuadScaleAt` scales,
+aspect-corrected G channel, and tight `0%/100%` filter region (removing the
+prior 10% UV stretch of `110%`). Against a sequential native GrabPass reference
+on a triangle-ramp backdrop (10 timestamps 0.2-3.5 s, 0.25 px recovery
+precision), mean absolute displacement error dropped **4.113 px -> 0.610 px
+(85.2%)**, p95 7.984 -> 3.076 px; on a random-block backdrop masked luma error
+dropped 41.8-54.6 -> 9.5-23.5. The earlier shared max-envelope bound
+(1.613 px mean / 8.618 px max) is eliminated by construction. Live Chromium
+check on `memoir/162_1.txt` line 106 confirmed distinct per-quad filter scales
+and visible distortion. Residual: baked-map resampling (~0.610 px mean),
+deterministic sample of native random rotations, and speculative `_Noise`
+black-mask threshold (shader DXBC not disassembled).
+
+Prologue burning-stage (abs 47.5–65.0) and the second Slow Shock snow clip
+(abs 255.0–270.5) have not yet been compared against live reader captures:
+their YouTube timestamps need script-line alignment to the reader before a
+meaningful pixel/timing diff can be computed, and the dev server was stopped
+externally before that work could be recorded. No visual confirmation was used.
+Middle-80% steady-window targets (`.scratch/parity-metrics/ref_clip_steady_80.py`,
+`results/ref_clip_steady_80.csv`) for the two unmeasured segments: prologue
+burning-stage abs47.5–65 mean luma 49.220, tstd 3.793, active>1 0.8923,
+absdiff/s 14.069; Slow Shock snow alt abs255–270.5 mean luma 34.108, tstd
+3.134, active>1 0.2071, absdiff/s 1.659. Both use the same 640x360 stage-top
+ROI and drop the first/last 10% of frames to avoid reveal/cut transitions.
+Snow population was tuned live after restoring the dev server. At 1350 /
+337.5 per second: tstd 1.2989 vs 1.2734 (1.020×), active>1 0.3802, active>2
+0.1688. At the final 1450 / 362.5 per second: mean luma 99.3525 vs 100.9459
+(Δ -1.59), temporal std 1.3775 vs 1.2713 (**1.083×**), active>1 **0.4038 vs
+0.4219** (up from 0.3291), active>2 **0.1819 vs 0.1919**, p95 1.455×,
+absdiff/sec 3.5221 vs 0.4365. 1450 was chosen by lower combined normalized
+error on tstd + active>1 + active>2.
+
+**Game-data verdict on snow absdiff (no native drift):** installed raw
+`-58-1-a2.txt` (`.scratch/bg-move/raw-installed/`, 221 lines) has zero
+`<bg_move>`, `<平移>`, `<镜头移动>`, `<下雪>`; background
+`2023slow_beslan_city_day.png` is a static installed Texture2D; `AVG_xiaxue`
+prefab has one ParticleSystem and no Animator, stock `Particles/Alpha Blended`
+`xuehua_ab` material with no UV scroll (`prefabs_summary.txt:1417-1423`),
+400 particles / 100/s / size 0.03-0.05. Blurred ±4 px translation search at
+lags 0.5/1/2/5 s finds (0,0) drift for both reference and reader. Reference
+frame-diff is 4.3-5.2x concentrated on H.264 gradient edge-ringing with
+residual snow blobs mean 1.09 px / max 3 px; reader blobs mean 3.42 px / max
+25 px. The absdiff gap is therefore the deliberate composite-enlargement
+trade-off needed to match the compressed reference's temporal std/active
+fraction, **not** a missing native camera/background motion; snow code was
+left unchanged (`.scratch/r130-diag/snow_absdiff_evidence.md`).
+Native NoiseModule restoration (round 133): exported 767 `noise*` fields
+across 76 emitter rows (33 `noiseEnabled: true`) from installed
+`avgpicprefabs`, fixing the parent/child emitter-name bug in
+`.scratch/particle-audit/update_emitters.py`. `AVG_xiaxue` native noise:
+strength -0.3..0.3, frequency 0.5, damping true, octaves 1, positionAmount 1.
+`NativeCommonFxOverlay.vue` now uses native `noiseDisplacement()` for all
+noise-enabled emitters (removing the invented sine sway), and snow uses native
+fall speed 50..100 stage px/s with composite calibration 1550 particles /
+387.5/s / drawScale 4.0 / alphaScale 0.15 / noiseStrengthScale 0.30. Live
+recomparison: tstd 1.060x (was 1.083x), active>1 0.4057 vs 0.4219 (was
+0.4038), absdiff/s 3.1023 vs 3.5221 (-12%).
+An offline snow coverage model
+(`.scratch/r130-diag/snow_coverage_model.py` + `snow_coverage_fit.py`) could
+not jointly calibrate the earlier 1150-flake pair, so the final choice was
+made from live recapture rather than simulation.
+Live prologue burning-stage comparison (after restoring the dev server):
+reader anchored at compiled line 56 (`打海猫.png`, Scratch off, Spark on)
+measured mean luma 54.001 vs 48.751 ref, temporal std 0.998 vs 4.447
+(0.224×), p95 5.085 vs 10.407 (0.489×), active>1 0.2352 vs 0.9506,
+absdiff/s 2.486 vs 14.093 (0.176×). Native-source audit confirmed no missing
+emitter on this line. Spatial heatmap: reference temporal std is spread across
+the whole stage (2.69–7.14 per 160×52 block) while the reader concentrates
+it centrally (0.17–2.45); Gaussian blur (σ=2) drops reference std only
+4.447 -> 3.199 (reader 0.998 -> 0.571), so ~28% of the reference variance is
+compression noise and the rest is coherent motion not reproduced by the static
+background PNG + native-descriptor Spark embers. Because Spark uses exact
+native descriptors (round 40) and the reference is a YouTube capture of a
+potentially different cut, ember density was not altered to fit the video;
+the deficit remains an honest shader/capture-fidelity gap.
+The Slow Shock snow-alt clip (abs 255.0–270.5) remains unaligned: the
+`-58-1-c8.txt` cabin-snow regex could not be reached by linear Space presses
+and the first harness attempt landed on a black `Bang!` frame (mean luma
+5.648, zero variance). Increasing the press limit reached the cabin-snow anchor
+(`-58-1-c8.txt` `冰湖.png`), but its mean luma 95.137 vs reference 34.108 shows
+it is a different (daylight vs night) scene, so `compare-snow-alt.py` output is
+not a valid parity match either. A second night-scene hypothesis
+(`-58-1-c8.txt` `:classes[night]` `2023slow_lastwords_c.png`, "Haha...",
+4.4 s capture) measured mean luma 72.233, tstd 13.537, active>1 0.9916 vs
+34.108 / 3.134 / 0.2071 ref, so it is not a match either. The clip remains
+unaligned without further native timestamp evidence.

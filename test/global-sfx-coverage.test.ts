@@ -117,8 +117,9 @@ describe('global raw SFX/BGM coverage inventory', () => {
     });
     expect(getGlobalSfxCodeStats('se', 'missing')).toBeUndefined();
     expect(getGlobalSfxCodeStats('bgm', 'missing')).toBeUndefined();
-    expect(GLOBAL_SFX_RUNTIME_NOTES.se).toContain('loop=false');
-    expect(GLOBAL_SFX_RUNTIME_NOTES.prefabAudioTriggers).toContain('never played');
+    expect(GLOBAL_SFX_RUNTIME_NOTES.se).toContain('authored *_loop.m4a SE files loop');
+    expect(GLOBAL_SFX_RUNTIME_NOTES.prefabAudioTriggers).toContain('playPrefabAudioTriggers');
+    expect(GLOBAL_SFX_RUNTIME_NOTES.loops).toContain('Stop_AVG_loop');
     expect(Object.keys(GLOBAL_SFX_CODE_STATS)).toEqual(['se', 'bgm']);
     expect(Object.keys(GLOBAL_SFX_CODE_STATS.se)).toHaveLength(315);
     expect(Object.keys(GLOBAL_SFX_CODE_STATS.bgm)).toHaveLength(273);

@@ -8,6 +8,22 @@ export function visibleStoryText(html: string): string {
 }
 
 /**
+ * Repair malformed compiled narrator fields where the upstream transpiler left
+ * duplicate Speaker tags inside `:narrator[...]` (for example
+ * `Ange</Speaker>Ange` or `Alma</Speaker><Speaker>`). The final non-empty
+ * Speaker-delimited segment is the intended display name.
+ */
+export function sanitizeNarratorName(raw: string): string {
+  const value = raw.trim();
+  if (!value.includes('<')) return value;
+  const segments = value
+    .split(/<\/?Speaker>/i)
+    .map((part) => part.replace(/<[^>]*>/g, '').trim())
+    .filter(Boolean);
+  return segments.length > 0 ? segments[segments.length - 1] : '';
+}
+
+/**
  * Counts visible prose turns in a reader-prepared mirrored script.
  *
  * Each compiled prose turn is one physical line carrying `<p>...</p>`; one

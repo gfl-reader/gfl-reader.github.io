@@ -9,7 +9,7 @@ function injected(story: string): string[] {
 describe('native <narrator> textboxless centered mode', () => {
   it('maps raw narrator tags to compiled narration lines', () => {
     expect(NATIVE_NARRATOR_CUES.counts).toEqual({
-      stories: 252, rawTagLines: 566, compiledLines: 987,
+      stories: 253, rawTagLines: 568, compiledLines: 993,
     });
     expect(NATIVE_NARRATOR_CUES.stories['memoir/267_4.txt']).toEqual([358, 454]);
     expect(NATIVE_NARRATOR_CUES.stories['-62-1.txt']).toEqual([16, 20, 22, 24, 26, 28]);
@@ -20,6 +20,9 @@ describe('native <narrator> textboxless centered mode', () => {
     // Quantum Fluctuation post-credits live in the split mirror file.
     expect(NATIVE_NARRATOR_CUES.stories['-77-a-46-postcredits.txt']).toEqual([54]);
     expect(injected('-77-a-46-postcredits.txt')[53]).toContain('narrator-mode');
+    // Raw <narrator> with a named Speaker still uses centered narration.
+    expect(NATIVE_NARRATOR_CUES.stories['-74-a-4.txt']).toEqual([290, 292, 294, 296, 298, 300]);
+    expect(injected('-74-a-4.txt')[289]).toContain('narrator-mode');
   });
 
   it('injects narrator-mode only onto the tagged compiled lines', () => {
@@ -48,6 +51,10 @@ describe('native <narrator> textboxless centered mode', () => {
     expect(scene).toContain('.dialog.narrator-mode .dialog-bg,');
     expect(scene).toContain('calc(120 * var(--dialog-vmin))');
     expect(scene).toContain('text-align: left;');
+    // Narrator mode ignores the textbox width setting and has no width pill.
+    expect(scene).toContain('width: !narratorMode && textWidth ?');
+    expect(scene).toContain('maxWidth: !narratorMode && textWidth ?');
+    expect(scene).toContain('<div v-if="resizable && !history && !narratorMode" class="resize-handle-side"');
   });
 
   it('dims only the background in narration mode and removes the dim with hide-text', () => {

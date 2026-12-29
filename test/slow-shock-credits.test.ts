@@ -176,11 +176,13 @@ describe('native Slow Shock credits data', () => {
       expect(existsSync(file), file).toBe(true);
       expect(statSync(file).size).toBeGreaterThan(50);
     });
-    const fontDir = resolve(root, 'public/fonts/slow-shock');
-    ['SlowShock-Borda.otf', 'SlowShock-FZYaSong.ttf', 'SlowShock-NotoDemi.otf',
-      'SlowShock-NotoRegular.otf', 'SlowShock-Mohave.otf'].forEach((name) => {
+    const fontDir = resolve(root, 'public/fonts/old-ed');
+    ['OldEd-Borda.otf', 'OldEd-FZYaSong.ttf', 'OldEd-NotoDemi.otf',
+      'OldEd-Mohave.otf'].forEach((name) => {
       expect(statSync(resolve(fontDir, name)).size).toBeGreaterThan(10000);
     });
+    expect(statSync(resolve(root, 'public/fonts/slow-shock/SlowShock-NotoRegular.otf')).size)
+      .toBeGreaterThan(10000);
     expect(statSync(resolve(root, 'public/pv/2023SpringEd_2.mp4')).size).toBeGreaterThan(1000000);
   });
 });

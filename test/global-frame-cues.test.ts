@@ -76,7 +76,7 @@ describe('global <边框>2 CGframe coverage', () => {
     expect(bytes.length).toBe(38601);
     expect(createHash('sha256').update(bytes).digest('hex'))
       .toBe('438c66668ce12f464a3a6d0c4d450d9df60e0e5fe42755858a447a7a95acef2e');
-    const dirtyPath = new URL('../src/components/viewer/CgDirtyEffect.vue', import.meta.url);
+    const dirtyPath = new URL('../src/components/viewer/CgEffectsLayer.vue', import.meta.url);
     const dirtyEffect = readFileSync(dirtyPath, 'utf8');
     expect(dirtyEffect).toContain("getCachedImage('./cg-fx/CGframe.png')");
     // Spark loads its own extracted texture directly; the matte and scratch

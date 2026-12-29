@@ -6,9 +6,9 @@
  * The stage selector shows one horizontal spine of Part hubs. Each hub forks
  * to Commander (top lane) and Angelia (bottom lane); a lane's last story
  * returns to the same hub. Reading both POVs unlocks the next Part. The two
- * Ending POVs converge on the shared credits roll, which stays locked until
- * both endings have been read. The roll is followed by the post-credits
- * epilogue, a separate catalog node, before the Event ED.
+ * Ending POVs converge on the shared credits roll, which can also be opened
+ * directly from the stage selector or either POV timeline. The roll is followed
+ * by the post-credits epilogue, a separate catalog node, before the Event ED.
  */
 export const DUAL_RANDOMNESS_CHAPTER = 'EP. 13.25 Dual Randomness';
 

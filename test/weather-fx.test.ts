@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NATIVE_FX } from '../src/story/nativeCommonFx';
 import {
@@ -13,6 +14,7 @@ import {
   nativeSnowSpeed,
   tuneNativeSnowSpec,
 } from '../src/components/viewer/nativeSnowFx';
+import { createSimPool, noiseDisplacement, spawnParticle } from '../src/story/nativeParticleSim';
 
 describe('procedural weather tuning', () => {
   it('replaces sparse slow rain with fast, multi-scale vertical streaks', () => {
@@ -77,29 +79,103 @@ describe('native AVG_xiaxue presentation tuning', () => {
     expect(tuned.maxParticles).toBe(NATIVE_SNOW_TUNING.maxParticles);
     expect(tuned.rateMin).toBe(NATIVE_SNOW_TUNING.emissionRate);
     expect(tuned.rateMax).toBe(NATIVE_SNOW_TUNING.emissionRate);
-    expect(tuned.renderScale).toBeCloseTo(raw.renderScale * 3.8, 8);
-    expect(tuned.startColorMax[3]).toBeCloseTo(0.165, 8);
-    expect(tuned.startColorMin[3]).toBeCloseTo(0.165, 8);
+    expect(tuned.renderScale).toBe(raw.renderScale);
+    expect(tuned.size[0]).toBeCloseTo(raw.size[0] * 4.0, 8);
+    expect(tuned.size[1]).toBeCloseTo(raw.size[1] * 4.0, 8);
+    expect(tuned.startColorMax[3]).toBeCloseTo(0.15, 8);
+    expect(tuned.startColorMin[3]).toBeCloseTo(0.15, 8);
     expect(tuned.startColorMax.slice(0, 3)).toEqual([1, 1, 1]);
     // Native lifetime, size, prewarm, texture and alpha curve are retained.
     expect(tuned.life).toBe(raw.life);
-    expect(tuned.size).toBe(raw.size);
+    expect(tuned.size[0]).toBeGreaterThan(raw.size[0]);
     expect(tuned.prewarm).toBe(true);
     expect(tuned.file).toBe('xuehua.png');
     expect(tuned.alphaKeys).toBe(raw.alphaKeys);
     expect(tuned.startColorMax[3]).toBeLessThan(raw.startColorMax[3]);
-    expect(tuned.renderScale).toBeGreaterThan(raw.renderScale * 3);
+    expect(tuned.size[0]).toBeGreaterThan(raw.size[0] * 3);
     // Emitted light rises, but stays bounded so the matched scene luma does
     // not overexpose.
     expect(nativeSnowEnergyRatio()).toBeGreaterThan(1);
-    expect(nativeSnowEnergyRatio()).toBeLessThan(8);
+    expect(nativeSnowEnergyRatio()).toBeLessThan(12);
   });
 
-  it('uses slower-than-native composited fall but keeps a visible drift', () => {
-    expect(nativeSnowSpeed(0)).toBeCloseTo(0.006, 8);
-    expect(nativeSnowSpeed(1)).toBeCloseTo(0.018, 8);
-    expect(nativeSnowSpeed(0.5)).toBeCloseTo(0.012, 8);
-    expect(nativeSnowSpeed(-1)).toBeCloseTo(0.006, 8);
-    expect(nativeSnowSpeed(2)).toBeCloseTo(0.018, 8);
+  it('restores the native fall speed and calibrates native NoiseModule turbulence', () => {
+    const raw = NATIVE_FX.AVG_xiaxue.particles[0];
+    // Native startSpeed 0.5..1.0 * renderScale 100 = 50..100 stage px/s.
+    expect(nativeSnowSpeed(0)).toBeCloseTo(50 / 1152, 8);
+    expect(nativeSnowSpeed(1)).toBeCloseTo(100 / 1152, 8);
+    expect(nativeSnowSpeed(0.5)).toBeCloseTo(75 / 1152, 8);
+    expect(nativeSnowSpeed(-1)).toBeCloseTo(50 / 1152, 8);
+    expect(nativeSnowSpeed(2)).toBeCloseTo(100 / 1152, 8);
+    expect(raw.noise).toMatchObject({
+      enabled: true,
+      strengthMin: -0.3,
+      strengthMax: 0.3,
+      separateAxes: false,
+      frequency: 0.5,
+      damping: true,
+      octaves: 1,
+      octaveMultiplier: 0.5,
+      octaveScale: 2,
+      quality: 2,
+      remapEnabled: false,
+      positionAmount: [1, 1],
+      rotationAmount: [0, 0],
+      sizeAmount: [0, 0],
+    });
+    const tuned = tuneNativeSnowSpec('AVG_xiaxue', raw);
+    const k = NATIVE_SNOW_TUNING.noiseStrengthScale;
+    expect(tuned.noise).toMatchObject({
+      enabled: true,
+      frequency: 0.5,
+      damping: true,
+      octaves: 1,
+      octaveMultiplier: 0.5,
+      octaveScale: 2,
+      quality: 2,
+      remapEnabled: false,
+      positionAmount: [1, 1],
+    });
+    expect(tuned.noise.strengthMin).toBeCloseTo(-0.3 * k, 8);
+    expect(tuned.noise.strengthMax).toBeCloseTo(0.3 * k, 8);
+    expect(tuned.noise.strengthYMin).toBeCloseTo(raw.noise.strengthYMin * k, 8);
+    expect(tuned.noise.strengthZMax).toBeCloseTo(raw.noise.strengthZMax * k, 8);
+    const pool = createSimPool('AVG_xiaxue', raw, 17, 0, 0);
+    const samples: number[] = [];
+    for (let i = 0; i < 6; i += 1) {
+      const base = spawnParticle('AVG_xiaxue', raw, pool.random, 0);
+      [1, 2, 3, 4].forEach((age) => {
+        const particle = { ...base, age };
+        const rawD = noiseDisplacement(raw, particle);
+        const tunedD = noiseDisplacement(tuned, particle);
+        expect(tunedD[0]).toBeCloseTo(rawD[0] * k, 6);
+        expect(tunedD[1]).toBeCloseTo(rawD[1] * k, 6);
+        samples.push(Math.hypot(rawD[0], rawD[1]));
+      });
+    }
+    // Exported native strength (-0.3..0.3 * renderScale 100) yields stage-unit drift.
+    expect(Math.max(...samples)).toBeGreaterThan(10);
+  });
+
+  it('wires the composite snow tuning and calibrated rain fallback into the runtime', () => {
+    const raw = NATIVE_FX.AVG_xiaxue.particles[0];
+    const tuned = tuneNativeSnowSpec('AVG_xiaxue', raw);
+    // Native stage speed (2048x1152 units/s) equals viewport-heights/s * 1152.
+    expect(tuned.speed[0] * raw.renderScale).toBeCloseTo(nativeSnowSpeed(0) * 1152, 5);
+    expect(tuned.speed[1] * raw.renderScale).toBeCloseTo(nativeSnowSpeed(1) * 1152, 5);
+    const overlay = readFileSync(
+      new URL('../src/components/viewer/NativeCommonFxOverlay.vue', import.meta.url),
+      'utf8',
+    );
+    expect(overlay).toContain('tuneNativeSnowSpec(code, spec)');
+    expect(overlay).toContain('const [ndx, ndy] = noiseDisplacement(spec, p);');
+    expect(overlay).not.toContain('Math.sin(p.age * 1.3');
+    expect(overlay).not.toContain('NATIVE_SNOW_TUNING.sway');
+    const teller = readFileSync(
+      new URL('../src/components/viewer/StoryTeller.vue', import.meta.url),
+      'utf8',
+    );
+    expect(teller).toContain("const DEFAULT_NATIVE_FX_FALLBACKS = ['CJ_rain']");
+    expect(teller).toContain('nativeFxFallbackCodes.value = [...DEFAULT_NATIVE_FX_FALLBACKS]');
   });
 });

@@ -16,10 +16,11 @@ import {
   inputBoxTintMatrix, NATIVE_INPUT_BOX_CONTROLLER,
   NATIVE_INPUT_BOX_NUMBER_FLICKER_TOTAL_MS, sampleInputBoxDashOpacity,
   sampleInputBoxNumberColor, type InputBoxResultPhase, type InputBoxRgba,
+  type InputBoxSoundEvent,
 } from '../../story/inputBoxController';
 
 const props = defineProps<{ cue: NativeInputBoxCue; reduceMotion?: boolean }>();
-const emit = defineEmits<{ solved: [] }>();
+const emit = defineEmits<{ solved: []; se: [event: InputBoxSoundEvent] }>();
 
 const BODY_TINT_FILTER_ID = 'native-inputbox-tint-body';
 const LEAD_TINT_FILTER_ID = 'native-inputbox-tint-lead';
@@ -123,6 +124,7 @@ function skipPendingResult() {
   if (phase.value !== 'idle') finishPendingResult();
 }
 function startResult(result: Exclude<InputBoxResultPhase, 'idle'>) {
+  emit('se', result === 'correct' ? 'correct' : 'error');
   phase.value = result;
   const now = performance.now();
   phaseStartMs.value = now;
@@ -142,6 +144,7 @@ function inputDigit(value: string) {
   errorMessage.value = '';
   leadArmed.value = true;
   entered.value += value;
+  emit('se', 'input');
 }
 
 function eraseDigit() {
@@ -149,6 +152,7 @@ function eraseDigit() {
   if (entered.value.length < 1) return;
   errorMessage.value = '';
   entered.value = entered.value.slice(0, -1);
+  emit('se', 'backspace');
   if (entered.value.length === 0) {
     // CheckNowPassword -> Restart on the first dash's infinite fade tween.
     animationNow.value = performance.now();
@@ -159,6 +163,7 @@ function eraseDigit() {
 
 function submit() {
   if (phase.value !== 'idle') return;
+  emit('se', 'enter');
   if (entered.value === props.cue.password) {
     errorMessage.value = '';
     startResult('correct');
@@ -375,16 +380,15 @@ const src = (name: string) => art(name);
 </template>
 
 <style scoped>
-/* Novecentowide-Medium: exact embedded Font asset used by prefab Tex_Num. */
-@font-face {
-  font-family: 'GFNovecentowideMedium';
-  src: url('/fonts/native/Novecentowide-Medium.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+/* Exact Tex_Num font (PID 3196) is declared once in src/assets/ui-theme.css:
+ * font-family: 'GFNovecentowideMedium';
+ * src: url('/fonts/native/Novecentowide-Medium.otf') format('opentype');
+ * .native-inputbox__num reuses it without a duplicate @font-face here. */
 .native-inputbox {
-  --ib-u: min(0.048828125vw, 0.086805556vh);
+  --ib-u: min(
+    calc(var(--viewport-width, 100vw) * 0.00048828125),
+    calc(var(--viewport-height, 100vh) * 0.00086805556)
+  );
   position: absolute;
   inset: 0;
   z-index: 5;
@@ -446,7 +450,7 @@ const src = (name: string) => art(name);
   top: calc(var(--ib-u) * 338);
   width: calc(var(--ib-u) * 700);
   color: #fdb300;
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: 'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif;
   font-size: calc(var(--ib-u) * 28);
   line-height: 1.2;
   text-align: center;
@@ -458,7 +462,7 @@ const src = (name: string) => art(name);
   top: calc(var(--ib-u) * 370);
   width: calc(var(--ib-u) * 700);
   color: #bfe3ee;
-  font-family: 'Noto Sans SC', sans-serif;
+  font-family: 'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif;
   font-size: calc(var(--ib-u) * 24);
   line-height: 1.2;
   text-align: center;

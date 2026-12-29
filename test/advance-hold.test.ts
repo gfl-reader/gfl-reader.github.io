@@ -21,7 +21,7 @@ const gamepadControls = read('../src/components/simulator/GamepadControls.vue');
 const spriteImage = read('../src/components/media/SpriteImage.vue');
 const commBox = read('../src/components/media/CommBoxArt.vue');
 const globalFx = read('../src/components/viewer/GlobalVisualEffectOverlay.vue');
-const dirty = read('../src/components/viewer/CgDirtyEffect.vue');
+const dirty = read('../src/components/viewer/CgEffectsLayer.vue');
 
 function padWith(pressedButtons: number[]): GamepadSnapshot {
   const buttons = Array.from({ length: 16 }, (_, index) => ({
@@ -217,7 +217,7 @@ describe('gamepad A held state', () => {
 describe('hold-to-advance reader wiring', () => {
   it('StoryTeller installs keydown/keyup/blur/visibility listeners and releases on unmount', () => {
     expect(teller).toContain('const advanceHold = new AdvanceHoldLoop({\n  onTick: advanceHoldTick,\n  onStop: endSkimReading,\n});');
-    expect(teller).toContain('if (!isAdvanceKey(event) || !storyAdvanceKeyContext(event)) {');
+    expect(teller).toContain('if (props.inactive || !isAdvanceKey(event) || !storyAdvanceKeyContext(event)) {');
     expect(teller).toContain('if (!isAdvanceHoldKeyDown(event)) {');
     expect(teller).toContain('if (event.repeat === true) {');
     expect(teller).toContain('advanceHold.start(\'keyboard\')');
@@ -262,7 +262,14 @@ describe('hold-to-advance reader wiring', () => {
     expect(requestSource).not.toContain('closeStoryVideo();');
     expect(requestSource).toContain('scene.value?.skipPresentationAnimation();');
     expect(teller).toContain('function requestFastAdvance() {');
-    expect(teller).toContain('flushBoxGoneClipsAtAdvance();\n  advanceAfterDialogHide();');
+    const fastSource = teller.slice(
+      teller.indexOf('function requestFastAdvance()'),
+      teller.indexOf('async function getGlobalStory'),
+    );
+    expect(fastSource).toContain('flushBoxGoneClipsAtAdvance();\n  pendingFxGateMs = 0;');
+    expect(fastSource).not.toContain('skipPresentationAnimation');
+    expect(fastSource).not.toContain('skipVisualEffect');
+    expect(fastSource).toContain('advanceAfterDialogHide();');
     // Physical keypress is ignored because it is handled on keydown; synthetic
     // gamepad keypress still advances through the shared path.
     expect(scene).toContain('function handleKeyPress(event: KeyboardEvent) {');

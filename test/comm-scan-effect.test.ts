@@ -2,22 +2,23 @@ import { assert, test } from 'vitest';
 
 import {
   COMM_EFFECT_SHADER_NAME,
+  COMM_GLITCH_REFERENCE_FPS,
   COMM_GLITCH_RGB_MAX,
   COMM_GLITCH_RGB_MIN,
   COMM_GLITCH_TIME_MAX_SECONDS,
   COMM_GLITCH_TIME_MIN_SECONDS,
   COMM_SCAN_DEFAULTS,
-  COMM_SCAN_OBSERVED,
   COMM_SCAN_PERIOD_SECONDS,
-  COMM_SCAN_STRIPE_PERIOD_SECONDS,
-  COMM_SCAN_STRIPE_SPACING_NATIVE,
-  COMM_SCAN_STRIPE_SPEED_NATIVE,
+  COMM_SCAN_TEXTURE_RECREATION,
   COMM_SCAN_TEXTURES,
+  COMM_SCAN_TIME_DIVISOR,
+  COMM_SCAN_UV_PER_SECOND,
   COMM_SHADER_PROPERTIES,
   commGlitchEnvelopeAtFrame,
   commScanColorCss,
-  commScanStripeOffset,
   sampleCommGlitchBurst,
+  sampleCommGlitchFrame,
+  sampleCommIdleGlitch,
 } from '../src/story/commScanEffect';
 
 const close = (actual: number, expected: number, tolerance = 1e-9) => {
@@ -56,13 +57,28 @@ test('prefab scan values are preserved, including the 0.01 disturbance scale', (
   assert.equal(COMM_SCAN_DEFAULTS.scanDisturb, 0.0051);
   assert.equal(COMM_SCAN_DEFAULTS.vibrateRange, 3);
   assert.equal(COMM_SCAN_DEFAULTS.vibrateRate, 1);
-  close(COMM_SCAN_PERIOD_SECONDS, 1 / 3);
+  // Native shader scrolls V*ScanDistance by ScanSpeed * (seconds / 20).
+  assert.equal(COMM_SCAN_TIME_DIVISOR, 20);
+  close(COMM_SCAN_UV_PER_SECOND, 0.15);
+  close(COMM_SCAN_PERIOD_SECONDS, 20 / 3);
   // Scan stripe colour: (0, 163, 186) at alpha 157/255.
   assert.equal(commScanColorCss(), 'rgba(0, 163, 186, 0.616)');
   assert.equal(commScanColorCss(0.5), 'rgba(0, 163, 186, 0.308)');
 });
 
+test('both scan atlas bands use the same bright single center row', () => {
+  assert.deepEqual(COMM_SCAN_TEXTURE_RECREATION, {
+    width: 128,
+    height: 128,
+    rows: [
+      { y: 5, gray: 214 },
+      { y: 98, gray: 214 },
+    ],
+  });
+});
+
 test('glitch burst samples native 0.4-0.6 s, 3 power and 0.004-0.0052 RGB ranges', () => {
+  assert.equal(COMM_GLITCH_REFERENCE_FPS, 60);
   const low = sampleCommGlitchBurst(() => 0);
   assert.equal(low.durationMs, COMM_GLITCH_TIME_MIN_SECONDS * 1000);
   assert.equal(low.frames, Math.ceil(0.4 / 0.032));
@@ -90,21 +106,49 @@ test('compiled PlayEffect envelope: flat power first half, then value*ratio*0.5'
   assert.equal(commGlitchEnvelopeAtFrame(15, time, 3), 0);
   assert.equal(commGlitchEnvelopeAtFrame(0, 0, 3), 0);
   assert.equal(commGlitchEnvelopeAtFrame(0, time, 0), 0);
+  // The reader samples the same curve continuously on the wall clock.
+  close(
+    commGlitchEnvelopeAtFrame(7.99, time, 3),
+    3 * (((7.99 + 1) * 0.032) / time) * 0.5,
+  );
 });
 
-test('active-card scan stripe moves down at the measured native rate', () => {
-  close(COMM_SCAN_OBSERVED.stripePixelsPerFrame, 2.37);
-  close(COMM_SCAN_STRIPE_SPEED_NATIVE, (2.37 / 0.3125) * 30);
-  close(COMM_SCAN_STRIPE_SPACING_NATIVE, 131 / 0.3125);
-  close(COMM_SCAN_STRIPE_PERIOD_SECONDS, 131 / 2.37 / 30);
-  assert.ok(Math.abs(COMM_SCAN_STRIPE_PERIOD_SECONDS - 1.84) < 0.02);
-  // One second advances ~227.5 native units; wrap at the measured spacing.
-  close(commScanStripeOffset(1000), 227.52, 1e-6);
-  close(
-    commScanStripeOffset(2000),
-    (2 * COMM_SCAN_STRIPE_SPEED_NATIVE) % COMM_SCAN_STRIPE_SPACING_NATIVE,
-    1e-6,
-  );
-  close(commScanStripeOffset(0), 0);
-  close(commScanStripeOffset(COMM_SCAN_STRIPE_PERIOD_SECONDS * 1000), 0, 1e-6);
+test('each PlayEffect frame randomizes native ranges with envelope on RGB only', () => {
+  const burst = {
+    durationMs: 500, frames: 16, power: 3, rgbRange: 0.005,
+  };
+  // Frame 7 has t=8*0.032=0.256, envelope = 3*(0.256/0.5)*0.5 = 0.768.
+  const low = sampleCommGlitchFrame(burst, 7, () => 0);
+  close(low.moveX, 1.4 * 3);
+  close(low.lineYMove, -5 * 3);
+  close(low.lineYPower, 1 * 3);
+  close(low.offR[0], -0.005 * 0.768);
+  close(low.offR[1], -0.005 * 0.768);
+  assert.deepEqual(low.offR.slice(2), [1, 1]);
+  assert.deepEqual(low.offG.slice(2), [1, 1]);
+  assert.deepEqual(low.offB.slice(2), [1, 1]);
+  assert.equal(low.step, 120);
+  const high = sampleCommGlitchFrame(burst, 7, () => 1);
+  close(high.moveX, 1.8 * 3);
+  close(high.lineYMove, 5 * 3);
+  close(high.lineYPower, 2.5 * 3);
+  close(high.offR[0], 0.005 * 0.768);
+  close(high.offR[1], 0.005 * 0.768);
+  assert.equal(high.step, 259);
+});
+
+test('PlayEffect completion resets to zero offsets and unpowered idle randomness', () => {
+  const low = sampleCommIdleGlitch(() => 0);
+  assert.deepEqual(low.offR, [0, 0, 1, 1]);
+  assert.deepEqual(low.offG, [0, 0, 1, 1]);
+  assert.deepEqual(low.offB, [0, 0, 1, 1]);
+  assert.equal(low.moveX, 0);
+  assert.equal(low.lineYMove, -5);
+  assert.equal(low.lineYPower, 1);
+  assert.equal(low.step, 120);
+  const high = sampleCommIdleGlitch(() => 1);
+  assert.equal(high.moveX, 0);
+  assert.equal(high.lineYMove, 5);
+  assert.equal(high.lineYPower, 2.5);
+  assert.equal(high.step, 259);
 });

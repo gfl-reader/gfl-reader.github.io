@@ -107,13 +107,14 @@ describe('chapter-ending event EDs', () => {
       simulator.indexOf('const mediaEndMenu', autoContinueStart),
     );
     expect(autoContinueStart).toBeGreaterThan(-1);
+    expect(autoContinueBlock).toContain('if (standaloneMedia.value) {');
     expect(autoContinueBlock).toContain(
       "currentMedia.value?.kind === 'song' && currentMediaAtChapterEnd.value",
     );
-    expect(autoContinueBlock).toContain('? false');
-    expect(autoContinueBlock).toContain(': mediaAutoContinue.value');
+    expect(autoContinueBlock).toContain('return mediaAutoContinue.value;');
     expect(simulator).toContain(':end-menu="mediaEndMenu"');
     expect(simulator).toContain(':auto-continue="mediaAutoContinueForView"');
+    expect(simulator).toContain(':track-progress="!standaloneMedia"');
     expect(simulator).toContain('@open-map="openMediaMap"');
 
     // End-panel and timeline clicks capture the exact suggestions shown there.
@@ -138,6 +139,19 @@ describe('chapter-ending event EDs', () => {
     );
     expect(simulator).toMatch(
       /function goHome\(\) \{[\s\S]*?mediaEndMenuContext\.value = undefined;/,
+    );
+  });
+
+  test('end-card chapter handoff resumes only when unread is not the next chapter', () => {
+    expect(simulator).toContain('chapterPopupResumeAllowed(popupTargets.unread, popupTargets.next)');
+    expect(simulator).toContain(
+      'mediaEndMenuContext.value.nextUnreadChapter?.key',
+    );
+    expect(simulator).toContain('keys.forEach((entryKey) => clearSavedPosition(entryKey));');
+    expect(simulator).toContain('openStory(key, preservesRoute, preserveProgress);');
+    expect(simulator).toContain('pendingPopupChapterResume = { chapter: targetChapterName, resume: true };');
+    expect(simulator).toMatch(
+      /const unread = nextUnreadSuggestion\.value\?\.key|unread: nextUnreadSuggestion\.value\?\.key/,
     );
   });
 });

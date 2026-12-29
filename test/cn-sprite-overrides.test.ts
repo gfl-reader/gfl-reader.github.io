@@ -51,23 +51,34 @@ function occurrences(text: string): Occurrence[] {
 }
 
 describe('CN sprite scale/position overrides', () => {
-  it('relocates 16016 of 16098 EN override occurrences onto 529 stories', () => {
+  it('relocates 19748 of 19751 EN override occurrences onto 710 stories', () => {
     const { counts } = cnData;
-    expect(counts.stories).toBe(533);
-    expect(counts.mappedStories).toBe(529);
-    expect(counts.overrideOccurrences).toBe(16098);
-    expect(counts.mappedOccurrences).toBe(16016);
-    expect(counts.unmappedOccurrences).toBe(82);
+    expect(counts.stories).toBe(712);
+    expect(counts.mappedStories).toBe(710);
+    expect(counts.overrideOccurrences).toBe(19751);
+    expect(counts.mappedOccurrences).toBe(19749);
+    expect(counts.unmappedOccurrences).toBe(2);
     expect(counts.unmappedReasons).toEqual({
-      'divergent-cn-counterpart': 79,
-      'sprite-character-mismatch': 1,
       'no-cn-counterpart-story': 2,
     });
     expect(counts.tokenMatchKinds).toEqual({
-      exact: 15958,
+      exact: 19691,
       'same-character-different-variant': 19,
       'same-cleaned-different-effects': 39,
     });
+  });
+
+  it('restores subfolder skin position overrides dropped by the transpiler', () => {
+    const story = 'skin/3004.txt';
+    const enSource = fs.readFileSync(`public/stories/${story}`, 'utf8');
+    const enOcc = occurrences(applySpriteScaleOverrides(enSource, story));
+    expect(enOcc[3].raw).toBe(':sprites[IWS2000/0/position=0:150]');
+    expect(enOcc[21].raw).toBe(':sprites[IWS2000/4/position=0:150]');
+    const cnEntry = cnData.stories[story];
+    expect(cnEntry.positions['3']).toEqual([[0, 150]]);
+    expect(cnEntry.positions['21']).toEqual([[0, 150]]);
+    const cnOcc = occurrences(applySpriteScaleOverridesCn(readCn(story), story));
+    expect(cnOcc[3].raw).toBe(':sprites[IWS2000/0/position=0:150]');
   });
 
   it('applies both scale and position per portrait on a same-structure CN story and preserves null tokens', () => {
@@ -138,22 +149,11 @@ describe('CN sprite scale/position overrides', () => {
     expect(applySpriteScaleOverridesCn(result, story)).toBe(result);
   });
 
-  it('keeps divergent and missing-CN-counterpart stories untouched', () => {
-    const divergent = '-38-5-1first.txt';
-    const divergentSource = readCn(divergent);
-    expect(cnData.stories[divergent].scales).toEqual({});
-    expect(cnData.stories[divergent].positions).toEqual({});
-    expect(cnData.stories[divergent].unmapped.length).toBe(6);
-    expect(cnData.stories[divergent].unmapped.every((item) => (
-      item.reason === 'divergent-cn-counterpart'
-    ))).toBe(true);
-    expect(applySpriteScaleOverridesCn(divergentSource, divergent)).toBe(divergentSource);
-
-    const secondDivergent = '-69-a-4.txt';
-    expect(cnData.stories[secondDivergent].unmapped.length).toBe(73);
-    expect(cnData.stories[secondDivergent].unmapped.every((item) => (
-      item.reason === 'divergent-cn-counterpart'
-    ))).toBe(true);
+  it('relocates moderate divergent counterparts and keeps missing-CN/mismatch untouched', () => {
+    expect(Object.keys(cnData.stories['-38-5-1first.txt'].positions)).toHaveLength(6);
+    expect(cnData.stories['-38-5-1first.txt'].unmapped).toEqual([]);
+    expect(Object.keys(cnData.stories['-69-a-4.txt'].positions)).toHaveLength(73);
+    expect(cnData.stories['-69-a-4.txt'].unmapped).toEqual([]);
 
     const marker = ':sprites[KAC/4/scale,position] <p>Line.</p>';
     expect(applySpriteScaleOverridesCn(marker, '-75-ext-04.txt')).toBe(marker);
@@ -166,14 +166,10 @@ describe('CN sprite scale/position overrides', () => {
     ]);
   });
 
-  it('skips the one misaligned portrait token whose CN line has no matching character', () => {
+  it('maps the EN page merged onto the CN portrait line with the same sprite', () => {
     const story = '-64-3-4.txt';
     const entry = cnData.stories[story];
-    expect(entry.unmapped).toEqual([
-      { enOccurrence: 23, enLine: 72, reason: 'sprite-character-mismatch' },
-    ]);
-    // The CN line that does carry NPC-HK433/3 still gets the same offset
-    // from the accepted mapped occurrence; no placeholder gains an effect.
+    expect(entry.unmapped).toEqual([]);
     expect(entry.positions['23']).toEqual([[0, 130]]);
     const result = applySpriteScaleOverridesCn(readCn(story), story);
     occurrences(result).forEach((occurrence) => {

@@ -2,6 +2,14 @@
 
 A fan-made Girls' Frontline story reader built on [gfStory](https://github.com/gudzpoz/gfStory).
 
+## Features
+
+- English and Chinese story scripts with a language toggle, reading progress, resume and JSON backup/restore.
+- Recommended reading order, chapter timelines, and an interactive stage-selection chart for every chapter.
+- Native-style dialogue, portraits, camera/mask effects, ambient particles, PV/ED playback and Live2D shoot-panel scenes.
+- Per-effect motion settings with a single "Disable animations" master toggle, plus audio master/BGM/SFX/Video volume sliders.
+- Full-text search (separate English/Chinese Pagefind indexes), PWA offline reading, and a standalone single-file viewer (`pnpm build-viewer`).
+
 ## How to build
 
 ## NixOS
@@ -18,7 +26,7 @@ Build dependencies:
 - zip
 - pngquant
 - imagemagick
-- pdm
+- uv
 - nodejs
 - pnpm
 - libb2
@@ -30,7 +38,7 @@ Build dependencies:
 <summary>Arch Linux</summary>
 
 ```bash
-sudo pacman -S git python python-pdm ffmpeg pngquant imagemagick libb2 nodejs pnpm zip
+sudo pacman -S git python python-uv ffmpeg pngquant imagemagick libb2 nodejs pnpm zip
 ```
 
 Install vgmstream:
@@ -51,10 +59,10 @@ Don't forget to add `~/.local/bin` to your `$PATH` if you use this method.
 sudo apt install git python3 python3-venv ffmpeg pngquant imagemagick libb2-1 nodejs libfuse2 zip
 ```
 
-Install pdm:
+Install uv:
 
 ```bash
-wget -qO- https://pdm-project.org/install-pdm.py | python3 -
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
 Install pnpm:
@@ -88,10 +96,10 @@ Restart your terminal and make sure that `~/.local/bin` is in your `$PATH`.
 sudo dnf install git python ffmpeg pngquant ImageMagick libb2 nodejs pnpm zip
 ```
 
-Install pdm:
+Install uv:
 
 ```bash
-wget -qO- https://pdm-project.org/install-pdm.py | python3 -
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
 Install vgmstream:
@@ -122,7 +130,24 @@ pnpm dev
 ```
 
 The first `pnpm dev` run builds the static full-text search index if it is
-missing or older than the story scripts; later runs reuse it.
+missing or older than the story scripts; later runs reuse it. `pnpm dev` and
+`pnpm build-only` default to the remote asset mirrors (`VITE_REMOTE_MEDIA=1`);
+set `VITE_REMOTE_MEDIA=0` to use a local `public/images` + `public/audio` mirror.
+
+## Checks
+
+```bash
+pnpm type-check
+pnpm lint:check
+pnpm exec vitest run test --exclude .scratch/**
+pnpm build-only
+```
+
+`.scratch/` contains local research copies (including copied tests) and must be
+excluded from Vitest. Generated catalogs and caches are refreshed with
+`pnpm build-storyline-maps` (which also runs `pnpm build-chart-cache`),
+`pnpm build-line-counts`, `pnpm build-index` and `pnpm build-covers`; keep
+`src/assets/chapters.json` and `public/stories/chapters.json` byte-identical.
 
 Alternatively, you can use Python's built-in web server.
 

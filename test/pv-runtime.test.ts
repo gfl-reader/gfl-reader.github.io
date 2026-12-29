@@ -9,6 +9,7 @@ import {
   STORY_VIDEO_DEFINITIONS,
   type StoryVideoCue,
 } from '../src/story/pvCues';
+import { BOSS_CUTIN_DEFINITIONS } from '../src/story/bossCutins';
 import {
   StoryVideoRuntime,
   isStoryVideoSkippable,
@@ -35,14 +36,16 @@ function flushPromises(): Promise<void> {
 }
 
 describe('injected story-video directives', () => {
-  it('emits one video directive on every mirrored cue line for all 47 cues', () => {
+  it('emits one video directive on every line-anchored cue (47 of 48 cues)', () => {
     let checked = 0;
     Object.entries(STORY_VIDEO_CUE_DATA.stories).forEach(([story, cues]) => {
       const source = readFileSync(resolve(storiesDir, story), 'utf8');
       const sourceLines = source.split('\n');
       const injectedLines = injectCgEffectTags(source, story).split('\n');
       expect(injectedLines).toHaveLength(sourceLines.length);
-      const expectedByLine = new Map(cues.map((cue) => [cue.line, videoDirectiveFor(cue)]));
+      const expectedByLine = new Map(
+        cues.filter((cue) => !cue.afterStory).map((cue) => [cue.line, videoDirectiveFor(cue)]),
+      );
 
       injectedLines.forEach((line, index) => {
         const lineNumber = index + 1;
@@ -61,8 +64,30 @@ describe('injected story-video directives', () => {
         }
       });
     });
-    expect(checked).toBe(allCues.length);
     expect(checked).toBe(47);
+    expect(allCues).toHaveLength(48);
+    expect(allCues.filter((cue) => cue.afterStory)).toHaveLength(1);
+  });
+
+  it('leaves the after-story M4OGAScutin cue out of line directives', () => {
+    const injected = injectCgEffectTags(
+      readFileSync(resolve(storiesDir, '-33-42-1first.txt'), 'utf8'),
+      '-33-42-1first.txt',
+    ).split('\n');
+    const videos = injected.flatMap((line) => (
+      (effectPrefix(line) ?? []).filter((entry) => entry.startsWith('video:'))
+    ));
+    expect(videos).toEqual([]);
+    expect(injected).toHaveLength(314);
+    expect(injected[313]).toContain('wrapped up this absurd farce');
+    const teller = readFileSync(
+      resolve(process.cwd(), 'src/components/viewer/StoryTeller.vue'),
+      'utf8',
+    );
+    expect(teller).toContain('.find((cue) => cue.afterStory);');
+    expect(teller).toContain('postStoryVideoPlayed = true;');
+    expect(teller).toContain('postStoryVideoPlayed = false;');
+    expect(teller).not.toContain('m_19summer_song');
   });
 
   it('injects cutscene, transition and overlay kinds with their native wait flags', () => {
@@ -154,7 +179,7 @@ describe('story-video directive parsing', () => {
       });
       expect(isValidStoryVideoName(cue.video)).toBe(true);
     });
-    expect(allCues.filter((cue) => cue.kind === 'cutscene')).toHaveLength(24);
+    expect(allCues.filter((cue) => cue.kind === 'cutscene')).toHaveLength(25);
     expect(allCues.filter((cue) => cue.kind === 'transition')).toHaveLength(7);
     expect(allCues.filter((cue) => cue.kind === 'overlay')).toHaveLength(16);
   });
@@ -237,18 +262,20 @@ describe('mirrored /pv media mapping', () => {
     });
   });
 
-  it('ships the 24 active non-test movies as H.264 MP4 mirrors', () => {
+  it('ships the active AVG movies and 29 boss cut-ins as H.264 MP4 mirrors', () => {
     // Two activity EDs are hosted on YouTube and deliberately not mirrored;
     // their archive definitions stay for provenance but are not active cues.
     const removedLocalFilms = ['202412Activity_ED', '202509Activity_ED1'];
-    const expected = Object.values(STORY_VIDEO_DEFINITIONS)
-      .filter((definition) => definition.kind !== 'test'
-        && definition.runtime !== 'native-old-ed'
-        && !removedLocalFilms.includes(definition.videoCode))
-      .map((definition) => `${definition.videoCode}.mp4`)
-      .sort();
+    const expected = [
+      ...Object.values(STORY_VIDEO_DEFINITIONS)
+        .filter((definition) => definition.kind !== 'test'
+          && definition.runtime !== 'native-old-ed'
+          && !removedLocalFilms.includes(definition.videoCode))
+        .map((definition) => `${definition.videoCode}.mp4`),
+      ...Object.keys(BOSS_CUTIN_DEFINITIONS).map((code) => `${code}.mp4`),
+    ].sort();
     const mirrored = readdirSync(pvDir).filter((name) => name.endsWith('.mp4')).sort();
-    expect(expected).toHaveLength(24);
+    expect(expected).toHaveLength(54);
     expect(mirrored).toEqual(expected);
     removedLocalFilms.forEach((film) => {
       expect(STORY_VIDEO_DEFINITIONS[film]).toBeDefined();
@@ -280,6 +307,26 @@ describe('mirrored /pv media mapping', () => {
 });
 
 describe('story-video waiting gate runtime', () => {
+  it('starts a blocking boss cut-in with its known width/duration and white-tail flag', () => {
+    const runtime = new StoryVideoRuntime();
+    const request = runtime.startBossCutin({
+      code: 'AgentTest',
+      durationSeconds: 3.75,
+      endsWhite: false,
+    });
+    expect(request).toMatchObject({
+      video: 'AgentTest',
+      kind: 'cutscene',
+      wait: true,
+      durationSeconds: 3.75,
+      skippable: true,
+      endsWhite: false,
+    });
+    expect(runtime.blocksNextLine).toBe(true);
+    runtime.finish();
+    expect(runtime.isIdle).toBe(true);
+  });
+
   it('starts idle and ignores malformed directives', () => {
     const runtime = new StoryVideoRuntime();
     expect(runtime.active).toBeNull();
@@ -445,7 +492,7 @@ describe('story-video waiting gate runtime', () => {
       'utf8',
     );
     expect(teller).toContain(
-      "import { STORY_VIDEO_DEFINITIONS, storyVideoEndBackground } from '../../story/pvCues';",
+      "import {\n  STORY_VIDEO_DEFINITIONS, getStageCutinSoundEvents, getStoryVideoCues,\n  storyVideoEndBackground,\n} from '../../story/pvCues';",
     );
     expect(teller).toContain('nativeVideoRestoreBackground = storyVideoEndBackground(request.video);');
     expect(teller).toContain('function applyNativeVideoEndBackground() {');

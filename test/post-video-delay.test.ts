@@ -59,7 +59,15 @@ describe('post-PV textbox reveal delay', () => {
     expect(prepare).toContain('eyeRevealPending.value = false;');
     expect(prepare).toContain('suppressNextDialogReveal = false;');
     expect(prepare).toContain('dialogPreReveal.value = true;');
-    expect(scene).toContain('prepareDialogForVideo,\n  keepDialogOpenForNextLine,');
+    expect(scene).toContain(
+      'prepareDialogForVideo,\n  prepareCutinReveal,\n  cancelCutinReveal,\n  revealAfterCutin,\n  keepDialogOpenForNextLine,',
+    );
+    // Boss cut-ins hold the curtain, prepare the reaction line hidden, and
+    // reveal portraits/textbox like a fresh node instead of the 1s blank gate.
+    expect(teller).toContain('playBossCutinSequence([cutin], { holdCurtain: true })');
+    expect(teller).toContain('scene.value?.revealAfterCutin?.();');
+    expect(scene).toContain('function prepareCutinReveal() {');
+    expect(scene).toContain('function revealAfterCutin() {');
   });
 
   it('fades the video overlay out before returning to the story', () => {

@@ -456,11 +456,8 @@ describe('recovered Shake delays in the compiled EN corpus', () => {
 
 describe('relocated portrait shake delays in the compiled CN corpus', () => {
   test('CN cue table matches CN runtime tokens and records conservative skips', () => {
-    assert.deepEqual(cnData.unmappedByReason, { 'divergent-cn-counterpart': 2 });
-    assert.deepEqual(cnData.unmapped, [
-      { story: '-52-5-1.txt', enLine: 38, reason: 'divergent-cn-counterpart' },
-      { story: '-52-5-1.txt', enLine: 250, reason: 'divergent-cn-counterpart' },
-    ]);
+    assert.deepEqual(cnData.unmappedByReason, {});
+    assert.deepEqual(cnData.unmapped, []);
     assert.deepEqual(cnData.counts, {
       enCueOccurrences: 634,
       enCueDelayedTokens: 634,
@@ -468,14 +465,14 @@ describe('relocated portrait shake delays in the compiled CN corpus', () => {
       compiledLines: 1814,
       compiledStories: 642,
       compiledCharacterIds: 330,
-      mappedStories: 226,
-      mappedLines: 632,
-      mappedTokens: 632,
-      immediateTokens: 1186,
-      mappedAligned: 632,
+      mappedStories: 227,
+      mappedLines: 634,
+      mappedTokens: 634,
+      immediateTokens: 1184,
+      mappedAligned: 634,
       divergentSameLineFallback: 0,
       mergedDuplicateCues: 0,
-      unmappedCues: 2,
+      unmappedCues: 0,
     });
     assert.equal(
       cnData.counts.mappedTokens + cnData.counts.immediateTokens,
@@ -486,7 +483,7 @@ describe('relocated portrait shake delays in the compiled CN corpus', () => {
       cnData.counts.mappedTokens + cnData.counts.unmappedCues,
       data.counts.delayedTokens,
     );
-    assert.equal(Object.prototype.hasOwnProperty.call(cnData.stories, '-52-5-1.txt'), false);
+    assert.equal(cnData.stories['-52-5-1.txt'].length, 2);
 
     let tokens = 0;
     let lines = 0;
@@ -510,7 +507,7 @@ describe('relocated portrait shake delays in the compiled CN corpus', () => {
     assert.equal(files, cnData.counts.compiledStories);
     assert.equal(ids.size, cnData.counts.compiledCharacterIds);
     assert.equal(Object.keys(cnData.stories).length, cnData.counts.mappedStories);
-    assert.equal(cnData.counts.mappedStories, data.counts.delayedStories - 1);
+    assert.equal(cnData.counts.mappedStories, data.counts.delayedStories);
 
     let cues = 0;
     let positive = 0;
@@ -533,7 +530,7 @@ describe('relocated portrait shake delays in the compiled CN corpus', () => {
     });
     assert.equal(cues, cnData.counts.mappedLines);
     assert.equal(positive, cnData.counts.mappedTokens);
-    assert.equal(drifted, 104);
+    assert.equal(drifted, 106);
   });
 
   test('CN enrichment relocates every mapped delay exactly once and is idempotent', () => {
@@ -573,7 +570,7 @@ describe('relocated portrait shake delays in the compiled CN corpus', () => {
     assert.ok(untouchedBareTokens > 0);
   });
 
-  test('CN delays follow drifted physical lines and skip divergent stories', () => {
+  test('CN delays follow drifted physical lines and divergent counterparts', () => {
     // EN -40-1-2end.txt cue line130 moved to CN physical line128 (R93/2).
     const shifted = applySpriteScaleOverridesCn(readCnStory('-40-1-2end.txt'), '-40-1-2end.txt')
       .split('\n');
@@ -603,13 +600,11 @@ describe('relocated portrait shake delays in the compiled CN corpus', () => {
       .split('\n')[65];
     assert.ok(oneSecond.includes('BOSS-2/0/shake=1'));
 
-    // -52-5-1.txt is divergent: its EN cue lines 38/250 have no matching CN
-    // shake token, so no CN shake delay is invented; the story's other
-    // immediate shake tokens stay plain.
-    const skipped = applySpriteScaleOverridesCn(readCnStory('-52-5-1.txt'), '-52-5-1.txt');
-    assert.equal(skipped.includes('shake='), false);
-    assert.ok(skipped.split('\n')[41].includes('UKM2000/2/shake'));
-    assert.ok(skipped.split('\n')[263].includes('UKM2000/2/shake'));
+    // -52-5-1.txt now relocates its two aligned CN shake delays (CN lines
+    // 42/264 from EN lines 38/250).
+    const relocated = applySpriteScaleOverridesCn(readCnStory('-52-5-1.txt'), '-52-5-1.txt');
+    assert.ok(relocated.split('\n')[41].includes('UKM2000/2/shake=0.1'));
+    assert.ok(relocated.split('\n')[263].includes('UKM2000/2/shake=0.1'));
     assert.equal(
       applyPortraitShakeDelaysCn(':sprites[CBJMS/4/眨眼] <p>...</p>', 'skin/3503.txt'),
       ':sprites[CBJMS/4/眨眼] <p>...</p>',

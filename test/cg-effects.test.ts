@@ -119,7 +119,14 @@ describe('native Spark (火花粒子) data', () => {
     expect(SPARK_ORIGIN.y).toBeCloseTo(1429.333333, 4);
     expect(SPARK_NATIVE.gameObject).toBe('火花粒子');
     expect(SPARK_NATIVE.material).toBe('huohualizi');
+    expect(SPARK_NATIVE.shaderPathId).toBe(48);
     expect(SPARK_NATIVE.texture).toBe('jiaopianhuohua 1');
+    expect(SPARK_NATIVE.tintColor).toEqual([0.5, 0.5, 0.5, 0.5]);
+    expect(SPARK_NATIVE.textureAlphaMax).toBeCloseTo(171 / 255, 8);
+    expect(SPARK_NATIVE.textureCoreRgb).toEqual([255, 220, 38]);
+    expect(SPARK_NATIVE.materialFloats).toMatchObject({
+      _InvFade: 1, _UVXMoveSpeed: 0, _UVYMoveSpeed: 0, _XLength: 1, _YLength: 1,
+    });
     expect(SPARK_NATIVE.startLifetimeSeconds).toBe(2);
     expect(SPARK_NATIVE.startSpeedRange).toEqual([12, 14]);
     expect(SPARK_NATIVE.startSizeRange).toEqual([0.5, 0.7]);
@@ -193,6 +200,10 @@ describe('native Spark (火花粒子) data', () => {
       expect(particle.progress).toBeCloseTo(particle.age / 2, 12);
       expect(particle.size).toBeGreaterThanOrEqual(0.5 * SPARK_TRANSFORM_SCALE);
       expect(particle.size).toBeLessThanOrEqual(0.7 * SPARK_TRANSFORM_SCALE);
+      expect(particle.width).toBe(particle.size);
+      expect(particle.length).toBeCloseTo(particle.width * 1.5, 8);
+      expect(particle.rotation).toBeGreaterThanOrEqual(0);
+      expect(particle.rotation).toBeLessThanOrEqual(Math.PI * 2);
       expect(particle.alpha).toBeGreaterThanOrEqual(0);
       expect(particle.alpha).toBeLessThanOrEqual(1);
       expect(Number.isFinite(particle.x)).toBe(true);
@@ -254,6 +265,47 @@ describe('native Spark (火花粒子) data', () => {
   it('is deterministic per seed and varies across seeds', () => {
     expect(sparkParticlesAt(1.2, 7)).toEqual(sparkParticlesAt(1.2, 7));
     expect(sparkParticlesAt(1.2, 7)).not.toEqual(sparkParticlesAt(1.2, 8));
+  });
+
+  it('uses the serialized PSR Stretch geometry and extracted huohualizi texture', () => {
+    const png = readFileSync(resolve('public/cg-fx/spark-particle.png'));
+    expect(Array.from(png.subarray(0, 8))).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
+    const component = readFileSync(resolve('src/components/viewer/CgEffectsLayer.vue'), 'utf8');
+    expect(component).toContain("const SPARK_TEXTURE_URL = './cg-fx/spark-particle.png';");
+    expect(component).toContain('const drawWidth = particle.length * stageScale;');
+    expect(component).toContain('const drawHeight = particle.width * stageScale;');
+    // One uniform scale for position and both particle axes at every viewport.
+    expect(component).toContain('const stageScale = props.stageFit === \'contain\'');
+    expect(component).toContain('const x = offsetX + particle.x * stageScale;');
+    expect(component).toContain('const y = offsetY + particle.y * stageScale;');
+    // huohualizi has no bloom parameter: draw only the extracted native texture.
+    expect(component).toContain('ctx.globalAlpha = Math.min(1, particle.alpha);');
+    expect(component).not.toContain('buildSparkBloom');
+    expect(component).not.toContain('sparkBloom');
+    expect(component).not.toContain('createRadialGradient');
+    // Scratch (5) and Spark (6) are separate roots above dialogue (4).
+    expect(component).toContain('class="cg-effects-layer__scratch"');
+    expect(component).toContain('class="cg-effects-layer__spark"');
+    expect(component).toContain('z-index: 5;');
+    expect(component).toContain('z-index: 6;');
+    expect(component).not.toContain('cg-dirty-effect');
+    expect(component.indexOf('ref="scratchCanvas"')).toBeGreaterThan(
+      component.indexOf('ref="panImage"'),
+    );
+    expect(component.indexOf('ref="sparkCanvas"')).toBeGreaterThan(
+      component.indexOf('ref="panImage"'),
+    );
+    // Native texture 2045 RGBA stats are pinned in the pure data module.
+    const particles = sparkParticlesAt(1.55);
+    const widths = particles.map((p) => p.width);
+    expect(Math.min(...widths)).toBeGreaterThan(50);
+    expect(Math.max(...widths)).toBeLessThan(70);
+    const lengths = particles.map((p) => p.length);
+    expect(Math.min(...lengths)).toBeGreaterThan(75);
+    expect(Math.max(...lengths)).toBeLessThan(105);
+    // Random start rotation varies independently of size.
+    const rotations = particles.map((p) => p.rotation);
+    expect(new Set(rotations.map((r) => r.toFixed(5))).size).toBeGreaterThan(particles.length / 2);
   });
 });
 

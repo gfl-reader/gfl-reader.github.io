@@ -12,6 +12,9 @@
  * Pure data + typed lookups only. No DOM, timers, audio I/O, or runtime edits.
  */
 import sfxData from '../data/global-sfx-coverage.json';
+import { normalizeGlobalSfxStoryKey } from './sfxStoryKey';
+
+export { normalizeGlobalSfxStoryKey } from './sfxStoryKey';
 
 export type GlobalSfxKind = 'se' | 'bgm';
 export type GlobalSfxTag = 'SE1' | 'SE2' | 'SE3' | 'SE' | 'BGM';
@@ -167,19 +170,6 @@ export const GLOBAL_SFX_COMPILED_ONLY: readonly GlobalSfxCompiledOnlyChunk[] = (
 );
 export const GLOBAL_SFX_DROP_OUTCOMES = data.dropOutcomes;
 export const GLOBAL_SFX_RUNTIME_NOTES = data.runtime;
-
-/** Normalize a story key to path without `.txt` for lookup. */
-export function normalizeGlobalSfxStoryKey(storyKey: string): string {
-  let key = storyKey.trim().replace(/\\/g, '/');
-  key = key.replace(/^(?:\.\/)+/, '').replace(/^\/+/, '');
-  while (key.startsWith('public/stories/') || key.startsWith('stories/')) {
-    key = key.slice(key.indexOf('/') + 1);
-  }
-  if (key.toLowerCase().endsWith('.txt')) {
-    key = key.slice(0, -4);
-  }
-  return key;
-}
 
 const byStory = new Map<string, GlobalSfxCue[]>();
 Object.entries(data.stories).forEach(([story, rows]) => {

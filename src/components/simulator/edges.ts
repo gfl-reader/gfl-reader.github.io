@@ -259,7 +259,7 @@ const CHAPTER_ZERO_EDGES: Edge[] = CHAPTER_ZERO_FILES.slice(0, -1).map((source, 
 
 const HAND_EDGES: Record<string, Edge[]> = {
   [chapterGraphId('main', 'Prologue')]: PROLOGUE_EDGES,
-  [chapterGraphId('main', 'EP. 0 Chapter 0')]: CHAPTER_ZERO_EDGES,
+  [chapterGraphId('main', 'EP. 0 Seed')]: CHAPTER_ZERO_EDGES,
   [chapterGraphId('main', 'EP. 10.75 Continuum Turbulence')]: EP_10_75,
   [chapterGraphId('main', 'EP. 11.75 Shattered Connexion')]: EP_11_75,
   [chapterGraphId('main', 'EP. 12.5 Polarized Light')]: EP_12_5,
@@ -267,7 +267,7 @@ const HAND_EDGES: Record<string, Edge[]> = {
 
 const HAND_GROUPS: Record<string, string[][]> = {
   [chapterGraphId('main', 'Prologue')]: [['startavg/start0.txt']],
-  [chapterGraphId('main', 'EP. 0 Chapter 0')]: [['0-1-1.txt']],
+  [chapterGraphId('main', 'EP. 0 Seed')]: [['0-1-1.txt']],
   [chapterGraphId('main', 'EP. 10.75 Continuum Turbulence')]: EP_10_75_GROUPS,
   [chapterGraphId('main', 'EP. 11.75 Shattered Connexion')]: EP_11_75_GROUPS,
   [chapterGraphId('main', 'EP. 12.5 Polarized Light')]: EP_12_5_GROUPS,

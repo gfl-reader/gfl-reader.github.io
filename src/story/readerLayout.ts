@@ -62,11 +62,32 @@ export function defaultReaderTextHeight(
     * readerDialogVmin(viewportWidth, viewportHeight, mode);
 }
 
-/** CSS media-query condition for the normalized (phone/compact) layout. */
-export const READER_NORMALIZED_LAYOUT_QUERY = '(max-width: 700px), (pointer: coarse)';
+/** CSS media-query condition for the normalized (phone/compact) layout.
+ * Viewport geometry only: desktop Firefox can report `(pointer: coarse)` on
+ * touch-capable hardware, which must not switch the whole app to phone layout. */
+export const READER_NORMALIZED_LAYOUT_QUERY = '(max-width: 700px), (max-height: 540px)';
+export const COMPACT_LAYOUT_MAX_WIDTH = 700;
+export const COMPACT_LAYOUT_MAX_HEIGHT = 540;
 
-export function readerUsesNormalizedLayout(): boolean {
-  return typeof window !== 'undefined'
-    && typeof window.matchMedia === 'function'
-    && window.matchMedia(READER_NORMALIZED_LAYOUT_QUERY).matches;
+export function isCompactViewport(width: number, height: number): boolean {
+  return (Number.isFinite(width) && width <= COMPACT_LAYOUT_MAX_WIDTH)
+    || (Number.isFinite(height) && height <= COMPACT_LAYOUT_MAX_HEIGHT);
+}
+
+export function readerUsesNormalizedLayout(
+  width?: number,
+  height?: number,
+): boolean {
+  if (width === undefined && height === undefined && typeof window === 'undefined') {
+    return false;
+  }
+  const w = width ?? window.innerWidth;
+  const h = height ?? window.innerHeight;
+  // Landscape phones (including Safari's forced-landscape fallback) use the
+  // native horizontal vmin dialogue geometry, not the taller portrait-phone
+  // long-edge normalization.
+  if (w > h) {
+    return false;
+  }
+  return isCompactViewport(w, h);
 }
