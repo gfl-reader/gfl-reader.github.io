@@ -68,11 +68,6 @@ export interface StoryEntry {
   title: string;
 }
 
-export interface ChapterGroup {
-  type: ChapterType;
-  chapters: Chapter[];
-}
-
 /** One visible stage-map node: a catalog story with all of its script parts. */
 export interface ChapterNode {
   /** First script file, the node id used by stage maps and route graphs. */

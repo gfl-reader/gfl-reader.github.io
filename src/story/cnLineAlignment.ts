@@ -237,32 +237,6 @@ function lengthScore(enLen: number, cnLen: number): number {
   return -3;
 }
 
-/** Pair score for one EN record and one CN record. */
-export function pairScore(a: StoryRecord, b: StoryRecord): number {
-  if (a.kind !== b.kind) {
-    return -1000;
-  }
-  if (a.kind === 'lua') {
-    return a.raw === b.raw ? 80 : -40;
-  }
-  if (a.kind === 'directive') {
-    if (a.dirType !== b.dirType) {
-      return -120;
-    }
-    if (a.dirType === 'background' || a.dirType === 'audio' || a.dirType === 'se') {
-      return a.payload === b.payload ? 80 : 2;
-    }
-    if (a.dirType === 'classes') {
-      return 8 + 22 * jaccard(a.classSet, b.classSet);
-    }
-    if (a.dirType === 'sprites') {
-      return 4 + 20 * jaccard(a.spriteChars, b.spriteChars);
-    }
-    return a.payload === b.payload ? 30 : -10;
-  }
-  return structuralScore(a, b) + lengthScore(a.len, b.len);
-}
-
 const MAX_GROUP = 5;
 
 /**
@@ -454,13 +428,6 @@ export function alignCompiledStories(
   }
   pairs.reverse();
   return pairs;
-}
-
-export interface AlignmentSummary {
-  pairs: AlignedPair[];
-  enDialogueCount: number;
-  cnDialogueCount: number;
-  lengthCorrelation: number | null;
 }
 
 /** Pearson correlation of aligned EN/CN dialogue lengths (semantic sanity check). */

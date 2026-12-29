@@ -44,6 +44,8 @@ const REMOTE_MIRRORS = [
   'gfstory-o3o.pages.dev',
   'gfstory-en.pages.dev',
   'gfstory.pages.dev',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com',
 ];
 
 self.addEventListener('install', (event) => {
@@ -67,11 +69,11 @@ self.addEventListener('activate', (event) => {
 });
 
 function isAsset(pathname) {
-  return /\/(stories|stories-cn|images|audio|covers|icons|assets)\//.test(pathname);
+  return /\/(stories|stories-cn|images|audio|covers|icons|assets|common-fx|cg-fx|pv|fonts|credits|live2d|vendor)\//.test(pathname);
 }
 
 function isManagedMedia(pathname) {
-  return /\/(images|audio|covers)\//.test(pathname);
+  return /\/(images|audio|covers|common-fx|cg-fx|pv|fonts|credits|live2d|vendor)\//.test(pathname);
 }
 
 function isAppCode(pathname) {
@@ -80,6 +82,10 @@ function isAppCode(pathname) {
 
 function isMirror(url) {
   return url.origin === self.location.origin || REMOTE_MIRRORS.includes(url.hostname);
+}
+
+function isFontMirror(url) {
+  return url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
 }
 
 // ---------------------------------------------------------------------------
@@ -443,12 +449,9 @@ async function refreshManaged(url, kind) {
 
 async function networkFirst(request, fallbackUrl) {
   try {
-    const response = await fetch(request);
-    if (response && response.ok) {
-      const cache = await caches.open(RUNTIME);
-      cache.put(request, response.clone());
-    }
-    return response;
+    // No unaccounted RUNTIME.put: HTML navigations fall back to the precached
+    // shell, and all other cacheable responses go through storeManagedSnapshot.
+    return await fetch(request);
   } catch (error) {
     const cached = await caches.match(request);
     if (cached) {
@@ -462,19 +465,6 @@ async function networkFirst(request, fallbackUrl) {
     }
     throw error;
   }
-}
-
-async function cacheFirstAppCode(request) {
-  const cached = await caches.match(request);
-  if (cached) {
-    return cached;
-  }
-  const response = await fetch(request);
-  if (response && response.ok) {
-    const cache = await caches.open(RUNTIME);
-    cache.put(request, response.clone());
-  }
-  return response;
 }
 
 async function cacheFirstManaged(request, event, kind) {
@@ -598,6 +588,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  if (isFontMirror(url)) {
+    event.respondWith(cacheFirstManaged(request, event, 'font'));
+    return;
+  }
+
   if (url.pathname.endsWith('.json') || url.pathname.endsWith('.webmanifest')) {
     event.respondWith(staleWhileRevalidate(request, event, 'json', JSON_FRESH_MS));
     return;
@@ -605,8 +600,9 @@ self.addEventListener('fetch', (event) => {
 
   if (isAsset(url.pathname)) {
     if (isAppCode(url.pathname)) {
-      // Content-hashed Vite bundles and icons are immutable app code.
-      event.respondWith(cacheFirstAppCode(request));
+      // Content-hashed Vite bundles and icons are immutable app code, but still
+      // accounted in meta.entries so the 32–128 MiB budget applies to them too.
+      event.respondWith(cacheFirstManaged(request, event, 'app'));
     } else if (isManagedMedia(url.pathname)) {
       const kind = url.pathname.startsWith('/audio/') ? 'audio' : 'image';
       event.respondWith(cacheFirstManaged(request, event, kind));

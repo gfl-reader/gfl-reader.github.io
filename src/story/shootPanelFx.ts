@@ -157,17 +157,6 @@ export function sampleShootPanelTweenRow(
   return value;
 }
 
-/** Whether a tween group has finished at elapsed ms (all rows). */
-export function shootPanelGroupDurationMs(order: number): number {
-  const rows = SHOOT_PANEL_TWEEN_GROUPS[order] ?? [];
-  let max = 0;
-  rows.forEach((row) => {
-    const total = (row.delay + row.duration * Math.max(1, row.loopTime)) * 1000;
-    if (total > max) max = total;
-  });
-  return max;
-}
-
 /* --------------------------------------------------------------------------
  * Native XDZY_TY2 shot FX descriptor
  *
@@ -1944,7 +1933,6 @@ const SHOOT_PANEL_FX_EMITTER_DATA: readonly ShootPanelFxEmitter[] = [
 /* eslint-enable max-len */
 
 export const SHOOT_PANEL_FX_EMITTERS: readonly ShootPanelFxEmitter[] = SHOOT_PANEL_FX_EMITTER_DATA;
-export const SHOOT_PANEL_MUZZLE_FX_EMITTERS = SHOOT_PANEL_FX_EMITTERS;
 
 /** Native Canvas/pixel units per prefab local unit (100 px/unit at 2048 wide). */
 export const SHOOT_PANEL_FX_UNIT_PX = 100;

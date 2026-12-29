@@ -52,8 +52,6 @@
 
 import { portraitEffectMotionScale } from './portraitEffects';
 
-export const PORTRAIT_DELAY_EFFECT_TYPE = 30;
-export const PORTRAIT_DELAY_TAG = '<Delay>' as const;
 /** Valid CSS-class-safe `sprite.effects` marker prefix. */
 export const PORTRAIT_DELAY_SECONDS_PREFIX = 'delay-seconds-';
 const DELAY_SECONDS_MARKER = /^delay-seconds-(\d+(?:\.\d+)?)$/;

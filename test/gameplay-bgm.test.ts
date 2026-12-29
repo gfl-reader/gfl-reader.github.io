@@ -5,6 +5,7 @@ import { assert, describe, test } from 'vitest';
 import {
   gameplayBgmFallbackMap, getGameplayBgmFallback,
 } from '../src/story/gameplayBgm';
+import { hasDeployedAsset } from './assetAvailability';
 
 const fallbacks = gameplayBgmFallbackMap();
 const storyteller = fs.readFileSync('src/components/viewer/StoryTeller.vue', 'utf8');
@@ -42,7 +43,7 @@ describe('gameplay music fallback for gameplay-extracted dialogue', () => {
         false,
         `${key} has no BGM directive (explicit BGM_Empty stays authoritative)`,
       );
-      assert.ok(fs.existsSync(`public/audio/bgm/${bgm}.m4a`), `${bgm}.m4a exists`);
+      assert.ok(hasDeployedAsset(`/audio/bgm/${bgm}.m4a`), `${bgm}.m4a available`);
     });
   });
 

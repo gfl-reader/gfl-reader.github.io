@@ -64,7 +64,7 @@ describe('reader UI size and speaker typography', () => {
     expect(simulator).toMatch(/<span>UI size<\/span>[\s\S]*?v-model\.number="settings\.uiSize"/);
     expect(simulator).toMatch(/function resetAppearance\(\) \{[\s\S]*?settings\.uiSize = 100;/);
     expect(teller).toMatch(/settings\.textSize\}:\$\{settings\.uiSize\}/);
-    expect(teller).toContain('settings.uiSize / 100,');
+    expect(teller).toContain('settings.uiSize / 100');
     expect(simulator).toContain('<input type="range" min="60" max="180" step="5" v-model.number="settings.textSize" />');
     expect(normalizeSettings({ textSize: 30 }).textSize).toBe(60);
   });
@@ -111,8 +111,8 @@ describe('reader UI size and speaker typography', () => {
       scene.indexOf('.dialog-bg .dialog-logo {'),
       scene.indexOf('.dialog-bg .narrator-corner {'),
     );
-    expect(logoRule).toContain('width: calc(85px * var(--reader-ui-scale, 1));');
-    expect(logoRule).toContain('height: calc(15px * var(--reader-ui-scale, 1));');
+    expect(logoRule).toContain('width: calc(85px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));');
+    expect(logoRule).toContain('height: calc(15px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));');
     expect(logoRule).toContain('width: 100%;');
     expect(logoRule).toContain('height: 100%;');
   });
@@ -122,13 +122,13 @@ describe('reader UI size and speaker typography', () => {
       scene.indexOf('.dialog .corner {'),
       scene.indexOf('.dialog .corner .loaded-circle {'),
     );
-    expect(cornerRule).toContain('right: calc(6px * var(--reader-ui-scale, 1));');
-    expect(cornerRule).toContain('bottom: calc(23.4px * var(--reader-ui-scale, 1));');
+    expect(cornerRule).toContain('right: calc(6px * var(--corner-scale));');
+    expect(cornerRule).toContain('bottom: calc(23.4px * var(--corner-scale));');
     const circleRule = scene.slice(
       scene.indexOf('.dialog .corner .loaded-circle {'),
       scene.indexOf('.dialog .corner .continue-ring {'),
     );
-    expect(circleRule).toContain('width: calc(12px * var(--reader-ui-scale, 1));');
+    expect(circleRule).toContain('width: calc(12px * var(--corner-scale));');
     const glyphRule = gamepad.slice(
       gamepad.indexOf('.dialog .corner .loaded-circle.gamepad-advance-glyph {'),
       gamepad.indexOf('.gamepad-advance-glyph .gamepad-key {'),

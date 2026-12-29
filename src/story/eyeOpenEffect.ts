@@ -143,7 +143,6 @@ export const EYE_OPEN_ALPHA_FADE_END = data.curves.overlayAlpha[2]?.time
   ?? EYE_OPEN_DURATION_SECONDS;
 
 export const EYE_OPEN_OVERLAY_ALPHA_CURVE = data.curves.overlayAlpha;
-export const EYE_OPEN_OVERLAY_ACTIVE_CURVE = data.curves.overlayActive;
 export const EYE_OPEN_SPRITE_INDEX_CURVE = data.frames.spriteIndexCurve;
 export const EYE_OPEN_BACKGROUND_SCALE_CURVES = data.curves.backgroundScale;
 export const EYE_OPEN_BACKGROUND_COLOR_CURVES = data.curves.backgroundColor;

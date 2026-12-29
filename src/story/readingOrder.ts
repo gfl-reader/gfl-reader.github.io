@@ -37,8 +37,6 @@ export interface ReadingOrderEntry {
 
 type OrderEntry = Omit<ReadingOrderEntry, 'saga'>;
 
-export const READING_ORDER_TITLE = 'GFL1 Reader';
-
 export const READING_ORDER_ARC_SAGAS = [
   'Sangvis Ferri Arc',
   'KCCO Arc',

@@ -6,6 +6,7 @@ import {
 } from '../src/story/audio';
 import { collectNodeAssetManifest } from '../src/story/nodeAssets';
 import { VENDORED_MEDIA_PATHS } from '../src/story/remote';
+import { hasDeployedAsset } from './assetAvailability';
 
 describe('audio asset availability normalization and vendoring', () => {
   it('normalizes mirrored case and accent variants to the available file', () => {
@@ -35,7 +36,7 @@ describe('audio asset availability normalization and vendoring', () => {
       ':audio[] /audio/bgm/GF_Daily.m4a',
     ].join('\n'));
     expect(manifest.audio).toEqual(['/audio/bgm/GF_Cafe.m4a', '/audio/bgm/GF_Daily_01_loop.m4a']);
-    expect(fs.statSync(path.resolve('public/audio/bgm/GF_Daily_01_loop.m4a')).size).toBeGreaterThan(100000);
+    expect(hasDeployedAsset('/audio/bgm/GF_Daily_01_loop.m4a')).toBe(true);
   });
 
   it('recognizes looping SE files and stop-loop control tokens', () => {
@@ -97,11 +98,16 @@ describe('effect cue media reference completeness', () => {
     });
     expect(refs.size).toBeGreaterThanOrEqual(110);
     refs.forEach((rel) => {
-      const target = path.resolve('public', rel);
-      expect(fs.existsSync(target), rel).toBe(true);
-      const bytes = fs.readFileSync(target);
-      expect(bytes.length, rel).toBeGreaterThan(50);
-      expect(bytes.subarray(0, 1).toString('latin1'), rel).not.toBe('<');
+      const url = `/${rel}`;
+      expect(hasDeployedAsset(url), rel).toBe(true);
+      // Roots other than the mirrored /images and /audio must be tracked locally.
+      if (!url.startsWith('/images/') && !url.startsWith('/audio/')) {
+        const target = path.resolve('public', rel);
+        expect(fs.existsSync(target), rel).toBe(true);
+        const bytes = fs.readFileSync(target);
+        expect(bytes.length, rel).toBeGreaterThan(50);
+        expect(bytes.subarray(0, 1).toString('latin1'), rel).not.toBe('<');
+      }
     });
   });
 });

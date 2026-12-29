@@ -108,11 +108,7 @@ interface VisualData {
 
 const VISUAL_DATA = data as unknown as VisualData;
 
-export const GLOBAL_VISUAL_EFFECT_DATA = VISUAL_DATA;
 export const GLOBAL_VISUAL_EFFECT_COUNTS = VISUAL_DATA.counts;
-export const GLOBAL_VISUAL_EFFECT_TAGS = VISUAL_DATA.tags as unknown as Readonly<
-Record<VisualEffectTag, WhiteTagMeta | Record<string, unknown>>
->;
 export const GLOBAL_VISUAL_EFFECT_CUES: readonly VisualCue[] = VISUAL_DATA.cues;
 
 export const WHITE_MASK_CLIPS: Readonly<Record<WhiteMaskTag, WhiteTagMeta>> = Object.freeze({

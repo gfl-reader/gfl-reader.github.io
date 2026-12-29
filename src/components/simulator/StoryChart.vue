@@ -141,7 +141,7 @@ const translateExtent = computed<[[number, number], [number, number]]>(() => {
 });
 const {
   addEdges, updateNodeInternals, fitView,
-  onConnect, onNodeClick, toObject,
+  onConnect, onNodeClick,
 } = useVueFlow();
 onConnect((params) => {
   if (props.editable) {
@@ -401,17 +401,6 @@ onBeforeUnmount(() => {
 watch(() => props.epName, (newEpName) => {
   updateChart(newEpName);
 });
-
-declare global {
-  interface Window {
-    exportChart: () => void;
-  }
-}
-
-window.exportChart = () => {
-  // eslint-disable-next-line no-console
-  console.log(JSON.stringify(toObject().edges.map(({ source, target }) => ({ source, target }))));
-};
 </script>
 <template>
   <div class="story-chart" :class="{ editable }">

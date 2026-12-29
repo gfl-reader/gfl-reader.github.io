@@ -62,9 +62,12 @@ import {
   timelineUsesCompactLayout,
 } from '../../story/timelineProgress';
 import {
-  defaultReaderTextHeight, readerUsesNormalizedLayout,
+  isCompactViewport, READER_DEFAULT_TEXT_VMIN, READER_HEADER_VMIN,
 } from '../../story/readerLayout';
-import { logicalViewportSize, usesLandscapeLockControl } from '../../story/viewport';
+import {
+  isIosDevice, logicalViewportSize, readerViewportScale,
+  UI_REFERENCE_VMIN, usesLandscapeLockControl,
+} from '../../story/viewport';
 import {
   planPortraitDelayUpdate, portraitDelayKey, type PortraitDelayPending,
 } from '../../story/portraitDelay';
@@ -3762,13 +3765,25 @@ function updateViewport() {
   // Compact CSS must follow the logical (unrotated) viewport under Safari's
   // forced-landscape fallback, not the physical portrait media query axes.
   const logical = logicalViewportSize(viewport.value.width, viewport.value.height);
-  document.documentElement.dataset.logicalCompact = String(
-    readerUsesNormalizedLayout(logical.width, logical.height),
+  // One long-edge normalized unit drives textbox, toolbox, timeline, G.F.
+  // System and spinner scaling in both portrait and landscape phone layouts.
+  const viewportScale = readerViewportScale(logical.width, logical.height);
+  const root = document.documentElement;
+  root.style.setProperty('--reader-viewport-scale', String(viewportScale));
+  const uiUnitScale = viewportScale * (settings.uiSize / 100);
+  root.style.setProperty('--reader-ui-unit-scale', String(uiUnitScale));
+  // Toolbox/timeline controls keep a usable minimum on small phones while
+  // scaling proportionally on desktop and high-DPI screens.
+  root.style.setProperty(
+    '--reader-control-scale',
+    String(Math.max(0.55, viewportScale) * (settings.uiSize / 100)),
   );
-  document.documentElement.dataset.timelineCompact = String(
+  root.dataset.logicalCompact = String(isCompactViewport(logical.width, logical.height));
+  root.dataset.timelineCompact = String(
     timelineUsesCompactLayout(logical.width, logical.height),
   );
 }
+watch(() => settings.uiSize, updateViewport);
 
 /** Logical (unrotated) viewport; reactive to resize, orientation and lock. */
 // Toggling settings.landscapeLock calls updateViewport(), which replaces the
@@ -3800,33 +3815,34 @@ const timelineAriaLabel = computed(() => {
 
 function defaultTextHeight() {
   const { width, height } = logicalViewport.value;
-  // Native default outer box is 26.301vmin; borders (0.422vmin), narrator row
-  // (3.657vmin) and the text top margin (4.45vmin) leave this text height.
-  // Device-normalized vmin keeps both phone orientations at the same logical
-  // size and equals native 127.36px at the 1264x711 desktop reference. A
-  // smaller UI size shrinks the narrator row and top margin, and the text
+  // Same native header math driven by the single 1920x1080 reference unit:
+  // a smaller UI size shrinks the narrator row and top margin, and the text
   // viewport reclaims that space so its first line starts higher up.
-  return defaultReaderTextHeight(
-    width,
-    height,
-    readerUsesNormalizedLayout(width, height) ? 'normalized' : 'native',
-    settings.uiSize / 100,
-  );
+  const uiScale = settings.uiSize / 100;
+  const unit = UI_REFERENCE_VMIN * readerViewportScale(width, height);
+  return (READER_DEFAULT_TEXT_VMIN + READER_HEADER_VMIN * (1 - uiScale)) * unit;
 }
 
 const textHeight = computed(() => {
   if (showingHistory.value) {
     return 'calc(var(--viewport-height, 100vh) - 6em - 24px)';
   }
-  return `${settings.textHeight ?? defaultTextHeight()}px`;
+  const { width, height } = logicalViewport.value;
+  const scale = readerViewportScale(width, height);
+  // Stored explicit sizes are in 1920x1080 reference pixels, so a manual
+  // desktop drag stays proportional when the viewport changes or rotates.
+  const baseHeight = settings.textHeight ?? (defaultTextHeight() / scale);
+  return `${baseHeight * scale}px`;
 });
 const typographyRevision = computed(() => (
   `${settings.textSize}:${settings.uiSize}:${settings.lineSpacing}:${settings.readingFont}`
 ));
 
 function updateTextHeight(height: number) {
-  const max = Math.max(logicalViewport.value.height * 0.85, 120);
-  settings.textHeight = Math.round(Math.min(Math.max(height, 24), max));
+  const { width, height: viewportHeight } = logicalViewport.value;
+  const scale = readerViewportScale(width, viewportHeight);
+  const max = Math.max((viewportHeight * 0.85) / scale, 120);
+  settings.textHeight = Math.round(Math.min(Math.max(height / scale, 24), max));
 }
 
 function resetTextHeight() {
@@ -3834,7 +3850,8 @@ function resetTextHeight() {
 }
 
 function updateTextWidth(width: number) {
-  settings.textWidth = width;
+  const { width: viewportWidth, height: viewportHeight } = logicalViewport.value;
+  settings.textWidth = Math.round(width / readerViewportScale(viewportWidth, viewportHeight));
 }
 
 function resetTextWidth() {
@@ -3868,18 +3885,22 @@ function measureTimelineOutline() {
   }
   const width = element.clientWidth;
   const height = element.clientHeight;
-  // Fixed-pixel chamfer matching the fixed-size toolbar/timeline button.
+  // Base chamfer baked at 1.5x and scaled by the same control unit.
   const chamfer = parseFloat(
     getComputedStyle(element).getPropertyValue('--timeline-chamfer'),
-  ) || 7;
+  ) || 10.5;
+  const controlScale = parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue('--reader-control-scale'),
+  ) || 1;
   if (width <= 0 || height <= 0) {
     return;
   }
+  const chamferPx = chamfer * controlScale;
   timelineBoxWidth.value = width;
   timelineBoxHeight.value = height;
   const inset = 0.5;
-  const d = `M ${inset} ${inset} H ${(width - chamfer + inset).toFixed(2)} `
-    + `L ${(width - inset).toFixed(2)} ${(chamfer - inset).toFixed(2)} `
+  const d = `M ${inset} ${inset} H ${(width - chamferPx + inset).toFixed(2)} `
+    + `L ${(width - inset).toFixed(2)} ${(chamferPx - inset).toFixed(2)} `
     + `V ${(height - inset).toFixed(2)} H ${inset} Z`;
   timelineOutline.value = d;
 }
@@ -3957,26 +3978,15 @@ async function toggleFullscreen() {
   }
 }
 
-async function toggleLandscape() {
-  const next = !landscape.value;
-  landscape.value = next;
-  // Apply the rotated layout class immediately; the settings watcher keeps it
-  // in sync, but Safari may reject the orientation lock before any resize.
-  document.documentElement.classList.toggle('force-landscape', next);
-  if (next) {
-    try {
-      const el = document.documentElement;
-      if (!document.fullscreenElement && el.requestFullscreen) {
-        await el.requestFullscreen({ navigationUI: 'hide' });
-      }
-      const orientation = window.screen.orientation as ScreenOrientation & {
-        lock?: (orientation: string) => Promise<void>;
-      };
-      await orientation?.lock?.('landscape');
-    } catch {
-      // The CSS rotation fallback in StoryScene handles unsupported browsers.
-    }
-  } else {
+let landscapeToggleInFlight = false;
+
+/** Prefer real fullscreen/orientation lock; add CSS-rotated fallback only if it fails. */
+async function applyLandscapeLock(locked: boolean) {
+  const html = document.documentElement as HTMLElement & {
+    webkitRequestFullscreen?: () => void;
+  };
+  if (!locked) {
+    html.classList.remove('force-landscape');
     try {
       (window.screen.orientation as ScreenOrientation & { unlock?: () => void })?.unlock?.();
       if (document.fullscreenElement) {
@@ -3985,8 +3995,48 @@ async function toggleLandscape() {
     } catch {
       // Ignore: nothing was locked.
     }
+    updateViewport();
+    return;
+  }
+  // iOS Safari exposes neither element fullscreen nor Screen Orientation lock:
+  // install the rotated fallback immediately instead of awaiting a rejection.
+  if (isIosDevice()) {
+    html.classList.add('force-landscape');
+    updateViewport();
+    return;
+  }
+  try {
+    if (!document.fullscreenElement && html.requestFullscreen) {
+      await html.requestFullscreen({ navigationUI: 'hide' });
+    } else if (!document.fullscreenElement) {
+      html.webkitRequestFullscreen?.();
+    }
+    const orientation = window.screen.orientation as ScreenOrientation & {
+      lock?: (orientation: string) => Promise<void>;
+    };
+    if (!orientation?.lock) {
+      throw new Error('Screen Orientation lock unavailable');
+    }
+    await orientation.lock('landscape');
+    // Native lock succeeded, so the CSS 90deg rotation must stay off.
+    html.classList.remove('force-landscape');
+  } catch {
+    // Fullscreen/orientation lock rejected or unavailable: the CSS rotation
+    // fallback in StoryScene handles these browsers.
+    html.classList.add('force-landscape');
   }
   updateViewport();
+}
+
+async function toggleLandscape() {
+  const next = !landscape.value;
+  landscapeToggleInFlight = true;
+  try {
+    landscape.value = next;
+    await applyLandscapeLock(next);
+  } finally {
+    landscapeToggleInFlight = false;
+  }
 }
 
 function releaseLandscapeMode() {
@@ -4007,9 +4057,9 @@ function releaseLandscapeMode() {
 }
 
 watch(() => settings.landscapeLock, (locked) => {
-  document.documentElement.classList.toggle('force-landscape', locked);
-  nextTick(updateViewport);
-}, { immediate: true });
+  if (landscapeToggleInFlight) return;
+  applyLandscapeLock(locked).catch(() => undefined);
+}, { immediate: true, flush: 'sync' });
 
 const currentTitle = computed(() => props.storyTitle ?? loadedStoryKey.value);
 
@@ -4313,6 +4363,7 @@ onUnmounted(() => {
           :aria-label="timelineAriaLabel"
           :aria-expanded="timelineOpen"
           @click="timelineOpen = !timelineOpen">
+            <span class="timeline-toggle-backdrop" aria-hidden="true"></span>
     <svg class="timeline-frame" aria-hidden="true" :viewBox="timelineViewBox"
       preserveAspectRatio="none">
             <defs>

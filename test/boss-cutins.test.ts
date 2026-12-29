@@ -12,6 +12,7 @@ import {
   getBossCutinsForStory,
 } from '../src/story/bossCutins';
 import { injectCgEffectTags } from '../src/story/cgEffects';
+import { hasDeployedAsset } from './assetAvailability';
 
 const publicDir = resolve(process.cwd(), 'public');
 
@@ -25,7 +26,7 @@ describe('boss battle cut-ins', () => {
       expect(existsSync(resolve(publicDir, 'pv', definition.file))).toBe(true);
       (definition.cutinSoundCue?.events ?? []).forEach((event) => {
         expect(event.atMs).toBeGreaterThanOrEqual(0);
-        expect(existsSync(resolve(publicDir, 'audio', 'se', event.asset))).toBe(true);
+        expect(hasDeployedAsset(`/audio/se/${event.asset}`)).toBe(true);
       });
     });
   });

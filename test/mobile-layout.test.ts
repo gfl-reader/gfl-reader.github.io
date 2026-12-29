@@ -9,6 +9,9 @@ import {
   readerUsesNormalizedLayout,
 } from '../src/story/readerLayout';
 import {
+  readerViewportScale, UI_REFERENCE_SHORT_EDGE, UI_REFERENCE_VMIN,
+} from '../src/story/viewport';
+import {
   TIMELINE_COMPACT_NODE_WIDTH,
   TIMELINE_NODE_WIDTH,
   timelineNodeWidthForViewport,
@@ -34,62 +37,57 @@ describe('device-normalized dialogue sizing', () => {
     assert.equal(defaultReaderTextHeight(1264, 711).toFixed(2), '127.37');
   });
 
-  test('both phone orientations share one logical size larger than vmin', () => {
+  test('both phone orientations share one short-edge logical size', () => {
     const portrait = readerDialogVmin(390, 844);
     const landscape = readerDialogVmin(844, 390);
-    assert.equal(portrait, landscape);
-    assert.equal(portrait.toFixed(4), '4.7475');
-    assert.ok(portrait > Math.min(390, 844) / 100, 'long-edge scaling exceeds tiny portrait vmin');
-    assert.equal((3.646 * portrait).toFixed(2), '17.31');
-    assert.equal(defaultReaderTextHeight(390, 844).toFixed(2), '85.05');
+    assert.ok(Math.abs(portrait - landscape) < 1e-9);
+    assert.equal(portrait.toFixed(4), '3.9000');
+    assert.equal((3.646 * portrait).toFixed(2), '14.22');
+    assert.equal(defaultReaderTextHeight(390, 844).toFixed(2), '69.86');
   });
 
-  test('very small viewports keep a readability floor', () => {
-    assert.equal(readerDialogVmin(320, 480), READER_DIALOG_MIN_VMIN_PX);
+  test('degenerate viewports keep a readability floor', () => {
     assert.equal(readerDialogVmin(0, 0), READER_DIALOG_MIN_VMIN_PX);
-    assert.ok(defaultReaderTextHeight(320, 480) > 80);
+    assert.ok(readerDialogVmin(320, 480) >= READER_DIALOG_MIN_VMIN_PX);
+    assert.ok(defaultReaderTextHeight(320, 480) > 55);
   });
 
-  test('landscape phones use native horizontal dialogue sizing in landscape lock', () => {
-    assert.equal(readerUsesNormalizedLayout(844, 390), false);
-    assert.equal(readerDialogVmin(844, 390, 'native'), 3.9);
-    assert.equal(readerUsesNormalizedLayout(390, 844), true);
-    assert.ok(teller.includes(
-      'readerUsesNormalizedLayout(logical.width, logical.height)',
-    ));
-    assert.ok(scene.includes('html[data-logical-compact="false"] .dialog {'));
+  test('all orientations and aspect ratios share the 1920x1080 short-edge reference', () => {
+    assert.equal(UI_REFERENCE_SHORT_EDGE, 1080);
+    assert.equal(UI_REFERENCE_VMIN, 10.8);
+    assert.equal(readerViewportScale(1920, 1080), 1);
+    assert.equal(readerViewportScale(3840, 2160), 2);
+    assert.equal(readerViewportScale(2560, 1600), 1600 / 1080);
+    assert.equal(readerViewportScale(844, 390), readerViewportScale(390, 844));
+    assert.ok(readerViewportScale(390, 844) < 844 / 1920);
+    assert.equal(readerUsesNormalizedLayout(), true);
+    assert.equal(readerUsesNormalizedLayout(), true);
+    assert.ok(teller.includes('readerViewportScale(logical.width, logical.height)'));
+    assert.ok(teller.includes('root.dataset.logicalCompact = String(isCompactViewport(logical.width, logical.height));'));
+    assert.ok(teller.includes("'--reader-control-scale',\n    String(Math.max(0.55, viewportScale) * (settings.uiSize / 100)),"));
   });
 
-  test('desktop aspects keep native vmin geometry instead of long-edge shrinking', () => {
-    assert.equal(readerDialogVmin(2560, 1600, 'native'), 16);
-    assert.equal(defaultReaderTextHeight(2560, 1600, 'native').toFixed(2), (17.914 * 16).toFixed(2));
-    assert.equal(readerDialogVmin(1920, 1080, 'native'), 10.8);
-    assert.ok(scene.includes('--dialog-vmin: 1vmin;'));
-    assert.ok(scene.includes("readerUsesNormalizedLayout(width, height) ? 'normalized' : 'native'"));
-  });
-
-  test('StoryScene uses the normalized CSS vars, safe insets and fixed toolbar px', () => {
-    assert.ok(scene.includes('--dialog-vmin: max(4.6215px, calc(max(100vw, 100vh) * 0.005625));'));
+  test('dialogue and UI scale uniformly from the 1920x1080 base', () => {
+    assert.ok(Math.abs(readerDialogVmin(1920, 1080) - 10.8) < 1e-9);
+    assert.ok(Math.abs(readerDialogVmin(3840, 2160) - 21.6) < 1e-9);
+    assert.ok(Math.abs(readerDialogVmin(2560, 1600) - 16) < 1e-9);
+    assert.equal(defaultReaderTextHeight(1920, 1080).toFixed(2), (17.914 * 10.8).toFixed(2));
+    assert.ok(scene.includes('--dialog-vmin: calc(10.8px * var(--reader-viewport-scale, 1));'));
     assert.ok(scene.includes('--dialog-layout-width: min('));
     assert.ok(scene.includes('width: var(--dialog-layout-width);'));
     assert.ok(scene.includes('calc(100% - var(--dialog-safe-left) - var(--dialog-safe-right))'));
     assert.ok(scene.includes('env(safe-area-inset-left, 0px)'));
-    assert.ok(scene.includes('--dialog-min-inset: 12px;'));
     assert.ok(scene.includes('font-size: calc(\n    3.646 * var(--dialog-vmin)'));
-    assert.ok(scene.includes('18.23 * var(--dialog-vmin) * var(--reader-text-scale, 1)'));
-    assert.ok(scene.includes('- 8.107 * var(--dialog-ui-vmin) * var(--reader-text-scale, 1)'));
     assert.ok(!scene.includes('width: min(120vmin'));
     assert.ok(!scene.includes('calc(3.646vmin'));
 
-    assert.ok(scene.includes('--toolbar-button: 52px;'));
-    assert.ok(scene.includes('--toolbar-icon: 26px;'));
-    assert.ok(scene.includes('--toolbar-label-size: 20px;'));
+    assert.ok(scene.includes('--toolbar-scale: var(\n    --reader-control-scale, var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))\n  );'));
+    assert.ok(scene.includes('--toolbar-button: calc(78px * var(--toolbar-scale));'));
+    assert.ok(scene.includes('--toolbar-icon: calc(39px * var(--toolbar-scale));'));
+    assert.ok(scene.includes('--toolbar-label-size: calc(30px * var(--toolbar-scale));'));
     assert.ok(scene.includes('width: var(--toolbar-button);'));
     assert.ok(scene.includes('font-size: var(--toolbar-label-size);'));
-    assert.ok(!scene.includes('width: 38px;'));
-    assert.ok(!scene.includes('height: 38px;'));
-    assert.ok(!scene.includes('font-size: 9px;'));
-    assert.ok(!scene.includes('max-width: 23px;'));
+    assert.ok(scene.includes('--reader-control-scale'));
   });
 
   test('right-edge pill resizes width and vertical resizing stays on the speaker tab', () => {
@@ -114,35 +112,27 @@ describe('device-normalized dialogue sizing', () => {
     assert.ok(teller.includes('@reset:text-width="resetTextWidth"'));
   });
 
-  test('JS measurements share the normalized unit and react to orientation/viewport', () => {
-    assert.ok(scene.includes(
-      "import { readerDialogVmin, readerUsesNormalizedLayout } from '../../story/readerLayout';",
-    ));
+  test('JS measurements share the unified UI unit and react to orientation/viewport', () => {
+    assert.ok(scene.includes('readerViewportScale, UI_REFERENCE_VMIN'));
+    assert.ok(scene.includes('UI_REFERENCE_VMIN * readerViewportScale(width, height)'));
     assert.ok(scene.includes('viewportSize.value = logicalViewportSize();'));
-    assert.ok(scene.includes(
-      'readerUsesNormalizedLayout(width, height) ? \'normalized\' : \'native\'',
-    ));
     assert.ok(scene.includes('new ResizeObserver(measureStage)'));
     assert.ok(scene.includes("window.addEventListener('orientationchange', countViewportResize);"));
     assert.ok(scene.includes("window.visualViewport?.addEventListener('resize', countViewportResize);"));
-    assert.ok(teller.includes("readerUsesNormalizedLayout(width, height) ? 'normalized' : 'native'"));
+    assert.ok(teller.includes('UI_REFERENCE_VMIN * readerViewportScale(width, height)'));
     assert.ok(!teller.includes('17.914 * vmin'));
     assert.ok(teller.includes("window.addEventListener('orientationchange', updateViewport);"));
   });
 });
 
 describe('fixed toolbar/timeline controls and compact mobile timeline', () => {
-  test('timeline toggle keeps fixed desktop height, padding and font', () => {
-    assert.ok(videoLayer.includes('--timeline-chamfer: 7px;'));
-    assert.ok(videoLayer.includes('height: 25px;'));
-    assert.ok(videoLayer.includes('font-size: 22px;'));
-    assert.ok(videoLayer.includes('padding: 0 max(12px, calc(var(--timeline-chamfer) + 4px)) 0 12px;'));
-    assert.ok(videoLayer.includes('height: 20px;'));
-    assert.ok(!teller.includes('3.516vmin'));
-    assert.ok(!teller.includes('3.094vmin'));
-    assert.ok(!teller.includes('2.813vmin'));
+  test('timeline toggle scales with the unified 1920x1080 UI unit', () => {
+    assert.ok(videoLayer.includes('--timeline-scale: var(\n    --reader-control-scale, var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))\n  );'));
+    assert.ok(videoLayer.includes('height: calc(37.5px * var(--timeline-scale));'));
+    assert.ok(videoLayer.includes('font-size: calc(33px * var(--timeline-scale));'));
+    assert.ok(videoLayer.includes('padding: 0 max(calc(18px * var(--timeline-scale)),'));
     assert.ok(teller.includes('const chamfer = parseFloat('));
-    assert.ok(teller.includes(') || 7;'));
+    assert.ok(teller.includes(') || 10.5;'));
   });
 
   test('mobile timeline is a compact border-box panel with 92px nodes', () => {
@@ -160,10 +150,10 @@ describe('fixed toolbar/timeline controls and compact mobile timeline', () => {
     assert.ok(!teller.includes('min-height: 4.8em;'));
     assert.ok(!teller.includes('-webkit-line-clamp: 3;'));
     // Narrow portrait puts the fixed-size timeline toggle on its own row.
-    assert.ok(videoLayer.includes('top: calc(72px + var(--stage-safe-top, 0px));'));
+    assert.ok(videoLayer.includes('top: calc(calc(72px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)))'));
     assert.ok(videoLayer.includes('html.force-landscape .timeline-widget {'));
     assert.ok(videoLayer.indexOf('html.force-landscape .timeline-widget {')
-      > videoLayer.indexOf('top: calc(72px + var(--stage-safe-top, 0px));'));
+      > videoLayer.indexOf('top: calc(calc(72px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)))'));
     assert.match(teller, /:style="\{ '--timeline-node-width': `\$\{timelineNodeWidth\}px` \}"/);
     assert.match(teller, /'--timeline-progress-width': `\$\{timelineProgressPx\}px`,/);
     assert.ok(teller.includes('background: #fdb300;'));
@@ -186,26 +176,38 @@ describe('fixed toolbar/timeline controls and compact mobile timeline', () => {
 
 describe('mobile stage selection', () => {
   test('homescreen logo, titlecards and stage map scale in landscape lock', () => {
+    // CSS may be formatted or minified by build tooling; compare whitespace-free.
+    const compact = (text: string) => text.replace(/\s+/g, '');
+    const has = (source: string, snippet: string) => compact(source).includes(compact(snippet));
     const home = read('src/components/simulator/ReadingOrderView.vue');
     const card = read('src/components/simulator/StoryCard.vue');
     const chartSrc = read('src/components/simulator/StoryChart.vue');
     const viewport = read('src/story/viewport.ts');
-    assert.ok(home.includes('@media (max-width: 700px), (max-height: 540px)'));
-    assert.ok(home.includes('font-size: clamp(11px, min(3.2vw, 3.6vh), 15px);'));
-    assert.ok(home.includes('.brand-tololo {\n    display: none;'));
-    assert.ok(home.includes('grid-template-areas:\n      "brand lang"\n      "stores data";'));
-    assert.ok(home.includes('.topbar-data {\n    grid-area: data;'));
-    assert.ok(home.includes('.reading-nav {\n    position: static;\n    width: auto;\n    max-width: 100%;'));
-    assert.ok(home.includes('overflow-x: hidden;'));
+    assert.ok(has(home, '@media (max-width: 700px), (max-height: 540px)'));
+    assert.ok(has(home, 'font-size: clamp(11px, min(3.2vw, 3.6vh), 15px);'));
+    assert.ok(has(home, '.brand-tololo { display:block;'));
+    assert.ok(has(home, '.brand-title { flex-direction:row;'));
+    assert.ok(has(home, '.reading-nav { gap:.25em .45em; margin-bottom:.8em; overflow-x: clip; scrollbar-width: none;'));
+    assert.ok(has(home, 'content:"\u25c6";'));
+    assert.ok(has(home, '.nav-item:before { content:""; position:absolute; left:calc(-.35em - 1px);'));
+    assert.ok(home.includes('class="nav-divider"'));
+    assert.ok(has(home, '.topbar-tabs { margin-top:.45em; flex-wrap:wrap;'));
+    assert.ok(has(home, '.topbar-tabs::-webkit-scrollbar { display:none; }'));
+    assert.ok(has(card, '.story-card::before { left: -1.25em; }'));
+    assert.ok(has(home, 'grid-template-areas: "brand lang" "stores data";'));
+    assert.ok(has(home, '.topbar-data { grid-area: data;'));
+    assert.ok(has(home, '.reading-nav { position: static; width: auto; max-width: 100%;'));
+    assert.ok(has(home, 'overflow-x: hidden;'));
     assert.ok(card.includes('container-type: inline-size;'));
-    assert.ok(card.slice(card.indexOf('.card-title {'), card.indexOf('.card-title.chapter-banner {'))
-      .includes('font-size: inherit;'));
-    assert.ok(card.slice(card.indexOf('/* Only narrow portrait cards'))
-      .includes('@media (max-width: 700px) {'));
-    assert.ok(card.slice(card.indexOf('/* Only narrow portrait cards'))
-      .includes('font-size: clamp(6px, 1.05cqw, 12px);'));
-    assert.ok(home.includes('@media (min-width: 701px) and (max-height: 540px) {\n  .reading-home {\n    font-size: 16px;'));
-    assert.ok(teller.includes('html.force-landscape .timeline-track {\n    touch-action: pan-y;'));
+    const titleBase = card.slice(
+      card.indexOf('.card-title {'),
+      card.indexOf('.card-title.chapter-banner {'),
+    );
+    assert.ok(has(titleBase, 'font-size: inherit;'));
+    const compactCard = card.slice(card.indexOf('@media (max-width: 700px), (max-height: 540px) {'));
+    assert.ok(has(compactCard, 'font-size: clamp(0.7em, 1.8cqw, 1em);'));
+    assert.ok(has(home, '@media (min-width: 701px) and (max-height: 540px) { .reading-home { font-size: 16px;'));
+    assert.ok(has(teller, 'html.force-landscape .timeline-track { touch-action: pan-y;'));
     assert.ok(simulator.includes('html.force-landscape body > .n-modal-container'));
     assert.ok(chartSrc.includes('adaptRotatedPointer'));
     assert.ok(viewport.includes('export function rotatedScreenToLogicalPoint('));
@@ -280,8 +282,8 @@ describe('viewport geometry does not depend on pointer capability', () => {
     assert.equal(isCompactViewport(844, 390), true);
     assert.equal(isCompactViewport(1366, 768), false);
     assert.equal(isCompactViewport(2560, 1600), false);
-    assert.equal(readerUsesNormalizedLayout(390, 844), true);
-    assert.equal(readerUsesNormalizedLayout(1366, 768), false);
+    assert.equal(readerUsesNormalizedLayout(), true);
+    assert.equal(readerUsesNormalizedLayout(), true);
     assert.equal(timelineUsesCompactLayout(844, 390), true);
     assert.equal(timelineUsesCompactLayout(1366, 768), false);
   });

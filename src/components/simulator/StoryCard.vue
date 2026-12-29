@@ -825,6 +825,25 @@ const chapterBanner = computed<{
 }
 
 @media (max-width: 700px), (max-height: 540px) {
+  /* Compact cards (portrait and horizontal phones) ease down from the
+   * desktop default without heavy shrinking; desktop is the max size. */
+  .card-title {
+    font-size: clamp(0.7em, 1.8vw, 1em);
+    font-size: clamp(0.7em, 1.8cqw, 1em);
+  }
+  .story-card::before {
+    left: -1.25em;
+  }
+  .variant-branch {
+    --branch-indent: clamp(1rem, 4vw, 2.25rem);
+  }
+  .variant-branch::before {
+    left: calc(-1.25em - var(--branch-indent));
+  }
+  .variant-branch::after {
+    left: calc(-.94em - var(--branch-indent));
+    width: calc(var(--branch-indent) + .94em);
+  }
   .card-inner {
     --card-cut: clamp(14px, 4vw, 20px);
   }
@@ -865,14 +884,6 @@ const chapterBanner = computed<{
   }
   .card-media-label {
     font-size: 0.6em;
-  }
-}
-/* Only narrow portrait cards need container scaling. Landscape phones have
- * enough width for the desktop base titlecard typography. */
-@media (max-width: 700px) {
-  .card-title {
-    font-size: clamp(6px, 1.05vw, 12px);
-    font-size: clamp(6px, 1.05cqw, 12px);
   }
 }
 </style>

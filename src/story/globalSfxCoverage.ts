@@ -154,10 +154,6 @@ export interface GlobalSfxData {
 
 const data = sfxData as unknown as GlobalSfxData;
 
-export const GLOBAL_SFX_DATA = data;
-export const GLOBAL_SFX_TAG_NAMES: readonly GlobalSfxTag[] = data.rawTags;
-export const GLOBAL_SFX_VALUES: readonly string[] = data.values;
-export const GLOBAL_SFX_STATUS_CODES: readonly GlobalSfxStatus[] = data.statusCodes;
 export const GLOBAL_SFX_COUNTS: GlobalSfxCounts = data.counts;
 export const GLOBAL_SFX_CODE_STATS = data.codes;
 /** Non-played/at-risk paths with occurrence and raw-value breakdown. */

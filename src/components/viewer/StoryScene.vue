@@ -34,8 +34,9 @@ import {
 } from '../../story/reminiscenceMask';
 import { settings } from '../../story/settings';
 import { gamepadStatus } from '../../story/gamepadStatus';
-import { readerDialogVmin, readerUsesNormalizedLayout } from '../../story/readerLayout';
-import { forceLandscapeActive, logicalViewportSize } from '../../story/viewport';
+import {
+  forceLandscapeActive, logicalViewportSize, readerViewportScale, UI_REFERENCE_VMIN,
+} from '../../story/viewport';
 import {
   NATIVE_ANIMATION_SPEED,
   type AnimationEffectId, type ResolvedEffectControl,
@@ -164,7 +165,6 @@ const dialogRoot = ref<HTMLDivElement>();
 const dialogFrame = ref({ width: 0, height: 0, unit: 0 });
 let dialogFrameObserver: ResizeObserver | undefined;
 const textAnimating = ref(false);
-const textFit = ref(1);
 /** Logical viewport (swapped under the Safari/iOS rotated landscape fallback). */
 const viewportSize = ref(logicalViewportSize());
 /** Shrink long speaker/narrator names to stay inside the raised name tab. */
@@ -178,11 +178,7 @@ function fitNarratorName() {
   // offsetWidth is layout width unaffected by ancestor CSS rotation.
   const natural = Math.max(1, span?.offsetWidth || element.scrollWidth);
   const { width, height } = viewportSize.value;
-  const vmin = readerDialogVmin(
-    width,
-    height,
-    readerUsesNormalizedLayout(width, height) ? 'normalized' : 'native',
-  );
+  const vmin = UI_REFERENCE_VMIN * readerViewportScale(width, height);
   // Raised tab ends at the 45.08vmin bevel; text starts 4.3vmin in. Both
   // scale with the UI size, while the name font also scales with text size.
   const uiScale = settings.uiSize / 100;
@@ -778,11 +774,7 @@ function measureDialogFrame() {
   const width = Number.parseFloat(style.width);
   const height = Number.parseFloat(style.height);
   const viewport = viewportSize.value;
-  const unit = readerDialogVmin(
-    viewport.width,
-    viewport.height,
-    readerUsesNormalizedLayout(viewport.width, viewport.height) ? 'normalized' : 'native',
-  );
+  const unit = UI_REFERENCE_VMIN * readerViewportScale(viewport.width, viewport.height);
   if (!Number.isFinite(width) || !Number.isFinite(height) || unit <= 0) {
     return;
   }
@@ -847,6 +839,28 @@ function observeBackground() {
   measureBackground();
 }
 
+/** Resolve the auto-zoom cover crop for a given box and background URL. */
+function coverGeometryFor(
+  url: string,
+  boxWidth: number,
+  boxHeight: number,
+  minimumVisible: number,
+) {
+  const isCg = isCgArtwork(url);
+  const { width: imageWidth, height: imageHeight } = backgroundNatural.value;
+  return resolveCoverGeometry({
+    url,
+    crop: { x: 50, y: 50, zoom: 1 },
+    boxWidth,
+    boxHeight,
+    imageWidth,
+    imageHeight,
+    ...(isCg
+      ? { maxAutoZoom: 100 / Math.max(50, Math.min(100, minimumVisible)) }
+      : {}),
+  });
+}
+
 /**
  * Story backgrounds are square CGs with baked-in letterbox padding. Zoom and
  * pan the cover crop just enough that the artwork, rather than its padding,
@@ -873,18 +887,7 @@ function resolveBackgroundImageStyle(url: string, backgroundStyle: string) {
     }
     const minimumVisible = props.cgVisible ?? 80;
     const { width: boxWidth, height: boxHeight } = backgroundBox.value;
-    const { width: imageWidth, height: imageHeight } = backgroundNatural.value;
-    const geometry = resolveCoverGeometry({
-      url,
-      crop: { x: 50, y: 50, zoom: 1 },
-      boxWidth,
-      boxHeight,
-      imageWidth,
-      imageHeight,
-      ...(isCg
-        ? { maxAutoZoom: 100 / Math.max(50, Math.min(100, minimumVisible)) }
-        : {}),
-    });
+    const geometry = coverGeometryFor(url, boxWidth, boxHeight, minimumVisible);
     return {
       objectFit: 'cover' as const,
       objectPosition: `${geometry.x}% ${geometry.y}%`,
@@ -900,6 +903,38 @@ function resolveBackgroundImageStyle(url: string, backgroundStyle: string) {
 const backgroundImageStyle = computed(() => (
   resolveBackgroundImageStyle(props.backgroundUrl, props.backgroundStyle)
 ));
+/**
+ * Pan duplicate alignment relative to the 16:9 cover reference: zoom ratio
+ * and focal shift from resolveCoverGeometry's auto-zoom crop. At 16:9 the
+ * ratio is 1 and the shift is 0, keeping the verified 16:9 pan unchanged.
+ */
+const backgroundPanAlign = computed(() => {
+  const style = backgroundImageStyle.value;
+  if (typeof style !== 'object' || style === null || style.objectFit !== 'cover'
+    || !('transform' in style)) {
+    return { zoom: 1, x: 0, y: 0 };
+  }
+  const { width: boxWidth, height: boxHeight } = backgroundBox.value;
+  const { width: imageWidth, height: imageHeight } = backgroundNatural.value;
+  if (boxWidth <= 0 || boxHeight <= 0 || imageWidth <= 0 || imageHeight <= 0) {
+    return { zoom: 1, x: 0, y: 0 };
+  }
+  const minimumVisible = props.cgVisible ?? 80;
+  const referenceWidth = Math.max(boxWidth, (boxHeight * 16) / 9);
+  const referenceHeight = (referenceWidth * 9) / 16;
+  const current = coverGeometryFor(props.backgroundUrl, boxWidth, boxHeight, minimumVisible);
+  const reference = coverGeometryFor(
+    props.backgroundUrl,
+    referenceWidth,
+    referenceHeight,
+    minimumVisible,
+  );
+  return {
+    zoom: reference.zoom > 0 ? current.zoom / reference.zoom : 1,
+    x: (current.x - reference.x) / 100,
+    y: (current.y - reference.y) / 100,
+  };
+});
 /** Native BackGroundTemp clone uses its own incoming image/fit above the base. */
 const backgroundSlowInImageStyle = computed(() => {
   const overlay = props.backgroundSlowIn;
@@ -1711,105 +1746,11 @@ function endBoxResize(event: PointerEvent) {
   }
 }
 
-const MIN_TEXT_FIT = 0.1;
-let fitFrame: number | undefined;
-let textFitObserver: ResizeObserver | undefined;
-
-function textOverflows(element: HTMLElement): boolean {
-  return element.scrollHeight > element.clientHeight + 0.05
-    || element.scrollWidth > element.clientWidth + 0.05;
-}
-
-/**
- * Shrink the rendered dialogue font just enough to fit the chosen box height
- * without needing a scrollbar. This only changes a local CSS variable; the
- * user's text size setting is never modified. Reading history is exempt.
- */
-function applyTextFit() {
-  const element = textBox.value;
-  if (!element) {
-    return;
-  }
-  if (props.history) {
-    element.style.setProperty('--reader-text-fit', '1');
-    if (textFit.value !== 1) {
-      textFit.value = 1;
-    }
-    return;
-  }
-  element.style.setProperty('--reader-text-fit', '1');
-  if (!textOverflows(element)) {
-    if (textFit.value !== 1) {
-      textFit.value = 1;
-    }
-    return;
-  }
-  let lower = MIN_TEXT_FIT;
-  let upper = 1;
-  element.style.setProperty('--reader-text-fit', String(lower));
-  if (textOverflows(element)) {
-    // Even the minimum readable scale cannot fit this much text in the box;
-    // keep it there and let the (visually hidden) scroll area handle the rest.
-    if (textFit.value !== lower) {
-      textFit.value = lower;
-    }
-    return;
-  }
-  for (let step = 0; step < 12; step += 1) {
-    const middle = (lower + upper) / 2;
-    element.style.setProperty('--reader-text-fit', String(middle));
-    if (textOverflows(element)) {
-      upper = middle;
-    } else {
-      lower = middle;
-    }
-  }
-  // Round down so a borderline wrap never crosses onto an extra line.
-  let fit = Math.floor(lower * 1000) / 1000;
-  element.style.setProperty('--reader-text-fit', String(fit));
-  while (fit > MIN_TEXT_FIT && textOverflows(element)) {
-    fit = Math.max(MIN_TEXT_FIT, Math.round((fit - 0.002) * 1000) / 1000);
-    element.style.setProperty('--reader-text-fit', String(fit));
-  }
-  if (textFit.value !== fit) {
-    textFit.value = fit;
-  }
-}
-
-function scheduleTextFit() {
-  if (typeof requestAnimationFrame === 'undefined') {
-    applyTextFit();
-    return;
-  }
-  if (fitFrame !== undefined) {
-    cancelAnimationFrame(fitFrame);
-  }
-  fitFrame = requestAnimationFrame(() => {
-    fitFrame = undefined;
-    applyTextFit();
-  });
-}
-
-watch(() => props.textHtml, async () => {
-  await nextTick();
-  scheduleTextFit();
-});
 watch(() => [
   props.narratorHtml, props.typographyRevision, props.textWidth, props.history,
 ], async () => {
   await nextTick();
   fitNarratorName();
-});
-watch(() => [
-  props.textHeight, props.textWidth, props.typographyRevision, props.history,
-], async () => {
-  await nextTick();
-  scheduleTextFit();
-});
-watch(textAnimating, (animating) => {
-  if (!animating) {
-    nextTick(scheduleTextFit);
-  }
 });
 
 function handleKeyPress(event: KeyboardEvent) {
@@ -1906,20 +1847,12 @@ onMounted(() => {
   if ((props.lineRevision ?? 0) > 0 && !props.history) {
     playDialogReveal();
   }
-  if (typeof ResizeObserver !== 'undefined' && textBox.value) {
-    textFitObserver = new ResizeObserver(() => scheduleTextFit());
-    textFitObserver.observe(textBox.value);
-  }
   if (typeof ResizeObserver !== 'undefined' && dialogBg.value) {
     dialogFrameObserver = new ResizeObserver(() => measureDialogFrame());
     dialogFrameObserver.observe(dialogBg.value);
   }
   window.addEventListener('resize', measureDialogFrame);
   measureDialogFrame();
-  scheduleTextFit();
-  if (typeof document !== 'undefined' && document.fonts?.ready) {
-    document.fonts.ready.then(() => scheduleTextFit()).catch(() => undefined);
-  }
   document.addEventListener('keydown', defuseChromeAdvance, true);
   document.addEventListener('keypress', handleKeyPress);
   window.addEventListener('resize', countViewportResize);
@@ -1930,13 +1863,8 @@ onUnmounted(() => {
   backgroundObserver?.disconnect();
   stageObserver?.disconnect();
   stageObserver = undefined;
-  textFitObserver?.disconnect();
   dialogFrameObserver?.disconnect();
   window.removeEventListener('resize', measureDialogFrame);
-  if (fitFrame !== undefined) {
-    cancelAnimationFrame(fitFrame);
-    fitFrame = undefined;
-  }
   cancelRunningDialog();
   historyHeightAnimation?.cancel();
   historyHeightAnimation = undefined;
@@ -2082,6 +2010,8 @@ watch(() => props.history, async (history) => {
         :pan-key="cgPanKey ?? 0"
         :hold-pan="backgroundUrl.includes('storycg5')"
         :background-url="backgroundUrl"
+        :background-zoom="backgroundPanAlign.zoom"
+        :background-position="[backgroundPanAlign.x, backgroundPanAlign.y]"
         :spark="!!cgSpark"
         :spark-delay="cgSparkDelay ?? 0"
         :spark-key="cgSparkKey ?? 0"
@@ -2120,7 +2050,9 @@ watch(() => props.history, async (history) => {
         :class="{ 'is-history': !!history, 'narrator-mode': narratorMode }"
         v-show="(!hideText && !hideDialogue) || history"
         :style="{
-          width: !narratorMode && textWidth ? `${textWidth}px` : undefined,
+          width: !narratorMode && textWidth
+            ? `${textWidth * readerViewportScale(viewportSize.width, viewportSize.height)}px`
+            : undefined,
           maxWidth: !narratorMode && textWidth ? 'none' : undefined,
         }">
         <div ref="dialogBg" class="dialog-bg" aria-hidden="true">
@@ -2141,7 +2073,8 @@ watch(() => props.history, async (history) => {
         </div>
         <div class="narrator-box" :class="{ 'box-resizable': resizable && !history }"
           @pointerdown="startBoxResize" @pointermove="moveBoxResize"
-          @pointerup="endBoxResize" @pointercancel="endBoxResize">
+          @pointerup="endBoxResize" @pointercancel="endBoxResize"
+          @dblclick.stop="emit('reset:textHeight')">
           <div ref="narratorName" class="narrator"
             v-html="history ? '' : narratorHtml"
           >
@@ -2149,10 +2082,7 @@ watch(() => props.history, async (history) => {
         </div>
         <div ref="textBox" class="text" :class="{ resizing, 'is-typing': textAnimating }"
           @scroll.passive="handleHistoryScroll"
-          :style="{
-            height: textHeight,
-            '--reader-text-fit': String(textFit),
-          }">
+          :style="{ height: textHeight }">
           <animated-text ref="animatedText" v-show="!history"
             :html="textHtml" :duration-ms="popCharAnimationInterval"
             :enabled="typewriterEnabled"
@@ -2206,10 +2136,9 @@ watch(() => props.history, async (history) => {
 </template>
 
 <style>
-/* Reader UI/home-screen webfont (original). The exact native AVG Noto faces
- * (PIDs 3191/3197) are self-hosted via @font-face in src/assets/ui-theme.css;
- * Noto Sans SC remains available as the site webfont fallback. */
-@import url('https://fonts.font.im/css2?family=Noto+Sans+SC&display=swap');
+/* Reader UI/home-screen webfont is loaded globally with unicode-range CSS;
+ * the exact native AVG Noto faces (PIDs 3191/3197) are self-hosted via
+ * @font-face in src/assets/ui-theme.css. */
 
 /* Logical viewport size for viewport-unit math. Under the Safari/iOS
  * forced-landscape rotation the #app box is swapped, so fx/layers must follow
@@ -2242,12 +2171,15 @@ watch(() => props.history, async (history) => {
 }
 
 .story-background .button-slot {
-  /* Fixed native toolbar metrics: identical on every viewport size. */
-  --toolbar-button: 52px;
-  --toolbar-icon: 26px;
-  --toolbar-icon-inset: 7px;
-  --toolbar-icon-top: 8px;
-  --toolbar-label-size: 20px;
+  /* Native 1264x711 toolbar metrics scaled by the UI size setting. */
+  --toolbar-scale: var(
+    --reader-control-scale, var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))
+  );
+  --toolbar-button: calc(78px * var(--toolbar-scale));
+  --toolbar-icon: calc(39px * var(--toolbar-scale));
+  --toolbar-icon-inset: calc(10.5px * var(--toolbar-scale));
+  --toolbar-icon-top: calc(12px * var(--toolbar-scale));
+  --toolbar-label-size: calc(30px * var(--toolbar-scale));
   position: absolute;
   display: flex;
   flex-direction: row;
@@ -2256,11 +2188,11 @@ watch(() => props.history, async (history) => {
   /* Native NEWAVG child Canvas is ScreenSpaceOverlay sortingOrder 100,
    * above the root AVG Canvas60 (dialogue, black/colour masks, frame). */
   z-index: 10;
-  /* Native 1264×711 frame: 58px squares at x18/y12, 31px horizontal gap. */
-  margin: calc(12px + var(--stage-safe-top, 0px)) 0 0
-    calc(18px + var(--stage-safe-left, 0px));
-  gap: 11px;
-  max-width: calc(100% - 36px);
+  /* Native 1264×711 frame: 87px squares at x18/y12, 46.5px horizontal gap. */
+  margin: calc(calc(18px * var(--toolbar-scale)) + var(--stage-safe-top, 0px)) 0 0
+    calc(calc(27px * var(--toolbar-scale)) + var(--stage-safe-left, 0px));
+  gap: calc(16.5px * var(--toolbar-scale));
+  max-width: calc(100% - calc(54px * var(--toolbar-scale)));
 }
 /* Transient Hide control: leave only the background artwork and portraits. */
 .story-background.ui-hidden .button-slot,
@@ -2310,16 +2242,16 @@ watch(() => props.history, async (history) => {
 .story-background .button-slot button {
   color: #cbcecc;
   background: rgba(30, 33, 35, 0.24);
-  border: 1px solid #c0c4c2;
+  border: 1.5px solid #c0c4c2;
   border-radius: 0;
   box-sizing: border-box;
   width: var(--toolbar-button);
   height: var(--toolbar-button);
   padding: 0;
   position: relative;
-  backdrop-filter: blur(2px) saturate(0.88);
-  -webkit-backdrop-filter: blur(2px) saturate(0.88);
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px) saturate(0.88);
+  -webkit-backdrop-filter: blur(3px) saturate(0.88);
+  box-shadow: 0 0 9px rgba(0, 0, 0, 0.55), 0 0 4.5px rgba(0, 0, 0, 0.55);
   filter: none;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
@@ -2327,7 +2259,7 @@ watch(() => props.history, async (history) => {
   color: #fdb300;
   border-color: #e8b548;
   background: rgba(48, 38, 14, 0.26);
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 9px rgba(0, 0, 0, 0.55), 0 0 4.5px rgba(0, 0, 0, 0.55);
 }
 .story-background .button-slot button:not(:first-child) {
   margin-left: 0;
@@ -2335,11 +2267,11 @@ watch(() => props.history, async (history) => {
 .story-background .button-slot button:hover {
   border-color: #fff;
   background: rgba(48, 52, 54, 0.32);
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 9px rgba(0, 0, 0, 0.55), 0 0 4.5px rgba(0, 0, 0, 0.55);
 }
 .story-background .button-slot button:active {
   background-color: rgba(18, 20, 22, 0.4);
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0 9px rgba(0, 0, 0, 0.55), 0 0 4.5px rgba(0, 0, 0, 0.55);
 }
 .story-background .button-slot button > svg {
   position: absolute;
@@ -2347,52 +2279,52 @@ watch(() => props.history, async (history) => {
   top: var(--toolbar-icon-top);
   width: var(--toolbar-icon);
   height: var(--toolbar-icon);
-  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 3px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 0 2.25px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 4.5px rgba(0, 0, 0, 0.45));
 }
 .story-background .button-slot button > svg.native-log-icon {
   left: var(--toolbar-icon-inset);
-  top: calc(var(--toolbar-icon-top) + 2px);
-  width: 26px;
-  height: 17px;
+  top: calc(var(--toolbar-icon-top) + calc(3px * var(--toolbar-scale)));
+  width: calc(39px * var(--toolbar-scale));
+  height: calc(25.5px * var(--toolbar-scale));
   color: #cbcecc;
 }
 .story-background .button-slot button > svg.native-auto-icon {
   left: var(--toolbar-icon-inset);
   top: var(--toolbar-icon-top);
-  width: 15px;
-  height: 21px;
+  width: calc(22.5px * var(--toolbar-scale));
+  height: calc(31.5px * var(--toolbar-scale));
 }
 .story-background .button-slot button > svg.native-menu-icon {
   left: var(--toolbar-icon-inset);
-  top: calc(var(--toolbar-icon-top) + 2px);
-  width: 23px;
-  height: 17px;
+  top: calc(var(--toolbar-icon-top) + calc(3px * var(--toolbar-scale)));
+  width: calc(34.5px * var(--toolbar-scale));
+  height: calc(25.5px * var(--toolbar-scale));
   color: #cbcecc;
 }
 .story-background .button-slot button > svg.native-hide-icon {
-  left: calc(var(--toolbar-icon-inset) - 2px);
+  left: calc(var(--toolbar-icon-inset) - calc(3px * var(--toolbar-scale)));
   top: var(--toolbar-icon-top);
-  width: 26px;
-  height: 19px;
+  width: calc(39px * var(--toolbar-scale));
+  height: calc(28.5px * var(--toolbar-scale));
   color: #cbcecc;
 }
 .story-background .button-slot button > svg.native-full-icon {
   left: var(--toolbar-icon-inset);
-  top: calc(var(--toolbar-icon-top) + 1px);
-  width: 19px;
-  height: 19px;
+  top: calc(var(--toolbar-icon-top) + calc(1.5px * var(--toolbar-scale)));
+  width: calc(28.5px * var(--toolbar-scale));
+  height: calc(28.5px * var(--toolbar-scale));
   color: #cbcecc;
 }
 .story-background .button-slot button > svg.native-land-icon {
   left: var(--toolbar-icon-inset);
   top: var(--toolbar-icon-top);
-  width: 21px;
-  height: 21px;
+  width: calc(31.5px * var(--toolbar-scale));
+  height: calc(31.5px * var(--toolbar-scale));
   color: #cbcecc;
 }
 .story-background .button-slot button > span {
   position: absolute;
-  right: 4px;
+  right: calc(6px * var(--toolbar-scale));
   bottom: 0;
   color: #cdd0ce;
   font-family: 'Bahnschrift Light', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow', sans-serif;
@@ -2402,7 +2334,7 @@ watch(() => props.history, async (history) => {
   line-height: 1;
   letter-spacing: 0;
   text-transform: uppercase;
-  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.8), 0 0 6px rgba(0, 0, 0, 0.45);
   transform: scaleX(0.8);
   transform-origin: right bottom;
 }
@@ -2540,10 +2472,9 @@ watch(() => props.history, async (history) => {
 }
 
 .dialog {
-  /* Device-normalized design unit: equals 1vmin (7.11px) at the 1264x711
-   * native desktop frame, shares one logical size across both phone
-   * orientations (long edge / 1264), and keeps a readability floor. */
-  --dialog-vmin: 1vmin;
+  /* One 1920x1080 reference unit from StoryTeller: 10.8px (1vmin) at the
+   * reference frame, scaled identically at every aspect ratio and rotation. */
+  --dialog-vmin: calc(10.8px * var(--reader-viewport-scale, 1));
   /* Speaker-tab chrome unit: the raised name tab, its text box and the
    * orange accent shrink together with the UI size setting. */
   --dialog-ui-vmin: calc(var(--dialog-vmin) * var(--reader-ui-scale, 1));
@@ -2558,7 +2489,8 @@ watch(() => props.history, async (history) => {
   );
   --dialog-layout-width: min(
     calc(100% - var(--dialog-safe-left) - var(--dialog-safe-right)),
-    calc(120 * var(--dialog-vmin))
+    calc(120 * var(--dialog-vmin)),
+    90%
   );
   position: absolute;
   z-index: 4;
@@ -2621,10 +2553,10 @@ watch(() => props.history, async (history) => {
 .dialog-bg .dialog-logo {
   position: absolute;
   z-index: 5;
-  right: calc(7px * var(--reader-ui-scale, 1));
-  bottom: calc(11.4px * var(--reader-ui-scale, 1));
-  width: calc(85px * var(--reader-ui-scale, 1));
-  height: calc(15px * var(--reader-ui-scale, 1));
+  right: calc(7px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));
+  bottom: calc(11.4px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));
+  width: calc(85px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));
+  height: calc(15px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));
   line-height: 0;
 }
 .dialog-bg .dialog-logo svg {
@@ -2651,21 +2583,22 @@ watch(() => props.history, async (history) => {
   z-index: 1;
   /* Keep the continue circle and gamepad A badge anchored to the same
    * bottom-right corner of the G.F.System-marked frame at every UI size. */
-  right: calc(6px * var(--reader-ui-scale, 1));
-  bottom: calc(23.4px * var(--reader-ui-scale, 1));
-  width: calc(19px * var(--reader-ui-scale, 1));
-  height: calc(19px * var(--reader-ui-scale, 1));
+  --corner-scale: var(--reader-ui-unit-scale, var(--reader-ui-scale, 1));
+  right: calc(6px * var(--corner-scale));
+  bottom: calc(23.4px * var(--corner-scale));
+  width: calc(19px * var(--corner-scale));
+  height: calc(19px * var(--corner-scale));
   padding: 0;
 }
 .dialog .corner .loaded-circle {
   display: block;
-  width: calc(12px * var(--reader-ui-scale, 1));
-  height: calc(12px * var(--reader-ui-scale, 1));
+  width: calc(12px * var(--corner-scale));
+  height: calc(12px * var(--corner-scale));
 }
 .dialog .corner .loaded-circle svg {
   display: block;
-  width: calc(12px * var(--reader-ui-scale, 1));
-  height: calc(12px * var(--reader-ui-scale, 1));
+  width: calc(12px * var(--corner-scale));
+  height: calc(12px * var(--corner-scale));
   margin: 0;
   transform: scale(1.583333);
   transform-origin: center;
@@ -2680,19 +2613,14 @@ watch(() => props.history, async (history) => {
   position: absolute;
   inset: 0;
   display: block;
-  width: calc(12px * var(--reader-ui-scale, 1));
-  height: calc(12px * var(--reader-ui-scale, 1));
+  width: calc(12px * var(--corner-scale));
+  height: calc(12px * var(--corner-scale));
 }
 .dialog .corner .continue-ring__outer svg {
   animation: continue-spin 6s linear infinite;
 }
 .dialog .corner .continue-ring__inner svg {
   animation: continue-spin 2s linear infinite;
-}
-@media (max-height: 20rem) {
-  .dialog {
-    font-size: 0.8em;
-  }
 }
 
 .dialog .text {
@@ -2703,10 +2631,10 @@ watch(() => props.history, async (history) => {
     var(--reader-font, 'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif);
   font-weight: 500;
   font-size: calc(
-    3.646 * var(--dialog-vmin) * var(--reader-text-scale, 1) * var(--reader-text-fit, 1)
+    3.646 * var(--dialog-vmin) * var(--reader-text-scale, 1)
   );
   line-height: calc(
-    4.371 * var(--dialog-vmin) * var(--reader-text-scale, 1) * var(--reader-text-fit, 1)
+    4.371 * var(--dialog-vmin) * var(--reader-text-scale, 1)
   );
   /* Keep glyphs clear of the right resize pill/logo and the frame edge. */
   margin:
@@ -2721,8 +2649,7 @@ watch(() => props.history, async (history) => {
   overflow-x: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  /* Unscaled 5em height: shrinking --reader-text-fit must not also shrink
-     the target box, or overflow can never reliably resolve. */
+  /* Fixed native-proportional text viewport height; long lines scroll. */
   height: calc(
     18.23 * var(--dialog-vmin) * var(--reader-text-scale, 1)
     + 8.107 * var(--dialog-vmin) * var(--reader-text-scale, 1)
@@ -3113,29 +3040,8 @@ watch(() => props.history, async (history) => {
   transition: none !important;
 }
 
-@media (max-width: 700px), (max-height: 540px) {
-  /* Slightly wider side inset on phone/compact screens (safe-area env() wins). */
-  .dialog {
-    --dialog-min-inset: 12px;
-    /* Only phones/compact layouts use long-edge device normalization; desktop
-     * aspects keep the original vmin geometry (including 16:10 and ultrawide). */
-    --dialog-vmin: max(4.6215px, calc(max(100vw, 100vh) * 0.005625));
-  }
-}
-/* When the reader has measured the logical (unrotated) viewport, compact CSS
- * must follow those dimensions rather than the physical portrait axes of a
- * rotated iPhone/iPad. Absent before mount, the media query above is fallback. */
-html[data-logical-compact="false"] .dialog {
-  --dialog-min-inset: 10px;
-  --dialog-vmin: 1vmin;
-}
-html[data-logical-compact="true"] .dialog {
-  --dialog-min-inset: 12px;
-  --dialog-vmin: max(
-    4.6215px,
-    calc(max(var(--viewport-width), var(--viewport-height)) * 0.005625)
-  );
-}
+/* One universal 1920x1080 reference unit drives the textbox at every aspect
+ * ratio, viewport size and orientation; safe-area env() still wins for insets. */
 
 /* Forced landscape for browsers without the Screen Orientation API (iOS Safari):
  * the page is rendered at landscape dimensions and rotated when the device is

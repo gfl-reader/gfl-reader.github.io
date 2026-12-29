@@ -1,11 +1,11 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { resolve } from 'node:path';
 import {
   inputBoxSoundUrl, inputBoxTintMatrix, NATIVE_INPUT_BOX_CONTROLLER,
   NATIVE_INPUT_BOX_NUMBER_FLICKER_TOTAL_MS, NATIVE_INPUT_BOX_SOUND_FILES,
   outQuad, sampleInputBoxDashOpacity, sampleInputBoxNumberColor,
 } from '../src/story/inputBoxController';
+import { hasDeployedAsset } from './assetAvailability';
 
 const read = (relative: string) => fs.readFileSync(new URL(relative, import.meta.url), 'utf8');
 
@@ -116,7 +116,7 @@ describe('native AVGInputBoxController visual feedback', () => {
     Object.entries(NATIVE_INPUT_BOX_SOUND_FILES).forEach(([event, stem]) => {
       expect(inputBoxSoundUrl(event as keyof typeof NATIVE_INPUT_BOX_SOUND_FILES))
         .toBe(`/audio/se/${stem}.m4a`);
-      expect(fs.existsSync(resolve(process.cwd(), `public/audio/se/${stem}.m4a`))).toBe(true);
+      expect(hasDeployedAsset(`/audio/se/${stem}.m4a`)).toBe(true);
     });
     const box = read('../src/components/viewer/NativeInputBox.vue');
     expect(box).toContain("emit('se', 'input');");

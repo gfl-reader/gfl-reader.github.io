@@ -8,7 +8,6 @@
  */
 export const PORTRAIT_GLOW_FILTER_ID = 'portrait-glow-cleanup';
 export const PORTRAIT_GLOW_ALPHA_CUTOFF = 8;
-export const PORTRAIT_GLOW_FILTER_CSS = `url(#${PORTRAIT_GLOW_FILTER_ID})`;
 export const PORTRAIT_GLOW_TABLE_VALUES = Array.from(
   { length: 256 },
   (_, index) => (index <= PORTRAIT_GLOW_ALPHA_CUTOFF ? '0' : (index / 255).toFixed(6)),

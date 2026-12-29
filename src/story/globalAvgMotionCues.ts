@@ -142,10 +142,6 @@ interface MaskFile {
 const motion = motionData as unknown as MotionFile;
 const masks = maskData as unknown as MaskFile;
 
-export const GLOBAL_AVG_MOTION_TAGS: Readonly<Record<GlobalMotionTag, GlobalAvgTagMeta>> = (
-  motion.tags
-);
-export const GLOBAL_AVG_MASK_TAGS: readonly GlobalMaskTag[] = masks.tagCodes;
 export const GLOBAL_AVG_TAG_META: Readonly<Record<GlobalAvgTag, GlobalAvgTagMeta>> = Object.freeze({
   ...motion.tags,
   ...masks.tags,
@@ -156,9 +152,6 @@ export const GLOBAL_AVG_IGNORED: readonly GlobalAvgIgnoredOccurrence[] = motion.
 
 /** Rare/high-impact cues (震屏/快跑/开火/拉伸), one record per native tag occurrence. */
 export const GLOBAL_AVG_MOTION_CUES: readonly GlobalMotionCue[] = motion.cues;
-
-/** Compact native mask storage: story -> [rawLine, firstCompiledLine, tagCode, speed, delay][]. */
-export const GLOBAL_AVG_MASK_STORIES = masks.stories;
 
 const expandedMasks: GlobalMaskCue[] = [];
 Object.entries(masks.stories).forEach(([story, rows]) => {

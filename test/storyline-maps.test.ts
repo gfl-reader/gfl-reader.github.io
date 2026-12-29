@@ -9,6 +9,7 @@ import { navigation } from '../src/story/navigation';
 import { chapters as normalizedChapters } from '../src/story/chapterData';
 import rawGeneratedMaps from '../src/data/storyline-maps.json';
 import { PLAYLIST_TREES } from './storyline-playlist-curation';
+import { hasDeployedAsset } from './assetAvailability';
 
 interface GeneratedMap {
   type: string;
@@ -1067,14 +1068,9 @@ describe('event archive curation', () => {
     const choices = JSON.parse(
       fs.readFileSync('src/data/cover-choices.json', 'utf8'),
     ) as Record<string, string>;
-    // Background images are a heavy local mirror that is intentionally not
-    // committed; deployed builds fetch /images/ from the upstream media host.
-    const hasCover = (cover: string) => {
-      if (cover.startsWith('/images/')) {
-        return !fs.existsSync('public/images') || fs.existsSync(`public${cover}`);
-      }
-      return fs.existsSync(`public${cover}`);
-    };
+    // /images backgrounds are a heavy local mirror; clean checkouts use the
+    // remote media host while local mirrors require real bytes.
+    const hasCover = (cover: string) => hasDeployedAsset(cover);
     rawChapters.event.forEach((chapter) => {
       const cover = choices[chapter.name];
       assert.equal(typeof cover, 'string', `${chapter.name} has no explicit cover`);

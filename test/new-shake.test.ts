@@ -199,10 +199,12 @@ describe('new shake directive and runtime wiring', () => {
   it('wires EN/CN injection and reuses the native Shake fx clip path', () => {
     const simulator = readFileSync(resolve(process.cwd(), 'src/components/simulator/StorySimulator.vue'), 'utf8');
     // NewShake loads lazily with the other annotation modules when a story opens.
-    expect(simulator).toContain("import('../../story/newShake')");
-    expect(simulator).toContain('{ injectNewShakeTags, injectNewShakeTagsCn }');
-    expect(simulator).toContain('injectNewShakeTags(injectGlobalAvgEffectTags(cgAnnotated, key), key)');
-    expect(simulator).toContain('injectNewShakeTagsCn(source, key)');
+    const annotate = readFileSync(resolve(process.cwd(), 'src/story/annotateStory.ts'), 'utf8');
+    expect(simulator).toContain("import('../../story/annotateStory')");
+    expect(annotate).toContain("import('./newShake')");
+    expect(annotate).toContain('{ injectNewShakeTags, injectNewShakeTagsCn }');
+    expect(annotate).toContain('injectNewShakeTags(injectGlobalAvgEffectTags(cgAnnotated, key), key)');
+    expect(annotate).toContain('injectNewShakeTagsCn(scaled, key)');
     const teller = readFileSync(resolve(process.cwd(), 'src/components/viewer/StoryTeller.vue'), 'utf8');
     expect(teller).toContain("import { parseNewShakeDirective } from '../../story/newShake';");
     expect(teller).toContain("queueFxClip('Shake', 1, 0)");

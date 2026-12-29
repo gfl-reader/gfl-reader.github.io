@@ -394,10 +394,6 @@ export function isStoryRead(key: string): boolean {
   return progress.stories[key]?.status === 'read';
 }
 
-export function isStoryStarted(key: string): boolean {
-  return progress.stories[key] !== undefined;
-}
-
 export function setLastStory(key: string) {
   progress.lastStory = key;
   keepOnlySavedPosition(key);
@@ -467,18 +463,6 @@ export function recordStoryState(
   scheduleWrite();
 }
 
-export function markStoryFinished(key: string) {
-  const record = progress.stories[key];
-  if (!record) {
-    progress.stories[key] = { status: 'read', updatedAt: Date.now() };
-  } else {
-    record.status = 'read';
-    record.updatedAt = Date.now();
-  }
-  keepOnlySavedPosition(progress.lastStory);
-  scheduleWrite();
-}
-
 /** Whether an event PV/ED media node has already been played. */
 export function isMediaPlayed(key: string): boolean {
   return progress.playedMedia.includes(key);
@@ -519,21 +503,6 @@ export function setStoriesRead(keys: string[], read: boolean) {
     }
   });
   if (progress.lastStory && keys.includes(progress.lastStory) && !read) {
-    progress.lastStory = undefined;
-  }
-  keepOnlySavedPosition(progress.lastStory);
-  revision += 1;
-  if (loaded) {
-    write();
-  }
-}
-
-export function clearStoryProgress(key: string) {
-  delete progress.stories[key];
-  if (progress.checkpoints) {
-    delete progress.checkpoints[key];
-  }
-  if (progress.lastStory === key) {
     progress.lastStory = undefined;
   }
   keepOnlySavedPosition(progress.lastStory);

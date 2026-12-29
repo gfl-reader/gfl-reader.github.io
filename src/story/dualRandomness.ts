@@ -189,13 +189,6 @@ export function dualRandomnessLaneRead(
   return lane.nodes.every((key) => isRead(key));
 }
 
-export function dualRandomnessLaneStarted(
-  lane: DualRandomnessLane,
-  isStarted: (key: string) => boolean,
-): boolean {
-  return lane.nodes.some((key) => isStarted(key));
-}
-
 export function dualRandomnessPartRead(
   part: DualRandomnessPart,
   isRead: (key: string) => boolean,

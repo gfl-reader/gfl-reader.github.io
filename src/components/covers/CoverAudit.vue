@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  computed, reactive, ref, watch,
+  computed, onMounted, reactive, ref, watch,
 } from 'vue';
 import { ContentCopyFilled, DeleteFilled, DownloadFilled } from '@vicons/material';
 
@@ -9,40 +9,23 @@ import { CHAPTER_TYPE_ORDER, navigation } from '../../story/navigation';
 import {
   backgroundDefaultCrop, coverForChapter, defaultDollPlacement, dollFaceAnchorX,
   hasPromotionalCover,
-  modDollForChapter, promotionalCoverForChapter,
+  loadCoverCandidates, loadFullModDolls, modDollForChapter,
+  promotionalCoverForChapter,
   savedCoverChoices, savedCoverCrops,
-  type CoverCrop, type ModDoll,
+  type CoverCrop, type CoverCandidate, type ModDoll,
 } from '../../story/covers';
 import {
   chapterCardKicker, chapterCardTitle, chapterDisplayName, isNightStageChapter,
 } from '../../story/display';
 import CHAPTER_TYPE_LABELS from '../simulator/chapterLabels';
 
-interface Candidate {
-  url: string;
-  count: number;
-  cg: boolean;
-  promo?: boolean;
-}
+type Candidate = CoverCandidate;
 
-const candidateModules = import.meta.glob(
-  '../../data/chapter-cover-candidates.json',
-  { eager: true },
-);
-function readCandidates(): Record<string, Candidate[]> {
-  const first = Object.values(candidateModules)[0] as
-    | Record<string, Candidate[]>
-    | undefined;
-  if (!first) {
-    return {};
-  }
-  const wrapped = (first as { default?: unknown }).default;
-  if (wrapped && typeof wrapped === 'object') {
-    return wrapped as Record<string, Candidate[]>;
-  }
-  return first;
-}
-const candidates = readCandidates();
+const candidates = ref<Record<string, Candidate[]>>({});
+onMounted(async () => {
+  candidates.value = await loadCoverCandidates();
+  await loadFullModDolls();
+});
 
 interface Draft {
   choices: Record<string, string>;
@@ -110,7 +93,7 @@ const rows = computed(() => allChapters.value.filter(({ chapter }) => {
   if (onlyMissing.value && hasPromotionalCover(chapter)) {
     return false;
   }
-  if ((candidates[chapter.name]?.length ?? 0) === 0
+  if ((candidates.value[chapter.name]?.length ?? 0) === 0
     && coverForChapter(chapter) === undefined) {
     return false;
   }
@@ -128,7 +111,7 @@ function effectiveCover(chapter: Chapter): string | undefined {
 
 function candidateList(chapter: Chapter): Candidate[] {
   const promo = promotionalCoverForChapter(chapter);
-  const list = [...(candidates[chapter.name] ?? [])];
+  const list = [...(candidates.value[chapter.name] ?? [])];
   if (promo) {
     list.unshift({
       url: promo, count: 0, cg: false, promo: true,

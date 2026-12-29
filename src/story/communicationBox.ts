@@ -38,8 +38,6 @@ export const COMM_BOX_NATIVE_COLLAPSED_HEIGHT = 273;
 export const COMM_BOX_NATIVE_HEIGHT = 825;
 /** Hide lerp target (Loop destroys the object once sizeDelta.y <= 270). */
 export const COMM_BOX_NATIVE_HIDE_HEIGHT = 270;
-/** Serialized root anchoredPosition before SetPicPosition runs. */
-export const COMM_BOX_PREFAB_X = 180;
 
 /** Per-Update lerpTime increment hard-coded in AVGCommunicationBoxController. */
 export const COMM_BOX_LERP_STEP = 0.03;
@@ -65,11 +63,6 @@ export const COMM_BOX_MASK_OFFSET_X = 19.44;
 export const COMM_BOX_MASK_OFFSET_Y = 27.6;
 export const COMM_BOX_MASK_WIDTH = COMM_BOX_NATIVE_WIDTH - 76.72;
 export const COMM_BOX_MASK_HEIGHT_PADDING = 94.7;
-/** Inner tiled art RectTransform (`Point`): size 510x730.45, centre pivot. */
-export const COMM_BOX_TILE_WIDTH = 510;
-export const COMM_BOX_TILE_HEIGHT = 730.45;
-export const COMM_BOX_TILE_OFFSET_X = -0.09;
-export const COMM_BOX_TILE_OFFSET_Y = 0.075;
 
 /**
  * The character controller RectTransform is reparented under `2DMask` and
@@ -108,9 +101,6 @@ export const COMM_BOX_TILE_ART = {
   /** Image.Type.Tiled. */
   imageType: 'Tiled',
 } as const;
-
-/** RGB of the frame Image when SetRemin receives a material (reminiscence). */
-export const COMM_BOX_REMINISCENCE_TINT = '#ea6b05';
 
 export type CommBoxSlot = 'L' | 'M' | 'R';
 

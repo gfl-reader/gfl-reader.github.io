@@ -151,9 +151,11 @@ describe('AVG dialogue font', () => {
     const html = read('../index.html');
     const settings = read('../src/story/settings.ts');
     const simulator = read('../src/components/simulator/StorySimulator.vue');
-    expect(scene).toContain("@import url('https://fonts.font.im/css2?family=Noto+Sans+SC&display=swap');");
+    expect(scene).not.toContain('fonts.font.im');
+    expect(html).not.toContain('fonts.font.im');
+    expect(html).not.toContain('cdn.jsdelivr.net');
+    expect(html).toContain('href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"');
     expect(scene).not.toContain('Mohave');
-    expect(html).toContain('href="https://fonts.font.im/css2?family=Noto+Sans+SC&display=swap"');
     expect(simulator).not.toContain('BUNDLED_NATIVE_FONTS');
     expect(simulator).not.toContain('GFNotoSansHans');
     expect(simulator).not.toContain('Native Noto Sans SC');

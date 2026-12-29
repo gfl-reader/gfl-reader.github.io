@@ -13,6 +13,26 @@ export interface ViewportSize {
   height: number;
 }
 
+/** Single UI reference frame: 1920x1080 (1vmin = 10.8px there). */
+export const UI_REFERENCE_LONG_EDGE = 1920;
+export const UI_REFERENCE_SHORT_EDGE = 1080;
+export const UI_REFERENCE_VMIN = 10.8;
+/** Readability floor equivalent to 3px in the reference frame. */
+export const UI_MIN_VIEWPORT_SCALE = 3 / UI_REFERENCE_VMIN;
+
+/**
+ * Uniform short-edge UI scale relative to 1920x1080: 1x at 1920x1080, 2x at
+ * 3840x2160, and identical across phone rotation (390x844 vs 844x390). Using
+ * the short edge keeps the default dialogue box height proportional on phones
+ * instead of growing with the tall portrait axis.
+ */
+export function readerViewportScale(width: number, height: number): number {
+  return Math.max(
+    UI_MIN_VIEWPORT_SCALE,
+    Math.min(width, height) / UI_REFERENCE_SHORT_EDGE,
+  );
+}
+
 /** True while the CSS-rotated fake landscape fallback is active. */
 export function forceLandscapeActive(): boolean {
   if (typeof document === 'undefined' || typeof window === 'undefined') {
@@ -21,14 +41,15 @@ export function forceLandscapeActive(): boolean {
   if (!document.documentElement.classList.contains('force-landscape')) {
     return false;
   }
-  const app = typeof document !== 'undefined' ? document.getElementById('app') : null;
+  const app = document.getElementById('app');
   if (app && typeof getComputedStyle === 'function') {
-    // The rotation is applied to #app by CSS; check the element actually used
-    // for logicalViewportSize() so JS and CSS can never disagree.
+    // Prefer the computed transform of #app (the same element
+    // logicalViewportSize uses) over the physical orientation media query:
+    // native landscape lock leaves an identity transform even while the class
+    // is present, whereas CSS applies rotate(90deg) in the fallback.
     const { transform } = getComputedStyle(app);
-    if (transform && transform !== 'none') {
-      return true;
-    }
+    return Boolean(transform) && transform !== 'none'
+      && !/^matrix\(1,\s*0,\s*0,\s*1,\s*0,\s*0\)$/.test(transform);
   }
   if (typeof window.matchMedia === 'function') {
     return window.matchMedia('(orientation: portrait)').matches;

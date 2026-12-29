@@ -151,6 +151,8 @@ function compile(glc: WebGLRenderingContext, type: number, source: string): WebG
 function initGl(): boolean {
   const canvas = canvasEl.value;
   if (!canvas) return false;
+  // Conservative context attrs with a plain fallback for software/composited
+  // GL (e.g. Chromium derivatives on Linux without hardware acceleration).
   const context = canvas.getContext('webgl', {
     alpha: true,
     antialias: false,
@@ -158,7 +160,7 @@ function initGl(): boolean {
     stencil: false,
     premultipliedAlpha: true,
     preserveDrawingBuffer: false,
-  });
+  }) || canvas.getContext('webgl');
   if (!context) return false;
   gl = context;
   const vs = compile(context, context.VERTEX_SHADER, VERTEX_SHADER);
@@ -221,8 +223,20 @@ function uploadTexture(image: HTMLImageElement): void {
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  try {
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  } catch {
+    // Cross-origin or lost-context texture uploads fall back to the plain <img>.
+    imageReady = false;
+    failed.value = true;
+    return;
+  }
+  if (gl.isContextLost()) {
+    imageReady = false;
+    failed.value = true;
+    return;
+  }
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -236,7 +250,7 @@ function uploadTexture(image: HTMLImageElement): void {
 function draw(now: number): void {
   if (disposed) return;
   const canvas = canvasEl.value;
-  if (gl && canvas && imageReady) {
+  if (gl && canvas && imageReady && !gl.isContextLost()) {
     resizeCanvas();
     gl.disable(gl.BLEND);
     gl.disable(gl.DEPTH_TEST);
@@ -278,6 +292,7 @@ function loadTexture(): void {
   loadGeneration = generation;
   imageReady = false;
   const image = new Image();
+  image.crossOrigin = 'anonymous';
   image.decoding = 'async';
   image.onload = () => {
     if (disposed || generation !== loadGeneration) return;
@@ -295,10 +310,28 @@ function loadTexture(): void {
   image.src = props.src;
 }
 
+function handleContextLost(event: Event) {
+  event.preventDefault();
+  imageReady = false;
+  failed.value = true;
+}
+
+function handleContextRestored() {
+  if (disposed) return;
+  failed.value = false;
+  loadTexture();
+}
+
 watch(() => [props.width, props.height, props.renderScale], resizeCanvas);
 watch(() => props.src, () => {
   failed.value = false;
   loadTexture();
+});
+
+watch(canvasEl, (canvas) => {
+  if (!canvas) return;
+  canvas.addEventListener('webglcontextlost', handleContextLost);
+  canvas.addEventListener('webglcontextrestored', handleContextRestored);
 });
 
 onMounted(() => {
@@ -308,6 +341,9 @@ onMounted(() => {
 
 onUnmounted(() => {
   disposed = true;
+  const canvas = canvasEl.value;
+  canvas?.removeEventListener('webglcontextlost', handleContextLost);
+  canvas?.removeEventListener('webglcontextrestored', handleContextRestored);
   if (raf !== undefined) cancelAnimationFrame(raf);
   if (gl) {
     if (texture) gl.deleteTexture(texture);
@@ -324,9 +360,9 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <canvas v-if="!failed" ref="canvasEl" class="old-ed-image old-ed-light-canvas"
+  <canvas v-show="!failed" ref="canvasEl" class="old-ed-image old-ed-light-canvas"
     aria-hidden="true" />
-  <img v-else class="old-ed-image old-ed-light-fallback" :src="src" alt=""
+  <img v-if="failed" class="old-ed-image old-ed-light-fallback" :src="src" alt=""
     :style="fallbackStyle" draggable="false" decoding="async" />
 </template>
 

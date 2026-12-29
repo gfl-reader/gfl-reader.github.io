@@ -103,18 +103,6 @@ export function isStoryCreditsMedia(media: StoryMedia): media is StoryCreditsMed
   return 'credits' in media;
 }
 
-export function isEndingMarkerMedia(media: StoryMedia): media is EndingMarkerMedia {
-  return 'asset' in media;
-}
-
-export function isSlowShockMedia(media: StoryMedia): media is SlowShockMedia {
-  return media.kind === 'slow-shock';
-}
-
-export function isNativeOldEdMedia(media: StoryMedia): media is NativeOldEdMedia {
-  return media.kind === 'native-old-ed';
-}
-
 /** Movie names are file stems under `public/pv`; no dots, slashes or spaces. */
 const VIDEO_NAME_PATTERN = /^[A-Za-z0-9_]+$/;
 

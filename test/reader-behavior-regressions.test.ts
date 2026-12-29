@@ -247,8 +247,8 @@ describe('reader interaction regressions', () => {
     expect(dirtyEffect).not.toMatch(/new Image\([\s\S]{0,300}scratch-plate/);
     expect(dirtyEffect).toContain('Math.max(\n    fitted.width / CG_STAGE_WIDTH,');
     expect(dirtyEffect).toContain('ctx.drawImage(sprite, offsetX, offsetY, drawWidth, drawHeight);');
-    expect(dirtyEffect).toContain('const stageScale = Math.min(\n    fitted.width / CG_STAGE_WIDTH,');
-    expect(dirtyEffect).toContain("ctx.fillStyle = '#000';");
+    expect(dirtyEffect).toContain('const stageScale = Math.max(\n    fitted.width / CG_STAGE_WIDTH,');
+    expect(dirtyEffect).not.toContain("ctx.fillStyle = '#000';");
     // Dirty canvases may not escape above the dialogue box's stacking order.
     expect(dirtyEffect).toContain('  z-index: 0;\n  isolation: isolate;');
     [0, 2, 3, 4].forEach((index) => {

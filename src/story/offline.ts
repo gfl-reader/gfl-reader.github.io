@@ -1,62 +1,61 @@
-import { reactive } from 'vue';
-
 import type { Chapter } from '../types/assets';
-import { coverForChapter, cropForChapter, modDollForChapter } from './covers';
 import {
-  REMOTE_CHINESE_STORY_ORIGIN, REMOTE_MEDIA_ORIGIN, USE_REMOTE_MEDIA, resolveMediaUrl,
+  offlineChapters, STORAGE_KEY, type OfflineState, type OfflineStatus,
+  type StoredOfflineState,
+} from './offlineState';
+import {
+  REMOTE_CHINESE_STORY_ORIGIN, REMOTE_MEDIA_ORIGIN, USE_REMOTE_MEDIA,
+  isUsableAssetPath, resolveMediaUrl,
 } from './remote';
 import { settings } from './settings';
 
-export type OfflineStatus = 'saving' | 'saved' | 'error';
+export { offlineChapters, type OfflineState, type OfflineStatus };
 
-export interface OfflineState {
-  status: OfflineStatus;
-  done: number;
-  total: number;
-  /** Exact cache keys populated for this download (used for clean removal). */
-  urls?: string[];
-}
-
-const STORAGE_KEY = 'gfstory:offline-chapters';
 const CACHE_NAME = 'gfstory-v4-runtime';
 const PIN_CACHE = 'gfstory-v4-pins';
-const MEDIA_PATTERN = /\/images\/[^\s"'<>\\]+|\/audio\/[^\s"'<>\\]+/g;
 
-interface StoredOfflineState {
-  total: number;
-  urls?: string[];
-}
+/**
+ * Static asset roots referenced by compiled chunks and the nodeAssets manifest.
+ * Injected cues add /common-fx/, /cg-fx/, /pv/, /fonts/, /credits/ and /live2d/
+ * on top of the script's /images/ and /audio/ paths.
+ */
+export const STATIC_ASSET_ROOTS = [
+  '/images/', '/audio/', '/covers/', '/common-fx/', '/cg-fx/', '/pv/',
+  '/fonts/', '/credits/', '/live2d/', '/vendor/',
+] as const;
 
-function readSaved(): Record<string, OfflineState> {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const saved = raw ? JSON.parse(raw) as Record<string, number | StoredOfflineState> : {};
-    const result: Record<string, OfflineState> = {};
-    Object.entries(saved).forEach(([key, value]) => {
-      if (typeof value === 'number') {
-        result[key] = { status: 'saved', done: value, total: value };
-        return;
-      }
-      if (!value || typeof value.total !== 'number') {
-        return;
-      }
-      const urls = Array.isArray(value.urls)
-        ? value.urls.filter((url): url is string => typeof url === 'string')
-        : undefined;
-      result[key] = {
-        status: 'saved',
-        done: value.total,
-        total: value.total,
-        ...(urls ? { urls } : {}),
-      };
-    });
-    return result;
-  } catch {
-    return {};
+const ROOT_ALTERNATION = STATIC_ASSET_ROOTS.map((root) => root.slice(1, -1)).join('|');
+
+/**
+ * Match absolute local static paths only. Requiring a leading delimiter avoids
+ * capturing `/images/...` out of a remote `https://host/images/...` URL.
+ */
+const MEDIA_PATTERN = new RegExp(
+  String.raw`(?:^|[\s"'<(,[\[=])(/(?:${ROOT_ALTERNATION})/[^\s"'<>\\)\]},;]+)`,
+  'g',
+);
+
+export function isStaticAssetPath(path: string): boolean {
+  if (!path.startsWith('/') || path.startsWith('//')) {
+    return false;
   }
+  if (!isUsableAssetPath(path)) {
+    return false;
+  }
+  return STATIC_ASSET_ROOTS.some((root) => path.startsWith(root));
 }
 
-export const offlineChapters = reactive<Record<string, OfflineState>>(readSaved());
+/** Extract local static asset URLs referenced anywhere in compiled chunk text. */
+export function extractStaticAssetUrls(text: string): string[] {
+  const urls = new Set<string>();
+  Array.from(text.matchAll(MEDIA_PATTERN)).forEach((match) => {
+    const path = match[1]?.replace(/\\$/, '');
+    if (path && isStaticAssetPath(path)) {
+      urls.add(resolveMediaUrl(path));
+    }
+  });
+  return [...urls];
+}
 
 function notifyCacheWorker(message: { type: string; urls: string[] }) {
   if (!('serviceWorker' in navigator)) {
@@ -149,11 +148,12 @@ async function fetchStoryText(key: string): Promise<string> {
   throw new Error(`Unable to read story ${key}`);
 }
 
-/** Collect every URL needed to read a chapter offline (text, images, audio). */
+/** Collect every URL needed to read a chapter offline (text, images, audio, effects). */
 async function collectChapterUrls(chapters: Chapter[], keys: string[]) {
   const urls = new Set<string>();
   const storyUrls = keys.map((key) => storyUrl(key, settings.language));
   storyUrls.forEach((url) => urls.add(url));
+  const { coverForChapter, cropForChapter, modDollForChapter } = await import('./covers');
   chapters.forEach((chapter) => {
     const cover = coverForChapter(chapter);
     if (cover) {
@@ -167,11 +167,35 @@ async function collectChapterUrls(chapters: Chapter[], keys: string[]) {
       }
     }
   });
-  const texts = await Promise.all(keys.map(fetchStoryText));
-  texts.forEach((text) => {
-    const matches = text.match(MEDIA_PATTERN) ?? [];
-    matches.forEach((raw) => urls.add(resolveMediaUrl(raw)));
-  });
+  const [{ collectNodeAssetManifest, annotateStoryMarkdown }, texts] = await Promise.all([
+    Promise.all([import('./nodeAssets'), import('./annotateStory')]).then(
+      ([nodeAssets, annotate]) => ({
+        collectNodeAssetManifest: nodeAssets.collectNodeAssetManifest,
+        annotateStoryMarkdown: annotate.annotateStoryMarkdown,
+      }),
+    ),
+    Promise.all(keys.map(fetchStoryText)),
+  ]);
+  for (let i = 0; i < texts.length; i += 1) {
+    const text = texts[i];
+    // Reproduce the reader's full cue-injection pipeline so every effect,
+    // shake, BGM delay, video, credits and ED marker asset is downloaded,
+    // not just the raw script's :background/:audio/:se references.
+    // eslint-disable-next-line no-await-in-loop
+    const annotated = await annotateStoryMarkdown(
+      text,
+      keys[i],
+      settings.language,
+      true,
+    );
+    const manifest = collectNodeAssetManifest(annotated);
+    [...manifest.images, ...manifest.audio, ...manifest.videos].forEach((path) => {
+      if (isStaticAssetPath(path)) {
+        urls.add(resolveMediaUrl(path));
+      }
+    });
+    extractStaticAssetUrls(annotated).forEach((url) => urls.add(url));
+  }
   return [...urls];
 }
 
@@ -179,6 +203,12 @@ async function cacheUrl(cache: Cache, url: string) {
   const response = await fetch(url, url.startsWith('/') ? undefined : { mode: 'cors' });
   if (!response.ok && response.type !== 'opaque') {
     throw new Error(`HTTP ${response.status} for ${url}`);
+  }
+  // Static hosts answer unknown paths with an HTML SPA fallback; never store
+  // those stubs as offline media.
+  const contentType = response.headers.get('content-type') ?? '';
+  if (contentType.toLowerCase().includes('text/html')) {
+    return;
   }
   await cache.put(url, response.clone());
 }

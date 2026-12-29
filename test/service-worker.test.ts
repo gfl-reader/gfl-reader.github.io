@@ -447,3 +447,71 @@ describe('bounded service worker cache', () => {
     expect(harness.calls.filter((call) => call.url === audio)).toHaveLength(3);
   });
 });
+
+describe('injected-cue roots, font mirrors and accounted app code', () => {
+  const roots = [
+    '/common-fx/AVG_snow.png',
+    '/cg-fx/CGframe.png',
+    '/pv/2023SpringEd_2.mp4',
+    '/fonts/native/MicrogrammaDMedExt.ttf',
+    '/credits/old-ed/sprites/crop_1.png',
+    '/live2d/william/model3.json',
+    '/vendor/mils.js',
+  ];
+
+  test('every injected-cue root is cached with byte-range support and meta accounting', async () => {
+    harness.setQuota(500 * MiB);
+    harness.setHandler(() => new Response(new Uint8Array(2048), {
+      headers: { 'Accept-Ranges': 'bytes' },
+    }));
+    await roots.reduce(async (chain, assetPath) => {
+      await chain;
+      const url = `https://reader.test${assetPath}`;
+      const ranged = await harness.dispatch(url, { headers: { Range: 'bytes=4-11' } });
+      expect(ranged.response.status, assetPath).toBe(206);
+      await ranged.settle();
+      const { entries } = await harness.api.snapshot();
+      expect(entries[url], assetPath).toMatchObject({ size: 2048 });
+      expect((await runtime()).store.has(url), assetPath).toBe(true);
+    }, Promise.resolve());
+    expect(harness.calls).toHaveLength(roots.length);
+  });
+
+  test('app code and Google Fonts mirrors are accounted and evicted under budget', async () => {
+    harness.setQuota(500 * MiB); // 32 MiB budget
+    harness.setHandler(() => new Response(new Uint8Array(12 * MiB)));
+    const app = 'https://reader.test/assets/home-abc123.js';
+    const font = 'https://fonts.googleapis.com/css2?family=Noto';
+    const first = await harness.dispatch(app);
+    await first.settle();
+    expect((await harness.api.snapshot()).entries[app]).toMatchObject({ size: 12 * MiB });
+    expect((await runtime()).store.has(app)).toBe(true);
+
+    const second = await harness.dispatch(font);
+    await second.settle();
+    const { entries } = await harness.api.snapshot();
+    expect(entries[font]).toMatchObject({ size: 12 * MiB });
+    expect((await runtime()).store.has(font)).toBe(true);
+
+    // Two more 12 MiB app chunks exceed 32 MiB; oldest accounted entries leave.
+    const third = await harness.dispatch('https://reader.test/assets/reader-def456.js');
+    await third.settle();
+    const fourth = await harness.dispatch('https://fonts.gstatic.com/s/noto/v1/font.woff2');
+    await fourth.settle();
+    const snapshot = await harness.api.snapshot();
+    const used = Object.values(snapshot.entries).reduce((sum, entry) => sum + entry.size, 0);
+    expect(used).toBeLessThanOrEqual(32 * MiB);
+    expect(snapshot.entries[app]).toBeUndefined();
+    expect((await runtime()).store.has(app)).toBe(false);
+    expect(Object.keys(snapshot.entries).sort()).toEqual(
+      [...(await runtime()).store.keys()].sort(),
+    );
+  });
+
+  test('source has no unaccounted RUNTIME.put outside storeManagedSnapshot', () => {
+    expect(SOURCE.match(/\.put\(/g)).toHaveLength(2);
+    expect(SOURCE).toContain('await cache.put(META_KEY,');
+    expect(SOURCE).toContain('await cache.put(url, snapshotResponse(snapshot));');
+    expect(SOURCE).not.toContain('cache.put(request, response.clone())');
+  });
+});

@@ -484,7 +484,6 @@ function recoveredOrders(code: string) {
 }
 type UiClipMap = Readonly<Record<string, UiAnimationClip>>;
 export const NATIVE_UI_ANIMATION_CLIPS: UiClipMap = animationFile.clips;
-const FPS = 60;
 const STAGE = [2048, 1152] as const;
 export function lerp(a: number, b: number, t: number): number {
   return a + (b - a) * t;
@@ -1455,7 +1454,6 @@ export function atlasFrame(
   const index = (wrapped + start) % total;
   return { column: index % cols, row: Math.floor(index / cols) };
 }
-export { FPS as NATIVE_FX_FPS };
 export function createSeededRandom(seed: number): () => number {
   let state = seed % 2147483647;
   return () => {

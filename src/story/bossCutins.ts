@@ -132,7 +132,3 @@ export function getBossCutinLineCues(storyKey: string): readonly BossCutinLineCu
     })
     .filter((cue): cue is BossCutinLineCue => cue !== null);
 }
-
-export function isBossCutinSkippable(definition: BossCutinDefinition | undefined): boolean {
-  return (definition?.durationSeconds ?? 0) > 5;
-}

@@ -1,9 +1,5 @@
 import { MEDIA_TYPES } from '../db/media';
 
-export type AudioInfo = {
-  [audioIdentifier: string]: string;
-};
-
 export type BackgroundInfo = {
   [backgroundIdentifier: string]: string;
 };

@@ -204,7 +204,6 @@ describe('Poincare Recurrence detective gameplay nodes', () => {
     expect(teller).toContain("kind?: 'pv' | 'song' | 'credits' | 'hub' | 'gameplay'");
     expect(teller).not.toContain('open-gameplay-map');
     expect(teller).not.toContain('hasGameplayMap');
-    expect(simulator).toContain('const detectiveNext = nextPoincareDetectiveStage(current.key);');
     expect(simulator).toContain('function continueDetectiveStage(missionId: string)');
     expect(simulator).toContain('<poincare-gameplay-map :mission-id="gameplayMapMission"');
     expect(simulator).toContain(':timeline="chapterTimeline"');

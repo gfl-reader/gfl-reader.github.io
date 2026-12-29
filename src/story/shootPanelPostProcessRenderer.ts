@@ -355,7 +355,9 @@ interface ProgramInfo {
 // Named export is consumed by NativeShootPanel.vue.
 // eslint-disable-next-line import/prefer-default-export
 export class ShootPanelPostProcessRenderer {
-  readonly available: boolean;
+  available = false;
+
+  private readonly canvas: HTMLCanvasElement;
 
   private gl: WebGL2RenderingContext | null = null;
 
@@ -377,7 +379,30 @@ export class ShootPanelPostProcessRenderer {
 
   private disposed = false;
 
+  private readonly handleContextLost = (event: Event) => {
+    event.preventDefault();
+    this.available = false;
+  };
+
+  private readonly handleContextRestored = () => {
+    if (this.disposed) return;
+    const gl = this.canvas.getContext('webgl2');
+    if (!gl || !this.srcCtx) {
+      this.available = false;
+      return;
+    }
+    this.gl = gl;
+    this.programs.clear();
+    this.vao = null;
+    this.srcTex = null;
+    this.framebuffers = {};
+    this.available = this.setup(gl);
+  };
+
   constructor(canvas: HTMLCanvasElement) {
+    this.canvas = canvas;
+    canvas.addEventListener('webglcontextlost', this.handleContextLost);
+    canvas.addEventListener('webglcontextrestored', this.handleContextRestored);
     this.srcCanvas = document.createElement('canvas');
     this.srcCanvas.width = WIDTH;
     this.srcCanvas.height = HEIGHT;
@@ -387,14 +412,15 @@ export class ShootPanelPostProcessRenderer {
     canvas.width = WIDTH;
     canvas.height = HEIGHT;
     /* eslint-enable no-param-reassign */
+    // Conservative context attrs with a plain fallback on software/composited
+    // GL (e.g. Chromium derivatives on Linux without hardware acceleration).
     const gl = canvas.getContext('webgl2', {
       alpha: false,
       antialias: false,
       depth: false,
       stencil: false,
       preserveDrawingBuffer: false,
-      powerPreference: 'high-performance',
-    });
+    }) || canvas.getContext('webgl2');
     if (!gl || !this.srcCtx) {
       this.available = false;
       return;
@@ -527,7 +553,10 @@ export class ShootPanelPostProcessRenderer {
 
   render(drawSource: (ctx: CanvasRenderingContext2D, width: number, height: number) => void): void {
     const { gl } = this;
-    if (!gl || this.disposed || !this.available || !this.srcCtx) return;
+    if (!gl || this.disposed || !this.available || !this.srcCtx || gl.isContextLost()) {
+      this.available = false;
+      return;
+    }
     drawSource(this.srcCtx, WIDTH, HEIGHT);
     gl.bindVertexArray(this.vao);
     gl.disable(gl.BLEND);
@@ -538,7 +567,12 @@ export class ShootPanelPostProcessRenderer {
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, this.srcTex);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.srcCanvas);
+    try {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.srcCanvas);
+    } catch {
+      this.available = false;
+      return;
+    }
 
     const { bloom } = PROFILE;
     const thresholdLinear = gammaToLinearFloat(bloom.threshold);
@@ -669,6 +703,8 @@ export class ShootPanelPostProcessRenderer {
 
   dispose(): void {
     this.disposed = true;
+    this.canvas.removeEventListener('webglcontextlost', this.handleContextLost);
+    this.canvas.removeEventListener('webglcontextrestored', this.handleContextRestored);
     const { gl } = this;
     if (!gl) return;
     this.programs.forEach(({ program }) => gl.deleteProgram(program));

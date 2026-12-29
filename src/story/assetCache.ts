@@ -27,7 +27,6 @@ const loadedImages = new Map<string, HTMLImageElement>();
 const pendingImages = new Map<string, PendingImage>();
 const videos = new Map<string, CachedVideo>();
 let targetKeys = new Set<string>();
-let activeKeys = new Set<string>();
 let generation = 0;
 
 function canonicalRootUrl(raw: string): string {
@@ -251,7 +250,6 @@ export async function loadNodeAssets(manifest: NodeAssetManifest): Promise<boole
   if (token !== generation) {
     return false;
   }
-  activeKeys = nextKeys;
   return true;
 }
 
@@ -271,13 +269,7 @@ export function preloadedVideoUrl(rawUrl: string): string {
 export function disposeNodeAssets(): void {
   generation += 1;
   targetKeys = new Set<string>();
-  activeKeys = new Set<string>();
   releaseImagesExcept(targetKeys);
   releaseAudioExcept(targetKeys);
   releaseVideosExcept(targetKeys);
-}
-
-/** Keys committed for the current node (useful for cache diagnostics/tests). */
-export function activeNodeAssetKeys(): ReadonlySet<string> {
-  return activeKeys;
 }

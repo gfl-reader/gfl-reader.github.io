@@ -7,10 +7,10 @@ import { PlayCircleFilled } from '@vicons/material';
 import type { Chapter, ChapterType } from '../../types/assets';
 import { chapterNodes, navigation } from '../../story/navigation';
 import {
-  READING_ORDER_BONUS_SAGA, READING_ORDER_SAGAS, mangaBundleKeys,
-  nextUnfinishedReadingEntry, readingEntryIsOptional, type ResolvedReadingEntry,
+  READING_ORDER_BONUS_SAGA, READING_ORDER_SAGAS, mandatoryReadingKeys, mangaBundleKeys,
+  nextUnfinishedReadingEntry, type ResolvedReadingEntry,
 } from '../../story/readingOrder';
-import { weightedNodeReadingProgress } from '../../story/readingProgress';
+import { weightedReadingProgress } from '../../story/readingProgress';
 import {
   isMediaPlayed, isStoryRead, nodeStatsFor, progress, setStoriesRead, statsFor,
 } from '../../story/progress';
@@ -23,7 +23,8 @@ import {
 } from '../../story/display';
 import {
   COLLECTION_FACE_WIDTH_CQW, collectionCoverForStory, collectionPortraitForStory,
-  coverForChapter, coverForChapters, cropForChapter, modDollForChapter,
+  coverForChapter, coverForChapters, cropForChapter, loadCollectionMedia,
+  loadFaceAnchors, modDollForChapter,
 } from '../../story/covers';
 import StoryCard from './StoryCard.vue';
 import PortraitGlowFilterDefs from '../common/PortraitGlowFilterDefs.vue';
@@ -36,9 +37,7 @@ import {
   HOME_SKIN_CARDS, HOME_TABS, homeLibraryChapters,
 } from '../../story/homeCatalog';
 import { exportBackupData, importBackupData } from '../../story/backup';
-import {
-  offlineChapters, preloadChapter, preloadChapters, removeOfflineChapters,
-} from '../../story/offline';
+import { offlineChapters } from '../../story/offlineState';
 
 const props = defineProps<{
   activeTab: StorySection,
@@ -85,6 +84,14 @@ const expandedEntries = computed(() => {
   ));
 });
 watch(activeTab, () => { expandedChapter.value = undefined; });
+watch([activeTab, expandedChapter], ([tab, expanded]) => {
+  if (tab === 'skin' || (isCollectionTab.value && expanded)) {
+    loadFaceAnchors();
+  }
+  if (isCollectionTab.value && expanded) {
+    loadCollectionMedia();
+  }
+}, { immediate: true });
 
 const skinCards = computed(() => {
   if (activeTab.value !== 'skin') {
@@ -133,13 +140,8 @@ function nodeFilesForChapters(chapters: readonly Chapter[]): string[][] {
   ));
 }
 
-const mandatoryNodeFiles = computed(() => nodeFilesForChapters(
-  navigation.readingOrder
-    .filter((entry) => !readingEntryIsOptional(entry))
-    .flatMap((entry) => entry.chapters),
-));
-const overallProgress = computed(() => weightedNodeReadingProgress(
-  mandatoryNodeFiles.value,
+const overallProgress = computed(() => weightedReadingProgress(
+  mandatoryReadingKeys(navigation.readingOrder),
   isStoryRead,
   settings.language,
 ));
@@ -237,13 +239,9 @@ function pad(n: number) {
   return String(n).padStart(2, '0');
 }
 
-/** Card progress bar: a node contributes its lines only when all parts are read. */
-function nodePercent(chapters: readonly Chapter[]) {
-  return weightedNodeReadingProgress(
-    nodeFilesForChapters(chapters),
-    isStoryRead,
-    settings.language,
-  ).percent;
+/** Card progress bar: displayed prose lines read over the total lines. */
+function percent(keys: string[]) {
+  return weightedReadingProgress(keys, isStoryRead, settings.language).percent;
 }
 
 /** Card stage counter: visible story nodes rather than individual script files. */
@@ -256,7 +254,7 @@ function chapterPercent(chapter: Chapter) {
     const stats = nodeStats([chapter]);
     return stats.total > 0 ? Math.round((stats.read / stats.total) * 100) : 0;
   }
-  return nodePercent([chapter]);
+  return percent(navigation.chapterKeys(chapter));
 }
 
 function allRead(keys: string[]) {
@@ -368,8 +366,9 @@ function offlineProgress(chapter: Chapter) {
   const state = offlineChapters[offlineSlot(chapter)];
   return state ? `${state.done}/${state.total}` : undefined;
 }
-function toggleOffline(chapter: Chapter) {
+async function toggleOffline(chapter: Chapter) {
   const slotKey = offlineSlot(chapter);
+  const { preloadChapter, removeOfflineChapters } = await import('../../story/offline');
   if (offlineChapters[slotKey]?.status === 'saved') {
     removeOfflineChapters(slotKey, [chapter], navigation.chapterKeys(chapter));
     return;
@@ -386,8 +385,9 @@ function entryOfflineProgress(entry: ResolvedReadingEntry) {
   const state = offlineChapters[entryOfflineSlot(entry)];
   return state ? `${state.done}/${state.total}` : undefined;
 }
-function toggleEntryOffline(entry: ResolvedReadingEntry) {
+async function toggleEntryOffline(entry: ResolvedReadingEntry) {
   const slotKey = entryOfflineSlot(entry);
+  const { preloadChapters, removeOfflineChapters } = await import('../../story/offline');
   if (offlineChapters[slotKey]?.status === 'saved') {
     removeOfflineChapters(slotKey, entry.chapters, entry.keys);
     return;
@@ -605,12 +605,16 @@ function resume() {
         <button v-if="canResume" class="nav-item"
           :class="{ active: activeSection === 'reading-continue' }"
           @click="scrollTo('reading-continue')">
-          00 Continue
+          <span class="nav-index">00</span>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <span class="nav-name">Continue</span>
         </button>
         <button v-for="saga in sagas" :key="saga.name" class="nav-item"
           :class="{ active: activeSection === `reading-saga-${saga.index}` }"
           @click="scrollTo(`reading-saga-${saga.index}`)">
-          {{ pad(saga.index + 1) }} {{ saga.name }}
+          <span class="nav-index">{{ pad(saga.index + 1) }}</span>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <span class="nav-name">{{ saga.name }}</span>
         </button>
       </nav>
 
@@ -703,7 +707,7 @@ function resume() {
               :doll="entry.chapters[0] ? modDollForChapter(entry.chapters[0]) : undefined"
               :media="entryMedia(entry)"
               :credits="entryCredits(entry)"
-              :percent="nodePercent(entry.chapters)"
+              :percent="percent(entry.keys)"
               :read-count="nodeStats(entry.chapters).read"
               :total="nodeStats(entry.chapters).total"
               :read="allRead(entry.keys)"
@@ -763,7 +767,7 @@ function resume() {
               :doll="entry.chapters[0] ? modDollForChapter(entry.chapters[0]) : undefined"
               :media="entryMedia(entry)"
               :credits="entryCredits(entry)"
-              :percent="nodePercent(entry.chapters)"
+              :percent="percent(entry.keys)"
               :read-count="nodeStats(entry.chapters).read"
               :total="nodeStats(entry.chapters).total"
               :read="allRead(entry.keys)"
@@ -1115,7 +1119,7 @@ function resume() {
   opacity:1;
 }
 .tab:first-child:before {
-  content:"�-+";
+  content:"◆";
   margin-right:.4em;
   color:var(--menu-accent);
   font-size:.7em;
@@ -1142,10 +1146,12 @@ function resume() {
 }
 .nav-item {
   position:relative;
+  display:flex;
+  align-items:center;
+  gap:.55em;
   text-align:left;
   background:none;
   border:0;
-  border-left:2px solid transparent;
   color:#fff9;
   padding:.45em .65em;
   font-family:var(--font-ui);
@@ -1161,7 +1167,7 @@ function resume() {
 .nav-item:before {
   content:"";
   position:absolute;
-  left:-2px;
+  left:calc(-.35em - 1px);
   top:0;
   bottom:0;
   width:2px;
@@ -1173,11 +1179,29 @@ function resume() {
 .nav-item:hover {
   color:#fff;
   background:#ffffff08;
-  border-left-color:#ff7a0d66;
+}
+.nav-item:hover:before {
+  opacity:.35;
 }
 .nav-item.active {
   color:var(--menu-accent);
   background:linear-gradient(90deg,#fdb30016,transparent 80%);
+}
+.nav-index {
+  flex:none;
+  font-variant-numeric:tabular-nums;
+}
+.nav-divider {
+  flex:none;
+  width:1px;
+  height:1em;
+  background:#ffffff2e;
+}
+.nav-name {
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 .nav-item.active:before {
   opacity:1;
@@ -1607,13 +1631,13 @@ function resume() {
     display:block;
   }
   .reading-nav {
-    position:static;
-    width:auto;
-    max-width:100%;
+    position: static;
+    width: auto;
+    max-width: 100%;
     flex-direction:row;
     flex-wrap:wrap;
     margin-bottom:1em;
-    overflow-x:hidden;
+    overflow-x: hidden;
   }
   .nav-item {
     min-width:0;
@@ -1636,40 +1660,52 @@ function resume() {
 }
 html, body {
   max-width:100%;
-  overflow-x:hidden;
+  overflow-x: clip;
+  scrollbar-width: none;
 }
-@media (max-width: 700px),(max-height: 540px) {
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 700px), (max-height: 540px) {
   .reading-home {
     max-width:100%;
     height:100dvh;
-    font-size:clamp(11px,min(3.2vw,3.6vh),15px);
-    overflow-x:hidden;
+    font-size: clamp(11px, min(3.2vw, 3.6vh), 15px);
+    overflow-x: hidden;
   }
   .reading-topbar {
-    position:static;
+    position:relative;
     padding:.6em max(.75em,env(safe-area-inset-right)) 0 max(.75em,env(safe-area-inset-left));
   }
   .topbar-row {
     display:grid;
     grid-template-columns:minmax(0,1fr) auto;
-    grid-template-areas:"brand lang" "stores data";
+    grid-template-areas:
+      "brand lang"
+      "stores data";
     align-items:center;
     gap:.45em .5em;
   }
   .brand-title {
-    flex-direction:column;
-    align-items:flex-start;
-    gap:.18em;
+    flex-direction:row;
+    align-items:center;
+    gap:.5em;
   }
   .brand {
-    padding-left:0;
+    position:relative;
+    padding-left:2.6em;
+    min-height:2.4em;
   }
   .brand-wordmark {
     height:1.15em;
     max-height:20px;
   }
   .brand-tololo {
-    display:none;
+    display:block;
+    top:-.15em;
+    left:0;
+    height:2.4em;
   }
   .brand-title span {
     font-size:.92em;
@@ -1690,7 +1726,7 @@ html, body {
     margin-right:0;
   }
   .topbar-data {
-    grid-area:data;
+    grid-area: data;
     justify-content:flex-end;
     gap:.3em;
   }
@@ -1712,7 +1748,13 @@ html, body {
   }
   .topbar-tabs {
     margin-top:.45em;
-    overflow-x:auto;
+    flex-wrap:wrap;
+    gap:.3em .55em;
+    overflow-x:clip;
+    scrollbar-width:none;
+  }
+  .topbar-tabs::-webkit-scrollbar {
+    display:none;
   }
   .tab {
     flex:0 0 auto;
@@ -1721,16 +1763,27 @@ html, body {
   }
   .reading-body {
     padding:.9em max(.8em,env(safe-area-inset-right)) calc(4em + env(safe-area-inset-bottom))
-      max(.8em,env(safe-area-inset-left));
-    overflow-x:hidden;
+      max(1.6em,env(safe-area-inset-left));
+    overflow-x: clip;
+    scrollbar-width: none;
+  }
+  .reading-body::-webkit-scrollbar,
+  .reading-nav::-webkit-scrollbar {
+    display: none;
   }
   .reading-nav {
     gap:.25em .45em;
     margin-bottom:.8em;
+    overflow-x: clip;
+    scrollbar-width: none;
   }
   .reading-nav .nav-item {
     padding:.3em .45em;
     font-size:.68em;
+  }
+  .nav-name {
+    white-space:normal;
+    overflow-wrap:anywhere;
   }
   .reading-resume {
     flex-wrap:wrap;
@@ -1772,6 +1825,11 @@ html, body {
   }
   .reading-next-game a {
     flex:none;
+  }
+}
+@media (min-width: 701px) and (max-height: 540px) {
+  .reading-home {
+    font-size: 16px;
   }
 }
 </style>

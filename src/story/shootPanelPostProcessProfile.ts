@@ -67,13 +67,6 @@ export const SHOOT_PANEL_POSTPROCESS_PROFILE = Object.freeze({
   }),
 });
 
-/** Lift/gamma/gain derived vectors as ColorGradingComponent computed them. */
-export function shootPanelLiftGammaGain(): { lift: number[]; invGamma: number[]; gain: number[] } {
-  // The profile linear wheels store (1,1,1,0); GetLiftValue/GammaValue/GainValue
-  // normalise RGB so all three become neutral (0 lift, 1 gamma, 1 gain).
-  return { lift: [0, 0, 0], invGamma: [1, 1, 1], gain: [1, 1, 1] };
-}
-
 function normalizeColor(c: readonly number[]): number[] {
   const sum = (c[0] + c[1] + c[2]) / 3;
   if (Math.abs(sum) < 1e-6) return [1, 1, 1];

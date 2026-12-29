@@ -171,15 +171,19 @@ function measureSkipOutline() {
   const height = element.clientHeight;
   const chamfer = parseFloat(
     getComputedStyle(element).getPropertyValue('--timeline-chamfer'),
-  ) || 7;
+  ) || 10.5;
+  const controlScale = parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue('--reader-control-scale'),
+  ) || 1;
+  const chamferPx = chamfer * controlScale;
   if (width <= 0 || height <= 0) {
     return;
   }
   skipBoxWidth.value = width;
   skipBoxHeight.value = height;
   const inset = 0.5;
-  skipOutline.value = `M ${inset} ${inset} H ${(width - chamfer + inset).toFixed(2)} `
-    + `L ${(width - inset).toFixed(2)} ${(chamfer - inset).toFixed(2)} `
+  skipOutline.value = `M ${inset} ${inset} H ${(width - chamferPx + inset).toFixed(2)} `
+    + `L ${(width - inset).toFixed(2)} ${(chamferPx - inset).toFixed(2)} `
     + `V ${(height - inset).toFixed(2)} H ${inset} Z`;
 }
 
@@ -455,6 +459,7 @@ onUnmounted(() => {
         : endingMarker ? 'Continue past ED marker'
           : embedded ? 'Skip media' : 'Skip video'"
       @click="onSkipClick">
+      <span class="timeline-toggle-backdrop" aria-hidden="true"></span>
       <svg class="timeline-frame" aria-hidden="true" :viewBox="skipViewBox"
         preserveAspectRatio="none">
         <path :d="skipOutline" stroke-width="1"
@@ -470,8 +475,10 @@ onUnmounted(() => {
 .timeline-widget {
   --timeline-node-width: 132px;
   position: absolute;
-  top: calc(18px + var(--stage-safe-top, 0px));
-  right: calc(18px + var(--stage-safe-right, 0px));
+  top: calc(calc(18px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)))
+    + var(--stage-safe-top, 0px));
+  right: calc(calc(18px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)))
+    + var(--stage-safe-right, 0px));
   z-index: 4;
   display: flex;
   flex-direction: column;
@@ -499,17 +506,22 @@ onUnmounted(() => {
   line-height: 1;
 }
 .timeline-toggle {
-  /* Fixed native desktop metrics on every viewport/pointer type. */
-  --timeline-chamfer: 7px;
+  /* Native 1920x1080 metrics scaled by the unified UI unit. */
+  --timeline-scale: var(
+    --reader-control-scale, var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))
+  );
+  --timeline-chamfer: 10.5px;
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  height: 25px;
+  height: calc(37.5px * var(--timeline-scale));
   box-sizing: border-box;
   /* Keep the right counter clear of the chamfer at every font/zoom. */
-  padding: 0 max(12px, calc(var(--timeline-chamfer) + 4px)) 0 12px;
+  padding: 0 max(calc(18px * var(--timeline-scale)),
+    calc(calc(var(--timeline-chamfer) + 6px) * var(--timeline-scale)))
+    0 calc(18px * var(--timeline-scale));
   color: #cbcecc;
   background: transparent;
   border: 0;
@@ -517,13 +529,13 @@ onUnmounted(() => {
   font: inherit;
   font-family: var(--font-ui);
   font-stretch: condensed;
-  font-size: 22px;
+  font-size: calc(33px * var(--timeline-scale));
   line-height: 1;
   letter-spacing: 0.025em;
   text-transform: uppercase;
   cursor: pointer;
   box-shadow: none;
-  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.8), 0 0 6px rgba(0, 0, 0, 0.45);
   outline: none;
   transition: color 0.15s ease;
 }
@@ -532,12 +544,12 @@ onUnmounted(() => {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: -1;
+  z-index: 1;
   width: 100%;
   height: 100%;
   fill: transparent;
   stroke: #c0c4c2;
-  stroke-width: 1px;
+  stroke-width: 1.5px;
   overflow: visible;
   pointer-events: none;
   transition: stroke 0.15s ease;
@@ -546,16 +558,20 @@ onUnmounted(() => {
   fill: #000;
   stroke: none;
 }
-.timeline-toggle::before {
-  content: "";
+/* Firefox clips backdrop-filter when a clipped pseudo also carries a negative
+ * z-index; keep the clipped backdrop in normal stacking order at z-index 0. */
+.timeline-toggle > .timeline-toggle-backdrop {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
+  pointer-events: none;
   background: rgba(30, 33, 35, 0.24);
-  clip-path: polygon(0 0, calc(100% - var(--timeline-chamfer) + 0.7px) 0,
-    100% calc(var(--timeline-chamfer) - 0.7px), 100% 100%, 0 100%);
-  backdrop-filter: blur(2px) saturate(0.88);
-  -webkit-backdrop-filter: blur(2px) saturate(0.88);
+  clip-path: polygon(0 0,
+    calc(100% - calc(var(--timeline-chamfer) * var(--timeline-scale)) + 1.05px) 0,
+    100% calc(calc(var(--timeline-chamfer) * var(--timeline-scale)) - 1.05px),
+    100% 100%, 0 100%);
+  backdrop-filter: blur(3px) saturate(0.88);
+  -webkit-backdrop-filter: blur(3px) saturate(0.88);
   transition: background-color 0.15s ease;
 }
 .timeline-toggle::after {
@@ -564,13 +580,13 @@ onUnmounted(() => {
 .timeline-toggle:hover {
   color: #d8dbd9;
 }
-.timeline-toggle:hover::before {
+.timeline-toggle:hover > .timeline-toggle-backdrop {
   background: rgba(48, 52, 54, 0.32);
 }
 .timeline-toggle:hover svg.timeline-frame {
   stroke: #d2d5d3;
 }
-.timeline-toggle:active::before {
+.timeline-toggle:active > .timeline-toggle-backdrop {
   background: rgba(18, 20, 22, 0.4);
 }
 .timeline-toggle:active svg.timeline-frame {
@@ -579,7 +595,7 @@ onUnmounted(() => {
 .timeline-toggle.open {
   color: #fdb300;
 }
-.timeline-toggle.open::before {
+.timeline-toggle.open > .timeline-toggle-backdrop {
   background: rgba(48, 38, 14, 0.26);
 }
 .timeline-toggle.open svg.timeline-frame {
@@ -587,16 +603,17 @@ onUnmounted(() => {
 }
 .timeline-toggle > svg:not(.timeline-frame) {
   width: 1.7em;
-  height: 20px;
+  height: calc(30px * var(--timeline-scale));
   fill: #cbcecc;
   stroke: none;
-  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 3px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 0 2.25px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 4.5px rgba(0, 0, 0, 0.45));
   transition: fill 0.15s ease;
 }
 .timeline-toggle > svg:not(.timeline-frame),
-.timeline-toggle > span {
+.timeline-toggle > span:not(.timeline-toggle-backdrop) {
   position: relative;
-  top: 1.5px;
+  top: calc(2.25px * var(--timeline-scale));
+  z-index: 2;
 }
 .timeline-position {
   padding-left: 0.4em;
@@ -613,15 +630,18 @@ onUnmounted(() => {
 }
 @media (max-width: 900px), (max-height: 540px) {
   html:not([data-timeline-compact="false"]) .timeline-widget {
-    top: calc(8px + var(--stage-safe-top, 0px));
-    right: calc(8px + var(--stage-safe-right, 0px));
+    top: calc(calc(8px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)))
+      + var(--stage-safe-top, 0px));
+    right: calc(calc(8px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)))
+      + var(--stage-safe-right, 0px));
   }
 }
 @media (max-width: 560px) {
   /* Both controls keep their fixed desktop size; on a narrow portrait phone
    * the timeline toggle moves to its own row below the five-button toolbar. */
   html:not([data-timeline-compact="false"]) .timeline-widget {
-    top: calc(72px + var(--stage-safe-top, 0px));
+    top: calc(calc(72px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)))
+      + var(--stage-safe-top, 0px));
   }
 }
 /* In Safari's rotated landscape fallback the logical viewport is landscape,
@@ -629,7 +649,8 @@ onUnmounted(() => {
  * narrow-screen row offset cannot win on the physical portrait width. */
 @media (orientation: portrait) {
   html.force-landscape .timeline-widget {
-    top: calc(8px + var(--stage-safe-top, 0px));
+    top: calc(calc(8px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)))
+      + var(--stage-safe-top, 0px));
   }
 }
 .video-volume-widget {
@@ -671,7 +692,7 @@ onUnmounted(() => {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: 1;
+  z-index: 2;
   width: var(--volume-chamfer);
   height: var(--volume-chamfer);
   pointer-events: none;

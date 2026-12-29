@@ -30,12 +30,6 @@ export interface HermiteKey {
   out: number;
 }
 
-export interface LyricLine {
-  key: string;
-  text: string;
-  keys: HermiteKey[];
-}
-
 export const SLOW_SHOCK_CREDITS = DATA;
 export const SLOW_SHOCK_SONG_PATH = '/audio/bgm/BGM_23S_ED.m4a';
 export const SLOW_SHOCK_STORY_KEY = '-58-3-f20.txt';

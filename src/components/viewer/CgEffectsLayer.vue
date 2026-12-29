@@ -63,6 +63,10 @@ const props = withDefaults(defineProps<{
   panKey?: string | number;
   /** Background image URL used as the stretching pan duplicate. */
   backgroundUrl?: string;
+  /** Base background auto-zoom relative to its 16:9 reference crop. */
+  backgroundZoom?: number;
+  /** Base background focal shift [x, y] in viewport fractions. */
+  backgroundPosition?: readonly [number, number];
   /** Keep the final translated viewport after the pan finishes (CG5). */
   holdPan?: boolean;
   /** Master toggle for both effects. */
@@ -84,6 +88,8 @@ const props = withDefaults(defineProps<{
   pan: false,
   panKey: 0,
   backgroundUrl: '',
+  backgroundZoom: 1,
+  backgroundPosition: () => [0, 0] as const,
   holdPan: false,
   enabled: true,
   reduceMotion: false,
@@ -432,10 +438,9 @@ function drawGrungeFrame(): void {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  // Keep the entire native dirty matte on screen at every aspect ratio.
-  // Uniformly contain the 16:9 art (never stretch or crop its edges); solid
-  // black outside it continues the native outer matte into the letterbox.
-  const stageScale = Math.min(
+  // Uniform cover scale matching drawScratchFrame, drawSparkFrame and the
+  // auto-zoomed background; no black letterbox fill around the cropped matte.
+  const stageScale = Math.max(
     fitted.width / CG_STAGE_WIDTH,
     fitted.height / CG_STAGE_HEIGHT,
   );
@@ -445,17 +450,6 @@ function drawGrungeFrame(): void {
   const offsetY = (fitted.height - drawHeight) / 2;
   ctx.setTransform(fitted.dpr, 0, 0, fitted.dpr, 0, 0);
   ctx.drawImage(sprite, offsetX, offsetY, drawWidth, drawHeight);
-  // Continue the matte's solid-black outer edge only in the letterbox
-  // margins; never paint behind the transparent centre where the CG shows.
-  ctx.fillStyle = '#000';
-  if (offsetY > 0) {
-    ctx.fillRect(0, 0, fitted.width, offsetY);
-    ctx.fillRect(0, offsetY + drawHeight, fitted.width, fitted.height - offsetY - drawHeight);
-  }
-  if (offsetX > 0) {
-    ctx.fillRect(0, offsetY, offsetX, drawHeight);
-    ctx.fillRect(offsetX + drawWidth, offsetY, fitted.width - offsetX - drawWidth, drawHeight);
-  }
 }
 
 function applyPanTransform(centerX: number): void {
@@ -469,11 +463,16 @@ function applyPanTransform(centerX: number): void {
   if (cssWidth <= 0 || cssHeight <= 0) {
     return;
   }
-  const stageScale = props.stageFit === 'contain'
+  // Align the duplicate's base scale/centre with the background's
+  // resolveCoverGeometry auto-zoom crop relative to its 16:9 reference.
+  const alignZoom = props.backgroundZoom > 0 ? props.backgroundZoom : 1;
+  const [alignX, alignY] = props.backgroundPosition;
+  const coverScale = props.stageFit === 'contain'
     ? Math.min(cssWidth / CG_STAGE_WIDTH, cssHeight / CG_STAGE_HEIGHT)
     : Math.max(cssWidth / CG_STAGE_WIDTH, cssHeight / CG_STAGE_HEIGHT);
-  const offsetX = (cssWidth - CG_STAGE_WIDTH * stageScale) / 2;
-  const offsetY = (cssHeight - CG_STAGE_HEIGHT * stageScale) / 2;
+  const stageScale = coverScale * alignZoom;
+  const offsetX = (cssWidth - CG_STAGE_WIDTH * stageScale) / 2 + alignX * cssWidth;
+  const offsetY = (cssHeight - CG_STAGE_HEIGHT * stageScale) / 2 + alignY * cssHeight;
   const width = CG_PAN_NATIVE.width * stageScale;
   // The mirrored storycg5-fixed asset already has its native black padding
   // cropped to the 2048x683 artwork strip (the installed texture was a
@@ -579,6 +578,14 @@ watch(
 watch(
   [panVisible, () => props.panKey],
   () => startPan(),
+);
+watch(
+  [() => props.backgroundZoom, () => props.backgroundPosition],
+  () => {
+    if (panActive.value) {
+      applyPanTransform(lastPanCenterX);
+    }
+  },
 );
 
 onMounted(() => {

@@ -7,7 +7,7 @@ import {
   type MenuInst,
 } from 'naive-ui';
 import {
-  computed, defineAsyncComponent, nextTick, onMounted, ref, watch,
+  computed, defineAsyncComponent, nextTick, onMounted, ref, shallowRef, watch,
 } from 'vue';
 
 import GamepadControls from './GamepadControls.vue';
@@ -30,8 +30,7 @@ import {
 import eventMediaEndsChapter from '../../story/eventMediaEnding';
 import { relocatedEventEdForChapter } from '../../story/relocatedEventEd';
 import {
-  creditsTimelineKey, getStoryCreditsCues, injectStoryCreditsTags,
-  parseCreditsTimelineKey,
+  creditsTimelineKey, getStoryCreditsCues, parseCreditsTimelineKey,
 } from '../../story/storyCredits';
 import {
   READING_ORDER_BONUS_SAGA, readingEntryIsOptional, type ResolvedReadingEntry,
@@ -91,11 +90,6 @@ import {
   LONGITUDINAL_STRAIN_CHAPTER,
 } from '../../story/longitudinalStrain';
 import {
-  hasPoincareGameplayMap, nextPoincareDetectiveStage, parsePoincareGameplayKey,
-  POINCARE_DEFAULT_GAMEPLAY_MISSION, poincareAfterDetective,
-  poincareGameplayStageNodes,
-} from '../../story/poincareGameplay';
-import {
   clearSavedPosition, isMediaPlayed, isStoryRead, loadProgress, progress, setStoriesRead,
 } from '../../story/progress';
 import { exportBackupData, importBackupData } from '../../story/backup';
@@ -117,6 +111,30 @@ const StoryChart = defineAsyncComponent(() => import('./StoryChart.vue'));
 const PoincareGameplayMap = defineAsyncComponent(() => import('./PoincareGameplayMap.vue'));
 const StoryTeller = defineAsyncComponent(() => import('../viewer/StoryTeller.vue'));
 const EventMediaView = defineAsyncComponent(() => import('../viewer/EventMediaView.vue'));
+
+// The Poincare gameplay map JSON (~250 KB) is only needed for its keys/chapter.
+type PoincareGameplayModule = typeof import('../../story/poincareGameplay');
+const poincareModule = shallowRef<PoincareGameplayModule>();
+let poincareLoad: Promise<PoincareGameplayModule> | undefined;
+function loadPoincareGameplay(): Promise<PoincareGameplayModule> {
+  if (!poincareLoad) {
+    poincareLoad = import('../../story/poincareGameplay').then((module) => {
+      poincareModule.value = module;
+      return module;
+    });
+  }
+  return poincareLoad;
+}
+function isPoincareChapterName(name: string | undefined): boolean {
+  return !!name && name.includes('Poincaré');
+}
+async function parsePoincareKey(key: string): Promise<string | undefined> {
+  if (!key.startsWith('gameplay:')) {
+    return undefined;
+  }
+  const { parsePoincareGameplayKey } = await loadPoincareGameplay();
+  return parsePoincareGameplayKey(key);
+}
 
 interface MediaJump {
   key: string;
@@ -206,6 +224,8 @@ async function loadAvailableFonts() {
   }
 }
 function resetAppearance() {
+  settings.textHeight = null;
+  settings.textWidth = null;
   settings.textSize = 100;
   settings.uiSize = 100;
   settings.lineSpacing = 1.4;
@@ -299,32 +319,14 @@ async function switchStory() {
   try {
     const [
       { compileMarkdown },
-      { applySpriteScaleOverrides, applySpriteScaleOverridesCn },
-      { injectBackgroundMoveTags },
-      { injectCgEffectTags },
-      { injectGlobalVisualEffectTags },
-      { injectGlobalAvgEffectTags },
-      { injectCgDelayTags },
-      { injectControllerShakeTags, injectControllerShakeTagsCn },
-      { injectNewShakeTags, injectNewShakeTagsCn },
+      { annotateStoryMarkdown },
       { default: stripCrossBaseSpoilerText },
       { stripExcerptAdvisoryText },
-      { injectCnEffectTags },
-      { injectInGameEdMarkerTags },
     ] = await Promise.all([
       import('../../story/compiler'),
-      import('../../story/spriteTransforms'),
-      import('../../story/backgroundMoves'),
-      import('../../story/cgEffects'),
-      import('../../story/globalVisualEffects'),
-      import('../../story/globalAvgMotionCues'),
-      import('../../story/cgDelayCues'),
-      import('../../story/controllerShake'),
-      import('../../story/newShake'),
+      import('../../story/annotateStory'),
       import('../../story/contentFilters'),
       import('../../story/excerpts'),
-      import('../../story/cnEffectInjection'),
-      import('../../story/inGameEdMarkers'),
     ]);
     const key = value.value;
     const languages: ('en' | 'zh')[] = settings.language === 'zh' ? ['zh', 'en'] : ['en', 'zh'];
@@ -346,23 +348,13 @@ async function switchStory() {
     const readableMarkdown = stripExcerptAdvisoryText(
       stripCrossBaseSpoilerText(markdown, key),
     );
-    const source = usedLanguage === 'en'
-      ? applySpriteScaleOverrides(readableMarkdown, key)
-      : applySpriteScaleOverridesCn(readableMarkdown, key);
-    const baseAnnotated = usedLanguage === 'en'
-      ? injectCgEffectTags(injectBackgroundMoveTags(source, key), key) : source;
-    const cgAnnotated = usedLanguage === 'en'
-      ? injectGlobalVisualEffectTags(baseAnnotated, key) : source;
-    const annotated = usedLanguage === 'en'
-      ? injectNewShakeTags(injectGlobalAvgEffectTags(cgAnnotated, key), key)
-      : injectNewShakeTagsCn(source, key);
-    const cgDelayAnnotated = usedLanguage === 'en'
-      ? injectControllerShakeTags(injectCgDelayTags(annotated, key), key)
-      : injectControllerShakeTagsCn(injectCnEffectTags(annotated, key), key);
-    const creditsAnnotated = dualRandomnessShouldInjectCredits(key, isStoryRead)
-      ? injectStoryCreditsTags(cgDelayAnnotated, key, usedLanguage)
-      : cgDelayAnnotated;
-    chunk.value = await compileMarkdown(injectInGameEdMarkerTags(creditsAnnotated, key));
+    const annotated = await annotateStoryMarkdown(
+      readableMarkdown,
+      key,
+      usedLanguage,
+      dualRandomnessShouldInjectCredits(key, isStoryRead),
+    );
+    chunk.value = await compileMarkdown(annotated);
     loading.value = false;
   } catch (e) {
     loading.value = false;
@@ -377,7 +369,7 @@ const showStageMap = ref(false);
 const stageMapEp = ref('');
 const stageMapFocus = ref('');
 const showGameplayMap = ref(false);
-const gameplayMapMission = ref(POINCARE_DEFAULT_GAMEPLAY_MISSION);
+const gameplayMapMission = ref('');
 const gameplayFadeActive = ref(false);
 const instantStorySwap = ref(false);
 const gameplayFadeMs = computed(() => (
@@ -465,12 +457,12 @@ function playCreditsFromStageMap(key: string, returnHome = false): void {
   openStory(storyKey, false, true, returnHome);
 }
 
-function selectStageFromMap(key: string) {
+async function selectStageFromMap(key: string) {
   if (key === '') {
     return;
   }
   showStageMap.value = false;
-  const gameplayMissionId = parsePoincareGameplayKey(key);
+  const gameplayMissionId = await parsePoincareKey(key);
   if (gameplayMissionId) {
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
     openGameplayMap(gameplayMissionId);
@@ -809,19 +801,21 @@ async function transitionGameplay(action: () => void, waitForStory = false) {
   gameplayFadeActive.value = false;
 }
 
-function openGameplayMap(missionId = POINCARE_DEFAULT_GAMEPLAY_MISSION) {
+async function openGameplayMap(missionId?: string) {
+  const { POINCARE_DEFAULT_GAMEPLAY_MISSION } = await loadPoincareGameplay();
   transitionGameplay(() => {
-    gameplayMapMission.value = missionId;
+    gameplayMapMission.value = missionId ?? POINCARE_DEFAULT_GAMEPLAY_MISSION;
     showStageMap.value = false;
     showGameplayMap.value = true;
   });
 }
 
-function continueDetectiveStage(missionId: string) {
+async function continueDetectiveStage(missionId: string) {
+  const { poincareAfterDetective } = await loadPoincareGameplay();
   const next = poincareAfterDetective(missionId);
   if (!next) return;
   if (next.gameplay) {
-    const nextMission = parsePoincareGameplayKey(next.key);
+    const nextMission = await parsePoincareKey(next.key);
     if (nextMission) openGameplayMap(nextMission);
     return;
   }
@@ -832,8 +826,8 @@ function continueDetectiveStage(missionId: string) {
 }
 
 /** Timeline selection while a detective map overlays the reader. */
-function selectGameplayTimeline(key: string) {
-  if (parsePoincareGameplayKey(key)) {
+async function selectGameplayTimeline(key: string) {
+  if (await parsePoincareKey(key)) {
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
     timelineSelect(key);
     return;
@@ -943,6 +937,11 @@ function chooseIsomerPartBranch(targetKey: string) {
 const currentEntry = computed(() => (
   value.value !== '' ? navigation.getEntry(value.value) : undefined
 ));
+watch(currentEntry, (entry) => {
+  if (entry && isPoincareChapterName(entry.chapter.name)) {
+    loadPoincareGameplay().catch(() => undefined);
+  }
+});
 const chapterComplete = computed(() => {
   const entry = currentEntry.value;
   return entry
@@ -1246,7 +1245,7 @@ const nextSuggestion = computed(() => {
   if (!current) {
     return undefined;
   }
-  const detectiveNext = nextPoincareDetectiveStage(current.key);
+  const detectiveNext = poincareModule.value?.nextPoincareDetectiveStage(current.key);
   if (detectiveNext) {
     return {
       key: detectiveNext.key,
@@ -1737,7 +1736,7 @@ const nextUnreadSuggestion = computed(() => {
 });
 const canOpenMap = computed(() => !!currentEntry.value
   && (navigation.canOpenStorylineConnections(currentEntry.value.chapter)
-    || hasPoincareGameplayMap(currentEntry.value.chapter.name)));
+    || Boolean(poincareModule.value?.hasPoincareGameplayMap(currentEntry.value.chapter.name))));
 const branchChoices = computed(() => {
   const current = currentEntry.value;
   if (!current || inlineDeadEnd.value) {
@@ -1846,8 +1845,8 @@ const nextStoryline = computed(() => {
   };
 });
 
-function handleNavigate(key: string) {
-  const detectiveMission = parsePoincareGameplayKey(key);
+async function handleNavigate(key: string) {
+  const detectiveMission = await parsePoincareKey(key);
   if (detectiveMission) {
     openGameplayMap(detectiveMission);
     return;
@@ -2126,8 +2125,8 @@ function markEarlierTimelineRead(targetKey: string) {
   }
 }
 
-function timelineSelect(key: string) {
-  const gameplayMissionId = parsePoincareGameplayKey(key);
+async function timelineSelect(key: string) {
+  const gameplayMissionId = await parsePoincareKey(key);
   if (gameplayMissionId) {
     openGameplayMap(gameplayMissionId);
     return;
@@ -2436,11 +2435,11 @@ const chapterTimeline = computed(() => {
       ...itemsWithEd,
     ];
   }
-  if (hasPoincareGameplayMap(entry.chapter.name)) {
+  if (poincareModule.value?.hasPoincareGameplayMap(entry.chapter.name)) {
     // Gameplay maps are first-class timeline nodes, placed after the native
     // narrative part they follow. Selecting one opens its detective map.
     const grouped = new Map<string, typeof items>();
-    poincareGameplayStageNodes().forEach((node) => {
+    poincareModule.value.poincareGameplayStageNodes().forEach((node) => {
       const group = grouped.get(node.afterStoryKey) ?? [];
       group.push({
         key: node.key,

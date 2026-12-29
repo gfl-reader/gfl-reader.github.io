@@ -147,12 +147,6 @@ export const COMM_GLITCH_FRAME_STEP_SECONDS = 0.032;
  * 0.42-0.61 s wall-clock value (which matched only a 31.25 fps game).
  */
 export const COMM_GLITCH_REFERENCE_FPS = 60;
-export const COMM_GLITCH_MIN_FRAMES = Math.ceil(
-  COMM_GLITCH_TIME_MIN_SECONDS / COMM_GLITCH_FRAME_STEP_SECONDS,
-);
-export const COMM_GLITCH_MAX_FRAMES = Math.ceil(
-  COMM_GLITCH_TIME_MAX_SECONDS / COMM_GLITCH_FRAME_STEP_SECONDS,
-);
 
 /** Unity's built-in `_Time.x` is elapsed seconds divided by 20. */
 export const COMM_SCAN_TIME_DIVISOR = 20;

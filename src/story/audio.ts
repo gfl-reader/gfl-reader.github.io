@@ -234,7 +234,3 @@ export function releaseAudioExcept(keep: ReadonlySet<string>): void {
     }
   });
 }
-
-export function releaseAllAudio(): void {
-  releaseAudioExcept(new Set());
-}

@@ -11,12 +11,12 @@
  *     side margins instead of being stretched edge-to-edge.
  * A small floor keeps very narrow tiny screens readable.
  */
-export const READER_REFERENCE_WIDTH = 1264;
-export const READER_REFERENCE_HEIGHT = 711;
-/** 7.11px / 1264px: design vmin per CSS pixel of the long viewport edge. */
-export const READER_DIALOG_VMIN_SLOPE = 0.005625;
-/** 0.65 design px * 7.11px: readability floor for very small viewports. */
-export const READER_DIALOG_MIN_VMIN_PX = 4.6215;
+import { readerViewportScale, UI_REFERENCE_VMIN } from './viewport';
+
+/** 10.8px / 1920px: design vmin per CSS pixel of the 1920x1080 reference. */
+export const READER_DIALOG_VMIN_SLOPE = UI_REFERENCE_VMIN / 1920;
+/** 0.2778 * 10.8px: readability floor for degenerate/tiny viewports. */
+export const READER_DIALOG_MIN_VMIN_PX = 3;
 /** Native default text viewport height in design vmin units. */
 export const READER_DEFAULT_TEXT_VMIN = 17.914;
 /** Native raised speaker/name tab height in design vmin units. */
@@ -38,11 +38,12 @@ export function readerDialogVmin(
     const height = Number.isFinite(viewportHeight) ? viewportHeight : 0;
     return Math.min(width, height) / 100;
   }
-  const longEdge = Math.max(
-    Number.isFinite(viewportWidth) ? viewportWidth : 0,
-    Number.isFinite(viewportHeight) ? viewportHeight : 0,
+  const width = Number.isFinite(viewportWidth) ? viewportWidth : 0;
+  const height = Number.isFinite(viewportHeight) ? viewportHeight : 0;
+  return Math.max(
+    READER_DIALOG_MIN_VMIN_PX,
+    UI_REFERENCE_VMIN * readerViewportScale(width, height),
   );
-  return Math.max(READER_DIALOG_MIN_VMIN_PX, longEdge * READER_DIALOG_VMIN_SLOPE);
 }
 
 /**
@@ -62,10 +63,6 @@ export function defaultReaderTextHeight(
     * readerDialogVmin(viewportWidth, viewportHeight, mode);
 }
 
-/** CSS media-query condition for the normalized (phone/compact) layout.
- * Viewport geometry only: desktop Firefox can report `(pointer: coarse)` on
- * touch-capable hardware, which must not switch the whole app to phone layout. */
-export const READER_NORMALIZED_LAYOUT_QUERY = '(max-width: 700px), (max-height: 540px)';
 export const COMPACT_LAYOUT_MAX_WIDTH = 700;
 export const COMPACT_LAYOUT_MAX_HEIGHT = 540;
 
@@ -74,20 +71,12 @@ export function isCompactViewport(width: number, height: number): boolean {
     || (Number.isFinite(height) && height <= COMPACT_LAYOUT_MAX_HEIGHT);
 }
 
-export function readerUsesNormalizedLayout(
-  width?: number,
-  height?: number,
-): boolean {
-  if (width === undefined && height === undefined && typeof window === 'undefined') {
-    return false;
-  }
-  const w = width ?? window.innerWidth;
-  const h = height ?? window.innerHeight;
-  // Landscape phones (including Safari's forced-landscape fallback) use the
-  // native horizontal vmin dialogue geometry, not the taller portrait-phone
-  // long-edge normalization.
-  if (w > h) {
-    return false;
-  }
-  return isCompactViewport(w, h);
+/**
+ * The reader uses one long-edge normalized unit at every viewport size and
+ * orientation (1920x1080 reference), so both portrait and landscape phones
+ * keep identical UI proportions; only the box geometry stays horizontal in
+ * landscape. Kept for callers/tests of the legacy layout helper.
+ */
+export function readerUsesNormalizedLayout(): boolean {
+  return true;
 }

@@ -169,7 +169,6 @@ export const CONTROLLER_SHAKE_ANOMALIES: readonly unknown[] = shake.anomalies;
 export const CONTROLLER_SHAKE_CUES: readonly ControllerShakeCue[] = Object.freeze(
   shake.cues.map((cue) => Object.freeze({ ...cue, line: cue.firstCompiledLine })),
 );
-export const CN_CONTROLLER_SHAKE_DATA: CnControllerShakeFile = cnShake;
 export const CN_CONTROLLER_SHAKE_STORIES = cnShake.stories;
 export const CN_CONTROLLER_SHAKE_COUNTS = cnShake.counts;
 

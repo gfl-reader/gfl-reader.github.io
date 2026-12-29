@@ -5,12 +5,6 @@ import {
   type NativeClipName,
 } from './prologueEffects';
 
-export interface PrologueClipRequest {
-  name: NativeClipName;
-  speed: number;
-  revision: number;
-}
-
 export interface PrologueClipFrame {
   scaleX: number;
   scaleY: number;

@@ -199,16 +199,6 @@ export function isomerPovChoice(
   };
 }
 
-export function isomerLaneJumpKey(
-  partId: string,
-  laneId: IsomerLaneId,
-  isRead: (key: string) => boolean,
-): string | undefined {
-  const lane = isomerLane(partId, laneId);
-  if (!lane) return undefined;
-  return isomerFirstUnreadInLane(lane, isRead) ?? lane.nodes[0];
-}
-
 export function isomerHubKey(partId: string): string {
   return `isomer-hub:${partId}`;
 }

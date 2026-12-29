@@ -27,7 +27,7 @@ describe('AVG FX and overlay stacking', () => {
     expect(dialogCss).toContain('position: absolute;\n  z-index: 4;');
     const optionsCss = scene.slice(scene.indexOf('\n.story .options {'), scene.indexOf('\n.story .options {') + 230);
     expect(optionsCss).toContain('z-index: 5;');
-    const toolbarCss = scene.slice(scene.indexOf('\n.story-background .button-slot {'), scene.indexOf('\n.story-background .button-slot {') + 650);
+    const toolbarCss = scene.slice(scene.indexOf('\n.story-background .button-slot {'), scene.indexOf('\n.story-background .button-slot {') + 1200);
     expect(toolbarCss).toContain('z-index: 10;');
     expect(common).toContain('Native ambient PSR orders 41-49');
     expect(common).not.toContain('z-index: 4;');

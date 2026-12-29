@@ -669,26 +669,6 @@ export function advancePool(
 }
 
 /**
- * Unity prewarm: simulate the full native system duration at 60 Hz before the
- * first painted frame, including bursts, emission curves, start delay, forces,
- * clamp and lifetime.
- */
-export function warmPool(code: string, spec: FxParticleSpec, random: () => number): WarmResult {
-  const delay = spec.startDelay[0] === spec.startDelay[1]
-    ? spec.startDelay[0]
-    : lerp(spec.startDelay[0], spec.startDelay[1], random());
-  const pool: SimPool = {
-    code, spec, particles: [], carry: 0, burstFired: [], random, age: -delay, start: 0,
-  };
-  const warmed = prewarmSimPool(pool);
-  return {
-    particles: warmed.particles,
-    carry: warmed.carry,
-    burstFired: warmed.burstFired,
-  };
-}
-
-/**
  * Native NoiseModule turbulence displacement (stage pixels) for one particle.
  * Uses serialized strength/frequency/octave/damping/positionAmount values and
  * a deterministic smooth value-noise field seeded by the particle phase.

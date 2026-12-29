@@ -4,6 +4,7 @@ import { describe, expect, test } from 'vitest';
 
 import { HOME_SKIN_CARDS } from '../src/story/homeCatalog';
 import skinCoverData from '../src/data/skin-covers.json';
+import { hasDeployedAsset } from './assetAvailability';
 
 const read = (relative: string) => fs.readFileSync(path.resolve(process.cwd(), relative), 'utf8');
 
@@ -12,7 +13,7 @@ describe('skin card default covers', () => {
     expect(HOME_SKIN_CARDS.length).toBe(160);
     HOME_SKIN_CARDS.forEach((skin) => {
       expect(skin.cover).toMatch(/^\/images\/background\/[^/]+$/);
-      expect(fs.existsSync(path.join(process.cwd(), 'public', skin.cover!))).toBe(true);
+      expect(hasDeployedAsset(skin.cover!)).toBe(true);
     });
     expect(Object.values(skinCoverData).every((entry) => Boolean(entry.cover))).toBe(true);
   });

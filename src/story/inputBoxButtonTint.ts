@@ -5,7 +5,6 @@
  * the same payload). ColorTint multiplies only m_TargetGraphic's white Image
  * (inputkey_btn); the separate child digit/icon renderers keep their colors.
  */
-export type InputBoxButtonState = 'normal' | 'highlighted' | 'pressed' | 'disabled';
 export type InputBoxButtonColor = readonly [number, number, number, number];
 
 export const NATIVE_INPUT_BOX_BUTTON_TINT = Object.freeze({

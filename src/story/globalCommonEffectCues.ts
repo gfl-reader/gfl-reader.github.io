@@ -82,7 +82,6 @@ interface CommonEffectFile {
 
 const data = commonEffectData as unknown as CommonEffectFile;
 
-export const GLOBAL_COMMON_EFFECT_DATA = data;
 export const GLOBAL_COMMON_EFFECT_CUES: readonly GlobalCommonEffectCue[] = data.cues;
 export const GLOBAL_COMMON_EFFECT_COUNTS: GlobalCommonEffectCounts = data.counts;
 export const GLOBAL_COMMON_EFFECT_CODE_STATS: Readonly<

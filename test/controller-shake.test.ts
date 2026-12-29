@@ -355,11 +355,11 @@ describe('controller shake runtime wiring', () => {
   const simulator = readFileSync(resolve(process.cwd(), 'src/components/simulator/StorySimulator.vue'), 'utf8');
 
   it('injects EN and relocated CN directives before compileMarkdown', () => {
-    expect(simulator).toContain('injectControllerShakeTags(injectCgDelayTags(annotated, key), key)');
-    expect(simulator).toContain('injectControllerShakeTagsCn(injectCnEffectTags(annotated, key), key)');
-    expect(simulator).toContain(
-      'injectStoryCreditsTags(cgDelayAnnotated, key, usedLanguage)',
-    );
+    const annotate = readFileSync(resolve(process.cwd(), 'src/story/annotateStory.ts'), 'utf8');
+    expect(simulator).toContain("import('../../story/annotateStory')");
+    expect(annotate).toContain('injectControllerShakeTags(injectCgDelayTags(annotated, key), key)');
+    expect(annotate).toContain('injectControllerShakeTagsCn(injectCnEffectTags(annotated, key), key)');
+    expect(annotate).toContain('injectStoryCreditsTags(cgDelayAnnotated, key, language)');
   });
 
   it('starts from StoryTeller line tags and cleans on advance/reset', () => {

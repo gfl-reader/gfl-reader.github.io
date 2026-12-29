@@ -466,18 +466,16 @@ describe('StorySimulator native CGDelay directive injection wiring', () => {
   it('injects :cg_delay into EN and relocated CN markdown before compileMarkdown', () => {
     // Injection modules load lazily when a story opens, keeping the home bundle
     // small; the directive is still wired into the annotation pipeline.
-    expect(simulatorSource).toContain("import('../../story/cgDelayCues')");
-    expect(simulatorSource).toContain('{ injectCgDelayTags }');
-    expect(simulatorSource).toMatch(
-      /const cgDelayAnnotated = usedLanguage === 'en'\s*\? injectControllerShakeTags\(injectCgDelayTags\(annotated, key\), key\)\s*: injectControllerShakeTagsCn\(injectCnEffectTags\(annotated, key\), key\);/,
-    );
-    expect(simulatorSource).toContain("import('../../story/cnEffectInjection')");
-    expect(simulatorSource).toContain('{ injectCnEffectTags }');
-    expect(simulatorSource).not.toContain('injectCnEffectTags(source, key)');
-    expect(simulatorSource).toContain(
-      'injectStoryCreditsTags(cgDelayAnnotated, key, usedLanguage)',
-    );
-    expect(simulatorSource).not.toContain('injectCgDelayTags(source, key)');
+    const annotate = readFileSync(resolve(process.cwd(), 'src/story/annotateStory.ts'), 'utf8');
+    expect(simulatorSource).toContain("import('../../story/annotateStory')");
+    expect(annotate).toContain("import('./cgDelayCues')");
+    expect(annotate).toContain('{ injectCgDelayTags }');
+    expect(annotate).toContain('injectControllerShakeTags(injectCgDelayTags(annotated, key), key)');
+    expect(annotate).toContain("import('./cnEffectInjection')");
+    expect(annotate).toContain('{ injectCnEffectTags }');
+    expect(annotate).not.toContain('injectCnEffectTags(scaled, key)');
+    expect(annotate).toContain('injectStoryCreditsTags(cgDelayAnnotated, key, language)');
+    expect(annotate).not.toContain('injectCgDelayTags(scaled, key)');
   });
 });
 
