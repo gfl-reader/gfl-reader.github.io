@@ -934,7 +934,7 @@ onUnmounted(() => {
     height var(--comm-height-duration, 66.667ms) linear;
   background: transparent;
   isolation: isolate;
-  will-change: height, transform, opacity;
+  will-change: transform, opacity;
 }
 .sprite.comm-box.sprite-enter-active .comm-card {
   animation: comm-show var(--comm-move-duration, 233.333ms) linear both;

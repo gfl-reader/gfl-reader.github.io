@@ -4496,6 +4496,17 @@ onUnmounted(() => {
   padding: 10px 0 4px;
   scrollbar-width: thin;
   scrollbar-color: #fdb30088 transparent;
+}
+.timeline-track::-webkit-scrollbar {
+  height: 4px;
+}
+.timeline-track::-webkit-scrollbar-thumb {
+  background: #fdb30088;
+}
+.timeline-track::-webkit-scrollbar-track {
+  background: transparent;
+}
+.timeline-track {
   touch-action: pan-x;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;

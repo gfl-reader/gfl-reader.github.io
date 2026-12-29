@@ -631,7 +631,7 @@ onUnmounted(() => {
          width, while heatAxisValues rescales G by height/width to keep the
          native isotropic UV offset exact at any aspect ratio. -->
     <filter v-for="quad in HEAT_QUADS" :id="`common-heat-distort-${quad.id}`"
-      :key="quad.id" x="0%" y="0%" width="100%" height="100%">
+      :key="quad.id" x="-10%" y="-10%" width="120%" height="120%">
       <feImage :href="heatDiffuseUri" :xlink:href="heatDiffuseUri"
         preserveAspectRatio="none" result="heatDiffuse" />
       <feColorMatrix in="heatDiffuse" type="matrix"

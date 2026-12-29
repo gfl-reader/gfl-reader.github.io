@@ -113,9 +113,15 @@ function waitForAudioReady(audio: HTMLAudioElement, source: string): Promise<HTM
       settled = true;
       resolve(audio);
     };
-    media.addEventListener('canplaythrough', finish, { once: true });
-    media.addEventListener('error', finish, { once: true });
-    media.addEventListener('abort', finish, { once: true });
+    const timer = typeof setTimeout === 'function' ? setTimeout(finish, 5000) : undefined;
+    const done = () => {
+      if (timer !== undefined) clearTimeout(timer);
+      finish();
+    };
+    media.addEventListener('canplaythrough', done, { once: true });
+    media.addEventListener('loadeddata', done, { once: true });
+    media.addEventListener('error', done, { once: true });
+    media.addEventListener('abort', done, { once: true });
     media.src = source;
     media.load();
   });

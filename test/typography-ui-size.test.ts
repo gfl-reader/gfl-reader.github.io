@@ -111,8 +111,8 @@ describe('reader UI size and speaker typography', () => {
       scene.indexOf('.dialog-bg .dialog-logo {'),
       scene.indexOf('.dialog-bg .narrator-corner {'),
     );
-    expect(logoRule).toContain('width: calc(85px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));');
-    expect(logoRule).toContain('height: calc(15px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));');
+    expect(logoRule).toContain('width: calc(127.5px * var(--gfs-scale));');
+    expect(logoRule).toContain('height: calc(22.5px * var(--gfs-scale));');
     expect(logoRule).toContain('width: 100%;');
     expect(logoRule).toContain('height: 100%;');
   });
@@ -122,13 +122,13 @@ describe('reader UI size and speaker typography', () => {
       scene.indexOf('.dialog .corner {'),
       scene.indexOf('.dialog .corner .loaded-circle {'),
     );
-    expect(cornerRule).toContain('right: calc(6px * var(--corner-scale));');
-    expect(cornerRule).toContain('bottom: calc(23.4px * var(--corner-scale));');
+    expect(cornerRule).toContain('right: calc(9px * var(--corner-scale));');
+    expect(cornerRule).toContain('bottom: calc(35.1px * var(--corner-scale));');
     const circleRule = scene.slice(
       scene.indexOf('.dialog .corner .loaded-circle {'),
       scene.indexOf('.dialog .corner .continue-ring {'),
     );
-    expect(circleRule).toContain('width: calc(12px * var(--corner-scale));');
+    expect(circleRule).toContain('width: calc(18px * var(--corner-scale));');
     const glyphRule = gamepad.slice(
       gamepad.indexOf('.dialog .corner .loaded-circle.gamepad-advance-glyph {'),
       gamepad.indexOf('.gamepad-advance-glyph .gamepad-key {'),

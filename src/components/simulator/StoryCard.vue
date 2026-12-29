@@ -503,6 +503,7 @@ const chapterBanner = computed<{
   border-radius: 50%;
   background: #0b0b0dc4;
   color: #ff7a0d;
+  -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
   transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
@@ -762,6 +763,7 @@ const chapterBanner = computed<{
   border: 1.5px solid #ffffff44;
   border-radius: 50%;
   color: #cbcecc;
+  -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
   cursor: pointer;
 }
@@ -776,6 +778,7 @@ const chapterBanner = computed<{
   border-radius: 50%;
   background: #0b0b0dc4;
   color: #ff7a0d;
+  -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
   cursor: pointer;
 }

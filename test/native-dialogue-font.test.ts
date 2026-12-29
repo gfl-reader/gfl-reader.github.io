@@ -118,8 +118,10 @@ describe('AVG dialogue font', () => {
     expect(theme).toContain("font-family: 'GFJDJSCUCusong';\n  src: url('/fonts/native/JDJSCU-Cusong.ttf') format('truetype');");
     expect(theme).toContain("font-family: 'GFJDJYXXiyuan';\n  src: url('/fonts/native/JDJYX-Xiyuan.ttf') format('truetype');");
     expect(theme).toContain("font-family: 'GFEngraversMT';\n  src: url('/fonts/native/EngraversMT.ttf') format('truetype');");
-    expect(theme).toContain("--font-ui: 'Bahnschrift', 'Bahnschrift Light', 'Roboto Condensed', 'Arial Narrow', sans-serif;");
-    expect(theme).toContain("--font-body: 'Noto Sans SC', 'Noto Sans', sans-serif;");
+    expect(theme).toContain("'GFNovecentowideBook'");
+    expect(theme).toContain("'PingFang SC', 'Hiragino Sans GB'");
+    const scene = read('../src/components/viewer/StoryScene.vue');
+    expect(scene).toContain('padding-left: env(safe-area-inset-top, 0px);');
     expect(theme).toContain('font-stretch: condensed;');
     expect(theme).toContain('font-family: var(--font-body);');
     expect(theme).not.toContain('cdn.jsdelivr.net');
@@ -129,7 +131,6 @@ describe('AVG dialogue font', () => {
     expect(box).toContain("font-family: 'GFNovecentowideMedium', 'Bahnschrift', 'Arial Narrow', sans-serif;");
     expect(box).toContain("'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif;");
 
-    const scene = read('../src/components/viewer/StoryScene.vue');
     const settings = read('../src/story/settings.ts');
     expect(scene).not.toContain('cdn.jsdelivr.net');
     expect(scene).not.toContain('/fonts/native/');

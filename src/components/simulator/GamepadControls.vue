@@ -990,7 +990,8 @@ onUnmounted(() => {
   border: 1px solid rgba(255, 255, 255, 0.16);
   background: rgba(11, 11, 13, 0.82);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+backdrop-filter: blur(6px);
   color: #f4f4f4;
   font-family: var(--font-body);
   font-size: 0.74rem;

@@ -176,14 +176,20 @@ function fitNarratorName() {
   element.style.setProperty('--narrator-fit', '1');
   const span = element.querySelector('span') as HTMLElement | null;
   // offsetWidth is layout width unaffected by ancestor CSS rotation.
-  const natural = Math.max(1, span?.offsetWidth || element.scrollWidth);
+  const naturalWidth = Math.max(1, span?.offsetWidth || element.scrollWidth);
+  const naturalHeight = Math.max(1, span?.offsetHeight || element.scrollHeight);
   const { width, height } = viewportSize.value;
   const vmin = UI_REFERENCE_VMIN * readerViewportScale(width, height);
   // Raised tab ends at the 45.08vmin bevel; text starts 4.3vmin in. Both
   // scale with the UI size, while the name font also scales with text size.
   const uiScale = settings.uiSize / 100;
-  const available = Math.max(1, (45.08 * uiScale - 4.3 - 2.8) * vmin);
-  const fit = Math.min(1, Math.max(0.34, (available / Math.max(1, natural)) * 0.97));
+  const availableWidth = Math.max(1, (45.08 * uiScale - 4.3 - 2.8) * vmin);
+  const availableHeight = Math.max(1, 3.657 * uiScale * vmin);
+  // Keep the full name size until it would exceed the bracket; then shrink
+  // only as much as needed on either axis.
+  const widthFit = (availableWidth / naturalWidth) * 0.97;
+  const heightFit = availableHeight / naturalHeight;
+  const fit = Math.min(1, Math.max(0.34, Math.min(widthFit, heightFit)));
   element.style.setProperty('--narrator-fit', String(fit));
 }
 const fxBackgroundStyle = ref<Record<string, string>>({});
@@ -1844,6 +1850,9 @@ onMounted(() => {
     stageObserver.observe(backgroundSpace.value);
   }
   nextTick(fitNarratorName);
+  if (typeof document !== 'undefined' && document.fonts?.ready) {
+    document.fonts.ready.then(() => fitNarratorName()).catch(() => undefined);
+  }
   if ((props.lineRevision ?? 0) > 0 && !props.history) {
     playDialogReveal();
   }
@@ -1930,6 +1939,29 @@ watch(() => props.history, async (history) => {
       animation.cancel();
     }
   };
+});
+// Safari sometimes drops the CSS transitionend for leaving portraits (notably
+// when a comm box replaces a dialogue portrait), leaving them painted until
+// the next interaction. Nudge Vue's leave hook after the native 233.333 ms fade.
+let spriteLeaveTimer: ReturnType<typeof setTimeout> | undefined;
+watch(
+  () => props.sprites.map((sprite, index) => portraitTransitionKey(sprite, index)).join('|'),
+  () => {
+    if (spriteLeaveTimer !== undefined) clearTimeout(spriteLeaveTimer);
+    spriteLeaveTimer = setTimeout(() => {
+      spriteLeaveTimer = undefined;
+      if (typeof TransitionEvent === 'undefined') return;
+      backgroundSpace.value?.querySelectorAll('.sprites .sprite-leave-active').forEach((el) => {
+        el.dispatchEvent(new TransitionEvent('transitionend', {
+          bubbles: true,
+          propertyName: 'opacity',
+        }));
+      });
+    }, 400);
+  },
+);
+onUnmounted(() => {
+  if (spriteLeaveTimer !== undefined) clearTimeout(spriteLeaveTimer);
 });
 </script>
 
@@ -2156,6 +2188,12 @@ watch(() => props.history, async (history) => {
     --viewport-width: 100vw;
     --viewport-height: 100vh;
   }
+  @media (orientation: portrait) {
+    html.force-landscape {
+      --viewport-width: 100vh;
+      --viewport-height: 100vw;
+    }
+  }
 }
 @media (orientation: portrait) {
   html.force-landscape {
@@ -2327,7 +2365,8 @@ watch(() => props.history, async (history) => {
   right: calc(6px * var(--toolbar-scale));
   bottom: 0;
   color: #cdd0ce;
-  font-family: 'Bahnschrift Light', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Bahnschrift Light', 'Bahnschrift', 'GFNovecentowideBook',
+    'Roboto Condensed', 'Arial Narrow', 'Avenir Next Condensed', sans-serif;
   font-stretch: condensed;
   font-size: var(--toolbar-label-size);
   font-weight: 200;
@@ -2553,10 +2592,13 @@ watch(() => props.history, async (history) => {
 .dialog-bg .dialog-logo {
   position: absolute;
   z-index: 5;
-  right: calc(7px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));
-  bottom: calc(11.4px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));
-  width: calc(85px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));
-  height: calc(15px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));
+  --gfs-scale: var(
+    --reader-control-scale, var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))
+  );
+  right: calc(10.5px * var(--gfs-scale));
+  bottom: calc(17.1px * var(--gfs-scale));
+  width: calc(127.5px * var(--gfs-scale));
+  height: calc(22.5px * var(--gfs-scale));
   line-height: 0;
 }
 .dialog-bg .dialog-logo svg {
@@ -2583,25 +2625,28 @@ watch(() => props.history, async (history) => {
   z-index: 1;
   /* Keep the continue circle and gamepad A badge anchored to the same
    * bottom-right corner of the G.F.System-marked frame at every UI size. */
-  --corner-scale: var(--reader-ui-unit-scale, var(--reader-ui-scale, 1));
-  right: calc(6px * var(--corner-scale));
-  bottom: calc(23.4px * var(--corner-scale));
-  width: calc(19px * var(--corner-scale));
-  height: calc(19px * var(--corner-scale));
+  --corner-scale: var(
+    --reader-control-scale, var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))
+  );
+  right: calc(9px * var(--corner-scale));
+  bottom: calc(35.1px * var(--corner-scale));
+  width: calc(28.5px * var(--corner-scale));
+  height: calc(28.5px * var(--corner-scale));
   padding: 0;
 }
 .dialog .corner .loaded-circle {
   display: block;
-  width: calc(12px * var(--corner-scale));
-  height: calc(12px * var(--corner-scale));
+  width: calc(18px * var(--corner-scale));
+  height: calc(18px * var(--corner-scale));
 }
 .dialog .corner .loaded-circle svg {
   display: block;
-  width: calc(12px * var(--corner-scale));
-  height: calc(12px * var(--corner-scale));
+  width: calc(18px * var(--corner-scale));
+  height: calc(18px * var(--corner-scale));
   margin: 0;
   transform: scale(1.583333);
-  transform-origin: center;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
 }
 /* Continue-reading rings are two layered SVGs spinning at different speeds;
  * the gamepad A prompt is a separate kbd glyph and never matches these. */
@@ -2613,8 +2658,16 @@ watch(() => props.history, async (history) => {
   position: absolute;
   inset: 0;
   display: block;
-  width: calc(12px * var(--corner-scale));
-  height: calc(12px * var(--corner-scale));
+  width: calc(18px * var(--corner-scale));
+  height: calc(18px * var(--corner-scale));
+}
+.dialog .corner .continue-ring__outer svg,
+.dialog .corner .continue-ring__inner svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
 }
 .dialog .corner .continue-ring__outer svg {
   animation: continue-spin 6s linear infinite;
@@ -2749,7 +2802,6 @@ watch(() => props.history, async (history) => {
   min-width: var(--history-width);
   aspect-ratio: 1404 / 1055;
   height: auto;
-  max-height: calc(100% - 2.5 * var(--dialog-vmin));
 }
 .dialog.is-history .narrator-box,
 .dialog.is-history .corner {
@@ -2825,12 +2877,15 @@ watch(() => props.history, async (history) => {
 .narrator-box {
   position: relative;
   z-index: 1;
+  display: flex;
+  align-items: center;
   height: calc(3.657 * var(--dialog-ui-vmin));
 }
 .narrator-box .narrator {
-  display: inline-block;
+  display: flex;
+  align-items: center;
   height: 100%;
-  vertical-align: top;
+  vertical-align: middle;
   font-family:
     var(--reader-font, 'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif);
   font-size: calc(
@@ -2852,6 +2907,7 @@ watch(() => props.history, async (history) => {
 .narrator-box .narrator span {
   display: inline-block;
   margin-left: calc(4.3 * var(--dialog-vmin));
+  transform: translateY(calc(2.2 * var(--dialog-ui-vmin)));
   font-size: calc(1em * var(--narrator-fit, 1));
   font-weight: 400;
   line-height: 1;
@@ -2902,13 +2958,16 @@ watch(() => props.history, async (history) => {
   z-index: 1;
 }
 .story-background .loading-spinner {
+  --spinner-scale: var(
+    --reader-control-scale, var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))
+  );
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 4em;
-  height: 4em;
+  width: calc(96px * var(--spinner-scale));
+  height: calc(96px * var(--spinner-scale));
   z-index: 10;
-  margin: 1em
+  margin: calc(24px * var(--spinner-scale));
 }
 .story-background .loading-spinner__outer,
 .story-background .loading-spinner__inner {
@@ -2922,7 +2981,10 @@ watch(() => props.history, async (history) => {
   display: block;
   width: 100%;
   height: 100%;
-  transform-origin: center;
+  /* Safari resolves transform-origin against the SVG user space unless
+   * transform-box is set, which otherwise makes the rings orbit. */
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
 }
 .story-background .loading-spinner__outer svg {
   animation: loading-ring-spin 6s linear infinite;
@@ -3060,6 +3122,14 @@ watch(() => props.history, async (history) => {
     height: 100vw;
     width: 100dvh;
     height: 100dvw;
+    /* iOS Safari cannot hide the status bar outside standalone PWA mode.
+     * Reserve the physical status-bar / notch edges inside the rotated box:
+     * logical top/right/bottom/left map to physical right/bottom/left/top. */
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-right, 0px);
+    padding-right: env(safe-area-inset-bottom, 0px);
+    padding-bottom: env(safe-area-inset-left, 0px);
+    padding-left: env(safe-area-inset-top, 0px);
     transform: rotate(90deg) translateY(-100%);
     transform-origin: top left;
     overflow: hidden;

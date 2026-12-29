@@ -536,6 +536,14 @@ watch(
 .sprite.sprite-leave-active {
   pointer-events: none;
 }
+/* Safari can leave a departing portrait's leave-active state stuck when a
+ * comm box replaces it. Once a comm box is on stage, hide departing ordinary
+ * portraits immediately so no stale fragments linger behind the comm window. */
+.story-background .sprites:has(.comm-box) .sprite-leave-active:not(.comm-box) {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: none !important;
+}
 /* Removed ordinary portraits use the native DoFadePosition leave fade/slide
  * (233.333 ms, ±79 logical units) via .sprite-leave-to above. Hide immediately
  * only during a node-swap veil; comm boxes keep their comm-hide lifecycle. */
@@ -557,7 +565,7 @@ watch(
   filter: url(#remin-portrait-unfocused-tint);
 }
 
-@supports (mask-type: luminance) {
+@supports (mask-mode: luminance) {
   .sprite.stealth {
     filter: blur(1px) drop-shadow(0 0 2px cyan);
     opacity: 0.6;

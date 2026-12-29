@@ -937,7 +937,6 @@ onUnmounted(() => {
   pointer-events: none;
   user-select: none;
   transform-origin: center center;
-  will-change: opacity, transform;
 }
 .native-fx-canvas {
   position: absolute;

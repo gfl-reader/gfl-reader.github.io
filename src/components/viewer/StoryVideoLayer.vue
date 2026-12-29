@@ -112,6 +112,12 @@ function deferHotUpdates(active: boolean) {
   }, 0);
 }
 
+// WebKit and Gecko have far smaller composited layer/texture limits than
+// Chromium; an oversized 128x YouTube iframe can blank or crash their tabs.
+const eventPlayerScale = typeof navigator !== 'undefined'
+  && /WebKit|Firefox/i.test(navigator.userAgent)
+  && !/Chrome|Chromium|Edg\/|OPR\//i.test(navigator.userAgent) ? 8 : 128;
+
 const iframeEl = ref<HTMLIFrameElement | null>(null);
 const videoEl = ref<HTMLVideoElement | null>(null);
 const skipButtonEl = ref<HTMLButtonElement>();
@@ -396,7 +402,7 @@ onUnmounted(() => {
       @hold="runtime.markCreditsAtEnd()" />
     <template v-else-if="embedded">
       <div v-if="embedUrl" class="pv-video event-media-embed">
-        <div class="event-media-stage">
+        <div class="event-media-stage" :style="{ '--event-player-scale': eventPlayerScale }">
           <iframe :key="embedded.key" id="event-media-player" ref="iframeEl" :src="embedUrl"
             :title="embedded.title"
             loading="eager"

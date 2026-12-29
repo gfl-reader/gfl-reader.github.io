@@ -3189,8 +3189,22 @@ async function importBackup(event: Event) {
     left: 0;
     width: 100dvh;
     height: 100dvw;
+    width: 100vh;
+    height: 100vw;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-right, 0px);
+    padding-right: env(safe-area-inset-bottom, 0px);
+    padding-bottom: env(safe-area-inset-left, 0px);
+    padding-left: env(safe-area-inset-top, 0px);
     transform: rotate(90deg) translateY(-100%);
     transform-origin: top left;
+  }
+  @supports (height: 100dvh) {
+    html.force-landscape body > .n-modal-container,
+    html.force-landscape body > .v-modal {
+      width: 100dvh;
+      height: 100dvw;
+    }
   }
 }
 .poincare-gameplay-screen {

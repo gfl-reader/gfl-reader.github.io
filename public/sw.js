@@ -200,7 +200,8 @@ async function touchRuntime(url) {
     await enforceFrequentCap(meta, pins, budget, url);
   }
   metaDirty = true;
-  scheduleMetaFlush();
+  // Safari terminates the SW quickly after waitUntil settles; persist now.
+  await flushMeta().catch(() => undefined);
 }
 
 /** Keep a small frequency history for evicted URLs so occasional eviction does not reset usage. */
@@ -563,10 +564,16 @@ async function serveRange(request, event) {
     const blob = await cached.blob();
     if (blob.size > 0) {
       event.waitUntil(touchRuntime(url).catch(() => undefined));
+      if (rangeHeader?.includes(',')) {
+        return new Response(blob, { status: 200, headers: cached.headers });
+      }
       return partialResponse(blob, cached.headers, rangeHeader);
     }
   }
   const snapshot = await refreshManaged(url, 'audio');
+  if (rangeHeader?.includes(',')) {
+    return new Response(snapshot.blob, { status: 200, headers: snapshot.headers });
+  }
   return partialResponse(snapshot.blob, snapshot.headers, rangeHeader);
 }
 
