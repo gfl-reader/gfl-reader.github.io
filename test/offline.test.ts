@@ -2,6 +2,12 @@ import {
   afterEach, describe, expect, test, vi,
 } from 'vitest';
 
+import { REMOTE_MEDIA_ORIGIN } from '../src/story/remote';
+
+// CI sets VITE_REMOTE_MEDIA=1, so mirrored /images and /audio URLs are
+// resolved against the community origin. Compare their local paths.
+const localUrl = (url: string) => url.replace(REMOTE_MEDIA_ORIGIN, '');
+
 const NODE_ASSETS = {
   images: [
     '/common-fx/AVG_snow.png',
@@ -80,7 +86,7 @@ describe('offline chapter URL collection', () => {
       '/fonts/', '/credits/', '/live2d/',
     ]));
     const urls = extractStaticAssetUrls(CHUNK);
-    expect(urls).toEqual(expect.arrayContaining([
+    expect(urls.map(localUrl)).toEqual(expect.arrayContaining([
       '/images/background/cg.5-6.png',
       '/audio/bgm/BGM_Room.m4a',
       '/common-fx/AVG_snow.png',
@@ -91,8 +97,9 @@ describe('offline chapter URL collection', () => {
       '/credits/old-ed/sprites/crop_1.png',
       '/live2d/william/model3.json',
     ]));
-    expect(urls.some((url) => url.startsWith('http') || url.startsWith('//'))).toBe(false);
-    expect(urls).not.toContain('/images/background/.png');
+    expect(urls.some((url) => /^https?:\/\//.test(url) && !url.startsWith(REMOTE_MEDIA_ORIGIN)))
+      .toBe(false);
+    expect(urls.map(localUrl)).not.toContain('/images/background/.png');
   });
 
   test('offline downloads use the same cue-injection pipeline as the live reader', async () => {
@@ -127,7 +134,7 @@ describe('offline chapter URL collection', () => {
     const { preloadChapters } = await import('../src/story/offline');
     await preloadChapters('test-slot', [], ['-1-1-1.txt']);
 
-    const cached = [...store.keys()];
+    const cached = [...store.keys()].map(localUrl);
     expect(cached).toEqual(expect.arrayContaining([
       '/stories/-1-1-1.txt',
       '/images/background/cg.5-6.png',
@@ -140,6 +147,7 @@ describe('offline chapter URL collection', () => {
       '/live2d/william/model3.json',
     ]));
     expect(cached).not.toContain('/images/background/.png');
-    expect(cached.some((url) => url.includes('https://'))).toBe(false);
+    expect([...store.keys()].some((url) => url.includes('https://')
+      && !url.startsWith(REMOTE_MEDIA_ORIGIN))).toBe(false);
   });
 });
