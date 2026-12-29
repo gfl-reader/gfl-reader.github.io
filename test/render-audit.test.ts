@@ -158,11 +158,7 @@ describe('cross-engine render audit', () => {
   it('scales G.F. System mark and textbox from one rotation-consistent unit', () => {
     expect(scene).toContain('--dialog-vmin: calc(10.8px * var(--reader-viewport-scale, 1));');
     expect(scene).not.toContain('html[data-logical-compact="true"] .dialog {');
-    expect(scene).toContain(
-      'width: calc(85px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));',
-    );
-    expect(scene).toContain(
-      'height: calc(15px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)));',
-    );
+    expect(scene).toContain('width: calc(127.5px * var(--gfs-scale));');
+    expect(scene).toContain('height: calc(22.5px * var(--gfs-scale));');
   });
 });

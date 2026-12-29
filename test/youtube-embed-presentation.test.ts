@@ -7,7 +7,8 @@ const videoLayer = fs.readFileSync('src/components/viewer/StoryVideoLayer.vue', 
 
 describe('YouTube PV/ED presentation', () => {
   test('the hosted player is mounted oversized and scaled back to collapse YouTube chrome', () => {
-    assert.ok(videoLayer.includes('<div class="event-media-stage">'));
+    assert.ok(videoLayer.includes('<div class="event-media-stage" :style="{ \'--event-player-scale\': eventPlayerScale }">'));
+    assert.ok(videoLayer.includes('? 8 : 128;'));
     assert.ok(videoLayer.includes('--event-player-scale: 128;'));
     assert.ok(videoLayer.includes('width: calc(var(--event-player-scale) * 100%);'));
     assert.ok(videoLayer.includes('height: calc(var(--event-player-scale) * 100%);'));

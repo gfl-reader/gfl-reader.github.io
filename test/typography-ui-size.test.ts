@@ -77,8 +77,10 @@ describe('reader UI size and speaker typography', () => {
     expect(narratorRule).toContain("var(--reader-font, 'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif);");
     expect(narratorRule).toContain('3.75 * var(--dialog-vmin) * var(--reader-text-scale, 1)');
     expect(narratorRule).not.toContain('--reader-ui-scale');
-    expect(narratorRule).toContain('display: inline-block;');
-    expect(narratorRule).toContain('vertical-align: top;');
+    expect(narratorRule).toContain('display: flex;');
+    expect(narratorRule).toContain('align-items: center;');
+    expect(scene).toContain('transform: translateY(calc(2.2 * var(--dialog-ui-vmin)));');
+    expect(scene).toContain('const naturalHeight = Math.max(1, span?.offsetHeight || element.scrollHeight);');
     expect(scene).toContain(
       '--dialog-ui-vmin: calc(var(--dialog-vmin) * var(--reader-ui-scale, 1));',
     );

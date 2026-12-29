@@ -164,7 +164,7 @@ describe('AVG dialogue font', () => {
     expect(settings).not.toContain('Native');
     const toolbarStart = scene.indexOf('.button-slot button > span {');
     const toolbar = scene.slice(toolbarStart, scene.indexOf('.story-background .button-slot button.toggled > span {', toolbarStart));
-    expect(toolbar).toContain("font-family: 'Bahnschrift Light', 'Bahnschrift', 'Roboto Condensed', 'Arial Narrow', sans-serif;");
+    expect(toolbar).toContain("'Bahnschrift Light', 'Bahnschrift', 'GFNovecentowideBook',");
     expect(toolbar).toContain('font-stretch: condensed;');
     expect(toolbar).toContain('font-weight: 200;');
     expect(toolbar).toContain('transform: scaleX(0.8);');
