@@ -13,7 +13,7 @@
     "build-mod-dolls": "vite-node test/build-mod-dolls.ts",
     "build-collection-portraits": "vite-node test/build-collection-portraits.ts",
     "build-skin-covers": "vite-node test/build-skin-covers.ts",
-    "build-editor": "pnpm build-viewer && run-p type-check \"build-only {@}\" --",
+    "build-editor": "pnpm build-viewer && pnpm type-check && pnpm build-only",
     "build-viewer-only": "run-p type-check build-only:viewer",
     "build-only:viewer": "vite build --mode viewer",
     "build-viewer": "pnpm build-viewer-only && node -e \"const fs=require('fs');fs.mkdirSync('dist',{recursive:true});fs.copyFileSync('viewer/viewer.html','public/viewer.html');fs.copyFileSync('viewer/viewer.html','dist/viewer.html')\"",
