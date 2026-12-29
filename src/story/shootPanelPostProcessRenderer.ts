@@ -460,8 +460,7 @@ export class ShootPanelPostProcessRenderer {
       this.framebuffers.up = this.createTarget(gl, BLOOM_D1_W, BLOOM_D1_H);
       this.framebuffers.grain = this.createTarget(gl, 192, 192);
       return true;
-    } catch (error) {
-      console.error('[shootpanel-pp] setup failed', error);
+    } catch {
       return false;
     }
   }

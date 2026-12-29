@@ -1010,6 +1010,7 @@ function main() {
     stories,
   };
   fs.writeFileSync('src/data/cn-effect-cues.json', JSON.stringify(data));
+  // eslint-disable-next-line no-console
   console.log(JSON.stringify({
     ...counts,
     divergent: divergentStories.length,
