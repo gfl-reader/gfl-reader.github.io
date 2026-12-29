@@ -187,8 +187,8 @@ beforeEach(() => {
   harness = createHarness();
 });
 
-const runtime = () => harness.caches.open('gfstory-v4-runtime');
-const pins = () => harness.caches.open('gfstory-v4-pins');
+const runtime = () => harness.caches.open('gfstory-v5-runtime');
+const pins = () => harness.caches.open('gfstory-v5-pins');
 
 describe('bounded service worker cache', () => {
   test('adaptive budget stays modest: fraction of quota clamped to 32–128 MiB', async () => {

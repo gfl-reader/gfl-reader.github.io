@@ -10,7 +10,7 @@
  * full file.
  */
 
-const VERSION = 'gfstory-v4';
+const VERSION = 'gfstory-v5';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 const PINS = `${VERSION}-pins`;
@@ -34,7 +34,10 @@ const SHELL_FILES = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './favicon.ico',
+  './favicon.ico?v=3',
+  './icons/favicon-32.png?v=3',
+  './icons/favicon-16.png?v=3',
+  './icons/icon-192.png?v=3',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
