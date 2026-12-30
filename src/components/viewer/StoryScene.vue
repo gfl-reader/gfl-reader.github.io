@@ -2917,6 +2917,7 @@ html.force-landscape .story-background .background-image {
   border: 0;
 }
 .dialog.narrator-mode .dialog-bg,
+.dialog.narrator-mode .dialog-frame-wrap,
 .dialog.narrator-mode .narrator-box,
 .dialog.narrator-mode .corner {
   display: none;
