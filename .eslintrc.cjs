@@ -24,5 +24,6 @@ module.exports = {
     '.eslintrc.cjs',
     'public/sw.js',
     'public/vendor/**',
+    'worker.js',
   ],
 };

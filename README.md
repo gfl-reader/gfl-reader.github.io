@@ -8,7 +8,7 @@ A fan-made Girls' Frontline story reader built on [gfStory](https://github.com/g
 - Recommended reading order, chapter timelines, and an interactive stage-selection chart for every chapter.
 - Native-style dialogue, portraits, camera/mask effects, ambient particles, PV/ED playback and Live2D shoot-panel scenes.
 - Per-effect motion settings with a single "Disable animations" master toggle, plus audio master/BGM/SFX/Video volume sliders.
-- Full-text search (separate English/Chinese Pagefind indexes), PWA offline reading, and a standalone single-file viewer (`pnpm build-viewer`).
+- Full-text search (separate English/Chinese Pagefind indexes), PWA offline reading, a Turnstile-protected Tololo like counter in the titlebar, and a standalone single-file viewer (`pnpm build-viewer`).
 
 ## How to build
 
@@ -167,9 +167,26 @@ The site is deployed to GitHub Pages by `.github/workflows/build.yml`:
   `gfl-reader/gfl-reader.github.io` repository.
 
 The repository's Pages settings must use **GitHub Actions** as their source.
-The workflow needs no secrets: stories, images and audio are mirrored into
-`public/` (see [`ATTRIBUTION.md`](ATTRIBUTION.md) for where each part comes
-from), and the workflow verifies, builds and publishes `dist/`.
+Stories, images and audio are mirrored into `public/` (see
+[`ATTRIBUTION.md`](ATTRIBUTION.md) for where each part comes from), and the
+workflow verifies, builds and publishes `dist/`.
+
+The titlebar like counter is served by the Cloudflare Worker in `worker.js`,
+backed by the `likes` D1 database and Cloudflare Turnstile. To set it up:
+
+```bash
+npx wrangler login
+npx wrangler d1 create likes
+# Put the printed database_id in wrangler.toml, then:
+npx wrangler d1 execute likes --remote --command "CREATE TABLE target_likes (target TEXT, voter TEXT, PRIMARY KEY (target, voter));"
+npx wrangler deploy
+npx wrangler secret put TURNSTILE_SECRET
+```
+
+When deploying the static build to GitHub Pages instead of the Worker's assets,
+set the repository secret `VITE_LIKE_API_BASE` to the Worker's origin (for
+example `https://gfstory.<account>.workers.dev`) so the counter can reach
+`/api/likes` and `/api/like`.
 
 ## Attribution
 

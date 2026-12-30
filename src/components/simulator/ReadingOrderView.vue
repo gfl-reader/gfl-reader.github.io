@@ -27,6 +27,7 @@ import {
   loadFaceAnchors, modDollForChapter,
 } from '../../story/covers';
 import StoryCard from './StoryCard.vue';
+import TololoLikeButton from './TololoLikeButton.vue';
 import PortraitGlowFilterDefs from '../common/PortraitGlowFilterDefs.vue';
 import {
   eventMediaForChapter, eventStartLinks, finaleMediaLinks, type EventMediaLink,
@@ -554,6 +555,7 @@ function resume() {
             </div>
             <p>Tololo best girl &middot; {{ readingPercent }}% read</p>
           </div>
+          <tololo-like-button />
         </div>
         <div class="topbar-actions">
           <div class="topbar-stores">
@@ -964,7 +966,7 @@ function resume() {
   font-weight:700;
   letter-spacing:.18em;
   line-height:1;
-  transform:translateY(.08em);
+  transform:translateY(-1px);
 }
 .reading-topbar h1 {
   margin:0;
@@ -1016,7 +1018,7 @@ function resume() {
 .home-data-button {
   --button-height: 24px;
   padding:0 10px;
-  font-size:.74em;
+  font-size:.8em;
 }
 .home-store-link {
   display:inline-flex;
@@ -1059,7 +1061,7 @@ function resume() {
 .language-toggle button {
   --button-height: 24px;
   padding:0 10px;
-  font-size:.74em;
+  font-size:.8em;
 }
 .topbar-tabs {
   display:flex;
@@ -1072,7 +1074,7 @@ function resume() {
   position:relative;
   flex:0 1 auto;
   min-width:0;
-  padding:.45em .2em;
+  padding:.45em .3em;
   background:none;
   border:0;
   color:#cbcecc99;
@@ -1080,7 +1082,7 @@ function resume() {
   font-stretch:condensed;
   font-size:clamp(.62em,.82vw,.82em);
   font-weight:600;
-  letter-spacing:.06em;
+  letter-spacing:.14em;
   text-align:center;
   text-transform:uppercase;
   white-space:nowrap;
@@ -1238,11 +1240,16 @@ function resume() {
   font-size:.82em;
   line-height:1.5;
 }
+.install-kicker, .reading-next-kicker, .resume-label {
+  font-family:var(--font-ui);
+  font-stretch:condensed;
+  font-size:.8em;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
 .install-kicker {
   color:#6fb3e0;
-  font-size:.68em;
-  letter-spacing:.14em;
-  text-transform:uppercase;
 }
 .install-actions {
   display:flex;
@@ -1267,19 +1274,13 @@ function resume() {
   padding:0 14px;
   gap:.35em;
   white-space:nowrap;
-  font-size:.8em;
+  font-size:.86em;
 }
 .reading-resume h3 {
   margin:.1em 0 .2em;
   font-weight:500;
 }
 .resume-label {
-  font-family:var(--font-ui);
-  font-stretch:condensed;
-  font-size:.8em;
-  font-weight:700;
-  letter-spacing:.12em;
-  text-transform:uppercase;
   color:var(--menu-accent);
 }
 .resume-text {
@@ -1427,7 +1428,7 @@ function resume() {
   color:var(--menu-accent);
   height:26px;
   padding:0 12px;
-  font-size:.74em;
+  font-size:.82em;
 }
 .manga-link:hover, .manga-read-button:hover {
   --button-border: var(--menu-accent);
@@ -1457,9 +1458,6 @@ function resume() {
 }
 .reading-next-kicker {
   color:#ff7a0d;
-  font-size:.7em;
-  letter-spacing:.14em;
-  text-transform:uppercase;
 }
 .reading-next-game h2 {
   margin:.15em 0;
@@ -1478,7 +1476,7 @@ function resume() {
   flex:none;
   height:30px;
   padding:0 14px;
-  font-size:.8em;
+  font-size:.86em;
 }
 .reading-next-game a:hover {
   --button-border: var(--menu-accent);
@@ -1497,7 +1495,7 @@ function resume() {
   gap:.6em;
   height:34px;
   padding:0 16px;
-  font-size:.85em;
+  font-size:.9em;
 }
 .finale-media-button svg {
   width:1.4em;
@@ -1706,6 +1704,7 @@ body::-webkit-scrollbar {
     font-size:.92em;
     letter-spacing:.14em;
     line-height:1;
+    transform:translateY(-1px);
   }
   .reading-topbar p {
     display:none;
@@ -1734,7 +1733,12 @@ body::-webkit-scrollbar {
   .home-data-button, .language-toggle button {
     --button-height: 20px;
     padding:0 7px;
-    font-size:.64em;
+    font-size:.7em;
+  }
+  .brand .tololo-like {
+    --button-height: 24px;
+    padding:0 .5em 0 .3em;
+    font-size:.68em;
   }
   .language-toggle.compact {
     grid-area:lang;
