@@ -134,7 +134,7 @@ describe('reader interaction regressions', () => {
 
   it('scrolls an overflowing timeline horizontally with the mouse wheel', () => {
     expect(teller).toContain('function scrollTimelineWheel(event: WheelEvent)');
-    expect(teller).toContain('<div class="timeline-track" @wheel="scrollTimelineWheel"');
+    expect(teller).toContain('class="timeline-track" @wheel="scrollTimelineWheel"');
     expect(teller).toContain('track.scrollLeft += dominant * unit;');
   });
 

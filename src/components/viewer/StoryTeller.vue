@@ -65,8 +65,8 @@ import {
   isCompactViewport, READER_DEFAULT_TEXT_VMIN,
 } from '../../story/readerLayout';
 import {
-  browserChromeGuard, isIosDevice, logicalViewportSize,
-  readerViewportScale, usesWebkitFontEngine,
+  isIosDevice, logicalViewportSize,
+  readerViewportScale,
   UI_REFERENCE_VMIN, usesLandscapeLockControl,
 } from '../../story/viewport';
 import {
@@ -3780,12 +3780,17 @@ function updateViewport() {
     '--reader-control-scale',
     String(Math.max(0.55, viewportScale) * controlScale),
   );
-  root.classList.toggle('webkit-ui', usesWebkitFontEngine());
-  root.style.setProperty(
-    '--stage-chrome-guard',
-    `${document.documentElement.classList.contains('force-landscape') && isCompactViewport(logical.width, logical.height)
-      ? browserChromeGuard() : 0}px`,
-  );
+  const forcedLandscape = document.documentElement.classList.contains('force-landscape')
+    && isCompactViewport(logical.width, logical.height);
+  if (forcedLandscape) {
+    // CSS viewport units can exclude Safari's bottom chrome; the physical
+    // screen size keeps the rotated stage and its centre truly full-bleed.
+    root.style.setProperty('--physical-screen-width', `${window.screen.height}px`);
+    root.style.setProperty('--physical-screen-height', `${window.screen.width}px`);
+  } else {
+    root.style.removeProperty('--physical-screen-width');
+    root.style.removeProperty('--physical-screen-height');
+  }
   root.dataset.logicalCompact = String(isCompactViewport(logical.width, logical.height));
   root.dataset.timelineCompact = String(
     timelineUsesCompactLayout(logical.width, logical.height),
@@ -3934,7 +3939,29 @@ function openTimelineStages() {
   emit('open-map');
 }
 /** Vertical mouse wheel / trackpad gestures scroll the chapter timeline sideways. */
-let timelinePointerDrag: { id: number; startY: number; startScroll: number } | null = null;
+const timelineTrackRef = ref<HTMLElement | null>(null);
+const timelineScrollbar = ref({ visible: false, thumb: 100, offset: 0 });
+function updateTimelineScrollbar() {
+  const track = timelineTrackRef.value;
+  if (!track || track.scrollWidth <= track.clientWidth + 1) {
+    timelineScrollbar.value = { visible: false, thumb: 100, offset: 0 };
+    return;
+  }
+  const thumb = Math.max(12, (track.clientWidth / track.scrollWidth) * 100);
+  const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+  timelineScrollbar.value = {
+    visible: true,
+    thumb,
+    offset: (track.scrollLeft / maxScroll) * (100 - thumb),
+  };
+}
+watch(timelineOpen, (open) => {
+  if (open) nextTick(updateTimelineScrollbar);
+});
+
+let timelinePointerDrag: {
+  id: number; startY: number; startScroll: number; captured: boolean;
+} | null = null;
 function onTimelinePointerDown(event: PointerEvent) {
   if (!document.documentElement.classList.contains('force-landscape')) {
     return;
@@ -3944,28 +3971,54 @@ function onTimelinePointerDown(event: PointerEvent) {
     id: event.pointerId,
     startY: event.clientY,
     startScroll: track.scrollLeft,
+    captured: false,
   };
-  track.setPointerCapture(event.pointerId);
 }
 function onTimelinePointerMove(event: PointerEvent) {
-  if (!timelinePointerDrag || timelinePointerDrag.id !== event.pointerId) {
+  const drag = timelinePointerDrag;
+  if (!drag || drag.id !== event.pointerId) {
     return;
   }
-  // Under rotate(90deg) translateY(-100%), logical +x follows physical +y.
+  const dy = event.clientY - drag.startY;
   const track = event.currentTarget as HTMLElement;
-  track.scrollLeft = timelinePointerDrag.startScroll
-    + (event.clientY - timelinePointerDrag.startY);
+  if (!drag.captured && Math.abs(dy) > 4) {
+    // Capture only once this is a drag, so taps on timeline nodes still work.
+    track.setPointerCapture(event.pointerId);
+    drag.captured = true;
+  }
+  if (!drag.captured) {
+    return;
+  }
+  event.preventDefault();
+  // Logical +x follows physical +y; direct manipulation moves content with
+  // the finger, so dragging down decreases scrollLeft.
+  track.scrollLeft = drag.startScroll - dy;
+  updateTimelineScrollbar();
 }
 function onTimelinePointerEnd(event: PointerEvent) {
   if (timelinePointerDrag?.id !== event.pointerId) {
     return;
   }
-  timelinePointerDrag = null;
   const track = event.currentTarget as HTMLElement;
-  if (track.hasPointerCapture(event.pointerId)) {
+  if (timelinePointerDrag.captured && track.hasPointerCapture(event.pointerId)) {
     track.releasePointerCapture(event.pointerId);
   }
+  timelinePointerDrag = null;
 }
+
+function onTimelineOutsidePointer(event: PointerEvent) {
+  const target = event.target as Element | null;
+  if (!target?.closest('.timeline-widget')) {
+    timelineOpen.value = false;
+  }
+}
+watch(timelineOpen, (open) => {
+  if (open) {
+    document.addEventListener('pointerdown', onTimelineOutsidePointer, true);
+  } else {
+    document.removeEventListener('pointerdown', onTimelineOutsidePointer, true);
+  }
+});
 
 function scrollTimelineWheel(event: WheelEvent) {
   const track = event.currentTarget as HTMLElement | null;
@@ -4161,6 +4214,7 @@ onUnmounted(() => {
   releaseAdvanceHold();
   clearPortraitDelayTimers();
   clearNodeTransitionTimer();
+  document.removeEventListener('pointerdown', onTimelineOutsidePointer, true);
   timelineOutlineObserver?.disconnect();
   timelineOutlineObserver = undefined;
   releaseLandscapeMode();
@@ -4442,9 +4496,10 @@ onUnmounted(() => {
             <button v-if="navigationEnabled && canOpenMap" class="timeline-stages"
               @click="openTimelineStages">Stage selection</button>
           </div>
-          <div class="timeline-track" @wheel="scrollTimelineWheel"
-        @pointerdown="onTimelinePointerDown" @pointermove="onTimelinePointerMove"
-        @pointerup="onTimelinePointerEnd" @pointercancel="onTimelinePointerEnd">
+          <div ref="timelineTrackRef" class="timeline-track" @wheel="scrollTimelineWheel"
+        @scroll="updateTimelineScrollbar" @pointerdown="onTimelinePointerDown"
+        @pointermove="onTimelinePointerMove" @pointerup="onTimelinePointerEnd"
+        @pointercancel="onTimelinePointerEnd">
             <div class="timeline-track-inner"
               :data-current-index="timelineIndex"
               :style="{
@@ -4475,6 +4530,12 @@ onUnmounted(() => {
                 </button>
               </template>
             </div>
+          </div>
+          <div v-if="timelineScrollbar.visible" class="timeline-scrollbar" aria-hidden="true">
+            <div class="timeline-scrollbar-thumb" :style="{
+              width: `${timelineScrollbar.thumb}%`,
+              transform: `translateX(${timelineScrollbar.offset}%)`,
+            }"></div>
           </div>
         </div>
       </div>
@@ -4570,8 +4631,18 @@ onUnmounted(() => {
   }
   html.force-landscape .timeline-track {
     touch-action: none;
-    will-change: scroll-position;
   }
+}
+.timeline-scrollbar {
+  position: relative;
+  height: 6px;
+  margin-top: 4px;
+  background: #0008;
+  overflow: hidden;
+}
+.timeline-scrollbar-thumb {
+  height: 100%;
+  background: #fdb300;
 }
 .timeline-track-inner {
   position: relative;

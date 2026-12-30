@@ -12,6 +12,7 @@ import {
 
 import GamepadControls from './GamepadControls.vue';
 import { parseReaderRoute, storyHash } from '../../story/links';
+import { logicalViewportSize } from '../../story/viewport';
 import ReadingOrderView from './ReadingOrderView.vue';
 import type StoryTellerComponent from '../viewer/StoryTeller.vue';
 import type { ChapterEndCardProps } from '../viewer/chapterEnd';
@@ -2595,7 +2596,8 @@ async function importBackup(event: Event) {
     <n-modal-provider>
       <gamepad-controls />
       <n-drawer
-        v-model:show="showMenu" :width="Math.min(width * 0.8, 400)"
+        v-model:show="showMenu"
+        :width="Math.min(Math.max(width, logicalViewportSize().width) * 0.8, 400)"
         placement="left" display-directive="show" to="#app"
       >
         <n-drawer-content title="Menu" :native-scrollbar="false">
@@ -3200,22 +3202,23 @@ async function importBackup(event: Event) {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vh;
-    height: 100vw;
+    width: var(--physical-screen-width, 100lvh);
+    height: var(--physical-screen-height, 100lvw);
     box-sizing: border-box;
     padding-top: min(env(safe-area-inset-right, 0px), 12px);
-    padding-right: calc(env(safe-area-inset-top, 0px) + var(--stage-chrome-guard, 0px));
+    padding-right: min(env(safe-area-inset-bottom, 0px), 8px);
     padding-bottom: min(env(safe-area-inset-left, 0px), 12px);
     padding-left: env(safe-area-inset-top, 0px);
     transform: rotate(90deg) translateY(-100%);
     transform-origin: top left;
   }
-  @supports (height: 100lvh) {
-    html.force-landscape body > .n-modal-container,
-    html.force-landscape body > .v-modal {
-      width: 100lvh;
-      height: 100lvw;
-    }
+  html.force-landscape .n-drawer.n-drawer--left-placement .n-drawer-header,
+  html.force-landscape .n-drawer.n-drawer--left-placement .n-drawer-body-content-wrapper {
+    box-sizing: border-box;
+    padding-left: calc(12px + var(--stage-safe-left, 0px));
+  }
+  html.force-landscape .n-drawer.n-drawer--left-placement {
+    max-width: calc(var(--viewport-width, 100lvh) - var(--stage-safe-left, 0px));
   }
 }
 .poincare-gameplay-screen {

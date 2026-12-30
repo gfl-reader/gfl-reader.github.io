@@ -97,29 +97,6 @@ export function rotatedScreenToLogicalPoint(
   };
 }
 
-/** CSS 100lvh minus the currently visible viewport height (Safari bottom chrome). */
-export function browserChromeGuard(): number {
-  if (typeof document === 'undefined') {
-    return 0;
-  }
-  const probe = document.createElement('div');
-  probe.style.cssText = 'position:fixed;top:0;left:0;height:100lvh;width:0;pointer-events:none;';
-  document.body.appendChild(probe);
-  const lvh = probe.getBoundingClientRect().height;
-  probe.remove();
-  return Number.isFinite(lvh) ? Math.max(0, lvh - window.innerHeight) : 0;
-}
-
-/** True on WebKit/Safari without a Chromium engine (UI font double-condense guard). */
-export function usesWebkitFontEngine(): boolean {
-  if (typeof navigator === 'undefined') {
-    return false;
-  }
-  const ua = navigator.userAgent;
-  return /Safari/i.test(ua)
-    && !/Chrome|Chromium|Edg\/|OPR\/|SamsungBrowser/i.test(ua);
-}
-
 /** True on iOS/iPadOS Safari (including iPadOS pretending to be macOS). */
 export function isIosDevice(): boolean {
   if (typeof navigator === 'undefined') {

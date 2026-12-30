@@ -68,7 +68,7 @@ describe('cross-engine render audit', () => {
   });
 
   it('M4/M5: tries native fullscreen/orientation lock before the CSS fallback', () => {
-    expect(teller).toContain('browserChromeGuard, isIosDevice, logicalViewportSize,');
+    expect(teller).toContain('isIosDevice, logicalViewportSize,');
     const apply = teller.slice(
       teller.indexOf('async function applyLandscapeLock(locked: boolean)'),
       teller.indexOf('async function toggleLandscape()'),

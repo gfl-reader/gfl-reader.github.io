@@ -894,9 +894,7 @@ function resolveBackgroundImageStyle(url: string, backgroundStyle: string) {
     const minimumVisible = props.cgVisible ?? 80;
     const { width: boxWidth, height: boxHeight } = backgroundBox.value;
     const geometry = coverGeometryFor(url, boxWidth, boxHeight, minimumVisible);
-    const physicalCenter = typeof document !== 'undefined'
-      && document.documentElement.classList.contains('force-landscape')
-      && window.matchMedia('(orientation: portrait)').matches;
+    const physicalCenter = forceLandscapeActive();
     // In forced landscape the rotated #app covers the whole physical screen,
     // so centering on 50%/50% ignores browser-chrome borders and safe bounds.
     const x = physicalCenter ? 50 : geometry.x;
@@ -923,6 +921,9 @@ const backgroundImageStyle = computed(() => (
  */
 const backgroundPanAlign = computed(() => {
   const style = backgroundImageStyle.value;
+  if (forceLandscapeActive()) {
+    return { zoom: 1, x: 0, y: 0 };
+  }
   if (typeof style !== 'object' || style === null || style.objectFit !== 'cover'
     || !('transform' in style)) {
     return { zoom: 1, x: 0, y: 0 };
@@ -2216,23 +2217,19 @@ onUnmounted(() => {
     /* Rotated 90deg: logical top/right/bottom/left map to physical
      * right/bottom/left/top, matching native landscape safe-area placement. */
     /* Logical LEFT = physical top notch/status bar; logical RIGHT = physical
-     * bottom home indicator / round corners. Both get the same notch guard,
-     * plus the Safari toolbar chrome guard measured at runtime. */
+     * bottom home indicator / round corners. Keep a small corner guard so the
+     * timeline stays close to the edge. */
     --stage-safe-top: min(env(safe-area-inset-right, 0px), 12px);
-    --stage-safe-right: calc(
-      env(safe-area-inset-top, 0px) + var(--stage-chrome-guard, 0px)
-    );
+    --stage-safe-right: min(env(safe-area-inset-bottom, 0px), 8px);
     --stage-safe-bottom: min(env(safe-area-inset-left, 0px), 12px);
     --stage-safe-left: env(safe-area-inset-top, 0px);
   }
   /* dvh excludes Safari's collapsing bottom bar, leaving a dead band once
    * rotated. lvh covers the whole physical screen; keep only a small guard
    * beside the timeline button. */
-  @supports (height: 100lvh) {
-    html.force-landscape {
-      --viewport-width: 100lvh;
-      --viewport-height: 100lvw;
-    }
+  html.force-landscape {
+    --viewport-width: var(--physical-screen-width, 100lvh);
+    --viewport-height: var(--physical-screen-height, 100lvw);
   }
 }
 
@@ -2396,11 +2393,13 @@ onUnmounted(() => {
   font-family: 'Bahnschrift Light', 'Barlow', sans-serif;
   font-size: var(--toolbar-label-size);
   font-weight: 300;
-  font-stretch: normal;
+  font-stretch: condensed;
   line-height: 1;
   letter-spacing: 0;
   text-transform: uppercase;
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.8), 0 0 6px rgba(0, 0, 0, 0.45);
+  /* Bahnschrift Light's condensed axis and Barlow's 75% condensed face share
+   * the same width; size-adjust aligns their cap heights. */
 }
 .story-background .button-slot button.toggled > span {
   color: #fdb300;
@@ -3152,11 +3151,9 @@ onUnmounted(() => {
     transform-origin: top left;
     overflow: hidden;
   }
-  @supports (height: 100lvh) {
-    html.force-landscape #app {
-      width: 100lvh;
-      height: 100lvw;
-    }
+  html.force-landscape #app {
+    width: var(--physical-screen-width, 100lvh);
+    height: var(--physical-screen-height, 100lvw);
   }
   /* The global #app/.story-background rule uses 100vh, which still resolves
    * against the portrait viewport inside the rotated app and makes the scene

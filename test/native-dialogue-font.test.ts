@@ -168,6 +168,8 @@ describe('AVG dialogue font', () => {
     const toolbar = scene.slice(toolbarStart, scene.indexOf('.story-background .button-slot button.toggled > span {', toolbarStart));
     expect(toolbar).toContain("font-family: 'Bahnschrift Light', 'Barlow', sans-serif;");
     expect(toolbar).toContain('font-weight: 300;');
+    expect(toolbar).toContain('font-stretch: condensed;');
     expect(toolbar).not.toContain('transform: scaleX(0.8);');
+    expect(read('../src/assets/ui-theme.css')).toContain('size-adjust: 97%;');
   });
 });
