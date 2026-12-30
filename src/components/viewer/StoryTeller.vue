@@ -4620,7 +4620,7 @@ onUnmounted(() => {
   overflow-y: hidden;
   padding: 10px 0 4px;
   scrollbar-width: thin;
-  scrollbar-color: #fdb300 #0008;
+  scrollbar-color: #fdb300 transparent;
   scrollbar-gutter: stable;
   touch-action: pan-x pan-y;
   overscroll-behavior-x: contain;
@@ -4634,7 +4634,7 @@ onUnmounted(() => {
   background: #fdb300;
 }
 .timeline-track::-webkit-scrollbar-track {
-  background: #0008;
+  background: transparent;
 }
 /* Under Safari's forced landscape the #app box is rotated 90deg, so logical
  * horizontal timeline scrolling follows the physical vertical touch axis. */

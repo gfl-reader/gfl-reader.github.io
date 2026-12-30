@@ -68,8 +68,7 @@ describe('reader UI size and speaker typography', () => {
     expect(simulator).toMatch(/<span>Controls size<\/span>[\s\S]*?v-model\.number="settings\.controlSize"/);
     expect(simulator).toContain('<span>Textbox size</span>');
     expect(simulator).toMatch(/<span>Textbox size<\/span>[\s\S]*?v-model\.number="settings\.textboxSize"/);
-    expect(simulator).toMatch(/function resetAppearance\(\) \{[\s\S]*?settings\.controlSize = 100;/);
-    expect(simulator).toMatch(/function resetAppearance\(\) \{[\s\S]*?settings\.textboxSize = 100;/);
+    expect(simulator).toContain('Object.assign(settings, normalizeSettings(undefined));');
     expect(teller).toMatch(/settings\.textSize\}:\$\{settings\.textboxSize\}/);
     expect(teller).toContain('settings.controlSize / 100');
     expect(teller).toContain('settings.textboxSize / 100');

@@ -353,7 +353,7 @@ describe('hold-to-advance reader wiring', () => {
     expect(teller).toContain('watch(() => settings.holdToSkim, (enabled) => {\n  if (!enabled) {\n    releaseAdvanceHold();\n  }\n});');
     expect(simulator).toContain('v-model="settings.holdToSkim"');
     expect(simulator).toContain('<span>Hold Space/Enter to skim</span>');
-    expect(simulator).toContain('settings.holdToSkim = true;');
+    expect(simulator).toContain('Object.assign(settings, normalizeSettings(undefined));');
   });
 
   it('does not disable animations on node swaps and has no special node-swap pause', () => {

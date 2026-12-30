@@ -95,7 +95,7 @@ import {
 } from '../../story/progress';
 import { exportBackupData, importBackupData } from '../../story/backup';
 import {
-  loadSettings, resolveAnimationControls, resolveMotion, settings,
+  loadSettings, normalizeSettings, resolveAnimationControls, resolveMotion, settings,
 } from '../../story/settings';
 import { ANIMATION_EFFECTS, type AnimationEffectId } from '../../story/animationControls';
 import { gamepadStatus } from '../../story/gamepadStatus';
@@ -230,22 +230,7 @@ async function loadAvailableFonts() {
   }
 }
 function resetAppearance() {
-  settings.textHeight = null;
-  settings.textWidth = null;
-  settings.textSize = 100;
-  settings.controlSize = 100;
-  settings.textboxSize = 100;
-  settings.lineSpacing = 1.4;
-  settings.readingFont = '';
-  settings.zoomBackgrounds = true;
-  settings.zoomCgs = true;
-  settings.cgVisible = 80;
-  settings.animateTextbox = true;
-  settings.animatePortraits = true;
-  settings.ambientEffects = true;
-  settings.reduceMotion = false;
-  settings.holdToSkim = true;
-  settings.animationEffects = {};
+  Object.assign(settings, normalizeSettings(undefined));
 }
 /**
  * Effective motion controls: "Disable animations" is the master off switch.

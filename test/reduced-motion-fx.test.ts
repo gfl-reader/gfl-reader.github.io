@@ -212,7 +212,7 @@ describe('"Disable animations" is the master presentation switch', () => {
       .toContain('v-model="settings.enableGamepad"');
 
     expect(simulator).toContain(
-      "import {\n  loadSettings, resolveAnimationControls, resolveMotion, settings,\n} from '../../story/settings';",
+      "import {\n  loadSettings, normalizeSettings, resolveAnimationControls, resolveMotion, settings,\n} from '../../story/settings';",
     );
     expect(simulator).toContain(
       "import { ANIMATION_EFFECTS, type AnimationEffectId } from '../../story/animationControls';",
@@ -222,7 +222,7 @@ describe('"Disable animations" is the master presentation switch', () => {
     expect(simulator).toContain('v-model="settings.reduceMotion"');
     expect(simulator).toContain('function updateEffectOverride(id: AnimationEffectId, enabled: boolean) {');
     expect(simulator).toContain('settings.animationEffects = {');
-    expect(simulator).toContain('settings.animationEffects = {};');
+    expect(simulator).toContain('Object.assign(settings, normalizeSettings(undefined));');
     // Per-effect toggles never write directly to raw persisted legacy flags.
     expect(simulator).not.toContain('v-model="settings.animateTextbox"');
     expect(simulator).not.toContain('v-model="settings.animatePortraits"');
@@ -245,12 +245,12 @@ describe('"Disable animations" is the master presentation switch', () => {
     ].forEach((key) => {
       expect(simulator).toContain(key);
     });
-    // resetAppearance clears every stored per-effect choice back to {}.
+    // resetAppearance restores the complete validated DEFAULT_SETTINGS object.
     const resetSource = simulator.slice(
       simulator.indexOf('function resetAppearance()'),
       simulator.indexOf('/**', simulator.indexOf('function resetAppearance()')),
     );
-    expect(resetSource).toContain('settings.animationEffects = {};');
+    expect(resetSource).toContain('Object.assign(settings, normalizeSettings(undefined));');
     expect(resetSource).not.toContain('animationSpeed');
   });
 
