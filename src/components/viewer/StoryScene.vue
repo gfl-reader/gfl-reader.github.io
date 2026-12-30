@@ -179,7 +179,8 @@ function fitNarratorName() {
   const naturalWidth = Math.max(1, span?.offsetWidth || element.scrollWidth);
   const naturalHeight = Math.max(1, span?.offsetHeight || element.scrollHeight);
   const { width, height } = viewportSize.value;
-  const vmin = UI_REFERENCE_VMIN * readerViewportScale(width, height);
+  const vmin = UI_REFERENCE_VMIN * readerViewportScale(width, height)
+    * (settings.textboxSize / 100);
   // Raised tab ends at the 45.08vmin bevel; text starts 4.3vmin in. Both
   // scale with the UI size, while the name font also scales with text size.
   const uiScale = settings.uiSize / 100;
@@ -894,11 +895,18 @@ function resolveBackgroundImageStyle(url: string, backgroundStyle: string) {
     const minimumVisible = props.cgVisible ?? 80;
     const { width: boxWidth, height: boxHeight } = backgroundBox.value;
     const geometry = coverGeometryFor(url, boxWidth, boxHeight, minimumVisible);
+    const physicalCenter = typeof document !== 'undefined'
+      && document.documentElement.classList.contains('force-landscape')
+      && window.matchMedia('(orientation: portrait)').matches;
+    // In forced landscape the rotated #app covers the whole physical screen,
+    // so centering on 50%/50% ignores browser-chrome borders and safe bounds.
+    const x = physicalCenter ? 50 : geometry.x;
+    const y = physicalCenter ? 50 : geometry.y;
     return {
       objectFit: 'cover' as const,
-      objectPosition: `${geometry.x}% ${geometry.y}%`,
+      objectPosition: `${x}% ${y}%`,
       transform: `scale(${geometry.zoom})`,
-      transformOrigin: `${geometry.x}% ${geometry.y}%`,
+      transformOrigin: `${x}% ${y}%`,
     };
   }
   if (backgroundStyle === 'contain') {
@@ -1861,6 +1869,12 @@ onMounted(() => {
     dialogFrameObserver.observe(dialogBg.value);
   }
   window.addEventListener('resize', measureDialogFrame);
+  watch([() => settings.uiSize, () => settings.textboxSize], () => {
+    nextTick(() => {
+      fitNarratorName();
+      measureDialogFrame();
+    });
+  });
   measureDialogFrame();
   document.addEventListener('keydown', defuseChromeAdvance, true);
   document.addEventListener('keypress', handleKeyPress);
@@ -2083,7 +2097,8 @@ onUnmounted(() => {
         v-show="(!hideText && !hideDialogue) || history"
         :style="{
           width: !narratorMode && textWidth
-            ? `${textWidth * readerViewportScale(viewportSize.width, viewportSize.height)}px`
+            ? `calc(${textWidth * readerViewportScale(viewportSize.width, viewportSize.height)}px
+        * var(--reader-textbox-scale, 1))`
             : undefined,
           maxWidth: !narratorMode && textWidth ? 'none' : undefined,
         }">
@@ -2201,12 +2216,24 @@ onUnmounted(() => {
     --viewport-height: 100dvw;
     /* Rotated 90deg: logical top/right/bottom/left map to physical
      * right/bottom/left/top, matching native landscape safe-area placement. */
-    /* Small notch/status-bar guard on the logical LEFT (physical top),
-     * capped so it never opens a large gap beside the toolbox. */
+    /* Logical LEFT = physical top notch/status bar; logical RIGHT = physical
+     * bottom home indicator / round corners. Both get the same notch guard,
+     * plus the Safari toolbar chrome guard measured at runtime. */
     --stage-safe-top: min(env(safe-area-inset-right, 0px), 12px);
-    --stage-safe-right: min(env(safe-area-inset-bottom, 0px), 12px);
+    --stage-safe-right: calc(
+      env(safe-area-inset-top, 0px) + var(--stage-chrome-guard, 0px)
+    );
     --stage-safe-bottom: min(env(safe-area-inset-left, 0px), 12px);
     --stage-safe-left: env(safe-area-inset-top, 0px);
+  }
+  /* dvh excludes Safari's collapsing bottom bar, leaving a dead band once
+   * rotated. lvh covers the whole physical screen; keep only a small guard
+   * beside the timeline button. */
+  @supports (height: 100lvh) {
+    html.force-landscape {
+      --viewport-width: 100lvh;
+      --viewport-height: 100lvw;
+    }
   }
 }
 
@@ -2379,10 +2406,12 @@ onUnmounted(() => {
   transform: scaleX(0.8);
   transform-origin: right bottom;
 }
-html.webkit-ui .story-background .button-slot button > span {
-  font-family: 'Avenir Next Condensed', 'Helvetica Neue', Arial, sans-serif;
+html:not(.has-bahnschrift) .story-background .button-slot button > span {
+  font-family: 'Avenir Next Condensed', 'Roboto Condensed',
+    'GFNovecentowideBook', 'Helvetica Neue Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 300;
   font-stretch: normal;
-  transform: scaleX(0.9);
+  transform: none;
 }
 .story-background .button-slot button.toggled > span {
   color: #fdb300;
@@ -2520,7 +2549,8 @@ html.webkit-ui .story-background .button-slot button > span {
 .dialog {
   /* One 1920x1080 reference unit from StoryTeller: 10.8px (1vmin) at the
    * reference frame, scaled identically at every aspect ratio and rotation. */
-  --dialog-vmin: calc(10.8px * var(--reader-viewport-scale, 1));
+  --dialog-vmin: calc(10.8px * var(--reader-viewport-scale, 1)
+    * var(--reader-textbox-scale, 1));
   /* Speaker-tab chrome unit: the raised name tab, its text box and the
    * orange accent shrink together with the UI size setting. */
   --dialog-ui-vmin: calc(var(--dialog-vmin) * var(--reader-ui-scale, 1));
@@ -3132,6 +3162,12 @@ html.webkit-ui .story-background .button-slot button > span {
     transform: rotate(90deg) translateY(-100%);
     transform-origin: top left;
     overflow: hidden;
+  }
+  @supports (height: 100lvh) {
+    html.force-landscape #app {
+      width: 100lvh;
+      height: 100lvw;
+    }
   }
   /* The global #app/.story-background rule uses 100vh, which still resolves
    * against the portrait viewport inside the rotated app and makes the scene

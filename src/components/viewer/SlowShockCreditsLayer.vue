@@ -4,6 +4,10 @@ import {
 } from 'vue';
 
 import { preloadedVideoUrl } from '../../story/assetCache';
+import { isCompactViewport } from '../../story/readerLayout';
+import { settings } from '../../story/settings';
+import { forceLandscapeActive, logicalViewportSize } from '../../story/viewport';
+import { credits2StageGeometry } from './NativeOldEdCreditsLayer.vue';
 import {
   SLOW_SHOCK_CREDITS, SLOW_SHOCK_FILM_DURATION, SLOW_SHOCK_FILM_START,
   SLOW_SHOCK_LYRIC_DELAY_SECONDS, SLOW_SHOCK_OUTRO_LENGTH, clamp01, easeSlowShockTween,
@@ -31,6 +35,7 @@ const rootEl = ref<HTMLElement | null>(null);
 const videoEl = ref<HTMLVideoElement | null>(null);
 const nowMs = ref(typeof performance === 'undefined' ? 0 : performance.now());
 const stageScale = ref(1);
+const stagePlacement = ref<Record<string, string>>({});
 const videoEndedAt = ref<number | null>(null);
 /** Actual performance.now() when the film started playing after metadata was ready. */
 const filmPlaybackStartedAt = ref<number | null>(null);
@@ -53,6 +58,7 @@ const predictedVideoEndAt = computed(() => {
 });
 
 const stageStyle = computed(() => ({
+  ...stagePlacement.value,
   transform: `translate(-50%, -50%) scale(${stageScale.value})`,
 }));
 const songTime = computed(() => {
@@ -72,14 +78,37 @@ const creditsTime = computed(() => {
 
 function measureStage() {
   const el = rootEl.value;
-  if (!el) {
-    return;
-  }
-  const width = el.clientWidth;
-  const height = el.clientHeight;
-  if (width > 0 && height > 0) {
-    stageScale.value = Math.min(width / 2048, height / 1152);
-  }
+  const innerWidth = window.innerWidth || 0;
+  const innerHeight = window.innerHeight || 0;
+  const logical = logicalViewportSize(innerWidth, innerHeight);
+  const forceLandscape = forceLandscapeActive();
+  const compact = typeof document !== 'undefined'
+    && (document.documentElement.dataset.logicalCompact === 'true'
+      || forceLandscape
+      || isCompactViewport(logical.width, logical.height));
+  const geometry = credits2StageGeometry({
+    width: el?.clientWidth || 0,
+    height: el?.clientHeight || 0,
+    innerWidth,
+    innerHeight,
+    logicalWidth: logical.width,
+    logicalHeight: logical.height,
+    screenWidth: window.screen?.width,
+    screenHeight: window.screen?.height,
+    visualViewport: window.visualViewport,
+    forceLandscape,
+    compact,
+  });
+  stageScale.value = geometry.scale;
+  // Only compact/mobile/rotated layouts get explicit left/top; desktop keeps
+  // the native CSS 50%/50% + translate(-50%,-50%) scale(...) positioning.
+  stagePlacement.value = geometry.left === null || geometry.top === null
+    ? {}
+    : { left: `${geometry.left}px`, top: `${geometry.top}px` };
+}
+
+function onViewportResize() {
+  measureStage();
 }
 
 function startFilm(startedAt = performance.now()) {
@@ -608,6 +637,9 @@ const continueState = computed(() => {
   return { alpha };
 });
 
+const thankAgainChinese = computed(() => settings.language === 'zh');
+const thankAgainEnglishText = 'Many thanks.';
+
 const thankAgainState = computed(() => {
   if (!isFull.value) {
     return null;
@@ -661,13 +693,16 @@ const thankEnStyle = textStyle(
   false,
   { transform: 'scale(1, 0.8)', transformOrigin: '50% 50%' },
 );
-
 onMounted(() => {
   measureStage();
   if (typeof ResizeObserver !== 'undefined') {
     resizeObserver = new ResizeObserver(measureStage);
     if (rootEl.value) resizeObserver.observe(rootEl.value);
   }
+  window.addEventListener('resize', onViewportResize);
+  window.addEventListener('orientationchange', onViewportResize);
+  window.visualViewport?.addEventListener('resize', onViewportResize);
+  window.visualViewport?.addEventListener('scroll', onViewportResize);
   if (isFull.value) {
     nextTick(setupFilm);
   }
@@ -677,6 +712,10 @@ onUnmounted(() => {
   if (rafHandle !== undefined) cancelAnimationFrame(rafHandle);
   if (videoStartTimer !== undefined) clearTimeout(videoStartTimer);
   resizeObserver?.disconnect();
+  window.removeEventListener('resize', onViewportResize);
+  window.removeEventListener('orientationchange', onViewportResize);
+  window.visualViewport?.removeEventListener('resize', onViewportResize);
+  window.visualViewport?.removeEventListener('scroll', onViewportResize);
   const video = videoEl.value;
   if (video) {
     try { video.pause(); } catch (_) { /* already detached */ }
@@ -779,8 +818,11 @@ onUnmounted(() => {
               transform: `scale(${thankAgainState.scaleX}, ${thankAgainState.scaleY})`,
             }" draggable="false" />
           <div class="ss-thank-thanks" :style="{ opacity: `${thankAgainState.thankAlpha}` }">
-            <div class="ss-textbox" :style="thankCnStyle">{{ DATA.outro.thankAgain.cn }}</div>
-            <div class="ss-textbox" :style="thankEnStyle">{{ DATA.outro.thankAgain.en }}</div>
+            <template v-if="thankAgainChinese">
+              <div class="ss-textbox" :style="thankCnStyle">{{ DATA.outro.thankAgain.cn }}</div>
+              <div class="ss-textbox" :style="thankEnStyle">{{ DATA.outro.thankAgain.en }}</div>
+            </template>
+            <div v-else class="ss-textbox" :style="thankCnStyle">{{ thankAgainEnglishText }}</div>
           </div>
         </div>
       </template>

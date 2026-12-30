@@ -122,7 +122,7 @@ describe('AVG dialogue font', () => {
     expect(theme).toContain("'PingFang SC', 'Hiragino Sans GB'");
     const scene = read('../src/components/viewer/StoryScene.vue');
     expect(scene).toContain('--stage-safe-left: env(safe-area-inset-top, 0px);');
-    expect(scene).toContain('html.webkit-ui .story-background .button-slot button > span');
+    expect(scene).toContain('html:not(.has-bahnschrift) .story-background .button-slot button > span');
     expect(theme).toContain('font-stretch: condensed;');
     expect(theme).toContain('font-family: var(--font-body);');
     expect(theme).not.toContain('cdn.jsdelivr.net');

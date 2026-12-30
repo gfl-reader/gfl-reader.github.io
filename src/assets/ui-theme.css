@@ -103,13 +103,13 @@ body {
 /* Seamless 1px chamfered frame: the outer polygon paints the border colour and
  * ::before fills the 1px-inset region with a parallel diagonal, so the 45°
  * stroke matches the straight edges exactly at every width and DPR. */
-/* WebKit does not ship Bahnschrift; use its native condensed UI stack and
- * disable synthetic font-stretch so labels match desktop proportions. */
-html.webkit-ui {
-  --font-ui: 'Avenir Next Condensed', 'Helvetica Neue Condensed',
-    'Helvetica Neue', Arial, sans-serif;
+/* Only Windows ships Bahnschrift. Other engines use their native condensed
+ * face at natural width so labels are not double-condensed by scaleX(). */
+html:not(.has-bahnschrift) {
+  --font-ui: 'Avenir Next Condensed', 'Roboto Condensed',
+    'GFNovecentowideBook', 'Helvetica Neue Condensed', 'Arial Narrow', sans-serif;
 }
-html.webkit-ui * {
+html:not(.has-bahnschrift) * {
   font-stretch: normal;
 }
 

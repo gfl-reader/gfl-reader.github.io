@@ -65,7 +65,8 @@ import {
   isCompactViewport, READER_DEFAULT_TEXT_VMIN, READER_HEADER_VMIN,
 } from '../../story/readerLayout';
 import {
-  isIosDevice, logicalViewportSize, readerViewportScale, usesWebkitFontEngine,
+  browserChromeGuard, hasBahnschrift, isIosDevice, logicalViewportSize,
+  readerViewportScale, usesWebkitFontEngine,
   UI_REFERENCE_VMIN, usesLandscapeLockControl,
 } from '../../story/viewport';
 import {
@@ -3770,21 +3771,28 @@ function updateViewport() {
   const viewportScale = readerViewportScale(logical.width, logical.height);
   const root = document.documentElement;
   root.style.setProperty('--reader-viewport-scale', String(viewportScale));
-  const uiUnitScale = viewportScale * (settings.uiSize / 100);
+  const controlScale = settings.controlSize / 100;
+  const uiUnitScale = viewportScale * controlScale;
   root.style.setProperty('--reader-ui-unit-scale', String(uiUnitScale));
   // Toolbox/timeline controls keep a usable minimum on small phones while
   // scaling proportionally on desktop and high-DPI screens.
   root.style.setProperty(
     '--reader-control-scale',
-    String(Math.max(0.55, viewportScale) * (settings.uiSize / 100)),
+    String(Math.max(0.55, viewportScale) * controlScale),
   );
+  document.documentElement.classList.toggle('has-bahnschrift', hasBahnschrift());
   root.classList.toggle('webkit-ui', usesWebkitFontEngine());
+  root.style.setProperty(
+    '--stage-chrome-guard',
+    `${document.documentElement.classList.contains('force-landscape') && isCompactViewport(logical.width, logical.height)
+      ? browserChromeGuard() : 0}px`,
+  );
   root.dataset.logicalCompact = String(isCompactViewport(logical.width, logical.height));
   root.dataset.timelineCompact = String(
     timelineUsesCompactLayout(logical.width, logical.height),
   );
 }
-watch(() => settings.uiSize, updateViewport);
+watch(() => [settings.uiSize, settings.controlSize, settings.textboxSize], updateViewport);
 
 /** Logical (unrotated) viewport; reactive to resize, orientation and lock. */
 // Toggling settings.landscapeLock calls updateViewport(), which replaces the
@@ -3821,7 +3829,8 @@ function defaultTextHeight() {
   // viewport reclaims that space so its first line starts higher up.
   const uiScale = settings.uiSize / 100;
   const unit = UI_REFERENCE_VMIN * readerViewportScale(width, height);
-  return (READER_DEFAULT_TEXT_VMIN + READER_HEADER_VMIN * (1 - uiScale)) * unit;
+  return (READER_DEFAULT_TEXT_VMIN + READER_HEADER_VMIN * (1 - uiScale))
+    * unit;
 }
 
 const textHeight = computed(() => {
@@ -3832,18 +3841,22 @@ const textHeight = computed(() => {
   const scale = readerViewportScale(width, height);
   // Stored explicit sizes are in 1920x1080 reference pixels, so a manual
   // desktop drag stays proportional when the viewport changes or rotates.
+  const boxScale = settings.textboxSize / 100;
   const baseHeight = settings.textHeight ?? (defaultTextHeight() / scale);
-  return `${baseHeight * scale}px`;
+  return `${baseHeight * scale * boxScale}px`;
 });
 const typographyRevision = computed(() => (
-  `${settings.textSize}:${settings.uiSize}:${settings.lineSpacing}:${settings.readingFont}`
+  `${settings.textSize}:${settings.uiSize}:${settings.controlSize}:${settings.textboxSize}:${settings.lineSpacing}:${settings.readingFont}`
 ));
 
 function updateTextHeight(height: number) {
   const { width, height: viewportHeight } = logicalViewport.value;
   const scale = readerViewportScale(width, viewportHeight);
-  const max = Math.max((viewportHeight * 0.85) / scale, 120);
-  settings.textHeight = Math.round(Math.min(Math.max(height / scale, 24), max));
+  const boxScale = settings.textboxSize / 100;
+  const max = Math.max((viewportHeight * 0.85) / (scale * boxScale), 120);
+  settings.textHeight = Math.round(
+    Math.min(Math.max(height / (scale * boxScale), 24), max),
+  );
 }
 
 function resetTextHeight() {
@@ -3852,7 +3865,10 @@ function resetTextHeight() {
 
 function updateTextWidth(width: number) {
   const { width: viewportWidth, height: viewportHeight } = logicalViewport.value;
-  settings.textWidth = Math.round(width / readerViewportScale(viewportWidth, viewportHeight));
+  const boxScale = settings.textboxSize / 100;
+  settings.textWidth = Math.max(180, Math.round(
+    width / (readerViewportScale(viewportWidth, viewportHeight) * boxScale),
+  ));
 }
 
 function resetTextWidth() {
@@ -3922,6 +3938,39 @@ function openTimelineStages() {
   emit('open-map');
 }
 /** Vertical mouse wheel / trackpad gestures scroll the chapter timeline sideways. */
+let timelinePointerDrag: { id: number; startY: number; startScroll: number } | null = null;
+function onTimelinePointerDown(event: PointerEvent) {
+  if (!document.documentElement.classList.contains('force-landscape')) {
+    return;
+  }
+  const track = event.currentTarget as HTMLElement;
+  timelinePointerDrag = {
+    id: event.pointerId,
+    startY: event.clientY,
+    startScroll: track.scrollLeft,
+  };
+  track.setPointerCapture(event.pointerId);
+}
+function onTimelinePointerMove(event: PointerEvent) {
+  if (!timelinePointerDrag || timelinePointerDrag.id !== event.pointerId) {
+    return;
+  }
+  // Under rotate(90deg) translateY(-100%), logical +x follows physical +y.
+  const track = event.currentTarget as HTMLElement;
+  track.scrollLeft = timelinePointerDrag.startScroll
+    + (event.clientY - timelinePointerDrag.startY);
+}
+function onTimelinePointerEnd(event: PointerEvent) {
+  if (timelinePointerDrag?.id !== event.pointerId) {
+    return;
+  }
+  timelinePointerDrag = null;
+  const track = event.currentTarget as HTMLElement;
+  if (track.hasPointerCapture(event.pointerId)) {
+    track.releasePointerCapture(event.pointerId);
+  }
+}
+
 function scrollTimelineWheel(event: WheelEvent) {
   const track = event.currentTarget as HTMLElement | null;
   if (!track || track.scrollWidth <= track.clientWidth) {
@@ -4397,7 +4446,9 @@ onUnmounted(() => {
             <button v-if="navigationEnabled && canOpenMap" class="timeline-stages"
               @click="openTimelineStages">Stage selection</button>
           </div>
-          <div class="timeline-track" @wheel="scrollTimelineWheel">
+          <div class="timeline-track" @wheel="scrollTimelineWheel"
+        @pointerdown="onTimelinePointerDown" @pointermove="onTimelinePointerMove"
+        @pointerup="onTimelinePointerEnd" @pointercancel="onTimelinePointerEnd">
             <div class="timeline-track-inner"
               :data-current-index="timelineIndex"
               :style="{
@@ -4499,13 +4550,13 @@ onUnmounted(() => {
   scrollbar-color: #fdb30088 transparent;
 }
 .timeline-track::-webkit-scrollbar {
-  height: 4px;
+  height: 8px;
 }
 .timeline-track::-webkit-scrollbar-thumb {
-  background: #fdb30088;
+  background: #fdb300;
 }
 .timeline-track::-webkit-scrollbar-track {
-  background: transparent;
+  background: #0008;
 }
 .timeline-track {
   touch-action: pan-x;
@@ -4515,8 +4566,15 @@ onUnmounted(() => {
 /* Under Safari's forced landscape the #app box is rotated 90deg, so logical
  * horizontal timeline scrolling follows the physical vertical touch axis. */
 @media (orientation: portrait) {
+  /* Rotated compositing + backdrop blur makes native scrolling sluggish on
+   * Safari; drive scrollLeft directly from physical vertical pointer drags. */
+  html.force-landscape .timeline-panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
   html.force-landscape .timeline-track {
-    touch-action: pan-y;
+    touch-action: none;
+    will-change: scroll-position;
   }
 }
 .timeline-track-inner {

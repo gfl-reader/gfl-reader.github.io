@@ -211,6 +211,7 @@ describe('native older ending lyric clocks', () => {
       expect(english?.text?.enabled).toBe(0);
       const thanks = ending.nodes.find((node) => node.path.endsWith('/Tex_Thank'));
       expect(thanks?.text?.text).toBe('Many thanks.');
+      expect(thanks?.text?.textZh).toBe('感    谢');
       expect(thanks?.text?.enabled).toBe(1);
       expect(thanks?.text?.font.key).toBe('noto');
       const closing = ending.nodes.find((node) => node.path === 'ThankAgain');

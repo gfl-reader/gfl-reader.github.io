@@ -68,7 +68,7 @@ describe('cross-engine render audit', () => {
   });
 
   it('M4/M5: tries native fullscreen/orientation lock before the CSS fallback', () => {
-    expect(teller).toContain('isIosDevice, logicalViewportSize, readerViewportScale');
+    expect(teller).toContain('browserChromeGuard, hasBahnschrift, isIosDevice, logicalViewportSize,');
     const apply = teller.slice(
       teller.indexOf('async function applyLandscapeLock(locked: boolean)'),
       teller.indexOf('async function toggleLandscape()'),
@@ -156,7 +156,7 @@ describe('cross-engine render audit', () => {
   });
 
   it('scales G.F. System mark and textbox from one rotation-consistent unit', () => {
-    expect(scene).toContain('--dialog-vmin: calc(10.8px * var(--reader-viewport-scale, 1));');
+    expect(scene).toContain('--dialog-vmin: calc(10.8px * var(--reader-viewport-scale, 1)\n    * var(--reader-textbox-scale, 1));');
     expect(scene).not.toContain('html[data-logical-compact="true"] .dialog {');
     expect(scene).toContain('width: calc(127.5px * var(--gfs-scale));');
     expect(scene).toContain('height: calc(22.5px * var(--gfs-scale));');

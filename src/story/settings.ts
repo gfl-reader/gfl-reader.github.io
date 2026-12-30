@@ -58,6 +58,10 @@ export interface ViewerSettings {
   textSize: number;
   /** Dialogue speaker-tab size multiplier, percentage of the native header. */
   uiSize: number;
+  /** Toolbox, timeline, G.F. System and spinner size multiplier, percent. */
+  controlSize: number;
+  /** Textbox frame size multiplier, percent of the viewport-consistent base. */
+  textboxSize: number;
   /** Dialogue line-height multiplier. */
   lineSpacing: number;
   /** Installed font family used for dialogue; empty uses the default. */
@@ -103,6 +107,8 @@ export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   pvVolume: 1,
   textSize: 100,
   uiSize: 100,
+  controlSize: 100,
+  textboxSize: 100,
   lineSpacing: 1.4,
   readingFont: '',
   language: 'en',
@@ -189,6 +195,8 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
     pvVolume: finiteNumber(value.pvVolume, DEFAULT_SETTINGS.pvVolume, 0, 1),
     textSize: finiteNumber(value.textSize, DEFAULT_SETTINGS.textSize, 60, 180),
     uiSize: finiteNumber(value.uiSize, DEFAULT_SETTINGS.uiSize, 50, 150),
+    controlSize: finiteNumber(value.controlSize, DEFAULT_SETTINGS.controlSize, 50, 150),
+    textboxSize: finiteNumber(value.textboxSize, DEFAULT_SETTINGS.textboxSize, 50, 150),
     lineSpacing: finiteNumber(value.lineSpacing, DEFAULT_SETTINGS.lineSpacing, 1, 2.2),
     readingFont: typeof value.readingFont === 'string'
       ? [...value.readingFont]
@@ -261,6 +269,7 @@ export function applyAppearance() {
   const root = document.documentElement;
   root.style.setProperty('--reader-text-scale', String(settings.textSize / 100));
   root.style.setProperty('--reader-ui-scale', String(settings.uiSize / 100));
+  root.style.setProperty('--reader-textbox-scale', String(settings.textboxSize / 100));
   root.style.setProperty('--reader-line-height', String(settings.lineSpacing));
   const variables = animationCssVariables(settings);
   (Object.keys(variables) as (keyof typeof variables)[]).forEach((name) => {

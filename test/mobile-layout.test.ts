@@ -64,7 +64,7 @@ describe('device-normalized dialogue sizing', () => {
     assert.equal(readerUsesNormalizedLayout(), true);
     assert.ok(teller.includes('readerViewportScale(logical.width, logical.height)'));
     assert.ok(teller.includes('root.dataset.logicalCompact = String(isCompactViewport(logical.width, logical.height));'));
-    assert.ok(teller.includes("'--reader-control-scale',\n    String(Math.max(0.55, viewportScale) * (settings.uiSize / 100)),"));
+    assert.ok(teller.includes("'--reader-control-scale',\n    String(Math.max(0.55, viewportScale) * controlScale),"));
   });
 
   test('dialogue and UI scale uniformly from the 1920x1080 base', () => {
@@ -72,7 +72,7 @@ describe('device-normalized dialogue sizing', () => {
     assert.ok(Math.abs(readerDialogVmin(3840, 2160) - 21.6) < 1e-9);
     assert.ok(Math.abs(readerDialogVmin(2560, 1600) - 16) < 1e-9);
     assert.equal(defaultReaderTextHeight(1920, 1080).toFixed(2), (17.914 * 10.8).toFixed(2));
-    assert.ok(scene.includes('--dialog-vmin: calc(10.8px * var(--reader-viewport-scale, 1));'));
+    assert.ok(scene.includes('--dialog-vmin: calc(10.8px * var(--reader-viewport-scale, 1)\n    * var(--reader-textbox-scale, 1));'));
     assert.ok(scene.includes('--dialog-layout-width: min('));
     assert.ok(scene.includes('width: var(--dialog-layout-width);'));
     assert.ok(scene.includes('calc(100% - var(--dialog-safe-left) - var(--dialog-safe-right))'));
@@ -207,7 +207,7 @@ describe('mobile stage selection', () => {
     const compactCard = card.slice(card.indexOf('@media (max-width: 700px), (max-height: 540px) {'));
     assert.ok(has(compactCard, 'font-size: clamp(0.7em, 1.8cqw, 1em);'));
     assert.ok(has(home, '@media (min-width: 701px) and (max-height: 540px) { .reading-home { font-size: 16px;'));
-    assert.ok(has(teller, 'html.force-landscape .timeline-track { touch-action: pan-y;'));
+    assert.ok(has(teller, 'html.force-landscape .timeline-track { touch-action: none;'));
     assert.ok(simulator.includes('html.force-landscape body > .n-modal-container'));
     assert.ok(chartSrc.includes('adaptRotatedPointer'));
     assert.ok(viewport.includes('export function rotatedScreenToLogicalPoint('));

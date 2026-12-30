@@ -1092,25 +1092,26 @@ backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(20px * var(--reader-ui-scale, 1));
-  height: calc(20px * var(--reader-ui-scale, 1));
-  margin: calc(-4px * var(--reader-ui-scale, 1)) 0 0 calc(-4px * var(--reader-ui-scale, 1));
+  width: calc(20px * var(--reader-control-scale, var(--reader-ui-scale, 1)));
+  height: calc(20px * var(--reader-control-scale, var(--reader-ui-scale, 1)));
+  margin: calc(-4px * var(--reader-control-scale, var(--reader-ui-scale, 1))) 0 0
+    calc(-4px * var(--reader-control-scale, var(--reader-ui-scale, 1)));
   padding: 0;
   border-radius: 50%;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75));
 }
 .gamepad-advance-glyph .gamepad-key {
-  width: calc(20px * var(--reader-ui-scale, 1));
-  height: calc(20px * var(--reader-ui-scale, 1));
-  min-width: calc(20px * var(--reader-ui-scale, 1));
+  width: calc(20px * var(--reader-control-scale, var(--reader-ui-scale, 1)));
+  height: calc(20px * var(--reader-control-scale, var(--reader-ui-scale, 1)));
+  min-width: calc(20px * var(--reader-control-scale, var(--reader-ui-scale, 1)));
   padding: 0;
   box-sizing: border-box;
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 50%;
   font-size: clamp(
-    calc(13px * var(--reader-ui-scale, 1)),
-    calc(1.8vmin * var(--reader-ui-scale, 1)),
-    calc(17px * var(--reader-ui-scale, 1))
+    calc(13px * var(--reader-control-scale, var(--reader-ui-scale, 1))),
+    calc(1.8vmin * var(--reader-control-scale, var(--reader-ui-scale, 1))),
+    calc(17px * var(--reader-control-scale, var(--reader-ui-scale, 1)))
   );
   box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.45);
 }

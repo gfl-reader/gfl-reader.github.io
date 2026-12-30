@@ -228,6 +228,8 @@ function resetAppearance() {
   settings.textWidth = null;
   settings.textSize = 100;
   settings.uiSize = 100;
+  settings.controlSize = 100;
+  settings.textboxSize = 100;
   settings.lineSpacing = 1.4;
   settings.readingFont = '';
   settings.zoomBackgrounds = true;
@@ -2601,9 +2603,21 @@ async function importBackup(event: Event) {
             <span class="drawer-setting-value">{{ settings.textSize }}%</span>
           </div>
           <div class="drawer-setting drawer-ui-size-setting">
-            <span>UI size</span>
+            <span>Speaker name size</span>
             <input type="range" min="50" max="150" step="5" v-model.number="settings.uiSize" />
             <span class="drawer-setting-value">{{ settings.uiSize }}%</span>
+          </div>
+          <div class="drawer-setting">
+            <span>Toolbox / Timeline size</span>
+            <input type="range" min="50" max="150" step="5"
+              v-model.number="settings.controlSize" />
+            <span class="drawer-setting-value">{{ settings.controlSize }}%</span>
+          </div>
+          <div class="drawer-setting">
+            <span>Textbox size</span>
+            <input type="range" min="50" max="150" step="5"
+              v-model.number="settings.textboxSize" />
+            <span class="drawer-setting-value">{{ settings.textboxSize }}%</span>
           </div>
           <div class="drawer-setting">
             <span>Line spacing</span>
@@ -3187,23 +3201,21 @@ async function importBackup(event: Event) {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100dvh;
-    height: 100dvw;
     width: 100vh;
     height: 100vw;
     box-sizing: border-box;
     padding-top: min(env(safe-area-inset-right, 0px), 12px);
-    padding-right: min(env(safe-area-inset-bottom, 0px), 12px);
+    padding-right: calc(env(safe-area-inset-top, 0px) + var(--stage-chrome-guard, 0px));
     padding-bottom: min(env(safe-area-inset-left, 0px), 12px);
     padding-left: env(safe-area-inset-top, 0px);
     transform: rotate(90deg) translateY(-100%);
     transform-origin: top left;
   }
-  @supports (height: 100dvh) {
+  @supports (height: 100lvh) {
     html.force-landscape body > .n-modal-container,
     html.force-landscape body > .v-modal {
-      width: 100dvh;
-      height: 100dvw;
+      width: 100lvh;
+      height: 100lvw;
     }
   }
 }

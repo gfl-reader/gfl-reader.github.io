@@ -3,9 +3,44 @@ import {
   ArrowForwardFilled, MusicNoteFilled, PlayCircleFilled,
 } from '@vicons/material';
 
+import {
+  onMounted, onUnmounted, onUpdated, ref,
+} from 'vue';
+
+import { logicalViewportSize } from '../../story/viewport';
+
 import type { ChapterEndCardProps } from './chapterEnd';
 
 defineProps<ChapterEndCardProps>();
+
+const cardRef = ref<HTMLElement | null>(null);
+function fitCard() {
+  const el = cardRef.value;
+  if (!el) {
+    return;
+  }
+  el.style.removeProperty('--end-card-scale');
+  const { width, height } = logicalViewportSize();
+  const availableHeight = Math.max(120, height - 32);
+  const availableWidth = Math.max(120, width - 32);
+  const scale = Math.min(
+    1,
+    availableHeight / Math.max(1, el.scrollHeight),
+    availableWidth / Math.max(1, el.scrollWidth),
+  );
+  el.style.setProperty('--end-card-scale', String(scale));
+}
+onMounted(() => {
+  fitCard();
+  window.addEventListener('resize', fitCard);
+  window.visualViewport?.addEventListener('resize', fitCard);
+  document.fonts?.ready.then(fitCard);
+});
+onUpdated(fitCard);
+onUnmounted(() => {
+  window.removeEventListener('resize', fitCard);
+  window.visualViewport?.removeEventListener('resize', fitCard);
+});
 
 // eslint-disable-next-line no-spaced-func
 const emit = defineEmits<{
@@ -19,7 +54,7 @@ const emit = defineEmits<{
 
 <template>
   <div class="viewer-overlay" @click.stop @mousedown.stop>
-    <div class="overlay-card end-card">
+    <div ref="cardRef" class="overlay-card end-card">
       <h3>{{ title }}</h3>
       <p v-if="chapterLabel" class="overlay-chapter">{{ chapterLabel }}</p>
       <p v-if="subtitle" class="overlay-subtitle">{{ subtitle }}</p>
@@ -153,6 +188,7 @@ const emit = defineEmits<{
       </div>
       <div v-if="showNextGame" class="overlay-next-game">
         <img class="overlay-next-game-art" src="/covers/gfl2-exilium.jpg"
+          @load="fitCard"
           alt="Girls' Frontline 2: Exilium" />
         <p class="overlay-subtitle">
           The story continues in Girls' Frontline 2: Exilium.
@@ -188,8 +224,10 @@ const emit = defineEmits<{
 }
 .viewer-overlay .overlay-card {
   width: min(32em, 100%);
-  max-height: 80%;
-  overflow-y: auto;
+  max-height: none;
+  overflow: visible;
+  transform: scale(var(--end-card-scale, 1));
+  transform-origin: center center;
   background: #111d;
   border: 1px solid #fdb300c0;
   box-shadow: 0 0 12px #000a;

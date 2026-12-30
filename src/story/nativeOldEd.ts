@@ -79,6 +79,8 @@ export interface OldEdRuntimeChild {
 
 export interface OldEdText {
   text: string;
+  /** Native Chinese closing wording preserved for Chinese reader language. */
+  textZh?: string;
   source: 'localized' | 'serialized';
   lanid: string | null;
   fontSize: number;

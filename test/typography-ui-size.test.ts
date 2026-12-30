@@ -60,11 +60,17 @@ describe('reader UI size and speaker typography', () => {
   });
 
   it('wires a UI size slider, keeps it in the reset, and refits on change', () => {
-    expect(simulator).toContain('<span>UI size</span>');
-    expect(simulator).toMatch(/<span>UI size<\/span>[\s\S]*?v-model\.number="settings\.uiSize"/);
+    expect(simulator).toContain('<span>Speaker name size</span>');
+    expect(simulator).toMatch(/<span>Speaker name size<\/span>[\s\S]*?v-model\.number="settings\.uiSize"/);
+    expect(simulator).toContain('<span>Toolbox / Timeline size</span>');
+    expect(simulator).toMatch(/<span>Toolbox \/ Timeline size<\/span>[\s\S]*?v-model\.number="settings\.controlSize"/);
+    expect(simulator).toContain('<span>Textbox size</span>');
+    expect(simulator).toMatch(/<span>Textbox size<\/span>[\s\S]*?v-model\.number="settings\.textboxSize"/);
     expect(simulator).toMatch(/function resetAppearance\(\) \{[\s\S]*?settings\.uiSize = 100;/);
-    expect(teller).toMatch(/settings\.textSize\}:\$\{settings\.uiSize\}/);
+    expect(teller).toMatch(/settings\.textSize\}:\$\{settings\.uiSize\}:\$\{settings\.controlSize\}:\$\{settings\.textboxSize\}/);
     expect(teller).toContain('settings.uiSize / 100');
+    expect(teller).toContain('settings.controlSize / 100');
+    expect(teller).toContain('settings.textboxSize / 100');
     expect(simulator).toContain('<input type="range" min="60" max="180" step="5" v-model.number="settings.textSize" />');
     expect(normalizeSettings({ textSize: 30 }).textSize).toBe(60);
   });
@@ -135,9 +141,10 @@ describe('reader UI size and speaker typography', () => {
       gamepad.indexOf('.dialog .corner .loaded-circle.gamepad-advance-glyph {'),
       gamepad.indexOf('.gamepad-advance-glyph .gamepad-key {'),
     );
-    expect(glyphRule).toContain('width: calc(20px * var(--reader-ui-scale, 1));');
+    expect(glyphRule).toContain('width: calc(20px * var(--reader-control-scale, var(--reader-ui-scale, 1)));');
     expect(glyphRule).toContain(
-      'margin: calc(-4px * var(--reader-ui-scale, 1)) 0 0 calc(-4px * var(--reader-ui-scale, 1));',
+      'margin: calc(-4px * var(--reader-control-scale, var(--reader-ui-scale, 1))) 0 0\n'
+      + '    calc(-4px * var(--reader-control-scale, var(--reader-ui-scale, 1)));',
     );
   });
 

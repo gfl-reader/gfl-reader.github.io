@@ -7,6 +7,7 @@ import { youtubeEmbedUrl } from '../../story/eventMedia';
 import { effectivePvVolume, settings } from '../../story/settings';
 import { STORY_VIDEO_DEFINITIONS, findStoryVideoDefinition } from '../../story/pvCues';
 import { preloadedVideoUrl } from '../../story/assetCache';
+import { requestScreenWake, type ScreenWakeLock } from '../../story/screenWake';
 import {
   isStoryVideoSkippable, storyVideoSrc,
   type StoryVideoFinishReason, type StoryVideoRequest, type StoryVideoRuntimeHandle,
@@ -211,12 +212,228 @@ function observeSkipButton() {
 
 watch(skipVisible, observeSkipButton, { flush: 'post' });
 
+/** Bounded retries keep transient media/AbortError hiccups from closing credits. */
+const NATIVE_PLAY_RETRIES = 2;
+const NATIVE_LOAD_RETRIES = 2;
+const NATIVE_RETRY_DELAY_MS = 250;
+const NATIVE_READY_TIMEOUT_MS = 4000;
+
+let nativeGeneration = 0;
+let nativePlayInFlight: Promise<void> | null = null;
+let nativePlayClaimed = false;
+let nativeLoadRetries = 0;
+let nativePlayRetryTimer: ReturnType<typeof setTimeout> | undefined;
+let nativeReadyTimer: ReturnType<typeof setTimeout> | undefined;
+let nativeLoadRetryTimer: ReturnType<typeof setTimeout> | undefined;
+type NativeReadyResult = 'ready' | 'error' | 'stale';
+type NativePlayOutcome = 'played' | 'waiting-for-media' | 'exhausted';
+
+function clearNativeTimers() {
+  if (nativePlayRetryTimer !== undefined) {
+    clearTimeout(nativePlayRetryTimer);
+    nativePlayRetryTimer = undefined;
+  }
+  if (nativeReadyTimer !== undefined) {
+    clearTimeout(nativeReadyTimer);
+    nativeReadyTimer = undefined;
+  }
+  if (nativeLoadRetryTimer !== undefined) {
+    clearTimeout(nativeLoadRetryTimer);
+    nativeLoadRetryTimer = undefined;
+  }
+}
+
+function resetNativePlaybackState() {
+  nativeGeneration += 1;
+  clearNativeTimers();
+  nativePlayInFlight = null;
+  nativePlayClaimed = false;
+  nativeLoadRetries = 0;
+  autoplayMutedFallback = false;
+}
+
+// A new active request supersedes any in-flight play/reload retry sequence.
+watch(() => props.runtime.active, resetNativePlaybackState);
+
+let screenWake: ScreenWakeLock | null = null;
+
+function releaseScreenWake() {
+  screenWake?.release();
+  screenWake = null;
+}
+
+// Keep the screen awake while any overlay media is shown (native videos,
+// embedded PV/ED, credits, ending markers, slowShock and nativeOldEd).
+watch(overlayMedia, (active) => {
+  releaseScreenWake();
+  if (active) {
+    screenWake = requestScreenWake();
+  }
+}, { immediate: true });
+
 function finish(reason: StoryVideoFinishReason) {
   if (!props.runtime.media && !props.runtime.slowShock) {
     return;
   }
+  resetNativePlaybackState();
   props.runtime.finish();
   emit('finish', reason);
+}
+
+function isCurrentNativeAttempt(
+  generation: number,
+  requested: string,
+  video: HTMLVideoElement,
+): boolean {
+  return nativeGeneration === generation
+    && props.runtime.active?.video === requested
+    && videoEl.value === video;
+}
+
+function waitForNativeReady(
+  generation: number,
+  requested: string,
+  video: HTMLVideoElement,
+): Promise<NativeReadyResult> {
+  if (video.readyState >= 2) {
+    return Promise.resolve(
+      isCurrentNativeAttempt(generation, requested, video) ? 'ready' : 'stale',
+    );
+  }
+  return new Promise((resolve) => {
+    let onReady: () => void = () => undefined;
+    let onMediaError: () => void = () => undefined;
+    function done(result: NativeReadyResult) {
+      video.removeEventListener('loadeddata', onReady);
+      video.removeEventListener('canplay', onReady);
+      video.removeEventListener('error', onMediaError);
+      if (nativeReadyTimer !== undefined) {
+        clearTimeout(nativeReadyTimer);
+        nativeReadyTimer = undefined;
+      }
+      resolve(result);
+    }
+    onReady = () => done(
+      isCurrentNativeAttempt(generation, requested, video) ? 'ready' : 'stale',
+    );
+    onMediaError = () => done('error');
+    video.addEventListener('loadeddata', onReady);
+    video.addEventListener('canplay', onReady);
+    video.addEventListener('error', onMediaError);
+    nativeReadyTimer = setTimeout(() => done('ready'), NATIVE_READY_TIMEOUT_MS);
+  });
+}
+
+function delayNativeRetry(): Promise<void> {
+  return new Promise((resolve) => {
+    nativePlayRetryTimer = setTimeout(() => {
+      nativePlayRetryTimer = undefined;
+      resolve();
+    }, NATIVE_RETRY_DELAY_MS);
+  });
+}
+
+async function startNativeVideo() {
+  const request = props.runtime.active;
+  const video = videoEl.value;
+  if (!request || !video) {
+    return;
+  }
+  const requested = request.video;
+  const generation = nativeGeneration;
+  // @loadeddata and @canplay both fire for one load: guard against concurrent
+  // play() calls, whose AbortError previously closed the overlay.
+  if (nativePlayInFlight || nativePlayClaimed || !video.paused) {
+    return;
+  }
+  nativePlayClaimed = true;
+  emit('native-start', request);
+  video.volume = effectivePvVolume();
+  const wantsMuted = !findStoryVideoDefinition(requested)?.embeddedAudio;
+  const attempt = (async () => {
+    async function playWithRetry(retry: number): Promise<NativePlayOutcome> {
+      if (!video) {
+        return 'played';
+      }
+      if (retry > NATIVE_PLAY_RETRIES) {
+        return 'exhausted';
+      }
+      if (!isCurrentNativeAttempt(generation, requested, video)) {
+        return 'played';
+      }
+      if (retry > 0) {
+        await delayNativeRetry();
+        if (!isCurrentNativeAttempt(generation, requested, video)) {
+          return 'played';
+        }
+        const readiness = await waitForNativeReady(generation, requested, video);
+        if (readiness !== 'ready' || !isCurrentNativeAttempt(generation, requested, video)) {
+          // Media errors are recovered by onNativeVideoError's bounded reloads.
+          return 'waiting-for-media';
+        }
+      }
+      video.muted = wantsMuted;
+      try {
+        await video.play();
+        autoplayMutedFallback = false;
+        return 'played';
+      } catch {
+        if (!isCurrentNativeAttempt(generation, requested, video)) {
+          return 'played';
+        }
+        try {
+          // Unmuted ink playback can be blocked without a fresh user activation.
+          // Never leave the opaque video stage stuck covering the reader.
+          video.muted = true;
+          await video.play();
+          autoplayMutedFallback = true;
+          return 'played';
+        } catch {
+          // Transient AbortError/media failure: retry before giving up.
+        }
+      }
+      return playWithRetry(retry + 1);
+    }
+    const outcome = await playWithRetry(0);
+    if (outcome === 'exhausted' && isCurrentNativeAttempt(generation, requested, video)) {
+      finish('error');
+    }
+  })();
+  nativePlayInFlight = attempt.finally(() => {
+    if (nativeGeneration === generation) {
+      nativePlayInFlight = null;
+    }
+  });
+  await nativePlayInFlight.catch(() => undefined);
+}
+
+/** Retry transient media errors with a bounded video.load() before closing. */
+function onNativeVideoError() {
+  const request = props.runtime.active;
+  const video = videoEl.value;
+  if (!request || !video || nativeLoadRetryTimer !== undefined) {
+    return;
+  }
+  const requested = request.video;
+  const generation = nativeGeneration;
+  if (nativeLoadRetries >= NATIVE_LOAD_RETRIES) {
+    finish('error');
+    return;
+  }
+  nativeLoadRetries += 1;
+  nativeLoadRetryTimer = setTimeout(() => {
+    nativeLoadRetryTimer = undefined;
+    if (!isCurrentNativeAttempt(generation, requested, video)) {
+      return;
+    }
+    // A revoked preload blob URL cannot recover via load() alone; stream the
+    // canonical /pv/<video>.mp4 URL on retry instead.
+    if (video.src.startsWith('blob:')) {
+      video.src = storyVideoSrc(requested);
+    }
+    nativePlayClaimed = false;
+    video.load();
+  }, NATIVE_RETRY_DELAY_MS);
 }
 
 function onOverlayClick() {
@@ -349,34 +566,6 @@ watch([() => settings.volume, () => settings.pvVolume], () => {
   retryUnmutedNativePlayback();
 });
 
-async function startNativeVideo() {
-  const request = props.runtime.active;
-  const video = videoEl.value;
-  if (!request || !video) {
-    return;
-  }
-  const requested = request.video;
-  emit('native-start', request);
-  autoplayMutedFallback = false;
-  video.volume = effectivePvVolume();
-  video.muted = !findStoryVideoDefinition(requested)?.embeddedAudio;
-  try {
-    await video.play();
-  } catch {
-    // Unmuted ink playback can be blocked without a fresh user activation.
-    // Never leave the opaque video stage stuck covering the reader.
-    try {
-      video.muted = true;
-      await video.play();
-      autoplayMutedFallback = true;
-    } catch {
-      if (props.runtime.active?.video === requested) {
-        finish('error');
-      }
-    }
-  }
-}
-
 onMounted(() => {
   window.addEventListener('message', handlePlayerMessage);
   observeSkipButton();
@@ -386,6 +575,8 @@ onUnmounted(() => {
   skipOutlineObserver?.disconnect();
   skipOutlineObserver = undefined;
   window.removeEventListener('message', handlePlayerMessage);
+  releaseScreenWake();
+  resetNativePlaybackState();
   deferHotUpdates(false);
   // Route changes unmounting the host must never leave a movie gate behind.
   props.runtime.finish();
@@ -447,7 +638,7 @@ onUnmounted(() => {
     controlslist="nodownload noplaybackrate noremoteplayback nofullscreen"
     @contextmenu.prevent
       @loadeddata="startNativeVideo" @canplay="startNativeVideo"
-      @ended="finish('ended')" @error="finish('error')" />
+      @ended="finish('ended')" @error="onNativeVideoError" />
   </div>
   </transition>
 
@@ -801,12 +992,17 @@ onUnmounted(() => {
 }
 @media (max-width: 900px), (max-height: 540px) {
   html:not([data-timeline-compact="false"]) .video-volume-widget {
+    display: none;
     top: calc(8px + var(--stage-safe-top, 0px));
     left: calc(8px + var(--stage-safe-left, 0px));
   }
   html:not([data-timeline-compact="false"]) .video-volume-widget input {
     width: 96px;
   }
+}
+/* Compact/mobile layouts hide the volume slider; desktop keeps it. */
+html[data-logical-compact="true"] .video-volume-widget {
+  display: none;
 }
 .pv-overlay {
   position: absolute;

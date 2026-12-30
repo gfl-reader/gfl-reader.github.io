@@ -46,6 +46,8 @@ const props = defineProps<{
   /** Top-left of the rendered 2048x1152 stage inside the viewport, CSS px. */
   stageOffsetX?: number;
   stageOffsetY?: number;
+  /** Show native stacked Chinese 感    谢 + THANK YOU on the closing card. */
+  chineseThanks?: boolean;
 }>();
 
 interface FlipFlags { x: boolean; y: boolean }
@@ -246,6 +248,16 @@ const textStyle = computed<Record<string, string>>(() => {
   return style;
 });
 
+const chineseThankEn = computed(() => (
+  props.chineseThanks === true && props.node.path.endsWith('/Tex_ThankEn')
+));
+const displayedText = computed(() => {
+  if (props.chineseThanks && props.node.path.endsWith('/Tex_Thank')) {
+    return props.node.text?.textZh ?? '感    谢';
+  }
+  return props.node.text?.text ?? '';
+});
+
 const childWidth = computed(() => box.value.width);
 const childHeight = computed(() => box.value.height);
 
@@ -296,15 +308,16 @@ const gunPicStyle = computed<Record<string, string>>(() => {
     <img v-if="node.runtimeChild" class="old-ed-gunpic"
       :src="node.runtimeChild.src" :alt="node.runtimeChild.gunCode"
       :style="gunPicStyle" draggable="false" decoding="async" />
-    <div v-if="node.text && node.text.enabled && node.text.text !== ''"
+    <div v-if="node.text && (node.text.enabled || chineseThankEn) && displayedText !== ''"
       class="old-ed-textbox" :data-lanid="node.text.lanid ?? undefined"
-      :style="textStyle">{{ node.text.text }}</div>
+      :style="textStyle">{{ displayedText }}</div>
     <native-old-ed-node v-for="child in visibleChildren" :key="child.id"
       :node="child" :children-map="childrenMap" :frames="frames"
       :parent-width="childWidth" :parent-height="childHeight"
       :origin-x="originX + box.left" :origin-y="originY + box.top"
       :timeline-time="timelineTime" :render-scale="renderScale ?? 1"
-      :stage-offset-x="stageOffsetX ?? 0" :stage-offset-y="stageOffsetY ?? 0" />
+      :stage-offset-x="stageOffsetX ?? 0" :stage-offset-y="stageOffsetY ?? 0"
+      :chinese-thanks="chineseThanks" />
   </div>
 </template>
 

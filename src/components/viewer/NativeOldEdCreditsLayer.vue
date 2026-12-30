@@ -12,7 +12,9 @@ import {
   type NativeOldEdId, type OldEdNode, type OldEdNodeFrame,
 } from '../../story/nativeOldEd';
 import { SLOW_SHOCK_CREDITS } from '../../story/slowShockCredits';
+import { isCompactViewport } from '../../story/readerLayout';
 import { settings } from '../../story/settings';
+import { forceLandscapeActive, logicalViewportSize } from '../../story/viewport';
 import { samplePoincareLogoFrame, type PoincareLogoLayerFrame } from '../../story/poincareLogoAnimation';
 import CgEffectsLayer from './CgEffectsLayer.vue';
 import NativeOldEdNode from './NativeOldEdNode.vue';
@@ -40,6 +42,7 @@ const nowMs = ref(typeof performance === 'undefined' ? 0 : performance.now());
 const stageScale = ref(1);
 const stageOffsetX = ref(0);
 const stageOffsetY = ref(0);
+const stagePlacement = ref<Record<string, string>>({});
 let rafHandle: number | undefined;
 let resizeObserver: ResizeObserver | undefined;
 let completeSent = false;
@@ -98,6 +101,7 @@ const lyricRevealOpacity = computed(() => {
   return clampOldEd((creditsTime.value - lyricsBranchStartSeconds) / 0.5);
 });
 
+const chineseThanks = computed(() => settings.language === 'zh');
 const closingNode = ending.nodes.find((node) => node.path === 'ThankAgain');
 const closingStartSeconds = typeof closingNode?.act?.[0]?.[0] === 'number'
   ? closingNode.act[0][0]
@@ -213,6 +217,7 @@ const floatingLyrics = computed(() => {
 });
 
 const stageStyle = computed(() => ({
+  ...stagePlacement.value,
   transform: `translate(-50%, -50%) scale(${stageScale.value})`,
 }));
 
@@ -258,14 +263,39 @@ const poincareLogoLayers = computed(() => {
 
 function measureStage() {
   const el = rootEl.value;
-  if (!el) return;
-  const width = el.clientWidth;
-  const height = el.clientHeight;
-  if (width > 0 && height > 0) {
-    stageScale.value = Math.min(width / 2048, height / 1152);
-    stageOffsetX.value = (width - 2048 * stageScale.value) / 2;
-    stageOffsetY.value = (height - 1152 * stageScale.value) / 2;
-  }
+  const innerWidth = window.innerWidth || 0;
+  const innerHeight = window.innerHeight || 0;
+  const logical = logicalViewportSize(innerWidth, innerHeight);
+  const forceLandscape = forceLandscapeActive();
+  const compact = typeof document !== 'undefined'
+    && (document.documentElement.dataset.logicalCompact === 'true'
+      || forceLandscape
+      || isCompactViewport(logical.width, logical.height));
+  const geometry = credits2StageGeometry({
+    width: el?.clientWidth || 0,
+    height: el?.clientHeight || 0,
+    innerWidth,
+    innerHeight,
+    logicalWidth: logical.width,
+    logicalHeight: logical.height,
+    screenWidth: window.screen?.width,
+    screenHeight: window.screen?.height,
+    visualViewport: window.visualViewport,
+    forceLandscape,
+    compact,
+  });
+  stageScale.value = geometry.scale;
+  stageOffsetX.value = geometry.offsetX;
+  stageOffsetY.value = geometry.offsetY;
+  // Only compact/mobile/rotated layouts get explicit left/top; desktop keeps
+  // the native CSS 50%/50% + translate(-50%,-50%) scale(...) positioning.
+  stagePlacement.value = geometry.left === null || geometry.top === null
+    ? {}
+    : { left: `${geometry.left}px`, top: `${geometry.top}px` };
+}
+
+function onViewportResize() {
+  measureStage();
 }
 
 function tick(now: number) {
@@ -398,12 +428,141 @@ onMounted(() => {
     resizeObserver = new ResizeObserver(measureStage);
     if (rootEl.value) resizeObserver.observe(rootEl.value);
   }
+  window.addEventListener('resize', onViewportResize);
+  window.addEventListener('orientationchange', onViewportResize);
+  window.visualViewport?.addEventListener('resize', onViewportResize);
+  window.visualViewport?.addEventListener('scroll', onViewportResize);
   rafHandle = requestAnimationFrame(tick);
 });
 onUnmounted(() => {
   if (rafHandle !== undefined) cancelAnimationFrame(rafHandle);
   resizeObserver?.disconnect();
+  window.removeEventListener('resize', onViewportResize);
+  window.removeEventListener('orientationchange', onViewportResize);
+  window.visualViewport?.removeEventListener('resize', onViewportResize);
+  window.visualViewport?.removeEventListener('scroll', onViewportResize);
 });
+</script>
+
+<script lang="ts">
+/**
+ * Physical-display geometry for the two native 2048x1152 Credits2 stages.
+ *
+ * Desktop keeps the exact native CSS `left: 50%; top: 50%` +
+ * `translate(-50%, -50%) scale(stageScale)`. Compact/mobile/rotated viewports
+ * instead derive the center and fit scale from the visible physical display
+ * (visualViewport + screen + forced-landscape rotation): the browser's layout
+ * viewport (`clientWidth/clientHeight`, `innerWidth/innerHeight`, `100dvh`
+ * minus Safari bottom chrome) can differ from the physical screen center and
+ * push the closing "Many thanks." card toward a corner.
+ */
+export interface Credits2StageGeometryInput {
+  /** rootEl.clientWidth / clientHeight (0 is possible before first layout). */
+  width: number;
+  height: number;
+  innerWidth: number;
+  innerHeight: number;
+  /** logicalViewportSize() output (swapped #app box under forced landscape). */
+  logicalWidth: number;
+  logicalHeight: number;
+  screenWidth?: number;
+  screenHeight?: number;
+  visualViewport?: {
+    width: number;
+    height: number;
+    offsetLeft: number;
+    offsetTop: number;
+    scale?: number;
+  } | null;
+  /** html.force-landscape is actively rotating #app 90deg. */
+  forceLandscape: boolean;
+  /** Compact/phone or rotated layout. */
+  compact: boolean;
+}
+
+export interface Credits2StageGeometry {
+  scale: number;
+  /** null on desktop: keep CSS left:50%; top:50% unchanged. */
+  left: number | null;
+  top: number | null;
+  transform: string;
+  /** Top-left of the scaled 2048x1152 stage in rootEl coordinates. */
+  offsetX: number;
+  offsetY: number;
+}
+
+export const CREDITS2_STAGE_WIDTH = 2048;
+export const CREDITS2_STAGE_HEIGHT = 1152;
+
+function positive(value: number | undefined, fallback: number): number {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : fallback;
+}
+
+export function credits2StageGeometry(input: Credits2StageGeometryInput): Credits2StageGeometry {
+  const {
+    width, height, innerWidth, innerHeight, logicalWidth, logicalHeight,
+    screenWidth, screenHeight, visualViewport, forceLandscape, compact,
+  } = input;
+  const fallbackW = positive(logicalWidth, positive(innerWidth, positive(screenWidth, 1920)));
+  const fallbackH = positive(logicalHeight, positive(innerHeight, positive(screenHeight, 1080)));
+  const rootWidth = positive(width, fallbackW);
+  const rootHeight = positive(height, fallbackH);
+
+  // Desktop reference: CSS 50%/50% + translate(-50%,-50%) scale(...) untouched.
+  if (!compact) {
+    const scale = Math.min(rootWidth / CREDITS2_STAGE_WIDTH, rootHeight / CREDITS2_STAGE_HEIGHT);
+    return {
+      scale,
+      left: null,
+      top: null,
+      transform: `translate(-50%, -50%) scale(${scale})`,
+      offsetX: (rootWidth - CREDITS2_STAGE_WIDTH * scale) / 2,
+      offsetY: (rootHeight - CREDITS2_STAGE_HEIGHT * scale) / 2,
+    };
+  }
+
+  const vvWidth = positive(visualViewport?.width, 0);
+  const vvHeight = positive(visualViewport?.height, 0);
+  const vvLeft = visualViewport?.offsetLeft ?? 0;
+  const vvTop = visualViewport?.offsetTop ?? 0;
+  const sw = positive(screenWidth, 0);
+  const sh = positive(screenHeight, 0);
+  const hasScreen = sw > 0 && sh > 0;
+  const fallbackLong = Math.max(rootWidth, rootHeight, innerWidth, innerHeight);
+  const fallbackShort = Math.min(rootWidth, rootHeight, innerWidth, innerHeight);
+  const screenLong = hasScreen ? Math.max(sw, sh) : fallbackLong;
+  const screenShort = hasScreen ? Math.min(sw, sh) : fallbackShort;
+
+  // Visible display rect in physical screen axes (portrait axes when rotated).
+  const widthFallback = forceLandscape ? screenShort : screenLong;
+  const heightFallback = forceLandscape ? screenLong : screenShort;
+  const physicalVisibleWidth = positive(vvWidth, positive(innerWidth, widthFallback));
+  const physicalVisibleHeight = positive(vvHeight, positive(innerHeight, heightFallback));
+  const physicalCenterX = vvLeft + physicalVisibleWidth / 2;
+  const physicalCenterY = vvTop + physicalVisibleHeight / 2;
+
+  // Map the visible rect and center into rootEl's logical axes. Forced
+  // landscape applies rotate(90deg) translateY(-100%) from #app's top left:
+  // logical (x, y) -> physical (rootHeight - y, x), so the inverse is
+  // logical (x, y) = (physicalY, rootHeight - physicalX).
+  const visibleLogicalWidth = forceLandscape ? physicalVisibleHeight : physicalVisibleWidth;
+  const visibleLogicalHeight = forceLandscape ? physicalVisibleWidth : physicalVisibleHeight;
+  const left = forceLandscape ? physicalCenterY : physicalCenterX;
+  const top = forceLandscape ? rootHeight - physicalCenterX : physicalCenterY;
+  const scale = Math.min(
+    visibleLogicalWidth / CREDITS2_STAGE_WIDTH,
+    visibleLogicalHeight / CREDITS2_STAGE_HEIGHT,
+  );
+
+  return {
+    scale,
+    left,
+    top,
+    transform: `translate(-50%, -50%) scale(${scale})`,
+    offsetX: left - (CREDITS2_STAGE_WIDTH * scale) / 2,
+    offsetY: top - (CREDITS2_STAGE_HEIGHT * scale) / 2,
+  };
+}
 </script>
 
 <template>
@@ -414,7 +573,8 @@ onUnmounted(() => {
         :parent-width="2048" :parent-height="1152"
         :origin-x="0" :origin-y="0" :timeline-time="creditsTime"
         :render-scale="stageScale"
-        :stage-offset-x="stageOffsetX" :stage-offset-y="stageOffsetY" />
+        :stage-offset-x="stageOffsetX" :stage-offset-y="stageOffsetY"
+        :chinese-thanks="chineseThanks" />
       <div v-if="poincareLogoLayers" class="old-ed-poincare-logo" aria-hidden="true">
         <img class="old-ed-poincare-layer" data-poincare-layer="ring"
           :src="poincareLogoLayers.ring.src" :style="poincareLogoLayers.ring.style"

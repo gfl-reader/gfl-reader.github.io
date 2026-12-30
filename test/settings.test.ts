@@ -31,6 +31,8 @@ describe('reader settings normalization', () => {
       pvVolume: 0.9,
       textSize: 125,
       uiSize: 80,
+      controlSize: 130,
+      textboxSize: 65,
       lineSpacing: 1.7,
       readingFont: 'Georgia',
       language: 'zh',
@@ -59,6 +61,8 @@ describe('reader settings normalization', () => {
       pvVolume: 0.9,
       textSize: 125,
       uiSize: 80,
+      controlSize: 130,
+      textboxSize: 65,
       lineSpacing: 1.7,
       readingFont: 'Georgia',
       language: 'zh',
@@ -119,6 +123,10 @@ describe('reader settings normalization', () => {
     expect(DEFAULT_SETTINGS.uiSize).toBe(100);
     expect(normalizeSettings({ uiSize: 1 }).uiSize).toBe(50);
     expect(normalizeSettings({ uiSize: 'big' }).uiSize).toBe(100);
+    expect(DEFAULT_SETTINGS.controlSize).toBe(100);
+    expect(DEFAULT_SETTINGS.textboxSize).toBe(100);
+    expect(normalizeSettings({ controlSize: 10 }).controlSize).toBe(50);
+    expect(normalizeSettings({ textboxSize: 999 }).textboxSize).toBe(150);
     expect(normalizeSettings({ textHeight: 8 }).textHeight).toBe(24);
   });
 
