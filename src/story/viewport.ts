@@ -97,6 +97,16 @@ export function rotatedScreenToLogicalPoint(
   };
 }
 
+/** True on WebKit/Safari without a Chromium engine (UI font double-condense guard). */
+export function usesWebkitFontEngine(): boolean {
+  if (typeof navigator === 'undefined') {
+    return false;
+  }
+  const ua = navigator.userAgent;
+  return /Safari/i.test(ua)
+    && !/Chrome|Chromium|Edg\/|OPR\/|SamsungBrowser/i.test(ua);
+}
+
 /** True on iOS/iPadOS Safari (including iPadOS pretending to be macOS). */
 export function isIosDevice(): boolean {
   if (typeof navigator === 'undefined') {

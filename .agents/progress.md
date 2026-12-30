@@ -2426,3 +2426,12 @@ eader-behavior-regressions.test.ts, dvance-hold.test.ts) exit0. 	est/reader-beh
 - UI scaling: one 1920x1080 short-edge reference unit drives dialogue/typography at all aspects and rotations; persisted textHeight/textWidth now scale with the viewport and can be reset by dblclick/resetAppearance. Toolbox/timeline use 1.5x baked base metrics with a 0.55 phone floor. Tololo and horizontal READER wordmark visible on mobile home; TOC rhomb restored to U+25C6, nav divider and faint rail alignment added, tabs wrap without horizontal scrollbar; stage loader restored to original bottom-right rule; continue-ring uses the same corner unit.
 - Cleanup: removed 43 unused old-ED crop sprites, local.patch, SpriteSelector.vue, native-common-fx-timeline.json, 50 dead exports and window.exportChart; moved malformed root research dumps back into gitignored .scratch/. README/docs updated (uv, features, checks, Google Fonts unicode-range woff2).
 - Verification: pnpm type-check, pnpm lint:check (0 errors, 2 pre-existing warnings), pnpm exec vitest run test --exclude .scratch/** (162 files / 5616 tests), pnpm build-only, pnpm build-viewer, chart-cache --check (297 chapters/3878 nodes/3649 edges), byte-identical chapter catalogs, git diff --check all pass.
+
+
+## 2026-12-29 Round 136 — Safari notch/font/comm presentation fixes
+
+- Removed double-counted forced-landscape notch padding on #app; capped --stage-safe-* and rotated modal padding to small guards (logical left = physical status bar).
+- Added html.webkit-ui class (usesWebkitFontEngine) to disable double-condense font-stretch/scaleX on WebKit; GFNovecentowideBook stays condensed.
+- Removed stale backdrop-filter from reader toolbox/timeline buttons/panel to prevent retained blur on background swaps.
+- Converted CommBoxArt longhand `translate` keyframes/base/transition to `transform: translate(-50%,-50%) translateX(...)` so Safari plays the comm entrance animation at the right position; check found no other longhand translate uses.
+- CI OOM fix: NODE_OPTIONS=--max-old-space-size=4096 in workflow and serial build-editor; verified pnpm build with CI env (137.6 s).

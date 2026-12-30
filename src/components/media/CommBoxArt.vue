@@ -927,10 +927,10 @@ onUnmounted(() => {
   height: calc(var(--cu) * 825);
   box-sizing: border-box;
   overflow: hidden;
-  transform: translate(-50%, -50%);
-  translate: calc(var(--cu) * (var(--comm-raw) - 79)) 0;
+  transform: translate(-50%, -50%)
+    translateX(calc(var(--cu) * (var(--comm-raw) - 79)));
   transition:
-    translate var(--comm-move-duration, 233.333ms) linear,
+    transform var(--comm-move-duration, 233.333ms) linear,
     height var(--comm-height-duration, 66.667ms) linear;
   background: transparent;
   isolation: isolate;
@@ -960,7 +960,8 @@ onUnmounted(() => {
 }
 .story-background.node-sprites-reveal-pending .sprites .sprite.comm-box .comm-card {
   height: calc(var(--cu) * 273);
-  translate: calc(var(--cu) * var(--comm-raw)) 0;
+  transform: translate(-50%, -50%)
+    translateX(calc(var(--cu) * var(--comm-raw)));
   transition: none;
 }
 .comm-white {
@@ -1130,119 +1131,120 @@ onUnmounted(() => {
   0% {
     height: calc(var(--cu) * 273);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw))) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw))));
   }
   7.1429% {
     height: calc(var(--cu) * 438.6);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 5.642857)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 5.642857)));
   }
   14.2857% {
     height: calc(var(--cu) * 604.2);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 11.285714)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 11.285714)));
   }
   21.4286% {
     height: calc(var(--cu) * 769.8);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 16.928571)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 16.928571)));
   }
   28.5714% {
     height: calc(var(--cu) * 825);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 22.571429)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 22.571429)));
   }
   35.7143% {
     height: calc(var(--cu) * 825);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 28.214286)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 28.214286)));
   }
   42.8571% {
     height: calc(var(--cu) * 825);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 33.857143)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 33.857143)));
   }
   50% {
     height: calc(var(--cu) * 825);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 39.5)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 39.5)));
   }
   57.1429% {
     height: calc(var(--cu) * 825);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 45.142857)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 45.142857)));
   }
   64.2857% {
     height: calc(var(--cu) * 825);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 50.785714)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 50.785714)));
   }
   71.4286% {
     height: calc(var(--cu) * 825);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 56.428571)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 56.428571)));
   }
   78.5714% {
     height: calc(var(--cu) * 825);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 62.071429)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 62.071429)));
   }
   85.7143% {
     height: calc(var(--cu) * 825);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 67.714286)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 67.714286)));
   }
   92.8571% {
     height: calc(var(--cu) * 825);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 73.357143)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 73.357143)));
   }
   100% {
     height: calc(var(--cu) * 825);
     opacity: 1;
-    translate: calc(var(--cu) * (var(--comm-raw) - 79)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 79)));
   }
 }
 @keyframes comm-hide {
   0% {
     height: calc(var(--cu) * 825);
     opacity: 0.6;
-    translate: calc(var(--cu) * (var(--comm-raw) - 79)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 79)));
   }
   14.2857% {
     height: calc(var(--cu) * 658.5);
     opacity: 0.2;
-    translate: calc(var(--cu) * (var(--comm-raw) - 67.714286)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 67.714286)));
   }
   28.5714% {
     height: calc(var(--cu) * 492);
     opacity: 0;
-    translate: calc(var(--cu) * (var(--comm-raw) - 56.428571)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 56.428571)));
   }
   42.8571% {
     height: calc(var(--cu) * 325.5);
     opacity: 0;
-    translate: calc(var(--cu) * (var(--comm-raw) - 45.142857)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 45.142857)));
   }
   57.1429% {
     height: calc(var(--cu) * 270);
     opacity: 0;
-    translate: calc(var(--cu) * (var(--comm-raw) - 33.857143)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 33.857143)));
   }
   71.4286% {
     height: calc(var(--cu) * 270);
     opacity: 0;
-    translate: calc(var(--cu) * (var(--comm-raw) - 22.571429)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 22.571429)));
   }
   85.7143% {
     height: calc(var(--cu) * 270);
     opacity: 0;
-    translate: calc(var(--cu) * (var(--comm-raw) - 11.285714)) 0;
+    transform: translate(-50%, -50%) translateX(calc(var(--cu) * (var(--comm-raw) - 11.285714)));
   }
   100% {
     height: calc(var(--cu) * 270);
     opacity: 0;
-    translate: calc(var(--cu) * var(--comm-raw)) 0;
+    transform: translate(-50%, -50%)
+    translateX(calc(var(--cu) * var(--comm-raw)));
   }
 }
 /* Split L-bracket ends: each tip is one stationary fused shape matching the

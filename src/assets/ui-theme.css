@@ -103,6 +103,11 @@ body {
 /* Seamless 1px chamfered frame: the outer polygon paints the border colour and
  * ::before fills the 1px-inset region with a parallel diagonal, so the 45°
  * stroke matches the straight edges exactly at every width and DPR. */
+/* GFNovecentowideBook is already condensed; WebKit must not double-squish it. */
+html.webkit-ui * {
+  font-stretch: normal;
+}
+
 .menu-button {
   --button-height: 26px;
   --menu-chamfer: calc(var(--button-height) * 0.27);

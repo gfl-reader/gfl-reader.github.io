@@ -2201,10 +2201,12 @@ onUnmounted(() => {
     --viewport-height: 100dvw;
     /* Rotated 90deg: logical top/right/bottom/left map to physical
      * right/bottom/left/top, matching native landscape safe-area placement. */
-    --stage-safe-top: env(safe-area-inset-right, 0px);
-    --stage-safe-right: env(safe-area-inset-bottom, 0px);
-    --stage-safe-bottom: env(safe-area-inset-left, 0px);
-    --stage-safe-left: env(safe-area-inset-top, 0px);
+    /* Small notch/status-bar guard on the logical LEFT (physical top),
+     * capped so it never opens a large gap beside the toolbox. */
+    --stage-safe-top: min(env(safe-area-inset-right, 0px), 12px);
+    --stage-safe-right: min(env(safe-area-inset-bottom, 0px), 12px);
+    --stage-safe-bottom: min(env(safe-area-inset-left, 0px), 12px);
+    --stage-safe-left: min(env(safe-area-inset-top, 0px), 20px);
   }
 }
 
@@ -2287,8 +2289,6 @@ onUnmounted(() => {
   height: var(--toolbar-button);
   padding: 0;
   position: relative;
-  backdrop-filter: blur(3px) saturate(0.88);
-  -webkit-backdrop-filter: blur(3px) saturate(0.88);
   box-shadow: 0 0 9px rgba(0, 0, 0, 0.55), 0 0 4.5px rgba(0, 0, 0, 0.55);
   filter: none;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -2376,6 +2376,10 @@ onUnmounted(() => {
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.8), 0 0 6px rgba(0, 0, 0, 0.45);
   transform: scaleX(0.8);
   transform-origin: right bottom;
+}
+html.webkit-ui .story-background .button-slot button > span {
+  font-stretch: normal;
+  transform: none;
 }
 .story-background .button-slot button.toggled > span {
   color: #fdb300;
@@ -3122,14 +3126,6 @@ onUnmounted(() => {
     height: 100vw;
     width: 100dvh;
     height: 100dvw;
-    /* iOS Safari cannot hide the status bar outside standalone PWA mode.
-     * Reserve the physical status-bar / notch edges inside the rotated box:
-     * logical top/right/bottom/left map to physical right/bottom/left/top. */
-    box-sizing: border-box;
-    padding-top: env(safe-area-inset-right, 0px);
-    padding-right: env(safe-area-inset-bottom, 0px);
-    padding-bottom: env(safe-area-inset-left, 0px);
-    padding-left: env(safe-area-inset-top, 0px);
     transform: rotate(90deg) translateY(-100%);
     transform-origin: top left;
     overflow: hidden;

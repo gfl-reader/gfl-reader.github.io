@@ -219,7 +219,9 @@ test('comm card slides between slots and suppresses scanlines when unfocused', (
   assert.include(component, '.story-background.node-sprites-reveal-pending .sprites .sprite.comm-box {\n  opacity: 0;\n}');
   assert.include(component, '.story-background.node-sprites-reveal-pending .sprites .sprite.comm-box .comm-card {');
   assert.include(component, 'height: calc(var(--cu) * 273);');
-  assert.include(component, 'translate: calc(var(--cu) * var(--comm-raw)) 0;');
+  assert.include(component, 'transform: translate(-50%, -50%)');
+  assert.include(component, 'translateX(calc(var(--cu) * var(--comm-raw)))');
+  assert.notInclude(component, 'translate: calc(');
 });
 
 test('glitch burst runs native ranges at the native 60 Hz frame cadence', () => {

@@ -65,7 +65,7 @@ import {
   isCompactViewport, READER_DEFAULT_TEXT_VMIN, READER_HEADER_VMIN,
 } from '../../story/readerLayout';
 import {
-  isIosDevice, logicalViewportSize, readerViewportScale,
+  isIosDevice, logicalViewportSize, readerViewportScale, usesWebkitFontEngine,
   UI_REFERENCE_VMIN, usesLandscapeLockControl,
 } from '../../story/viewport';
 import {
@@ -3778,6 +3778,7 @@ function updateViewport() {
     '--reader-control-scale',
     String(Math.max(0.55, viewportScale) * (settings.uiSize / 100)),
   );
+  root.classList.toggle('webkit-ui', usesWebkitFontEngine());
   root.dataset.logicalCompact = String(isCompactViewport(logical.width, logical.height));
   root.dataset.timelineCompact = String(
     timelineUsesCompactLayout(logical.width, logical.height),
@@ -4458,8 +4459,6 @@ onUnmounted(() => {
   background: rgba(17, 17, 22, 0.62);
   border: 1px solid #fff;
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(2px) saturate(0.88);
-  -webkit-backdrop-filter: blur(2px) saturate(0.88);
   text-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.45);
 }
 .timeline-panel-head {

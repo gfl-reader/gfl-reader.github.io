@@ -576,8 +576,6 @@ onUnmounted(() => {
     calc(100% - calc(var(--timeline-chamfer) * var(--timeline-scale)) + 1.05px) 0,
     100% calc(calc(var(--timeline-chamfer) * var(--timeline-scale)) - 1.05px),
     100% 100%, 0 100%);
-  backdrop-filter: blur(3px) saturate(0.88);
-  -webkit-backdrop-filter: blur(3px) saturate(0.88);
   transition: background-color 0.15s ease;
 }
 .timeline-toggle::after {
@@ -688,8 +686,6 @@ onUnmounted(() => {
   box-shadow: inset 0 0 0 1px var(--volume-border);
   clip-path: polygon(100% 0, calc(var(--volume-chamfer) - 0.7px) 0,
     0 calc(var(--volume-chamfer) - 0.7px), 0 100%, 100% 100%);
-  backdrop-filter: blur(2px) saturate(0.88);
-  -webkit-backdrop-filter: blur(2px) saturate(0.88);
   transition: opacity 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 /* Draw the clipped top-left chamfer stroke that the inset border cannot. */
