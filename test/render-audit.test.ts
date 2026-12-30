@@ -50,7 +50,7 @@ describe('cross-engine render audit', () => {
     );
     expect(backdrop).toContain('z-index: 0;');
     expect(backdrop).toContain('clip-path: polygon(');
-    expect(backdrop).not.toContain('backdrop-filter');
+    expect(backdrop).toContain('backdrop-filter: blur(3px) saturate(0.88);');
     const frame = videoLayer.slice(
       videoLayer.indexOf('.timeline-toggle svg.timeline-frame {'),
       videoLayer.indexOf('.timeline-toggle svg.timeline-frame path'),

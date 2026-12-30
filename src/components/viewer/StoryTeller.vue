@@ -4313,7 +4313,7 @@ onUnmounted(() => {
         :ending-id="oldEdSongId" :song-started-at="oldEdSongStartedAt" />
       <div class="boss-cutin-curtain" :class="{ white: cutinCurtainWhite }"
         :style="{ opacity: cutinCurtainOpacity }" aria-hidden="true"></div>
-      <story-video-layer :runtime="videoRuntime"
+      <story-video-layer :runtime="videoRuntime" :background-url="background"
         @native-start="onNativeVideoStart" @finish="onStoryVideoFinish"
         @credits-dismiss="dismissCreditsWithFade" />
       <div v-if="showResumePrompt && !loading && !preloading && !navigationPending"
@@ -4459,6 +4459,8 @@ onUnmounted(() => {
   background: rgba(17, 17, 22, 0.62);
   border: 1px solid #fff;
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px) saturate(0.88);
+  -webkit-backdrop-filter: blur(2px) saturate(0.88);
   text-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.45);
 }
 .timeline-panel-head {

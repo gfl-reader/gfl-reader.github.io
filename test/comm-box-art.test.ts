@@ -190,7 +190,7 @@ test('comm card slides between slots and suppresses scanlines when unfocused', (
     component.indexOf('.comm-card {'),
     component.indexOf('.sprite.comm-box.sprite-enter-active .comm-card {'),
   );
-  assert.include(cardRule, 'translate var(--comm-move-duration, 233.333ms) linear');
+  assert.include(cardRule, 'transform var(--comm-move-duration, 233.333ms) linear');
   assert.include(cardRule, 'height var(--comm-height-duration, 66.667ms) linear;');
   const rootRule = component.slice(
     component.indexOf('.sprite.comm-box {'),

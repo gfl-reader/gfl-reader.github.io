@@ -18,6 +18,8 @@ import NativeOldEdCreditsLayer from './NativeOldEdCreditsLayer.vue';
 const props = defineProps<{
   /** Shared runtime: native StoryTeller cues and event PV/ED routes. */
   runtime: StoryVideoRuntimeHandle;
+  /** Background key used to force a fresh WebKit backdrop snapshot on swaps. */
+  backgroundUrl?: string;
 }>();
 
 // eslint-disable-next-line no-spaced-func
@@ -449,7 +451,7 @@ onUnmounted(() => {
   </div>
   </transition>
 
-  <div v-if="overlayMedia" class="video-volume-widget"
+  <div :key="`volume:${backgroundUrl}`" v-if="overlayMedia" class="video-volume-widget"
     @click.stop @mousedown.stop>
     <span class="video-volume-label">Volume</span>
     <input type="range" min="0" max="100" step="1" aria-label="Volume" title="Volume"
@@ -457,7 +459,8 @@ onUnmounted(() => {
       @change="onVolumeChange" />
   </div>
 
-  <div v-if="skipVisible" class="timeline-widget video-skip-mode">
+  <div :key="`timeline:${backgroundUrl}`" v-if="skipVisible"
+    class="timeline-widget video-skip-mode">
     <button ref="skipButtonEl" type="button" class="timeline-toggle video-skip"
       :aria-label="credits ? 'Skip credits'
         : slowShock ? 'Skip ending credits'
@@ -576,6 +579,8 @@ onUnmounted(() => {
     calc(100% - calc(var(--timeline-chamfer) * var(--timeline-scale)) + 1.05px) 0,
     100% calc(calc(var(--timeline-chamfer) * var(--timeline-scale)) - 1.05px),
     100% 100%, 0 100%);
+  backdrop-filter: blur(3px) saturate(0.88);
+  -webkit-backdrop-filter: blur(3px) saturate(0.88);
   transition: background-color 0.15s ease;
 }
 .timeline-toggle::after {
@@ -667,6 +672,8 @@ onUnmounted(() => {
   z-index: 21;
   isolation: isolate;
   opacity: 0.18;
+  backdrop-filter: blur(2px) saturate(0.88);
+  -webkit-backdrop-filter: blur(2px) saturate(0.88);
   display: flex;
   align-items: center;
   gap: 8px;

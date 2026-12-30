@@ -2002,7 +2002,7 @@ onUnmounted(() => {
         </filter>
       </defs>
     </svg>
-    <div class="button-slot" v-show="!history">
+    <div :key="`buttons:${backgroundUrl}`" class="button-slot" v-show="!history">
       <slot></slot>
     </div>
     <slot name="topRight"></slot>
@@ -2289,6 +2289,8 @@ onUnmounted(() => {
   height: var(--toolbar-button);
   padding: 0;
   position: relative;
+  backdrop-filter: blur(3px) saturate(0.88);
+  -webkit-backdrop-filter: blur(3px) saturate(0.88);
   box-shadow: 0 0 9px rgba(0, 0, 0, 0.55), 0 0 4.5px rgba(0, 0, 0, 0.55);
   filter: none;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
