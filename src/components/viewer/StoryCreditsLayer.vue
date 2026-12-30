@@ -152,7 +152,7 @@ function spanStyle(span: CreditsSpan): Record<string, string> {
   overflow: hidden;
   color: #fff;
   /* Native AVGCreditsController renders centered serif text on black. */
-  font-family: 'Times New Roman', Times, Georgia, serif;
+  font-family: 'Times New Roman', 'Tinos', serif;
   font-size: clamp(16px, calc(var(--viewport-width, 100vw) * 0.03516), 120px);
   font-weight: 400;
   line-height: 1.25;

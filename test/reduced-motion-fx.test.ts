@@ -238,7 +238,7 @@ describe('"Disable animations" is the master presentation switch', () => {
     expect(simulator).toContain('drawer-master-motion');
     // All existing bindings/controls remain present.
     [
-      'textSize', 'uiSize', 'controlSize', 'textboxSize', 'lineSpacing', 'readingFont', 'textSpeed',
+      'textSize', 'controlSize', 'textboxSize', 'lineSpacing', 'readingFont', 'textSpeed',
       'autoDelay', 'volumePercent',
       'bgmVolumePercent', 'sfxVolumePercent', 'pvVolumePercent',
       'zoomBackgrounds', 'zoomCgs', 'cgVisible', 'reduceMotion',

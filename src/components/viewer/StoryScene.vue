@@ -181,11 +181,11 @@ function fitNarratorName() {
   const { width, height } = viewportSize.value;
   const vmin = UI_REFERENCE_VMIN * readerViewportScale(width, height)
     * (settings.textboxSize / 100);
-  // Raised tab ends at the 45.08vmin bevel; text starts 4.3vmin in. Both
-  // scale with the UI size, while the name font also scales with text size.
-  const uiScale = settings.uiSize / 100;
-  const availableWidth = Math.max(1, (45.08 * uiScale - 4.3 - 2.8) * vmin);
-  const availableHeight = Math.max(1, 3.657 * uiScale * vmin);
+  // Raised tab ends at the 45.08vmin bevel; text starts 4.3vmin in. vmin
+  // already carries the Textbox size multiplier, so bracket proportions are
+  // fixed while the whole textbox area scales uniformly.
+  const availableWidth = Math.max(1, (45.08 - 4.3 - 2.8) * vmin);
+  const availableHeight = Math.max(1, 3.657 * vmin);
   // Keep the full name size until it would exceed the bracket; then shrink
   // only as much as needed on either axis.
   const widthFit = (availableWidth / naturalWidth) * 0.97;
@@ -754,13 +754,12 @@ const dialogOutlinePoints = computed(() => {
   if (width <= 0 || height <= 0 || unit <= 0) {
     return '';
   }
-  const uiScale = settings.uiSize / 100;
   const edge = unit * 0.211;
   const half = edge / 2;
   const bevelK = Math.SQRT2 - 1;
-  const bevelStart = unit * 41.42 * uiScale;
-  const bevelEnd = unit * 45.08 * uiScale;
-  const bevelY = unit * 3.657 * uiScale;
+  const bevelStart = unit * 41.42;
+  const bevelEnd = unit * 45.08;
+  const bevelY = unit * 3.657;
   const points: [number, number][] = [
     [half, half],
     [bevelStart - bevelK * half, half],
@@ -1869,7 +1868,7 @@ onMounted(() => {
     dialogFrameObserver.observe(dialogBg.value);
   }
   window.addEventListener('resize', measureDialogFrame);
-  watch([() => settings.uiSize, () => settings.textboxSize], () => {
+  watch(() => settings.textboxSize, () => {
     nextTick(() => {
       fitNarratorName();
       measureDialogFrame();
@@ -2394,24 +2393,14 @@ onUnmounted(() => {
   right: calc(6px * var(--toolbar-scale));
   bottom: 0;
   color: #cdd0ce;
-  font-family: 'Bahnschrift Light', 'Bahnschrift', 'GFNovecentowideBook',
-    'Roboto Condensed', 'Arial Narrow', 'Avenir Next Condensed', sans-serif;
-  font-stretch: condensed;
+  font-family: 'Bahnschrift Light', 'Barlow', sans-serif;
   font-size: var(--toolbar-label-size);
-  font-weight: 200;
+  font-weight: 300;
+  font-stretch: normal;
   line-height: 1;
   letter-spacing: 0;
   text-transform: uppercase;
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.8), 0 0 6px rgba(0, 0, 0, 0.45);
-  transform: scaleX(0.8);
-  transform-origin: right bottom;
-}
-html:not(.has-bahnschrift) .story-background .button-slot button > span {
-  font-family: 'Avenir Next Condensed', 'Roboto Condensed',
-    'GFNovecentowideBook', 'Helvetica Neue Condensed', 'Arial Narrow', sans-serif;
-  font-weight: 300;
-  font-stretch: normal;
-  transform: none;
 }
 .story-background .button-slot button.toggled > span {
   color: #fdb300;
@@ -2553,7 +2542,7 @@ html:not(.has-bahnschrift) .story-background .button-slot button > span {
     * var(--reader-textbox-scale, 1));
   /* Speaker-tab chrome unit: the raised name tab, its text box and the
    * orange accent shrink together with the UI size setting. */
-  --dialog-ui-vmin: calc(var(--dialog-vmin) * var(--reader-ui-scale, 1));
+  --dialog-ui-vmin: var(--dialog-vmin);
   --dialog-min-inset: 10px;
   --dialog-safe-left: max(
     clamp(var(--dialog-min-inset), calc(2 * var(--dialog-vmin)), 16px),
@@ -2591,7 +2580,7 @@ html:not(.has-bahnschrift) .story-background .button-slot button > span {
    * On Firefox, using online fonts with AnimatedText seems to cause flickering text.
    */
   font-family:
-    'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', 'Noto Sans', sans-serif;
+    'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif;
   font-size: calc(4.167 * var(--dialog-vmin));
   color: #f5f6f5;
 }

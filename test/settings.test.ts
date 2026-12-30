@@ -60,7 +60,6 @@ describe('reader settings normalization', () => {
       sfxVolume: 0.7,
       pvVolume: 0.9,
       textSize: 125,
-      uiSize: 80,
       controlSize: 130,
       textboxSize: 65,
       lineSpacing: 1.7,
@@ -99,7 +98,8 @@ describe('reader settings normalization', () => {
       autoDelay: 0.2,
       volume: 1,
       textSize: 180,
-      uiSize: 150,
+      controlSize: 150,
+      textboxSize: 150,
       lineSpacing: 2.2,
       readingFont: 'Badfont',
     });
@@ -120,13 +120,14 @@ describe('reader settings normalization', () => {
     expect(normalizeSettings({ holdToSkim: false }).holdToSkim).toBe(false);
     expect(normalizeSettings({ textSize: 5 }).textSize).toBe(60);
     expect(normalizeSettings({ textSize: 30 }).textSize).toBe(60);
-    expect(DEFAULT_SETTINGS.uiSize).toBe(100);
-    expect(normalizeSettings({ uiSize: 1 }).uiSize).toBe(50);
-    expect(normalizeSettings({ uiSize: 'big' }).uiSize).toBe(100);
     expect(DEFAULT_SETTINGS.controlSize).toBe(100);
     expect(DEFAULT_SETTINGS.textboxSize).toBe(100);
     expect(normalizeSettings({ controlSize: 10 }).controlSize).toBe(50);
     expect(normalizeSettings({ textboxSize: 999 }).textboxSize).toBe(150);
+    expect(normalizeSettings({ uiSize: 1 }))
+      .toMatchObject({ controlSize: 50, textboxSize: 50 });
+    expect(normalizeSettings({ uiSize: 'big' }))
+      .toMatchObject({ controlSize: 100, textboxSize: 100 });
     expect(normalizeSettings({ textHeight: 8 }).textHeight).toBe(24);
   });
 

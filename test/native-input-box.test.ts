@@ -61,8 +61,7 @@ describe('native InputBox password prompt', () => {
     const box = read('../src/components/viewer/NativeInputBox.vue');
     expect(box).toContain("font-family: 'GFNovecentowideMedium';");
     expect(box).toContain("url('/fonts/native/Novecentowide-Medium.otf') format('opentype');");
-    expect(box).toContain("font-family: 'GFNovecentowideMedium', 'Bahnschrift', 'Arial Narrow', sans-serif;");
-    expect(box).not.toContain("font-family: 'Bahnschrift', 'Arial Narrow', sans-serif;");
+    expect(box).toContain("font-family: 'GFNovecentowideMedium', 'Bahnschrift', 'D-DIN', sans-serif;");
   });
 
   it('implements keypad entry, deletion, submission, errors and advancing on success', () => {

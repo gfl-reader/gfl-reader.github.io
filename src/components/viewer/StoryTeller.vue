@@ -62,10 +62,10 @@ import {
   timelineUsesCompactLayout,
 } from '../../story/timelineProgress';
 import {
-  isCompactViewport, READER_DEFAULT_TEXT_VMIN, READER_HEADER_VMIN,
+  isCompactViewport, READER_DEFAULT_TEXT_VMIN,
 } from '../../story/readerLayout';
 import {
-  browserChromeGuard, hasBahnschrift, isIosDevice, logicalViewportSize,
+  browserChromeGuard, isIosDevice, logicalViewportSize,
   readerViewportScale, usesWebkitFontEngine,
   UI_REFERENCE_VMIN, usesLandscapeLockControl,
 } from '../../story/viewport';
@@ -3780,7 +3780,6 @@ function updateViewport() {
     '--reader-control-scale',
     String(Math.max(0.55, viewportScale) * controlScale),
   );
-  document.documentElement.classList.toggle('has-bahnschrift', hasBahnschrift());
   root.classList.toggle('webkit-ui', usesWebkitFontEngine());
   root.style.setProperty(
     '--stage-chrome-guard',
@@ -3792,7 +3791,7 @@ function updateViewport() {
     timelineUsesCompactLayout(logical.width, logical.height),
   );
 }
-watch(() => [settings.uiSize, settings.controlSize, settings.textboxSize], updateViewport);
+watch(() => [settings.controlSize, settings.textboxSize], updateViewport);
 
 /** Logical (unrotated) viewport; reactive to resize, orientation and lock. */
 // Toggling settings.landscapeLock calls updateViewport(), which replaces the
@@ -3824,13 +3823,10 @@ const timelineAriaLabel = computed(() => {
 
 function defaultTextHeight() {
   const { width, height } = logicalViewport.value;
-  // Same native header math driven by the single 1920x1080 reference unit:
-  // a smaller UI size shrinks the narrator row and top margin, and the text
-  // viewport reclaims that space so its first line starts higher up.
-  const uiScale = settings.uiSize / 100;
+  // Native header math driven by the single 1920x1080 reference unit;
+  // textHeight() applies the Textbox size multiplier uniformly.
   const unit = UI_REFERENCE_VMIN * readerViewportScale(width, height);
-  return (READER_DEFAULT_TEXT_VMIN + READER_HEADER_VMIN * (1 - uiScale))
-    * unit;
+  return READER_DEFAULT_TEXT_VMIN * unit;
 }
 
 const textHeight = computed(() => {
@@ -3846,7 +3842,7 @@ const textHeight = computed(() => {
   return `${baseHeight * scale * boxScale}px`;
 });
 const typographyRevision = computed(() => (
-  `${settings.textSize}:${settings.uiSize}:${settings.controlSize}:${settings.textboxSize}:${settings.lineSpacing}:${settings.readingFont}`
+  `${settings.textSize}:${settings.textboxSize}:${settings.lineSpacing}:${settings.readingFont}`
 ));
 
 function updateTextHeight(height: number) {

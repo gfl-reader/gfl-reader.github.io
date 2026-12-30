@@ -3,11 +3,7 @@ import {
   afterEach, describe, expect, it,
 } from 'vitest';
 
-import {
-  defaultReaderTextHeight,
-  READER_HEADER_VMIN,
-  readerDialogVmin,
-} from '../src/story/readerLayout';
+import { defaultReaderTextHeight } from '../src/story/readerLayout';
 
 import {
   applyAppearance,
@@ -26,18 +22,24 @@ const settingsSource = read('../src/story/settings.ts');
 describe('reader UI size and speaker typography', () => {
   afterEach(() => {
     settings.textSize = DEFAULT_SETTINGS.textSize;
-    settings.uiSize = DEFAULT_SETTINGS.uiSize;
+    settings.controlSize = DEFAULT_SETTINGS.controlSize;
+    settings.textboxSize = DEFAULT_SETTINGS.textboxSize;
     settings.readingFont = DEFAULT_SETTINGS.readingFont;
     delete (globalThis as { document?: unknown }).document;
   });
 
-  it('normalizes the UI size setting with a 100% default and sane bounds', () => {
-    expect(DEFAULT_SETTINGS.uiSize).toBe(100);
-    expect(normalizeSettings(undefined).uiSize).toBe(100);
-    expect(normalizeSettings({ uiSize: 75 }).uiSize).toBe(75);
-    expect(normalizeSettings({ uiSize: 1 }).uiSize).toBe(50);
-    expect(normalizeSettings({ uiSize: 999 }).uiSize).toBe(150);
-    expect(normalizeSettings({ uiSize: 'large' }).uiSize).toBe(100);
+  it('normalizes Controls size and Textbox size and migrates legacy UI size', () => {
+    expect(DEFAULT_SETTINGS.controlSize).toBe(100);
+    expect(DEFAULT_SETTINGS.textboxSize).toBe(100);
+    expect(normalizeSettings(undefined).controlSize).toBe(100);
+    expect(normalizeSettings(undefined).textboxSize).toBe(100);
+    expect(normalizeSettings({ controlSize: 75, textboxSize: 125 }))
+      .toMatchObject({ controlSize: 75, textboxSize: 125 });
+    expect(normalizeSettings({ controlSize: 1, textboxSize: 999 }))
+      .toMatchObject({ controlSize: 50, textboxSize: 150 });
+    // Old backups with one UI size slider seed both split sliders.
+    expect(normalizeSettings({ uiSize: 75 }))
+      .toMatchObject({ controlSize: 75, textboxSize: 75 });
   });
 
   it('publishes the UI scale and reading font/text scale as CSS variables', () => {
@@ -50,25 +52,25 @@ describe('reader UI size and speaker typography', () => {
       },
     };
     settings.textSize = 80;
-    settings.uiSize = 60;
+    settings.textboxSize = 60;
     settings.readingFont = 'Georgia';
     applyAppearance();
     expect(properties.get('--reader-text-scale')).toBe('0.8');
     expect(properties.get('--reader-ui-scale')).toBe('0.6');
-    expect(properties.get('--reader-font')).toBe('"Georgia", \'Noto Sans SC\', sans-serif');
+    expect(properties.get('--reader-textbox-scale')).toBe('0.6');
+    expect(properties.get('--reader-font')).toBe('"Georgia", \'Gelasio\', sans-serif');
     expect(settingsSource).toMatch(/applyAppearance[\s\S]*'--reader-ui-scale'/);
   });
 
-  it('wires a UI size slider, keeps it in the reset, and refits on change', () => {
-    expect(simulator).toContain('<span>Speaker name size</span>');
-    expect(simulator).toMatch(/<span>Speaker name size<\/span>[\s\S]*?v-model\.number="settings\.uiSize"/);
-    expect(simulator).toContain('<span>Toolbox / Timeline size</span>');
-    expect(simulator).toMatch(/<span>Toolbox \/ Timeline size<\/span>[\s\S]*?v-model\.number="settings\.controlSize"/);
+  it('wires only Controls size and Textbox size sliders and keeps both in reset', () => {
+    expect(simulator).not.toContain('settings.uiSize');
+    expect(simulator).toContain('<span>Controls size</span>');
+    expect(simulator).toMatch(/<span>Controls size<\/span>[\s\S]*?v-model\.number="settings\.controlSize"/);
     expect(simulator).toContain('<span>Textbox size</span>');
     expect(simulator).toMatch(/<span>Textbox size<\/span>[\s\S]*?v-model\.number="settings\.textboxSize"/);
-    expect(simulator).toMatch(/function resetAppearance\(\) \{[\s\S]*?settings\.uiSize = 100;/);
-    expect(teller).toMatch(/settings\.textSize\}:\$\{settings\.uiSize\}:\$\{settings\.controlSize\}:\$\{settings\.textboxSize\}/);
-    expect(teller).toContain('settings.uiSize / 100');
+    expect(simulator).toMatch(/function resetAppearance\(\) \{[\s\S]*?settings\.controlSize = 100;/);
+    expect(simulator).toMatch(/function resetAppearance\(\) \{[\s\S]*?settings\.textboxSize = 100;/);
+    expect(teller).toMatch(/settings\.textSize\}:\$\{settings\.textboxSize\}/);
     expect(teller).toContain('settings.controlSize / 100');
     expect(teller).toContain('settings.textboxSize / 100');
     expect(simulator).toContain('<input type="range" min="60" max="180" step="5" v-model.number="settings.textSize" />');
@@ -87,9 +89,7 @@ describe('reader UI size and speaker typography', () => {
     expect(narratorRule).toContain('align-items: center;');
     expect(scene).toContain('transform: translateY(calc(2.2 * var(--dialog-ui-vmin)));');
     expect(scene).toContain('const naturalHeight = Math.max(1, span?.offsetHeight || element.scrollHeight);');
-    expect(scene).toContain(
-      '--dialog-ui-vmin: calc(var(--dialog-vmin) * var(--reader-ui-scale, 1));',
-    );
+    expect(scene).toContain('--dialog-ui-vmin: var(--dialog-vmin);');
   });
 
   it('scales the speaker tab, its hitbox and the orange accent with the UI size', () => {
@@ -105,13 +105,12 @@ describe('reader UI size and speaker typography', () => {
     expect(scene).toContain('width: min(100%, calc(45.08 * var(--dialog-ui-vmin)));');
     expect(scene).toContain('margin-left: calc(4.3 * var(--dialog-vmin));');
     // The SVG outline keeps matching the CSS-derived tab bevel.
-    expect(scene).toContain('const uiScale = settings.uiSize / 100;');
-    expect(scene).toContain('const bevelStart = unit * 41.42 * uiScale;');
-    expect(scene).toContain('const bevelEnd = unit * 45.08 * uiScale;');
-    expect(scene).toContain('const bevelY = unit * 3.657 * uiScale;');
+    expect(scene).toContain('const bevelStart = unit * 41.42;');
+    expect(scene).toContain('const bevelEnd = unit * 45.08;');
+    expect(scene).toContain('const bevelY = unit * 3.657;');
     // Name fitting keeps the speaker anchored at its original left offset
-    // while bounding long names by the scaled tab bevel.
-    expect(scene).toContain('(45.08 * uiScale - 4.3 - 2.8) * vmin');
+    // while bounding long names by the uniformly scaled tab bevel.
+    expect(scene).toContain('(45.08 - 4.3 - 2.8) * vmin');
   });
 
   it('scales the G.F.System mark with the UI size', () => {
@@ -148,17 +147,13 @@ describe('reader UI size and speaker typography', () => {
     );
   });
 
-  it('gives the dialogue text back the header space when the UI size shrinks', () => {
+  it('keeps the default dialogue height proportional to the viewport', () => {
     const width = 1280;
     const height = 800;
-    const vmin = readerDialogVmin(width, height, 'native');
     const normal = defaultReaderTextHeight(width, height, 'native', 1);
-    const small = defaultReaderTextHeight(width, height, 'native', 0.6);
-    expect(small - normal).toBeCloseTo(READER_HEADER_VMIN * 0.4 * vmin, 6);
-    expect(defaultReaderTextHeight(width, height, 'native', 1.5))
-      .toBeCloseTo(normal - READER_HEADER_VMIN * 0.5 * vmin, 6);
-    expect(defaultReaderTextHeight(width, height, 'normalized', 0.6))
-      .toBeGreaterThan(defaultReaderTextHeight(width, height, 'normalized', 1));
+    expect(normal).toBeGreaterThan(0);
+    expect(defaultReaderTextHeight(width, height, 'normalized', 1))
+      .toBeGreaterThan(0);
 
     const textRule = scene.slice(
       scene.indexOf('.dialog .text {'),

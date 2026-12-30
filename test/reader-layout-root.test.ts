@@ -26,6 +26,6 @@ describe('reader root sizing and removed script viewer', () => {
     expect(simulator).not.toContain('script-button');
     // Stage selection modal and settings drawer remain.
     expect(simulator).toContain('Stage selection');
-    expect(simulator).toContain('>Speaker name size<');
+    expect(simulator).toContain('>Controls size<');
   });
 });

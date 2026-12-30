@@ -75,14 +75,80 @@
   font-display: swap;
 }
 
+/* Self-hosted free UI/reading fallbacks (OFL / GUST / Liberation licenses
+ * shipped next to the font files in public/fonts/free). */
+@font-face {
+  font-family: 'D-DIN';
+  src: url('/fonts/free/D-DIN.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('/fonts/free/Barlow-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Liberation Sans Narrow';
+  src: url('/fonts/free/LiberationSansNarrow-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito Sans Condensed';
+  src: url('/fonts/free/NunitoSans.ttf') format('truetype');
+  font-weight: 100 900;
+  /* Variable width axis pinned to ~75% as the Avenir Next Condensed fallback. */
+  font-stretch: 75%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Tinos';
+  src: url('/fonts/free/Tinos-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gelasio';
+  src: url('/fonts/free/Gelasio.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TeX Gyre Heros';
+  src: url('/fonts/free/texgyreheros-regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TeX Gyre Heros Condensed';
+  src: url('/fonts/free/texgyreheroscn-regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Roboto Condensed';
+  src: url('/fonts/free/RobotoCondensed.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Shared chrome/homepage/timeline stacks stay on the original condensed UI
    * and Noto Sans SC faces. Native AVG fonts (PIDs 3191/3196/3197/...) are
    * applied explicitly only in reader-mode dialogue and InputBox styles. */
-  --font-ui: 'Bahnschrift', 'Bahnschrift Light', 'GFNovecentowideBook',
-    'Roboto Condensed', 'Arial Narrow', 'Avenir Next Condensed', 'Helvetica Neue', sans-serif;
-  --font-body: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB',
-    'Noto Sans', 'Microsoft YaHei', sans-serif;
+  --font-ui: 'Bahnschrift', 'D-DIN', sans-serif;
+  --font-body: 'Noto Sans SC', sans-serif;
   --font-cgtips: 'GFNotoSansHans', 'Noto Sans SC', sans-serif;
   --font-avg-language: 'GFMicrogrammaDMedExt', sans-serif;
   --menu-border: #c7cbc9;
@@ -103,16 +169,6 @@ body {
 /* Seamless 1px chamfered frame: the outer polygon paints the border colour and
  * ::before fills the 1px-inset region with a parallel diagonal, so the 45°
  * stroke matches the straight edges exactly at every width and DPR. */
-/* Only Windows ships Bahnschrift. Other engines use their native condensed
- * face at natural width so labels are not double-condensed by scaleX(). */
-html:not(.has-bahnschrift) {
-  --font-ui: 'Avenir Next Condensed', 'Roboto Condensed',
-    'GFNovecentowideBook', 'Helvetica Neue Condensed', 'Arial Narrow', sans-serif;
-}
-html:not(.has-bahnschrift) * {
-  font-stretch: normal;
-}
-
 .menu-button {
   --button-height: 26px;
   --menu-chamfer: calc(var(--button-height) * 0.27);

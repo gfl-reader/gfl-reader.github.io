@@ -172,7 +172,12 @@ const COMMON_READING_FONTS = [
   'Microsoft YaHei', 'SimSun', 'KaiTi', 'FangSong', 'DengXian',
   'PingFang SC', 'Songti SC', 'Hiragino Sans GB', 'Noto Serif SC',
 ];
-const fontOptions = ref<string[]>([]);
+// Shipped free fonts are always available; native system fonts are detected below.
+const fontOptions = ref<string[]>([
+  'D-DIN', 'Barlow', 'Liberation Sans Narrow', 'Nunito Sans Condensed',
+  'Roboto Condensed', 'Tinos', 'Gelasio',
+  'TeX Gyre Heros', 'TeX Gyre Heros Condensed',
+]);
 const availableReadingFonts = computed(() => {
   const families = new Set(fontOptions.value);
   if (settings.readingFont) {
@@ -227,7 +232,6 @@ function resetAppearance() {
   settings.textHeight = null;
   settings.textWidth = null;
   settings.textSize = 100;
-  settings.uiSize = 100;
   settings.controlSize = 100;
   settings.textboxSize = 100;
   settings.lineSpacing = 1.4;
@@ -2602,13 +2606,8 @@ async function importBackup(event: Event) {
             <input type="range" min="60" max="180" step="5" v-model.number="settings.textSize" />
             <span class="drawer-setting-value">{{ settings.textSize }}%</span>
           </div>
-          <div class="drawer-setting drawer-ui-size-setting">
-            <span>Speaker name size</span>
-            <input type="range" min="50" max="150" step="5" v-model.number="settings.uiSize" />
-            <span class="drawer-setting-value">{{ settings.uiSize }}%</span>
-          </div>
           <div class="drawer-setting">
-            <span>Toolbox / Timeline size</span>
+            <span>Controls size</span>
             <input type="range" min="50" max="150" step="5"
               v-model.number="settings.controlSize" />
             <span class="drawer-setting-value">{{ settings.controlSize }}%</span>

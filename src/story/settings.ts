@@ -56,11 +56,9 @@ export interface ViewerSettings {
   pvVolume: number;
   /** Dialogue text size multiplier, percentage of the base reading size. */
   textSize: number;
-  /** Dialogue speaker-tab size multiplier, percentage of the native header. */
-  uiSize: number;
-  /** Toolbox, timeline, G.F. System and spinner size multiplier, percent. */
+  /** Controls size multiplier (toolbox, timeline, G.F. System, spinner), percent. */
   controlSize: number;
-  /** Textbox frame size multiplier, percent of the viewport-consistent base. */
+  /** Textbox size multiplier (frame, speaker tab and header space), percent. */
   textboxSize: number;
   /** Dialogue line-height multiplier. */
   lineSpacing: number;
@@ -106,7 +104,6 @@ export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   sfxVolume: 1,
   pvVolume: 1,
   textSize: 100,
-  uiSize: 100,
   controlSize: 100,
   textboxSize: 100,
   lineSpacing: 1.4,
@@ -175,6 +172,8 @@ function optionalPixel(value: unknown, fallback: number | null, min: number): nu
  */
 export function normalizeSettings(raw: unknown): ViewerSettings {
   const value = raw && typeof raw === 'object' ? raw as Record<string, unknown> : {};
+  // Old backups had one "UI size" slider; seed both split sliders from it.
+  const legacyUiSize = finiteNumber(value.uiSize, DEFAULT_SETTINGS.controlSize, 50, 150);
   return {
     textHeight: optionalPixel(value.textHeight, DEFAULT_SETTINGS.textHeight, 24),
     textWidth: optionalPixel(value.textWidth, DEFAULT_SETTINGS.textWidth, 180),
@@ -194,9 +193,8 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
     sfxVolume: finiteNumber(value.sfxVolume, DEFAULT_SETTINGS.sfxVolume, 0, 1),
     pvVolume: finiteNumber(value.pvVolume, DEFAULT_SETTINGS.pvVolume, 0, 1),
     textSize: finiteNumber(value.textSize, DEFAULT_SETTINGS.textSize, 60, 180),
-    uiSize: finiteNumber(value.uiSize, DEFAULT_SETTINGS.uiSize, 50, 150),
-    controlSize: finiteNumber(value.controlSize, DEFAULT_SETTINGS.controlSize, 50, 150),
-    textboxSize: finiteNumber(value.textboxSize, DEFAULT_SETTINGS.textboxSize, 50, 150),
+    controlSize: finiteNumber(value.controlSize, legacyUiSize, 50, 150),
+    textboxSize: finiteNumber(value.textboxSize, legacyUiSize, 50, 150),
     lineSpacing: finiteNumber(value.lineSpacing, DEFAULT_SETTINGS.lineSpacing, 1, 2.2),
     readingFont: typeof value.readingFont === 'string'
       ? [...value.readingFont]
@@ -262,13 +260,32 @@ export function resolveMotion(prefs: MotionPreferences): EffectiveMotion {
 }
 
 /** Applies accessibility and reading typography settings to the live page. */
+/** Proprietary reading fonts get exactly one self-hosted free fallback. */
+const FREE_READING_FALLBACKS: Record<string, string> = {
+  Bahnschrift: 'D-DIN',
+  'Arial Narrow': 'Liberation Sans Narrow',
+  'Avenir Next Condensed': 'Nunito Sans Condensed',
+  'Times New Roman': 'Tinos',
+  Times: 'Tinos',
+  Georgia: 'Gelasio',
+  'Helvetica Neue': 'TeX Gyre Heros',
+  'Helvetica Neue Condensed': 'TeX Gyre Heros Condensed',
+};
+
+export function fontStackForReadingFont(name: string): string {
+  const fallback = FREE_READING_FALLBACKS[name];
+  return fallback
+    ? `"${name}", '${fallback}', sans-serif`
+    : `"${name}", 'Noto Sans SC', sans-serif`;
+}
+
 export function applyAppearance() {
   if (typeof document === 'undefined') {
     return;
   }
   const root = document.documentElement;
   root.style.setProperty('--reader-text-scale', String(settings.textSize / 100));
-  root.style.setProperty('--reader-ui-scale', String(settings.uiSize / 100));
+  root.style.setProperty('--reader-ui-scale', String(settings.textboxSize / 100));
   root.style.setProperty('--reader-textbox-scale', String(settings.textboxSize / 100));
   root.style.setProperty('--reader-line-height', String(settings.lineSpacing));
   const variables = animationCssVariables(settings);
@@ -278,7 +295,7 @@ export function applyAppearance() {
   root.style.setProperty(
     '--reader-font',
     settings.readingFont
-      ? `"${settings.readingFont}", 'Noto Sans SC', sans-serif`
+      ? fontStackForReadingFont(settings.readingFont)
       : "'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif",
   );
 }

@@ -97,34 +97,6 @@ export function rotatedScreenToLogicalPoint(
   };
 }
 
-let cachedBahnschrift: boolean | undefined;
-
-/** True when Bahnschrift is installed (Windows); other platforms need a native condensed stack. */
-export function hasBahnschrift(): boolean {
-  if (cachedBahnschrift !== undefined) {
-    return cachedBahnschrift;
-  }
-  if (typeof document === 'undefined') {
-    return false;
-  }
-  const canvas = document.createElement('canvas');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) {
-    return false;
-  }
-  const sample = 'MENU LOG AUTO HIDE';
-  const width = (font: string) => {
-    ctx.font = font;
-    return ctx.measureText(sample).width;
-  };
-  // Compare against two independent generic fallbacks: without Bahnschrift,
-  // `72px Bahnschrift` resolves to the browser default (not monospace), which
-  // would otherwise false-positive on Safari and Android Chromium.
-  cachedBahnschrift = Math.abs(width('72px Bahnschrift, monospace') - width('72px monospace')) > 1
-    && Math.abs(width('72px Bahnschrift, serif') - width('72px serif')) > 1;
-  return cachedBahnschrift;
-}
-
 /** CSS 100lvh minus the currently visible viewport height (Safari bottom chrome). */
 export function browserChromeGuard(): number {
   if (typeof document === 'undefined') {

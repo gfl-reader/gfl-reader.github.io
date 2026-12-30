@@ -119,17 +119,18 @@ describe('AVG dialogue font', () => {
     expect(theme).toContain("font-family: 'GFJDJYXXiyuan';\n  src: url('/fonts/native/JDJYX-Xiyuan.ttf') format('truetype');");
     expect(theme).toContain("font-family: 'GFEngraversMT';\n  src: url('/fonts/native/EngraversMT.ttf') format('truetype');");
     expect(theme).toContain("'GFNovecentowideBook'");
-    expect(theme).toContain("'PingFang SC', 'Hiragino Sans GB'");
+    expect(theme).toContain("font-family: 'Nunito Sans Condensed';");
     const scene = read('../src/components/viewer/StoryScene.vue');
     expect(scene).toContain('--stage-safe-left: env(safe-area-inset-top, 0px);');
-    expect(scene).toContain('html:not(.has-bahnschrift) .story-background .button-slot button > span');
-    expect(theme).toContain('font-stretch: condensed;');
+    expect(scene).toContain("font-family: 'Bahnschrift Light', 'Barlow', sans-serif;");
+    expect(theme).toContain("--font-ui: 'Bahnschrift', 'D-DIN', sans-serif;");
+    expect(theme).toContain("font-family: 'D-DIN';");
     expect(theme).toContain('font-family: var(--font-body);');
     expect(theme).not.toContain('cdn.jsdelivr.net');
 
     const box = read('../src/components/viewer/NativeInputBox.vue');
     expect(box).not.toContain('@font-face {');
-    expect(box).toContain("font-family: 'GFNovecentowideMedium', 'Bahnschrift', 'Arial Narrow', sans-serif;");
+    expect(box).toContain("font-family: 'GFNovecentowideMedium', 'Bahnschrift', 'D-DIN', sans-serif;");
     expect(box).toContain("'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif;");
 
     const settings = read('../src/story/settings.ts');
@@ -137,7 +138,7 @@ describe('AVG dialogue font', () => {
     expect(scene).not.toContain('/fonts/native/');
 
     const dialog = scene.slice(scene.indexOf('.dialog {'), scene.indexOf('.dialog-bg {'));
-    expect(dialog).toContain("'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', 'Noto Sans', sans-serif;");
+    expect(dialog).toContain("'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif;");
     const textStart = scene.indexOf('.dialog .text {');
     const text = scene.slice(textStart, scene.indexOf('.dialog .text::-webkit-scrollbar', textStart));
     expect(text).toContain("var(--reader-font, 'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif);");
@@ -165,9 +166,8 @@ describe('AVG dialogue font', () => {
     expect(settings).not.toContain('Native');
     const toolbarStart = scene.indexOf('.button-slot button > span {');
     const toolbar = scene.slice(toolbarStart, scene.indexOf('.story-background .button-slot button.toggled > span {', toolbarStart));
-    expect(toolbar).toContain("'Bahnschrift Light', 'Bahnschrift', 'GFNovecentowideBook',");
-    expect(toolbar).toContain('font-stretch: condensed;');
-    expect(toolbar).toContain('font-weight: 200;');
-    expect(toolbar).toContain('transform: scaleX(0.8);');
+    expect(toolbar).toContain("font-family: 'Bahnschrift Light', 'Barlow', sans-serif;");
+    expect(toolbar).toContain('font-weight: 300;');
+    expect(toolbar).not.toContain('transform: scaleX(0.8);');
   });
 });

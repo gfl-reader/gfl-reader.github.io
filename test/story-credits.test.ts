@@ -228,7 +228,7 @@ describe('in-chapter credits sequences', () => {
     assert.ok(!teller.includes('<story-credits-layer'));
     // Native AVGCreditsController styling: centered serif text on black.
     assert.ok(creditsLayer.includes('text-align: center;'));
-    assert.ok(creditsLayer.includes("font-family: 'Times New Roman', Times, Georgia, serif;"));
+    assert.ok(creditsLayer.includes("font-family: 'Times New Roman', 'Tinos', serif;"));
     assert.ok(creditsLayer.includes('white-space: pre;'));
   });
 
