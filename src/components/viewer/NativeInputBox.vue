@@ -506,7 +506,7 @@ const src = (name: string) => art(name);
   align-items: center;
   justify-content: center;
   color: #f5f6f5;
-  font-family: 'GFNovecentowideMedium', 'Bahnschrift', 'D-DIN', sans-serif;
+  font-family: 'GFNovecentowideMedium', 'Barlow', sans-serif;
   font-size: calc(var(--ib-u) * 58);
   font-weight: 400;
   line-height: 1;

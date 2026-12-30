@@ -1,4 +1,5 @@
 import BOSS_CUTIN_JSON from '../data/boss-cutins.json';
+import { normalizeStoryKeyWithExtension as normalizeStoryKey } from './storyKeys';
 
 export interface BossCutinSoundEvent {
   atMs: number;
@@ -79,14 +80,6 @@ export const BOSS_CUTIN_DATA = BOSS_CUTIN_JSON as unknown as BossCutinData;
 export const BOSS_CUTIN_DEFINITIONS = BOSS_CUTIN_DATA.videos;
 export const BOSS_CUTIN_STORY_PLACEMENTS = BOSS_CUTIN_DATA.stories;
 export const BOSS_CUTIN_LINE_CUES = BOSS_CUTIN_DATA.lineCues ?? {};
-
-function normalizeStoryKey(storyKey: string): string {
-  const key = storyKey
-    .replace(/\\/g, '/')
-    .replace(/^\/+/, '')
-    .replace(/^public\/stories\//, '');
-  return key.endsWith('.txt') ? key : `${key}.txt`;
-}
 
 export function findBossCutinDefinition(
   code: string | null | undefined,

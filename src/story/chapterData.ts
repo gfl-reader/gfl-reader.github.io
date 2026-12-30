@@ -1,7 +1,8 @@
 import type { GfChaptersInfo, Story } from '../types/assets';
 import rawChapters from '../assets/chapters.json';
 
-function filesOf(story: Story): string[] {
+/** File keys of one story entry, including tuple-encoded `[file, ...]` forms. */
+export function storyFileKeys(story: Story): string[] {
   return story.files.map((file) => (typeof file === 'string' ? file : file[0]));
 }
 
@@ -15,7 +16,7 @@ function looksLikeRawName(name: string, story: Story): boolean {
   if (clean === '' || /\.txt$/i.test(clean) || /^\d+$/.test(clean) || /^-\d/.test(clean)) {
     return true;
   }
-  const first = filesOf(story)[0] ?? '';
+  const first = storyFileKeys(story)[0] ?? '';
   const base = first.split('/').pop()?.replace(/\.[^.]+$/, '') ?? '';
   if (base !== '' && clean.toLowerCase() === base.toLowerCase()) {
     return true;

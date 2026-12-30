@@ -32,6 +32,7 @@
  */
 import eyeOpenData from '../data/eye-open-effect.json';
 import eyeOpenMaskData from '../data/eye-open-masks.json';
+import { clamp01 } from './storyMath';
 
 export interface EyeOpenCurveKey {
   /** Native clip seconds. */
@@ -201,10 +202,6 @@ export function eyeOpenSpriteUrl(sprite: string | null): string | null {
     return null;
   }
   return EYE_OPEN_SPRITES[sprite]?.url ?? null;
-}
-
-function clamp01(value: number): number {
-  return Math.min(1, Math.max(0, value));
 }
 
 function clampClipTime(timeSeconds: number): number {

@@ -29,6 +29,9 @@
  * `-99-1-1.txt` development test file is recorded in `excludedTestCredits2`.
  */
 import PV_CUE_DATA from '../data/pv-cues.json';
+import { normalizeStoryKeyWithExtension as normalizeStoryKey } from './storyKeys';
+
+export { normalizeStoryKey };
 
 /**
  * Narrative full-screen inserts (including `<名单2>` ending films), ink scene
@@ -175,13 +178,6 @@ export function getStageCutinSoundEvents(videoCode: string): readonly StageCutin
 }
 
 /** Match the key normalization used by `injectCgEffectTags`. */
-export function normalizeStoryKey(storyKey: string): string {
-  const key = storyKey
-    .replace(/\\/g, '/')
-    .replace(/^\/+/, '')
-    .replace(/^public\/stories\//, '');
-  return key.endsWith('.txt') ? key : `${key}.txt`;
-}
 
 /** Every AVG video cue for a story: cutscenes, ink transitions, and noise overlays. */
 export function getStoryVideoCues(storyKey: string): readonly StoryVideoCue[] {

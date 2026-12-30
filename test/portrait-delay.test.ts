@@ -4,10 +4,9 @@ import { describe, expect, it } from 'vitest';
 import cnDelayData from '../src/data/cn-portrait-delay-cues.json';
 import delayData from '../src/data/portrait-delay-cues.json';
 import {
-  planPortraitDelayUpdate, parsePortraitDelay, portraitDelayKey, portraitDelayMarker,
+  planPortraitDelayUpdate, parsePortraitDelay, portraitDelayMarker,
   portraitDelayWallDurationMs,
 } from '../src/story/portraitDelay';
-import { portraitTransitionKey } from '../src/story/spritePresentation';
 import {
   applyPortraitDelayCues, applyPortraitDelayCuesCn, applySpriteScaleOverrides,
   applySpriteScaleOverridesCn, parseCompiledSpriteToken, parseSpriteEffects,
@@ -196,15 +195,6 @@ describe('PicDelay staging plan', () => {
     expect(plan.pending.map((entry) => [entry.key, entry.index, entry.from.id, entry.to])).toEqual([
       ['ART556', 0, 'ART556/0', incoming[0]],
     ]);
-  });
-
-  it('uses the same portrait owner key as the transition group', () => {
-    const candidates: readonly (readonly [number, { id?: string }])[] = [
-      [0, { id: 'ART556/0' }], [1, { id: 'AK12/18' }], [2, { id: '/0/' }], [3, {}],
-    ];
-    candidates.forEach(([index, candidate]) => {
-      expect(portraitDelayKey(candidate, index)).toBe(portraitTransitionKey(candidate, index));
-    });
   });
 });
 

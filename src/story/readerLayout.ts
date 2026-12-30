@@ -18,7 +18,7 @@ export const READER_DIALOG_VMIN_SLOPE = UI_REFERENCE_VMIN / 1920;
 /** 0.2778 * 10.8px: readability floor for degenerate/tiny viewports. */
 export const READER_DIALOG_MIN_VMIN_PX = 3;
 /** Native default text viewport height in design vmin units. */
-export const READER_DEFAULT_TEXT_VMIN = 17.914;
+export const READER_DEFAULT_TEXT_VMIN = 19;
 /** Native raised speaker/name tab height in design vmin units. */
 export const READER_NARRATOR_VMIN = 3.657;
 /** Native gap between the speaker tab row and dialogue text, design vmin. */

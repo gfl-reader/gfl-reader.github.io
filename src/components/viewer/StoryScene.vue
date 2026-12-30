@@ -25,6 +25,7 @@ import {
 } from '../../story/spriteGeometry';
 import {
   dialogAnimationDurationMs, dialogAnimationKeyframes,
+  type DialogAnimationKeyframes,
 } from '../../story/dialogTransition';
 import { sampleEyeOpenAtMs } from '../../story/eyeOpenEffect';
 import { samplePrologueClip } from '../../story/prologueMotion';
@@ -161,6 +162,7 @@ const textBox = ref<HTMLDivElement>();
 const narratorName = ref<HTMLDivElement>();
 const dialogCorner = ref<HTMLDivElement>();
 const dialogBg = ref<HTMLDivElement>();
+const dialogFrameWrap = ref<HTMLDivElement>();
 const dialogRoot = ref<HTMLDivElement>();
 const dialogFrame = ref({ width: 0, height: 0, unit: 0 });
 let dialogFrameObserver: ResizeObserver | undefined;
@@ -185,7 +187,9 @@ function fitNarratorName() {
   // already carries the Textbox size multiplier, so bracket proportions are
   // fixed while the whole textbox area scales uniformly.
   const availableWidth = Math.max(1, (45.08 - 4.3 - 2.8) * vmin);
-  const availableHeight = Math.max(1, 3.657 * vmin);
+  // The raised name tab plus the header gap before dialogue text can hold a
+  // taller speaker name than the tab's own row height.
+  const availableHeight = Math.max(1, 5.6 * vmin);
   // Keep the full name size until it would exceed the bracket; then shrink
   // only as much as needed on either axis.
   const widthFit = (availableWidth / naturalWidth) * 0.97;
@@ -209,6 +213,32 @@ interface PointPanel {
   backgroundRepeat: string;
 }
 const fxBlackPoint = ref<PointPanel[] | null>(null);
+/** Safari caches backdrop-filter snapshots across black-veil/background swaps;
+ * bumping a 0.001px blur nudge whenever the screen changes forces a fresh
+ * sample without removing the blur or remounting the toolbar every frame. */
+const backdropRefresh = ref(0);
+const backdropNudge = computed(() => (backdropRefresh.value % 2 === 0 ? '0px' : '0.001px'));
+let backdropPulseUntil = 0;
+let backdropPulseFrame: number | undefined;
+function pulseBackdropFor(ms: number) {
+  if (typeof requestAnimationFrame === 'undefined') {
+    backdropRefresh.value += 1;
+    return;
+  }
+  backdropPulseUntil = Math.max(backdropPulseUntil, performance.now() + ms);
+  if (backdropPulseFrame !== undefined) {
+    return;
+  }
+  const tick = () => {
+    if (performance.now() > backdropPulseUntil) {
+      backdropPulseFrame = undefined;
+      return;
+    }
+    backdropRefresh.value += 1;
+    backdropPulseFrame = requestAnimationFrame(tick);
+  };
+  backdropPulseFrame = requestAnimationFrame(tick);
+}
 /** BlackPoint1 finished covering; keep panels as backdrop but below dialogue/portraits. */
 const fxBlackPointSettled = ref(false);
 const eyeOverlay = ref<{ url: string; opacity: number } | null>(null);
@@ -757,9 +787,9 @@ const dialogOutlinePoints = computed(() => {
   const edge = unit * 0.211;
   const half = edge / 2;
   const bevelK = Math.SQRT2 - 1;
-  const bevelStart = unit * 41.42;
-  const bevelEnd = unit * 45.08;
-  const bevelY = unit * 3.657;
+  const bevelEnd = Math.min(unit * 45.08, width * 0.45);
+  const bevelStart = Math.min(unit * 41.42, bevelEnd - unit * 3.66);
+  const bevelY = Math.min(unit * 3.657, height * 0.22);
   const points: [number, number][] = [
     [half, half],
     [bevelStart - bevelK * half, half],
@@ -779,8 +809,23 @@ function measureDialogFrame() {
   const style = getComputedStyle(element);
   const width = Number.parseFloat(style.width);
   const height = Number.parseFloat(style.height);
+  // Use the exact numeric CSS multipliers that produce --dialog-vmin.
+  // getComputedStyle().borderTopWidth is snapped to whole pixels by Blink,
+  // so deriving the unit from the border makes the SVG bevel diverge from
+  // the CSS clip-path at non-integer stroke widths.
+  const rootStyle = getComputedStyle(document.documentElement);
+  const viewportScale = Number.parseFloat(
+    rootStyle.getPropertyValue('--reader-viewport-scale'),
+  );
+  const textboxScale = Number.parseFloat(
+    rootStyle.getPropertyValue('--reader-textbox-scale'),
+  );
   const viewport = viewportSize.value;
-  const unit = UI_REFERENCE_VMIN * readerViewportScale(viewport.width, viewport.height);
+  const unit = UI_REFERENCE_VMIN
+    * (Number.isFinite(viewportScale) && viewportScale > 0
+      ? viewportScale : readerViewportScale(viewport.width, viewport.height))
+    * (Number.isFinite(textboxScale) && textboxScale > 0
+      ? textboxScale : settings.textboxSize / 100);
   if (!Number.isFinite(width) || !Number.isFinite(height) || unit <= 0) {
     return;
   }
@@ -791,6 +836,7 @@ function measureDialogFrame() {
     dialogFrame.value = { width, height, unit };
   }
 }
+
 const animatedText = ref<InstanceType<typeof AnimatedText>>();
 interface PortraitMotionHandle {
   skipPortraitMotion?: () => boolean;
@@ -894,16 +940,11 @@ function resolveBackgroundImageStyle(url: string, backgroundStyle: string) {
     const minimumVisible = props.cgVisible ?? 80;
     const { width: boxWidth, height: boxHeight } = backgroundBox.value;
     const geometry = coverGeometryFor(url, boxWidth, boxHeight, minimumVisible);
-    const physicalCenter = forceLandscapeActive();
-    // In forced landscape the rotated #app covers the whole physical screen,
-    // so centering on 50%/50% ignores browser-chrome borders and safe bounds.
-    const x = physicalCenter ? 50 : geometry.x;
-    const y = physicalCenter ? 50 : geometry.y;
     return {
       objectFit: 'cover' as const,
-      objectPosition: `${x}% ${y}%`,
+      objectPosition: `${geometry.x}% ${geometry.y}%`,
       transform: `scale(${geometry.zoom})`,
-      transformOrigin: `${x}% ${y}%`,
+      transformOrigin: `${geometry.x}% ${geometry.y}%`,
     };
   }
   if (backgroundStyle === 'contain') {
@@ -921,9 +962,6 @@ const backgroundImageStyle = computed(() => (
  */
 const backgroundPanAlign = computed(() => {
   const style = backgroundImageStyle.value;
-  if (forceLandscapeActive()) {
-    return { zoom: 1, x: 0, y: 0 };
-  }
   if (typeof style !== 'object' || style === null || style.objectFit !== 'cover'
     || !('transform' in style)) {
     return { zoom: 1, x: 0, y: 0 };
@@ -961,6 +999,7 @@ function countViewportResize() {
   // eslint-disable-next-line @typescript-eslint/no-use-before-define
   measureStage();
   fitNarratorName();
+  pulseBackdropFor(250);
 }
 /** Native stage-space RectTransform mapped into CSS pixels for bg_move. */
 const backgroundLayerStyle = computed(() => {
@@ -1175,6 +1214,27 @@ function animateDialogWord(
   ));
 }
 
+/** Collapse/extend the whole .dialog root so the speaker name, words and
+ * corner move together with the beveled frame; Safari mis-clips transformed
+ * clip-path siblings when only the frame layers are animated. */
+function dialogCollapseAnimations(
+  keyframes: DialogAnimationKeyframes,
+  duration: number,
+): Animation[] {
+  return [
+    ...(dialogFrameWrap.value
+      ? [dialogFrameWrap.value.animate(keyframes.box, {
+        duration, easing: 'linear', fill: 'forwards',
+      })]
+      : []),
+    ...animateDialogWord(
+      [narratorName.value, textBox.value, dialogCorner.value],
+      keyframes.word,
+      duration,
+    ),
+  ];
+}
+
 /** Native DialogueBoxIn (clip 2822): background grows/fades, Word fades later. */
 function playDialogReveal() {
   clearNodeRevealTimer();
@@ -1228,14 +1288,8 @@ function playDialogReveal() {
   // frame is the collapsed/transparent keyframe, not the rest box.
   dialogPreReveal.value = false;
   const keyframes = dialogAnimationKeyframes('in');
-  const animations = [
-    background.animate(keyframes.box, { duration, easing: 'linear', fill: 'forwards' }),
-    ...animateDialogWord(
-      [narratorName.value, textBox.value, dialogCorner.value],
-      keyframes.word,
-      duration,
-    ),
-  ];
+  const animations = dialogCollapseAnimations(keyframes, duration);
+  pulseBackdropFor(duration);
   runningDialog = { direction: 'in', animations };
   dialogTimer = setTimeout(() => {
     dialogTimer = undefined;
@@ -1267,16 +1321,9 @@ function playDialogHide(onDone: () => void): boolean {
     onDone();
     return true;
   }
-  const background = dialogBg.value;
   const keyframes = dialogAnimationKeyframes('out');
-  const animations = [
-    background.animate(keyframes.box, { duration, easing: 'linear', fill: 'forwards' }),
-    ...animateDialogWord(
-      [narratorName.value, textBox.value, dialogCorner.value],
-      keyframes.word,
-      duration,
-    ),
-  ];
+  const animations = dialogCollapseAnimations(keyframes, duration);
+  pulseBackdropFor(duration);
   runningDialog = { direction: 'out', animations, onDone };
   dialogTimer = setTimeout(() => {
     dialogTimer = undefined;
@@ -1761,11 +1808,11 @@ function endBoxResize(event: PointerEvent) {
 }
 
 watch(() => [
-  props.narratorHtml, props.typographyRevision, props.textWidth, props.history,
-], async () => {
-  await nextTick();
+  props.narratorHtml, props.lineRevision, props.typographyRevision,
+  props.textWidth, props.history,
+], () => {
   fitNarratorName();
-});
+}, { flush: 'post' });
 
 function handleKeyPress(event: KeyboardEvent) {
   if (event.key === 'Escape' && props.history) {
@@ -1850,6 +1897,29 @@ function handleRootClick(event: MouseEvent) {
   }
   emit('unhide');
 }
+watch(() => [
+  props.backgroundUrl,
+  props.backgroundStyle,
+  props.backgroundRect ? `${props.backgroundRect.left},${props.backgroundRect.top},${props.backgroundRect.width},${props.backgroundRect.height}` : '',
+  props.classes.join('|'),
+  props.history,
+  props.hideText,
+  props.narratorMode,
+  props.nodeTransitionActive,
+  props.cgPan,
+  props.cgSpark,
+  props.cgScratch,
+  props.cgFrame,
+  fxMaskOpacity.value,
+  fxMaskSettled.value,
+  fxBlackPoint.value?.map((panel) => `${panel.left}:${panel.top}:${panel.width}:${panel.height}`).join('|') ?? '',
+  fxBackgroundStyle.value,
+  backgroundControllerLayerStyle.value,
+  controllerShakeOffset.value,
+  props.sprites.map((sprite, index) => `${index}:${sprite.id}:${sprite.layoutPosition?.join(',') ?? ''}`).join('|'),
+  reminiscenceActive.value,
+], () => { backdropRefresh.value += 1; }, { flush: 'sync' });
+
 onMounted(() => {
   observeBackground();
   measureStage();
@@ -1888,6 +1958,10 @@ onUnmounted(() => {
   stageObserver = undefined;
   dialogFrameObserver?.disconnect();
   window.removeEventListener('resize', measureDialogFrame);
+  if (backdropPulseFrame !== undefined) {
+    cancelAnimationFrame(backdropPulseFrame);
+    backdropPulseFrame = undefined;
+  }
   cancelRunningDialog();
   historyHeightAnimation?.cancel();
   historyHeightAnimation = undefined;
@@ -1993,6 +2067,7 @@ onUnmounted(() => {
       'native-mask-transition': suppressCompiledFade,
       'skim-reading': skimReading,
       'motion-disabled': reduceMotion }]"
+    :style="{ '--backdrop-nudge': backdropNudge }"
     @click.capture="releaseToolbarFocus"
     @click="handleRootClick">
     <portrait-glow-filter-defs />
@@ -2016,7 +2091,7 @@ onUnmounted(() => {
         </filter>
       </defs>
     </svg>
-    <div :key="`buttons:${backgroundUrl}`" class="button-slot" v-show="!history">
+    <div :key="`buttons:${backgroundUrl}:${!!history}`" class="button-slot" v-show="!history">
       <slot></slot>
     </div>
     <slot name="topRight"></slot>
@@ -2096,18 +2171,27 @@ onUnmounted(() => {
         :class="{ 'is-history': !!history, 'narrator-mode': narratorMode }"
         v-show="(!hideText && !hideDialogue) || history"
         :style="{
-          width: !narratorMode && textWidth
-            ? `calc(${textWidth * readerViewportScale(viewportSize.width, viewportSize.height)}px
-        * var(--reader-textbox-scale, 1))`
+          width: !narratorMode && !history && textWidth
+            ? `max(calc(48 * var(--dialog-vmin)),
+        calc(${textWidth * readerViewportScale(viewportSize.width, viewportSize.height)}px
+        * var(--reader-textbox-scale, 1)))`
             : undefined,
-          maxWidth: !narratorMode && textWidth ? 'none' : undefined,
+          maxWidth: !narratorMode && !history && textWidth ? 'none' : undefined,
+          minWidth: !narratorMode && !history && textWidth ? '0' : undefined,
+          '--dialog-current-width': !narratorMode && textWidth
+            ? `max(calc(48 * var(--dialog-vmin)),
+        calc(${textWidth * readerViewportScale(viewportSize.width, viewportSize.height)}px
+        * var(--reader-textbox-scale, 1)))`
+            : undefined,
         }">
-        <div ref="dialogBg" class="dialog-bg" aria-hidden="true">
+        <div ref="dialogFrameWrap" class="dialog-frame-wrap" aria-hidden="true">
+          <div ref="dialogBg" class="dialog-bg">
+            <div class="dialog-logo"><span v-html="gfSystemSvg"></span></div>
+          </div>
           <div class="narrator-corner"></div>
-          <div class="dialog-logo"><span v-html="gfSystemSvg"></span></div>
           <svg v-if="dialogFrame.width > 0" class="dialog-outline"
             :viewBox="`0 0 ${dialogFrame.width} ${dialogFrame.height}`"
-            preserveAspectRatio="none" aria-hidden="true">
+            preserveAspectRatio="none">
             <polygon :points="dialogOutlinePoints" fill="none"
               stroke="rgba(239, 239, 239, 0.36)"
               :stroke-width="dialogFrame.unit * 0.211" stroke-linejoin="miter" />
@@ -2129,7 +2213,7 @@ onUnmounted(() => {
         </div>
         <div ref="textBox" class="text" :class="{ resizing, 'is-typing': textAnimating }"
           @scroll.passive="handleHistoryScroll"
-          :style="{ height: textHeight }">
+          :style="{ height: history ? undefined : textHeight }">
           <animated-text ref="animatedText" v-show="!history"
             :html="textHtml" :duration-ms="popCharAnimationInterval"
             :enabled="typewriterEnabled"
@@ -2224,13 +2308,9 @@ onUnmounted(() => {
     --stage-safe-bottom: min(env(safe-area-inset-left, 0px), 12px);
     --stage-safe-left: env(safe-area-inset-top, 0px);
   }
-  /* dvh excludes Safari's collapsing bottom bar, leaving a dead band once
-   * rotated. lvh covers the whole physical screen; keep only a small guard
-   * beside the timeline button. */
-  html.force-landscape {
-    --viewport-width: var(--physical-screen-width, 100lvh);
-    --viewport-height: var(--physical-screen-height, 100lvw);
-  }
+  /* Keep the rotated stage inside the browser's visible viewport; on iOS
+   * Safari the bottom chrome covers the physical right edge and cannot be
+   * reliably painted over in fake landscape. */
 }
 
 .story-background .button-slot {
@@ -2242,7 +2322,7 @@ onUnmounted(() => {
   --toolbar-icon: calc(39px * var(--toolbar-scale));
   --toolbar-icon-inset: calc(10.5px * var(--toolbar-scale));
   --toolbar-icon-top: calc(12px * var(--toolbar-scale));
-  --toolbar-label-size: calc(30px * var(--toolbar-scale));
+  --toolbar-label-size: calc(26px * var(--toolbar-scale));
   position: absolute;
   display: flex;
   flex-direction: row;
@@ -2312,8 +2392,9 @@ onUnmounted(() => {
   height: var(--toolbar-button);
   padding: 0;
   position: relative;
-  backdrop-filter: blur(3px) saturate(0.88);
-  -webkit-backdrop-filter: blur(3px) saturate(0.88);
+  isolation: isolate;
+  backdrop-filter: blur(calc(3px + var(--backdrop-nudge, 0px))) saturate(0.88);
+  -webkit-backdrop-filter: blur(calc(3px + var(--backdrop-nudge, 0px))) saturate(0.88);
   box-shadow: 0 0 9px rgba(0, 0, 0, 0.55), 0 0 4.5px rgba(0, 0, 0, 0.55);
   filter: none;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -2390,7 +2471,7 @@ onUnmounted(() => {
   right: calc(6px * var(--toolbar-scale));
   bottom: 0;
   color: #cdd0ce;
-  font-family: 'Bahnschrift Light', 'Barlow', sans-serif;
+  font-family: 'Barlow', sans-serif;
   font-size: var(--toolbar-label-size);
   font-weight: 300;
   font-stretch: condensed;
@@ -2398,8 +2479,8 @@ onUnmounted(() => {
   letter-spacing: 0;
   text-transform: uppercase;
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.8), 0 0 6px rgba(0, 0, 0, 0.45);
-  /* Bahnschrift Light's condensed axis and Barlow's 75% condensed face share
-   * the same width; size-adjust aligns their cap heights. */
+  /* Self-hosted Barlow Condensed Light (75%, size-adjust 101%) is used on
+   * every platform so PC and mobile share the same narrow toolbox labels. */
 }
 .story-background .button-slot button.toggled > span {
   color: #fdb300;
@@ -2411,6 +2492,33 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* Rotated 90deg: logical left is the physical top notch/status bar. Start
+ * the background after that guard and stop at the browser's visible edge. */
+html.force-landscape .story-background .background-image {
+  left: var(--stage-safe-left, 0px);
+  width: calc(100% - var(--stage-safe-left, 0px));
+}
+/* Desktop uses the same Barlow label proportions as compact layouts, with a
+ * tighter right inset matching the native toolbox frame. */
+@media (min-width: 701px) and (min-height: 541px) {
+  .story-background .button-slot {
+    --toolbar-label-size: calc(30px * var(--toolbar-scale));
+  }
+  .story-background .button-slot button > span {
+    right: calc(4.5px * var(--toolbar-scale));
+    bottom: calc(1.5px * var(--toolbar-scale));
+  }
+}
+/* Compact phone scale: taller labels with a small bottom lift so they do not
+ * sit on the lower button border under forced landscape rotation. */
+@media (max-width: 700px), (max-height: 540px) {
+  .story-background .button-slot {
+    --toolbar-label-size: calc(30px * var(--toolbar-scale));
+  }
+  .story-background .button-slot button > span {
+    bottom: calc(3px * var(--toolbar-scale));
+  }
 }
 /* Installed AVG prefab 打海猫2 is a background: it inherits the live base
  * background's fit, auto-zoom crop, position and zoom transform. TweenFade
@@ -2542,20 +2650,22 @@ onUnmounted(() => {
   /* Speaker-tab chrome unit: the raised name tab, its text box and the
    * orange accent shrink together with the UI size setting. */
   --dialog-ui-vmin: var(--dialog-vmin);
-  --dialog-min-inset: 10px;
-  --dialog-safe-left: max(
-    clamp(var(--dialog-min-inset), calc(2 * var(--dialog-vmin)), 16px),
-    var(--stage-safe-left, 0px)
-  );
-  --dialog-safe-right: max(
-    clamp(var(--dialog-min-inset), calc(2 * var(--dialog-vmin)), 16px),
-    var(--stage-safe-right, 0px)
-  );
+  /* Cap the raised tab bevel so short/narrow dragged boxes never show the
+   * bevel edge cutting horizontally through the middle of the textbox. */
+  --dialog-bevel-y: min(calc(3.657 * var(--dialog-ui-vmin)), 22%);
+  --dialog-bevel-end: min(calc(45.08 * var(--dialog-ui-vmin)), 45%);
+  --dialog-band-h: calc(1.688 * var(--dialog-ui-vmin));
+  --dialog-band-y2: calc(var(--dialog-bevel-y) + var(--dialog-band-h));
+  /* Purely proportional screen edges keep the box at the same relative
+   * position on desktop and phones (fixed px clamps made mobile look larger). */
+  --dialog-safe-left: max(calc(2 * var(--dialog-vmin)), var(--stage-safe-left, 0px));
+  --dialog-safe-right: max(calc(2 * var(--dialog-vmin)), var(--stage-safe-right, 0px));
   --dialog-layout-width: min(
     calc(100% - var(--dialog-safe-left) - var(--dialog-safe-right)),
     calc(120 * var(--dialog-vmin)),
     90%
   );
+  --dialog-current-width: var(--dialog-layout-width);
   position: absolute;
   z-index: 4;
   bottom: 0;
@@ -2564,7 +2674,7 @@ onUnmounted(() => {
   min-height: 0;
   margin: auto;
   margin-bottom: max(
-    clamp(10px, calc(3.798 * var(--dialog-vmin)), 27px),
+    calc(2.6 * var(--dialog-vmin)),
     var(--stage-safe-bottom, 0px)
   );
   width: var(--dialog-layout-width);
@@ -2583,9 +2693,18 @@ onUnmounted(() => {
   font-size: calc(4.167 * var(--dialog-vmin));
   color: #f5f6f5;
 }
-.dialog-bg {
+/* Single transform target for the whole beveled frame: keeps clipped
+ * siblings in one compositing subtree on Safari without squashing words. */
+.dialog-frame-wrap {
   position: absolute;
   inset: calc(-0.211 * var(--dialog-vmin));
+  z-index: 0;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+}
+.dialog-bg {
+  position: absolute;
+  inset: 0;
   z-index: 0;
   box-sizing: border-box;
   pointer-events: none;
@@ -2601,9 +2720,15 @@ onUnmounted(() => {
     transparent calc(0.134 * var(--dialog-vmin)));
   background-size: calc(0.872 * var(--dialog-vmin)) calc(0.872 * var(--dialog-vmin));
   background-position: calc(0.25 * var(--dialog-vmin)) calc(0.25 * var(--dialog-vmin));
-  clip-path: polygon(0 0, calc(41.42 * var(--dialog-ui-vmin)) 0,
-    calc(45.08 * var(--dialog-ui-vmin)) calc(3.657 * var(--dialog-ui-vmin)),
-    100% calc(3.657 * var(--dialog-ui-vmin)), 100% 100%, 0 100%);
+  /* L-shaped fill: keeps the name tab and lower box, leaves the orange band
+   * strip free so its translucency reveals the stage without dots or seams. */
+  clip-path: polygon(0 0,
+    min(calc(41.42 * var(--dialog-ui-vmin)),
+      calc(var(--dialog-bevel-end) - 3.66 * var(--dialog-ui-vmin))) 0,
+    var(--dialog-bevel-end) var(--dialog-bevel-y),
+    calc(var(--dialog-bevel-end) + calc(1.69 * var(--dialog-ui-vmin)))
+      var(--dialog-band-y2),
+    100% var(--dialog-band-y2), 100% 100%, 0 100%);
 }
 .dialog-outline {
   position: absolute;
@@ -2617,9 +2742,7 @@ onUnmounted(() => {
 .dialog-bg .dialog-logo {
   position: absolute;
   z-index: 5;
-  --gfs-scale: var(
-    --reader-control-scale, var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))
-  );
+  --gfs-scale: var(--reader-textbox-unit-scale, var(--reader-textbox-scale, 1));
   right: calc(10.5px * var(--gfs-scale));
   bottom: calc(17.1px * var(--gfs-scale));
   width: calc(127.5px * var(--gfs-scale));
@@ -2631,17 +2754,17 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
 }
-.dialog-bg .narrator-corner {
+.dialog .narrator-corner {
   display: block;
   position: absolute;
-  z-index: 3;
+  z-index: 0;
   inset: 0;
-  width: 100%;
-  height: 100%;
   background: rgba(255, 178, 0, 0.702);
-  clip-path: polygon(calc(45.08 * var(--dialog-ui-vmin)) calc(3.657 * var(--dialog-ui-vmin)),
-    100% calc(3.657 * var(--dialog-ui-vmin)), 100% calc(5.345 * var(--dialog-ui-vmin)),
-    calc(46.77 * var(--dialog-ui-vmin)) calc(5.345 * var(--dialog-ui-vmin)));
+  clip-path: polygon(var(--dialog-bevel-end) var(--dialog-bevel-y),
+    100% var(--dialog-bevel-y),
+    100% var(--dialog-band-y2),
+    calc(var(--dialog-bevel-end) + calc(1.69 * var(--dialog-ui-vmin)))
+      var(--dialog-band-y2));
   box-shadow: none;
   pointer-events: none;
 }
@@ -2650,9 +2773,7 @@ onUnmounted(() => {
   z-index: 1;
   /* Keep the continue circle and gamepad A badge anchored to the same
    * bottom-right corner of the G.F.System-marked frame at every UI size. */
-  --corner-scale: var(
-    --reader-control-scale, var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))
-  );
+  --corner-scale: var(--reader-textbox-unit-scale, var(--reader-textbox-scale, 1));
   right: calc(9px * var(--corner-scale));
   bottom: calc(35.1px * var(--corner-scale));
   width: calc(28.5px * var(--corner-scale));
@@ -2729,7 +2850,7 @@ onUnmounted(() => {
   -ms-overflow-style: none;
   /* Fixed native-proportional text viewport height; long lines scroll. */
   height: calc(
-    18.23 * var(--dialog-vmin) * var(--reader-text-scale, 1)
+    19.3 * var(--dialog-vmin) * var(--reader-text-scale, 1)
     + 8.107 * var(--dialog-vmin) * var(--reader-text-scale, 1)
     - 8.107 * var(--dialog-ui-vmin) * var(--reader-text-scale, 1)
   );
@@ -2819,14 +2940,20 @@ onUnmounted(() => {
 .dialog.is-history {
   /* Shrink width and height together when short landscape viewports clamp
    * the height, so the native 1404/1055 frame ratio stays intact. */
-  --history-width: min(
-    var(--dialog-layout-width),
-    calc((100% - 2.5 * var(--dialog-vmin)) * 1.330806)
+  --history-height-limit: calc(
+    var(--viewport-height, 100dvh)
+      - max(clamp(10px, calc(3.798 * var(--dialog-vmin)), 27px),
+        var(--stage-safe-bottom, 0px))
+      - calc(2 * var(--dialog-vmin))
   );
+  /* Width follows the current textbox (including manual horizontal drag);
+   * only the height is capped so the frame never exceeds its vertical limit. */
+  --history-width: var(--dialog-current-width);
   width: var(--history-width);
   min-width: var(--history-width);
   aspect-ratio: 1404 / 1055;
   height: auto;
+  max-height: var(--history-height-limit);
 }
 .dialog.is-history .narrator-box,
 .dialog.is-history .corner {
@@ -2903,26 +3030,36 @@ onUnmounted(() => {
   position: relative;
   z-index: 1;
   display: flex;
-  align-items: center;
-  height: calc(3.657 * var(--dialog-ui-vmin));
+  align-items: flex-start;
+  /* Tall enough to contain the larger speaker name with no transform/clip;
+   * negative margin keeps the overall textbox height and text position. */
+  height: calc(6.2 * var(--dialog-ui-vmin));
+  margin-bottom: calc(-2.543 * var(--dialog-ui-vmin));
 }
 .narrator-box .narrator {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   height: 100%;
   vertical-align: middle;
   font-family:
     var(--reader-font, 'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif);
   font-size: calc(
-    3.75 * var(--dialog-vmin) * var(--reader-text-scale, 1)
+    4.4 * var(--dialog-vmin) * var(--reader-text-scale, 1)
   );
 }
 .narrator-box.box-resizable {
   /* Only the raised speaker/name tab is draggable; the rest of the textbox
    * top edge stays transparent to pointer/touch input. */
-  width: min(100%, calc(45.08 * var(--dialog-ui-vmin)));
+  width: min(100%, var(--dialog-bevel-end));
   cursor: ns-resize;
   touch-action: none;
+}
+.narrator-box.box-resizable::before {
+  /* Widen the touch hit strip around the thin name tab so a finger staying
+   * near the tab does not lose the drag on mobile Safari. */
+  content: "";
+  position: absolute;
+  inset: -10px 0;
 }
 .narrator-box.box-resizable .narrator {
   /* Resize from the raised name tab/border, never by dragging the name text. */
@@ -2932,7 +3069,7 @@ onUnmounted(() => {
 .narrator-box .narrator span {
   display: inline-block;
   margin-left: calc(4.3 * var(--dialog-vmin));
-  transform: translateY(calc(2.2 * var(--dialog-ui-vmin)));
+  margin-top: calc(1.2 * var(--dialog-ui-vmin));
   font-size: calc(1em * var(--narrator-fit, 1));
   font-weight: 400;
   line-height: 1;
@@ -3150,10 +3287,6 @@ onUnmounted(() => {
     transform: rotate(90deg) translateY(-100%);
     transform-origin: top left;
     overflow: hidden;
-  }
-  html.force-landscape #app {
-    width: var(--physical-screen-width, 100lvh);
-    height: var(--physical-screen-height, 100lvw);
   }
   /* The global #app/.story-background rule uses 100vh, which still resolves
    * against the portrait viewport inside the rotated app and makes the scene

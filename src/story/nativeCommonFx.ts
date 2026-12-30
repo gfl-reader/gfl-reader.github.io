@@ -14,6 +14,9 @@ import EMITTERS_JSON from '../data/native-common-fx-emitters.json';
 import UI_JSON from '../data/native-common-fx-ui.json';
 import ANIMATIONS_JSON from '../data/native-common-fx-animations.json';
 import ORDERS_JSON from '../data/native-common-fx-orders.json';
+import { lerp } from './storyMath';
+
+export { lerp };
 
 type RGBA = readonly [number, number, number, number];
 type Key = readonly [number, number];
@@ -485,9 +488,6 @@ function recoveredOrders(code: string) {
 type UiClipMap = Readonly<Record<string, UiAnimationClip>>;
 export const NATIVE_UI_ANIMATION_CLIPS: UiClipMap = animationFile.clips;
 const STAGE = [2048, 1152] as const;
-export function lerp(a: number, b: number, t: number): number {
-  return a + (b - a) * t;
-}
 export interface NativeStageProjection {
   readonly scale: number;
   readonly width: number;

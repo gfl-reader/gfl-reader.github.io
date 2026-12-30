@@ -41,8 +41,8 @@ import {
 } from '../../story/advanceHold';
 import { gamepadStatus } from '../../story/gamepadStatus';
 import {
-  audioFileStem, canonicalAudioUrl, getPreloadedAudio, isLoopingSeAudio, normalizeAudioPath,
-  seAudioControl,
+  audioFileStem, canonicalAudioUrl, FocusAudioPause, getPreloadedAudio,
+  isLoopingSeAudio, normalizeAudioPath, seAudioControl,
 } from '../../story/audio';
 import { isUsableAssetPath, resolveMediaUrl } from '../../story/remote';
 import { getGameplayBgmFallback } from '../../story/gameplayBgm';
@@ -74,7 +74,7 @@ import {
 } from '../../story/portraitDelay';
 import { nativeClipWallDuration, type NativeClipName } from '../../story/prologueEffects';
 import { storyHasActiveSparkStart } from '../../story/cgEffects';
-import { sanitizeNarratorName } from '../../story/storyTextLines';
+import { sanitizeNarratorName, stripHtml, visibleStoryText } from '../../story/storyTextLines';
 import { EYE_OPEN_DURATION_MS } from '../../story/eyeOpenEffect';
 import {
   STORY_VIDEO_DEFINITIONS, getStageCutinSoundEvents, getStoryVideoCues,
@@ -484,12 +484,6 @@ function toText(s: string) {
   return s.trim().replace(/\\/g, '');
 }
 
-function stripHtml(html: string) {
-  const div = document.createElement('div');
-  div.innerHTML = html;
-  return div.textContent ?? '';
-}
-
 const displayedOptions = computed<SelectLine['select']>(() => (
   options.value.map((entry) => {
     const original = stripHtml(entry.option?.text ?? '');
@@ -507,11 +501,6 @@ const displayedOptions = computed<SelectLine['select']>(() => (
 /** The Brocatel compiler escapes Markdown punctuation in its Lua output. */
 function cleanStoryText(html: string) {
   return html.replace(/\\([\\`*_{}[\]()#+\-.!>~&|])/g, '$1');
-}
-
-/** Plain visible text, used to tell real story lines from staging-only blanks. */
-function visibleStoryText(html: string) {
-  return html.replace(/<[^>]*>/g, '').replace(/&nbsp;/gi, ' ').replace(/\u200b/g, '').trim();
 }
 
 /** Cancel every pending PicDelay hold; stale timers become inert. */
@@ -3780,17 +3769,14 @@ function updateViewport() {
     '--reader-control-scale',
     String(Math.max(0.55, viewportScale) * controlScale),
   );
-  const forcedLandscape = document.documentElement.classList.contains('force-landscape')
-    && isCompactViewport(logical.width, logical.height);
-  if (forcedLandscape) {
-    // CSS viewport units can exclude Safari's bottom chrome; the physical
-    // screen size keeps the rotated stage and its centre truly full-bleed.
-    root.style.setProperty('--physical-screen-width', `${window.screen.height}px`);
-    root.style.setProperty('--physical-screen-height', `${window.screen.width}px`);
-  } else {
-    root.style.removeProperty('--physical-screen-width');
-    root.style.removeProperty('--physical-screen-height');
-  }
+  // Textbox chrome (G.F. System mark, continue ring / gamepad badge) follows
+  // the viewport-normalized reference unit and the Textbox size slider.
+  root.style.setProperty(
+    '--reader-textbox-unit-scale',
+    String(Math.max(0.55, viewportScale) * (settings.textboxSize / 100)),
+  );
+  root.style.removeProperty('--physical-screen-width');
+  root.style.removeProperty('--physical-screen-height');
   root.dataset.logicalCompact = String(isCompactViewport(logical.width, logical.height));
   root.dataset.timelineCompact = String(
     timelineUsesCompactLayout(logical.width, logical.height),
@@ -3854,7 +3840,11 @@ function updateTextHeight(height: number) {
   const { width, height: viewportHeight } = logicalViewport.value;
   const scale = readerViewportScale(width, viewportHeight);
   const boxScale = settings.textboxSize / 100;
-  const max = Math.max((viewportHeight * 0.85) / (scale * boxScale), 120);
+  // Let the dragged textbox grow nearly to the full viewport height, leaving
+  // only its bottom inset and a small top gap instead of an arbitrary 85% stop.
+  const unit = UI_REFERENCE_VMIN * scale * boxScale;
+  const bottomInset = 2.6 * unit;
+  const max = Math.max((viewportHeight - bottomInset - 8) / (scale * boxScale), 120);
   settings.textHeight = Math.round(
     Math.min(Math.max(height / (scale * boxScale), 24), max),
   );
@@ -3866,10 +3856,14 @@ function resetTextHeight() {
 
 function updateTextWidth(width: number) {
   const { width: viewportWidth, height: viewportHeight } = logicalViewport.value;
+  const scale = readerViewportScale(viewportWidth, viewportHeight);
   const boxScale = settings.textboxSize / 100;
-  settings.textWidth = Math.max(180, Math.round(
-    width / (readerViewportScale(viewportWidth, viewportHeight) * boxScale),
-  ));
+  // Keep the stored reference width within the visible viewport margins.
+  const max = Math.max(180, (viewportWidth - 16) / (scale * boxScale));
+  settings.textWidth = Math.max(
+    180,
+    Math.min(max, Math.round(width / (scale * boxScale))),
+  );
 }
 
 function resetTextWidth() {
@@ -3939,31 +3933,12 @@ function openTimelineStages() {
   emit('open-map');
 }
 /** Vertical mouse wheel / trackpad gestures scroll the chapter timeline sideways. */
-const timelineTrackRef = ref<HTMLElement | null>(null);
-const timelineScrollbar = ref({ visible: false, thumb: 100, offset: 0 });
-function updateTimelineScrollbar() {
-  const track = timelineTrackRef.value;
-  if (!track || track.scrollWidth <= track.clientWidth + 1) {
-    timelineScrollbar.value = { visible: false, thumb: 100, offset: 0 };
-    return;
-  }
-  const thumb = Math.max(12, (track.clientWidth / track.scrollWidth) * 100);
-  const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
-  timelineScrollbar.value = {
-    visible: true,
-    thumb,
-    offset: (track.scrollLeft / maxScroll) * (100 - thumb),
-  };
-}
-watch(timelineOpen, (open) => {
-  if (open) nextTick(updateTimelineScrollbar);
-});
-
 let timelinePointerDrag: {
   id: number; startY: number; startScroll: number; captured: boolean;
 } | null = null;
 function onTimelinePointerDown(event: PointerEvent) {
-  if (!document.documentElement.classList.contains('force-landscape')) {
+  if (event.pointerType !== 'mouse'
+    || !document.documentElement.classList.contains('force-landscape')) {
     return;
   }
   const track = event.currentTarget as HTMLElement;
@@ -3993,7 +3968,6 @@ function onTimelinePointerMove(event: PointerEvent) {
   // Logical +x follows physical +y; direct manipulation moves content with
   // the finger, so dragging down decreases scrollLeft.
   track.scrollLeft = drag.startScroll - dy;
-  updateTimelineScrollbar();
 }
 function onTimelinePointerEnd(event: PointerEvent) {
   if (timelinePointerDrag?.id !== event.pointerId) {
@@ -4138,23 +4112,6 @@ async function toggleLandscape() {
   }
 }
 
-function releaseLandscapeMode() {
-  settings.landscapeLock = false;
-  document.documentElement.classList.remove('force-landscape');
-  try {
-    (window.screen.orientation as ScreenOrientation & { unlock?: () => void })?.unlock?.();
-  } catch {
-    // Orientation lock was not active.
-  }
-  try {
-    if (document.fullscreenElement) {
-      document.exitFullscreen?.().catch(() => undefined);
-    }
-  } catch {
-    // Fullscreen was not active on this browser.
-  }
-}
-
 watch(() => settings.landscapeLock, (locked) => {
   if (landscapeToggleInFlight) return;
   applyLandscapeLock(locked).catch(() => undefined);
@@ -4176,12 +4133,61 @@ function navigateTo(key: string) {
 function handlePageHide() {
   releaseAdvanceHold();
   flushOnExit();
+  // eslint-disable-next-line @typescript-eslint/no-use-before-define
+  pauseAudioForFocusLoss();
 }
 
+const focusAudioPause = new FocusAudioPause(() => settings.pauseAudioOnBlur);
+/** All reader-owned audio, including detached `new Audio()` / preload elements. */
+function activeReaderMedia(): HTMLAudioElement[] {
+  const found = new Set<HTMLAudioElement>();
+  if (backgroundMusic) found.add(backgroundMusic);
+  if (oldEdSongElement) found.add(oldEdSongElement);
+  if (pendingCarriedBgm) found.add(pendingCarriedBgm.element);
+  playingEffects.forEach((_, player) => found.add(player));
+  activeAudioFades.forEach((fade) => found.add(fade.audio));
+  if (typeof document !== 'undefined') {
+    document.querySelectorAll<HTMLAudioElement>('audio')
+      .forEach((element) => found.add(element));
+  }
+  return Array.from(found);
+}
+function pauseAudioForFocusLoss() {
+  focusAudioPause.pause(activeReaderMedia());
+}
+function resumeAudioAfterFocus(force = false) {
+  focusAudioPause.resume(force);
+}
+watch(() => settings.pauseAudioOnBlur, (enabled) => {
+  if (!enabled) {
+    resumeAudioAfterFocus(true);
+  } else if (document.visibilityState === 'hidden' || !document.hasFocus()) {
+    pauseAudioForFocusLoss();
+  }
+});
+function handleWindowBlur() {
+  releaseAdvanceHold();
+  pauseAudioForFocusLoss();
+}
+function handleWindowFocus() {
+  resumeAudioAfterFocus();
+}
+function handlePageShow() {
+  // Mobile browsers can return from a backgrounded page via pageshow
+  // (bfcache) without dispatching window focus.
+  if (document.visibilityState !== 'hidden' && document.hasFocus()) {
+    resumeAudioAfterFocus();
+  }
+}
 function handleVisibilityChange() {
-  if (document.visibilityState === 'hidden') {
+  if (document.hidden || document.visibilityState === 'hidden') {
     releaseAdvanceHold();
     flushOnExit();
+    pauseAudioForFocusLoss();
+  } else if (document.hasFocus()) {
+    // A visible tab can still be unfocused (another window on top); stay
+    // paused until window focus actually returns.
+    resumeAudioAfterFocus();
   }
 }
 
@@ -4199,8 +4205,12 @@ onMounted(() => {
   window.visualViewport?.addEventListener('resize', updateViewport);
   window.screen?.orientation?.addEventListener?.('change', updateViewport);
   window.addEventListener('pagehide', handlePageHide);
-  window.addEventListener('blur', releaseAdvanceHold);
+  window.addEventListener('pageshow', handlePageShow);
+  window.addEventListener('blur', handleWindowBlur);
+  window.addEventListener('focus', handleWindowFocus);
   document.addEventListener('visibilitychange', handleVisibilityChange);
+  document.addEventListener('webkitvisibilitychange', handleVisibilityChange);
+  window.addEventListener('freeze', handlePageHide);
   document.addEventListener('fullscreenchange', refreshFullscreen);
   document.addEventListener('webkitfullscreenchange', refreshFullscreen);
   document.addEventListener('keydown', handleAdvanceKeyDown);
@@ -4217,7 +4227,6 @@ onUnmounted(() => {
   document.removeEventListener('pointerdown', onTimelineOutsidePointer, true);
   timelineOutlineObserver?.disconnect();
   timelineOutlineObserver = undefined;
-  releaseLandscapeMode();
   auto.value = false;
   cancelAuto();
   cancelBackgroundSlowIn();
@@ -4229,8 +4238,12 @@ onUnmounted(() => {
   window.visualViewport?.removeEventListener('resize', updateViewport);
   window.screen?.orientation?.removeEventListener?.('change', updateViewport);
   window.removeEventListener('pagehide', handlePageHide);
-  window.removeEventListener('blur', releaseAdvanceHold);
+  window.removeEventListener('pageshow', handlePageShow);
+  window.removeEventListener('blur', handleWindowBlur);
+  window.removeEventListener('focus', handleWindowFocus);
   document.removeEventListener('visibilitychange', handleVisibilityChange);
+  document.removeEventListener('webkitvisibilitychange', handleVisibilityChange);
+  window.removeEventListener('freeze', handlePageHide);
   document.removeEventListener('fullscreenchange', refreshFullscreen);
   document.removeEventListener('webkitfullscreenchange', refreshFullscreen);
   document.removeEventListener('keydown', handleAdvanceKeyDown);
@@ -4467,10 +4480,18 @@ onUnmounted(() => {
     <svg class="timeline-frame" aria-hidden="true" :viewBox="timelineViewBox"
       preserveAspectRatio="none">
             <defs>
-              <filter id="timeline-frame-shadow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur" />
-                <feFlood flood-color="#000" flood-opacity="0.55" result="color" />
-                <feComposite in="color" in2="blur" operator="in" result="shadow" />
+              <filter id="timeline-frame-shadow" x="-50%" y="-50%" width="200%" height="200%"
+                color-interpolation-filters="sRGB">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="4.5" result="blurOuter" />
+                <feFlood flood-color="#000" flood-opacity="0.55" result="colorOuter" />
+                <feComposite in="colorOuter" in2="blurOuter" operator="in" result="shadowOuter" />
+                <feGaussianBlur in="SourceAlpha" stdDeviation="2.25" result="blurInner" />
+                <feFlood flood-color="#000" flood-opacity="0.55" result="colorInner" />
+                <feComposite in="colorInner" in2="blurInner" operator="in" result="shadowInner" />
+                <feMerge result="shadow">
+                  <feMergeNode in="shadowOuter" />
+                  <feMergeNode in="shadowInner" />
+                </feMerge>
                 <feComposite in="shadow" in2="SourceAlpha" operator="out" />
               </filter>
             </defs>
@@ -4496,13 +4517,13 @@ onUnmounted(() => {
             <button v-if="navigationEnabled && canOpenMap" class="timeline-stages"
               @click="openTimelineStages">Stage selection</button>
           </div>
-          <div ref="timelineTrackRef" class="timeline-track" @wheel="scrollTimelineWheel"
-        @scroll="updateTimelineScrollbar" @pointerdown="onTimelinePointerDown"
-        @pointermove="onTimelinePointerMove" @pointerup="onTimelinePointerEnd"
-        @pointercancel="onTimelinePointerEnd">
+          <div class="timeline-track" @wheel="scrollTimelineWheel"
+        @pointerdown="onTimelinePointerDown" @pointermove="onTimelinePointerMove"
+        @pointerup="onTimelinePointerEnd" @pointercancel="onTimelinePointerEnd">
             <div class="timeline-track-inner"
               :data-current-index="timelineIndex"
               :style="{
+                width: `${timeline.length * timelineNodeWidth}px`,
                 '--timeline-progress-width': `${timelineProgressPx}px`,
                 '--timeline-progress-index': String(Math.max(0, timelineIndex)),
               }">
@@ -4530,12 +4551,6 @@ onUnmounted(() => {
                 </button>
               </template>
             </div>
-          </div>
-          <div v-if="timelineScrollbar.visible" class="timeline-scrollbar" aria-hidden="true">
-            <div class="timeline-scrollbar-thumb" :style="{
-              width: `${timelineScrollbar.thumb}%`,
-              transform: `translateX(${timelineScrollbar.offset}%)`,
-            }"></div>
           </div>
         </div>
       </div>
@@ -4567,8 +4582,8 @@ onUnmounted(() => {
   background: rgba(17, 17, 22, 0.62);
   border: 1px solid #fff;
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(2px) saturate(0.88);
-  -webkit-backdrop-filter: blur(2px) saturate(0.88);
+  backdrop-filter: blur(calc(2px + var(--backdrop-nudge, 0px))) saturate(0.88);
+  -webkit-backdrop-filter: blur(calc(2px + var(--backdrop-nudge, 0px))) saturate(0.88);
   text-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 0 4px rgba(0, 0, 0, 0.45);
 }
 .timeline-panel-head {
@@ -4599,14 +4614,20 @@ onUnmounted(() => {
 }
 .timeline-track {
   position: relative;
-  width: fit-content;
+  width: 100%;
   max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
   padding: 10px 0 4px;
   scrollbar-width: thin;
-  scrollbar-color: #fdb30088 transparent;
+  scrollbar-color: #fdb300 #0008;
+  scrollbar-gutter: stable;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
 }
 .timeline-track::-webkit-scrollbar {
+  display: block;
   height: 8px;
 }
 .timeline-track::-webkit-scrollbar-thumb {
@@ -4614,11 +4635,6 @@ onUnmounted(() => {
 }
 .timeline-track::-webkit-scrollbar-track {
   background: #0008;
-}
-.timeline-track {
-  touch-action: pan-x;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
 }
 /* Under Safari's forced landscape the #app box is rotated 90deg, so logical
  * horizontal timeline scrolling follows the physical vertical touch axis. */
@@ -4630,19 +4646,13 @@ onUnmounted(() => {
     -webkit-backdrop-filter: none;
   }
   html.force-landscape .timeline-track {
-    touch-action: none;
+    /* WebKit applies touch-action in visual coordinates: the rotated panel
+     * scrolls horizontally in logical space, i.e. along the physical vertical
+     * axis. Allow both pan axes so native touch scrolling and its scrollbar
+     * stay active on iOS Safari. */
+    touch-action: pan-x pan-y;
+    will-change: scroll-position;
   }
-}
-.timeline-scrollbar {
-  position: relative;
-  height: 6px;
-  margin-top: 4px;
-  background: #0008;
-  overflow: hidden;
-}
-.timeline-scrollbar-thumb {
-  height: 100%;
-  background: #fdb300;
 }
 .timeline-track-inner {
   position: relative;
@@ -4661,7 +4671,7 @@ onUnmounted(() => {
   pointer-events: none;
 }
 .timeline-track-inner::before {
-  right: 66px;
+  width: calc(100% - 132px);
   background: #ffffff2e;
 }
 .timeline-track-inner::after {
@@ -4833,7 +4843,7 @@ onUnmounted(() => {
     height: 2px;
   }
   html:not([data-timeline-compact="false"]) .timeline-track-inner::before {
-    right: calc(var(--timeline-node-width, 92px) / 2);
+    width: calc(100% - var(--timeline-node-width, 92px));
   }
   html:not([data-timeline-compact="false"]) .timeline-track-inner::after {
     max-width: calc(100% - var(--timeline-node-width, 92px));
@@ -4857,6 +4867,7 @@ onUnmounted(() => {
   }
   html:not([data-timeline-compact="false"]) .timeline-node-label {
     -webkit-line-clamp: 2;
+    font-weight: 600;
   }
 }
 .native-tips {

@@ -2518,10 +2518,22 @@ function updateFromLocation() {
   }
 }
 
+/** Keep the remembered landscape lock active on the homepage as well. */
+function syncForcedLandscape(locked: boolean) {
+  const html = document.documentElement;
+  if (!locked) {
+    html.classList.remove('force-landscape');
+  } else if (!document.fullscreenElement) {
+    html.classList.add('force-landscape');
+  }
+}
+watch(() => settings.landscapeLock, syncForcedLandscape);
+
 // StorySimulator should never get unmounted, so not registering unmount hooks to remove listeners.
 onMounted(() => {
   loadProgress();
-  loadSettings();
+  loadSettings().then(() => syncForcedLandscape(settings.landscapeLock));
+  syncForcedLandscape(settings.landscapeLock);
   detectCommonFonts();
   updateFromLocation();
   window.addEventListener('popstate', () => {
@@ -2681,6 +2693,10 @@ async function importBackup(event: Event) {
             <input type="range" min="0" max="100" step="5" v-model.number="pvVolumePercent" />
             <span class="drawer-setting-value">{{ pvVolumePercent }}%</span>
           </div>
+          <label class="drawer-setting drawer-toggle-setting">
+            <input type="checkbox" v-model="settings.pauseAudioOnBlur" />
+            <span>Pause audio when out of focus</span>
+          </label>
           <div class="drawer-setting drawer-appearance-heading">Display</div>
           <label class="drawer-setting drawer-toggle-setting">
             <input type="checkbox" v-model="settings.zoomBackgrounds" />
@@ -3202,8 +3218,8 @@ async function importBackup(event: Event) {
     position: fixed;
     top: 0;
     left: 0;
-    width: var(--physical-screen-width, 100lvh);
-    height: var(--physical-screen-height, 100lvw);
+    width: var(--viewport-width, 100dvh);
+    height: var(--viewport-height, 100dvw);
     box-sizing: border-box;
     padding-top: min(env(safe-area-inset-right, 0px), 12px);
     padding-right: min(env(safe-area-inset-bottom, 0px), 8px);

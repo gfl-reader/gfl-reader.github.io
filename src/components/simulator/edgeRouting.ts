@@ -128,11 +128,11 @@ export function alignNearbyRows(graph: AlignableGraph, tolerance = 8): Map<numbe
   return moved;
 }
 
-function distance(left: RoutePoint, right: RoutePoint): number {
+export function distance(left: RoutePoint, right: RoutePoint): number {
   return Math.hypot(right.x - left.x, right.y - left.y);
 }
 
-function round(value: number): number {
+export function round(value: number): number {
   return Math.round(value * 100) / 100;
 }
 

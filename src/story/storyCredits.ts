@@ -19,6 +19,9 @@
  */
 import CREDITS_DATA from '../data/story-credits.json';
 import type { Chapter } from '../types/assets';
+import { normalizeCnStoryKey as normalizeCreditsStoryKey } from './storyKeys';
+
+export { normalizeCreditsStoryKey };
 
 export interface CreditsSpan {
   text: string;
@@ -77,14 +80,6 @@ interface StoryCreditsData {
 const data = CREDITS_DATA as unknown as StoryCreditsData;
 
 /** Match the key normalization used by `injectCgEffectTags`. */
-export function normalizeCreditsStoryKey(storyKey: string): string {
-  let key = storyKey.trim().replace(/\\/g, '/').replace(/^\/+/, '');
-  while (key.startsWith('public/stories-cn/') || key.startsWith('public/stories/')
-    || key.startsWith('stories-cn/') || key.startsWith('stories/')) {
-    key = key.slice(key.indexOf('/') + 1);
-  }
-  return key.endsWith('.txt') ? key : `${key}.txt`;
-}
 
 export function getStoryCreditsCues(storyKey: string): readonly StoryCreditsCue[] {
   return data.cues[normalizeCreditsStoryKey(storyKey)] ?? [];

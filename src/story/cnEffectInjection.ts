@@ -15,6 +15,9 @@
  * the same canonical prefixes without duplicating directives.
  */
 import cueData from '../data/cn-effect-cues.json';
+import { normalizeCnStoryKey as normalizeCnEffectStoryKey } from './storyKeys';
+
+export { normalizeCnEffectStoryKey };
 
 export interface CnCueEntry {
   delay?: string[];
@@ -95,16 +98,6 @@ const data = cueData as unknown as CnEffectFile;
 export const CN_EFFECT_DATA = data;
 export const CN_EFFECT_COUNTS: CnEffectCounts = data.counts;
 export const CN_EFFECT_STORIES: Readonly<Record<string, CnStoryCueData>> = data.stories;
-
-/** Normalize a story key to the dataset's `path/file.txt` form. */
-export function normalizeCnEffectStoryKey(storyKey: string): string {
-  let key = storyKey.trim().replace(/\\/g, '/').replace(/^(?:\.\/)+/, '').replace(/^\/+/, '');
-  while (key.startsWith('public/stories-cn/') || key.startsWith('public/stories/')
-    || key.startsWith('stories-cn/') || key.startsWith('stories/')) {
-    key = key.slice(key.indexOf('/') + 1);
-  }
-  return key.endsWith('.txt') ? key : `${key}.txt`;
-}
 
 /** Relocated CN cue entry for a story, or undefined when it has no cues. */
 export function getCnEffectStory(storyKey: string): CnStoryCueData | undefined {

@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -188,5 +190,12 @@ describe('native dialogue transition curves', () => {
     expect(lowRate.box).toHaveLength(21);
     expect(lowRate.box[20].transform).toBe(normal.box[40].transform);
     expect(lowRate.word[16].opacity).toBe(1);
+  });
+
+  it('collapses every frame layer together (fill, orange band, SVG outline)', () => {
+    const scene = fs.readFileSync('src/components/viewer/StoryScene.vue', 'utf8');
+    expect(scene).toContain('ref="dialogFrameWrap" class="dialog-frame-wrap"');
+    expect(scene).toContain('function dialogCollapseAnimations(');
+    expect(scene).toContain('dialogFrameWrap.value.animate(keyframes.box');
   });
 });

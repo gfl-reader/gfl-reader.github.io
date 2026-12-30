@@ -2,6 +2,7 @@ import type { Chapter, Story } from '../../types/assets';
 import type { ChapterBranchGraph } from '../../story/branches';
 import { eventMediaForChapter, type EventMediaLink } from '../../story/eventMedia';
 import { storyNodeTitle } from '../../story/display';
+import { storyFileKeys } from '../../story/chapterData';
 import { creditsTimelineKey, getStoryCreditsCues } from '../../story/storyCredits';
 import { relocatedEventEdForChapter } from '../../story/relocatedEventEd';
 import { storyNodeWidth } from './chartLayout';
@@ -67,10 +68,6 @@ export function canonicalRouteForDeadEnds(
     return undefined;
   }
   return graph.sections[0].canonicalRoute;
-}
-
-function storyFileKeys(story: Story): string[] {
-  return story.files.map((file) => (typeof file === 'string' ? file : file[0]));
 }
 
 /**

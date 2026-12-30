@@ -225,13 +225,14 @@ describe('hold-to-advance reader wiring', () => {
     expect(teller).toContain('advanceHold.release(\'gamepad\')');
     expect(teller).toContain('document.addEventListener(\'keydown\', handleAdvanceKeyDown);');
     expect(teller).toContain('document.addEventListener(\'keyup\', handleAdvanceKeyUp);');
-    expect(teller).toContain('window.addEventListener(\'blur\', releaseAdvanceHold);');
+    expect(teller).toContain('window.addEventListener(\'blur\', handleWindowBlur);');
+    expect(teller).toContain('function handleWindowBlur() {\n  releaseAdvanceHold();');
     expect(teller).toContain('releaseAdvanceHold();\n    flushOnExit();');
     expect(teller).toContain('document.addEventListener(ADVANCE_HOLD_START_EVENT, handleGamepadAdvanceHoldStart);');
     expect(teller).toContain('document.addEventListener(ADVANCE_HOLD_END_EVENT, handleGamepadAdvanceHoldEnd);');
     expect(teller).toContain('document.removeEventListener(\'keydown\', handleAdvanceKeyDown);');
     expect(teller).toContain('document.removeEventListener(\'keyup\', handleAdvanceKeyUp);');
-    expect(teller).toContain('window.removeEventListener(\'blur\', releaseAdvanceHold);');
+    expect(teller).toContain('window.removeEventListener(\'blur\', handleWindowBlur);');
     expect(teller).toContain('onUnmounted(() => {\n  disposed = true;\n  releaseAdvanceHold();');
     expect(teller).toContain('function releaseAdvanceHold() {\n  advanceHold.stop();\n}');
   });

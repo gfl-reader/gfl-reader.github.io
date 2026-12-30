@@ -7,6 +7,7 @@ import {
   createRainParticles, createSnowParticles, type WeatherParticle,
 } from './weatherFx';
 import { niuqubwQuadScaleAt } from '../../story/cgEffects';
+import { hash01 as rand } from '../../story/storyMath';
 
 const props = defineProps<{
   codes: string[];
@@ -136,11 +137,6 @@ const families: Record<string, 'rain' | 'snow' | 'speed' | 'bubble' | 'gold' | '
   CJ_fire: 'fire',
   '202412_kx_yan': 'fire',
 };
-
-function rand(seed: number) {
-  const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
-  return x - Math.floor(x);
-}
 
 function rebuild() {
   const active = props.codes.filter((code) => !code.endsWith('_destroy'));

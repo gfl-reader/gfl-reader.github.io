@@ -18,6 +18,7 @@ import {
   type FxBurstSpec,
   type FxParticleSpec,
 } from './nativeCommonFx';
+import { lerp } from './storyMath';
 
 export const STAGE_WIDTH = 2048;
 export const STAGE_HEIGHT = 1152;
@@ -27,10 +28,6 @@ const IDENTITY_QUAT: Quat = [0, 0, 0, 1];
 type Vec3 = readonly [number, number, number];
 type Quat = readonly [number, number, number, number];
 type RGBA = readonly [number, number, number, number];
-
-function lerp(a: number, b: number, t: number): number {
-  return a + (b - a) * t;
-}
 
 function clamp(v: number, lo: number, hi: number): number {
   return Math.min(hi, Math.max(lo, v));

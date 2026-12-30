@@ -177,9 +177,9 @@ Self-hosted free fonts in `public/fonts/free/` (licences shipped alongside):
 
 - [D-DIN](https://github.com/amcchord/datto-d-din) — SIL OFL 1.1
 - [Barlow](https://github.com/google/fonts/tree/main/ofl/barlow) — SIL OFL 1.1
-- [Liberation Sans Narrow](https://github.com/liberationfonts/liberation-sans-narrow) — SIL OFL 1.1
+- [Liberation Sans Narrow](https://github.com/liberationfonts/liberation-sans-narrow) — GPL v2 with font embedding exception
 - [Nunito Sans](https://github.com/google/fonts/tree/main/ofl/nunitosans) — SIL OFL 1.1
 - [Tinos](https://github.com/googlefonts/tinos) — SIL OFL 1.1
 - [Gelasio](https://github.com/google/fonts/tree/main/ofl/gelasio) — SIL OFL 1.1
 - [TeX Gyre Heros](https://www.gust.org.pl/projects/e-foundry/tex-gyre/heros) — GUST Font License
-- [Roboto Condensed](https://github.com/google/fonts/tree/main/ofl/robotocondensed) — Apache 2.0
+- [Roboto Condensed](https://github.com/google/fonts/tree/main/ofl/robotocondensed) — SIL OFL 1.1

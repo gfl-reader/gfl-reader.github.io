@@ -21,6 +21,9 @@
  * the film remains aligned to the same song clock when it is revealed.
  */
 import DATA from '../data/slow-shock-credits.json';
+import { clamp01 } from './storyMath';
+
+export { clamp01 };
 
 export interface HermiteKey {
   /** Seconds from the clip/animation origin. */
@@ -72,10 +75,6 @@ export function slowShockLineHeightPx(
     .find((key) => fontFamily.includes(key)) ?? 'SSNotoDemi';
   return SLOW_SHOCK_FONT_LINE_HEIGHT_RATIO[familyKey]
     * fontSize * lineSpacing;
-}
-
-export function clamp01(value: number): number {
-  return Math.min(1, Math.max(0, value));
 }
 
 /** Piecewise-linear sample for the decoded Animator/TweenPlay key lists. */

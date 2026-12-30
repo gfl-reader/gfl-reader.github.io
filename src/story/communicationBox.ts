@@ -30,6 +30,7 @@
  * unit equals min(containerWidth/2048, containerHeight/1152) CSS pixels.
  */
 import { NATIVE_STAGE_HEIGHT, NATIVE_STAGE_WIDTH } from './spriteGeometry';
+import { clamp01 } from './storyMath';
 
 export const COMM_BOX_NATIVE_WIDTH = 587;
 /** Authored RectTransform height while hidden / first Loop sample. */
@@ -200,10 +201,6 @@ export interface CommBoxFrame {
   x: number;
   /** Root frame Image alpha (hide fades 0.6, 0.2, 0 then holds). */
   alpha: number;
-}
-
-function clamp01(value: number): number {
-  return Math.min(1, Math.max(0, value));
 }
 
 function lerp(from: number, to: number, t: number): number {

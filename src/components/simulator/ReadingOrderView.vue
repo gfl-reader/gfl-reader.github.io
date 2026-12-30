@@ -38,6 +38,7 @@ import {
 } from '../../story/homeCatalog';
 import { exportBackupData, importBackupData } from '../../story/backup';
 import { offlineChapters } from '../../story/offlineState';
+import { stripHtml } from '../../story/storyTextLines';
 
 const props = defineProps<{
   activeTab: StorySection,
@@ -223,12 +224,6 @@ const nextUnfinishedChapter = computed(() => {
     index: entry.index,
   };
 });
-
-function stripHtml(html: string) {
-  const div = document.createElement('div');
-  div.innerHTML = html;
-  return div.textContent ?? '';
-}
 
 const resumePreview = computed(() => {
   const text = resumeRecord.value?.snapshot?.text;

@@ -240,3 +240,54 @@ export function releaseAudioExcept(keep: ReadonlySet<string>): void {
     }
   });
 }
+
+/**
+ * Pauses reader audio on focus loss and resumes only what it paused.
+ *
+ * Reader audio lives on detached HTMLAudioElements (`new Audio()` and the
+ * preload cache), so `isConnected` is always false and must not be used to
+ * decide whether an element is active.
+ */
+type PlayableMedia = Pick<HTMLAudioElement, 'paused' | 'ended' | 'pause' | 'play'>;
+
+export class FocusAudioPause {
+  private paused: PlayableMedia[] = [];
+
+  constructor(private readonly enabled: () => boolean) {}
+
+  pause(active: Iterable<PlayableMedia>): void {
+    if (!this.enabled()) {
+      return;
+    }
+    const playing = Array.from(active).filter(
+      (media) => !media.paused && !media.ended,
+    );
+    playing.forEach((media) => {
+      try {
+        media.pause();
+      } catch (_) { /* detached media already closed */ }
+    });
+    // Union: blur + visibilitychange/pagehide must not drop media paused by
+    // the first event, while newly started audio is picked up.
+    this.paused = Array.from(new Set([...this.paused, ...playing]));
+  }
+
+  resume(force = false): void {
+    if ((!force && !this.enabled()) || this.paused.length === 0) {
+      return;
+    }
+    const { paused } = this;
+    this.paused = [];
+    paused.forEach((media) => {
+      if (!media.paused || media.ended) {
+        return;
+      }
+      try {
+        const request = media.play();
+        if (request && typeof request.catch === 'function') {
+          request.catch(() => undefined);
+        }
+      } catch (_) { /* autoplay blocked until a user gesture */ }
+    });
+  }
+}

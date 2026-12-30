@@ -319,24 +319,6 @@ const produceVisible = computed(() => isFull.value
 const produceAlpha = computed(() => (produceVisible.value
   ? clampOldEd(sampleOldEdHermite(ending.produce.alpha, produceTime.value)) : 0));
 
-function boxStyle(
-  pivotX: number,
-  pivotY: number,
-  width: number,
-  height: number,
-  pivotU: number,
-  pivotV: number,
-  extra: Record<string, string> = {},
-): Record<string, string> {
-  return {
-    left: `${1024 + pivotX - pivotU * width}px`,
-    top: `${576 - pivotY - (1 - pivotV) * height}px`,
-    width: `${width}px`,
-    height: `${height}px`,
-    ...extra,
-  };
-}
-
 const sunbornRender = computed(() => {
   if (!produceVisible.value) return [];
   const local = produceLocal.value;
@@ -445,6 +427,24 @@ onUnmounted(() => {
 </script>
 
 <script lang="ts">
+export function boxStyle(
+  pivotX: number,
+  pivotY: number,
+  width: number,
+  height: number,
+  pivotU: number,
+  pivotV: number,
+  extra: Record<string, string> = {},
+): Record<string, string> {
+  return {
+    left: `${1024 + pivotX - pivotU * width}px`,
+    top: `${576 - pivotY - (1 - pivotV) * height}px`,
+    width: `${width}px`,
+    height: `${height}px`,
+    ...extra,
+  };
+}
+
 /**
  * Physical-display geometry for the two native 2048x1152 Credits2 stages.
  *

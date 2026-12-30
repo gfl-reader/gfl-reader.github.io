@@ -675,9 +675,12 @@ onUnmounted(() => {
 .timeline-widget {
   --timeline-node-width: 132px;
   position: absolute;
-  top: calc(calc(18px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)))
+  /* Align the timeline row (and its pop-up) with the toolbox button row. */
+  top: calc(calc(18px * var(--reader-control-scale,
+      var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))))
     + var(--stage-safe-top, 0px));
-  right: calc(calc(18px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)))
+  right: calc(calc(18px * var(--reader-control-scale,
+      var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))))
     + var(--stage-safe-right, 0px));
   z-index: 4;
   display: flex;
@@ -696,7 +699,7 @@ onUnmounted(() => {
 }
 .timeline-toggle.video-skip {
   gap: 0.28em;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.055em;
 }
 .timeline-skip-chevron {
@@ -727,8 +730,9 @@ onUnmounted(() => {
   border: 0;
   border-radius: 0;
   font: inherit;
-  font-family: var(--font-ui);
+  font-family: 'Barlow', sans-serif;
   font-stretch: condensed;
+  font-weight: 500;
   font-size: calc(33px * var(--timeline-scale));
   line-height: 1;
   letter-spacing: 0.025em;
@@ -770,8 +774,8 @@ onUnmounted(() => {
     calc(100% - calc(var(--timeline-chamfer) * var(--timeline-scale)) + 1.05px) 0,
     100% calc(calc(var(--timeline-chamfer) * var(--timeline-scale)) - 1.05px),
     100% 100%, 0 100%);
-  backdrop-filter: blur(3px) saturate(0.88);
-  -webkit-backdrop-filter: blur(3px) saturate(0.88);
+  backdrop-filter: blur(calc(3px + var(--backdrop-nudge, 0px))) saturate(0.88);
+  -webkit-backdrop-filter: blur(calc(3px + var(--backdrop-nudge, 0px))) saturate(0.88);
   transition: background-color 0.15s ease;
 }
 .timeline-toggle::after {
@@ -801,6 +805,18 @@ onUnmounted(() => {
 .timeline-toggle.open svg.timeline-frame {
   stroke: #e8b548;
 }
+/* iOS/macOS Safari renders text-shadow and SVG drop-shadow markedly darker
+ * on the larger bold timeline label than on the lighter toolbox labels inside
+ * a backdrop-filter layer; soften them to the same perceived weight. */
+@supports (background: -webkit-named-image(i)) {
+  .timeline-toggle {
+    text-shadow: 0 0 1.5px rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.35);
+  }
+  .timeline-toggle > svg:not(.timeline-frame) {
+    filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.55))
+      drop-shadow(0 0 3px rgba(0, 0, 0, 0.35));
+  }
+}
 .timeline-toggle > svg:not(.timeline-frame) {
   width: 1.7em;
   height: calc(30px * var(--timeline-scale));
@@ -812,8 +828,10 @@ onUnmounted(() => {
 .timeline-toggle > svg:not(.timeline-frame),
 .timeline-toggle > span:not(.timeline-toggle-backdrop) {
   position: relative;
-  top: calc(2.25px * var(--timeline-scale));
   z-index: 2;
+}
+.timeline-toggle > svg:not(.timeline-frame) {
+  top: calc(2.25px * var(--timeline-scale));
 }
 .timeline-position {
   padding-left: 0.4em;
@@ -849,7 +867,8 @@ onUnmounted(() => {
  * narrow-screen row offset cannot win on the physical portrait width. */
 @media (orientation: portrait) {
   html.force-landscape .timeline-widget {
-    top: calc(calc(8px * var(--reader-ui-unit-scale, var(--reader-ui-scale, 1)))
+    top: calc(calc(18px * var(--reader-control-scale,
+        var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))))
       + var(--stage-safe-top, 0px));
   }
 }
@@ -863,8 +882,8 @@ onUnmounted(() => {
   z-index: 21;
   isolation: isolate;
   opacity: 0.18;
-  backdrop-filter: blur(2px) saturate(0.88);
-  -webkit-backdrop-filter: blur(2px) saturate(0.88);
+  backdrop-filter: blur(calc(2px + var(--backdrop-nudge, 0px))) saturate(0.88);
+  -webkit-backdrop-filter: blur(calc(2px + var(--backdrop-nudge, 0px))) saturate(0.88);
   display: flex;
   align-items: center;
   gap: 8px;

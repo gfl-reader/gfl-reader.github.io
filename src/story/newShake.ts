@@ -46,6 +46,9 @@
  */
 import cnData from '../data/cn-new-shake-cues.json';
 import newShakeData from '../data/global-avg-new-shake-cues.json';
+import { normalizeCnStoryKey as normalizeCnStoryKeyShared, normalizeStoryKey } from './storyKeys';
+
+const normalizeCnStoryKey = normalizeCnStoryKeyShared;
 
 export const NEW_SHAKE_EFFECT_TYPE = 36;
 export const NEW_SHAKE_TYPE_ID = 3;
@@ -150,27 +153,6 @@ export const NEW_SHAKE_CUES: readonly NewShakeCue[] = Object.freeze(
 export const CN_NEW_SHAKE_DATA: CnNewShakeFile = cnFile;
 export const CN_NEW_SHAKE_STORIES = cnFile.stories;
 export const CN_NEW_SHAKE_COUNTS = cnFile.counts;
-
-function normalizeStoryKey(storyKey: string): string {
-  let key = storyKey.trim().replace(/\\/g, '/');
-  key = key.replace(/^(?:\.\/)+/, '').replace(/^\/+/, '');
-  while (key.startsWith('public/stories/') || key.startsWith('stories/')) {
-    key = key.slice(key.indexOf('/') + 1);
-  }
-  if (key.toLowerCase().endsWith('.txt')) {
-    key = key.slice(0, -4);
-  }
-  return key;
-}
-
-function normalizeCnStoryKey(storyKey: string): string {
-  let key = storyKey.trim().replace(/\\/g, '/').replace(/^(?:\.\/)+/, '').replace(/^\/+/, '');
-  while (key.startsWith('public/stories-cn/') || key.startsWith('public/stories/')
-    || key.startsWith('stories-cn/') || key.startsWith('stories/')) {
-    key = key.slice(key.indexOf('/') + 1);
-  }
-  return key.endsWith('.txt') ? key : `${key}.txt`;
-}
 
 const byStory = new Map<string, NewShakeCue[]>();
 NEW_SHAKE_CUES.forEach((cue) => {

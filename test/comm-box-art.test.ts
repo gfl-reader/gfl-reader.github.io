@@ -178,9 +178,9 @@ test('dot tile uses the measured lattice and native blue alpha', () => {
   const top = readAsset('LayerBord_Top.svg');
   // One seamless 2x3 period tile instead of a sliced 75x79 texture.
   assert.include(top, 'width="15.4" height="23.55"');
-  assert.include(top, 'fill="#96b8ff" fill-opacity=".102"');
   assert.include(top, 'fill-opacity=".26"');
   assert.notInclude(top, 'fill="#ffd800"');
+  assert.include(component, 'background-color: rgba(150, 184, 255, 0.102);');
   assert.include(component, 'background-size: calc(var(--cu) * 20.2125) calc(var(--cu) * 30.90625);');
   assert.include(component, 'background: #ffd800;');
 });

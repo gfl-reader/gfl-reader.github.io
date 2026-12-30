@@ -14,6 +14,8 @@
  * aspect ratio instead of stretching with the viewport.
  */
 
+import { lerp, hash01 as hash } from '../../story/storyMath';
+
 export interface WeatherParticle {
   kind: 'rain' | 'snow';
   x: number;
@@ -106,15 +108,6 @@ export const SNOW_PROCEDURAL = {
   swayFreq: [0.5, 1.1],
   color: [244, 249, 255] as const,
 } as const;
-
-function hash(seed: number): number {
-  const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
-  return x - Math.floor(x);
-}
-
-function lerp(a: number, b: number, t: number): number {
-  return a + (b - a) * t;
-}
 
 function makeRain(index: number): WeatherParticle {
   let offset = index;

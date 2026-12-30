@@ -39,7 +39,14 @@ import { buildDualRandomnessChart } from './dualRandomnessChart';
 import {
   hasPoincareGameplayMap, poincareGameplayStageNodes,
 } from '../../story/poincareGameplay';
-import { forceLandscapeActive, rotatedScreenToLogicalPoint } from '../../story/viewport';
+import {
+  forceLandscapeActive, logicalViewportSize, readerViewportScale,
+  rotatedScreenToContainerClientPoint, type LogicalPoint,
+} from '../../story/viewport';
+import {
+  CHART_INERTIA_MIN_SPEED, chartInertiaStep, smoothPanVelocity,
+  type PanVelocity,
+} from '../../story/chartInertia';
 
 /**
  * Splice native gameplay-map stages into the stage selector as real nodes
@@ -140,8 +147,8 @@ const translateExtent = computed<[[number, number], [number, number]]>(() => {
   ];
 });
 const {
-  addEdges, updateNodeInternals, fitView,
-  onConnect, onNodeClick,
+  addEdges, updateNodeInternals, fitView, panBy,
+  onConnect, onNodeClick, onMoveStart, onMove, onMoveEnd,
 } = useVueFlow();
 onConnect((params) => {
   if (props.editable) {
@@ -151,6 +158,113 @@ onConnect((params) => {
 
 onNodeClick((event) => {
   emit('update:value', event.node.id);
+});
+
+/** Minimap scales with the 1920x1080 short-edge reference unit: 360x270 at
+ * 1x (2.5x the earlier 144x108) and ~173x130 on phones (1.5x the earlier
+ * 115x86) so nodes stay legible on small screens. */
+const MINIMAP_BASE_WIDTH = 360;
+const MINIMAP_BASE_HEIGHT = 270;
+const minimapSize = computed(() => {
+  const { width, height } = logicalViewportSize();
+  const scale = Math.max(0.48, readerViewportScale(width, height));
+  return {
+    width: Math.round(MINIMAP_BASE_WIDTH * scale),
+    height: Math.round(MINIMAP_BASE_HEIGHT * scale),
+  };
+});
+
+/** Flick-to-pan inertia, mirroring the native momentum of the chapter timeline. */
+let inertiaFrame = 0;
+let inertiaVelocity: PanVelocity | null = null;
+let lastPanSample: { x: number; y: number; zoom: number; t: number } | null = null;
+let panChangesZoom = false;
+
+function moveSourceEvent(event: WheelEvent | { sourceEvent?: Event | null }): Event | undefined {
+  return 'sourceEvent' in event ? event.sourceEvent ?? undefined : undefined;
+}
+function isPanSource(source: Event | undefined): boolean {
+  if (source instanceof TouchEvent) {
+    return true;
+  }
+  // d3's sourceEvent is the live mousemove/touchmove; exclude wheel zoom.
+  return source instanceof MouseEvent && !('deltaY' in source)
+    && source.type !== 'dblclick';
+}
+function stopInertia() {
+  if (inertiaFrame) {
+    cancelAnimationFrame(inertiaFrame);
+    inertiaFrame = 0;
+  }
+  inertiaVelocity = null;
+}
+function startInertia() {
+  if (!inertiaVelocity
+    || Math.hypot(inertiaVelocity.x, inertiaVelocity.y) < CHART_INERTIA_MIN_SPEED) {
+    inertiaVelocity = null;
+    return;
+  }
+  let last = performance.now();
+  const step = (now: number) => {
+    const velocity = inertiaVelocity;
+    if (!velocity) {
+      inertiaFrame = 0;
+      return;
+    }
+    const { delta, next, active } = chartInertiaStep(velocity, now - last);
+    last = now;
+    inertiaVelocity = next;
+    // panBy respects Vue Flow's translateExtent and reports false at the bounds.
+    const moved = panBy({ x: delta.x, y: delta.y });
+    if (!moved || !active) {
+      stopInertia();
+      return;
+    }
+    inertiaFrame = requestAnimationFrame(step);
+  };
+  inertiaFrame = requestAnimationFrame(step);
+}
+onMoveStart(({ event }) => {
+  if (isPanSource(moveSourceEvent(event))) {
+    stopInertia();
+    lastPanSample = null;
+    panChangesZoom = false;
+  }
+});
+onMove(({ event, flowTransform }) => {
+  if (!isPanSource(moveSourceEvent(event))) {
+    return;
+  }
+  const now = performance.now();
+  if (lastPanSample) {
+    if (flowTransform.zoom !== lastPanSample.zoom) {
+      // Pinch zoom, not a plain pan flick.
+      panChangesZoom = true;
+      inertiaVelocity = null;
+    } else {
+      inertiaVelocity = smoothPanVelocity(
+        inertiaVelocity,
+        flowTransform.x - lastPanSample.x,
+        flowTransform.y - lastPanSample.y,
+        now - lastPanSample.t,
+      );
+    }
+  }
+  lastPanSample = { ...flowTransform, t: now };
+});
+onMoveEnd(({ event }) => {
+  if (!isPanSource(moveSourceEvent(event))) {
+    return;
+  }
+  // Holding still before release should not launch a stale flick.
+  if (lastPanSample && performance.now() - lastPanSample.t > 90) {
+    inertiaVelocity = null;
+  }
+  lastPanSample = null;
+  if (!panChangesZoom) {
+    startInertia();
+  }
+  panChangesZoom = false;
 });
 
 function layout(chapter: string) {
@@ -313,6 +427,7 @@ function layout(chapter: string) {
 }
 
 function updateChart(chapter: string) {
+  stopInertia();
   if (!chapterForGraph(chapter)
     || !Object.prototype.hasOwnProperty.call(CHAPTER_GROUPS, chapter)) {
     nodes.value = [];
@@ -341,69 +456,194 @@ function updateChart(chapter: string) {
   });
 }
 
-/** Vue Flow reads clientX/clientY directly; under CSS rotation those are
- * screen axes, so translate trusted pointer events into the logical #app axes
- * before the graph's pan/zoom/selection handlers see them. */
-type AdaptedPointerEvent = PointerEvent & { gflRotationAdapted?: boolean };
-const POINTER_TYPES = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'] as const;
-function adaptRotatedPointer(event: PointerEvent) {
-  const pointer = event as AdaptedPointerEvent;
-  if (pointer.gflRotationAdapted || !forceLandscapeActive()) {
+/** Vue Flow's d3-zoom pan/pinch/zoom and selection handlers read clientX/clientY
+ * directly and subtract the rotated container's axis-aligned screen bounding
+ * box. Under CSS rotation those are physical portrait axes, so re-emit every
+ * gesture event in logical chart axes before Vue Flow sees it: pointer events
+ * alone miss iOS touch pan/pinch and mouse/wheel pan/zoom. */
+type AdaptedEvent = Event & { gflRotationAdapted?: boolean };
+const GESTURE_TYPES = [
+  'pointerdown', 'pointermove', 'pointerup', 'pointercancel',
+  'touchstart', 'touchmove', 'touchend', 'touchcancel',
+  'mousedown', 'mousemove', 'mouseup', 'dblclick',
+  'wheel',
+] as const;
+type GestureFamily = 'pointer' | 'touch' | 'mouse';
+const activeGestures = new Set<GestureFamily>();
+
+function gestureFamily(type: string): GestureFamily {
+  if (type.startsWith('pointer')) return 'pointer';
+  if (type.startsWith('touch')) return 'touch';
+  return 'mouse';
+}
+
+function rotatedTouch(touch: Touch, fallbackTarget: EventTarget, point: LogicalPoint): Touch {
+  return new Touch({
+    identifier: touch.identifier,
+    target: touch.target instanceof Element ? touch.target : fallbackTarget,
+    clientX: point.x,
+    clientY: point.y,
+    screenX: point.x,
+    screenY: point.y,
+    pageX: point.x + window.scrollX,
+    pageY: point.y + window.scrollY,
+    radiusX: touch.radiusX,
+    radiusY: touch.radiusY,
+    rotationAngle: touch.rotationAngle,
+    force: touch.force,
+  });
+}
+
+function adaptRotatedTouchList(
+  list: TouchList,
+  target: EventTarget,
+  rect: DOMRect,
+): Touch[] {
+  const touches: Touch[] = [];
+  for (let index = 0; index < list.length; index += 1) {
+    const touch = list[index];
+    touches.push(rotatedTouch(
+      touch,
+      target,
+      rotatedScreenToContainerClientPoint(touch.clientX, touch.clientY, rect),
+    ));
+  }
+  return touches;
+}
+
+function adaptRotatedEvent(event: Event) {
+  const adapted = event as AdaptedEvent;
+  if (adapted.gflRotationAdapted || !forceLandscapeActive()) {
     return;
   }
   const root = chartRoot.value;
-  const app = typeof document !== 'undefined' ? document.getElementById('app') : null;
-  if (!root || !app || !(event.target instanceof Element) || !root.contains(event.target)) {
+  const { target } = event;
+  const flow = root?.querySelector('.vue-flow');
+  if (!root || !flow || !(target instanceof Element)) {
     return;
   }
-  const { x, y } = rotatedScreenToLogicalPoint(
-    event.clientX,
-    event.clientY,
-    app.getBoundingClientRect(),
-    app.clientHeight,
+  // Keep adapting continuation events even if the pointer leaves the chart
+  // mid-gesture; d3 listens on window capture for drag moves and releases.
+  if (!root.contains(target) && activeGestures.size === 0) {
+    return;
+  }
+  const family = gestureFamily(event.type);
+  if (event.type === 'pointerdown' || event.type === 'mousedown'
+    || event.type === 'touchstart') {
+    activeGestures.add(family);
+  } else if (event.type === 'pointerup' || event.type === 'pointercancel'
+    || event.type === 'mouseup' || event.type === 'touchend'
+    || event.type === 'touchcancel') {
+    activeGestures.delete(family);
+  }
+  const rect = flow.getBoundingClientRect();
+  const mouse = event instanceof TouchEvent
+    ? (event.touches[0] ?? event.changedTouches[0])
+    : event as MouseEvent;
+  const { x, y } = rotatedScreenToContainerClientPoint(
+    mouse.clientX,
+    mouse.clientY,
+    rect,
   );
-  const synthetic = new PointerEvent(event.type, {
-    bubbles: true,
-    cancelable: true,
-    composed: true,
-    clientX: x,
-    clientY: y,
-    screenX: x,
-    screenY: y,
-    pointerId: event.pointerId,
-    pointerType: event.pointerType,
-    button: event.button,
-    buttons: event.buttons,
-    altKey: event.altKey,
-    ctrlKey: event.ctrlKey,
-    metaKey: event.metaKey,
-    shiftKey: event.shiftKey,
-    isPrimary: event.isPrimary,
-    pressure: event.pressure,
-  });
+  const modifiers = {
+    altKey: event instanceof MouseEvent ? event.altKey : false,
+    ctrlKey: event instanceof MouseEvent ? event.ctrlKey : false,
+    metaKey: event instanceof MouseEvent ? event.metaKey : false,
+    shiftKey: event instanceof MouseEvent ? event.shiftKey : false,
+  };
+  let synthetic: Event;
+  if (event instanceof TouchEvent) {
+    synthetic = new TouchEvent(event.type, {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      view: window,
+      touches: adaptRotatedTouchList(event.touches, target, rect),
+      targetTouches: adaptRotatedTouchList(event.targetTouches, target, rect),
+      changedTouches: adaptRotatedTouchList(event.changedTouches, target, rect),
+      ...modifiers,
+    });
+  } else if (event instanceof WheelEvent) {
+    synthetic = new WheelEvent(event.type, {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      view: window,
+      clientX: x,
+      clientY: y,
+      screenX: x,
+      screenY: y,
+      deltaX: event.deltaX,
+      deltaY: event.deltaY,
+      deltaZ: event.deltaZ,
+      deltaMode: event.deltaMode,
+      button: event.button,
+      buttons: event.buttons,
+      ...modifiers,
+    });
+  } else if (event instanceof PointerEvent) {
+    synthetic = new PointerEvent(event.type, {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      view: window,
+      clientX: x,
+      clientY: y,
+      screenX: x,
+      screenY: y,
+      pointerId: event.pointerId,
+      pointerType: event.pointerType,
+      button: event.button,
+      buttons: event.buttons,
+      isPrimary: event.isPrimary,
+      pressure: event.pressure,
+      ...modifiers,
+    });
+  } else {
+    synthetic = new MouseEvent(event.type, {
+      bubbles: true,
+      cancelable: true,
+      composed: true,
+      view: window,
+      clientX: x,
+      clientY: y,
+      screenX: x,
+      screenY: y,
+      button: 'button' in mouse ? mouse.button : 0,
+      buttons: 'buttons' in mouse ? mouse.buttons : 0,
+      detail: 'detail' in event && typeof event.detail === 'number' ? event.detail : 0,
+      ...modifiers,
+    });
+  }
   Object.defineProperty(synthetic, 'gflRotationAdapted', { value: true });
-  event.preventDefault();
+  // Canceling pointerdown suppresses compatibility mouse events that d3-zoom
+  // relies on; stop propagation only so the synthetic event replaces it.
+  if (!event.type.startsWith('pointer')) {
+    event.preventDefault();
+  }
   event.stopImmediatePropagation();
-  (event.target as Element).dispatchEvent(synthetic);
+  target.dispatchEvent(synthetic);
 }
 
 onMounted(() => {
   updateChart(props.epName);
-  POINTER_TYPES.forEach((type) => {
-    chartRoot.value?.addEventListener(type, adaptRotatedPointer, true);
+  GESTURE_TYPES.forEach((type) => {
+    window.addEventListener(type, adaptRotatedEvent, true);
   });
 });
 onBeforeUnmount(() => {
-  POINTER_TYPES.forEach((type) => {
-    chartRoot.value?.removeEventListener(type, adaptRotatedPointer, true);
+  stopInertia();
+  GESTURE_TYPES.forEach((type) => {
+    window.removeEventListener(type, adaptRotatedEvent, true);
   });
+  activeGestures.clear();
 });
 watch(() => props.epName, (newEpName) => {
   updateChart(newEpName);
 });
 </script>
 <template>
-  <div class="story-chart" :class="{ editable }">
+  <div ref="chartRoot" class="story-chart" :class="{ editable }">
     <div v-if="emptyMessage" class="story-chart-empty">{{ emptyMessage }}</div>
     <vue-flow v-else :nodes="nodes" :edges="edges"
       :connection-mode="ConnectionMode.Strict"
@@ -425,7 +665,8 @@ watch(() => props.epName, (newEpName) => {
       <template #edge-routed="edgeProps">
         <base-edge :id="edgeProps.id" :path="edgeProps.data.path" />
       </template>
-      <mini-map node-color="#fdb300" mask-color="#000000aa" />
+      <mini-map node-color="#fdb300" mask-color="#00000088"
+        :width="minimapSize.width" :height="minimapSize.height" />
     </vue-flow>
   </div>
 </template>
@@ -515,7 +756,8 @@ watch(() => props.epName, (newEpName) => {
   display: none;
 }
 .story-chart :deep(.vue-flow__minimap) {
-  background-color: #0b0b0d;
+  background-color: #0b0b0d99;
+  opacity: 0.65;
   /* Overview only: never intercept clicks on nodes or pan gestures behind it. */
   pointer-events: none !important;
 }

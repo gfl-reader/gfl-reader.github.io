@@ -10,7 +10,7 @@ import sfxRuntimeJson from '../data/sfx-runtime-cues.json';
 import type {
   GlobalSfxCue, GlobalSfxPrefabAudioTrigger,
 } from './globalSfxCoverage';
-import { normalizeGlobalSfxStoryKey } from './sfxStoryKey';
+import { normalizeGlobalSfxStoryKey } from './storyKeys';
 
 const data = sfxRuntimeJson as unknown as {
   readonly prefabAudioTriggers: readonly GlobalSfxPrefabAudioTrigger[];
@@ -33,12 +33,26 @@ export function getDroppedGlobalSfxCues(storyKey: string): readonly GlobalSfxCue
   return droppedByStory.get(normalizeGlobalSfxStoryKey(storyKey)) ?? [];
 }
 
+/** Shared prefab AudioTrigger filters used by both the runtime and full ledgers. */
+export function enabledPrefabAudioTriggers<T extends { enabled: boolean }>(
+  triggers: readonly T[],
+): readonly T[] {
+  return triggers.filter((trigger) => trigger.enabled);
+}
+
+export function prefabAudioTriggersForEffect<T extends { effect: string }>(
+  triggers: readonly T[],
+  effect: string,
+): readonly T[] {
+  return triggers.filter((trigger) => trigger.effect === effect);
+}
+
 /** Native prefab AudioTrigger records that are enabled and should run on playOnStart. */
 export function getEnabledPrefabAudioTriggers(): readonly GlobalSfxPrefabAudioTrigger[] {
-  return data.prefabAudioTriggers.filter((trigger) => trigger.enabled);
+  return enabledPrefabAudioTriggers(data.prefabAudioTriggers);
 }
 
 /** Native prefab AudioTrigger records attached to a raw common_effect code. */
 export function getPrefabAudioTriggers(effect: string): readonly GlobalSfxPrefabAudioTrigger[] {
-  return data.prefabAudioTriggers.filter((trigger) => trigger.effect === effect);
+  return prefabAudioTriggersForEffect(data.prefabAudioTriggers, effect);
 }

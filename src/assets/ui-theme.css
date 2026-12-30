@@ -75,18 +75,63 @@
   font-display: swap;
 }
 
+/* Prevent accidental whole-page text selection from taps/long-presses while
+ * keeping editable text fields usable. */
+html, body, #app, #app * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+input[type="text"], input[type="search"], textarea, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Logical viewport vars and Safari forced-landscape rotation live globally so
+ * the homepage stays in the remembered landscape lock before the reader loads. */
+:root {
+  --viewport-width: 100dvw;
+  --viewport-height: 100dvh;
+  --stage-safe-top: env(safe-area-inset-top, 0px);
+  --stage-safe-right: env(safe-area-inset-right, 0px);
+  --stage-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --stage-safe-left: env(safe-area-inset-left, 0px);
+}
+@media (orientation: portrait) {
+  html.force-landscape {
+    --viewport-width: 100dvh;
+    --viewport-height: 100dvw;
+    --stage-safe-top: min(env(safe-area-inset-right, 0px), 12px);
+    --stage-safe-right: min(env(safe-area-inset-bottom, 0px), 8px);
+    --stage-safe-bottom: min(env(safe-area-inset-left, 0px), 12px);
+    --stage-safe-left: env(safe-area-inset-top, 0px);
+  }
+  html.force-landscape,
+  html.force-landscape body {
+    overflow: hidden;
+    background: black;
+  }
+  html.force-landscape #app {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100dvh;
+    height: 100dvw;
+    transform: rotate(90deg) translateY(-100%);
+    transform-origin: top left;
+    overflow: hidden;
+  }
+  html.force-landscape #app > .n-config-provider {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
 /* Self-hosted free UI/reading fallbacks (OFL / GUST / Liberation licenses
  * shipped next to the font files in public/fonts/free). */
 /* size-adjust calibrates fallback cap-height to the native Windows face so
  * mixed-font stacks scale equally at the same CSS font-size. */
-@font-face {
-  font-family: 'D-DIN';
-  src: url('/fonts/free/D-DIN.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  size-adjust: 100%;
-}
 @font-face {
   font-family: 'Barlow';
   src: url('/fonts/free/Barlow-Light.ttf') format('truetype');
@@ -94,7 +139,7 @@
   font-stretch: normal;
   font-style: normal;
   font-display: swap;
-  size-adjust: 97%;
+  size-adjust: 101%;
 }
 @font-face {
   font-family: 'Barlow';
@@ -103,7 +148,25 @@
   font-stretch: 75%;
   font-style: normal;
   font-display: swap;
-  size-adjust: 97%;
+  size-adjust: 101%;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('/fonts/free/Barlow-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-stretch: normal;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 101%;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('/fonts/free/BarlowCondensed-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-stretch: 75%;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 101%;
 }
 @font-face {
   font-family: 'Liberation Sans Narrow';
@@ -168,7 +231,7 @@
   /* Shared chrome/homepage/timeline stacks stay on the original condensed UI
    * and Noto Sans SC faces. Native AVG fonts (PIDs 3191/3196/3197/...) are
    * applied explicitly only in reader-mode dialogue and InputBox styles. */
-  --font-ui: 'Bahnschrift', 'D-DIN', sans-serif;
+  --font-ui: 'Barlow', sans-serif;
   --font-body: 'Noto Sans SC', sans-serif;
   --font-cgtips: 'GFNotoSansHans', 'Noto Sans SC', sans-serif;
   --font-avg-language: 'GFMicrogrammaDMedExt', sans-serif;
@@ -216,7 +279,7 @@ body {
   font-family: var(--font-ui);
   font-stretch: condensed;
   font-size: 0.86em;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: 0.055em;
   text-transform: uppercase;

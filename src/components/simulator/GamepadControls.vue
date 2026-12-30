@@ -1025,6 +1025,9 @@ backdrop-filter: blur(6px);
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1;
+  /* Host buttons (e.g. .timeline-toggle) set text-shadow; gamepad key caps
+   * must not inherit it, matching the other gamepad badges. */
+  text-shadow: none;
   box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.22);
 }
 .gamepad-key--a { background: #6fd377; }
@@ -1092,26 +1095,27 @@ backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(20px * var(--reader-control-scale, var(--reader-ui-scale, 1)));
-  height: calc(20px * var(--reader-control-scale, var(--reader-ui-scale, 1)));
-  margin: calc(-4px * var(--reader-control-scale, var(--reader-ui-scale, 1))) 0 0
-    calc(-4px * var(--reader-control-scale, var(--reader-ui-scale, 1)));
+  /* --corner-scale carries the textbox size and auto-fit shrink factor. */
+  --badge-scale: var(--corner-scale, var(--reader-textbox-scale, 1));
+  width: calc(20px * var(--badge-scale));
+  height: calc(20px * var(--badge-scale));
+  margin: calc(-4px * var(--badge-scale)) 0 0 calc(-4px * var(--badge-scale));
   padding: 0;
   border-radius: 50%;
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75));
 }
 .gamepad-advance-glyph .gamepad-key {
-  width: calc(20px * var(--reader-control-scale, var(--reader-ui-scale, 1)));
-  height: calc(20px * var(--reader-control-scale, var(--reader-ui-scale, 1)));
-  min-width: calc(20px * var(--reader-control-scale, var(--reader-ui-scale, 1)));
+  width: calc(20px * var(--badge-scale, var(--corner-scale, var(--reader-textbox-scale, 1))));
+  height: calc(20px * var(--badge-scale, var(--corner-scale, var(--reader-textbox-scale, 1))));
+  min-width: calc(20px * var(--badge-scale, var(--corner-scale, var(--reader-textbox-scale, 1))));
   padding: 0;
   box-sizing: border-box;
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 50%;
   font-size: clamp(
-    calc(13px * var(--reader-control-scale, var(--reader-ui-scale, 1))),
-    calc(1.8vmin * var(--reader-control-scale, var(--reader-ui-scale, 1))),
-    calc(17px * var(--reader-control-scale, var(--reader-ui-scale, 1)))
+    calc(13px * var(--badge-scale, var(--corner-scale, var(--reader-textbox-scale, 1)))),
+    calc(1.8vmin * var(--badge-scale, var(--corner-scale, var(--reader-textbox-scale, 1)))),
+    calc(17px * var(--badge-scale, var(--corner-scale, var(--reader-textbox-scale, 1))))
   );
   box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.45);
 }

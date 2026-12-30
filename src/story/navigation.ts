@@ -2,7 +2,7 @@ import type {
   Chapter, ChapterType, GfChaptersInfo, Story,
 } from '../types/assets';
 
-import { chapters as chapterPresets } from './chapterData';
+import { chapters as chapterPresets, storyFileKeys } from './chapterData';
 import {
   CHAPTER_EDGES, CHAPTER_GROUPS, CHAPTER_VIRTUAL_NODES, chapterGraphId, hasStorylineBranches,
 } from '../components/simulator/edges';
@@ -76,20 +76,16 @@ export interface ChapterNode {
   files: string[];
 }
 
-function filesOf(story: Story): string[] {
-  return story.files.map((file) => (typeof file === 'string' ? file : file[0]));
-}
-
 /** Visible stage-map nodes for a chapter, one per catalog story. */
 export function chapterNodes(chapter: Chapter): ChapterNode[] {
   return chapter.stories.map((story) => {
-    const files = filesOf(story);
+    const files = storyFileKeys(story);
     return { key: files[0] ?? '', files };
   }).filter((node) => node.files.length > 0);
 }
 
 function graphNodeKey(entry: StoryEntry): string {
-  return filesOf(entry.story)[0] ?? entry.key;
+  return storyFileKeys(entry.story)[0] ?? entry.key;
 }
 
 export class Navigation {
@@ -133,7 +129,7 @@ export class Navigation {
         this.chapterOrder.push(chapter);
         const list: StoryEntry[] = [];
         chapter.stories.forEach((story, storyIndex) => {
-          const files = filesOf(story);
+          const files = storyFileKeys(story);
           files.forEach((key, fileIndex) => {
             const partLabel = files.length > 1 ? `Part ${fileIndex + 1}` : undefined;
             const title = [storyNodeTitle(chapter.name, story), partLabel]
@@ -174,7 +170,7 @@ export class Navigation {
     if (!entry) {
       return [];
     }
-    return filesOf(entry.story)
+    return storyFileKeys(entry.story)
       .map((fileKey) => this.byKey.get(fileKey))
       .filter((part): part is StoryEntry => part !== undefined);
   }
@@ -321,7 +317,7 @@ export class Navigation {
         steps: [{
           nodeKey: entry.key,
           title: storyNodeTitle(entry.chapter.name, entry.story),
-          partKeys: filesOf(entry.story),
+          partKeys: storyFileKeys(entry.story),
           canonical: true,
         }],
         currentStepIndex: 0,
@@ -340,7 +336,7 @@ export class Navigation {
         // Timeline labels match the short story names on the stage selector,
         // not the long "Chapter 13.25 - Dual Randomness - ..." menu titles.
         title: part ? storyNodeTitle(part.chapter.name, part.story) : nodeKey,
-        partKeys: part ? filesOf(part.story) : [nodeKey],
+        partKeys: part ? storyFileKeys(part.story) : [nodeKey],
         canonical: true,
       };
     });
@@ -367,7 +363,7 @@ export class Navigation {
         steps: [{
           nodeKey: entry.key,
           title: storyNodeTitle(entry.chapter.name, entry.story),
-          partKeys: filesOf(entry.story),
+          partKeys: storyFileKeys(entry.story),
           canonical: true,
         }],
         currentStepIndex: 0,
@@ -384,7 +380,7 @@ export class Navigation {
       return {
         nodeKey,
         title: part ? storyNodeTitle(part.chapter.name, part.story) : nodeKey,
-        partKeys: part ? filesOf(part.story) : [nodeKey],
+        partKeys: part ? storyFileKeys(part.story) : [nodeKey],
         canonical: true,
       };
     });
@@ -415,7 +411,7 @@ export class Navigation {
         return {
           nodeKey,
           title: lead ? storyNodeTitle(lead.chapter.name, lead.story) : nodeKey,
-          partKeys: lead ? filesOf(lead.story) : [nodeKey],
+          partKeys: lead ? storyFileKeys(lead.story) : [nodeKey],
           canonical: true,
         };
       });
@@ -436,7 +432,7 @@ export class Navigation {
       return {
         nodeKey,
         title: part ? storyNodeTitle(part.chapter.name, part.story) : nodeKey,
-        partKeys: part ? filesOf(part.story) : [nodeKey],
+        partKeys: part ? storyFileKeys(part.story) : [nodeKey],
         canonical: true,
       };
     });

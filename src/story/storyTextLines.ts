@@ -7,6 +7,13 @@ export function visibleStoryText(html: string): string {
   return html.replace(/<[^>]*>/g, '').replace(/&nbsp;/gi, ' ').replace(/\u200b/g, '').trim();
 }
 
+/** Plain rendered text of a compiled HTML snippet. */
+export function stripHtml(html: string): string {
+  const div = document.createElement('div');
+  div.innerHTML = html;
+  return div.textContent ?? '';
+}
+
 /**
  * Repair malformed compiled narrator fields where the upstream transpiler left
  * duplicate Speaker tags inside `:narrator[...]` (for example

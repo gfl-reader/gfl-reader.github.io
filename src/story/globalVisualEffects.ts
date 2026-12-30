@@ -32,6 +32,9 @@
  * Pure data/math only: no DOM or timers.
  */
 import data from '../data/global-visual-effect-cues.json';
+import { normalizeStoryKeyWithExtension as normalizeVisualStoryKey } from './storyKeys';
+
+export { normalizeVisualStoryKey };
 
 export type WhiteMaskTag = '白屏1' | '白屏2' | '白屏3' | '白屏4';
 export type VisualEffectTag = WhiteMaskTag | '闪屏' | '白屏闪光';
@@ -224,14 +227,6 @@ export function flashBackgroundSwapSchedule(
 
 /** Native coroutine yields one frame per count at the 30 fps AVG frame rate. */
 export const AVG_FLASH_FRAME_RATE = 30;
-
-export function normalizeVisualStoryKey(storyKey: string): string {
-  let key = storyKey.replace(/\\/g, '/').replace(/^\/+/, '');
-  if (key.startsWith('public/stories/')) {
-    key = key.slice('public/stories/'.length);
-  }
-  return key.endsWith('.txt') ? key : `${key}.txt`;
-}
 
 const CUES_BY_STORY: Readonly<Record<string, readonly VisualCue[]>> = (() => {
   const result: Record<string, VisualCue[]> = {};

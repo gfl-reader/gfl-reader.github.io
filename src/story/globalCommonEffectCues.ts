@@ -23,6 +23,9 @@
  */
 import commonEffectData from '../data/global-common-effect-cues.json';
 import npcNewsClearData from '../data/npc-news-clear-cues.json';
+import { normalizeCommonEffectStoryKey } from './storyKeys';
+
+export { normalizeCommonEffectStoryKey };
 
 export interface GlobalCommonEffectCue {
   readonly story: string;
@@ -101,17 +104,6 @@ const npcNewsClear = npcNewsClearData as unknown as NpcNewsClearFile;
 export const NPC_NEWS_CLEAR_DATA = npcNewsClear;
 
 /** Strip path prefixes and `.txt` for lookup keys (matches backgroundMoves style). */
-export function normalizeCommonEffectStoryKey(storyKey: string): string {
-  let key = storyKey.trim().replace(/\\/g, '/');
-  key = key.replace(/^(?:\.\/)+/, '').replace(/^\/+/, '');
-  while (key.startsWith('public/stories/') || key.startsWith('stories/')) {
-    key = key.slice(key.indexOf('/') + 1);
-  }
-  if (key.toLowerCase().endsWith('.txt')) {
-    key = key.slice(0, -4);
-  }
-  return key;
-}
 
 /** Compiled lines where native `<关闭蒙版>` destroys the active NPC TV news overlay. */
 export function getNpcNewsClearLines(storyKey: string): readonly number[] {

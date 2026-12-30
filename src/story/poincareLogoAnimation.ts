@@ -14,6 +14,8 @@
  *     (about 330 deg in 0.333 s, peaking near 1475 deg/s) is the native motion.
  */
 
+import { clamp01 } from './storyMath';
+
 export interface PoincareLogoCurveKey {
   t: number;
   c: readonly [number, number, number, number];
@@ -148,10 +150,6 @@ export function samplePoincareLogoCurve(track: PoincareLogoCurve, time: number):
   const u = Math.max(0, time - key.t);
   const [c0, c1, c2, c3] = key.c;
   return c3 + c2 * u + c1 * u * u + c0 * u * u * u;
-}
-
-function clamp01(value: number): number {
-  return Math.min(1, Math.max(0, value));
 }
 
 /** Native logo frame at credits-timeline seconds, or null outside activation. */

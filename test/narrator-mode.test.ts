@@ -52,8 +52,8 @@ describe('native <narrator> textboxless centered mode', () => {
     expect(scene).toContain('calc(120 * var(--dialog-vmin))');
     expect(scene).toContain('text-align: left;');
     // Narrator mode ignores the textbox width setting and has no width pill.
-    expect(scene).toContain('width: !narratorMode && textWidth');
-    expect(scene).toContain('maxWidth: !narratorMode && textWidth ?');
+    expect(scene).toContain('width: !narratorMode && !history && textWidth');
+    expect(scene).toContain('maxWidth: !narratorMode && !history && textWidth ?');
     expect(scene).toContain('<div v-if="resizable && !history && !narratorMode" class="resize-handle-side"');
   });
 

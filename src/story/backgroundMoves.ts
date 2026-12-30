@@ -30,6 +30,10 @@
  */
 import moveData from '../data/background-moves.json';
 import { NATIVE_STAGE_HEIGHT, NATIVE_STAGE_WIDTH } from './spriteGeometry';
+import { normalizeBackgroundStoryKey } from './storyKeys';
+import { clamp01 } from './storyMath';
+
+export { normalizeBackgroundStoryKey };
 
 /** Native constant multiplied by the scripted `scale` for target sizeDelta. */
 export const BACKGROUND_MOVE_REFERENCE_SIZE = 2048;
@@ -148,10 +152,6 @@ export interface BackgroundMoveMotionOptions {
 export interface BackgroundMovePlaybackOptions extends BackgroundMoveMotionOptions {
   /** Current controller state before this move; defaults to the native rest. */
   from?: BackgroundRectFrame;
-}
-
-function clamp01(value: number): number {
-  return Math.min(1, Math.max(0, value));
 }
 
 function interpolate(start: number, end: number, progress: number): number {
@@ -296,19 +296,6 @@ export function sampleBackgroundMove(
     elapsedSeconds: Math.min(move.duration, (elapsed / wallDurationMs) * move.duration),
     done: elapsed >= wallDurationMs,
   };
-}
-
-/** Normalize story keys from props/paths to the data file's key format. */
-export function normalizeBackgroundStoryKey(storyKey: string): string {
-  let key = storyKey.trim().replace(/\\/g, '/');
-  key = key.replace(/^(?:\.\/)+/, '').replace(/^\/+/, '');
-  while (key.startsWith('public/stories/') || key.startsWith('stories/')) {
-    key = key.slice(key.indexOf('/') + 1);
-  }
-  if (key.toLowerCase().endsWith('.txt')) {
-    key = key.slice(0, -4);
-  }
-  return key;
 }
 
 /** Scripted moves for a story in occurrence order; [] when none are recorded. */

@@ -143,6 +143,6 @@ describe('credits2 native stage centering', () => {
       expect(source).not.toContain('margin-left: -1024px');
       expect(source).not.toContain('margin-top: -576px');
     });
-    expect(slowShock).toContain("import { credits2StageGeometry } from './NativeOldEdCreditsLayer.vue';");
+    expect(slowShock).toMatch(/import \{[^}]*credits2StageGeometry \} from '\.\/NativeOldEdCreditsLayer\.vue';/);
   });
 });

@@ -52,6 +52,9 @@
 
 import { portraitEffectMotionScale } from './portraitEffects';
 
+/** Same owner-key rule as portraitTransitionKey (spritePresentation.ts). */
+import { portraitTransitionKey as portraitDelayKey } from './spritePresentation';
+
 /** Valid CSS-class-safe `sprite.effects` marker prefix. */
 export const PORTRAIT_DELAY_SECONDS_PREFIX = 'delay-seconds-';
 const DELAY_SECONDS_MARKER = /^delay-seconds-(\d+(?:\.\d+)?)$/;
@@ -149,12 +152,7 @@ export interface PortraitDelayPlan<T extends PortraitDelaySprite> {
   /** Existing portraits whose update is held behind a PicDelay. */
   pending: PortraitDelayPending<T>[];
 }
-
-/** Same owner-key rule as portraitTransitionKey (spritePresentation.ts). */
-export function portraitDelayKey(sprite: { id?: string }, index: number): string {
-  const character = sprite.id?.split('/')[0] ?? '';
-  return character !== '' ? character : `anonymous-${index}`;
-}
+export { portraitDelayKey };
 
 /**
  * Plan one line's native PicInfoDistribution/CanUpdatePic outcome.

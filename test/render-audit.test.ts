@@ -50,7 +50,7 @@ describe('cross-engine render audit', () => {
     );
     expect(backdrop).toContain('z-index: 0;');
     expect(backdrop).toContain('clip-path: polygon(');
-    expect(backdrop).toContain('backdrop-filter: blur(3px) saturate(0.88);');
+    expect(backdrop).toContain('backdrop-filter: blur(calc(3px + var(--backdrop-nudge, 0px))) saturate(0.88);');
     const frame = videoLayer.slice(
       videoLayer.indexOf('.timeline-toggle svg.timeline-frame {'),
       videoLayer.indexOf('.timeline-toggle svg.timeline-frame path'),
@@ -129,7 +129,7 @@ describe('cross-engine render audit', () => {
     expect(scene).toContain('--toolbar-scale: var(\n    --reader-control-scale, var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))\n  );');
     expect(scene).toContain('--toolbar-button: calc(78px * var(--toolbar-scale));');
     expect(scene).toContain('--toolbar-icon: calc(39px * var(--toolbar-scale));');
-    expect(scene).toContain('--toolbar-label-size: calc(30px * var(--toolbar-scale));');
+    expect(scene).toContain('--toolbar-label-size: calc(26px * var(--toolbar-scale));');
     expect(scene).toContain('width: calc(39px * var(--toolbar-scale));');
     expect(scene).toContain('height: calc(31.5px * var(--toolbar-scale));');
     expect(videoLayer).toContain('--timeline-scale: var(\n    --reader-control-scale, var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))\n  );');

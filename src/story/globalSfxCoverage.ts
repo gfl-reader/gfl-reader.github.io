@@ -12,9 +12,10 @@
  * Pure data + typed lookups only. No DOM, timers, audio I/O, or runtime edits.
  */
 import sfxData from '../data/global-sfx-coverage.json';
-import { normalizeGlobalSfxStoryKey } from './sfxStoryKey';
+import { normalizeGlobalSfxStoryKey } from './storyKeys';
+import { enabledPrefabAudioTriggers, prefabAudioTriggersForEffect } from './sfxRuntimeCues';
 
-export { normalizeGlobalSfxStoryKey } from './sfxStoryKey';
+export { normalizeGlobalSfxStoryKey } from './storyKeys';
 
 export type GlobalSfxKind = 'se' | 'bgm';
 export type GlobalSfxTag = 'SE1' | 'SE2' | 'SE3' | 'SE' | 'BGM';
@@ -235,10 +236,10 @@ export function getGlobalSfxCodeStats(
 
 /** Native prefab AudioTrigger records that are enabled and should run on playOnStart. */
 export function getEnabledPrefabAudioTriggers(): readonly GlobalSfxPrefabAudioTrigger[] {
-  return data.prefabAudioTriggers.filter((trigger) => trigger.enabled);
+  return enabledPrefabAudioTriggers(data.prefabAudioTriggers);
 }
 
 /** Native prefab AudioTrigger records attached to a raw common_effect code. */
 export function getPrefabAudioTriggers(effect: string): readonly GlobalSfxPrefabAudioTrigger[] {
-  return data.prefabAudioTriggers.filter((trigger) => trigger.effect === effect);
+  return prefabAudioTriggersForEffect(data.prefabAudioTriggers, effect);
 }

@@ -71,6 +71,7 @@ describe('reader settings normalization', () => {
       reduceMotion: true,
       animationEffects: {},
       enableGamepad: false,
+      pauseAudioOnBlur: true,
     });
     expect('textboxHidden' in normalized).toBe(false);
     expect('animationSpeed' in normalized).toBe(false);
@@ -115,6 +116,9 @@ describe('reader settings normalization', () => {
     expect(normalizeSettings({ enableGamepad: false }).enableGamepad).toBe(false);
     expect(normalizeSettings({ enableGamepad: true }).enableGamepad).toBe(true);
     expect(DEFAULT_SETTINGS.enableGamepad).toBe(true);
+    expect(DEFAULT_SETTINGS.pauseAudioOnBlur).toBe(true);
+    expect(normalizeSettings({ pauseAudioOnBlur: false }).pauseAudioOnBlur).toBe(false);
+    expect(normalizeSettings({ pauseAudioOnBlur: 'yes' }).pauseAudioOnBlur).toBe(true);
     expect(DEFAULT_SETTINGS.holdToSkim).toBe(true);
     expect(normalizeSettings({ holdToSkim: 'yes' }).holdToSkim).toBe(true);
     expect(normalizeSettings({ holdToSkim: false }).holdToSkim).toBe(false);

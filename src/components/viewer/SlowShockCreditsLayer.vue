@@ -7,7 +7,7 @@ import { preloadedVideoUrl } from '../../story/assetCache';
 import { isCompactViewport } from '../../story/readerLayout';
 import { settings } from '../../story/settings';
 import { forceLandscapeActive, logicalViewportSize } from '../../story/viewport';
-import { credits2StageGeometry } from './NativeOldEdCreditsLayer.vue';
+import { boxStyle, credits2StageGeometry } from './NativeOldEdCreditsLayer.vue';
 import {
   SLOW_SHOCK_CREDITS, SLOW_SHOCK_FILM_DURATION, SLOW_SHOCK_FILM_START,
   SLOW_SHOCK_LYRIC_DELAY_SECONDS, SLOW_SHOCK_OUTRO_LENGTH, clamp01, easeSlowShockTween,
@@ -170,24 +170,6 @@ function tick(now: number) {
     }
   }
   rafHandle = requestAnimationFrame(tick);
-}
-
-function boxStyle(
-  pivotX: number,
-  pivotY: number,
-  width: number,
-  height: number,
-  pivotU: number,
-  pivotV: number,
-  extra: Record<string, string> = {},
-): Record<string, string> {
-  return {
-    left: `${1024 + pivotX - pivotU * width}px`,
-    top: `${576 - pivotY - (1 - pivotV) * height}px`,
-    width: `${width}px`,
-    height: `${height}px`,
-    ...extra,
-  };
 }
 
 function tweenValue(

@@ -22,6 +22,7 @@
  * Pure data + parsing + timer helpers only; no DOM or asset I/O.
  */
 import cueData from '../data/global-avg-cgdelay-cues.json';
+import { normalizeStoryKey } from './storyKeys';
 
 export const CG_DELAY_TAG = '<CGDelay>' as const;
 export const CG_DELAY_EFFECT_TYPE = 31;
@@ -262,18 +263,6 @@ Object.entries(data.stories).forEach(([story, rows]) => {
 
 /** Expanded mapped cues, one per native AVGEffect occurrence. */
 export const CG_DELAY_CUES: readonly CgDelayCue[] = Object.freeze(expanded);
-
-function normalizeStoryKey(storyKey: string): string {
-  let key = storyKey.trim().replace(/\\/g, '/');
-  key = key.replace(/^(?:\.\/)+/, '').replace(/^\/+/, '');
-  while (key.startsWith('public/stories/') || key.startsWith('stories/')) {
-    key = key.slice(key.indexOf('/') + 1);
-  }
-  if (key.toLowerCase().endsWith('.txt')) {
-    key = key.slice(0, -4);
-  }
-  return key;
-}
 
 const byStory = new Map<string, CgDelayCue[]>();
 CG_DELAY_CUES.forEach((cue) => {

@@ -15,6 +15,7 @@
  */
 import type { FxNoiseSpec, FxParticleSpec } from '../../story/nativeCommonFx';
 import { STAGE_HEIGHT } from '../../story/nativeParticleSim';
+import { lerp } from '../../story/storyMath';
 
 export const NATIVE_SNOW_CODE = 'AVG_xiaxue';
 
@@ -34,10 +35,6 @@ export const NATIVE_SNOW_TUNING = {
 
 export function isNativeSnow(code: string): boolean {
   return code === NATIVE_SNOW_CODE;
-}
-
-function lerp(a: number, b: number, t: number): number {
-  return a + (b - a) * t;
 }
 
 /**

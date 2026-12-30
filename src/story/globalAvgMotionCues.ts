@@ -27,6 +27,7 @@
  */
 import maskData from '../data/global-avg-mask-cues.json';
 import motionData from '../data/global-avg-motion-cues.json';
+import { normalizeStoryKey } from './storyKeys';
 
 export type GlobalMotionTag = '震屏' | '快跑' | '开火' | '拉伸';
 export type GlobalMaskTag = '黑屏1' | '黑屏2' | '黑点1' | '黑点2';
@@ -171,18 +172,6 @@ Object.entries(masks.stories).forEach(([story, rows]) => {
 
 /** Expanded mask cues (one per native AVGEffect; duplicate same-tag openings deduped). */
 export const GLOBAL_AVG_MASK_CUES: readonly GlobalMaskCue[] = Object.freeze(expandedMasks);
-
-function normalizeStoryKey(storyKey: string): string {
-  let key = storyKey.trim().replace(/\\/g, '/');
-  key = key.replace(/^(?:\.\/)+/, '').replace(/^\/+/, '');
-  while (key.startsWith('public/stories/') || key.startsWith('stories/')) {
-    key = key.slice(key.indexOf('/') + 1);
-  }
-  if (key.toLowerCase().endsWith('.txt')) {
-    key = key.slice(0, -4);
-  }
-  return key;
-}
 
 function toRuntimeCue(
   base: GlobalMotionCue | GlobalMaskCue,

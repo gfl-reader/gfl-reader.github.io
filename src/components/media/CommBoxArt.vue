@@ -1096,6 +1096,7 @@ onUnmounted(() => {
   width: calc(var(--cu) * 510.28);
   bottom: calc(var(--cu) * 74.95);
   z-index: 6;
+  background-color: rgba(150, 184, 255, 0.102);
   background-image: var(--comm-top);
   background-repeat: repeat;
   /* Native tile scale: 15.4x23.55 texture units at 1.3125 card units each. */

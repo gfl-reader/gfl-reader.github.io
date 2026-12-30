@@ -48,6 +48,9 @@
 import cnShakeData from '../data/cn-controller-shake-cues.json';
 import shakeData from '../data/global-avg-controller-shake-cues.json';
 import { NATIVE_STAGE_HEIGHT, NATIVE_STAGE_WIDTH } from './spriteGeometry';
+import { normalizeCnStoryKey as normalizeCnStoryKeyShared, normalizeStoryKey } from './storyKeys';
+
+const normalizeCnStoryKey = normalizeCnStoryKeyShared;
 
 export const CONTROLLER_SHAKE_EFFECT_TYPE = 40;
 export const CONTROLLER_SHAKE_DEFAULT_TYPE_ID = 2;
@@ -171,27 +174,6 @@ export const CONTROLLER_SHAKE_CUES: readonly ControllerShakeCue[] = Object.freez
 );
 export const CN_CONTROLLER_SHAKE_STORIES = cnShake.stories;
 export const CN_CONTROLLER_SHAKE_COUNTS = cnShake.counts;
-
-function normalizeStoryKey(storyKey: string): string {
-  let key = storyKey.trim().replace(/\\/g, '/');
-  key = key.replace(/^(?:\.\/)+/, '').replace(/^\/+/, '');
-  while (key.startsWith('public/stories/') || key.startsWith('stories/')) {
-    key = key.slice(key.indexOf('/') + 1);
-  }
-  if (key.toLowerCase().endsWith('.txt')) {
-    key = key.slice(0, -4);
-  }
-  return key;
-}
-
-function normalizeCnStoryKey(storyKey: string): string {
-  let key = storyKey.trim().replace(/\\/g, '/').replace(/^(?:\.\/)+/, '').replace(/^\/+/, '');
-  while (key.startsWith('public/stories-cn/') || key.startsWith('public/stories/')
-    || key.startsWith('stories-cn/') || key.startsWith('stories/')) {
-    key = key.slice(key.indexOf('/') + 1);
-  }
-  return key.endsWith('.txt') ? key : `${key}.txt`;
-}
 
 const byStory = new Map<string, ControllerShakeCue[]>();
 CONTROLLER_SHAKE_CUES.forEach((cue) => {

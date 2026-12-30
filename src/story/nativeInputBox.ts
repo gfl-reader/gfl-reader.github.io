@@ -1,4 +1,5 @@
 import DATA from '../data/native-input-box-cues.json';
+import { normalizeStoryKeyWithExtension as normalizedKey } from './storyKeys';
 
 export interface NativeInputBoxCue {
   readonly story: string;
@@ -15,11 +16,6 @@ const CUES = (DATA.cues as unknown as NativeInputBoxCue[]).map((cue) => Object.f
   ...cue,
   errors: Object.freeze([...cue.errors]),
 }));
-
-function normalizedKey(key: string): string {
-  const slash = key.replace(/\\/g, '/').replace(/^\/+/, '').replace(/^public\/stories\//, '');
-  return slash.endsWith('.txt') ? slash : `${slash}.txt`;
-}
 
 function plainText(html: string): string {
   return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();

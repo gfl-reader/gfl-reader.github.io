@@ -9,6 +9,8 @@
  * tests.
  */
 
+import { clamp } from './storyMath';
+
 export type GamepadAction =
   | 'up'
   | 'down'
@@ -108,10 +110,6 @@ const ACTION_SOURCES: Record<GamepadAction, RawSource[]> = {
   back: ['button:1'],
   advance: ['button:0'],
 };
-
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value));
-}
 
 function finiteOr(value: unknown, fallback: number): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback;

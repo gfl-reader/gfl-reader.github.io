@@ -9,6 +9,8 @@
  * uses that same scale, while `scaleY` is the native height ratio so it works
  * at any responsive reader size without assuming the reference viewport.
  */
+import { clamp01 } from './storyMath';
+
 export const DIALOG_NATIVE_HEIGHT = 329;
 export const DIALOG_COLLAPSED_NATIVE_HEIGHT = 95;
 export const DIALOG_NATIVE_COLLAPSE = DIALOG_COLLAPSED_NATIVE_HEIGHT - DIALOG_NATIVE_HEIGHT;
@@ -39,10 +41,6 @@ export interface DialogFrame {
   scaleY: number;
   /** Name + dialogue Word CanvasGroup opacity. */
   wordAlpha: number;
-}
-
-function clamp01(value: number): number {
-  return Math.min(1, Math.max(0, value));
 }
 
 function clampTime(time: number): number {

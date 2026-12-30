@@ -87,6 +87,8 @@ export interface ViewerSettings {
   animationEffects: AnimationEffectSettings;
   /** Poll standard-mapping gamepads for reader navigation. */
   enableGamepad: boolean;
+  /** Pause active audio while the reader window/tab is out of focus. */
+  pauseAudioOnBlur: boolean;
 }
 
 export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
@@ -115,6 +117,7 @@ export const DEFAULT_SETTINGS: Readonly<ViewerSettings> = Object.freeze({
   reduceMotion: false,
   animationEffects: Object.freeze({}),
   enableGamepad: true,
+  pauseAudioOnBlur: true,
 });
 
 /** The reactive store owns a fresh nested map so defaults stay immutable. */
@@ -216,6 +219,8 @@ export function normalizeSettings(raw: unknown): ViewerSettings {
     animationEffects: normalizeAnimationEffects(value.animationEffects),
     enableGamepad: typeof value.enableGamepad === 'boolean'
       ? value.enableGamepad : DEFAULT_SETTINGS.enableGamepad,
+    pauseAudioOnBlur: typeof value.pauseAudioOnBlur === 'boolean'
+      ? value.pauseAudioOnBlur : DEFAULT_SETTINGS.pauseAudioOnBlur,
   };
 }
 
@@ -262,7 +267,7 @@ export function resolveMotion(prefs: MotionPreferences): EffectiveMotion {
 /** Applies accessibility and reading typography settings to the live page. */
 /** Proprietary reading fonts get exactly one self-hosted free fallback. */
 const FREE_READING_FALLBACKS: Record<string, string> = {
-  Bahnschrift: 'D-DIN',
+  Bahnschrift: 'Barlow',
   'Arial Narrow': 'Liberation Sans Narrow',
   'Avenir Next Condensed': 'Nunito Sans Condensed',
   'Times New Roman': 'Tinos',

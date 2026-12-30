@@ -122,15 +122,16 @@ describe('AVG dialogue font', () => {
     expect(theme).toContain("font-family: 'Nunito Sans Condensed';");
     const scene = read('../src/components/viewer/StoryScene.vue');
     expect(scene).toContain('--stage-safe-left: env(safe-area-inset-top, 0px);');
-    expect(scene).toContain("font-family: 'Bahnschrift Light', 'Barlow', sans-serif;");
-    expect(theme).toContain("--font-ui: 'Bahnschrift', 'D-DIN', sans-serif;");
-    expect(theme).toContain("font-family: 'D-DIN';");
+    expect(scene).toContain("font-family: 'Barlow', sans-serif;");
+    expect(theme).toContain("--font-ui: 'Barlow', sans-serif;");
+    expect(theme).toContain("url('/fonts/free/Barlow-Medium.ttf')");
+    expect(theme).not.toContain("font-family: 'D-DIN';");
     expect(theme).toContain('font-family: var(--font-body);');
     expect(theme).not.toContain('cdn.jsdelivr.net');
 
     const box = read('../src/components/viewer/NativeInputBox.vue');
     expect(box).not.toContain('@font-face {');
-    expect(box).toContain("font-family: 'GFNovecentowideMedium', 'Bahnschrift', 'D-DIN', sans-serif;");
+    expect(box).toContain("font-family: 'GFNovecentowideMedium', 'Barlow', sans-serif;");
     expect(box).toContain("'GFNotoSansHansMedium', 'GFNotoSansHans', 'Noto Sans SC', sans-serif;");
 
     const settings = read('../src/story/settings.ts');
@@ -166,10 +167,13 @@ describe('AVG dialogue font', () => {
     expect(settings).not.toContain('Native');
     const toolbarStart = scene.indexOf('.button-slot button > span {');
     const toolbar = scene.slice(toolbarStart, scene.indexOf('.story-background .button-slot button.toggled > span {', toolbarStart));
-    expect(toolbar).toContain("font-family: 'Bahnschrift Light', 'Barlow', sans-serif;");
+    expect(toolbar).toContain("font-family: 'Barlow', sans-serif;");
     expect(toolbar).toContain('font-weight: 300;');
     expect(toolbar).toContain('font-stretch: condensed;');
     expect(toolbar).not.toContain('transform: scaleX(0.8);');
-    expect(read('../src/assets/ui-theme.css')).toContain('size-adjust: 97%;');
+    expect(scene).toContain('@media (min-width: 701px) and (min-height: 541px)');
+    expect(scene).toContain('right: calc(4.5px * var(--toolbar-scale));');
+    expect(scene).toContain('bottom: calc(1.5px * var(--toolbar-scale));');
+    expect(read('../src/assets/ui-theme.css')).toContain('size-adjust: 101%;');
   });
 });

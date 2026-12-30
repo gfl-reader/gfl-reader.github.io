@@ -1,5 +1,6 @@
 import safeBoundsData from '../data/cover-safe-bounds.json';
 import backgroundBoundsData from '../data/background-safe-bounds.json';
+import { clamp } from './storyMath';
 
 export interface CoverSafeBounds {
   left: number;
@@ -53,10 +54,6 @@ export function safeBoundsForUrl(url?: string): CoverSafeBounds | undefined {
     return backgroundBounds[pathname.slice(BACKGROUND_PREFIX.length)];
   }
   return undefined;
-}
-
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value));
 }
 
 /**

@@ -97,6 +97,26 @@ export function rotatedScreenToLogicalPoint(
   };
 }
 
+/**
+ * Map a physical screen pointer coordinate to synthetic client coordinates for
+ * a CSS-rotated (`rotate(90deg) translateY(-100%)`) container. Vue Flow and
+ * d3-zoom subtract `container.getBoundingClientRect()` — an axis-aligned screen
+ * box whose width/height are swapped under rotation — from `clientX/clientY`.
+ * Pre-shifting by that box makes their subtraction yield the exact logical
+ * (unrotated) chart-relative point: physical Y maps to logical X from the box
+ * top, physical X maps to logical Y from the box right edge.
+ */
+export function rotatedScreenToContainerClientPoint(
+  clientX: number,
+  clientY: number,
+  containerRect: { left: number; top: number; right: number },
+): LogicalPoint {
+  return {
+    x: containerRect.left + clientY - containerRect.top,
+    y: containerRect.top + containerRect.right - clientX,
+  };
+}
+
 /** True on iOS/iPadOS Safari (including iPadOS pretending to be macOS). */
 export function isIosDevice(): boolean {
   if (typeof navigator === 'undefined') {

@@ -120,7 +120,7 @@ describe('reader interaction regressions', () => {
     expect(scene).toContain('moveWidthResize');
     expect(scene).not.toContain('Drag vertically to resize the textbox');
     expect(scene).not.toContain('Drag horizontally to resize the textbox');
-    expect(scene).toContain('width: min(100%, calc(45.08 * var(--dialog-ui-vmin)));');
+    expect(scene).toContain('width: min(100%, var(--dialog-bevel-end));');
     expect(scene).toContain('cursor: ns-resize;');
   });
 

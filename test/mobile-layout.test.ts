@@ -9,8 +9,12 @@ import {
   readerUsesNormalizedLayout,
 } from '../src/story/readerLayout';
 import {
-  readerViewportScale, UI_REFERENCE_SHORT_EDGE, UI_REFERENCE_VMIN,
+  readerViewportScale, rotatedScreenToContainerClientPoint,
+  UI_REFERENCE_SHORT_EDGE, UI_REFERENCE_VMIN,
 } from '../src/story/viewport';
+import {
+  CHART_INERTIA_MIN_SPEED, chartInertiaStep, smoothPanVelocity,
+} from '../src/story/chartInertia';
 import {
   TIMELINE_COMPACT_NODE_WIDTH,
   TIMELINE_NODE_WIDTH,
@@ -26,6 +30,7 @@ const videoLayer = read('src/components/viewer/StoryVideoLayer.vue');
 const list = read('src/components/simulator/StoryList.vue');
 const simulator = read('src/components/simulator/StorySimulator.vue');
 const chart = read('src/components/simulator/StoryChart.vue');
+const chartSrc = chart;
 const sprite = read('src/components/media/SpriteImage.vue');
 const nativeFx = read('src/components/viewer/NativeCommonFxOverlay.vue');
 const dirtyFx = read('src/components/viewer/CgEffectsLayer.vue');
@@ -33,8 +38,8 @@ const dirtyFx = read('src/components/viewer/CgEffectsLayer.vue');
 describe('device-normalized dialogue sizing', () => {
   test('desktop 1264x711 keeps the exact native design unit and text height', () => {
     assert.equal(readerDialogVmin(1264, 711).toFixed(4), '7.1100');
-    assert.equal(defaultReaderTextHeight(1264, 711).toFixed(2), (17.914 * 7.11).toFixed(2));
-    assert.equal(defaultReaderTextHeight(1264, 711).toFixed(2), '127.37');
+    assert.equal(defaultReaderTextHeight(1264, 711).toFixed(2), (19 * 7.11).toFixed(2));
+    assert.equal(defaultReaderTextHeight(1264, 711).toFixed(2), '135.09');
   });
 
   test('both phone orientations share one short-edge logical size', () => {
@@ -43,7 +48,7 @@ describe('device-normalized dialogue sizing', () => {
     assert.ok(Math.abs(portrait - landscape) < 1e-9);
     assert.equal(portrait.toFixed(4), '3.9000');
     assert.equal((3.646 * portrait).toFixed(2), '14.22');
-    assert.equal(defaultReaderTextHeight(390, 844).toFixed(2), '69.86');
+    assert.equal(defaultReaderTextHeight(390, 844).toFixed(2), '74.10');
   });
 
   test('degenerate viewports keep a readability floor', () => {
@@ -71,7 +76,7 @@ describe('device-normalized dialogue sizing', () => {
     assert.ok(Math.abs(readerDialogVmin(1920, 1080) - 10.8) < 1e-9);
     assert.ok(Math.abs(readerDialogVmin(3840, 2160) - 21.6) < 1e-9);
     assert.ok(Math.abs(readerDialogVmin(2560, 1600) - 16) < 1e-9);
-    assert.equal(defaultReaderTextHeight(1920, 1080).toFixed(2), (17.914 * 10.8).toFixed(2));
+    assert.equal(defaultReaderTextHeight(1920, 1080).toFixed(2), (19 * 10.8).toFixed(2));
     assert.ok(scene.includes('--dialog-vmin: calc(10.8px * var(--reader-viewport-scale, 1)\n    * var(--reader-textbox-scale, 1));'));
     assert.ok(scene.includes('--dialog-layout-width: min('));
     assert.ok(scene.includes('width: var(--dialog-layout-width);'));
@@ -84,7 +89,7 @@ describe('device-normalized dialogue sizing', () => {
     assert.ok(scene.includes('--toolbar-scale: var(\n    --reader-control-scale, var(--reader-ui-unit-scale, var(--reader-ui-scale, 1))\n  );'));
     assert.ok(scene.includes('--toolbar-button: calc(78px * var(--toolbar-scale));'));
     assert.ok(scene.includes('--toolbar-icon: calc(39px * var(--toolbar-scale));'));
-    assert.ok(scene.includes('--toolbar-label-size: calc(30px * var(--toolbar-scale));'));
+    assert.ok(scene.includes('--toolbar-label-size: calc(26px * var(--toolbar-scale));'));
     assert.ok(scene.includes('width: var(--toolbar-button);'));
     assert.ok(scene.includes('font-size: var(--toolbar-label-size);'));
     assert.ok(scene.includes('--reader-control-scale'));
@@ -101,7 +106,7 @@ describe('device-normalized dialogue sizing', () => {
     assert.ok(scene.includes('@pointermove="moveBoxResize"'));
     assert.ok(scene.includes('@pointerup="endBoxResize"'));
     assert.ok(scene.includes('@pointercancel="endBoxResize"'));
-    assert.ok(scene.includes('width: min(100%, calc(45.08 * var(--dialog-ui-vmin)));'));
+    assert.ok(scene.includes('width: min(100%, var(--dialog-bevel-end));'));
     assert.ok(scene.includes('touch-action: none;'));
     assert.ok(scene.includes('cursor: ns-resize;'));
     assert.ok(scene.includes('cursor: ew-resize;'));
@@ -181,7 +186,6 @@ describe('mobile stage selection', () => {
     const has = (source: string, snippet: string) => compact(source).includes(compact(snippet));
     const home = read('src/components/simulator/ReadingOrderView.vue');
     const card = read('src/components/simulator/StoryCard.vue');
-    const chartSrc = read('src/components/simulator/StoryChart.vue');
     const viewport = read('src/story/viewport.ts');
     assert.ok(has(home, '@media (max-width: 700px), (max-height: 540px)'));
     assert.ok(has(home, 'font-size: clamp(11px, min(3.2vw, 3.6vh), 15px);'));
@@ -207,10 +211,82 @@ describe('mobile stage selection', () => {
     const compactCard = card.slice(card.indexOf('@media (max-width: 700px), (max-height: 540px) {'));
     assert.ok(has(compactCard, 'font-size: clamp(0.7em, 1.8cqw, 1em);'));
     assert.ok(has(home, '@media (min-width: 701px) and (max-height: 540px) { .reading-home { font-size: 16px;'));
-    assert.ok(has(teller, 'html.force-landscape .timeline-track { touch-action: none;'));
+    assert.ok(has(teller, 'html.force-landscape .timeline-track {'));
+    assert.ok(has(teller, 'touch-action: pan-x pan-y;'));
     assert.ok(simulator.includes('html.force-landscape body > .n-modal-container'));
-    assert.ok(chartSrc.includes('adaptRotatedPointer'));
+    assert.ok(chartSrc.includes('adaptRotatedEvent'));
+    assert.ok(chartSrc.includes('ref="chartRoot"'));
     assert.ok(viewport.includes('export function rotatedScreenToLogicalPoint('));
+  });
+
+  test('rotated stage-map gestures pan along logical horizontal from physical vertical drags', () => {
+    // Measured rotated .vue-flow screen AABB on a 390x844 forced-landscape phone.
+    const rect = { left: 54.546875, top: 18, right: 288.546875 };
+    const point = (clientX: number, clientY: number) => {
+      const synthetic = rotatedScreenToContainerClientPoint(clientX, clientY, rect);
+      // d3-zoom and Vue Flow subtract the rotated container's screen AABB.
+      return { x: synthetic.x - rect.left, y: synthetic.y - rect.top };
+    };
+    const start = point(171.5, 423);
+    assert.equal(start.x, 405);
+    assert.equal(start.y, 117.046875);
+    // Dragging down the physical portrait screen pans the logical landscape X axis.
+    const down = point(171.5, 523);
+    assert.equal(down.x - start.x, 100);
+    assert.equal(down.y - start.y, 0);
+    // Dragging left across the physical screen pans the logical landscape Y axis.
+    const left = point(71.5, 423);
+    assert.equal(left.x - start.x, 0);
+    assert.equal(left.y - start.y, 100);
+
+    // Cover touch/mouse/wheel gestures, not just pointer events, with view set
+    // so d3-zoom's dragDisable(event.view) works on synthetic mouse events.
+    const compact = (text: string) => text.replace(/\s+/g, '');
+    const has = (source: string, snippet: string) => compact(source).includes(compact(snippet));
+    assert.ok(has(chartSrc, "'touchstart', 'touchmove', 'touchend', 'touchcancel'"));
+    assert.ok(has(chartSrc, "'mousedown', 'mousemove', 'mouseup', 'dblclick'"));
+    assert.ok(has(chartSrc, "'wheel'"));
+    assert.ok(chartSrc.includes('new TouchEvent('));
+    assert.ok(chartSrc.includes('new MouseEvent('));
+    assert.ok(chartSrc.includes('new WheelEvent('));
+    assert.ok(chartSrc.includes('new PointerEvent('));
+    assert.ok(has(chartSrc, 'view: window,'));
+    assert.ok(has(chartSrc, 'window.addEventListener(type, adaptRotatedEvent, true)'));
+    assert.ok(has(chartSrc, 'rotatedScreenToContainerClientPoint('));
+  });
+
+  test('stage-map flick inertia decays smoothly and minimap scales from 1920x1080', () => {
+    const flick = smoothPanVelocity(null, 80, 0, 40);
+    assert.deepEqual(flick, { x: 2, y: 0 });
+    const smoothed = smoothPanVelocity(flick, 40, 0, 40);
+    assert.ok(smoothed && smoothed.x > 1 && smoothed.x < 2);
+    assert.equal(smoothPanVelocity(flick, 100, 0, 120), null);
+    // A released flick keeps moving for several frames before settling.
+    if (!flick) throw new Error('expected initial pan velocity');
+    let velocity = { ...flick };
+    let distance = 0;
+    let frames = 0;
+    while (frames < 300) {
+      const { delta, next, active } = chartInertiaStep(velocity, 16);
+      distance += delta.x;
+      velocity = next;
+      frames += 1;
+      if (!active) break;
+    }
+    assert.ok(frames > 20 && frames < 200);
+    assert.ok(distance > 200);
+    assert.ok(Math.hypot(velocity.x, velocity.y) < CHART_INERTIA_MIN_SPEED);
+
+    const compact = (text: string) => text.replace(/\s+/g, '');
+    const has = (source: string, snippet: string) => compact(source).includes(compact(snippet));
+    assert.ok(has(chartSrc, 'constMINIMAP_BASE_WIDTH=360;'));
+    assert.ok(has(chartSrc, 'constMINIMAP_BASE_HEIGHT=270;'));
+    assert.ok(has(chartSrc, 'Math.max(0.48,readerViewportScale(width,height))'));
+    assert.ok(has(chartSrc, 'opacity:0.65;'));
+    assert.ok(has(chartSrc, 'mask-color="#00000088"'));
+    assert.ok(has(chartSrc, ':width="minimapSize.width":height="minimapSize.height"'));
+    assert.ok(has(chartSrc, 'chartInertiaStep(velocity,now-last)'));
+    assert.ok(has(chartSrc, 'panBy({x:delta.x,y:delta.y})'));
   });
 
   test('map modal lives at the always-mounted simulator root, outside the lazy drawer', () => {

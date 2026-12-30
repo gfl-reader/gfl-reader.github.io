@@ -1,4 +1,4 @@
-import { routedNodeEdgePath } from './edgeRouting';
+import { distance, round, routedNodeEdgePath } from './edgeRouting';
 import { COLUMN_GAP, NODE_HEIGHT, ROW_PITCH } from './gridMetrics';
 import type { ChartEdgeInput, GridNode } from './chartLayout';
 
@@ -88,14 +88,6 @@ export function gridEdgeKey(source: string, target: string): string {
 
 function center(node: GridNode) {
   return { x: node.x + node.width / 2, y: node.y + node.height / 2, width: node.width };
-}
-
-function distance(left: Point, right: Point): number {
-  return Math.hypot(right.x - left.x, right.y - left.y);
-}
-
-function round(value: number): number {
-  return Math.round(value * 100) / 100;
 }
 
 function cubicAt(p0: Point, p1: Point, p2: Point, p3: Point, t: number): Point {
