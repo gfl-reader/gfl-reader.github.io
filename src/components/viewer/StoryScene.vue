@@ -2206,7 +2206,7 @@ onUnmounted(() => {
     --stage-safe-top: min(env(safe-area-inset-right, 0px), 12px);
     --stage-safe-right: min(env(safe-area-inset-bottom, 0px), 12px);
     --stage-safe-bottom: min(env(safe-area-inset-left, 0px), 12px);
-    --stage-safe-left: min(env(safe-area-inset-top, 0px), 20px);
+    --stage-safe-left: env(safe-area-inset-top, 0px);
   }
 }
 
@@ -2380,8 +2380,9 @@ onUnmounted(() => {
   transform-origin: right bottom;
 }
 html.webkit-ui .story-background .button-slot button > span {
+  font-family: 'Avenir Next Condensed', 'Helvetica Neue', Arial, sans-serif;
   font-stretch: normal;
-  transform: none;
+  transform: scaleX(0.9);
 }
 .story-background .button-slot button.toggled > span {
   color: #fdb300;

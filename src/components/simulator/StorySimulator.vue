@@ -3195,7 +3195,7 @@ async function importBackup(event: Event) {
     padding-top: min(env(safe-area-inset-right, 0px), 12px);
     padding-right: min(env(safe-area-inset-bottom, 0px), 12px);
     padding-bottom: min(env(safe-area-inset-left, 0px), 12px);
-    padding-left: min(env(safe-area-inset-top, 0px), 20px);
+    padding-left: env(safe-area-inset-top, 0px);
     transform: rotate(90deg) translateY(-100%);
     transform-origin: top left;
   }
