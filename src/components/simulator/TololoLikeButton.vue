@@ -4,6 +4,7 @@ import { FavoriteFilled, FavoriteOutlined } from '@vicons/material';
 
 import { fetchLikeStatus, solveTurnstile, submitLike } from '../../story/tololoLikes';
 
+const buttonEl = ref<HTMLButtonElement>();
 const count = ref<number>();
 const liked = ref(false);
 const busy = ref(false);
@@ -37,7 +38,10 @@ async function like() {
   busy.value = true;
   message.value = 'Verifying…';
   try {
-    const token = await solveTurnstile();
+    if (!buttonEl.value) {
+      throw new Error('Could not start verification.');
+    }
+    const token = await solveTurnstile(buttonEl.value);
     const result = await submitLike(token);
     count.value = result.count;
     liked.value = result.liked;
@@ -59,6 +63,7 @@ async function like() {
 <template>
   <span class="tololo-like-wrap">
     <button
+      ref="buttonEl"
       class="tololo-like menu-button"
       :class="{ liked, busy }"
       type="button"
@@ -163,15 +168,12 @@ async function like() {
 </style>
 
 <style>
-/* Turnstile's invisible challenge host must stay rendered but out of the way. */
+/* Anchored at the like button so an interaction-required challenge appears in place. */
 .tololo-turnstile-host {
   position: fixed;
-  right: 0;
-  bottom: 0;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
   z-index: 10000;
+  width: max-content;
+  height: max-content;
+  max-width: calc(100vw - 16px);
 }
 </style>

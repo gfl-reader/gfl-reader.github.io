@@ -56,19 +56,34 @@ export function loadTurnstile(): Promise<TurnstileWidget> {
   return scriptPromise;
 }
 
-/** Run an invisible Turnstile challenge and resolve with its one-use token. */
-export async function solveTurnstile(): Promise<string> {
+/**
+ * Run a managed Turnstile challenge anchored to the like button. Interaction-only
+ * appearance keeps the widget hidden unless Cloudflare asks for a challenge, in
+ * which case the visible challenge renders at the button and stays interactive.
+ */
+export async function solveTurnstile(anchor: HTMLElement): Promise<string> {
   const turnstile = await loadTurnstile();
   const container = document.createElement('div');
   container.className = 'tololo-turnstile-host';
   document.body.appendChild(container);
+
+  const position = () => {
+    const rect = anchor.getBoundingClientRect();
+    const left = Math.max(8, Math.min(rect.left, window.innerWidth - 316));
+    const top = Math.max(8, Math.min(rect.top, window.innerHeight - 72));
+    container.style.left = `${left}px`;
+    container.style.top = `${top}px`;
+  };
+  position();
+  window.addEventListener('scroll', position, true);
+  window.addEventListener('resize', position);
 
   let widgetId: string | undefined;
   let settled = false;
   try {
     return await new Promise<string>((resolve, reject) => {
       const timeout = window.setTimeout(() => {
-        reject(new Error('Verification timed out.'));
+        reject(new Error('Verification timed out. Please try again.'));
       }, 30000);
       const cleanup = () => {
         if (settled) {
@@ -76,6 +91,8 @@ export async function solveTurnstile(): Promise<string> {
         }
         settled = true;
         window.clearTimeout(timeout);
+        window.removeEventListener('scroll', position, true);
+        window.removeEventListener('resize', position);
         if (widgetId) {
           turnstile.remove(widgetId);
         }
@@ -92,11 +109,14 @@ export async function solveTurnstile(): Promise<string> {
       try {
         widgetId = turnstile.render(container, {
           sitekey: TURNSTILE_SITE_KEY,
-          size: 'invisible',
+          appearance: 'interaction-only',
+          execution: 'execute',
+          theme: 'dark',
           action: TURNSTILE_ACTION,
           callback: succeed,
           'error-callback': () => fail('Verification failed. Please try again.'),
           'expired-callback': () => fail('Verification expired. Please try again.'),
+          'timeout-callback': () => fail('Verification timed out. Please try again.'),
         });
         turnstile.execute(widgetId);
       } catch {
@@ -106,6 +126,8 @@ export async function solveTurnstile(): Promise<string> {
   } catch (error) {
     if (!settled) {
       settled = true;
+      window.removeEventListener('scroll', position, true);
+      window.removeEventListener('resize', position);
       if (widgetId) {
         turnstile.remove(widgetId);
       }
