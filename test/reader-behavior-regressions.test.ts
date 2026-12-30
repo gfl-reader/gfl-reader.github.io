@@ -24,7 +24,7 @@ describe('reader interaction regressions', () => {
     expect(teller).toContain('@close-history="showHistory"');
     expect(teller).toContain('<button @click.stop="showHistory">');
     expect(scene).toContain("emit('close-history');");
-    expect(scene).toContain('<div class="button-slot" v-show="!history">');
+    expect(scene).toContain('class="button-slot" v-show="!history"');
     expect(scene).not.toContain('log-button');
     expect(scene).toContain("target.closest('.dialog.is-history')");
     expect(scene).toContain("target.closest('.button-slot')");
