@@ -171,8 +171,9 @@ Stories, images and audio are mirrored into `public/` (see
 [`ATTRIBUTION.md`](ATTRIBUTION.md) for where each part comes from), and the
 workflow verifies, builds and publishes `dist/`.
 
-The titlebar like counter is served by the Cloudflare Worker in `worker.js`,
-backed by the `likes` D1 database and Cloudflare Turnstile. To set it up:
+The titlebar like counter is served by an API-only Cloudflare Worker in
+`worker.js`, backed by the `likes` D1 database and Cloudflare Turnstile (the
+static site is published by GitHub Pages, not Worker assets). To set it up:
 
 ```bash
 npx wrangler login
@@ -183,10 +184,10 @@ npx wrangler deploy
 npx wrangler secret put TURNSTILE_SECRET
 ```
 
-When deploying the static build to GitHub Pages instead of the Worker's assets,
-set the repository secret `VITE_LIKE_API_BASE` to the Worker's origin (for
-example `https://gfstory.<account>.workers.dev`) so the counter can reach
-`/api/likes` and `/api/like`.
+Set the **Actions repository secret** `VITE_LIKE_API_BASE` to the Worker's
+origin printed by `wrangler deploy` (for example
+`https://gfstory.<account>.workers.dev`) and re-run the build workflow so the
+counter can reach `/api/likes` and `/api/like`.
 
 ## Attribution
 

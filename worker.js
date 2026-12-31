@@ -167,7 +167,7 @@ export default {
     const { pathname } = url;
 
     if (pathname !== '/api/likes' && pathname !== '/api/like') {
-      return env.ASSETS.fetch(request);
+      return new Response('Not found', { status: 404 });
     }
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders(request) });
