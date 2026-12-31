@@ -82,4 +82,19 @@ describe('BlackPoint cover/reveal continuity', () => {
       '.story-background.native-mask-transition .sprites .sprite-leave-active:not(.comm-box) {',
     );
   });
+
+  it('drops outgoing portraits instead of fading them in after the reveal gate', () => {
+    const gate = teller.slice(
+      teller.indexOf('if (pendingFxDisplayGateMs > 0) {'),
+      teller.indexOf('if (postVideoRevealDeadline > 0) {'),
+    );
+    expect(gate).toContain('scene.value?.suppressTransitionPortraitLeave?.();');
+    expect(scene).toContain('const transitionLeaveSuppressed = ref(false);');
+    expect(scene).toContain('function suppressTransitionPortraitLeave() {');
+    expect(scene).toContain('suppressTransitionPortraitLeave,');
+    expect(scene).toContain("'transition-leave-suppressed': transitionLeaveSuppressed,");
+    expect(scene).toContain(
+      '.story-background.transition-leave-suppressed .sprites .sprite-leave-active:not(.comm-box),',
+    );
+  });
 });

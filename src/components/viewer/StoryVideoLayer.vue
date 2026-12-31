@@ -262,12 +262,76 @@ function releaseScreenWake() {
   screenWake = null;
 }
 
+/** Hide the pointer during video playback after a short idle period. */
+const VIDEO_CURSOR_IDLE_MS = 2500;
+const VIDEO_CURSOR_HIDDEN_CLASS = 'video-cursor-hidden';
+let cursorIdleTimer: ReturnType<typeof setTimeout> | undefined;
+let cursorHiddenOnVideo = false;
+
+function setVideoCursorHidden(hidden: boolean) {
+  if (typeof document === 'undefined' || hidden === cursorHiddenOnVideo) {
+    return;
+  }
+  cursorHiddenOnVideo = hidden;
+  document.documentElement.classList.toggle(VIDEO_CURSOR_HIDDEN_CLASS, hidden);
+}
+
+function clearVideoCursorIdleTimer() {
+  if (cursorIdleTimer !== undefined) {
+    clearTimeout(cursorIdleTimer);
+    cursorIdleTimer = undefined;
+  }
+}
+
+function onVideoCursorActivity() {
+  if (!overlayMedia.value) {
+    return;
+  }
+  clearVideoCursorIdleTimer();
+  setVideoCursorHidden(false);
+  cursorIdleTimer = setTimeout(() => {
+    cursorIdleTimer = undefined;
+    setVideoCursorHidden(true);
+  }, VIDEO_CURSOR_IDLE_MS);
+}
+
+function onVideoWindowBlur() {
+  clearVideoCursorIdleTimer();
+  setVideoCursorHidden(false);
+}
+
+function startVideoCursorIdle() {
+  if (typeof window === 'undefined') {
+    return;
+  }
+  window.addEventListener('pointermove', onVideoCursorActivity, { passive: true });
+  window.addEventListener('pointerdown', onVideoCursorActivity, { passive: true });
+  window.addEventListener('keydown', onVideoCursorActivity);
+  window.addEventListener('blur', onVideoWindowBlur);
+  onVideoCursorActivity();
+}
+
+function stopVideoCursorIdle() {
+  clearVideoCursorIdleTimer();
+  setVideoCursorHidden(false);
+  if (typeof window === 'undefined') {
+    return;
+  }
+  window.removeEventListener('pointermove', onVideoCursorActivity);
+  window.removeEventListener('pointerdown', onVideoCursorActivity);
+  window.removeEventListener('keydown', onVideoCursorActivity);
+  window.removeEventListener('blur', onVideoWindowBlur);
+}
+
 // Keep the screen awake while any overlay media is shown (native videos,
 // embedded PV/ED, credits, ending markers, slowShock and nativeOldEd).
 watch(overlayMedia, (active) => {
   releaseScreenWake();
   if (active) {
     screenWake = requestScreenWake();
+    startVideoCursorIdle();
+  } else {
+    stopVideoCursorIdle();
   }
 }, { immediate: true });
 
@@ -575,6 +639,7 @@ onUnmounted(() => {
   skipOutlineObserver?.disconnect();
   skipOutlineObserver = undefined;
   window.removeEventListener('message', handlePlayerMessage);
+  stopVideoCursorIdle();
   releaseScreenWake();
   resetNativePlaybackState();
   deferHotUpdates(false);
@@ -1022,6 +1087,11 @@ onUnmounted(() => {
 /* Compact/mobile layouts hide the volume slider; desktop keeps it. */
 html[data-logical-compact="true"] .video-volume-widget {
   display: none;
+}
+/* Hide the pointer during video playback after inactivity; movement restores it. */
+html.video-cursor-hidden,
+html.video-cursor-hidden * {
+  cursor: none !important;
 }
 .pv-overlay {
   position: absolute;

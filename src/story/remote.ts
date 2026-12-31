@@ -29,9 +29,10 @@ const CORRECTED_MEDIA: Record<string, string> = {
 
 /**
  * Valid mirrored audio and image files that are absent from the community
- * remote media host. These files are vendored in Git so GitHub Pages serves
- * them locally even when VITE_REMOTE_MEDIA=1; the deployed resolver must not
- * prefix them with the remote origin.
+ * remote media host, plus locally corrected portraits (G11). These files are
+ * vendored in Git so GitHub Pages serves them locally even when
+ * VITE_REMOTE_MEDIA=1; the deployed resolver must not prefix them with the
+ * remote origin.
  */
 export const VENDORED_MEDIA_PATHS: ReadonlySet<string> = new Set([
   '/audio/bgm/Room.m4a',
@@ -63,6 +64,13 @@ export const VENDORED_MEDIA_PATHS: ReadonlySet<string> = new Set([
   '/images/gameplay/poincare/ops82_y.webp',
   '/images/gameplay/poincare/ops83_y.webp',
   '/images/gameplay/poincare/ops84_y.webp',
+  // Locally corrected G11 portraits (bare dead pixel removed from pic_G11.png).
+  '/images/g11/pic_G11.png',
+  '/images/g11/pic_G11_1.png',
+  '/images/g11/pic_G11_2.png',
+  '/images/g11/pic_G11_1602.png',
+  '/images/g11/pic_G11_9.png',
+  '/images/g11/pic_G11_9_D.png',
 ]);
 
 /**

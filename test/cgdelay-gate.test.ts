@@ -454,7 +454,7 @@ describe('StoryTeller native CGDelay runtime wiring', () => {
 
   it('skips a pending CGDelay on advance after the separate fx presentation gate', () => {
     expect(requestNextLineSource).toMatch(
-      /if \(fxGateResolve\) \{\s*clearFxGate\(\);\s*return;\s*\}\s*if \(cgDelayGate\.pending\) \{\s*\/\/[^\n]*\n\s*\/\/[^\n]*\n\s*cgDelayGate\.skip\(\);\s*return;\s*\}\s*if \(ended\.value \|\| !dialogMotionEnabled\(\)\)/,
+      /if \(fxGateResolve\) \{\s*clearFxGate\(\);\s*return;\s*\}\s*if \(cgDelayGate\.pending\) \{\s*\/\/[^\n]*\n\s*\/\/[^\n]*\n\s*cgDelayGate\.skip\(\);\s*return;\s*\}\s*if \(ended\.value \|\| !dialogMotionEnabled\(\)(?: \|\| option !== undefined)?\)/,
     );
     // The separate CGDelay timer is not cleared by the fxGate skip path.
     expect(advanceAfterHideSource).not.toContain('clearFxGate');

@@ -58,7 +58,7 @@ describe('audio asset availability normalization and vendoring', () => {
   });
 
   it('vendors every remote-missing valid media file with real bytes', () => {
-    expect(VENDORED_MEDIA_PATHS.size).toBe(29);
+    expect(VENDORED_MEDIA_PATHS.size).toBe(35);
     Array.from(VENDORED_MEDIA_PATHS).forEach((url) => {
       const file = path.join('public', url.slice(1));
       expect(fs.existsSync(file), file).toBe(true);

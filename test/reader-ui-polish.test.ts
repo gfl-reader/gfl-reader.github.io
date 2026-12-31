@@ -99,6 +99,29 @@ describe('textbox and reading-order polish', () => {
     expect(teller).toContain('function isLastVisibleTurnBeforeChoice(): boolean {');
   });
 
+  it('hides the pre-choice dialogue immediately on option selection', () => {
+    const teller = read('src/components/viewer/StoryTeller.vue');
+    const scene = read('src/components/viewer/StoryScene.vue');
+    expect(teller).toContain('function chooseDisplayedOption(option: number) {\n  options.value = [];\n  requestNextLine(option);\n}');
+    const request = teller.slice(
+      teller.indexOf('function requestNextLine('),
+      teller.indexOf('function requestFastAdvance()'),
+    );
+    const choice = request.slice(
+      request.indexOf('if (option !== undefined) {'),
+      request.indexOf('if (fxGateResolve) {'),
+    );
+    expect(choice).toContain('scene.value?.collapseDialogImmediately?.();');
+    expect(request).toContain(
+      'if (ended.value || !dialogMotionEnabled() || option !== undefined) {\n'
+      + '    flushBoxGoneClipsAtAdvance();\n'
+      + '    advanceAfterDialogHide(option);',
+    );
+    expect(scene).toContain('function collapseDialogImmediately() {');
+    expect(scene).toContain('dialogPreReveal.value = true;');
+    expect(scene).toContain('collapseDialogImmediately,');
+  });
+
   it('spaces out the main story / minor events tab row labels', () => {
     const home = read('src/components/simulator/ReadingOrderView.vue');
     expect(home).toContain('letter-spacing:.14em;');

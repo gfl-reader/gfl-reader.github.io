@@ -203,4 +203,20 @@ describe('native dialogue transition curves', () => {
     expect(scene).toContain('function dialogCollapseAnimations(');
     expect(scene).toContain('dialogFrameWrap.value.animate(keyframes.box');
   });
+
+  it('extends and retracts the bottom-anchored log frame from the textbox', () => {
+    const scene = fs.readFileSync('src/components/viewer/StoryScene.vue', 'utf8');
+    const watchStart = scene.indexOf('watch(() => props.history, async (history) => {');
+    expect(watchStart).toBeGreaterThan(-1);
+    const historyWatch = scene.slice(watchStart, watchStart + 1400);
+    // .dialog-frame-wrap is positioned with inset (top+bottom), so animating
+    // its height grows downward from the top; the .dialog root is anchored by
+    // bottom: 0 and grows upward, then retracts in reverse on close.
+    expect(historyWatch).toContain('const dialog = dialogRoot.value;');
+    expect(historyWatch).not.toContain('dialogBg.value?.parentElement');
+    expect(historyWatch).toContain('dialog.animate(');
+    expect(historyWatch).toMatch(/\[\{ height: `\$\{startHeight\}px` \}, \{ height: `\$\{endHeight\}px` \}\]/);
+    expect(scene).toContain('position: absolute;\n  z-index: 4;\n  bottom: 0;');
+    expect(scene).toContain('/* Native ShowLog: the DialogueBorder frame stretches upward to 1055/1404');
+  });
 });

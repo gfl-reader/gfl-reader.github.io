@@ -2574,6 +2574,10 @@ async function nextLine(option?: number) {
           await waitFxGate(gateMs);
         } finally {
           if (gateGeneration === loadGeneration) {
+            // The gate's visibility:hidden drops in the same tick that
+            // updateLine commits the incoming portraits; suppress the outgoing
+            // portraits' leave fade so they cannot flash after the wipe.
+            scene.value?.suppressTransitionPortraitLeave?.();
             fxDisplayGateActive.value = false;
           }
         }
@@ -2942,6 +2946,18 @@ function requestNextLine(option?: number) {
   // Advance also finishes an in-flight bg_move at its final pose.
   finishBackgroundMove();
   finishBackgroundSlowIn();
+  if (option !== undefined) {
+    // Choice selection must not re-show the pre-choice dialogue or wait out
+    // its hide animation: drop the outgoing box immediately and let the chosen
+    // line/node play its own normal DialogueBoxIn reveal.
+    clearFxGate();
+    pendingFxGateMs = 0;
+    pendingBoxGoneVisualGateDeadline = 0;
+    if (cgDelayGate.pending) {
+      cgDelayGate.skip();
+    }
+    scene.value?.collapseDialogImmediately?.();
+  }
   if (fxGateResolve) {
     clearFxGate();
     return;
@@ -2952,7 +2968,7 @@ function requestNextLine(option?: number) {
     cgDelayGate.skip();
     return;
   }
-  if (ended.value || !dialogMotionEnabled()) {
+  if (ended.value || !dialogMotionEnabled() || option !== undefined) {
     flushBoxGoneClipsAtAdvance();
     advanceAfterDialogHide(option);
     return;
@@ -3449,6 +3465,7 @@ defineExpose({
 });
 
 function chooseDisplayedOption(option: number) {
+  options.value = [];
   requestNextLine(option);
 }
 

@@ -1156,6 +1156,18 @@ const dialogWordVisible = ref(true);
 let dialogWordTimer: ReturnType<typeof setTimeout> | undefined;
 let nodeRevealTimer: ReturnType<typeof setTimeout> | undefined;
 let nodeSpriteRevealTimer: ReturnType<typeof setTimeout> | undefined;
+/** Outgoing portraits after a line-start transition reveal must not play the
+ *  normal 233.333 ms leave fade over the incoming background. */
+const transitionLeaveSuppressed = ref(false);
+let transitionLeaveTimer: ReturnType<typeof setTimeout> | undefined;
+function suppressTransitionPortraitLeave() {
+  transitionLeaveSuppressed.value = true;
+  if (transitionLeaveTimer !== undefined) clearTimeout(transitionLeaveTimer);
+  transitionLeaveTimer = setTimeout(() => {
+    transitionLeaveTimer = undefined;
+    transitionLeaveSuppressed.value = false;
+  }, 400);
+}
 
 function clearDialogWordTimer() {
   if (dialogWordTimer !== undefined) {
@@ -1310,6 +1322,17 @@ function dialogCollapseAnimations(
       duration,
     ),
   ];
+}
+
+/** Hide the outgoing dialogue box at once when a choice is selected so the
+ * previous line cannot flash while the chosen line or node is loading. */
+function collapseDialogImmediately() {
+  clearNodeRevealTimer();
+  cancelRunningDialog();
+  clearHeldDialogAnimations();
+  clearDialogWordTimer();
+  dialogWordVisible.value = false;
+  dialogPreReveal.value = true;
 }
 
 /** Native DialogueBoxIn (clip 2822): background grows/fades, Word fades later. */
@@ -1752,6 +1775,7 @@ defineExpose({
   cancelCutinReveal,
   revealAfterCutin,
   keepDialogOpenForNextLine,
+  collapseDialogImmediately,
   skipDialogTransition,
   skipPresentationAnimation,
   advanceFromKey,
@@ -1762,6 +1786,7 @@ defineExpose({
   flushMaskFx,
   hasUnresolvedBlackMask,
   unresolvedMaskCounterpart,
+  suppressTransitionPortraitLeave,
 });
 function emitClick(event: MouseEvent) {
   if (props.history) {
@@ -2209,7 +2234,9 @@ watch(() => props.history, async (history) => {
     historyLoadedCount.value = HISTORY_LOAD_CHUNK;
     historyLoadingEarlier = false;
   }
-  const dialog = dialogBg.value?.parentElement;
+  // Animate the bottom-anchored .dialog root, not .dialog-frame-wrap (its
+  // inset is top+bottom, so animating its height grows downward from the top).
+  const dialog = dialogRoot.value;
   // Layout height; getBoundingClientRect would swap axes under CSS rotation.
   const startHeight = dialog?.offsetHeight ?? 0;
   historyHeightAnimation?.cancel();
@@ -2263,6 +2290,7 @@ watch(
 );
 onUnmounted(() => {
   if (spriteLeaveTimer !== undefined) clearTimeout(spriteLeaveTimer);
+  if (transitionLeaveTimer !== undefined) clearTimeout(transitionLeaveTimer);
 });
 </script>
 
@@ -2278,6 +2306,7 @@ onUnmounted(() => {
       'node-sprites-reveal-pending': nodeSpriteRevealPending,
       'eye-reveal-pending': eyeRevealPending,
       'native-mask-transition': suppressCompiledFade,
+      'transition-leave-suppressed': transitionLeaveSuppressed,
       'skim-reading': skimReading,
       'motion-disabled': reduceMotion }]"
     :style="{ '--backdrop-nudge': backdropNudge }"
@@ -2594,6 +2623,7 @@ onUnmounted(() => {
 }
 /* A native mask transition replaces the scene as a unit; outgoing ordinary
  * portraits must not fade/slide over the incoming background while it plays. */
+.story-background.transition-leave-suppressed .sprites .sprite-leave-active:not(.comm-box),
 .story-background.native-mask-transition .sprites .sprite-leave-active:not(.comm-box) {
   display: none !important;
 }

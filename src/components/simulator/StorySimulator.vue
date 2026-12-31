@@ -985,7 +985,7 @@ function syncPageTitle() {
     document.title = `${media.title} · ${formatChapterLabel(media.chapter)}`;
     return;
   }
-  document.title = formatSectionLabel(value.value);
+  document.title = formatSectionLabel(value.value, false);
 }
 watch([showHome, value], syncPageTitle, { immediate: true });
 function formatReadingLabel(reading: ResolvedReadingEntry) {
