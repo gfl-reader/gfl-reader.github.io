@@ -193,7 +193,8 @@ describe('stage selector media nodes (PV, credits, ED)', () => {
   test('chart, node styles and simulator wire the three media kinds', () => {
     const chart = fs.readFileSync('src/components/simulator/StoryChart.vue', 'utf8');
     assert.ok(chart.includes('buildStageChartGraph(chapterEntry, chapterEdges, CHAPTER_VIRTUAL_NODES[props.epName] ?? [])'));
-    assert.ok(chart.includes('activeStageEdgeIds(chartGraph.edges, chartGraph.media, activeRoute.steps)'));
+    assert.ok(chart.includes('activeStageEdgeIds('));
+    assert.ok(chart.includes('activeRoute.map((nodeKey) => ({ nodeKey }))'));
     assert.ok(chart.includes('data.media = media.kind'));
     assert.ok(chart.includes('data.media = dualMeta.media'));
     const node = fs.readFileSync('src/components/simulator/StoryNode.vue', 'utf8');

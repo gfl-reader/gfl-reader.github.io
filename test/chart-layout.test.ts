@@ -387,7 +387,7 @@ describe('deterministic fixed-grid Storyline Connections layout', () => {
     assert.equal(source.includes('CHAPTER_EDGES['), false, 'raw edge map is not indexed directly');
     assert.equal(/import\s*\{[^}]*CHAPTER_EDGES/.test(source), false, 'raw edge map is not imported');
     assert.equal(source.includes('@dagrejs/dagre'), false, 'dagre layout is gone');
-    assert.ok(source.includes('routeForEntry('), 'chart derives the active route from navigation');
+    assert.ok(source.includes('rememberedCanonRoute('), 'chart derives the active canon line from the remembered branch order');
     assert.ok(source.includes('route-active'), 'active route edges have a distinct class');
     assert.ok(source.includes('filter: drop-shadow(0 0 3px #fdb30055)'), 'active route keeps its glow');
     assert.equal(source.includes('story-route-arrow'), false, 'no arrowhead polygon is rendered');

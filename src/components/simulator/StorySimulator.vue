@@ -93,6 +93,7 @@ import {
 import {
   clearSavedPosition, isMediaPlayed, isStoryRead, loadProgress, progress, setStoriesRead,
 } from '../../story/progress';
+import { rememberCanonVisit } from '../../story/canonRoute';
 import { exportBackupData, importBackupData } from '../../story/backup';
 import {
   loadSettings, normalizeSettings, resolveAnimationControls, resolveMotion, settings,
@@ -507,6 +508,14 @@ watch(() => value.value, (file) => {
     return;
   }
   menu.value?.showOption(target);
+  const visited = navigation.getEntry(target);
+  if (visited) {
+    const ep = navigation.epForChapter(visited.chapter);
+    const graph = navigation.branchGraphForChapter(visited.chapter);
+    if (ep && graph) {
+      rememberCanonVisit(ep, graph, navigation.storyStartKey(target));
+    }
+  }
   showMenu.value = false;
   showHome.value = false;
   if (!standaloneMedia.value) {
@@ -695,6 +704,14 @@ function handleOptionSelected(choice: { key: number; text: string }) {
   const decision = resolveRouteChoice(value.value, choice.text);
   if (decision) {
     routeDecision.value = decision;
+    const entry = navigation.getEntry(value.value);
+    if (decision.targetKey && entry) {
+      const ep = navigation.epForChapter(entry.chapter);
+      const graph = navigation.branchGraphForChapter(entry.chapter);
+      if (ep && graph) {
+        rememberCanonVisit(ep, graph, decision.targetKey);
+      }
+    }
   }
 }
 

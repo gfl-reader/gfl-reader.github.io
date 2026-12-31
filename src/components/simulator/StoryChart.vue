@@ -21,6 +21,7 @@ import {
 import { bakedRouteMap, lookupBakedStageChart } from './chartBake';
 import { gridEdgeKey, routeGridEdges } from './gridRouting';
 import { getStoryProgress } from '../../story/progress';
+import { rememberedCanonRoute } from '../../story/canonRoute';
 import { navigation } from '../../story/navigation';
 import { chapters as chapterPresets } from '../../story/chapterData';
 import {
@@ -292,11 +293,17 @@ function layout(chapter: string) {
   // The bright canonical line is reserved for chapters that actually have
   // dead-end branches; ordinary branching chapters stay muted.
   const deadEndChapter = chapterHasDeadEnds(branchGraph);
+  // In dead-end chapters the bright line follows the reader's remembered
+  // branch order, not the default canonical route reconstructed from focusKey.
   const activeRoute = deadEndChapter && props.focusKey
-    ? navigation.routeForEntry(props.focusKey)
+    ? rememberedCanonRoute(navigation.epForChapter(chapterEntry), branchGraph)
     : undefined;
   const activeEdgeIds = activeRoute
-    ? activeStageEdgeIds(chartGraph.edges, chartGraph.media, activeRoute.steps)
+    ? activeStageEdgeIds(
+      chartGraph.edges,
+      chartGraph.media,
+      activeRoute.map((nodeKey) => ({ nodeKey })),
+    )
     : new Set<string>();
   const canonicalRoute = canonicalRouteForDeadEnds(branchGraph);
   // Baked layouts/routes match this exact graph. An adjusted graph or the

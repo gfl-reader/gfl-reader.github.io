@@ -110,6 +110,12 @@ export interface ProgressState {
   checkpoints: Record<string, StoryCheckpoint>;
   /** Event PV/ED media keys that have already been played, so they are skipped on re-visit. */
   playedMedia: string[];
+  /**
+   * Reader's current canon order of nodes in dead-end chapters, keyed by the
+   * chapter's storyline map id. Follows the branch they chose until they go
+   * back and change it or restart the chapter wholesale.
+   */
+  canonTrails?: Record<string, string[]>;
 }
 
 const STORAGE_KEY = 'reading-progress';
@@ -121,6 +127,7 @@ export const progress = reactive<ProgressState>({
   lastStory: undefined,
   checkpoints: {},
   playedMedia: [],
+  canonTrails: {},
 });
 
 export const progressReady = ref(false);
@@ -143,6 +150,7 @@ function write() {
     lastStory: progress.lastStory,
     checkpoints: progress.checkpoints,
     playedMedia: progress.playedMedia,
+    canonTrails: progress.canonTrails,
   } satisfies ProgressState).catch(() => { /* storage may be unavailable */ });
 }
 
@@ -277,7 +285,7 @@ export function repairLegacyCollectionProgress(
  */
 function normalizeStoredProgress(
   data: Partial<ProgressState> | undefined,
-): Pick<ProgressState, 'stories' | 'lastStory' | 'checkpoints' | 'playedMedia'> {
+): Pick<ProgressState, 'stories' | 'lastStory' | 'checkpoints' | 'playedMedia' | 'canonTrails'> {
   const rawStories = data?.stories && typeof data.stories === 'object' ? data.stories : {};
   const stories: Record<string, StoryProgress> = {};
   Object.entries(rawStories).forEach(([key, record]) => {
@@ -325,11 +333,18 @@ function normalizeStoredProgress(
   const playedMedia = Array.isArray(data?.playedMedia)
     ? data?.playedMedia.filter((key): key is string => typeof key === 'string') ?? []
     : [];
+  const canonTrails: Record<string, string[]> = {};
+  Object.entries(data?.canonTrails ?? {}).forEach(([ep, trail]) => {
+    if (Array.isArray(trail)) {
+      canonTrails[ep] = trail.filter((key): key is string => typeof key === 'string');
+    }
+  });
   return {
     stories,
     lastStory,
     checkpoints,
     playedMedia,
+    canonTrails,
   };
 }
 
@@ -364,6 +379,7 @@ export function loadProgress(): Promise<void> {
       progress.lastStory = normalized.lastStory;
       progress.checkpoints = normalized.checkpoints;
       progress.playedMedia = normalized.playedMedia;
+      progress.canonTrails = normalized.canonTrails;
       repaired = repairLegacyCollectionProgress(progress.stories);
     }
     loaded = true;
@@ -377,6 +393,7 @@ export function loadProgress(): Promise<void> {
       progress.lastStory = normalized.lastStory;
       progress.checkpoints = normalized.checkpoints;
       progress.playedMedia = normalized.playedMedia;
+      progress.canonTrails = normalized.canonTrails;
       repaired = repairLegacyCollectionProgress(progress.stories) || repaired;
     }
     if (repaired) {
@@ -405,6 +422,55 @@ export function getStoryCheckpoint(key: string): StoryCheckpoint | undefined {
   return progress.stories[key]?.checkpoint ?? progress.checkpoints?.[key];
 }
 
+function canonTrailsMap(): Record<string, string[]> {
+  if (!progress.canonTrails) {
+    progress.canonTrails = {};
+  }
+  return progress.canonTrails;
+}
+
+/** Remembered canon order of nodes for a dead-end chapter's storyline map id. */
+export function getCanonTrail(ep: string): string[] | undefined {
+  return progress.canonTrails?.[ep];
+}
+
+/** Persist the reader's current canon order of nodes for a chapter. */
+export function setCanonTrail(ep: string, trail: readonly string[]) {
+  const trails = canonTrailsMap();
+  const previous = trails[ep];
+  if (previous && previous.length === trail.length
+    && previous.every((key, index) => key === trail[index])) {
+    return;
+  }
+  trails[ep] = [...trail];
+  scheduleWrite();
+}
+
+/** Forget remembered branch choices when a chapter's progress is cleared wholesale. */
+export function clearCanonTrailsForKeys(
+  keys: readonly string[],
+  persist = true,
+) {
+  const trails = progress.canonTrails;
+  if (!trails) {
+    return;
+  }
+  const cleared = new Set(keys);
+  let changed = false;
+  Object.entries(trails).forEach(([ep, trail]) => {
+    if (trail.some((key) => cleared.has(key))) {
+      delete trails[ep];
+      changed = true;
+    }
+  });
+  if (changed) {
+    revision += 1;
+    if (persist && loaded) {
+      write();
+    }
+  }
+}
+
 /**
  * Forget a node's saved reading position. Used when the reader chooses
  * "Start over" so the prompt does not return and the node restarts cleanly.
@@ -420,6 +486,14 @@ export function clearSavedPosition(key: string) {
   }
   if (progress.checkpoints && key in progress.checkpoints) {
     delete progress.checkpoints[key];
+  }
+  // Starting over one node keeps the remembered branch order; restarting from
+  // the chapter's first node (or clearing its keys wholesale) forgets it.
+  const trails = progress.canonTrails;
+  if (trails && Object.entries(trails).some(([, trail]) => trail[0] === key)) {
+    Object.entries(trails).forEach(([ep, trail]) => {
+      if (trail[0] === key) delete trails[ep];
+    });
   }
   revision += 1;
   if (loaded) {
@@ -506,6 +580,9 @@ export function setStoriesRead(keys: string[], read: boolean) {
     progress.lastStory = undefined;
   }
   keepOnlySavedPosition(progress.lastStory);
+  if (!read) {
+    clearCanonTrailsForKeys(keys, false);
+  }
   revision += 1;
   if (loaded) {
     write();
@@ -572,6 +649,7 @@ export function exportProgress(): string {
     lastStory: progress.lastStory,
     checkpoints: progress.checkpoints,
     playedMedia: progress.playedMedia,
+    canonTrails: progress.canonTrails,
   } satisfies ProgressState, null, 2);
 }
 
@@ -586,6 +664,7 @@ export async function importProgress(json: string): Promise<boolean> {
     progress.lastStory = normalized.lastStory;
     progress.checkpoints = normalized.checkpoints;
     progress.playedMedia = normalized.playedMedia;
+    progress.canonTrails = normalized.canonTrails;
     repairLegacyCollectionProgress(progress.stories);
     revision += 1;
     write();
