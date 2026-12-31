@@ -50,6 +50,10 @@ FILES CHANGED (mine):
 
 - Spark carry into Fixed Point credits: embers carried from story into credits without respawning when active beforehand. `storyHasNoSparkCues` broadening REVERTED — carry now respects explicit `<关闭火花>` spark-stop via `storyHasActiveSparkStart()` only. `NativeOldEdMedia` gains `sparkCarried`; `startNativeOldEd` accepts it; credits layer uses `:spark-key` to avoid respawn when carried, spawns fresh when credits started without story.
 
+## 2026-12-31 (Coalition rename in anniversary and letters tabs)
+
+- Replaced the exact phrase `Sangvis Ferri` with `Coalition` in the EN story scripts shown on the anniversary and letters tabs: `public/stories/anniversary/-6.txt`, `188.txt`, `s_1009.txt`, `s_1011.txt`, `s_1012.txt` and `public/stories/letters/s_1003.txt`, `s_1011.txt` (9 occurrences total). Verified via `git diff`: 7 files, 9 insertions, 9 deletions, no other changes, LF line endings preserved.
+
 ## 2026-12-25 (round 60: YouTube subtitles + overlay control — SUPERSEDED by round 61)
 
  - Added `cc_load_policy=0` to the embed URL, assuming that switched captions off. **Live probing proved this insufficient**: YouTube still rendered captions with that parameter, and `controls=0` still left title/channel/pause/rewind/Copy link/Watch on YouTube chrome visible for the first ~4 s. The round-61 entry below replaces this approach; do not rely on embed parameters alone.
@@ -392,6 +396,12 @@ ightStage: true (blue card + CH.4 NIGHT kicker/title) but is mandatory: counted 
 - `test/story-credits.test.ts` now 15 tests; `test/animation-controls.test.ts`
   20 tests; both pass (35 total), `pnpm type-check` exit 0, lint clean on
   StoryCreditsLayer/storyCredits/test.
+
+## 2026-12-26 (credits auto-advance)
+
+- In-chapter scrolling credits (`<??>` roll, StoryCreditsLayer) now auto-advance when the scroll reaches its natural end instead of waiting for user input. Added an `end` emit on natural scroll completion (not in static/reduced-motion mode, which still requires click/Space to dismiss the scrollable list); StoryVideoLayer forwards `@end` to `credits-dismiss`, which runs `dismissCreditsWithFade()` and advances to `pendingCreditsNextKey` / the next line.
+- `pnpm type-check` exit 0; `test/story-credits.test.ts` + `test/advance-hold.test.ts` pass (35 total); `pnpm exec eslint` clean on both edited files.
+- Pre-existing unrelated lint error in StoryTeller.vue (creditsActive computed formatting) not touched; pre-existing story-script 'Coalition rename' and progress.md entries in the working tree are not mine.
 
 ## 2026-12-25 (homescreen resumes unfinished chapters)
 

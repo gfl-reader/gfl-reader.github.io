@@ -657,7 +657,8 @@ onUnmounted(() => {
     <story-credits-layer v-if="credits" :key="credits.key" :credits="credits.credits"
       :duration-seconds="credits.durationSeconds"
       :song-ends-at="credits.songEndsAt"
-      @hold="runtime.markCreditsAtEnd()" />
+      @hold="runtime.markCreditsAtEnd()"
+      @end="emit('credits-dismiss')" />
     <template v-else-if="embedded">
       <div v-if="embedUrl" class="pv-video event-media-embed">
         <div class="event-media-stage" :style="{ '--event-player-scale': eventPlayerScale }">

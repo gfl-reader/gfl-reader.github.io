@@ -19,6 +19,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   /** The roll reached its natural end and is now holding there. */
   (event: 'hold'): void;
+  /** The scroll reached its natural end: auto-advance instead of waiting for input. */
+  (event: 'end'): void;
 }>();
 
 const controls = computed(() => resolveAnimationControls(settings));
@@ -63,6 +65,7 @@ function animateRoll(now: number) {
   }
   rafHandle = undefined;
   markHeld();
+  emit('end');
 }
 
 onMounted(() => {
@@ -91,6 +94,7 @@ onMounted(() => {
     if (scrollEndsAt <= startedAt) {
       roll.style.transform = `translateY(${(-scrollDistance).toFixed(2)}px)`;
       markHeld();
+      emit('end');
       return;
     }
     rafHandle = window.requestAnimationFrame(animateRoll);
