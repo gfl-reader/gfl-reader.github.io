@@ -437,3 +437,36 @@ ead.
 - In-chapter scrolling credits (`<??>` roll) now auto-advance when the roll reaches its natural end instead of waiting for user input. `StoryCreditsLayer.vue` emits `end` on natural scroll completion (not in static/reduced-motion mode); `StoryVideoLayer.vue` forwards `@end` to `credits-dismiss`, which runs `dismissCreditsWithFade()` and advances to `pendingCreditsNextKey` / the next line.
 - Verified: `pnpm type-check` exit 0; `test/story-credits.test.ts` + `test/advance-hold.test.ts` pass (35); ESLint clean on both edited files; full vitest suite 168 passed / 1 failed — the single failure (`test/quantum-media-flow.test.ts`, Activity ED2 video cue) is pre-existing and unrelated to credits.
 - All changes committed (8cb1fdc) and pushed to origin/main.
+
+### 2026-12-31 — story scripts hosting check
+- `public/stories` (EN): 4446 tracked files; `public/stories-cn` (CN): 4596 tracked files. Both match `.gitignore` line 37 (`public/stories`) but remain tracked — tracked files stay tracked; do not un-ignore or remove them (matches AGENTS.md generated-data policy).
+- Working tree clean (`git diff` empty), single `main` branch, no stash, `HEAD == origin/main == dff27ec0` → all story-script changes in this checkout are already committed and pushed (hosted on github.com/gfl-reader/gfl-reader.github.io).
+- Untracked artifact `NUL` (contains an ssh-ed25519 GitHub key line) left alone; not a story script, not committed.
+- Nothing to commit or push right now. If the user has further story-script edits outside this checkout, bring them into this tree first, then `git push origin main`.
+
+
+## 2026-12-31 — Skip button uses the timeline button's font
+
+- The Skip button (`src/components/viewer/StoryVideoLayer.vue`, `.timeline-toggle video-skip`)
+  overrode `letter-spacing: 0.055em` while the chapter timeline toggle
+  (`src/components/viewer/StoryTeller.vue`, `.timeline-toggle`) uses `0.025em`; both otherwise share
+  `font-family: 'Barlow', sans-serif`, `font-stretch: condensed`, `font-weight: 500`,
+  `font-size: calc(33px * var(--timeline-scale))`, `line-height: 1`, `text-transform: uppercase`.
+- Changed `.timeline-toggle.video-skip` to `letter-spacing: 0.025em` so the Skip button uses the
+  same font and font parameters as the timeline toggle.
+- Verified: `pnpm type-check` exit 0; `pnpm lint:check` exit 0;
+  `test/video-skip-button-only.test.ts` + `test/reader-ui-polish.test.ts` 6/6 pass; full vitest
+  suite (`test --exclude .scratch/**`) run in progress.
+
+## 2026-12-26 (credits auto-advance — final)
+
+- In-chapter scrolling credits (`<??>` roll, StoryCreditsLayer) now auto-advance when the scroll
+  reaches its natural end, in every mode including Disable animations. An `end` emit fires on
+  natural scroll completion; StoryVideoLayer forwards `@end` to `credits-dismiss`, which runs
+  `dismissCreditsWithFade()` and advances to `pendingCreditsNextKey` / the next line.
+- Click/Space never dismiss credits: `onOverlayClick` no longer dismisses them, and StoryTeller
+  returns early for `videoRuntime.credits` so input never advances them.
+- Skip still dismisses credits (`onSkipClick` still emits `credits-dismiss`); Skip button stays
+  visible during credits.
+- Verified: `pnpm type-check` exit 0; ESLint clean on edited files; `test/story-credits.test.ts`
+  18 pass, `test/advance-hold.test.ts` 17 pass, `test/video-skip-button-only.test.ts` 1 pass.

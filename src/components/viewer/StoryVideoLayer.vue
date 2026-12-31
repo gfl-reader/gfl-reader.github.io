@@ -503,12 +503,7 @@ function onNativeVideoError() {
 function onOverlayClick() {
   // Videos, ending films and ending markers are never skipped by clicking
   // their stage; only the Skip button (or natural completion) closes them.
-  // A finished credits roll can still be dismissed on click.
-  if (credits.value && props.runtime.creditsAtEnd) {
-    // After the roll holds on the thank-you section, clicking the screen
-    // returns to the story through StoryTeller's fade transition.
-    emit('credits-dismiss');
-  }
+  // Credits auto-advance when the roll ends; clicking never dismisses them.
 }
 
 function onSkipClick() {
@@ -767,7 +762,8 @@ onUnmounted(() => {
 .timeline-toggle.video-skip {
   gap: 0.28em;
   font-weight: 500;
-  letter-spacing: 0.055em;
+  /* Match the timeline toggle's font parameters exactly. */
+  letter-spacing: 0.025em;
 }
 .timeline-skip-chevron {
   color: #fdb300;

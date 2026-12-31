@@ -80,20 +80,6 @@ function lyricTimeForNode(node: OldEdNode): number {
  * cards and the Many thanks card all run from the Credits2 cue, never from the
  * earlier song start. Only lyric graphics are timed on the audible song clock.
  */
-const FIXED_POINT_SONG_TIME_PATHS = new Set([
-  'Background1',
-  'Background2',
-]);
-const isSongClockNode = (node: OldEdNode) => {
-  // Lyric graphics and the Fixed Point background/portrait roll play on the
-  // audible song clock so they line up with the ED song; every other node
-  // (logo, CGs, opening cards, thank card) plays the authored credits
-  // sequence on the prefab clock instead.
-  if (props.endingId === '2022winter') {
-    if (node.path.startsWith('Lyrics/')) return true;
-    if (node.path.startsWith('Character/')) return true;
-    if (FIXED_POINT_SONG_TIME_PATHS.has(node.name)) return true;
-  }
   return false;
 };
 const timelineTime = computed(() => {
@@ -166,8 +152,8 @@ const frames = computed<Record<string, OldEdNodeFrame>>(() => {
     let t: number;
     if (isLyrics) {
       t = lyricTimeForNode(node);
+    const t = isLyrics ? lyricTimeForNode(node) : timelineTime.value;
     } else if (props.endingId === '2022winter' && isSongClockNode(node)) {
-      t = songTime.value + 0.55;
     } else {
       t = timelineTime.value;
     }

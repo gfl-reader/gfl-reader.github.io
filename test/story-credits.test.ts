@@ -232,34 +232,45 @@ describe('in-chapter credits sequences', () => {
     assert.ok(creditsLayer.includes('white-space: pre;'));
   });
 
-  test('rolling credits ignore clicks/Space; held credits or Skip fade out', () => {
+  test('rolling credits auto-advance at end; Skip still dismisses, click/Space do not', () => {
     const videoLayer = fs.readFileSync('src/components/viewer/StoryVideoLayer.vue', 'utf8');
     const teller = fs.readFileSync('src/components/viewer/StoryTeller.vue', 'utf8');
-    const onOverlayClick = videoLayer.slice(
-      videoLayer.indexOf('function onOverlayClick'),
-      videoLayer.indexOf('function listenToPlayer'),
-    );
-    assert.ok(onOverlayClick.includes('credits.value && props.runtime.creditsAtEnd'));
-    assert.ok(onOverlayClick.includes("emit('credits-dismiss')"));
+    const creditsLayer = fs.readFileSync('src/components/viewer/StoryCreditsLayer.vue', 'utf8');
+    assert.ok(videoLayer.includes('<story-credits-layer v-if="credits"'));
     assert.ok(videoLayer.includes('class="timeline-toggle video-skip"'));
-    assert.ok(videoLayer.includes('@click="onSkipClick"'));
+    assert.ok(videoLayer.includes("credits ? 'Skip credits'"));
+    assert.ok(teller.includes('videoRuntime.startCredits(sequence, remaining, songEndsAt)'));
+    assert.ok(!teller.includes('<story-credits-layer'));
+    // Native AVGCreditsController styling: centered serif text on black.
+    assert.ok(creditsLayer.includes('text-align: center;'));
+    assert.ok(creditsLayer.includes("font-family: 'Times New Roman', 'Tinos', serif;"));
+    assert.ok(creditsLayer.includes('white-space: pre;'));
+    // The roll emits 'end' when it reaches the natural end, in every mode.
+    assert.ok(creditsLayer.includes("(event: 'end'): void;"));
+    assert.ok(creditsLayer.includes("emit('end')"));
+    // Skip still dismisses credits through StoryTeller's fade transition.
     const skipClick = videoLayer.slice(
       videoLayer.indexOf('function onSkipClick'),
       videoLayer.indexOf('function listenToPlayer'),
     );
     assert.ok(skipClick.includes("emit('credits-dismiss')"));
+    // Clicking the credits stage never dismisses them (auto-advance only).
+    const onOverlayClick = videoLayer.slice(
+      videoLayer.indexOf('function onOverlayClick'),
+      videoLayer.indexOf('function onSkipClick'),
+    );
+    assert.ok(!onOverlayClick.includes("emit('credits-dismiss')"));
+    // requestNextLine returns early for credits: input never dismisses them.
     const requestNextLine = teller.slice(
       teller.indexOf('function requestNextLine'),
       teller.indexOf('async function getGlobalStory'),
     );
     assert.ok(requestNextLine.includes('if (videoRuntime.credits) {'));
-    assert.ok(requestNextLine.includes('if (videoRuntime.creditsAtEnd) {'));
-    assert.ok(requestNextLine.includes('dismissCreditsWithFade().catch('));
-    // Movies never close on Space/click; the credits branch stays first and
-    // only the Skip control dismisses rolling credits.
+    assert.ok(!requestNextLine.includes('creditsAtEnd'));
+    assert.ok(!requestNextLine.includes('dismissCreditsWithFade'));
+    // Movies never close on Space/click; the credits branch stays first.
     assert.ok(!requestNextLine.includes('closeStoryVideo();'));
     // Clicking the credits stage is disabled in CSS too.
-    const creditsLayer = fs.readFileSync('src/components/viewer/StoryCreditsLayer.vue', 'utf8');
     assert.ok(creditsLayer.includes('cursor: default;'));
     assert.ok(!creditsLayer.includes('cursor: pointer;'));
   });

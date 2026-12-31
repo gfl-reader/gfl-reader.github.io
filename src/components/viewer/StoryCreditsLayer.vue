@@ -72,8 +72,9 @@ onMounted(() => {
   nextTick(() => {
     if (creditsStatic.value || durationMs.value <= 0) {
       // Reduced-motion / effects-off view shows the full list without rolling;
-      // it is already at the end state so click/Space can dismiss it.
+      // it is already at the end state; auto-advance instead of waiting for input.
       markHeld();
+      emit('end');
       return;
     }
     const stage = stageEl.value;

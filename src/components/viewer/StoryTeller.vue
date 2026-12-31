@@ -1241,9 +1241,9 @@ const activeSlowShock = computed(() => videoRuntime.slowShock !== null);
 const activeNativeOldEd = computed(() => videoRuntime.nativeOldEd !== null);
 /** True while any credits/credits2 presentation (in-chapter roll, Slow Shock,
  * native Credits2) is showing, so its music is not muted on focus loss. */
-const creditsActive = computed(() =>
-  videoRuntime.credits !== null || activeSlowShock.value || activeNativeOldEd.value,
-);
+const creditsActive = computed(() => (
+  videoRuntime.credits !== null || activeSlowShock.value || activeNativeOldEd.value
+));
 const showSlowShockEarlyLyrics = computed(() => (
   slowShockSongStartedAt.value !== null
   && !activeSlowShock.value
@@ -2917,12 +2917,7 @@ function requestNextLine(option?: number) {
     return;
   }
   if (videoRuntime.credits) {
-    // While rolling, only Skip may dismiss credits. Once the roll has stopped
-    // on its thank-you section, Space/click dismiss through the fade system.
-    if (videoRuntime.creditsAtEnd) {
-      // eslint-disable-next-line @typescript-eslint/no-use-before-define
-      dismissCreditsWithFade().catch(() => { /* dismissal already guarded */ });
-    }
+    // Credits auto-advance when the roll ends; input never dismisses them.
     return;
   }
   if (pendingCreditsStart) {
@@ -3029,10 +3024,7 @@ function requestFastAdvance() {
     return;
   }
   if (videoRuntime.credits) {
-    if (videoRuntime.creditsAtEnd) {
-      // eslint-disable-next-line @typescript-eslint/no-use-before-define
-      dismissCreditsWithFade().catch(() => { /* dismissal already guarded */ });
-    }
+    // Credits auto-advance when the roll ends; input never dismisses them.
     return;
   }
   if (pendingCreditsStart) {
