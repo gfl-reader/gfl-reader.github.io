@@ -192,3 +192,13 @@ export function dialogAnimationDurationMs(animationSpeed: number): number {
   }
   return DIALOG_TRANSITION_SECONDS * 1000 * (100 / animationSpeed);
 }
+
+/**
+ * Delay until the DialogueBoxIn word alpha reaches 1 (4/15 s into the native
+ * 1/3 s clip). Typewriter pop-char starts no earlier than this so fast Text
+ * speeds never pre-reveal a prefix of the line while the word is still hidden.
+ */
+export function dialogWordRevealDelayMs(animationSpeed: number): number {
+  return dialogAnimationDurationMs(animationSpeed)
+    * (DIALOG_REVEAL_SECONDS / DIALOG_TRANSITION_SECONDS);
+}

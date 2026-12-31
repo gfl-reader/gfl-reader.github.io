@@ -136,12 +136,24 @@ describe('resolved controls propagate to the reader', () => {
     expect(effectiveTypewriterIntervalMs(42, Number.NaN, defaults)).toBe(0);
     expect(teller).toContain('const popCharAnimationInterval = computed(() => (\n  effectiveTypewriterIntervalMs(42, settings.textSpeed, motionControls.value)\n));');
     expect(teller).toContain('const typewriterEnabled = computed(() => resolvedEffects.value.typewriter.enabled);');
-    expect(animatedText).toContain('const instant = props.enabled === false || !((props.durationMs ?? 42) > 0);');
+    expect(animatedText).toContain('const instant = props.enabled === false || props.instant === true');
     expect(animatedText).toContain('instantDiv.innerHTML = props.html;');
     expect(animatedText).toContain("emit('update:animating', false);");
     expect(animatedText).toContain('if (!instant) return;');
     expect(scene).toContain(':enabled="typewriterEnabled"');
     expect(scene).toContain('if (props.typewriterEnabled !== undefined) return props.typewriterEnabled;');
+  });
+
+  it('starts pop-char only when the dialogue word is visible and shows whole lines while skimming', () => {
+    expect(animatedText).toContain('start?: boolean,');
+    expect(animatedText).toContain('instant?: boolean,');
+    expect(animatedText).toContain('if (props.start === false) {');
+    expect(animatedText).toContain('watch(() => props.start, (start) => {');
+    expect(scene).toContain('dialogWordRevealDelayMs(NATIVE_ANIMATION_SPEED)');
+    expect(scene).toContain('const typewriterStart = computed(() => (');
+    expect(scene).toContain(':start="typewriterStart"');
+    expect(scene).toContain(':instant="skimReading"');
+    expect(scene).toContain('dialogWordVisible.value = true;');
   });
 
   it('portrait PicDelay, CSS vars, PicShake and gradients use the portraits toggle at native speed', () => {

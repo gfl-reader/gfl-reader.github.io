@@ -24,7 +24,7 @@ import {
   NATIVE_STAGE_HEIGHT, NATIVE_STAGE_WIDTH, nativeSlotX,
 } from '../../story/spriteGeometry';
 import {
-  dialogAnimationDurationMs, dialogAnimationKeyframes,
+  dialogAnimationDurationMs, dialogAnimationKeyframes, dialogWordRevealDelayMs,
   type DialogAnimationKeyframes,
 } from '../../story/dialogTransition';
 import { sampleEyeOpenAtMs } from '../../story/eyeOpenEffect';
@@ -1151,8 +1151,30 @@ const nodeSpriteRevealPending = ref(false);
 const cutinRevealPending = ref(false);
 /** Fresh mounts start with no line yet: keep the empty box hidden until its reveal. */
 const dialogPreReveal = ref(true);
+/** True once the DialogueBoxIn word alpha is fully visible (or no reveal runs). */
+const dialogWordVisible = ref(true);
+let dialogWordTimer: ReturnType<typeof setTimeout> | undefined;
 let nodeRevealTimer: ReturnType<typeof setTimeout> | undefined;
 let nodeSpriteRevealTimer: ReturnType<typeof setTimeout> | undefined;
+
+function clearDialogWordTimer() {
+  if (dialogWordTimer !== undefined) {
+    clearTimeout(dialogWordTimer);
+    dialogWordTimer = undefined;
+  }
+}
+/** Pop-char animations run only while the dialogue word is actually visible. */
+const typewriterStart = computed(() => (
+  dialogWordVisible.value
+  && !dialogPreReveal.value
+  && !nodeRevealPending.value
+  && !cutinRevealPending.value
+  && !eyeRevealPending.value
+  && !skimReading.value
+  && !props.history
+  && !props.hideText
+  && !props.hideDialogue
+));
 
 function clearNodeRevealTimer() {
   if (nodeRevealTimer !== undefined) {
@@ -1295,6 +1317,7 @@ function playDialogReveal() {
   clearNodeRevealTimer();
   cancelRunningDialog();
   clearHeldDialogAnimations();
+  dialogWordVisible.value = false;
   if (cutinRevealPending.value) {
     // Inline boss cut-in still behind its curtain: keep the box hidden until
     // revealAfterCutin() fires after the curtain has fully faded out.
@@ -1309,6 +1332,7 @@ function playDialogReveal() {
     nodeRevealPending.value = false;
     dialogPreReveal.value = false;
     suppressNextDialogReveal = false;
+    dialogWordVisible.value = true;
     return;
   }
   if (props.nodeTransitionActive) {
@@ -1324,19 +1348,23 @@ function playDialogReveal() {
   if (suppressNextDialogReveal) {
     suppressNextDialogReveal = false;
     dialogPreReveal.value = false;
+    dialogWordVisible.value = true;
     return;
   }
   if (!dialogMotionEnabled()) {
     dialogPreReveal.value = false;
+    dialogWordVisible.value = true;
     return;
   }
   const background = dialogBg.value;
   if (!background) {
+    dialogWordVisible.value = true;
     return;
   }
   const duration = dialogAnimationDurationMs(NATIVE_ANIMATION_SPEED);
   if (!(duration > 0)) {
     dialogPreReveal.value = false;
+    dialogWordVisible.value = true;
     return;
   }
   // Unhide and start the WAAPI reveal in the same tick so the first painted
@@ -1346,6 +1374,19 @@ function playDialogReveal() {
   const animations = dialogCollapseAnimations(keyframes, duration);
   pulseBackdropFor(duration);
   runningDialog = { direction: 'in', animations };
+  // DialogueBoxIn keeps Word at alpha 0 until 7/30 s and reaches alpha 1 at
+  // 4/15 s. Only then may pop-char reveal the first character.
+  const wordVisibleMs = dialogWordRevealDelayMs(NATIVE_ANIMATION_SPEED);
+  if (wordVisibleMs <= 0) {
+    dialogWordVisible.value = true;
+  } else {
+    dialogWordTimer = setTimeout(() => {
+      dialogWordTimer = undefined;
+      if (runningDialog?.animations === animations) {
+        dialogWordVisible.value = true;
+      }
+    }, wordVisibleMs);
+  }
   dialogTimer = setTimeout(() => {
     dialogTimer = undefined;
     if (runningDialog?.animations === animations) {
@@ -1447,9 +1488,11 @@ function skipDialogTransition(): boolean {
     return false;
   }
   stopDialogTimer();
+  clearDialogWordTimer();
   runningDialog = undefined;
   if (state.direction === 'in') {
     cancelAnimations(state.animations);
+    dialogWordVisible.value = true;
     return false;
   }
   // Skipping an outgoing transition must complete it at the native hidden
@@ -1670,6 +1713,7 @@ function setSkimReading(active: boolean): void {
   cutinRevealPending.value = false;
   nodeRevealPending.value = false;
   dialogPreReveal.value = false;
+  dialogWordVisible.value = true;
 }
 /** One physical Space/Enter press: restore hidden UI or take one normal step. */
 function advanceFromKey(): boolean {
@@ -2381,12 +2425,18 @@ onUnmounted(() => {
           >
           </div>
         </div>
+        <div v-if="!history" ref="textMeasure" class="text text-measure"
+          aria-hidden="true"
+          :style="{ height: narratorMode ? undefined : textHeight }"
+          v-html="textHtml">
+        </div>
         <div ref="textBox" class="text" :class="{ resizing, 'is-typing': textAnimating }"
           @scroll.passive="handleHistoryScroll"
           :style="{ height: history ? undefined : textHeight }">
           <animated-text ref="animatedText" v-show="!history"
             :html="textHtml" :duration-ms="popCharAnimationInterval"
-            :enabled="typewriterEnabled"
+            :enabled="typewriterEnabled" :start="typewriterStart"
+            :instant="skimReading"
             v-model:animating="textAnimating">
           </animated-text>
           <div v-if="history">

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DIALOG_COLLAPSED_HEIGHT, DIALOG_FULL_HEIGHT, DIALOG_SCALE_RATIO, DIALOG_TRANSITION_SECONDS,
   dialogAnimationDurationMs, dialogAnimationKeyframes, dialogHideAt, dialogRevealAt,
-  dialogTransitionFrames,
+  dialogTransitionFrames, dialogWordRevealDelayMs,
 } from '../src/story/dialogTransition';
 
 /**
@@ -190,6 +190,11 @@ describe('native dialogue transition curves', () => {
     expect(lowRate.box).toHaveLength(21);
     expect(lowRate.box[20].transform).toBe(normal.box[40].transform);
     expect(lowRate.word[16].opacity).toBe(1);
+    // Pop-char waits until the DialogueBoxIn word alpha has reached 1.
+    expect(dialogWordRevealDelayMs(100)).toBeCloseTo(8000 / 30, 6);
+    expect(dialogRevealAt(dialogWordRevealDelayMs(100) / 1000).wordAlpha).toBe(1);
+    expect(dialogWordRevealDelayMs(200)).toBeCloseTo(4000 / 30, 6);
+    expect(dialogWordRevealDelayMs(0)).toBe(0);
   });
 
   it('collapses every frame layer together (fill, orange band, SVG outline)', () => {
