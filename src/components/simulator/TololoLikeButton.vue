@@ -91,7 +91,6 @@ async function like() {
   --button-height: 34px;
   display: inline-flex;
   align-items: center;
-  gap: .35em;
   padding: 0 .65em 0 .4em;
   font-size: .84em;
   white-space: nowrap;
@@ -111,18 +110,18 @@ async function like() {
   height: calc(var(--button-height) - 4px);
   width: auto;
   display: block;
+  margin-right: .35em;
   border-radius: 2px;
 }
 .tololo-like-icon {
   width: 1.05em;
   height: 1.05em;
+  margin-right: .18em;
 }
 .tololo-like.liked .tololo-like-icon {
   color: #ff8bb8;
 }
 .tololo-like-count {
-  min-width: 1.5em;
-  text-align: right;
   font-variant-numeric: tabular-nums;
 }
 .tololo-like-spark {
